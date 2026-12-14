@@ -19,12 +19,14 @@ use crate::{
     file_info::FileInfo, spawn_utils::BlockingSpawner, storage::TorrentStorage, ManagedTorrent,
 };
 
+use crate::storage_window::{KEEP_HEAD, KEEP_TAIL};
+
 use super::{ManagedTorrentHandle, TorrentMetadata};
 
 type StreamId = usize;
 
 // 32 mb lookahead by default.
-const PER_STREAM_BUF_DEFAULT: u64 = 32 * 1024 * 1024;
+pub(crate) const PER_STREAM_BUF_DEFAULT: u64 = 32 * 1024 * 1024;
 
 struct StreamState {
     file_id: usize,
@@ -39,9 +41,32 @@ impl StreamState {
         lengths.compute_current_piece(self.position, self.file_abs_offset)
     }
 
-    fn queue<'a>(&self, lengths: &'a Lengths) -> impl Iterator<Item = ValidPieceIndex> + 'a {
+    // The pieces on either side of the reader, and both ends of its file, as
+    // ranges of piece indexes.
+    fn keep(&self, lengths: &Lengths, ahead: u64, behind: u64) -> [std::ops::Range<u32>; 3] {
+        let file_end = self.file_abs_offset + self.file_len;
+        let at = self.file_abs_offset + self.position;
+        let dpl = lengths.default_piece_length() as u64;
+        let pieces = |from: u64, to: u64| {
+            let from = from.max(self.file_abs_offset);
+            let to = to.min(file_end);
+            (from / dpl).try_into().unwrap_or(u32::MAX)
+                ..to.div_ceil(dpl).try_into().unwrap_or(u32::MAX)
+        };
+        [
+            pieces(at.saturating_sub(behind), at + ahead),
+            pieces(self.file_abs_offset, self.file_abs_offset + KEEP_HEAD),
+            pieces(file_end.saturating_sub(KEEP_TAIL), file_end),
+        ]
+    }
+
+    fn queue<'a>(
+        &self,
+        lengths: &'a Lengths,
+        ahead: u64,
+    ) -> impl Iterator<Item = ValidPieceIndex> + 'a {
         let start = self.file_abs_offset + self.position;
-        let end = (start + PER_STREAM_BUF_DEFAULT).min(self.file_abs_offset + self.file_len);
+        let end = (start + ahead).min(self.file_abs_offset + self.file_len);
         let dpl = lengths.default_piece_length();
         let start_id = (start / dpl as u64).try_into().unwrap();
         let end_id = end.div_ceil(dpl as u64).try_into().unwrap();
@@ -71,6 +96,7 @@ impl TorrentStreams {
     pub(crate) fn iter_next_pieces<'a>(
         &'a self,
         lengths: &'a Lengths,
+        ahead: u64,
     ) -> impl Iterator<Item = ValidPieceIndex> + 'a {
         struct Interleave<I> {
             all: VecDeque<I>,
@@ -90,7 +116,11 @@ impl TorrentStreams {
             }
         }
 
-        let mut all: Vec<_> = self.streams.iter().map(|s| s.queue(lengths)).collect();
+        let mut all: Vec<_> = self
+            .streams
+            .iter()
+            .map(|s| s.queue(lengths, ahead))
+            .collect();
 
         // Shuffle to decrease determinism and make queueing fairer.
         use rand::seq::SliceRandom;
@@ -105,7 +135,10 @@ impl TorrentStreams {
     pub(crate) fn urgent_pieces(&self, lengths: &Lengths, ahead: usize) -> Vec<ValidPieceIndex> {
         let mut out = Vec::new();
         for stream in self.streams.iter() {
-            for (seen, piece) in stream.value().queue(lengths).enumerate() {
+            for (seen, piece) in stream
+                .value()
+                .queue(lengths, PER_STREAM_BUF_DEFAULT)
+                .enumerate() {
                 if seen > ahead {
                     break;
                 }
@@ -115,6 +148,19 @@ impl TorrentStreams {
             }
         }
         out
+    }
+
+    /// Piece ranges that some reader is at or close to. Empty when nobody reads.
+    pub(crate) fn keep(
+        &self,
+        lengths: &Lengths,
+        ahead: u64,
+        behind: u64,
+    ) -> Vec<std::ops::Range<u32>> {
+        self.streams
+            .iter()
+            .flat_map(|s| s.value().keep(lengths, ahead, behind))
+            .collect()
     }
 
     pub(crate) fn wake_streams_on_piece_completed(
@@ -271,6 +317,7 @@ impl AsyncSeek for FileStream {
         }
 
         self.as_mut().set_position(map_io_err!(new_pos.try_into())?);
+        self.torrent.wake_idle_peers();
         trace!(stream_id = self.stream_id, position = self.position, "seek");
         Ok(())
     }
@@ -316,6 +363,15 @@ impl ManagedTorrent {
             crate::ManagedTorrentState::Live(l) => Ok(l.streams.clone()),
             s => anyhow::bail!("streams: invalid state {}", s.name()),
         })
+    }
+
+    // A reader moved, so peers with nothing to do may now have something.
+    fn wake_idle_peers(&self) {
+        self.with_state(|state| {
+            if let crate::ManagedTorrentState::Live(l) = &state {
+                l.wake_idle_peers();
+            }
+        });
     }
 
     fn maybe_reconnect_needed_peers_for_file(&self, file_id: usize) -> bool {
@@ -377,6 +433,7 @@ impl ManagedTorrent {
             },
         );
 
+        s.torrent.wake_idle_peers();
         debug!(stream_id = s.stream_id, file_id, "started stream");
 
         Ok(s)
@@ -389,7 +446,15 @@ impl FileStream {
     }
 
     fn advance(&mut self, diff: u64) {
-        self.set_position(self.position + diff)
+        let piece = |pos: u64| {
+            (self.file_torrent_abs_offset + pos)
+                / self.metadata.lengths.default_piece_length() as u64
+        };
+        let moved_on = piece(self.position) != piece(self.position + diff);
+        self.set_position(self.position + diff);
+        if moved_on {
+            self.torrent.wake_idle_peers();
+        }
     }
 
     fn set_position(&mut self, new_pos: u64) {

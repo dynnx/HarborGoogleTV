@@ -14,6 +14,7 @@ import { bpPressOff, bpPressOn } from "./bp-press";
 import { bpSeeAllEnter, bpSeeAllExit, isBpRowSeeAll } from "./bp-row-see-all";
 import { bpOnboardHandledKey } from "./onboarding/bp-onboard-key";
 import { bpQueueHandledKey } from "./queue/bp-queue-key";
+import { bpReaderHandledKey } from "./manga/bp-reader-key";
 import {
   applyBpFocus,
   belowBpChrome,
@@ -524,6 +525,9 @@ export function useBpFocusRoot(params: {
         // declines at either end of the run, so Up and Down still reach the
         // rail and a press with nowhere to go still gets the shake.
         if (bpQueueHandledKey(dir)) return;
+        // The manga reader turns pages with the arrows. It declines while its
+        // menu is open, and that falls through to the menu's own buttons.
+        if (bpReaderHandledKey(dir, e.repeat)) return;
         // Setup's held-Down jump to its action rail. The only handler here that
         // is given e.repeat, because a hold and a burst of taps are otherwise
         // identical. It declines every direction but Down, and declines that
@@ -574,6 +578,7 @@ export function useBpFocusRoot(params: {
         e.preventDefault();
         e.stopPropagation();
         interactedRef.current = true;
+        if (bpReaderHandledKey(e.key === "PageDown" ? "next" : "previous", e.repeat)) return;
         SFX.pageTurn(e.key === "PageDown" ? "next" : "prev");
         onTab?.(e.key === "PageDown" ? 1 : -1);
         return;
@@ -584,6 +589,7 @@ export function useBpFocusRoot(params: {
       ) {
         e.preventDefault();
         e.stopPropagation();
+        if (bpReaderHandledKey("menu", e.repeat)) return;
         SFX.open();
         onOptions();
       }

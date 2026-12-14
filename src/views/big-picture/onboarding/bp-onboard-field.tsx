@@ -62,6 +62,7 @@ export function BpOnboardField({
             <input
               data-bp-focusable
               data-tv-text-auto
+              data-bp-secret={secret ? "" : undefined}
               ref={inputRef}
               readOnly={locked}
               inputMode={locked ? "none" : undefined}

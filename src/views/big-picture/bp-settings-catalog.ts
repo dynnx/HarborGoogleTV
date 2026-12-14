@@ -4,6 +4,7 @@ import type { StreamingService } from "@/lib/settings";
 import type { Settings } from "@/lib/settings/types";
 import { ALL_LANGUAGE_NAMES } from "@/lib/subtitles/language";
 import { mediaServerConnections } from "@/lib/media-server/connections";
+import { bpTvShell } from "./bp-logic";
 
 export type BpCatId =
   | "picture"
@@ -15,7 +16,7 @@ export type BpCatId =
   | "setup"
   | "interface";
 
-export type BpPane = "connect" | "live";
+export type BpPane = "connect" | "debrid" | "live";
 
 export type BpT = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -345,6 +346,13 @@ export function bpSettingsControls(
       },
       {
         kind: "push",
+        id: "debrid",
+        label: t("Debrid services"),
+        detail: t("Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link"),
+        pane: "debrid",
+      },
+      {
+        kind: "push",
         id: "live",
         label: t("Live TV playlists"),
         detail: t("Add an M3U link or Xtream Codes login"),
@@ -376,6 +384,13 @@ export function bpSettingsControls(
       value: boolValue(s.tvNavigation),
       options: onOff(t),
     },
+    // A television runs nothing but Big Picture.
+    ...(bpTvShell() ? [] : leaving(s, t)),
+  ];
+}
+
+function leaving(s: Settings, t: BpT): BpControl[] {
+  return [
     {
       kind: "options",
       id: "autoStart",

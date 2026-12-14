@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useState, type CSSProperties } from "react";
 import { ServiceLogo } from "@/components/service-logo";
 import { SERVICES } from "@/lib/providers/streaming";
 import { SFX } from "@/lib/sfx";
 import type { StreamingService } from "@/lib/settings";
+import { sameBpRowProps } from "./bp-row-same";
 import { useBpT } from "./bp-i18n";
 import { BpRowHeader, type BpRowLead } from "./bp-row-header";
 import { useBpServicePosters } from "./use-bp-service-posters";
@@ -36,7 +37,7 @@ function tileStyle(s: StreamingService): CSSProperties {
   } as CSSProperties;
 }
 
-export function BpServiceRow({
+function BpServiceRowBody({
   services,
   onOpen,
   lead,
@@ -122,3 +123,5 @@ export function BpServiceRow({
     </section>
   );
 }
+
+export const BpServiceRow = memo(BpServiceRowBody, sameBpRowProps);

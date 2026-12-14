@@ -1,20 +1,23 @@
 import { useEffect, useState } from "react";
-import { exitBigPicture } from "@/lib/big-picture";
+import { exitBigPicture, pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
 import { resolveAnimeSourceReading, type AnimeReadingSource } from "@/lib/manga/anime-adaptation";
+import { useProfiles } from "@/lib/profiles";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { bpCardArt } from "./bp-art";
 import { SFX } from "@/lib/sfx";
 import { useView } from "@/lib/view";
 import { BP_HERO_RING } from "./bp-hero-style";
 import { useBpT } from "./bp-i18n";
+import { bpTvShell } from "./bp-logic";
 
 // 2:3 against the clamp(52px, 6.6vh, 96px) height below, taken at its tallest.
 const THUMB_W = 64;
 
 export function BpHeroManga({ meta }: { meta: Meta }) {
   const t = useBpT();
-  const { openEBook, openManga } = useView();
+  const { openEBook } = useView();
+  const kid = Boolean(useProfiles().activeProfile?.kid);
   const [source, setSource] = useState<AnimeReadingSource | null>(null);
   const poster = useProxiedImageSrc(bpCardArt(source?.node.poster, THUMB_W));
 
@@ -33,6 +36,9 @@ export function BpHeroManga({ meta }: { meta: Meta }) {
 
   if (!source) return null;
   const { kind, node } = source;
+  if (kid && kind !== "ebook") return null;
+  // The eBook reader is a desktop page, and a television has no desktop to open it on.
+  if (kind === "ebook" && bpTvShell()) return null;
   const actionLabel = t(kind === "ebook" ? "Read the eBook" : "Read the Manga");
 
   const open = async () => {
@@ -44,10 +50,17 @@ export function BpHeroManga({ meta }: { meta: Meta }) {
       exitBigPicture();
       return;
     }
-    const { searchManga } = await import("@/lib/manga/api");
-    const found = (await searchManga(node.title, 0).catch(() => []))[0];
-    openManga(found?.id);
-    exitBigPicture();
+    pushBigPicture({
+      kind: "manga-title",
+      listing: {
+        key: `a:${node.anilistId}`,
+        id: node.anilistId,
+        title: node.title,
+        altTitles: [],
+        cover: node.poster,
+        genres: [],
+      },
+    });
   };
 
   return (

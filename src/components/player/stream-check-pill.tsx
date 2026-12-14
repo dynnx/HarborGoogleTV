@@ -11,6 +11,7 @@ export function StreamCheckPill({
   onPickAnother,
   compact,
   live,
+  unplayable,
 }: {
   variant: Variant;
   visible: boolean;
@@ -18,6 +19,8 @@ export function StreamCheckPill({
   onPickAnother: () => void;
   compact?: boolean;
   live?: boolean;
+  /** The device has no decoder for this video; loading again cannot help. */
+  unplayable?: boolean;
 }) {
   const t = useT();
   const kid = useActiveKid();
@@ -60,7 +63,9 @@ export function StreamCheckPill({
           }
         : {
             title: t("Stream failed to load"),
-            sub: t("Try a different source."),
+            sub: unplayable
+              ? t("This device can't play this video format. Try a 1080p source.")
+              : t("Try a different source."),
             icon: AlertCircle,
             accent: "#ef4444",
           };

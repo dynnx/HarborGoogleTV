@@ -38,7 +38,7 @@ const MOSAIC_MIN = 14;
 const NO_POSTERS: readonly string[] = [];
 
 const TITLE_ART_ROUTES = new Set(
-  "home shows movies anime service detail person library collection tmdb-collection addon".split(
+  "home shows movies anime service detail person library collection tmdb-collection addon more-kids".split(
     " ",
   ),
 );

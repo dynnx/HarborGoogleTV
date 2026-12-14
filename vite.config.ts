@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { execSync } from "node:child_process";
-import { defineConfig, type ViteDevServer, type HttpProxy } from "vite";
+import { defineConfig, type HttpProxy, type Plugin, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import pkg from "./package.json" with { type: "json" };
@@ -48,12 +48,43 @@ function servePublicMediapipe() {
   };
 }
 
+// The whole dist folder is compiled into the Android library, once per chip, so
+// every file here costs storage on a stick with 8 GB. Nothing on the TV screens or
+// the phone remote asks for these: face recognition and manga upscaling need a
+// desktop GPU and video frames, and the rest belongs to desktop-only pages.
+const NOT_ON_TV = [
+  /^(mp-wasm|models|manga-demos|shader-demos)$/,
+  /^(mangahero|ebook-hero-open-books|manga-paper-boat)\.png$/,
+  /^ort-wasm-.*\.wasm$/,
+  /^miku-.*\.webp$/,
+];
+
+function dropDesktopAssets(): Plugin {
+  return {
+    name: "harbor-drop-desktop-assets",
+    closeBundle() {
+      for (const dir of ["dist", "dist/assets"]) {
+        for (const name of readdirSync(dir)) {
+          if (NOT_ON_TV.some((pattern) => pattern.test(name)))
+            rmSync(`${dir}/${name}`, { recursive: true });
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const android = mode === "android" || process.env.HARBOR_TARGET === "android";
   const devHost = process.env.TAURI_DEV_HOST;
   return {
     staged: { "*": "vp check --fix" },
-    plugins: [react(), tailwindcss(), silenceMediapipeSourcemap(), servePublicMediapipe()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      silenceMediapipeSourcemap(),
+      servePublicMediapipe(),
+      ...(android ? [dropDesktopAssets()] : []),
+    ],
     clearScreen: false,
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),

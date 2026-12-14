@@ -9,6 +9,7 @@ mod live_tests;
 mod engine_file_tests;
 mod netcheck;
 mod selftest;
+mod storage_room;
 mod stream_route;
 mod trackers;
 
@@ -582,6 +583,7 @@ async fn init(app: AppHandle, cancellation: CancellationToken) -> Result<(), Str
     let cfg = read_config(&app);
     let dir = engine_dir(&app, &cfg)?;
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    storage_room::clear_if_full(&dir);
     match mark_persisted_torrents_paused(&dir) {
         Ok(0) => {}
         Ok(changed) => {
@@ -636,6 +638,8 @@ async fn init(app: AppHandle, cancellation: CancellationToken) -> Result<(), Str
             eprintln!("[torrent-engine] server error: {e}");
         }
     });
+    // Nothing is playing yet, so a lack of room is reported once something is.
+    let _ = storage_room::make_room(&session, &dir, None).await;
     let sweeper = spawn_cache_sweeper(app.clone());
     let mut st = engine().lock().unwrap();
     if let Some(old) = st.server.take() {
@@ -905,8 +909,12 @@ pub async fn torrent_engine_add(
 ) -> Result<AddResult, String> {
     let origin = origin.as_deref().unwrap_or("unknown");
     let session = ensure_session(&app).await?;
+    let wanted = dht_boot::info_hash_from_magnet(&magnet);
+    let dir = engine_dir(&app, &read_config(&app))?;
     run_session(&session, async {
-        if let Some(info_hash) = dht_boot::info_hash_from_magnet(&magnet) {
+        storage_room::make_room(&session, &dir, wanted.map(|hash| hash.as_string()).as_deref())
+            .await?;
+        if let Some(info_hash) = wanted {
             if let Some(handle) = session.get(TorrentIdOrHash::Hash(info_hash)) {
                 return add_result_from_handle(&session, handle, true, file_idx).await;
             }

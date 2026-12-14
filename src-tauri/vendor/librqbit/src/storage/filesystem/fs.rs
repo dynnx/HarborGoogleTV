@@ -15,6 +15,46 @@ use crate::storage::{StorageFactory, TorrentStorage};
 
 use super::opened_file::OpenedFile;
 
+#[cfg(any(target_os = "android", target_os = "linux"))]
+fn punch_hole(file: &std::fs::File, offset: u64, len: u64) -> anyhow::Result<()> {
+    use std::os::fd::AsRawFd;
+    // The 64-bit call: plain off_t is 32 bits on a 32-bit Android TV stick.
+    let done = unsafe {
+        libc::fallocate64(
+            file.as_raw_fd(),
+            libc::FALLOC_FL_PUNCH_HOLE | libc::FALLOC_FL_KEEP_SIZE,
+            offset.try_into()?,
+            len.try_into()?,
+        )
+    };
+    if done != 0 {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    Ok(())
+}
+
+// macOS only takes whole blocks, so the ragged edges of the range stay on disk.
+#[cfg(target_os = "macos")]
+fn punch_hole(file: &std::fs::File, offset: u64, len: u64) -> anyhow::Result<()> {
+    use std::os::fd::AsRawFd;
+    const BLOCK: u64 = 4096;
+    let start = offset.next_multiple_of(BLOCK);
+    let end = (offset + len) / BLOCK * BLOCK;
+    if end <= start {
+        return Ok(());
+    }
+    let hole = libc::fpunchhole_t {
+        fp_flags: 0,
+        reserved: 0,
+        fp_offset: start.try_into()?,
+        fp_length: (end - start).try_into()?,
+    };
+    if unsafe { libc::fcntl(file.as_raw_fd(), libc::F_PUNCHHOLE, &hole) } == -1 {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    Ok(())
+}
+
 #[derive(Default, Clone, Copy)]
 pub struct FilesystemStorageFactory {}
 
@@ -130,6 +170,15 @@ impl TorrentStorage for FilesystemStorage {
             .as_ref()
             .context("file is None")?
             .set_len(len)?)
+    }
+
+    #[cfg(any(target_os = "android", target_os = "linux", target_os = "macos"))]
+    fn discard(&self, file_id: usize, offset: u64, len: u64) -> anyhow::Result<()> {
+        let of = self.opened_files.get(file_id).context("no such file")?;
+        let g = of.file.read();
+        // Padding files have nothing on disk.
+        let Some(file) = g.as_ref() else { return Ok(()) };
+        punch_hole(file, offset, len).context("error discarding data")
     }
 
     fn take(&self) -> anyhow::Result<Box<dyn TorrentStorage>> {

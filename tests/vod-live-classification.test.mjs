@@ -27,7 +27,7 @@ test("non-browser-ready file URLs are not mistaken for live MPEG-TS", () => {
   const source = read("src/lib/player/html5/bridge.ts");
   const assignment = source.match(/isLiveSrc = src\.[^;]+;/)[0];
   const start = source.indexOf("      const bare = src.url.toLowerCase()");
-  const end = source.indexOf("      if (isHls && Hls.isSupported())", start);
+  const end = source.indexOf("      const needsLibrary", start);
   const classify = new Function(
     "src",
     "let isLiveSrc;" + assignment + source.slice(start, end) + ";return {isLiveSrc,isTs,isHls};",

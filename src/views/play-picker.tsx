@@ -1047,15 +1047,10 @@ export function PlayPicker({
     return () => window.clearTimeout(t);
   }, [streamIds]);
   useEffect(() => {
-    if (
-      autoPlay &&
-      pipelineDone &&
-      autoCandidates.length === 0 &&
-      !autoExhausted &&
-      !autoCancelled
-    ) {
-      setAutoExhausted(true);
-    }
+    if (!autoPlay || !pipelineDone || autoCancelled) return;
+    if (autoCandidates.length === 0) setAutoExhausted(true);
+    // Sources can still turn up after the search looked empty.
+    else if (!autoFiredRef.current) setAutoExhausted(false);
   }, [autoPlay, pipelineDone, autoCandidates.length, autoExhausted, autoCancelled]);
 
   const engineWarming = isEngineWarmingError(pickerError);

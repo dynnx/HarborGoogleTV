@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { isStreamDead } from "@/lib/dead-streams";
+import { playableFirst } from "@/lib/player/exo-video";
 import { engineP2pEligible } from "@/lib/torrent/stremio-stream";
 import type { ScoredStream } from "@/lib/streams/types";
 import {
@@ -228,7 +229,7 @@ export function useAutoCandidates(args: {
       if (sourceEntryFirst && instantPlayable(previousMatch)) push(previousMatch);
     }
     for (const s of sorted) push(s);
-    if (out.length > 0) return out;
+    if (out.length > 0) return playableFirst(out);
     const synthetic = hostFallback();
     if (synthetic.length > 0) return synthetic;
     if (hostSource) {

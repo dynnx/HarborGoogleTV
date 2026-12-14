@@ -42,6 +42,7 @@ export type BpTenFootProps = {
   isLocalSrc: boolean;
   sourceFailed: boolean;
   loaderForceShow: boolean;
+  roomHolding: boolean;
   engineStats: EngineStats | null;
   onCancelLoad: () => void;
   onLoaderRetry: () => void;
@@ -267,6 +268,7 @@ function BpTenFoot(props: BpTenFootProps) {
         src={src}
         snap={snap}
         forceShow={props.loaderForceShow}
+        held={props.roomHolding}
         failed={props.sourceFailed && !props.isLocalSrc}
         engineStats={props.engineStats}
         onCancel={props.onCancelLoad}
@@ -320,6 +322,7 @@ export function BpTenFootLayer({ p }: { p: PlayerOverlayLayersProps }) {
       isLocalSrc={p.isLocalSrc}
       sourceFailed={p.sourceFailed}
       loaderForceShow={p.swappingEp || p.swapResolvingKey != null}
+      roomHolding={p.showWaiting && p.snap.videoWidth > 0 && p.snap.durationSec > 0}
       engineStats={p.engineStats ?? null}
       onCancelLoad={p.cancelToPicker}
       onLoaderRetry={p.onLoaderRetry}

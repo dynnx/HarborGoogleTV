@@ -39,6 +39,7 @@ test("foreground plugin calls outlive HTTP verification while background calls k
   const runtime = loadModule("../src/lib/manga/plugins/runtime.ts", {
     "./worker-host": { PluginWorker: WorkerStub, INTERACTIVE_PLUGIN_TIMEOUT_MS: 125_000 },
     "./adapter": { toStrings: (value: unknown) => value },
+    "../seanime/runtime": {},
   });
   const plugin = { id: "fixture", name: "Protected source" };
   const foreground = runtime.pluginProvider(plugin);

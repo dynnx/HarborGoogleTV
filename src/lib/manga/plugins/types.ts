@@ -31,6 +31,8 @@ export type InstalledPlugin = {
   enabled: boolean;
   hasTags: boolean;
   config?: Record<string, unknown>;
+  /** Code written for Seanime, which runs through the bridge in ../seanime. */
+  format?: "seanime";
 };
 
 export type PluginMeta = { id: string; name: string; hasTags: boolean; methods?: string[] };

@@ -23,6 +23,7 @@ export function useRemotePlaybackBinding(params: {
   hasPrevEpisode?: boolean;
   hasNextEpisode?: boolean;
   onVolumeFeedback?: (volume: number, muted: boolean) => void;
+  room?: RemotePlaybackBinding["room"];
 }) {
   const {
     bridgeRef,
@@ -42,7 +43,11 @@ export function useRemotePlaybackBinding(params: {
     hasPrevEpisode,
     hasNextEpisode,
     onVolumeFeedback,
+    room,
   } = params;
+  const inRoom = room != null;
+  const roomRef = useRef(room);
+  roomRef.current = room;
 
   // Keep latest callbacks in refs so we can re-register media/snap without
   // depending on unstable inline function identities each render.
@@ -86,6 +91,12 @@ export function useRemotePlaybackBinding(params: {
       hasPrevEpisode,
       hasNextEpisode,
       onVolumeFeedback: (volume, muted) => cbs.onVolumeFeedback?.(volume, muted),
+      room: inRoom
+        ? {
+            playPause: () => roomRef.current?.playPause(),
+            seekTo: (sec) => roomRef.current?.seekTo(sec),
+          }
+        : null,
     };
     // Update in place — do NOT clear to null between dep changes.
     // Clearing was broadcasting a brief idle snapshot (~every snap tick).
@@ -100,6 +111,7 @@ export function useRemotePlaybackBinding(params: {
     castPositionSec,
     hasPrevEpisode,
     hasNextEpisode,
+    inRoom,
   ]);
 
   useEffect(() => {

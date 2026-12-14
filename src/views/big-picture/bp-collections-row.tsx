@@ -1,4 +1,6 @@
+import { memo } from "react";
 import { useSettings } from "@/lib/settings";
+import { sameBpRowProps } from "./bp-row-same";
 import { BpCollectionCard, BpCollectionCardSkeleton } from "./bp-collection-card";
 import { useBpT } from "./bp-i18n";
 import { useBpCuratedRow } from "./use-bp-collection-feed";
@@ -8,7 +10,7 @@ import { BpRowHeader, type BpRowLead } from "./bp-row-header";
 const CELL_WIDTH = "clamp(230px, 19vw, 340px)";
 const PLACEHOLDERS = 6;
 
-export function BpCollectionsRow({
+function BpCollectionsRowBody({
   onOpen,
   limit = 30,
   autofocusFirst,
@@ -77,3 +79,5 @@ export function BpCollectionsRow({
     </section>
   );
 }
+
+export const BpCollectionsRow = memo(BpCollectionsRowBody, sameBpRowProps);

@@ -112,7 +112,7 @@ export function BpStepLanguage() {
                     </span>
                   )}
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col gap-[clamp(2px,0.35vh,6px)] text-ink">
+                <span className="flex min-w-0 flex-1 flex-col gap-[clamp(2px,0.35vh,6px)] text-ink group-data-[bp-focus=true]:text-[var(--color-canvas)]">
                   <span
                     lang={lang.code}
                     dir={lang.rtl ? "rtl" : "ltr"}

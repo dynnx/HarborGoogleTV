@@ -5,6 +5,7 @@ import { Smartphone, X } from "lucide-react";
 import { useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
+import { bpTvShell } from "./bp-logic";
 import { bpPlatform } from "./bp-platform";
 import { remoteUiUrl } from "@/lib/remote/protocol";
 import { useWebRemoteKey } from "@/lib/remote/use-web-remote-key";
@@ -126,7 +127,7 @@ export function BpPhoneTyping({ onClose }: { onClose: () => void }) {
                   )}
                 </p>
                 <p className="text-[clamp(11.5px,1.6vh,17px)] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
-                  {t("Same Wi-Fi as this computer")}
+                  {bpTvShell() ? t("Same Wi-Fi as this TV") : t("Same Wi-Fi as this computer")}
                 </p>
                 {url && (
                   <code className="truncate rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] px-3 py-2 text-[clamp(12px,1.6vh,18px)] font-semibold text-ink">
@@ -137,7 +138,9 @@ export function BpPhoneTyping({ onClose }: { onClose: () => void }) {
             </div>
             {!lanIp && (
               <p className="text-[clamp(12.5px,1.7vh,19px)] text-danger">
-                {t("Couldn't find this computer's Wi-Fi address.")}
+                {bpTvShell()
+                  ? t("Couldn't find this TV's Wi-Fi address.")
+                  : t("Couldn't find this computer's Wi-Fi address.")}
               </p>
             )}
           </>

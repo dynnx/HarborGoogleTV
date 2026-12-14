@@ -38,11 +38,16 @@ export function toSummary(v: unknown): MangaSummary | null {
   const title = clamp(str(o.title), 1024);
   if (!id || !title) return null;
   const cover = str(o.cover);
+  const altTitles = arr(o.altTitles)
+    .filter((t): t is string => typeof t === "string" && t.trim() !== "")
+    .slice(0, 40)
+    .map((t) => t.slice(0, 1024));
   const year = typeof o.year === "number" && isFinite(o.year) ? Math.trunc(o.year) : undefined;
   return {
     id,
     title,
     altTitle: clamp(str(o.altTitle), 1024),
+    altTitles: altTitles.length ? altTitles : undefined,
     cover: isSafeUrl(cover) ? cover.trim() : undefined,
     year,
     status: clamp(str(o.status), 64),

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
+import type { LibraryItem } from "@/lib/stremio";
 import type { HomeRow } from "@/views/home/home-types";
 import { pushBigPicture } from "@/lib/big-picture";
 import { isAndroidTv } from "@/lib/platform";
@@ -11,9 +12,10 @@ import { BpSpotlight } from "./bp-spotlight";
 import { useBpHeroCycle } from "./use-bp-hero-cycle";
 import { BpCwRow, cwMeta } from "./bp-cw-row";
 import { seedBpMeta, unpinBpMeta } from "./bp-focus-meta";
-import { BpRail, type BpRailEntry } from "./bp-rail";
+import { BpRail, bpHeroMode, type BpRailEntry } from "./bp-rail";
 import { useBpPagePhase } from "./bp-catalog-page";
 import { useBpRail } from "./use-bp-rail";
+import type { BpCollectionTarget } from "./use-bp-collections";
 import { BpRow, bpRowShape, useBpNumerals } from "./bp-row";
 import { BpBandIdentity } from "./bp-section";
 import { BpCollectionsRow } from "./bp-collections-row";
@@ -33,13 +35,27 @@ import { BAND_SETTLE_MS, publishBpBand, useBpBandState } from "./use-bp-sections
 
 const VISIBLE_ROWS = 60;
 const SERVICES_SLOT = 2;
+const NO_CW: LibraryItem[] = [];
+
+// Out here so the rows they go to keep the same props from one render to the next.
+const openService = (service: StreamingService) => pushBigPicture({ kind: "service", service });
+const openCollection = (c: BpCollectionTarget) =>
+  pushBigPicture({
+    kind: "tmdb-collection",
+    collectionId: c.collectionId,
+    name: c.name,
+    image: c.image,
+  });
 
 export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
   const { rows, loading, failed } = useBpCatalog();
   const cwAll = useBpCwAdvance(useMobileCw(40, true));
   const cwReady = useMobileCwReady();
   const { cwHidden, collectionsHidden } = useBpPinnedRows();
-  const cw = cwReady && !cwHidden ? cwAll.slice(0, 16) : [];
+  const cw = useMemo(
+    () => (cwReady && !cwHidden ? cwAll.slice(0, 16) : NO_CW),
+    [cwAll, cwReady, cwHidden],
+  );
   const t = useBpT();
   const { settings } = useSettings();
   const numerals = useBpNumerals();
@@ -176,7 +192,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     node: showServices ? (
       <BpServiceRow
         services={services}
-        onOpen={(s) => pushBigPicture({ kind: "service", service: s })}
+        onOpen={openService}
         lead={{
           rowKey: "services",
           title: t("Your streaming"),
@@ -229,14 +245,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     band: "collections",
     node: showCollections ? (
       <BpCollectionsRow
-        onOpen={(c) =>
-          pushBigPicture({
-            kind: "tmdb-collection",
-            collectionId: c.collectionId,
-            name: c.name,
-            image: c.image,
-          })
-        }
+        onOpen={openCollection}
         lead={{
           rowKey: "collections",
           title: t("Collections"),
@@ -266,14 +275,14 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
 
   return (
     <div ref={pageRef} className="relative flex h-full flex-col">
-      {/* data-bp-home-hero is the anchor for --bp-hero-give in bp-tokens, which
-          is television only. Home is the one surface that keeps expanded={true}
-          forever instead of collapsing the hero off row 0, so it is the one
-          surface whose row band does not fit above --bp-hint-h at 641px. The
-          attribute stays on this wrapper rather than on the spotlight so the
-          give is inherited rather than restated, and nothing here is inside the
-          rail, so no rail-row parent chain is touched. */}
-      <div data-bp-home-hero className="relative z-20 shrink-0 pt-[var(--bp-page-top)]">
+      {/* The attributes stay on this wrapper rather than on the spotlight, so
+          bp-tokens sizes the hero from outside and nothing in the rail's own
+          parent chain is touched. */}
+      <div
+        data-bp-home-hero
+        data-bp-hero-mode={bpHeroMode(railShift)}
+        className="relative z-20 shrink-0 pt-[var(--bp-page-top)]"
+      >
         <div className="relative">
           <div
             className={`motion-reduce:transition-none ${

@@ -1,11 +1,16 @@
-import { useEffect, useReducer, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { isRtl, useUiLanguage } from "@/lib/i18n";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useView } from "@/lib/view";
 import { usePageVisible } from "@/lib/visibility";
-import { MultiPlayer } from "@/views/multiview/multi-player";
 import type { NowItem } from "./use-bp-live";
+
+// The stream libraries behind it are 780 KB of script. Home draws this file, so a
+// plain import put them in front of the television's first screen.
+const MultiPlayer = lazy(() =>
+  import("@/views/multiview/multi-player").then((m) => ({ default: m.MultiPlayer })),
+);
 
 // bp-guide-portal dwells 700ms because a wrong start there is a small tile. This
 // layer is half the screen, so a wrong start is a full screen flash, and the
@@ -105,19 +110,21 @@ export function BpLiveHero({ item }: { item: NowItem | null }) {
         WebkitMaskImage: feather,
       }}
     >
-      <MultiPlayer
-        key={channel.id}
-        url={channel.url}
-        muted
-        exclusive
-        cover
-        onPlaying={() => setPlaying(true)}
-        onError={() => {
-          FAILED.add(channel.id);
-          setPlaying(false);
-          markFailed();
-        }}
-      />
+      <Suspense fallback={null}>
+        <MultiPlayer
+          key={channel.id}
+          url={channel.url}
+          muted
+          exclusive
+          cover
+          onPlaying={() => setPlaying(true)}
+          onError={() => {
+            FAILED.add(channel.id);
+            setPlaying(false);
+            markFailed();
+          }}
+        />
+      </Suspense>
       <div className="absolute inset-0" style={{ background: FLOOR }} />
       <div className="absolute inset-0" style={{ background: PAGE_FADE }} />
       <div className="absolute inset-0" style={{ background: TOP_FADE }} />

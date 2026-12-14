@@ -67,6 +67,7 @@ function html5SnapshotHarness(syncRateFactor = 1) {
     const HTMLMediaElement = { HAVE_FUTURE_DATA: 3, HAVE_CURRENT_DATA: 2 };
     const probeAudio = () => {}, bufferedAhead = () => 0, readHlsAudioTracks = () => null;
     const readAudioTracks = () => [], readCustomSubtitleTracks = () => [];
+    const keepTracks = (had, now) => now;
     const markPlaybackTrace = () => {}, finishPlaybackTrace = () => {}, emit = () => {};
     const pendingVolume = 1, subDelaySec = 0, mapErrorCode = code => code;
     let activeTraceId = null;

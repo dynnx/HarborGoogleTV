@@ -64,6 +64,7 @@ mod session_persistence;
 pub mod session_stats;
 mod spawn_utils;
 pub mod storage;
+mod storage_window;
 mod stream_connect;
 mod torrent_state;
 #[cfg(feature = "tracing-subscriber-utils")]
@@ -75,6 +76,7 @@ pub mod upnp_server_adapter;
 pub mod watch;
 
 pub use api::Api;
+pub use storage_window::{set_storage_budget, storage_budget};
 pub use api_error::ApiError;
 pub use create_torrent_file::{create_torrent, CreateTorrentOptions};
 pub use dht;

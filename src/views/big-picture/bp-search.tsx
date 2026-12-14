@@ -2,7 +2,6 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { useSearch } from "@/lib/search-context";
 import { useSettings } from "@/lib/settings";
-import { useView } from "@/lib/view";
 import { SFX } from "@/lib/sfx";
 import { isAndroid } from "@/lib/platform";
 import { BpKeyboardSheet } from "./bp-keyboard-sheet";
@@ -88,7 +87,6 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
   const { settings } = useSettings();
   const t = useBpT();
   const { query, recent, recordRecent, clearRecent } = useSearch();
-  const { openManga } = useView();
 
   // The filter is chosen against one query and is meaningless against the next,
   // so it is derived rather than stored. A chip that survives into a new search
@@ -164,10 +162,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
     [commit, onSelect],
   );
 
-  const handlers = useMemo(
-    () => ({ onSelect: pick, onCommit: commit, openManga }),
-    [pick, commit, openManga],
-  );
+  const handlers = useMemo(() => ({ onSelect: pick, onCommit: commit }), [pick, commit]);
 
   // One renderer for every state. Splitting settled rows off into a second row
   // component is what made the addon mark appear only while a row was empty and

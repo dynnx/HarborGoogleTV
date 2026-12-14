@@ -59,7 +59,7 @@ export function* iterateM3uChannels(text: string, baseId: string): Generator<Ipt
       tvgId,
       name: displayName,
       logo: pending.attrs["tvg-logo"] || pending.attrs["logo"] || null,
-      group: pending.attrs["group-title"] || pending.attrs["group"] || stickyGroup || null,
+      group: firstGroup(pending.attrs["group-title"] || pending.attrs["group"] || stickyGroup),
       url,
       catchupSource: pending.attrs["catchup-source"] || catchupTemplate(pending.attrs["catchup"]),
       durationSec: pending.durationSec,
@@ -67,6 +67,16 @@ export function* iterateM3uChannels(text: string, baseId: string): Generator<Ipt
     };
     pending = null;
   }
+}
+
+// "Auto;Outdoor;Sports" puts a channel in several groups; it is filed under the first.
+function firstGroup(value: string | null): string | null {
+  return (
+    value
+      ?.split(";")
+      .find((part) => part.trim())
+      ?.trim() ?? null
+  );
 }
 
 // `catchup` usually names a type ("shift", "default"); only a URL or query template is a usable source.

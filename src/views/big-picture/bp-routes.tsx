@@ -63,6 +63,28 @@ export const BpAddon = lazy(() =>
 export const BpSettings = lazy(() =>
   import("./bp-settings").then((m) => ({ default: m.BpSettings })),
 );
+export const BpManga = lazy(() => import("./manga/bp-manga").then((m) => ({ default: m.BpManga })));
+export const BpMangaSearch = lazy(() =>
+  import("./manga/bp-manga-search").then((m) => ({ default: m.BpMangaSearch })),
+);
+export const BpMangaTitle = lazy(() =>
+  import("./manga/bp-manga-title").then((m) => ({ default: m.BpMangaTitle })),
+);
+export const BpMangaSources = lazy(() =>
+  import("./manga/bp-manga-sources").then((m) => ({ default: m.BpMangaSources })),
+);
+export const BpMore = lazy(() => import("./more/bp-more").then((m) => ({ default: m.BpMore })));
+export const BpKids = lazy(() => import("./kids/bp-kids").then((m) => ({ default: m.BpKids })));
+export const BpCalendar = lazy(() =>
+  import("./calendar/bp-calendar").then((m) => ({ default: m.BpCalendar })),
+);
+export const BpTogether = lazy(() =>
+  import("./together/bp-together").then((m) => ({ default: m.BpTogether })),
+);
+export const BpPhone = lazy(() => import("./phone/bp-phone").then((m) => ({ default: m.BpPhone })));
+export const BpAddonManager = lazy(() =>
+  import("./addons/bp-addon-manager").then((m) => ({ default: m.BpAddonManager })),
+);
 export const BpStreams = lazy(() => import("./bp-streams").then((m) => ({ default: m.BpStreams })));
 
 // Ordered by how soon a viewer can reach it. The top bar tabs are one press
@@ -81,6 +103,9 @@ const WARM: Array<() => Promise<unknown>> = [
   () => import("./bp-live"),
   () => import("./bp-sports"),
   () => import("./bp-collections"),
+  () => import("./manga/bp-manga"),
+  () => import("./manga/bp-manga-title"),
+  () => import("./more/bp-more"),
   () => import("./bp-person"),
   () => import("./bp-settings"),
 ];

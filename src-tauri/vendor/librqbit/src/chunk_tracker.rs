@@ -261,6 +261,31 @@ impl ChunkTracker {
         }
     }
 
+    /// The piece is about to leave the disk: it becomes one that can be downloaded again.
+    pub(crate) fn forget_piece(&mut self, idx: ValidPieceIndex, file_infos: &FileInfos) {
+        let id = idx.get() as usize;
+        if !self.have.as_slice()[id] {
+            return;
+        }
+        self.have.as_slice_mut().set(id, false);
+        let len = self.lengths.piece_length(idx) as u64;
+        self.hns.have_bytes -= len;
+        if self.selected[id] {
+            self.hns.needed_bytes += len;
+            self.queue_pieces.set(id, true);
+        }
+        if let Some(s) = self.chunk_status.get_mut(self.lengths.chunk_range(idx)) {
+            s.fill(false);
+        }
+        for (bytes, fi) in self.per_file_bytes.iter_mut().zip(file_infos.iter()) {
+            if fi.piece_range.contains(&idx.get()) {
+                *bytes -= self
+                    .lengths
+                    .size_of_piece_in_file(idx.get(), fi.offset_in_torrent, fi.len);
+            }
+        }
+    }
+
     pub fn is_chunk_ready_to_upload(&self, chunk: &ChunkInfo) -> bool {
         self.have
             .as_slice()
@@ -656,5 +681,37 @@ mod tests {
         assert!(ct.queue_pieces[0]);
         assert!(ct.queue_pieces[1]);
         assert!(ct.queue_pieces[2]);
+    }
+
+    #[test]
+    fn a_forgotten_piece_can_be_downloaded_again() {
+        use crate::file_info::FileInfo;
+        // Two files that share the middle piece of three.
+        let l = Lengths::new(CHUNK_SIZE as u64 * 6, CHUNK_SIZE * 2).unwrap();
+        let half = CHUNK_SIZE as u64 * 3;
+        let file = |offset: u64, pieces: std::ops::Range<u32>| FileInfo {
+            relative_filename: "f".into(),
+            offset_in_torrent: offset,
+            piece_range: pieces,
+            attrs: Default::default(),
+            len: half,
+        };
+        let files = vec![file(0, 0..2), file(half, 1..3)];
+        let all = || BF::from_boxed_slice(vec![0b1110_0000u8].into_boxed_slice());
+        let mut ct = ChunkTracker::new(all().into_dyn(), all(), l, &files).unwrap();
+        assert!(ct.is_finished());
+
+        let middle = l.validate_piece_index(1).unwrap();
+        ct.forget_piece(middle, &files);
+        ct.forget_piece(middle, &files);
+
+        assert!(!ct.is_piece_have(middle));
+        assert_eq!(ct.get_hns().have_bytes, CHUNK_SIZE as u64 * 4);
+        assert_eq!(ct.get_remaining_bytes(), CHUNK_SIZE as u64 * 2);
+        assert_eq!(ct.per_file_have_bytes(), &[CHUNK_SIZE as u64 * 2; 2]);
+        assert_eq!(
+            ct.iter_queued_pieces(&vec![0, 1], &files).collect::<Vec<_>>(),
+            vec![middle; 2]
+        );
     }
 }

@@ -1,7 +1,9 @@
 import { addonBaseUrl } from "@/lib/addon-url";
 import type { Meta } from "@/lib/cinemeta";
-import { exitBigPicture, pushBigPicture } from "@/lib/big-picture";
-import { resolveMangaIdByTitle } from "@/lib/search-manga-resolve";
+import { pushBigPicture } from "@/lib/big-picture";
+import type { MangaListing } from "@/lib/manga/directory";
+import { activeMangaSourceId } from "@/lib/manga/sources";
+import { routedId, splitRouted } from "@/lib/manga/source-match";
 import { BpResultCard } from "../bp-result-card";
 import { BpTile } from "../bp-tile";
 import {
@@ -18,7 +20,6 @@ import type { BpGroupCell } from "./bp-search-group";
 export type BpCellHandlers = {
   onSelect: (m: Meta) => void;
   onCommit: () => void;
-  openManga: (mangaId?: string) => void;
 };
 
 const WIDE = "clamp(230px, 19vw, 380px)";
@@ -28,17 +29,27 @@ function addonBase(transportUrl: string): string {
   return addonBaseUrl(transportUrl);
 }
 
-// A franchise row's manga entries carry an AniList id, and the reader is keyed by
-// manga source id, so the id has to be resolved back by title before anything can
-// open. Handing the AniList id straight to openManga opens nothing at all, which
-// is what made every franchise manga poster a dead card.
-async function openMangaMeta(meta: Meta, h: BpCellHandlers): Promise<void> {
-  const id = meta.id.startsWith("anilist:")
-    ? await resolveMangaIdByTitle(meta.name ?? "")
-    : meta.id;
+// A franchise row's manga entries carry an AniList id, a source's own hits carry
+// that source's. The title page takes either and finds the chapters by name.
+function openManga(
+  id: string,
+  manga: Pick<MangaListing, "title" | "cover">,
+  h: BpCellHandlers,
+): void {
+  const anilistId = id.startsWith("anilist:") ? Number(id.slice("anilist:".length)) : 0;
+  const routed = splitRouted(id) ? id : routedId(activeMangaSourceId(), id);
   h.onCommit();
-  h.openManga(id);
-  exitBigPicture();
+  pushBigPicture({
+    kind: "manga-title",
+    listing: {
+      key: anilistId > 0 ? `a:${anilistId}` : `s:${routed}`,
+      id: anilistId,
+      title: manga.title,
+      altTitles: [],
+      cover: manga.cover,
+      genres: [],
+    },
+  });
 }
 
 function titleCell(m: Meta, width: string, h: BpCellHandlers): BpGroupCell {
@@ -47,7 +58,10 @@ function titleCell(m: Meta, width: string, h: BpCellHandlers): BpGroupCell {
       key: m.id,
       node: (
         <div className="shrink-0" style={{ width }}>
-          <BpResultCard meta={m} onSelect={() => void openMangaMeta(m, h)} />
+          <BpResultCard
+            meta={m}
+            onSelect={() => openManga(m.id, { title: m.name, cover: m.poster }, h)}
+          />
         </div>
       ),
     };
@@ -97,16 +111,7 @@ export function bpSearchCells(section: BpSearchSection, h: BpCellHandlers): BpGr
     case "manga":
       return section.manga.map((m) => ({
         key: `manga:${m.id}`,
-        node: (
-          <BpMangaCell
-            manga={m}
-            onOpen={() => {
-              h.onCommit();
-              h.openManga(m.id);
-              exitBigPicture();
-            }}
-          />
-        ),
+        node: <BpMangaCell manga={m} onOpen={() => openManga(m.id, m, h)} />,
       }));
 
     case "livetv":

@@ -1,6 +1,7 @@
 import { createHtml5Bridge } from "@/lib/player/html5";
 import { createMpvBridge, probeMpv, type MpvRect } from "@/lib/player/mpv";
 import { createExternalMpvBridge, type ExternalMpvOptions } from "@/lib/player/external-mpv";
+import { exoAvailable } from "@/lib/player/exo-video";
 import type { MpvDiskCache } from "@/lib/player/disk-cache";
 import type { PlayerBridge } from "@/lib/player/bridge";
 import type { MonitorInfo } from "@/lib/monitors";
@@ -18,7 +19,8 @@ export const SEEK_APPLY_DEBOUNCE_MS = 120;
 export const DURATION_MISMATCH_S = 4;
 export const ROOM_STALL_MS = 9000;
 export const SLOW_LOAD_MS = 50_000;
-export const STUCK_AUTORETRY_MS = 18_000;
+// A TV stick on Wi-Fi opens a big file much slower than a computer does.
+export const STUCK_AUTORETRY_MS = exoAvailable() ? 40_000 : 18_000;
 export const NEVER_STARTED_CEILING_MS = 45_000;
 export const BLACK_SCREEN_GRACE_MS = 6_000;
 export const MAX_AUTORETRY_ATTEMPTS = 5;
@@ -43,7 +45,8 @@ export function embedFlags(
   const linuxShowing = embedOn && isLinuxDesktop() && hasFrame;
   return {
     mpvEmbedWindowsActive,
-    stageBg: mpvEmbedWindowsActive || macShowing || linuxShowing ? "" : "bg-black",
+    stageBg:
+      mpvEmbedWindowsActive || macShowing || linuxShowing || exoAvailable() ? "" : "bg-black",
   };
 }
 

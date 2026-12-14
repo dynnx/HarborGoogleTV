@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { isAndroidTv } from "@/lib/platform";
 import { useSettings } from "@/lib/settings";
@@ -8,6 +8,7 @@ import { BpRowHeader, type BpRowLead } from "./bp-row-header";
 import { bpTrackGliding } from "./bp-track-glide";
 import { prefetchBpHeroArt, prefetchBpRowNeighbours } from "./bp-art-prefetch";
 import { onBpCardVisible } from "./bp-card-visible";
+import { sameBpRowProps } from "./bp-row-same";
 import { bpRingMoving } from "./bp-ring-motion";
 
 const CHUNK = 10;
@@ -78,7 +79,7 @@ function dedupe(existing: Meta[], incoming: Meta[]): Meta[] {
   return out;
 }
 
-export function BpRow({
+function BpRowBody({
   title,
   metas,
   shape = "poster",
@@ -255,3 +256,7 @@ export function BpRow({
     </section>
   );
 }
+
+// Every Up and Down tells the page which row holds the ring, and the page renders
+// again for it. Without this all twenty-odd rows did too, for the one that moved.
+export const BpRow = memo(BpRowBody, sameBpRowProps);

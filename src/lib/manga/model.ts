@@ -2,6 +2,8 @@ export type MangaSummary = {
   id: string;
   title: string;
   altTitle?: string;
+  /** Every other name a source gives, when it gives several. */
+  altTitles?: string[];
   cover?: string;
   year?: number;
   status?: string;

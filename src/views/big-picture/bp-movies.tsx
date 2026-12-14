@@ -5,7 +5,7 @@ import { SFX } from "@/lib/sfx";
 import { BpPageSkeleton } from "./bp-page-skeleton";
 import { BpSpotlight } from "./bp-spotlight";
 import { BpRow } from "./bp-row";
-import { BP_PAGE_TOP, BpRail, type BpRailEntry } from "./bp-rail";
+import { BP_PAGE_TOP, BpRail, type BpRailEntry, bpHeroMode } from "./bp-rail";
 import { useBpPagePhase } from "./bp-catalog-page";
 import { BpRowGrid, useBpRowGrid } from "./bp-row-grid";
 import { seedBpMeta, unpinBpMeta } from "./bp-focus-meta";
@@ -87,7 +87,11 @@ export function BpMovies({ onSelect }: { onSelect: (m: Meta) => void }) {
 
   return (
     <div ref={pageRef} className="relative flex h-full flex-col">
-      <div data-bp-page-hero className={`relative z-20 shrink-0 ${BP_PAGE_TOP}`}>
+      <div
+        data-bp-page-hero
+        data-bp-hero-mode={bpHeroMode(railShift)}
+        className={`relative z-20 shrink-0 ${BP_PAGE_TOP}`}
+      >
         <BpSpotlight phase={phase} />
       </div>
       <BpRail railRef={railRef} entries={entries} activeRow={activeRow} railShift={railShift} />

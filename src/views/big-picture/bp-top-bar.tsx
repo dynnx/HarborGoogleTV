@@ -5,9 +5,11 @@ import { LibraryIcon } from "@/components/icons/library-icon";
 import { MoviesIcon } from "@/components/icons/movies-icon";
 import { SettingsIcon } from "@/components/icons/settings-icon";
 import { TvIcon } from "@/components/icons/tv-icon";
+import { LayoutGrid } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useGamepads } from "@/lib/gamepad/store";
 import { useParental, type HiddenTabs, type LockableTab } from "@/lib/parental";
+import { useActiveKid } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
 import {
   getSportsConsentServerSnapshot,
@@ -83,6 +85,12 @@ const TABS: BpTab[] = [
     parentalKey: "anime",
     navId: "anime",
   },
+  {
+    kind: "manga",
+    label: "Manga",
+    icon: () => <NavGlyph name="manga" className="h-[26px] w-[26px] p-[2px]" />,
+    navId: "manga",
+  },
   // Deliberately not gated on hasLive. A TV-only viewer has never seen the
   // desktop app, so hiding the tab until a playlist exists hid the only route to
   // adding one. Live TV owns its own setup screen when there is nothing yet.
@@ -121,6 +129,12 @@ const TABS: BpTab[] = [
     navId: "collections",
   },
   {
+    kind: "more",
+    label: "More",
+    icon: () => <LayoutGrid size={22} strokeWidth={2} />,
+    alwaysShown: true,
+  },
+  {
     kind: "settings",
     label: "Settings",
     icon: (a) => <SettingsIcon active={a} />,
@@ -130,6 +144,7 @@ const TABS: BpTab[] = [
 
 export type BpTabGate = {
   animeHidden: boolean;
+  kid: boolean;
   sportsDeclined: boolean;
   locked: boolean;
   hiddenTabs: HiddenTabs;
@@ -142,6 +157,7 @@ export type BpTabGate = {
 export function useBpTabGate(): BpTabGate {
   const { settings } = useSettings();
   const { locked, hiddenTabs } = useParental();
+  const kid = useActiveKid() !== null;
   const animeHidden = Boolean(settings.hideContent.anime);
   const navHidden = settings.navCustomization.hidden;
   const navOrder = settings.navCustomization.order;
@@ -152,8 +168,8 @@ export function useBpTabGate(): BpTabGate {
   );
   const sportsDeclined = consent.status === "declined";
   return useMemo(
-    () => ({ animeHidden, sportsDeclined, locked, hiddenTabs, navHidden, navOrder }),
-    [animeHidden, sportsDeclined, locked, hiddenTabs, navHidden, navOrder],
+    () => ({ animeHidden, kid, sportsDeclined, locked, hiddenTabs, navHidden, navOrder }),
+    [animeHidden, kid, sportsDeclined, locked, hiddenTabs, navHidden, navOrder],
   );
 }
 
@@ -166,7 +182,19 @@ function orderRank(tab: BpTab, order: readonly string[], fallback: number): numb
   return tab.kind === "search" ? at - 0.5 : at;
 }
 
+// A kid profile has one room, the same as on the Apple TV: every other tab shows
+// titles nobody has rated. Its Home is the Kids room.
+const KID_TABS: BpTab[] = [
+  {
+    kind: "home",
+    label: "Kids",
+    icon: (a) => <HomeIcon active={a} />,
+    alwaysShown: true,
+  },
+];
+
 function visibleTabs(gate: BpTabGate): BpTab[] {
+  if (gate.kid) return KID_TABS;
   const shown = TABS.filter((tab) => {
     if (tab.hiddenByAnime && gate.animeHidden) return false;
     if (tab.kind === "sports" && gate.sportsDeclined) return false;

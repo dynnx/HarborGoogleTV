@@ -36,6 +36,7 @@ import { useAnimeAltTitles } from "@/views/play-picker/use-anime-alt-titles";
 import { useImdbId } from "@/views/play-picker/use-imdb-id";
 import { usePipelineResult } from "@/views/play-picker/use-pipeline-result";
 import { useStreamIds } from "@/views/play-picker/use-stream-ids";
+import { playableFirst } from "@/lib/player/exo-video";
 import { useBpStreamFilters, type BpStreamFilters } from "./bp-stream-filters";
 
 const ANIME_ID_RE = /^(kitsu|mal|anilist|anidb):/;
@@ -309,6 +310,7 @@ export function useBpStreams(params: { meta: Meta; episode?: PlayEpisode }): BpS
 
   return {
     ...filters,
+    streams: useMemo(() => playableFirst(filters.streams), [filters.streams]),
     loading: loading && filters.total === 0,
     done: pipelineDone,
     error: resolveError,

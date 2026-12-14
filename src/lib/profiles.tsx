@@ -149,6 +149,7 @@ const PROFILE_KEY_PREFIXES = [
   "harbor.installed-addons.",
   "harbor.addons.disabled.",
   "harbor.stremio.freshwatched.v1.",
+  "harbor.tvlink.removals.v1.",
 ];
 
 function purgeProfileStorage(id: string): void {

@@ -12,6 +12,7 @@ import { useBpT } from "./bp-i18n";
 import { pushBpBack } from "./bp-back";
 import { setBpFocus } from "./use-bp-focus";
 import { BpConnect } from "./bp-connect";
+import { BpDebrid, bpDebridConnected } from "./bp-debrid";
 import { BpLiveSetup } from "./bp-live-setup";
 import { useBpOnboardFacts } from "./onboarding/use-bp-onboard-facts";
 import {
@@ -62,6 +63,7 @@ export function BpSettings() {
     getSportsConsentServerSnapshot,
   );
   const connected = bpConnectedNames(facts);
+  const debrids = bpDebridConnected(settings);
   const categories = bpSettingsCategories(settings, t, overscan, connected);
   const cat: BpCatId = categories[active]?.id ?? "picture";
   const controls = bpSettingsControls(cat, settings, t, overscan, consent.status !== "declined");
@@ -123,6 +125,8 @@ export function BpSettings() {
       <div data-bp-scroll-y className={SUB_PAGE}>
         {pane === "connect" ? (
           <BpConnect onBack={() => setPane("root")} />
+        ) : pane === "debrid" ? (
+          <BpDebrid onBack={() => setPane("root")} />
         ) : (
           <BpLiveSetup onDone={() => setPane("root")} onBack={() => setPane("root")} />
         )}
@@ -197,9 +201,13 @@ export function BpSettings() {
                         ? connected.length > 0
                           ? t("Connected: {list}", { list: connected.join(", ") })
                           : control.detail
-                        : playlists.length > 0
-                          ? t("{count} added", { count: playlists.length })
-                          : control.detail
+                        : control.pane === "debrid"
+                          ? debrids.length > 0
+                            ? t("Connected: {list}", { list: debrids.join(", ") })
+                            : control.detail
+                          : playlists.length > 0
+                            ? t("{count} added", { count: playlists.length })
+                            : control.detail
                     }
                     autofocus={i === 0}
                     onPress={() => setPane(control.pane)}

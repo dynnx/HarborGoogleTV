@@ -46,6 +46,8 @@ export type RemotePlaybackBinding = {
   onNextEpisode?: () => void;
   hasPrevEpisode?: boolean;
   hasNextEpisode?: boolean;
+  /** Set while watching together: play, pause and seek go through the room. */
+  room?: { playPause: () => void; seekTo: (sec: number) => void } | null;
   /** Show the in-player volume HUD (same as wheel / hotkeys). */
   onVolumeFeedback?: (volume: number, muted: boolean) => void;
 };
@@ -153,6 +155,11 @@ function rememberStickyFromBinding(b: RemotePlaybackBinding) {
     hasNextEpisode: !!b.onNextEpisode && !!b.hasNextEpisode,
     ...subtitleFlags(b),
   };
+}
+
+/** The player as it stands, for remotes that speak another protocol (lib/tv-link). */
+export function readRemotePlayback(): RemotePlaybackBinding | null {
+  return binding;
 }
 
 export function subscribeRemoteSession(cb: Listener): () => void {
@@ -539,7 +546,9 @@ export async function dispatchRemoteCommand(command: RemoteCommand): Promise<voi
     case "play": {
       if (!b) return;
       if (b.castDevice) await b.playCast();
-      else await b.bridge?.play().catch(() => {});
+      else if (b.room) {
+        if (b.snap.status !== "playing") b.room.playPause();
+      } else await b.bridge?.play().catch(() => {});
       notify();
       return;
     }
@@ -549,6 +558,8 @@ export async function dispatchRemoteCommand(command: RemoteCommand): Promise<voi
       if (b.castDevice) {
         if (playing) await b.pauseCast();
         else await b.playCast();
+      } else if (b.room) {
+        b.room.playPause();
       } else if (playing) {
         b.bridge?.pause();
       } else {
@@ -570,13 +581,16 @@ export async function dispatchRemoteCommand(command: RemoteCommand): Promise<voi
     case "pause": {
       if (!b) return;
       if (b.castDevice) await b.pauseCast();
-      else b.bridge?.pause();
+      else if (b.room) {
+        if (b.snap.status === "playing") b.room.playPause();
+      } else b.bridge?.pause();
       notify();
       return;
     }
     case "seek": {
       if (!b) return;
       if (b.castDevice) await b.seekCast(Math.max(0, command.positionSec));
+      else if (b.room) b.room.seekTo(Math.max(0, command.positionSec));
       else b.bridge?.seek(Math.max(0, command.positionSec));
       notify();
       return;

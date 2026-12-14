@@ -93,24 +93,6 @@ export const BP_TOKENS = `
      way a card clears it is for the layout above to reserve it. */
   --bp-hint-h: calc(clamp(52px, 6.4vh, 74px) + var(--bp-safe-y, 0px));
 
-  /* How much of its hero box Home hands back. Zero everywhere by default, so the
-     whole hero clamp still lives once in bp-spotlight and this is a subtraction
-     rather than a second height competing with it.
-     Home is the only surface whose hero never collapses: shows and movies pass
-     expanded={activeRow === 0} and drop to 140px the moment you leave row 0, so
-     Home alone spends page-top plus a full 268px hero above the rail forever.
-     The row header that replaced the lead tile then added its own block on top of
-     that, and at 1140x641 the focused poster's ring finished at 614.5 on a panel
-     whose last 52px belong to --bp-hint-h: 25.5px inside the bar.
-     The ceiling on this number is 22px, not taste. The hero copy is bottom
-     anchored under justify-end, so the slack being spent is dead band at the TOP
-     of the box, and a hero whose facts line wraps to two rows overflows upward
-     into it. At 22 that worst case still clears the nav by 0.8px; at 26 it
-     renders 3px behind it.
-     NEEDS AN EYE at 1140x641. This is an apparent size across a room, so push it
-     live and go bigger or smaller rather than deriving it again. */
-  --bp-hero-give: 0px;
-
   /* A television lays out on 1080x607, and at that height 500 of Big Picture's
      677 clamps resolve to their px floor rather than their vh term. The floor
      scale IS the ten-foot design. It holds together because the floors sit at
@@ -164,14 +146,132 @@ export const BP_TOKENS = `
   );
 }
 
-/* Television only, and Home only. A desktop Big Picture window at 1080 finishes
-   the same focused poster 77px above the hint bar, so it has nothing to hand
-   back, and shows and movies sit 24px higher at the top than Home does: giving
-   them the same 22px would put their hero logo behind the nav. Scoped to the one
-   element that carries the problem, and inherited from there by the hero. */
-[data-bp-root][data-bp-tv] [data-bp-home-hero],
-[data-bp-root][data-bp-tv] [data-bp-page-hero] {
-  --bp-hero-give: 56px;
+/* Television only. The panel is 641px tall and a poster row needs 290 of them, so
+   a hero that keeps its full height leaves half a poster showing with the hint bar
+   on top of it. The hero takes what is left over a whole row instead, and once the
+   first row is behind you it is a title line, so the row with the ring is complete
+   and the next one shows under it, the way Harbor's Apple TV home scrolls.
+   Both heights are measured against the row, not the window: raise one and the
+   posters go back under the hints. */
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-box] {
+  height: 186px;
+  transition: height 240ms var(--bp-ease);
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-box] {
+  height: 78px;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-copy],
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-band-copy] {
+  padding-bottom: 16px;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-logo] {
+  max-height: 68px;
+  max-width: 300px;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-title] {
+  font-size: 32px;
+  -webkit-line-clamp: 1;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-mark] {
+  display: none;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-meta],
+[data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-desc] {
+  margin-top: 8px;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-logo] {
+  max-height: 32px;
+  max-width: 220px;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-title] {
+  font-size: 24px;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-desc],
+[data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-awards],
+[data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-band-copy] > :not([data-bp-band-title]) {
+  display: none;
+}
+[data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-band-title] > * {
+  font-size: 28px;
+  max-height: 40px;
+}
+/* A stick whose WebView keeps its own 960 by 540 has 100px less to share out. */
+@media (max-height: 580px) {
+  [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-box] {
+    height: 116px;
+  }
+  [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-desc],
+  [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-awards] {
+    display: none;
+  }
+}
+
+/* Google TV's canvas (index-tv.html), matched to Harbor's Apple TV app: its side
+   margin, gaps and heading size as shares of the screen, and a first page that is
+   mostly the picture, since the smaller posters leave the room for one. */
+@media (min-width: 1200px) {
+  [data-bp-root][data-bp-tv] {
+    --bp-gutter: max(5.42vw, calc(var(--bp-safe-x) + 12px));
+    --bp-track-gap: 1.88vw;
+    --bp-row-title: 21px;
+  }
+  [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-box] {
+    height: 272px;
+  }
+  [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-logo] {
+    max-height: 110px;
+    max-width: 340px;
+  }
+  [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-title] {
+    font-size: 46px;
+  }
+  [data-bp-root][data-bp-tv] [data-bp-anime-hero="top"] {
+    height: calc(var(--bp-page-top) + 272px);
+  }
+  [data-bp-root][data-bp-tv] [data-bp-anime-hero="top"] [data-bp-anime-logo] {
+    max-height: 100px;
+  }
+}
+
+[data-bp-root][data-bp-tv] [data-bp-hints] {
+  transition: opacity 160ms var(--bp-ease);
+}
+[data-bp-root][data-bp-tv][data-bp-scrolled] [data-bp-hint-bar]:not([class*="z-[65]"]) [data-bp-hints] {
+  opacity: 0;
+}
+
+/* Anime's hero runs under the nav and owns the page's buttons. With the ring on
+   it, it is full height; from the rows it follows the rule above, and the buttons
+   stay for as long as Up from the first row can reach them. */
+[data-bp-root][data-bp-tv] [data-bp-anime-hero="top"] {
+  height: calc(var(--bp-page-top) + 186px);
+}
+[data-bp-root][data-bp-tv] [data-bp-anime-hero="slim"] {
+  height: calc(var(--bp-page-top) + 78px);
+}
+[data-bp-root][data-bp-tv] [data-bp-anime-hero]:not([data-bp-anime-hero="full"]) [data-bp-hero-copy] {
+  padding-bottom: 16px;
+}
+[data-bp-root][data-bp-tv] [data-bp-anime-hero]:not([data-bp-anime-hero="full"]) [data-bp-hero-mark],
+[data-bp-root][data-bp-tv] [data-bp-anime-hero]:not([data-bp-anime-hero="full"]) [data-bp-hero-desc-anime],
+[data-bp-root][data-bp-tv] [data-bp-anime-hero]:not([data-bp-anime-hero="full"]) [data-bp-hero-extra],
+[data-bp-root][data-bp-tv] [data-bp-anime-hero="slim"] [data-bp-hero-actions] {
+  display: none;
+}
+[data-bp-root][data-bp-tv] [data-bp-anime-hero="top"] [data-bp-anime-logo] {
+  max-height: 60px;
+}
+[data-bp-root][data-bp-tv] [data-bp-anime-hero="slim"] [data-bp-anime-logo] {
+  max-height: 32px;
+}
+[data-bp-root][data-bp-tv] [data-bp-anime-hero]:not([data-bp-anime-hero="full"]) [data-bp-hero-title] {
+  font-size: 26px;
+  -webkit-line-clamp: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-box] {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
@@ -213,10 +313,9 @@ export const BP_TOKENS = `
   /* Hero. Movies, shows and the anime hero keep the base fill. The anime hero in
      particular packs a logo, a facts line, two action buttons and the
      availability line, which measured about 383px and overflows UPWARD past a
-     shorter box under justify-end, putting its logo behind the nav. Copy is
-     bottom anchored, so --bp-hero-give is a no-op off the television either way. */
+     shorter box under justify-end, putting its logo behind the nav. */
   [data-bp-root]:not([data-bp-tv]) [data-bp-hero-box] {
-    height: calc(clamp(300px, 42vh, 430px) - var(--bp-hero-give, 0px));
+    height: clamp(300px, 42vh, 430px);
   }
 
   /* Home alone caps the hero short. Home is the one surface whose hero never
@@ -225,7 +324,7 @@ export const BP_TOKENS = `
      overview, which fits the shorter box with room to spare. Do NOT widen this to
      the bare [data-bp-hero-box] rule above or the taller anime hero clips. */
   [data-bp-root]:not([data-bp-tv]) [data-bp-home-hero] [data-bp-hero-box] {
-    height: calc(clamp(260px, 34vh, 380px) - var(--bp-hero-give, 0px));
+    height: clamp(260px, 34vh, 380px);
   }
   [data-bp-root]:not([data-bp-tv]) [data-bp-tab-icon] > * {
     height: calc(26px * var(--bp-up));
@@ -689,6 +788,10 @@ export const BP_TOKENS = `
 @keyframes bp-fade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes bp-fade-out {
+  to { opacity: 0; }
 }
 
 @keyframes bp-enter {

@@ -1481,6 +1481,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     hasPrevEpisode: hasPrevEpisodeNow,
     hasNextEpisode: hasNextEpisodeNow,
     onVolumeFeedback: showVolumeFeedback,
+    room: inRoom ? { playPause: playPauseToggle, seekTo } : null,
   });
 
   const {

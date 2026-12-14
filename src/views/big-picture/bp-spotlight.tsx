@@ -20,7 +20,7 @@ export function bpFacts(meta: Meta, detail: TmdbDetail | null): string[] {
 
 const EMPTY_META: Meta = { id: "", type: "movie", name: "" };
 
-const HERO_H = "h-[calc(clamp(374px,58.3vh,560px)_-_var(--bp-hero-give,0px))]";
+const HERO_H = "h-[clamp(374px,58.3vh,560px)]";
 
 const COPY_W = "max-w-[min(40vw,470px)]";
 
@@ -90,6 +90,7 @@ export function BpSpotlight(_props: { phase?: BpPagePhase }) {
     >
       <div
         data-bp-xfade
+        data-bp-hero-copy
         className={`relative flex h-full flex-col justify-end gap-0 px-[var(--bp-gutter)] pb-[clamp(27px,3.6vh,58px)] ${
           on ? BP_COPY_IN : BP_COPY_OUT
         }`}
@@ -153,7 +154,10 @@ export function BpSpotlight(_props: { phase?: BpPagePhase }) {
           ))}
         </div>
 
-        <div className="pointer-events-none absolute inset-0 translate-y-[clamp(26px,4vh,58px)]">
+        <div
+          data-bp-hero-awards
+          className="pointer-events-none absolute inset-0 translate-y-[clamp(26px,4vh,58px)]"
+        >
           <MetaAwardsCorner meta={shown.meta} imdbId={imdbId} />
         </div>
 

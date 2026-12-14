@@ -153,7 +153,7 @@ export function BpHintBar({
         className="absolute inset-x-0 bottom-0 h-[180%]"
         style={{ background: "var(--bp-scrim-up)" }}
       />
-      <div className="relative flex items-center gap-[clamp(14px,1.6vw,30px)]">
+      <div data-bp-hints className="relative flex items-center gap-[clamp(14px,1.6vw,30px)]">
         {hints.map((h) => (
           <span key={h.action} className="flex items-center gap-2.5">
             {h.art ? (
