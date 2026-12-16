@@ -29,16 +29,23 @@ function base64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
 }
 
 // Some manga image hosts deny cross-site embeds unless the original site is
-// provided as the Referer. These exact hosts must use native HTTP rather than
+// provided as the Referer, or refuse a WebView altogether. These exact hosts must use native HTTP rather than
 // WebView <img>, which sends Harbor\'s origin instead.
-function sourceImageReferer(url: string): string | undefined {
+function sourceImageHeaders(url: string): Record<string, string> | undefined {
   try {
     const target = new URL(url);
     if (
       target.protocol === "https:" &&
       target.hostname.toLowerCase() === "cdn.readdetectiveconan.com"
     ) {
-      return "https://mangapill.com/";
+      return { Referer: "https://mangapill.com/" };
+    }
+    // MangaDex turns browsers' requests away and asks an app to send its own name.
+    if (
+      target.protocol === "https:" &&
+      /^(uploads\.)?mangadex\.org$/.test(target.hostname.toLowerCase())
+    ) {
+      return { "User-Agent": "Harbor" };
     }
   } catch {}
   return undefined;
@@ -53,7 +60,7 @@ export function needsImageProxy(url: string): boolean {
   // An <img> tag cannot send an Authorization header, so any server behind
   // basic auth must be fetched through Rust regardless of scheme.
   if (suwayomiAuthFor(url)) return true;
-  if (sourceImageReferer(url)) return true;
+  if (sourceImageHeaders(url)) return true;
   if (!url.startsWith("http://")) return false;
   try {
     const host = new URL(url).hostname.toLowerCase();
@@ -158,7 +165,7 @@ function proxyImage(
     let responseStatus: number | undefined;
     try {
       const auth = suwayomiAuthFor(url);
-      const siteReferer = sourceImageReferer(url);
+      const siteHeaders = sourceImageHeaders(url);
       const diskKey = `${POSTER_PREFIX}${thumbWidthPx ?? 0}\n${url}`;
       const persist = persistent && !auth;
       if (persist) {
@@ -194,9 +201,9 @@ function proxyImage(
             timeoutMs: 30000,
             headers: auth
               ? { authorization: auth }
-              : siteReferer || acceptImage
+              : siteHeaders || acceptImage
                 ? {
-                    ...(siteReferer ? { Referer: siteReferer } : {}),
+                    ...siteHeaders,
                     ...(acceptImage ? { Accept: "image/*" } : {}),
                   }
                 : undefined,

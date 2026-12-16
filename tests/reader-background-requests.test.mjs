@@ -60,6 +60,7 @@ test("manga detail recommendations use the title source and retain routed result
     },
   };
   const { searchMangaForTitleSource } = load("src/lib/manga/api.ts", {
+    "./catalogue-title": { isCatalogueId: () => false },
     "./portable-title": { isPortableMangaId: () => false },
     "@/lib/storage-recovery": {},
     "./sources": {
@@ -120,20 +121,21 @@ test("manga browse loading does not run behind details or another page", async (
     settings: { mangaEnabled: true },
     isBrowse: false,
     topKind: "manga",
-    setFeatured: () => {},
-    popularManga: async () => {
+    setTrending: () => {},
+    TRENDING: {},
+    browseManga: async () => {
       requests++;
-      return [];
+      return { items: [] };
     },
   };
-  effectFor("src/views/manga.tsx", "popularManga(0)", globals)();
-  effectFor("src/views/manga.tsx", "popularManga(0)", {
+  effectFor("src/views/manga.tsx", "browseManga(TRENDING)", globals)();
+  effectFor("src/views/manga.tsx", "browseManga(TRENDING)", {
     ...globals,
     isBrowse: true,
     topKind: "ebook",
   })();
   assert.equal(requests, 0);
-  effectFor("src/views/manga.tsx", "popularManga(0)", { ...globals, isBrowse: true })();
+  effectFor("src/views/manga.tsx", "browseManga(TRENDING)", { ...globals, isBrowse: true })();
   await Promise.resolve();
   assert.equal(requests, 1);
 });

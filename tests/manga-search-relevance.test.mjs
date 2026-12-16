@@ -40,6 +40,7 @@ test("exact and alternate titles rank ahead of sequels, stable within ties", () 
 function apiHarness(providers) {
   const zero = () => 0;
   return load("src/lib/manga/api.ts", {
+    "./catalogue-title": { isCatalogueId: () => false },
     "./portable-title": {},
     "@/lib/storage-recovery": {},
     "./sources": {
@@ -231,6 +232,7 @@ function detailHarness(providers, storage = { length: 0, key: () => null, getIte
   return load(
     "src/lib/manga/api.ts",
     {
+      "./catalogue-title": { isCatalogueId: () => false },
       "./portable-title": { isPortableMangaId: () => false },
       "@/lib/storage-recovery": {},
       "./sources": {

@@ -13,6 +13,7 @@ import {
   subscribeMangayomiSources,
 } from "@/lib/manga/sources/mangayomi/store";
 import { CARD, INPUT } from "./shared";
+import { ExtensionLink } from "./extension-link";
 import { RepoCard } from "./extensions/repo-card";
 import { useT } from "@/lib/i18n";
 
@@ -103,6 +104,7 @@ export function ExtensionsSection() {
     <div className="flex flex-col gap-3">
       <SectionLabel>{t("Extensions")}</SectionLabel>
       <Explainer />
+      <ExtensionLink />
 
       <div className={`flex flex-col gap-2.5 px-5 py-4 ${CARD}`}>
         <div className="flex items-center gap-2 text-ink-muted">

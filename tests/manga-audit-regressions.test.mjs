@@ -156,6 +156,7 @@ test("offline validation rejects corrupt bytes and a valid but modified page", a
       "@/lib/manga/api": {},
       "@/lib/manga/sources/suwayomi/auth-registry": {},
       "./manga/plugins/adapter": {},
+      "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/upscale/download-policy": {
         getDownloadUpscalePolicy: () => ({ enabled: false, quality: "fast", autoDownload: true }),
       },
@@ -230,6 +231,7 @@ test("repair keeps healthy matching pages and refetches both corrupt and revised
       },
       "@/lib/manga/sources/suwayomi/auth-registry": {},
       "./manga/plugins/adapter": { pageHeadersFor: () => ({}) },
+      "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/upscale/download-policy": {
         getDownloadUpscalePolicy: () => ({ enabled: false, quality: "fast", autoDownload: true }),
       },
@@ -348,6 +350,7 @@ test("completed chapter queues optional offline pre-upscale without delaying or 
       "@/lib/manga/api": { chapterPages: async () => ["https://fixture.invalid/page.png"] },
       "@/lib/manga/sources/suwayomi/auth-registry": {},
       "./manga/plugins/adapter": { pageHeadersFor: () => ({}) },
+      "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/download-integrity": d,
       "./manga/upscale/download-policy": { getDownloadUpscalePolicy: () => policy },
       "./manga/upscale/queue": {

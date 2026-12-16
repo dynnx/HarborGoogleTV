@@ -21,6 +21,34 @@ const uiFallback: Record<string, string> = {
   "Subling's line keys come first": "Subling's line keys come first",
   "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.":
     "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
+  "Mahou Shoujo": "Mahou Shoujo",
+  Manhwa: "Manhwa",
+  Manhua: "Manhua",
+  "Best rated": "Best rated",
+  "Most loved": "Most loved",
+  "Manga (Japan)": "Manga (Japan)",
+  "Manhwa (Korea)": "Manhwa (Korea)",
+  "Manhua (China)": "Manhua (China)",
+  "On hiatus": "On hiatus",
+  "Browse one source": "Browse one source",
+  "Every copy of each chapter": "Every copy of each chapter",
+  "Free and run by volunteers. Chapters come from the groups that translate them.":
+    "Free and run by volunteers. Chapters come from the groups that translate them.",
+  "The largest catalogue, in several languages.": "The largest catalogue, in several languages.",
+  "Quick, with new chapters in English.": "Quick, with new chapters in English.",
+  "That extension isn't available right now.": "That extension isn't available right now.",
+  "Couldn't reach that link. Check your connection.":
+    "Couldn't reach that link. Check your connection.",
+  "That isn't a web address.": "That isn't a web address.",
+  "This extension needs settings of its own, which Harbor can't enter yet.":
+    "This extension needs settings of its own, which Harbor can't enter yet.",
+  "There are no extensions at that link.": "There are no extensions at that link.",
+  "There are no manga extensions at that link.": "There are no manga extensions at that link.",
+  "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.":
+    "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.",
+  Extension: "Extension",
+  "Works with manga extensions made for Seanime. Harbor runs them apart from your files.":
+    "Works with manga extensions made for Seanime. Harbor runs them apart from your files.",
   "music.lyrics.providers": "Lyrics providers",
   "music.lyrics.primary": "Primary lyrics provider",
   "music.lyrics.primaryHelp": "Used first for synchronized and plain lyrics.",

@@ -64,6 +64,22 @@ export const MANGA_SORTS = [
   { id: "START_DATE_DESC", label: "Newest" },
 ];
 
+export const MANGA_COUNTRIES = [
+  { id: "", label: "Any" },
+  { id: "JP", label: "Manga (Japan)" },
+  { id: "KR", label: "Manhwa (Korea)" },
+  { id: "CN", label: "Manhua (China)" },
+];
+
+export const MANGA_STATUSES = [
+  { id: "", label: "Any" },
+  { id: "RELEASING", label: "Ongoing" },
+  { id: "FINISHED", label: "Finished" },
+  { id: "HIATUS", label: "On hiatus" },
+];
+
+export const MANGA_SCORES = [0, 60, 70, 80];
+
 const base: MangaFilter = { sort: "POPULARITY_DESC", genres: [], minScore: 0 };
 
 export const MANGA_SHELVES: Array<{ id: string; label: string; filter: MangaFilter }> = [

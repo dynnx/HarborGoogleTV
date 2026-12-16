@@ -20,6 +20,7 @@ import {
   upscaleBestPage,
 } from "@/lib/manga/upscale/best";
 import { MANGA_PAGE_CACHED_EVENT } from "@/lib/manga/upscale/events";
+import { reportMangaDexPage } from "@/lib/manga/sources/mangadex";
 import { fetchImageObjectUrl, IMAGE_FALLBACK_HEADERS, rememberPageAspect } from "./reader-utils";
 import { TallStripEnhancement } from "./tall-strip-enhancement";
 import { needsSegmentedUpscale } from "@/lib/manga/upscale/strip-segments";
@@ -386,6 +387,7 @@ export function PageImage({
   const loaded = status === "loaded";
 
   const handleLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    if (src === url) reportMangaDexPage(url, true);
     setStatus("loaded");
     setImageError(null);
     const img = event.currentTarget;
@@ -837,6 +839,7 @@ export function PageImage({
           referrerPolicy="no-referrer"
           onLoad={handleLoad}
           onError={() => {
+            if (src === url) reportMangaDexPage(url, false);
             if (activeCrop) {
               setCropState(null);
               return;

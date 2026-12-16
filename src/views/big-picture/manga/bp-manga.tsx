@@ -3,16 +3,19 @@ import { createPortal } from "react-dom";
 import { Library, Puzzle, Search, Shuffle, SlidersHorizontal } from "lucide-react";
 import { pushBigPicture } from "@/lib/big-picture";
 import {
-  browseManga,
   filterCount,
   listingKeys,
+  MANGA_COUNTRIES,
   MANGA_GENRES,
+  MANGA_SCORES,
   MANGA_SHELVES,
   MANGA_SORTS,
+  MANGA_STATUSES,
   type MangaFilter,
   type MangaListing,
 } from "@/lib/manga/directory";
 import { continueReading, linkedListing } from "@/lib/manga/reading-links";
+import { surpriseManga } from "@/lib/manga/use-manga-catalogue";
 import { RECOMMENDED_EXTENSIONS } from "@/lib/manga/seanime/recommended";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { CONTINUE_READING_LIMIT, useMangaProgressList } from "@/lib/manga-progress";
@@ -78,20 +81,6 @@ function BpMangaHeader() {
   );
 }
 
-const COUNTRIES = [
-  { id: "", label: "Any" },
-  { id: "JP", label: "Manga (Japan)" },
-  { id: "KR", label: "Manhwa (Korea)" },
-  { id: "CN", label: "Manhua (China)" },
-];
-const STATUSES = [
-  { id: "", label: "Any" },
-  { id: "RELEASING", label: "Ongoing" },
-  { id: "FINISHED", label: "Finished" },
-  { id: "HIATUS", label: "On hiatus" },
-];
-const SCORES = [0, 60, 70, 80];
-
 function BpMangaFilters({
   filter,
   onChange,
@@ -129,21 +118,21 @@ function BpMangaFilters({
     {
       key: "country",
       heading: t("From"),
-      options: say(COUNTRIES),
+      options: say(MANGA_COUNTRIES),
       active: filter.country ?? "",
       onPick: (id) => onChange({ ...filter, country: id || undefined }),
     },
     {
       key: "status",
       heading: t("Status"),
-      options: say(STATUSES),
+      options: say(MANGA_STATUSES),
       active: filter.status ?? "",
       onPick: (id) => onChange({ ...filter, status: id || undefined }),
     },
     {
       key: "score",
       heading: t("Rating"),
-      options: SCORES.map((n) => ({ id: String(n), label: n ? `${n / 10}+` : t("Any") })),
+      options: MANGA_SCORES.map((n) => ({ id: String(n), label: n ? `${n / 10}+` : t("Any") })),
       active: String(filter.minScore),
       onPick: (id) => onChange({ ...filter, minScore: Number(id) }),
     },
@@ -236,12 +225,7 @@ export function BpManga() {
     if (surprising) return;
     setSurprising(true);
     try {
-      const page = await browseManga(browse.filter, 1 + Math.floor(Math.random() * 8));
-      const pool = page.items.length > 0 ? page.items : browse.items;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      if (pick) open(pick);
-    } catch {
-      const pick = browse.items[Math.floor(Math.random() * browse.items.length)];
+      const pick = await surpriseManga(browse.filter, browse.items);
       if (pick) open(pick);
     } finally {
       setSurprising(false);

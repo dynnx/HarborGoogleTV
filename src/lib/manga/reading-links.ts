@@ -37,6 +37,18 @@ export function linkedListing(mangaId: string): MangaListing | null {
   return read()[mangaId] ?? null;
 }
 
+export function linkedListings(): Readonly<Record<string, MangaListing>> {
+  return read();
+}
+
+/** The ids sources know a series by, newest first. */
+export function linkedIds(listingKey: string): string[] {
+  return Object.entries(read())
+    .filter(([, listing]) => listing.key === listingKey)
+    .map(([id]) => id)
+    .reverse();
+}
+
 /** The reader's places in one series, newest first, from every source it was read in. */
 export function placesFor(
   listing: MangaListing,

@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { isSuwayomiServerUrl } from "@/lib/manga/sources/suwayomi/auth-registry";
+import { reportMangaDexPage } from "@/lib/manga/sources/mangadex";
 import { readImageResponse } from "@/lib/context-image-policy";
 import {
   createChapterImageCache,
@@ -67,10 +68,12 @@ const cache = createChapterImageCache(
         },
       });
     } catch (error) {
+      reportMangaDexPage(url, false);
       const timedOut =
         Date.now() - started >= timeoutMs - 250 || /timed?\s*out|timeout/i.test(String(error));
       throw new ReaderImageError(timedOut ? "timeout" : "network");
     }
+    reportMangaDexPage(url, response.ok, Math.floor((response.body.length * 3) / 4));
     if (!response.ok) {
       // Suwayomi often returns an upstream socket timeout as HTTP 500.
       // Classify only known messages; never surface arbitrary server text.

@@ -142,3 +142,16 @@ test("unrelated image hosts do not receive Mangapill's Referer", async () => {
     "https://cdn.readdetectiveconan.com.other.example/cover.jpg",
   );
 });
+
+test("MangaDex covers are asked for natively, under the app's own name", async () => {
+  await withCoverProxy(
+    ["image"],
+    ({ calls }) => {
+      assert.equal(calls.length, 1);
+      assert.equal(calls[0].headers["User-Agent"], "Harbor");
+    },
+    undefined,
+    "https://uploads.mangadex.org/covers/a/b.jpg.512.jpg",
+    false,
+  );
+});
