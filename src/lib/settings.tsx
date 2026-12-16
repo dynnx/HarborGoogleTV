@@ -9,6 +9,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useLocalDay } from "@/hooks/use-local-day";
+import { FESTIVE_COLORS, isFestiveSeason } from "@/lib/festive";
 import { applyTheme, isKnownPreset, nextColorTheme } from "@/lib/theme";
 import { applyAppIcon } from "@/lib/app-icon";
 import { getCustomThemes, subscribeCustomThemes } from "@/lib/custom-themes";
@@ -333,9 +335,11 @@ export function SettingsProvider({
     return () => window.clearTimeout(t);
   }, [settings.tmdbImageLangs]);
 
+  const today = useLocalDay(settings.festivePalette);
+  const festiveColors = settings.festivePalette && isFestiveSeason(today);
   useEffect(() => {
-    applyTheme(settings.theme);
-  }, [settings.theme]);
+    applyTheme(settings.theme, festiveColors ? FESTIVE_COLORS : undefined);
+  }, [settings.theme, festiveColors]);
 
   useEffect(() => {
     document.documentElement.style.setProperty("--poster-radius", `${settings.posterRadius}px`);

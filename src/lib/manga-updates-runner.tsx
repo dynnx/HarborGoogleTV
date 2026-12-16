@@ -15,6 +15,7 @@ import { ensureMangaSources, hasAnyMangaSource } from "@/lib/manga/sources";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { listMangaProgress, listReadMangaChapters } from "@/lib/manga-progress";
 import { isOffline } from "@/lib/offline-mode";
+import { useTabLocked } from "@/lib/parental";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
 
@@ -31,7 +32,8 @@ export function MangaUpdatesRunner() {
   const { settings } = useSettings();
   const { activeId, activeProfile } = useProfiles();
   const { items } = useMangaFavorites();
-  const on = settings.mangaEnabled && !activeProfile?.kid;
+  const mangaLocked = useTabLocked("manga");
+  const on = settings.mangaEnabled && !activeProfile?.kid && !mangaLocked;
   const pid = activeId ?? "default";
   const latest = useRef({ t, items, notify: settings.mangaChapterAlerts });
   latest.current = { t, items, notify: settings.mangaChapterAlerts };

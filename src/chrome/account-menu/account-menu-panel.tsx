@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { useParental } from "@/lib/parental";
 import { useSettings } from "@/lib/settings";
 import { getSecondaryPrivileges } from "@/lib/profiles/privileges";
 import { ProfileAvatar, SubtitleText } from "./account-menu-parts";
@@ -51,6 +52,7 @@ export function AccountMenuPanel({
   settingsActive?: boolean;
 }) {
   const t = useT();
+  const { canLock, locked, lock } = useParental();
   const { settings } = useSettings();
   const isNuvio =
     settings.accountProvider === "nuvio" ||
@@ -319,6 +321,19 @@ export function AccountMenuPanel({
                   </button>
                 )}
               </div>
+            )}
+
+            {canLock && !locked && (
+              <button
+                onClick={() => {
+                  lock();
+                  setMenuOpen(false);
+                }}
+                className={`${ITEM} border-t border-edge-soft`}
+              >
+                <Lock size={14} strokeWidth={2.2} />
+                {t("Lock tabs now")}
+              </button>
             )}
 
             {showSettings && onOpenSettings && (

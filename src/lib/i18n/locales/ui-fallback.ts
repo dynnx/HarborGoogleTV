@@ -21,6 +21,30 @@ const uiFallback: Record<string, string> = {
   "Subling's line keys come first": "Subling's line keys come first",
   "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.":
     "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
+  "Falling snow": "Falling snow",
+  "Drifts over Harbor until 6 January. Never over a video or a book.":
+    "Drifts over Harbor until 6 January. Never over a video or a book.",
+  "Santa's sleigh": "Santa's sleigh",
+  "Flies past now and then.": "Flies past now and then.",
+  "Days until Christmas": "Days until Christmas",
+  "A countdown on Home.": "A countdown on Home.",
+  "Christmas colors": "Christmas colors",
+  "Pine green, gold and cranberry. Your own theme comes back on 7 January.":
+    "Pine green, gold and cranberry. Your own theme comes back on 7 January.",
+  "{n} days until Christmas": "{n} days until Christmas",
+  "It's Christmas Eve": "It's Christmas Eve",
+  "Merry Christmas": "Merry Christmas",
+  "Happy holidays": "Happy holidays",
+  "Happy New Year": "Happy New Year",
+  "Lock tabs now": "Lock tabs now",
+  "Confirm your current PIN to change which tabs are locked.":
+    "Confirm your current PIN to change which tabs are locked.",
+  "{page} is locked. Enter this profile's PIN to open it.":
+    "{page} is locked. Enter this profile's PIN to open it.",
+  "Enter PIN": "Enter PIN",
+  "This page is locked": "This page is locked",
+  "Leave Big Picture and enter this profile's PIN to open it.":
+    "Leave Big Picture and enter this profile's PIN to open it.",
   "Offline mode is on": "Offline mode is on",
   "Go online": "Go online",
   "Home and Manga show only what is saved on this device.":

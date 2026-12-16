@@ -8,6 +8,7 @@ import { useMangaDownloadGroups } from "@/lib/manga-downloads";
 import { useMangaProgressList } from "@/lib/manga-progress";
 import { setSavedMangaIntent, type SavedMangaIntent } from "@/lib/manga/read-intent";
 import { setOfflineByChoice, useOfflineByChoice } from "@/lib/offline-mode";
+import { useTabLocked } from "@/lib/parental";
 import { readResumeMs } from "@/lib/resume";
 import {
   savedChapters,
@@ -43,7 +44,8 @@ export function OfflineHome({
   const groups = useMangaDownloadGroups();
   const progress = useMangaProgressList();
   const videos = savedVideos(useDownloads());
-  const manga = settings.mangaEnabled ? savedManga(groups) : [];
+  const mangaLocked = useTabLocked("manga");
+  const manga = settings.mangaEnabled && !mangaLocked ? savedManga(groups) : [];
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const opened = [...videos, ...manga].find((title) => title.key === openKey);

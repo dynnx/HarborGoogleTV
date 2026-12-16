@@ -2112,9 +2112,10 @@ export function isLightColor(value: string | undefined): boolean {
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.55;
 }
 
-export function applyTheme(theme: ThemeSettings): void {
+/** `colors` stand in for the theme's own for a while; its layout, fonts and the rest stay. */
+export function applyTheme(theme: ThemeSettings, colors?: Record<string, string>): void {
   const root = document.documentElement;
-  const tokens = resolveTokens(theme);
+  const tokens = { ...resolveTokens(theme), ...colors };
   for (const [k, v] of Object.entries(tokens)) {
     root.style.setProperty(k, v);
   }

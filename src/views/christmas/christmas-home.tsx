@@ -2,11 +2,13 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNo
 import { useLocalDay } from "@/hooks/use-local-day";
 import { CHRISTMAS_HOME_PICKS } from "@/lib/christmas";
 import { isChristmasSeason } from "@/lib/christmas-season";
+import { festiveGreeting } from "@/lib/festive";
+import { useT } from "@/lib/i18n";
 import { focusTvPageDefault } from "@/lib/keyboard-navigation";
 import { useOnboarding } from "@/lib/onboarding";
 import { useSettings } from "@/lib/settings";
 import type { HomeRow } from "@/views/home/home-types";
-import { ChristmasInvitation } from "./christmas-entry";
+import { ChristmasGreeting, ChristmasInvitation } from "./christmas-entry";
 
 const NO_ROWS: HomeRow[] = [];
 const HOME_ROWS: HomeRow[] = [
@@ -40,7 +42,10 @@ export function useChristmasSection(active: boolean): ChristmasSection {
   const { isDismissed, dismiss } = useOnboarding();
   const { settings, update } = useSettings();
   const banner = settings.christmasBanner ?? "small";
-  const enabled = isChristmasSeason(useLocalDay(true)) && banner !== "disabled";
+  const t = useT();
+  const today = useLocalDay(true);
+  const greeting = settings.festiveCountdown ? festiveGreeting(t, today) : undefined;
+  const enabled = isChristmasSeason(today) && banner !== "disabled";
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
   const [entryToken, setEntryToken] = useState(0);
@@ -68,9 +73,12 @@ export function useChristmasSection(active: boolean): ChristmasSection {
             update({ christmasBanner: "small" });
           }}
           onOpen={openSection}
+          greeting={greeting}
         />
+      ) : greeting ? (
+        <ChristmasGreeting greeting={greeting} />
       ) : undefined,
-    [enabled, banner, isDismissed, dismiss, update, openSection],
+    [enabled, banner, isDismissed, dismiss, update, openSection, greeting],
   );
   // Switched off or out of season, the page closes too: Home stays mounted under Settings.
   // Focus moves only while the page is on screen; under Settings it stays where the user is.

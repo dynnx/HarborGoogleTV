@@ -1,0 +1,115 @@
+/* Three repeating tiles that slide by exactly one tile. Only transforms move, so the
+   compositor does all of it and the page itself never redraws. */
+.festive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+.festive-snow {
+  position: absolute;
+  inset: calc(-1 * var(--fall)) calc(-1 * var(--drift)) 0;
+  background-size: var(--tile) var(--fall);
+  will-change: transform;
+  animation: festive-snow var(--time) linear infinite;
+}
+.festive-snow-far {
+  --tile: 420px;
+  --fall: 460px;
+  --drift: 24px;
+  --time: 34s;
+  background-image:
+    radial-gradient(circle at 304px 99px, rgb(255 255 255 / 0.34) 1.1px, transparent 2px),
+    radial-gradient(circle at 91px 105px, rgb(255 255 255 / 0.34) 0.9px, transparent 1.8px),
+    radial-gradient(circle at 355px 52px, rgb(255 255 255 / 0.34) 0.9px, transparent 1.8px),
+    radial-gradient(circle at 83px 418px, rgb(255 255 255 / 0.34) 1.1px, transparent 2px),
+    radial-gradient(circle at 376px 398px, rgb(255 255 255 / 0.34) 1.1px, transparent 2px),
+    radial-gradient(circle at 245px 449px, rgb(255 255 255 / 0.34) 0.8px, transparent 1.7px),
+    radial-gradient(circle at 331px 65px, rgb(255 255 255 / 0.34) 1.1px, transparent 2px),
+    radial-gradient(circle at 92px 257px, rgb(255 255 255 / 0.34) 0.8px, transparent 1.7px),
+    radial-gradient(circle at 233px 355px, rgb(255 255 255 / 0.34) 1.1px, transparent 2px);
+}
+.festive-snow-mid {
+  --tile: 560px;
+  --fall: 620px;
+  --drift: 46px;
+  --time: 27s;
+  background-image:
+    radial-gradient(circle at 93px 266px, rgb(255 255 255 / 0.46) 1.6px, transparent 2.5px),
+    radial-gradient(circle at 167px 340px, rgb(255 255 255 / 0.46) 1.8px, transparent 2.7px),
+    radial-gradient(circle at 82px 561px, rgb(255 255 255 / 0.46) 1.9px, transparent 2.8px),
+    radial-gradient(circle at 40px 224px, rgb(255 255 255 / 0.46) 1.7px, transparent 2.6px),
+    radial-gradient(circle at 77px 324px, rgb(255 255 255 / 0.46) 1.6px, transparent 2.5px),
+    radial-gradient(circle at 162px 507px, rgb(255 255 255 / 0.46) 1.4px, transparent 2.3px),
+    radial-gradient(circle at 278px 581px, rgb(255 255 255 / 0.46) 1.8px, transparent 2.7px),
+    radial-gradient(circle at 208px 101px, rgb(255 255 255 / 0.46) 1.8px, transparent 2.7px);
+}
+.festive-snow-near {
+  --tile: 760px;
+  --fall: 820px;
+  --drift: 70px;
+  --time: 21s;
+  background-image:
+    radial-gradient(circle at 163px 674px, rgb(255 255 255 / 0.55) 2.7px, transparent 3.6px),
+    radial-gradient(circle at 497px 208px, rgb(255 255 255 / 0.55) 2.3px, transparent 3.2px),
+    radial-gradient(circle at 140px 493px, rgb(255 255 255 / 0.55) 2.7px, transparent 3.6px),
+    radial-gradient(circle at 527px 789px, rgb(255 255 255 / 0.55) 2.6px, transparent 3.5px),
+    radial-gradient(circle at 254px 92px, rgb(255 255 255 / 0.55) 2.4px, transparent 3.3px),
+    radial-gradient(circle at 273px 326px, rgb(255 255 255 / 0.55) 2.7px, transparent 3.6px);
+}
+/* White flakes do not show on a light theme. */
+[data-theme-mode="light"] .festive-snow {
+  filter: brightness(0.72) saturate(0);
+}
+@keyframes festive-snow {
+  from {
+    transform: translate3d(calc(-0.5 * var(--drift)), 0, 0);
+  }
+  50% {
+    transform: translate3d(calc(0.5 * var(--drift)), calc(0.5 * var(--fall)), 0);
+  }
+  to {
+    transform: translate3d(calc(-0.5 * var(--drift)), var(--fall), 0);
+  }
+}
+.festive-sleigh {
+  position: absolute;
+  top: 84px;
+  left: 0;
+  width: 190px;
+  color: var(--color-ink);
+  opacity: 0.85;
+  animation: festive-sleigh 14s linear both;
+}
+.festive-sleigh > svg {
+  display: block;
+  width: 100%;
+  animation: festive-sleigh-bob 2.6s ease-in-out infinite alternate;
+}
+@keyframes festive-sleigh {
+  from {
+    transform: translate3d(calc(100vw + 20px), 24px, 0);
+  }
+  to {
+    transform: translate3d(-210px, -16px, 0);
+  }
+}
+@keyframes festive-sleigh-bob {
+  from {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(7px) rotate(2deg);
+  }
+}
+.festive-overlay[data-paused] * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-overlay {
+    display: none;
+  }
+}

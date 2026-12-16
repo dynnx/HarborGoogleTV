@@ -174,7 +174,7 @@ const NAV_ITEMS_ALL: NavItem[] = [
       />
     ),
     view: "manga",
-    parentalKey: "anime",
+    parentalKey: "manga",
   },
   {
     id: "ebook",

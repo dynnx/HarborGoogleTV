@@ -112,6 +112,9 @@ async function fixture(harborSignedIn = false, stremioSignedIn = false, kid = fa
         signOut: () => signOuts++,
       }),
     },
+    "@/lib/parental": {
+      useParental: () => ({ canLock: false, locked: false, lock: () => {} }),
+    },
     "@/lib/profiles": {
       useProfiles: () => ({
         profiles,
