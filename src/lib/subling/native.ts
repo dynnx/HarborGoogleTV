@@ -1,4 +1,5 @@
-import { invoke, isTauri } from "@tauri-apps/api/core";
+import { Channel, invoke, isTauri } from "@tauri-apps/api/core";
+import type { Ears, EarsCheck, EarsEvent } from "./made";
 
 /** What Subling asks of the Mac (src-tauri/src/subling.rs). In a plain browser, for development,
  * its data sits in localStorage and there are no pictures or sound. */
@@ -96,3 +97,34 @@ export async function embeddedLines(
     length,
   });
 }
+
+/** This Mac's speech recognition over the sound of what plays (src-tauri/src/subling_made.rs). */
+export const macEars: Ears = {
+  async check(language) {
+    if (!isTauri()) return { why: "platform" };
+    return await invoke<EarsCheck>("subling_made_check", { language }).catch(() => ({
+      why: "platform",
+    }));
+  },
+  async start({ id, media, audioIndex, language, live, start, allow }, tell) {
+    const events = new Channel<EarsEvent>();
+    events.onmessage = tell;
+    const args = {
+      id,
+      source: media.url,
+      headers: media.headers ?? null,
+      audioIndex,
+      language,
+      live,
+      start,
+      allow,
+    };
+    await invoke("subling_made_start", { args, events });
+  },
+  allow(id, seconds) {
+    void invoke("subling_made_allow", { id, seconds }).catch(() => {});
+  },
+  stop(id) {
+    void invoke("subling_made_stop", { id }).catch(() => {});
+  },
+};

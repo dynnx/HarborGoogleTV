@@ -42,6 +42,77 @@
     } catch {}
   }
 
+  // ---------------------------------------------------------------- subtitles made from the sound
+  // made.js asks an offscreen page that Chrome has. Here the Mac listens instead, at the stream
+  // itself (src/lib/subling/made.ts), so the video's own sound is never tapped.
+  const host = g.parent !== g && g.parent.__sublingHost;
+  const Made = SL.Made;
+  if (host && Made) {
+    Made.can = false;
+    host.made.available().then((yes) => (Made.can = yes), () => {});
+    Made.ENGINE_NAME.mac = "this Mac";
+
+    const send = SL.send;
+    SL.send = (type, data) => (type === "ears.open" ? Promise.resolve({ ok: true }) : send.call(SL, type, data));
+
+    let asked = false;
+    /** Words come with the video's own times, and nothing is tapped. */
+    const ownTimes = (run, edge) => {
+      run.clock.mark(0, 0, 1);
+      run.tap = { wake() {}, stop() {}, onLost() {} };
+      Object.defineProperty(run, "peak", { get: () => 1, set() {} });
+      Object.defineProperty(run, "sent", { get: () => Math.min(run.video.currentTime, edge.until), set() {} });
+    };
+    const runtime = SL.api.runtime;
+    const connect = runtime.connect;
+    runtime.connect = (info) => {
+      if (!info || info.name !== "subling-ears") return connect.call(runtime, info);
+      const listeners = new Set();
+      const edge = { until: 0 };
+      let stop = null;
+      const run = Made.run;
+      if (run) ownTimes(run, edge);
+      const tell = (m) => {
+        if (m.type === "heard") edge.until = m.until;
+        else if (m.type === "off") setTimeout(() => Made.run === run && SL.makeSubs.stop());
+        else for (const listener of [...listeners]) listener(m);
+      };
+      return {
+        onMessage: { addListener: (listener) => listeners.add(listener) },
+        onDisconnect: { addListener() {} },
+        postMessage(m) {
+          if (m.type === "start") stop = host.made.listen(m.lang, asked, tell);
+        },
+        disconnect() {
+          listeners.clear();
+          if (stop) stop();
+          stop = null;
+        },
+      };
+    };
+
+    // main.js comes after this file.
+    let patched = false;
+    g.addEventListener("load", patch);
+    function patch() {
+      const MS = SL.makeSubs;
+      if (patched || !MS) return;
+      patched = true;
+      const { start, offer } = MS;
+      MS.start = function (auto, lang) {
+        asked = !auto;
+        return start.call(this, auto, lang);
+      };
+      MS.offer = function () {
+        if (host.made.offers()) offer.call(this);
+      };
+      const rows = SL.Player.prototype.madeRows;
+      SL.Player.prototype.madeRows = function () {
+        return rows.call(this).replace(" on " + location.hostname.replace(/^www\./, "") + " has none", " in Harbor has none");
+      };
+    }
+  }
+
   g.__slHarbor = {
     chrome(next) {
       Object.assign(chrome, next);

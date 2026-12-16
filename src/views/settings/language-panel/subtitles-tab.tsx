@@ -1,5 +1,6 @@
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
+import { isMacDesktop } from "@/lib/platform";
 import { Section, ToggleRow } from "../shared";
 import { LanguagesPicker } from "../streaming-panel";
 import { DualSubtitleSection } from "./dual-subtitle-section";
@@ -41,6 +42,16 @@ export function SubtitlesLanguageTab() {
           value={settings.sublingKeysFirst}
           onChange={(sublingKeysFirst) => update({ sublingKeysFirst })}
         />
+        {isMacDesktop() && (
+          <ToggleRow
+            label={t("Offer subtitles made from the sound")}
+            sub={t(
+              "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.",
+            )}
+            value={settings.sublingOfferMade}
+            onChange={(sublingOfferMade) => update({ sublingOfferMade })}
+          />
+        )}
       </Section>
       <LocalSubtitlesSection
         folder={settings.localSubtitleFolder}

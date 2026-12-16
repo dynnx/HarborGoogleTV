@@ -493,6 +493,8 @@ export type Settings = {
   sublingInPlayer: boolean;
   /** Its line keys (A, S, D, Q, B) come before Harbor's while it shows subtitles. */
   sublingKeysFirst: boolean;
+  /** Offer to make subtitles from the sound over a video that has none. */
+  sublingOfferMade: boolean;
   subHideSdh: boolean;
   secondarySubLang: string;
   subSecondaryPlacement: "top" | "bottom";

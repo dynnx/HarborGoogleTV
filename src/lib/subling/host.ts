@@ -1,6 +1,6 @@
 import { alertDialog, confirmDialog } from "@/lib/dialog";
 import { openUrl } from "@/lib/window";
-import { abortFetch, detectLanguage, sublingFetch, type FetchRequest } from "./native";
+import { abortFetch, detectLanguage, macEars, sublingFetch, type FetchRequest } from "./native";
 import { openSublingPage } from "./pages";
 import { SublingStorage, type StorageArea, type StorageChanges } from "./storage";
 import { sublingTheme, type SublingTheme } from "./theme";
@@ -54,6 +54,9 @@ export type PlayerPort = {
   title: string;
   capture(): Promise<string>;
   handle(op: string, message: Record<string, unknown>): Promise<unknown>;
+  listen(language: string, asked: boolean, tell: (message: object) => void): () => void;
+  /** May Subling offer to make subtitles when a video has none? */
+  offersMade(): boolean;
 };
 
 type Request = { op: string; area?: StorageArea; keys?: string[] | null } & Record<string, unknown>;
@@ -228,6 +231,13 @@ const bridge = {
     if (!alertOnly) return await confirmDialog(text);
     await alertDialog(text);
     return true;
+  },
+  made: {
+    /** Can this computer turn sound into text at all? */
+    available: async () => !!(await macEars.check("en")).ok,
+    offers: () => port?.offersMade() ?? false,
+    listen: (language: string, asked: boolean, tell: (message: object) => void) =>
+      port?.listen(language, asked, tell) ?? null,
   },
   theme: (): SublingTheme => sublingTheme(),
   navigated(page: SublingWindow) {

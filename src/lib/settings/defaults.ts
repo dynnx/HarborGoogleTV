@@ -385,6 +385,7 @@ export const DEFAULT: Settings = {
   subLiftAboveControls: true,
   sublingInPlayer: true,
   sublingKeysFirst: true,
+  sublingOfferMade: false,
   subHideSdh: false,
   secondarySubLang: "",
   subSecondaryPlacement: "top",

@@ -368,6 +368,11 @@ pub async fn subling_made_start(args: MadeArgs, events: Channel<Value>) -> Resul
         args: read_args(&args)?,
         live: args.live,
     });
+    // One at a time: a window that was reloaded never stopped its own.
+    let before: Vec<i64> = jobs().lock().map_or_else(|_| vec![], |jobs| jobs.keys().copied().collect());
+    for id in before {
+        subling_made_stop(id).await;
+    }
     if let Ok(mut jobs) = jobs().lock() {
         jobs.insert(args.id, job);
     }

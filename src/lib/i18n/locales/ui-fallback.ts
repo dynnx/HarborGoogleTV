@@ -4605,6 +4605,24 @@ const uiFallback: Record<string, string> = {
   Quarterfinals: "Quarterfinals",
   Semifinals: "Semifinals",
   Championship: "Championship",
+  "Making subtitles from the sound needs macOS 26 or later.":
+    "Making subtitles from the sound needs macOS 26 or later.",
+  "This Mac can't turn {language} speech into text.":
+    "This Mac can't turn {language} speech into text.",
+  "This sound isn't in {language}. Pick a {language} audio track first.":
+    "This sound isn't in {language}. Pick a {language} audio track first.",
+  "Subling stopped listening. This channel allows one connection at a time, and the picture needs it.":
+    "Subling stopped listening. This channel allows one connection at a time, and the picture needs it.",
+  "Subling stopped listening, because the video kept waiting for data.":
+    "Subling stopped listening, because the video kept waiting for data.",
+  "Subling couldn't read the sound of this video.":
+    "Subling couldn't read the sound of this video.",
+  "The listening stopped.": "The listening stopped.",
+  "To write {language} subtitles, your Mac needs Apple's speech files for {language}. They come from Apple, a few hundred MB, only this once. The sound is turned into text on this Mac and goes nowhere else. Download them now?":
+    "To write {language} subtitles, your Mac needs Apple's speech files for {language}. They come from Apple, a few hundred MB, only this once. The sound is turned into text on this Mac and goes nowhere else. Download them now?",
+  "Offer subtitles made from the sound": "Offer subtitles made from the sound",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.":
+    "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.",
 };
 
 export default uiFallback;
