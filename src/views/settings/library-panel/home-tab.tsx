@@ -19,6 +19,7 @@ import { useSettings } from "@/lib/settings";
 import { setExternalCwSources } from "@/lib/feed/external-cw";
 import { clearAllSnapshots, snapshotCount } from "@/lib/snapshots";
 import { useT } from "@/lib/i18n";
+import { setEpisodeNotice, useEpisodeNotice } from "@/lib/episode-notices";
 import { Dropdown, type DropdownOption } from "@/components/dropdown";
 import { ROW_DESC, ROW_TITLE, Section, Segmented, ToggleRow } from "../shared";
 import { Nested, ROW_ACTION_DANGER, SettingGroup, SettingRow } from "../kit";
@@ -157,6 +158,7 @@ export function HomeTab() {
             value={settings.homeNewEpisodes}
             onChange={(v) => update({ homeNewEpisodes: v })}
           />
+          <EpisodeNoticeRow />
           <ToggleRow
             label={t("Show every addon row")}
             sub={t(
@@ -598,6 +600,31 @@ function ClearSnapshotsButton() {
       >
         {spent ? t("Cleared") : confirming ? t("Confirm clear") : t("Clear all")}
       </button>
+    </SettingRow>
+  );
+}
+
+function EpisodeNoticeRow() {
+  const t = useT();
+  const notice = useEpisodeNotice();
+  return (
+    <SettingRow
+      label={t("Tell me about new episodes")}
+      desc={t(
+        "For the shows in Continue Watching, while Harbor is open. A show with its own reminder keeps using that one. Off by default.",
+      )}
+    >
+      <Segmented
+        value={notice}
+        onChange={setEpisodeNotice}
+        options={[
+          { value: "off", label: t("Off") },
+          { value: "0", label: t("When it's out") },
+          { value: "15", label: t("15 min before") },
+          { value: "60", label: t("1 hour before") },
+          { value: "1440", label: t("1 day before") },
+        ]}
+      />
     </SettingRow>
   );
 }

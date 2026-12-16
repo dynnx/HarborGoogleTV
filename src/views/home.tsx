@@ -144,6 +144,8 @@ import { CustomizeBar } from "./home/customize-bar";
 import { CWSection } from "./home/cw-section";
 import { NewEpisodesSection } from "./home/new-episodes-section";
 import { useNewEpisodes } from "./home/hooks/use-new-episodes";
+import { useEpisodeNotices } from "@/lib/episode-notices";
+import { setHomeStuck } from "@/lib/offline-mode";
 import { useCwAdvance } from "./home/hooks/use-cw-advance";
 import { usePinnedRows } from "./home/hooks/use-pinned-rows";
 import { useHomeRowEdits } from "./home/hooks/use-home-row-edits";
@@ -419,10 +421,13 @@ export function Home({
       const halfMissing = nextRows.length === 0 || (!isClassic && built.rows.length === 0);
       if (!degraded || !halfMissing) {
         buildRetryRef.current = 0;
+        setHomeStuck(false);
       } else if (buildRetryRef.current < 3) {
         const attempt = buildRetryRef.current;
         buildRetryRef.current = attempt + 1;
         retryTimer = window.setTimeout(() => setBuildTick((n) => n + 1), 1500 * 2 ** attempt);
+      } else if (nextRows.length === 0 && rowsRef.current.length === 0) {
+        setHomeStuck(true);
       }
 
       if (authKey) {
@@ -1409,6 +1414,7 @@ export function Home({
     dismissOne: dismissNewEpisode,
     dismissAll: dismissAllNewEpisodes,
   } = useNewEpisodes(cwItems, settings.homeNewEpisodes && !newEpisodesHidden);
+  useEpisodeNotices(cwItems);
 
   const sourceRows = useMemo<HomeRow[]>(() => {
     const uniqueSources = new Map<string, SourceRow>();

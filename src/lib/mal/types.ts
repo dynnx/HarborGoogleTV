@@ -4,6 +4,8 @@ export type MalSession = {
   createdAt: number;
   expiresAt: number;
   userName: string;
+  /** The viewer's own app id, when this sign-in used one. */
+  clientId?: string;
 };
 
 export type MalListStatus = "watching" | "completed" | "on_hold" | "dropped" | "plan_to_watch";

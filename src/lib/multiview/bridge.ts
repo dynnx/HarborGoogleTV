@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { isWindowsDesktop } from "@/lib/platform";
 
-export const MAX_SLOTS = 4;
+export const MAX_SLOTS = 9;
 
 export type CellRect = {
   slot: number;

@@ -23,7 +23,7 @@ export function saveMultiviewQuality(value: MultiviewQuality): void {
   }
 }
 
-export type Layout = "1" | "2" | "2v" | "3" | "2x2";
+export type Layout = "1" | "2" | "2v" | "3" | "2x2" | "2x3" | "3x3";
 
 export type SlotChannel = { name: string; url: string; userAgent?: string };
 
@@ -87,14 +87,33 @@ function readNum(key: string, fallback: number, clamp: (n: number) => number): n
 
 function initialLayout(): Layout {
   const v = typeof localStorage !== "undefined" ? localStorage.getItem(LAYOUT_KEY) : null;
-  return v === "1" || v === "2" || v === "2v" || v === "3" || v === "2x2" ? v : "2x2";
+  return v === "1" ||
+    v === "2" ||
+    v === "2v" ||
+    v === "3" ||
+    v === "2x2" ||
+    v === "2x3" ||
+    v === "3x3"
+    ? v
+    : "2x2";
 }
 
 export function layoutSlotCount(l: Layout): number {
   if (l === "1") return 1;
   if (l === "2" || l === "2v") return 2;
   if (l === "3") return 3;
+  if (l === "2x3") return 6;
+  if (l === "3x3") return 9;
   return 4;
+}
+
+let queued: SlotChannel[] = [];
+
+/** Picked from a channel menu or a game. They take free tiles the next time Multiview opens. */
+export function queueForMultiview(channel: SlotChannel): number {
+  if (!queued.some((one) => one.url === channel.url))
+    queued = [...queued, channel].slice(-MAX_SLOTS);
+  return queued.length;
 }
 
 /** The channels that were on last time, for "Open last channels". They never start by themselves. */
@@ -152,6 +171,27 @@ export function useMultiviewStore() {
     },
     [persist],
   );
+
+  const takeQueued = useCallback(() => {
+    if (!queued.length) return;
+    const waiting = queued;
+    queued = [];
+    const needed = waiting.length;
+    setSlots((cur) => {
+      const next = cur.slice();
+      for (const channel of waiting) {
+        const free = next.findIndex((one) => !one);
+        if (free < 0) break;
+        next[free] = channel;
+      }
+      persist(LAST_KEY)(JSON.stringify(next));
+      return next;
+    });
+    setLayoutState((now) => {
+      if (layoutSlotCount(now) >= needed) return now;
+      return needed <= 2 ? "2" : needed <= 4 ? "2x2" : needed <= 6 ? "2x3" : "3x3";
+    });
+  }, [persist]);
 
   const openLast = useCallback(() => {
     const last = lastMultiviewChannels();
@@ -228,6 +268,7 @@ export function useMultiviewStore() {
     split3b,
     setSlot,
     openLast,
+    takeQueued,
     setLayout,
     setAudioFocus,
     setSplit,

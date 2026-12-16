@@ -1,6 +1,6 @@
 import { hubLeague } from "@/lib/sports/hub-data";
 import { legacyEsportsMatch } from "@/lib/sports/legacy-esports-match";
-import { Check, Link2, X, Play, ChevronDown, Settings2 } from "lucide-react";
+import { Check, Link2, X, Play, ChevronDown, Settings2, Grid2x2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Search } from "@/components/icons/search-icon";
 import { useT } from "@/lib/i18n";
@@ -21,6 +21,8 @@ import {
 } from "@/lib/sports/iptv-match";
 import { hostOf } from "@/lib/sports/stream-resolver";
 import { useView } from "@/lib/view";
+import { queueForMultiview } from "@/lib/multiview/store";
+import { requestLiveMode, supportsMultiview } from "@/views/live/view-mode-toggle";
 import { useAllPlaylists } from "@/views/live/hooks/use-all-playlists";
 import { loadPlaylist } from "@/lib/iptv/store";
 import { AddStreamDialog, useStreamPlayer } from "./add-stream-dialog";
@@ -258,6 +260,22 @@ function ActiveWatchSources({ game, index, broadcastNames }: WatchSourcesProps) 
         )}
       </div>
       <div className="sh-watch-actions">
+        {matches.length > 1 && supportsMultiview() && (
+          <button
+            className="sh-button"
+            onClick={() => {
+              const first = selected ?? matches[0];
+              const second = matches.find((match) => match.channel.id !== first.channel.id);
+              for (const match of second ? [first, second] : [first])
+                queueForMultiview({ name: match.channel.name, url: match.channel.url });
+              requestLiveMode("multiview");
+              setView("live");
+            }}
+          >
+            <Grid2x2 size={16} />
+            {t("Watch two at once")}
+          </button>
+        )}
         {matches.length > 0 && (
           <button
             className="sh-button"

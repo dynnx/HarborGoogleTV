@@ -9,6 +9,7 @@ import { ROW_DESC, Section, ToggleRow } from "./shared";
 import anilistLogo from "@/assets/anilist.png";
 import { ModalButton, ROW_ACTION_DANGER, SettingGroup, SettingsModal } from "./kit";
 import { TrackerIdentity } from "./tracker-identity";
+import { OwnAppIdRow } from "./own-app-id-row";
 import { SyncIndicatorSetting } from "./sync-indicator-setting";
 
 export function AnilistPanel() {
@@ -132,6 +133,8 @@ export function AnilistPanel() {
       )}
 
       {isConnected && <SyncIndicatorSetting tracker="anilist" />}
+
+      <OwnAppIdRow service="anilist" />
 
       {modalOpen && <AnilistConnectModal onClose={() => setModalOpen(false)} />}
     </>

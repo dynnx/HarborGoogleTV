@@ -4,6 +4,7 @@ import {
   ANILIST_PIN_REDIRECT_URI,
   ANILIST_TOKEN_EXCHANGE_URL,
 } from "./config";
+import { ownAppId } from "@/lib/own-app-ids";
 import { fetchViewer } from "./queries";
 import { setSession } from "./session";
 import type { AnilistSession } from "./types";
@@ -11,6 +12,10 @@ import type { AnilistSession } from "./types";
 const DEFAULT_TOKEN_TTL_SEC = 31536000;
 
 export function buildAuthorizeUrl(): string {
+  const own = ownAppId("anilist");
+  // An own app has no secret here, so AniList hands over the token itself on its page.
+  if (own)
+    return `${ANILIST_AUTHORIZE_URL}?${new URLSearchParams({ client_id: own, response_type: "token" })}`;
   const params = new URLSearchParams({
     client_id: ANILIST_CLIENT_ID,
     redirect_uri: ANILIST_PIN_REDIRECT_URI,
@@ -22,7 +27,7 @@ export function buildAuthorizeUrl(): string {
 export function extractAnilistCode(input: string): string {
   const trimmed = input.trim();
   if (!trimmed) return "";
-  const fromUrl = /[?&#]code=([^&\s#]+)/.exec(trimmed);
+  const fromUrl = /[?&#](?:code|access_token)=([^&\s#]+)/.exec(trimmed);
   if (fromUrl) {
     try {
       return decodeURIComponent(fromUrl[1]).trim();
@@ -36,7 +41,7 @@ export function extractAnilistCode(input: string): string {
 export async function completeAuthorization(pastedCode: string): Promise<AnilistSession> {
   const code = extractAnilistCode(pastedCode);
   if (!code) throw new Error("Paste the code from AniList to continue");
-  const accessToken = await exchangeCode(code);
+  const accessToken = ownAppId("anilist") ? code : await exchangeCode(code);
   const viewer = await fetchViewer(accessToken);
   const now = Date.now();
   const session: AnilistSession = {

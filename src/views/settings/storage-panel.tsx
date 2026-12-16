@@ -1,3 +1,4 @@
+import { clearChannelStats } from "@/lib/iptv/channel-stats";
 import { useSubTabs } from "./sub-tabs";
 import { StreamCacheSection } from "./player-panel/p2p-advanced-section";
 import { Check, Database, HardDrive, Trash2 } from "./icons";
@@ -414,6 +415,11 @@ export function StoragePanel() {
                 clearPickerCache();
                 refresh();
               }}
+            />
+            <ClearRow
+              title={t("Live TV watch history")}
+              sub={t("The channels under Recent and Most watched. Favorites and pins stay.")}
+              onClear={clearChannelStats}
             />
             <ClearRow
               title={t("Manga browse cache")}
