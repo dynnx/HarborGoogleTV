@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { fetchMangaListCollection, readCachedMangaCollection } from "@/lib/anilist/manga-lists";
 import { useAnilist } from "@/lib/anilist/provider";
 import type { AnilistListGroup } from "@/lib/anilist/types";
-import { getUiLanguage } from "@/lib/i18n";
 import {
   browseManga,
   MANGA_SHELVES,
@@ -19,15 +18,11 @@ import {
   subscribeMangaSources,
   type MangaSource,
 } from "@/lib/manga/sources";
-import { getBpMangaPrefs } from "./bp-manga-prefs";
 
 const RETRY_MS = [0, 4_000, 15_000];
 const MAX_PAGES = 12;
 
-/** The language chapters are read in. */
-export function bpMangaLanguage(): string {
-  return getBpMangaPrefs().language || getUiLanguage().split("-")[0].toLowerCase();
-}
+export { mangaReadingLanguage as bpMangaLanguage } from "@/lib/manga/reading-prefs";
 
 // What the room shows outlives it, so Back from a title lands on the same grid
 // with the same card under the ring.

@@ -14,6 +14,13 @@ import { installedPluginsSync, loadInstalledPlugins, subscribePlugins } from "./
 import { uninstallPlugin } from "./plugins/lifecycle";
 import { pluginProvider } from "./plugins/runtime";
 import { loadRepos } from "./plugins/repos";
+import {
+  MANGADEX_ICON,
+  MANGADEX_ID,
+  MANGADEX_NAME,
+  MANGADEX_SITE,
+  mangaDexProvider,
+} from "./sources/mangadex";
 import { makeMangayomiProvider, removeMangayomiRecord } from "./sources/mangayomi";
 import {
   loadMangayomiSources,
@@ -26,7 +33,7 @@ import { setSuwayomiBaseResolver } from "./sources/suwayomi/progress-bridge";
 import { makeServer } from "./sources/suwayomi/model";
 import { subscribeSuwayomiSourcesChanged } from "./sources/suwayomi/source-events";
 
-export type MangaSourceKind = "suwayomi" | "local" | "plugin" | "html" | "mangayomi";
+export type MangaSourceKind = "suwayomi" | "local" | "plugin" | "html" | "mangayomi" | "mangadex";
 
 export type MangaSourcesState = "loading" | "ready" | "error";
 
@@ -106,7 +113,7 @@ function readCustom(): MangaSource[] {
     if (!Array.isArray(arr)) return [];
     return arr
       .filter((s) => s && typeof s.id === "string" && typeof s.baseUrl === "string")
-      .filter((s) => s.kind === "suwayomi" || s.kind === "local" || s.kind === "html")
+      .filter((s) => ["suwayomi", "local", "html", "mangadex"].includes(s.kind))
       .map((s) => {
         const config = s.kind === "html" ? (s.config as HtmlSourceConfig) : undefined;
         return {
@@ -115,7 +122,7 @@ function readCustom(): MangaSource[] {
           baseUrl: String(s.baseUrl),
           builtin: false,
           kind: s.kind as MangaSourceKind,
-          iconUrl: config?.iconUrl,
+          iconUrl: s.kind === "mangadex" ? MANGADEX_ICON : config?.iconUrl,
           config,
         };
       });
@@ -292,6 +299,7 @@ function providerForSource(src: MangaSource, background = false): MangaProvider 
   if (src.kind === "suwayomi")
     return { ...makeSuwayomiProvider(src.baseUrl, undefined, background), id: src.id };
   if (src.kind === "local") return { ...makeLocalProvider(src.baseUrl), id: src.id };
+  if (src.kind === "mangadex") return mangaDexProvider();
   if (src.kind === "html" && src.config) return makeHtmlProvider(src.id, src.config, background);
   if (src.kind === "plugin") {
     const installed = installedPluginsSync().find((p) => p.id === src.id);
@@ -398,6 +406,20 @@ export function addMangaSource(
     kind,
   };
   if (!writeCustom([...list, src])) return null;
+  notify();
+  return src;
+}
+
+/** MangaDex is only ever added by the user's own click. */
+export function addMangaDexSource(): MangaSource | null {
+  const src: MangaSource = {
+    id: MANGADEX_ID,
+    name: MANGADEX_NAME,
+    baseUrl: MANGADEX_SITE,
+    builtin: false,
+    kind: "mangadex",
+  };
+  if (!writeCustom([...readCustom().filter((s) => s.id !== src.id), src])) return null;
   notify();
   return src;
 }

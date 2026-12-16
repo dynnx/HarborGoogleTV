@@ -162,6 +162,7 @@ export default defineConfig(({ mode }) => {
           "prosettings.net",
           "www.speedrun.com",
           "graphql.anilist.co",
+          "api.mangadex.org",
           "graphql.imdb.com",
           "api.graphql.imdb.com",
           "openlibrary.org",

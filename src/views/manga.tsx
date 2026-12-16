@@ -45,6 +45,7 @@ import { MangaDownloadsView } from "./manga/manga-downloads";
 import { MangaRail } from "./manga/manga-rail";
 import { MangaReader } from "./manga/manga-reader";
 import { PrivateReadingToggle, PrivateReadingIndicator } from "./manga/private-reading-toggle";
+import { RecommendedSources } from "./manga/manga-sources-panel/recommended-sources";
 import { MangaSourcesView } from "./manga/manga-sources-panel";
 import { MangaUniverses, UniversesCta } from "./manga/manga-universes";
 import { AnilistMangaRows } from "./manga/anilist-manga-rows";
@@ -239,6 +240,11 @@ export function MangaView() {
           <PrivateReadingToggle />
         </div>
         <MediaStartPage kind="manga" onSetup={() => setMode({ screen: "sources" })} />
+        <div className="w-full px-12 pb-16">
+          <div className="mx-auto max-w-[720px]">
+            <RecommendedSources />
+          </div>
+        </div>
       </main>
     );
   }

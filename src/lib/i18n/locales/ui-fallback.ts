@@ -1,5 +1,23 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
+  // Harbor Plus
+  "Free and run by volunteers. Chapters come from the groups that translate them.":
+    "Free and run by volunteers. Chapters come from the groups that translate them.",
+  "The largest catalogue, in several languages.": "The largest catalogue, in several languages.",
+  "Quick, with new chapters in English.": "Quick, with new chapters in English.",
+  "That extension isn't available right now.": "That extension isn't available right now.",
+  "Couldn't reach that link. Check your connection.":
+    "Couldn't reach that link. Check your connection.",
+  "That isn't a web address.": "That isn't a web address.",
+  "This extension needs settings of its own, which Harbor can't enter yet.":
+    "This extension needs settings of its own, which Harbor can't enter yet.",
+  "There are no extensions at that link.": "There are no extensions at that link.",
+  "There are no manga extensions at that link.": "There are no manga extensions at that link.",
+  "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.":
+    "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.",
+  Extension: "Extension",
+  "Works with manga extensions made for Seanime. Harbor runs them apart from your files.":
+    "Works with manga extensions made for Seanime. Harbor runs them apart from your files.",
   "music.lyrics.providers": "Lyrics providers",
   "music.lyrics.primary": "Primary lyrics provider",
   "music.lyrics.primaryHelp": "Used first for synchronized and plain lyrics.",

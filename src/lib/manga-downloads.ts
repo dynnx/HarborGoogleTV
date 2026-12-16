@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { chapterPages } from "@/lib/manga/api";
 import { isSuwayomiServerUrl } from "@/lib/manga/sources/suwayomi/auth-registry";
 import { pageHeadersFor } from "./manga/plugins/adapter";
+import { reportMangaDexPage } from "./manga/sources/mangadex";
 import { getDownloadUpscalePolicy } from "./manga/upscale/download-policy";
 import type { EnhancedPage } from "./manga/upscale/export-page";
 import {
@@ -849,7 +850,12 @@ async function runChapterDownload(
           headers: { ...IMG_HEADERS, ...pageHeadersFor(url) },
           signal,
         });
-        if (r.ok) return await decode(r);
+        if (r.ok) {
+          const page = await decode(r);
+          reportMangaDexPage(url, true, page.bytes.length);
+          return page;
+        }
+        reportMangaDexPage(url, false);
       } catch (e) {
         if ((e as Error).name === "AbortError") throw e;
         /* direct fetch blocked (e.g. local Suwayomi server) - fall back to the in-app proxy */

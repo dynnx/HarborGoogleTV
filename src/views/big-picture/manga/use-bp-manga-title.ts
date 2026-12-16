@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { MangaListing } from "@/lib/manga/directory";
 import type { MangaChapter, MangaSummary } from "@/lib/manga/model";
 import { linkListing, placesFor } from "@/lib/manga/reading-links";
+import { preferredSource, rememberSource } from "@/lib/manga/reading-prefs";
 import { aggregateSubProviders, ensureMangaSources } from "@/lib/manga/sources";
 import {
   bestSource,
@@ -13,7 +14,6 @@ import {
 } from "@/lib/manga/source-match";
 import type { MangaProvider } from "@/lib/manga/types";
 import { useMangaProgressList, type MangaProgressEntry } from "@/lib/manga-progress";
-import { getBpMangaPrefs, setBpMangaPrefs } from "./bp-manga-prefs";
 import { bpMangaLanguage, useBpMangaSourceList } from "./use-bp-manga";
 
 const FIRST_HIT_MS = 2_000;
@@ -149,7 +149,7 @@ export function useBpMangaTitle(listing: MangaListing): BpMangaTitleState {
       : placedRow?.state.kind === "looking"
         ? null
         : open
-          ? (bestSource(rows, language, getBpMangaPrefs().source)?.id ?? null)
+          ? (bestSource(rows, language, preferredSource(listing.key))?.id ?? null)
           : null;
   // Frozen once made: a slower source must not swap the chapters under the ring.
   const first = useRef<{ key: string; id: string } | null>(null);
@@ -178,7 +178,7 @@ export function useBpMangaTitle(listing: MangaListing): BpMangaTitleState {
     places,
     choose: (id) => {
       setHand(id);
-      setBpMangaPrefs({ source: id });
+      rememberSource(listing.key, id);
     },
     choiceFor,
     recheck: () => setAttempt((n) => n + 1),
