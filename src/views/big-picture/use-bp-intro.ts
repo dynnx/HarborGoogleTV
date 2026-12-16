@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import { isAndroidTv } from "@/lib/platform";
 import { bpBootElapsedMs } from "./bp-boot-splash";
 
 const MIN_VISIBLE_MS = 5000;
+// The splash hides a wait there, it is not a show: once home has rows, show home.
+const TV_MIN_VISIBLE_MS = 0;
 const MAX_VISIBLE_MS = 8000;
 const FADE_MS = 620;
+const TV_FADE_MS = 200;
 
 // The cap still has to leave room after this hook mounts even when the boot
 // splash already burned the whole budget. Giving up early is not free: what is
@@ -13,6 +17,8 @@ const FADE_MS = 620;
 const MIN_AFTER_MOUNT_MS = 3500;
 
 export type BpIntroPhase = "showing" | "leaving" | "done";
+
+const fadeMs = () => (isAndroidTv() ? TV_FADE_MS : FADE_MS);
 
 export function useBpIntro(active: boolean, contentReady: boolean): BpIntroPhase {
   const [phase, setPhase] = useState<BpIntroPhase>(active ? "showing" : "done");
@@ -28,7 +34,7 @@ export function useBpIntro(active: boolean, contentReady: boolean): BpIntroPhase
   // running behind every screen. Measured on a Fire TV Stick 4K Max, 8 minutes in.
   useEffect(() => {
     if (phase !== "leaving") return;
-    const t = window.setTimeout(() => setPhase("done"), FADE_MS);
+    const t = window.setTimeout(() => setPhase("done"), fadeMs());
     return () => window.clearTimeout(t);
   }, [phase]);
 
@@ -66,7 +72,7 @@ export function useBpIntro(active: boolean, contentReady: boolean): BpIntroPhase
       // somewhere to land.
       window.setTimeout(() => {
         window.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
-      }, FADE_MS + 40);
+      }, fadeMs() + 40);
     };
 
     const capIn = Math.max(MIN_AFTER_MOUNT_MS, MAX_VISIBLE_MS - (Date.now() - openedAt));
@@ -92,7 +98,7 @@ export function useBpIntro(active: boolean, contentReady: boolean): BpIntroPhase
     const tick = () => {
       if (!contentReady) return;
       const waited = Date.now() - openedAt;
-      const remaining = Math.max(0, MIN_VISIBLE_MS - waited);
+      const remaining = Math.max(0, (isAndroidTv() ? TV_MIN_VISIBLE_MS : MIN_VISIBLE_MS) - waited);
       window.clearTimeout(cap);
       leaveTimer = window.setTimeout(beginLeave, remaining);
     };

@@ -1,10 +1,10 @@
-import type { EpgChannelMeta, EpgProgram, XmltvParseResult } from "./types";
+import type { EpgChannelMeta, EpgKeep, EpgProgram, XmltvParseResult } from "./types";
 
 const MAX_BYTES = 200 * 1024 * 1024;
 const CONNECT_TIMEOUT_MS = 30_000;
 const STALL_TIMEOUT_MS = 25_000;
 
-async function iptvFetch(url: string, signal: AbortSignal): Promise<Response> {
+export async function iptvFetch(url: string, signal: AbortSignal): Promise<Response> {
   if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window) {
     const { fetch: tauriFetch } = await import("@tauri-apps/plugin-http");
     try {
@@ -145,39 +145,43 @@ export async function fetchAndParseXmltv(
   }
 }
 
-export function parseXmltv(text: string): XmltvParseResult {
+export function parseXmltv(text: string, keep?: EpgKeep): XmltvParseResult {
   const programs: EpgProgram[] = [];
   const channelMeta = new Map<string, EpgChannelMeta>();
-  drainBlocks(text, programs, channelMeta);
+  drainBlocks(text, programs, channelMeta, keep);
   return { programs, channelMeta };
 }
 
-function drainBlocks(
+/** Takes every complete block out of `buffer` and returns what is left of it. */
+export function drainBlocks(
   buffer: string,
   out: EpgProgram[],
   channelMeta: Map<string, EpgChannelMeta>,
+  keep?: EpgKeep,
 ): string {
+  let at = 0;
+  // Only looked for again once passed: channels sit at the top of a guide, and
+  // searching the whole rest for one at every programme was most of the work.
+  let chIdx = buffer.indexOf("<channel ");
   while (true) {
-    const chIdx = buffer.indexOf("<channel ");
-    const prIdx = buffer.indexOf("<programme");
-    if (chIdx < 0 && prIdx < 0) return trimLeftover(buffer);
+    if (chIdx >= 0 && chIdx < at) chIdx = buffer.indexOf("<channel ", at);
+    const prIdx = buffer.indexOf("<programme", at);
+    if (chIdx < 0 && prIdx < 0) return trimLeftover(at > 0 ? buffer.slice(at) : buffer);
     const channelFirst = chIdx >= 0 && (prIdx < 0 || chIdx < prIdx);
     if (channelFirst) {
       const close = buffer.indexOf("</channel>", chIdx);
       if (close < 0) return buffer.slice(chIdx);
-      const block = buffer.slice(chIdx, close + "</channel>".length);
-      parseChannel(block, channelMeta);
-      buffer = buffer.slice(close + "</channel>".length);
+      at = close + "</channel>".length;
+      parseChannel(buffer.slice(chIdx, at), channelMeta);
       continue;
     }
     const closeOpen = buffer.indexOf(">", prIdx);
     if (closeOpen < 0) return buffer.slice(prIdx);
     const endIdx = buffer.indexOf("</programme>", closeOpen);
     if (endIdx < 0) return buffer.slice(prIdx);
-    const block = buffer.slice(prIdx, endIdx + "</programme>".length);
-    const prog = parseProgramme(block);
+    at = endIdx + "</programme>".length;
+    const prog = parseProgramme(buffer.slice(prIdx, at), keep);
     if (prog) out.push(prog);
-    buffer = buffer.slice(endIdx + "</programme>".length);
   }
 }
 
@@ -194,7 +198,7 @@ function parseChannel(block: string, channelMeta: Map<string, EpgChannelMeta>): 
   channelMeta.set(id, { displayName, icon });
 }
 
-function parseProgramme(block: string): EpgProgram | null {
+function parseProgramme(block: string, keep?: EpgKeep): EpgProgram | null {
   const start = attr(block, "start");
   const stop = attr(block, "stop");
   const channel = attr(block, "channel");
@@ -202,6 +206,7 @@ function parseProgramme(block: string): EpgProgram | null {
   const startMs = parseXmltvTime(start);
   const endMs = parseXmltvTime(stop);
   if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs) return null;
+  if (keep && (endMs < keep.fromMs || startMs > keep.toMs)) return null;
   return {
     channelTvgId: channel,
     title: childText(block, "title") || "Untitled",

@@ -1,5 +1,15 @@
 import { useEffect, useRef } from "react";
-import { LogOut, Volume2, VolumeX, Images, Plus, Check, Info, EyeOff } from "lucide-react";
+import {
+  LogOut,
+  Smartphone,
+  Volume2,
+  VolumeX,
+  Images,
+  Plus,
+  Check,
+  Info,
+  EyeOff,
+} from "lucide-react";
 import { Play } from "@/components/icons/play-filled";
 import { Search } from "@/components/icons/search-icon";
 import { useGamepads } from "@/lib/gamepad/store";
@@ -15,6 +25,7 @@ import { requestBpPlay } from "./bp-play-request";
 import { dismissCw } from "@/lib/cw-dismiss";
 import { useAuth } from "@/lib/auth";
 import { useBpT } from "./bp-i18n";
+import { bpTvShell } from "./bp-logic";
 import { bpSoundLabel } from "./bp-settings-catalog";
 import { setBpFocus } from "./use-bp-focus";
 
@@ -80,7 +91,7 @@ function BpQuickAction({
   );
 }
 
-export function BpQuickPanel({ onClose }: { onClose: () => void }) {
+export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => void }) {
   const t = useBpT();
   const bindings = useBindings();
   const { settings, update } = useSettings();
@@ -197,15 +208,17 @@ export function BpQuickPanel({ onClose }: { onClose: () => void }) {
           </h2>
         )}
 
-        <BpQuickAction
-          icon={<Search size={17} strokeWidth={2.2} />}
-          label={t("Search")}
-          onPress={() => {
-            onClose();
-            pushBigPicture({ kind: "search" });
-          }}
-          autofocus={!focused}
-        />
+        {!kid && (
+          <BpQuickAction
+            icon={<Search size={17} strokeWidth={2.2} />}
+            label={t("Search")}
+            onPress={() => {
+              onClose();
+              pushBigPicture({ kind: "search" });
+            }}
+            autofocus={!focused}
+          />
+        )}
         <BpQuickAction
           icon={
             soundOn ? (
@@ -232,14 +245,27 @@ export function BpQuickPanel({ onClose }: { onClose: () => void }) {
           detail={settings.bigPictureMosaic ? t("On") : t("Off")}
           onPress={() => update({ bigPictureMosaic: !settings.bigPictureMosaic })}
         />
-        <BpQuickAction
-          icon={<LogOut size={17} strokeWidth={2.2} />}
-          label={t("Leave Big Picture")}
-          onPress={() => {
-            SFX.close();
-            exitBigPicture();
-          }}
-        />
+        {bpTvShell() ? (
+          !kid && (
+            <BpQuickAction
+              icon={<Smartphone size={17} strokeWidth={2.2} />}
+              label={t("Phone remote")}
+              onPress={() => {
+                onClose();
+                pushBigPicture({ kind: "more-phone" });
+              }}
+            />
+          )
+        ) : (
+          <BpQuickAction
+            icon={<LogOut size={17} strokeWidth={2.2} />}
+            label={t("Leave Big Picture")}
+            onPress={() => {
+              SFX.close();
+              exitBigPicture();
+            }}
+          />
+        )}
 
         <div className="mt-auto flex flex-col gap-[clamp(6px,0.8vh,11px)] pt-[clamp(14px,1.8vh,28px)]">
           <h3 className="text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">

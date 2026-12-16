@@ -11,6 +11,7 @@ import { useSettings } from "@/lib/settings";
 import { usePlaylists, writePlaylists } from "@/lib/iptv/playlists-store";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
+import { BpLiveSuggestions, useBpLiveSuggestions } from "./bp-live-suggestions";
 import { BpOnboardField } from "./onboarding/bp-onboard-field";
 
 type Field = { key: string; label: string; placeholder: string; secret?: boolean };
@@ -106,9 +107,16 @@ export function BpLiveSetup({
   const [active, setActive] = useState<string | null>(null);
   const fields = useMemo(() => fieldsFor(form.kind, t), [form.kind, t]);
   const ready = complete(form);
+  const suggestions = useBpLiveSuggestions();
   // Back is row 0 when present, so everything below shifts by one. The run has
   // to stay contiguous: bpRailStep treats a gap as the end of the rail.
-  const order = [...(onBack ? ["back"] : []), "kind", ...fields.map((f) => f.key), "save"];
+  const order = [
+    ...(onBack ? ["back"] : []),
+    ...suggestions.map((s) => s.id),
+    "kind",
+    ...fields.map((f) => f.key),
+    "save",
+  ];
   const rowAt = (key: string) => String(order.indexOf(key));
 
   const save = () => {
@@ -150,9 +158,32 @@ export function BpLiveSetup({
         </div>
       )}
 
+      {suggestions.length > 0 && (
+        <>
+          <div className="flex flex-col gap-[clamp(4px,0.6vh,9px)]">
+            <h2 className="font-display text-[clamp(30px,3.9vh,40px)] font-semibold leading-tight text-ink">
+              {t("Want free channels?")}
+            </h2>
+            <p className="max-w-[70ch] text-[clamp(17px,2.3vh,22px)] font-medium leading-snug text-ink-subtle">
+              {t(
+                "Pick a list to start watching. They are made by other people, and nothing is added until you say so.",
+              )}
+            </p>
+          </div>
+          <BpLiveSuggestions
+            suggestions={suggestions}
+            firstRow={order.indexOf(suggestions[0].id)}
+            onAdded={(id) => {
+              onSaved?.(id);
+              onDone?.();
+            }}
+          />
+        </>
+      )}
+
       <div className="flex flex-col gap-[clamp(4px,0.6vh,9px)]">
         <h2 className="font-display text-[clamp(30px,3.9vh,40px)] font-semibold leading-tight text-ink">
-          {t("Set up Live TV")}
+          {suggestions.length > 0 ? t("Or bring your own") : t("Set up Live TV")}
         </h2>
         <p className="max-w-[70ch] text-[clamp(17px,2.3vh,22px)] font-medium leading-snug text-ink-subtle">
           {t("Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.")}

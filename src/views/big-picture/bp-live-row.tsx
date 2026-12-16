@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useChannelStatsVersion } from "@/lib/iptv/channel-stats";
 import { useFavorites } from "@/lib/iptv/favorites";
 import { useSettings } from "@/lib/settings";
+import { sameBpRowProps } from "./bp-row-same";
 import { BP_LIVE_TRACK, BpGuideCell, BpGuideCellSkeleton } from "./bp-live-cell";
 import { BpLiveHero } from "./bp-live-hero";
 import { BP_LIVE_MIN_CELLS, rankBpLive } from "./bp-live-rank";
@@ -11,7 +12,7 @@ import { useBpLive, useBpLiveArt, type NowItem } from "./use-bp-live";
 
 const HYDRATE_CAP = 16;
 
-export function BpLiveRow({ lead, autofocusFirst }: { lead: BpRowLead; autofocusFirst?: boolean }) {
+function BpLiveRowBody({ lead, autofocusFirst }: { lead: BpRowLead; autofocusFirst?: boolean }) {
   const live = useBpLive();
   const { settings } = useSettings();
   const favorites = useFavorites();
@@ -146,3 +147,5 @@ export function BpLiveRow({ lead, autofocusFirst }: { lead: BpRowLead; autofocus
     </section>
   );
 }
+
+export const BpLiveRow = memo(BpLiveRowBody, sameBpRowProps);

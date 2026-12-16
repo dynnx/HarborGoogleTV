@@ -4115,6 +4115,296 @@ const uiFallback: Record<string, string> = {
     "Display detailed playback metrics, GPU shader render timings, demuxer cache, and stream color pipelines when pressing I.",
   "Show mpv's interactive console, live render logs, and command prompt when pressing ` or ~ during playback.":
     "Show mpv's interactive console, live render logs, and command prompt when pressing ` or ~ during playback.",
+  "{name} did not accept this key.": "{name} did not accept this key.",
+  "Could not reach {name}.": "Could not reach {name}.",
+  "Free account: streaming needs premium": "Free account: streaming needs premium",
+  "Premium until {date}": "Premium until {date}",
+  Premium: "Premium",
+  "A debrid service downloads torrents on its own servers and hands Harbor a normal video link. Pick yours and add its key.":
+    "A debrid service downloads torrents on its own servers and hands Harbor a normal video link. Pick yours and add its key.",
+  "Press OK on the field to type, or use the Harbor remote on your phone.":
+    "Press OK on the field to type, or use the Harbor remote on your phone.",
+  "On your phone or computer, sign in and copy the key from {page}":
+    "On your phone or computer, sign in and copy the key from {page}",
+  "Remove key": "Remove key",
+  "Want free channels?": "Want free channels?",
+  "Pick a list to start watching. They are made by other people, and nothing is added until you say so.":
+    "Pick a list to start watching. They are made by other people, and nothing is added until you say so.",
+  "Or bring your own": "Or bring your own",
+  "Its channels leave Live TV on this device. You can add it again later.":
+    "Its channels leave Live TV on this device. You can add it again later.",
+  "Add {name}?": "Add {name}?",
+  "You can switch sources or remove it at any time.":
+    "You can switch sources or remove it at any time.",
+  "Same Wi-Fi as this TV": "Same Wi-Fi as this TV",
+  "Couldn't find this TV's Wi-Fi address.": "Couldn't find this TV's Wi-Fi address.",
+  "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link":
+    "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link",
+  "Get add-ons": "Get add-ons",
+  Artist: "Artist",
+  Albums: "Albums",
+  Album: "Album",
+  "The search didn't go through. Check the connection and try again.":
+    "The search didn't go through. Check the connection and try again.",
+  "Nothing found for “{query}”.": "Nothing found for “{query}”.",
+  Songs: "Songs",
+  Artists: "Artists",
+  Address: "Address",
+  "{name} is ready.": "{name} is ready.",
+  "Join link": "Join link",
+  "Scan to join from a phone or a computer": "Scan to join from a phone or a computer",
+  "Or type {code} in Harbor, under Watch together. The room runs on {host}.":
+    "Or type {code} in Harbor, under Watch together. The room runs on {host}.",
+  "No messages yet.": "No messages yet.",
+  "You can send messages again once the room is back.":
+    "You can send messages again once the room is back.",
+  "Say something": "Say something",
+  "Message to the room": "Message to the room",
+  "That isn't an invite link. Ask for a new one, or type the code instead.":
+    "That isn't an invite link. Ask for a new one, or type the code instead.",
+  "Join a room": "Join a room",
+  "Type the code shown on the screen of whoever started the room.":
+    "Type the code shown on the screen of whoever started the room.",
+  "Codes never use I, O, 0 or 1, so nothing can be mixed up.":
+    "Codes never use I, O, 0 or 1, so nothing can be mixed up.",
+  "Or an invite link": "Or an invite link",
+  "{name} is starting": "{name} is starting",
+  "A title": "A title",
+  "Join in": "Join in",
+  "{name} wants you to look at": "{name} wants you to look at",
+  "Another screen": "Another screen",
+  "You were in a room": "You were in a room",
+  "Rejoin {code}?": "Rejoin {code}?",
+  "You were watching {title} there.": "You were watching {title} there.",
+  "Everyone plays the title on their own device and Harbor keeps the picture in step. Play, pause and seek are shared with the room.":
+    "Everyone plays the title on their own device and Harbor keeps the picture in step. Play, pause and seek are shared with the room.",
+  "Rejoin {code}": "Rejoin {code}",
+  "The room you were in a moment ago.": "The room you were in a moment ago.",
+  "Start a room": "Start a room",
+  "You get a code to give to your friends.": "You get a code to give to your friends.",
+  "Join with a code": "Join with a code",
+  "Six letters and digits, shown on the screen of whoever started the room.":
+    "Six letters and digits, shown on the screen of whoever started the room.",
+  "Your own relay": "Your own relay",
+  "Friends need the same relay. An invite link sets it for them.":
+    "Friends need the same relay. An invite link sets it for them.",
+  "Others see you as {name}, the name of your profile.":
+    "Others see you as {name}, the name of your profile.",
+  "Your name in the room": "Your name in the room",
+  "Still loading": "Still loading",
+  "{name} lost connection": "{name} lost connection",
+  "The room is waiting for them to come back. Keep watching and you take over as host.":
+    "The room is waiting for them to come back. Keep watching and you take over as host.",
+  "You stay in the room either way.": "You stay in the room either way.",
+  "The room is watching {title}": "The room is watching {title}",
+  "something else": "something else",
+  "Press OK to play anyway": "Press OK to play anyway",
+  "Lost the room. It plays on just for you.": "Lost the room. It plays on just for you.",
+  "Reconnecting to the room…": "Reconnecting to the room…",
+  "No answer from {host}. Check the address and your connection, then try again.":
+    "No answer from {host}. Check the address and your connection, then try again.",
+  "Type a relay address (wss://…) or an invite link.":
+    "Type a relay address (wss://…) or an invite link.",
+  "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Harbor on your computer.":
+    "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Harbor on your computer.",
+  "Run by Harbor for everyone. It passes on play, pause and chat, never video.":
+    "Run by Harbor for everyone. It passes on play, pause and chat, never video.",
+  "In use": "In use",
+  "Save and test": "Save and test",
+  "The relay is over its daily limit. Try again later, or leave the room and pick another relay.":
+    "The relay is over its daily limit. Try again later, or leave the room and pick another relay.",
+  "Couldn't reach the relay. Check your connection, or leave the room and pick another relay.":
+    "Couldn't reach the relay. Check your connection, or leave the room and pick another relay.",
+  "This relay is out of date. Deploy it again from Harbor on your computer to keep everyone in step.":
+    "This relay is out of date. Deploy it again from Harbor on your computer to keep everyone in step.",
+  "Find something to watch": "Find something to watch",
+  "Go back to it": "Go back to it",
+  "Open title": "Open title",
+  "Nothing is playing yet. Whoever starts a film or an episode invites the room to it.":
+    "Nothing is playing yet. Whoever starts a film or an episode invites the room to it.",
+  "Only you so far": "Only you so far",
+  "Share the code so others can join. They can type it in Harbor on a TV, a phone or a computer. If you expected someone here, check the code.":
+    "Share the code so others can join. They can type it in Harbor on a TV, a phone or a computer. If you expected someone here, check the code.",
+  "Leave this room?": "Leave this room?",
+  "You are the host. Leaving hands the room to someone else.":
+    "You are the host. Leaving hands the room to someone else.",
+  "You can come back with the same code.": "You can come back with the same code.",
+  "Lost connection": "Lost connection",
+  "{n} s behind": "{n} s behind",
+  "{n} s ahead": "{n} s ahead",
+  "In the room": "In the room",
+  "Join room {code}?": "Join room {code}?",
+  "It runs on the relay at {host}. Joining saves that relay as yours. Only join rooms from people you know.":
+    "It runs on the relay at {host}. Joining saves that relay as yours. Only join rooms from people you know.",
+  "Nothing on this day": "Nothing on this day",
+  "Nothing in the chosen list comes out on this day. Try another day, or show All.":
+    "Nothing in the chosen list comes out on this day. Try another day, or show All.",
+  "Nothing comes out on this day. Try another day.":
+    "Nothing comes out on this day. Try another day.",
+  "Back to the calendar": "Back to the calendar",
+  "No releases": "No releases",
+  "1 release": "1 release",
+  "{n} releases": "{n} releases",
+  "No movies this month. Try a different filter.": "No movies this month. Try a different filter.",
+  "No shows this month. Try a different filter.": "No shows this month. Try a different filter.",
+  "No anime this month. Try a different filter.": "No anime this month. Try a different filter.",
+  "Nothing from your library this month. Choose All to see every list together.":
+    "Nothing from your library this month. Choose All to see every list together.",
+  "Trakt only covers this month and the six after it.":
+    "Trakt only covers this month and the six after it.",
+  "Nothing on Trakt this month for the shows and lists you track.":
+    "Nothing on Trakt this month for the shows and lists you track.",
+  "None of Trakt's most anticipated releases come out this month.":
+    "None of Trakt's most anticipated releases come out this month.",
+  "Nothing on Simkl this month for your watching and plan-to-watch lists.":
+    "Nothing on Simkl this month for your watching and plan-to-watch lists.",
+  "Nothing this month.": "Nothing this month.",
+  "Releases needs a TMDB key. It lists every movie release and series premiere of the month, and it is free. My Library works without one.":
+    "Releases needs a TMDB key. It lists every movie release and series premiere of the month, and it is free. My Library works without one.",
+  "Couldn't load {names}. Check the connection and try again.":
+    "Couldn't load {names}. Check the connection and try again.",
+  "You aren't following anything yet. Open a show or movie and press Save to library, and its release days appear here. Or sign in to Stremio in Settings to bring the library you have.":
+    "You aren't following anything yet. Open a show or movie and press Save to library, and its release days appear here. Or sign in to Stremio in Settings to bring the library you have.",
+  "Find something": "Find something",
+  "Add a free TMDB key in Settings to see every movie release and series premiere of the month, not only the titles you follow.":
+    "Add a free TMDB key in Settings to see every movie release and series premiere of the month, not only the titles you follow.",
+  Premiere: "Premiere",
+  "1 movie": "1 movie",
+  "{n} movies": "{n} movies",
+  "Upcoming this week": "Upcoming this week",
+  "Nothing you follow is out in the next seven days.":
+    "Nothing you follow is out in the next seven days.",
+  "Set up {name} on your phone": "Set up {name} on your phone",
+  "Scan the code and choose your options.": "Scan the code and choose your options.",
+  "Install it to the same Stremio account you use here, and it appears on this TV.":
+    "Install it to the same Stremio account you use here, and it appears on this TV.",
+  "No account? Copy the link it gives you and add it under Add by link.":
+    "No account? Copy the link it gives you and add it under Add by link.",
+  "Add by link": "Add by link",
+  "Change its settings": "Change its settings",
+  "Working on it…": "Working on it…",
+  "Add-ons": "Add-ons",
+  "Add-ons bring catalogs, streams and subtitles. Harbor asks them in the order below, so keep the ones you trust at the top.":
+    "Add-ons bring catalogs, streams and subtitles. Harbor asks them in the order below, so keep the ones you trust at the top.",
+  "Turned off": "Turned off",
+  "Looking for your add-ons…": "Looking for your add-ons…",
+  "No add-ons yet. Pick some from Top rated, or add one by its link.":
+    "No add-ons yet. Pick some from Top rated, or add one by its link.",
+  "The add-on's link": "The add-on's link",
+  "Adding…": "Adding…",
+  "Add this add-on": "Add this add-on",
+  "★ {n} · Add": "★ {n} · Add",
+  "Loading add-ons…": "Loading add-ons…",
+  "The add-on directory isn't answering. You can still add one by its link.":
+    "The add-on directory isn't answering. You can still add one by its link.",
+  "Nothing here right now.": "Nothing here right now.",
+  "Number {n} of {total}": "Number {n} of {total}",
+  "If you're signed in to Stremio, it also leaves your account and your other devices. You can add it again at any time.":
+    "If you're signed in to Stremio, it also leaves your account and your other devices. You can add it again at any time.",
+  "The new order is saved on this TV, but didn't reach your Stremio account.":
+    "The new order is saved on this TV, but didn't reach your Stremio account.",
+  "{name} needs setting up first.": "{name} needs setting up first.",
+  "{name} was updated.": "{name} was updated.",
+  "{name} was removed.": "{name} was removed.",
+  "Page {n} didn't load. Press OK, then Try again.":
+    "Page {n} didn't load. Press OK, then Try again.",
+  off: "off",
+  "Private reading lasts until you close the reader. Nothing is kept here or sent to your lists.":
+    "Private reading lasts until you close the reader. Nothing is kept here or sent to your lists.",
+  "Back returns to the menu": "Back returns to the menu",
+  "Up and down scroll · Left and right jump a page · Back hides this menu":
+    "Up and down scroll · Left and right jump a page · Back hides this menu",
+  "Left turns to the next page · Back hides this menu":
+    "Left turns to the next page · Back hides this menu",
+  "Right turns to the next page · Back hides this menu":
+    "Right turns to the next page · Back hides this menu",
+  "Reader menu": "Reader menu",
+  "Page {n} of {total}": "Page {n} of {total}",
+  "Chapter {n} of {total}": "Chapter {n} of {total}",
+  "Scroll by itself": "Scroll by itself",
+  "Cover alone": "Cover alone",
+  "Cover paired": "Cover paired",
+  "Ask before next chapter": "Ask before next chapter",
+  "Dim: {level}": "Dim: {level}",
+  "Warmth: {level}": "Warmth: {level}",
+  "Gap between pages": "Gap between pages",
+  "No gap between pages": "No gap between pages",
+  "Scroll speed: {n}": "Scroll speed: {n}",
+  "Private: not kept": "Private: not kept",
+  "That's the newest chapter.": "That's the newest chapter.",
+  "End of chapter. Press again for {chapter}": "End of chapter. Press again for {chapter}",
+  "That's the first page.": "That's the first page.",
+  "{name} doesn't have {chapter}.": "{name} doesn't have {chapter}.",
+  "{name} didn't send this chapter.": "{name} didn't send this chapter.",
+  "Opening {chapter}…": "Opening {chapter}…",
+  "Search by name, in English or Japanese.": "Search by name, in English or Japanese.",
+  "{name} isn't available right now.": "{name} isn't available right now.",
+  "Type the whole link, starting with https://": "Type the whole link, starting with https://",
+  "{n} extensions at that link. Pick the ones you want.":
+    "{n} extensions at that link. Pick the ones you want.",
+  "That isn't a server address.": "That isn't a server address.",
+  "Version {version} is out.": "Version {version} is out.",
+  "Extension · version {version}": "Extension · version {version}",
+  "Your own server · {address}": "Your own server · {address}",
+  "Harbor lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Harbor.":
+    "Harbor lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Harbor.",
+  "Add an extension by link": "Add an extension by link",
+  "Add extension": "Add extension",
+  "Version {version}": "Version {version}",
+  "Your own Suwayomi server": "Your own Suwayomi server",
+  "Read in": "Read in",
+  "Same as Harbor ({language})": "Same as Harbor ({language})",
+  "Your reading places are kept. You can add it again at any time.":
+    "Your reading places are kept. You can add it again at any time.",
+  "Doesn't have it": "Doesn't have it",
+  "Not answering": "Not answering",
+  "{n} chapters · up to {latest}": "{n} chapters · up to {latest}",
+  "Continue {chapter}": "Continue {chapter}",
+  "No source has it": "No source has it",
+  "Finding sources…": "Finding sources…",
+  Follow: "Follow",
+  "AniList: {status}": "AniList: {status}",
+  "Your list": "Your list",
+  "AniList didn't save that. Try again in a moment.":
+    "AniList didn't save that. Try again in a moment.",
+  "Add a source to start reading": "Add a source to start reading",
+  "Harbor lists the titles. Extensions such as {names} bring the chapters.":
+    "Harbor lists the titles. Extensions such as {names} bring the chapters.",
+  "Plan to read": "Plan to read",
+  "All manga": "All manga",
+  "AniList isn't answering right now.": "AniList isn't answering right now.",
+  "Nothing matches.": "Nothing matches.",
+  "{name} can now control Harbor": "{name} can now control Harbor",
+  "Type this code on {name}": "Type this code on {name}",
+  "Only Harbor installed on a TV can be found by the iPhone app.":
+    "Only Harbor installed on a TV can be found by the iPhone app.",
+  "Off. iPhones can't find this TV.": "Off. iPhones can't find this TV.",
+  "This TV couldn't be announced on your Wi-Fi. Turn this off and on to try again.":
+    "This TV couldn't be announced on your Wi-Fi. Turn this off and on to try again.",
+  "On the iPhone, open TV remote and choose “{name}”. Both need the same Wi-Fi.":
+    "On the iPhone, open TV remote and choose “{name}”. Both need the same Wi-Fi.",
+  "Pick what plays, control it and type from your phone.":
+    "Pick what plays, control it and type from your phone.",
+  "Any phone": "Any phone",
+  "Scan a code with the camera. Opens in the browser, nothing to install.":
+    "Scan a code with the camera. Opens in the browser, nothing to install.",
+  "Show code": "Show code",
+  "Harbor on iPhone": "Harbor on iPhone",
+  "Paired iPhones": "Paired iPhones",
+  "Paired {date}": "Paired {date}",
+  "Forget {name}?": "Forget {name}?",
+  "It can't control this TV until it is paired again.":
+    "It can't control this TV until it is paired again.",
+  "Didn't load. Try again.": "Didn't load. Try again.",
+  Ages: "Ages",
+  "Movies rated {rating} and under": "Movies rated {rating} and under",
+  "Family and animated picks only. A TMDB key in Settings adds shows and age ratings.":
+    "Family and animated picks only. A TMDB key in Settings adds shows and age ratings.",
+  "Finding something good…": "Finding something good…",
+  "Nothing for this age right now. Try another age below.":
+    "Nothing for this age right now. Try another age below.",
+  "This device can't play this video format. Try a 1080p source.":
+    "This device can't play this video format. Try a 1080p source.",
 };
 
 export default uiFallback;

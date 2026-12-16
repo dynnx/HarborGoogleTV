@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
+import { cannotDecode } from "../src/lib/player/exo-video.ts";
 import { emptySnapshot } from "../src/lib/player/bridge.ts";
 import { continuationAppliesToSource } from "../src/lib/player/continue-playback";
 import { playbackSourceKey } from "../src/lib/playback-history";
@@ -77,6 +78,7 @@ function recoveryHarness() {
     getPlaybackBuffered: () => 0,
     usePlaybackFlag: (read: () => boolean) => read(),
     isLocalUrl: () => false,
+    cannotDecode,
     isTruncatedEnd: () => false,
     clearOnePickerCache: (...args: any[]) => cleared.push(args),
     isPlaybackActorCurrent: () => actorCurrent,
@@ -765,6 +767,48 @@ test("manual source recovery failure does not silently choose another title or s
   assert.equal(h.pickers.length, 0);
   assert.equal(h.bridge.destroyed, 0);
   assert.equal(h.render().sourceError?.host, "media.test");
+});
+
+const noDecoder = {
+  ...emptySnapshot,
+  status: "error" as const,
+  errorCode: "decode" as const,
+  errorMessage: "ERROR_CODE_DECODING_FAILED: Decoder failed: c2.android.hevc.decoder",
+};
+
+test("a picked file this device cannot decode gives way to one it can, at once", () => {
+  const h = recoveryHarness();
+  h.render({ instantPlay: false });
+  h.render({ snap: noDecoder });
+  assert.equal(h.bridge.loads.length, 0, "the same file is not loaded again");
+  assert.equal(h.proxyRequests.length, 0);
+  assert.deepEqual(h.pickers[0][2], { autoPlay: true, attempt: 0, resume: false });
+});
+
+test("a resumed movie without a picture is swapped, though its clock is far from zero", () => {
+  const h = recoveryHarness();
+  h.render({ instantPlay: false, snap: { ...emptySnapshot, status: "loading", positionSec: 900 } });
+  h.render({ snap: { ...noDecoder, positionSec: 900 } });
+  assert.equal(h.pickers[0][2].autoPlay, true);
+});
+
+test("an automatic pick this device cannot decode moves to the next, and gives up in the end", () => {
+  const h = recoveryHarness();
+  h.render({ snap: noDecoder });
+  assert.equal(h.pickers[0][2].attempt, 1);
+  const last = recoveryHarness();
+  last.render({ src: { ...last.params.src, attempt: 4 } });
+  last.render({ snap: noDecoder });
+  assert.equal(last.pickers.length, 0);
+  assert.equal(last.render().sourceError?.exhausted, true);
+});
+
+test("a file that has been playing is not swapped for another", () => {
+  const h = recoveryHarness();
+  const playing = { ...emptySnapshot, status: "playing" as const, positionSec: 10 };
+  h.render({ instantPlay: false, snap: { ...playing, firstFrameReady: true } });
+  h.render({ snap: noDecoder });
+  assert.equal(h.pickers.length, 0);
 });
 
 test("a source error names the provider the viewer picked, not the play URL", async () => {

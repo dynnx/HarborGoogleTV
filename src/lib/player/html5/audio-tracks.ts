@@ -33,3 +33,18 @@ export function readAudioTracks(v: HTMLVideoElement): TrackInfo[] {
   }
   return out;
 }
+
+function sameTrack(a: TrackInfo, b: TrackInfo): boolean {
+  const keys = Object.keys(b) as (keyof TrackInfo)[];
+  return Object.keys(a).length === keys.length && keys.every((key) => a[key] === b[key]);
+}
+
+/**
+ * The list the player already has, unless something in it changed. The lists are
+ * rebuilt on every time update, and a new array reads as a change there, which
+ * redrew the whole player four times a second for as long as a video ran.
+ */
+export function keepTracks(had: TrackInfo[], now: TrackInfo[]): TrackInfo[] {
+  if (had.length !== now.length) return now;
+  return now.every((track, i) => sameTrack(had[i], track)) ? had : now;
+}

@@ -1,5 +1,5 @@
-import Hls from "hls.js";
-import mpegts from "mpegts.js";
+import type HlsPlayer from "hls.js";
+import type MpegTs from "mpegts.js";
 import {
   initialPlayerSnapshot,
   type PlayerBridge,
@@ -31,7 +31,8 @@ import { markAddedSub } from "@/lib/subtitles/added-subs";
 import { generatedOfferLanguageCode } from "@/lib/subtitles/language";
 import type { SubTrack } from "./types";
 import type { SubtitleLoadMetadata } from "@/lib/subtitles/types";
-import { bufferedAhead, readAudioTracks, videoAudio } from "./audio-tracks";
+import { bufferedAhead, keepTracks, readAudioTracks, videoAudio } from "./audio-tracks";
+import { createExoVideo, exoAvailable, isExoVideo } from "../exo-video";
 import { mapErrorCode } from "./error-map";
 import { noteSubtitleOrigin } from "@/lib/subtitles/subtitle-memory";
 import { mountCustomPip } from "./pip";
@@ -45,6 +46,10 @@ import { PreparedSubtitleSeedBatch } from "@/lib/subtitles/seed-batch";
 import { isSafeProviderSubtitleUrl } from "@/lib/subtitles/provider-url";
 
 let DOCUMENT_PIP_KNOWN_BROKEN = false;
+
+// ExoPlayer reports where it is four times a second, so a check per frame would
+// only redo the same answer, on a chip that has no frames to spare.
+const EXO_CUE_TICK_MS = 100;
 
 export function createHtml5Bridge(): PlayerBridge {
   let video: HTMLVideoElement | null = null;
@@ -60,8 +65,8 @@ export function createHtml5Bridge(): PlayerBridge {
   let abLoopB: number | null = null;
   let mediaSessionBound = false;
   let pendingVolume = 1;
-  let hls: Hls | null = null;
-  let tsPlayer: ReturnType<typeof mpegts.createPlayer> | null = null;
+  let hls: HlsPlayer | null = null;
+  let tsPlayer: ReturnType<typeof MpegTs.createPlayer> | null = null;
   let isLiveSrc = false;
   let audioProbeDone = false;
   const subTracks: SubTrack[] = [];
@@ -70,6 +75,7 @@ export function createHtml5Bridge(): PlayerBridge {
   let subDelaySec = 0;
   let hideSdh = false;
   let cueTickerRaf: number | null = null;
+  let cueTickerId: number | null = null;
   let lastCueId = "";
   let lastSecondRaw: string | null = null;
   let lastSecondText = "";
@@ -121,8 +127,8 @@ export function createHtml5Bridge(): PlayerBridge {
       syncRateFactor === 1
         ? video.playbackRate
         : Math.round((video.playbackRate / syncRateFactor) * 1000) / 1000;
-    snap.audioTracks = readHlsAudioTracks() ?? readAudioTracks(video);
-    snap.subtitleTracks = readCustomSubtitleTracks();
+    snap.audioTracks = keepTracks(snap.audioTracks, readHlsAudioTracks() ?? readAudioTracks(video));
+    snap.subtitleTracks = keepTracks(snap.subtitleTracks, readCustomSubtitleTracks());
     snap.subDelaySec = subDelaySec;
     snap.videoWidth = video.videoWidth || 0;
     snap.videoHeight = video.videoHeight || 0;
@@ -169,8 +175,30 @@ export function createHtml5Bridge(): PlayerBridge {
     }));
   };
 
+  // Subtitles inside the file. Only ExoPlayer (Android TV) can read them; it
+  // sends the current line and everything else treats them like any other track.
+  const readEmbeddedSubtitleTracks = (): TrackInfo[] => {
+    if (!isExoVideo(video)) return [];
+    return video.embeddedSubtitles().map((t) => ({
+      id: t.id,
+      label: t.title || (t.lang ? t.lang.toUpperCase() : "Subtitle"),
+      lang: t.lang,
+      title: t.title,
+      codec: t.codec,
+      kind: "subtitle" as const,
+      selected: t.id === activeSubId,
+      external: false,
+      prepared: true,
+      forced: t.forced,
+      default: t.default,
+    }));
+  };
+
+  const isEmbeddedSubtitle = (id: string | null): boolean =>
+    id !== null && isExoVideo(video) && video.embeddedSubtitles().some((t) => t.id === id);
+
   const readCustomSubtitleTracks = (): TrackInfo[] => {
-    return subTracks.map((t) => ({
+    const added = subTracks.map((t) => ({
       id: t.id,
       label: t.title || (t.lang ? t.lang.toUpperCase() : "Subtitle"),
       lang: t.lang,
@@ -211,6 +239,7 @@ export function createHtml5Bridge(): PlayerBridge {
       matchReasons: t.metadata?.matchReasons,
       subId: t.metadata?.subId,
     }));
+    return [...readEmbeddedSubtitleTracks(), ...added];
   };
 
   const tickCues = () => {
@@ -218,7 +247,15 @@ export function createHtml5Bridge(): PlayerBridge {
     const t = (Number.isFinite(video.currentTime) ? video.currentTime : 0) - subDelaySec;
     let changed = false;
     const track = subTracks.find((s) => s.id === activeSubId);
-    if (!track || !track.cues) {
+    if (isEmbeddedSubtitle(activeSubId) && isExoVideo(video)) {
+      const cue = video.embeddedCue();
+      const text = hideSdh ? stripSdhText(cue.text) : cue.text;
+      if (text !== snap.subText) {
+        snap.subText = text;
+        snap.subStartSec = cue.startSec;
+        changed = true;
+      }
+    } else if (!track || !track.cues) {
       if (snap.subText !== "") {
         snap.subText = "";
         snap.subStartSec = 0;
@@ -256,11 +293,19 @@ export function createHtml5Bridge(): PlayerBridge {
   };
 
   const startCueTicker = () => {
-    if (cueTickerRaf != null) return;
+    if (cueTickerRaf != null || cueTickerId != null) return;
+    if (isExoVideo(video)) {
+      cueTickerId = window.setInterval(tickCues, EXO_CUE_TICK_MS);
+      return;
+    }
     cueTickerRaf = window.requestAnimationFrame(cueTickLoop);
   };
 
   const stopCueTicker = () => {
+    if (cueTickerId != null) {
+      window.clearInterval(cueTickerId);
+      cueTickerId = null;
+    }
     if (cueTickerRaf == null) return;
     window.cancelAnimationFrame(cueTickerRaf);
     cueTickerRaf = null;
@@ -658,6 +703,7 @@ export function createHtml5Bridge(): PlayerBridge {
       );
       if (settlement.current) {
         activeSubId = settlement.selectedId;
+        if (isExoVideo(video)) video.selectEmbeddedSubtitle(null);
         lastCueId = "";
       }
       refreshSnapshot();
@@ -709,7 +755,7 @@ export function createHtml5Bridge(): PlayerBridge {
   return {
     attach(h) {
       host = h;
-      const v = document.createElement("video");
+      const v = exoAvailable() ? createExoVideo() : document.createElement("video");
       v.playsInline = true;
       v.preload = "auto";
       v.style.width = "100%";
@@ -783,7 +829,25 @@ export function createHtml5Bridge(): PlayerBridge {
         bare.endsWith(".m3u8") || lowerUrl.includes("m3u8") || lowerUrl.includes("/playlist/");
       const isTs =
         bare.endsWith(".ts") || (isLiveSrc && !isHls && !/\.(mp4|webm|mov|mkv|mpd)$/.test(bare));
-      if (isHls && Hls.isSupported()) {
+      // Fetched when a stream needs them: together they are 780 KB of script, and
+      // a television, which plays everything through ExoPlayer, never does.
+      const needsLibrary = !isExoVideo(video);
+      const loadRevision = mediaRevision;
+      const Hls = needsLibrary && isHls ? (await import("hls.js")).default : null;
+      const mpegts = needsLibrary && isTs ? (await import("mpegts.js")).default : null;
+      if (!video || loadRevision !== mediaRevision) return;
+      if (isExoVideo(video)) {
+        // ExoPlayer reads every format itself and starts at the right place.
+        video.open({
+          url: src.url,
+          headers: src.headers,
+          startAtSec: pendingStart ?? undefined,
+          isLive: isLiveSrc,
+          // Like mpv: a load plays by itself. The recovery reloads rely on that.
+          play: !src.startPaused,
+        });
+        pendingStart = null;
+      } else if (Hls?.isSupported()) {
         hls = new Hls(
           isLiveSrc
             ? {
@@ -798,7 +862,7 @@ export function createHtml5Bridge(): PlayerBridge {
         hls.attachMedia(video);
         hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, refreshSnapshot);
         hls.on(Hls.Events.AUDIO_TRACK_SWITCHED, refreshSnapshot);
-      } else if (isTs && mpegts.isSupported()) {
+      } else if (mpegts?.isSupported()) {
         tsPlayer = mpegts.createPlayer(
           { type: "mpegts", url: src.url, isLive: isLiveSrc, cors: true },
           { enableWorker: true, liveBufferLatencyChasing: isLiveSrc, lazyLoadMaxDuration: 4 },
@@ -999,6 +1063,14 @@ export function createHtml5Bridge(): PlayerBridge {
       // The viewer picked (or turned subtitles off) themselves: a translation
       // still being fetched is no longer wanted.
       if (origin === "manual") cancelPendingTranslations();
+      if (isExoVideo(video)) video.selectEmbeddedSubtitle(isEmbeddedSubtitle(id) ? id : null);
+      if (id != null && isEmbeddedSubtitle(id)) {
+        mainSubtitleSelection.invalidate();
+        activeSubId = id;
+        lastCueId = "";
+        refreshSnapshot();
+        return;
+      }
       if (id == null) {
         mainSubtitleSelection.invalidate();
         activeSubId = null;

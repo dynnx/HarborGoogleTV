@@ -6,6 +6,8 @@ import { HarborAvatarSync } from "@/components/harbor-avatar-sync";
 import { HarborNameSync } from "@/components/harbor-name-sync";
 import { ProfileIdentitySync } from "@/lib/profile-identity-sync";
 import { ProfileSyncRunner } from "@/lib/profile-sync";
+import { RemoteHostMount } from "@/lib/remote/host-mount";
+import { RemoteOpenBridge } from "@/lib/remote/remote-open-bridge";
 import { SettingsProfileBridge } from "@/lib/settings-profile-bridge";
 import { TrackerProfileBridge } from "@/lib/tracker-profile-bridge";
 import { AnilistProvider } from "@/lib/anilist/provider";
@@ -18,6 +20,7 @@ import { FavoritesProvider } from "@/lib/iptv/favorites";
 import { LocalWatchlistProvider } from "@/lib/local-watchlist";
 import { MalProvider } from "@/lib/mal/provider";
 import { MangaFavoritesProvider } from "@/lib/manga-favorites";
+import { MangaTrackingRunner } from "@/lib/manga-tracking";
 import { MediaFavoritesProvider } from "@/lib/media-favorites";
 import { OnboardingProvider } from "@/lib/onboarding";
 import { ParentalProvider } from "@/lib/parental";
@@ -33,6 +36,7 @@ import { TogetherProvider } from "@/lib/together/provider";
 import { TopRankModalProvider } from "@/lib/top-rank-modal";
 import { TraktProvider } from "@/lib/trakt/provider";
 import { ViewProvider, useView } from "@/lib/view";
+import { BpPhoneLink } from "./phone/bp-phone-link";
 import { setBpTvShell } from "./bp-logic";
 import { setBpOverscanDefault, TEN_FOOT_OVERSCAN } from "./bp-safe-area";
 
@@ -117,6 +121,10 @@ function BpTvRoot() {
       <SettingsProfileBridge />
       <TrackerProfileBridge />
       <ProfileSyncRunner />
+      <MangaTrackingRunner />
+      <RemoteHostMount />
+      <RemoteOpenBridge />
+      <BpPhoneLink />
       {player && (
         <Suspense fallback={null}>
           <PlayerView

@@ -5,7 +5,7 @@ import { useBpLayoutReflow } from "./use-bp-row-layout";
 
 export type BpPagePhase = "nav" | "hero" | "row";
 
-export type BpHeroState = { phase: BpPagePhase; activeRow: number };
+export type BpHeroState = { phase: BpPagePhase; activeRow: number; railShift: number };
 
 function bpRootAboveThePage(page: HTMLElement): HTMLElement {
   return page.closest<HTMLElement>("[data-bp-root]") ?? page;
@@ -58,7 +58,7 @@ export function BpCatalogPage({
   return (
     <div ref={pageRef} className="relative flex h-full flex-col">
       <div data-bp-hero className="relative z-20 shrink-0">
-        {hero({ phase, activeRow })}
+        {hero({ phase, activeRow, railShift })}
       </div>
       {skeleton && entries.length === 0 ? (
         <div className="relative min-h-0 flex-1 overflow-hidden">{skeleton}</div>

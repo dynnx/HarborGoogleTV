@@ -1,5 +1,10 @@
 import { useEffect } from "react";
-import { isBigPictureActive, pushBigPicture } from "@/lib/big-picture";
+import {
+  goBigPictureTab,
+  isBigPictureActive,
+  pushBigPicture,
+  type BigPictureTabKind,
+} from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
 import { useProfiles } from "@/lib/profiles";
 import { useView, type PlayEpisode } from "@/lib/view";
@@ -28,6 +33,20 @@ type RemoteOpen =
       episode?: number;
       resume?: boolean;
     };
+
+const BIG_PICTURE_TABS: readonly string[] = [
+  "home",
+  "discover",
+  "anime",
+  "shows",
+  "movies",
+  "live",
+  "sports",
+  "library",
+  "collections",
+  "manga",
+  "settings",
+] satisfies BigPictureTabKind[];
 
 type MetaOpen = Extract<RemoteOpen, { metaId: string }>;
 
@@ -66,22 +85,42 @@ export function RemoteOpenBridge() {
       const d = (e as CustomEvent<RemoteOpen>).detail;
       if (!d) return;
       if (d.action === "goView") {
+        if (isBigPictureActive() && BIG_PICTURE_TABS.includes(d.view)) {
+          goBigPictureTab(d.view as BigPictureTabKind);
+          return;
+        }
         setView(d.view as Parameters<typeof setView>[0]);
         return;
       }
       if (d.action === "openService") {
+        if (isBigPictureActive()) {
+          pushBigPicture({
+            kind: "service",
+            service: d.service as NonNullable<Parameters<typeof openService>[0]>,
+          });
+          return;
+        }
         openService(d.service as Parameters<typeof openService>[0]);
         return;
       }
       if (d.action === "openMeta" && d.metaId.startsWith("person:")) {
         const pid = Number(d.metaId.slice(7));
-        if (Number.isFinite(pid)) openPerson(pid);
+        if (!Number.isFinite(pid)) return;
+        if (isBigPictureActive())
+          pushBigPicture({ kind: "person", personId: pid, name: d.name ?? "" });
+        else openPerson(pid);
         return;
       }
       const meta = toMeta(d);
       if (isBigPictureActive()) {
         const metaId = `${meta.type}:${meta.id}`;
-        if (d.action === "playMeta") requestBpPlay(metaId);
+        if (d.action === "playMeta")
+          requestBpPlay(
+            metaId,
+            d.season != null && d.episode != null
+              ? { season: d.season, episode: d.episode }
+              : undefined,
+          );
         pushBigPicture({ kind: "detail", metaId });
         return;
       }

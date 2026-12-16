@@ -34,8 +34,10 @@ export type BpFilterGroup = {
  */
 export function BpLibraryFilters({
   groups,
+  title = "Filters",
   onClose,
 }: {
+  title?: string;
   groups: readonly BpFilterGroup[];
   onClose: () => void;
 }) {
@@ -67,7 +69,7 @@ export function BpLibraryFilters({
     <div
       data-bp-dialog
       role="dialog"
-      aria-label={t("Filters")}
+      aria-label={t(title)}
       className="absolute inset-0 z-[60] flex items-center justify-center bg-[var(--bp-void)]/88 px-[var(--bp-gutter)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
     >
       <div
@@ -76,7 +78,7 @@ export function BpLibraryFilters({
         className="flex max-h-[86vh] w-[min(1100px,92vw)] flex-col gap-[clamp(10px,1.4vh,22px)] overflow-y-auto rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(18px,2.4vh,40px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <h2 className="font-display text-[clamp(20px,3.1vh,42px)] font-semibold tracking-[-0.02em] text-ink">
-          {t("Filters")}
+          {t(title)}
         </h2>
 
         {groups.map((group) => (

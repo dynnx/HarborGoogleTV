@@ -43,6 +43,16 @@ import {
   BpDiscover,
   BpLibrary,
   BpLive,
+  BpManga,
+  BpMangaSearch,
+  BpMangaSources,
+  BpMangaTitle,
+  BpMore,
+  BpKids,
+  BpCalendar,
+  BpTogether,
+  BpAddonManager,
+  BpPhone,
   BpMovies,
   BpPerson,
   BpSearch,
@@ -54,6 +64,7 @@ import {
   BpRouteFallback,
   BpStreams,
   bpWarmRoutes,
+  whenBpQuiet,
 } from "./bp-routes";
 import { bpAddonIngestRows } from "./addons/bp-addon-posters";
 import { useBpCatalog } from "./use-bp-catalog";
@@ -77,6 +88,7 @@ import { pushBpBack, runBpBack } from "./bp-back";
 import { BpQuickPanel } from "./bp-quick-panel";
 import { BpScreensaver } from "./bp-screensaver";
 import { BpControllerToast } from "./bp-controller-toast";
+import { BpTogetherLayer } from "./together/bp-together-layer";
 
 // The ten-foot player is NOT mounted here. It needs the player's live state,
 // which lives in views/player, so views/player/bp-ten-foot.tsx mounts it and
@@ -104,6 +116,16 @@ const HINTS: Record<string, BpAction[]> = {
   "tmdb-collection": ["select", "back"],
   service: ["select", "back", "tabs"],
   addon: ["select", "back"],
+  manga: ["select", "back", "tabs"],
+  "manga-search": ["select", "back"],
+  "manga-sources": ["select", "back"],
+  "manga-title": ["select", "back"],
+  more: ["select", "back", "tabs"],
+  "more-kids": ["select", "back"],
+  "more-calendar": ["select", "back"],
+  "more-together": ["select", "back"],
+  "more-addons": ["select", "back"],
+  "more-phone": ["select", "back"],
   settings: ["select", "back", "tabs"],
 };
 
@@ -122,12 +144,20 @@ type BpSourcesTarget = {
   resume: boolean;
   auto: boolean;
   applyPreference: boolean;
+  /** How many sources already failed on their own, and a number that forces a fresh list. */
+  attempt?: number;
+  revision?: number;
 };
+
+const TV_AWARDS_AFTER_MS = 20_000;
+
+// After this many dead sources in a row the list waits for a choice.
+const AUTO_SOURCE_LIMIT = 5;
 
 export function BigPictureShell() {
   const t = useT();
   const { active, stack } = useBigPicture();
-  const { picker, player } = useView();
+  const { picker, player, exitPlayback } = useView();
   const route = stack[stack.length - 1] ?? { kind: "home" as const };
   const rootRef = useRef<HTMLDivElement | null>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -201,7 +231,9 @@ export function BigPictureShell() {
   useEffect(() => {
     if (introUp) return;
     bpBootSplashDismiss(true);
-    ensureBundledAwards();
+    // 2 MB to read and 16,000 titles to index, for small marks on some posters.
+    if (isAndroidTv()) whenBpQuiet(ensureBundledAwards, TV_AWARDS_AFTER_MS);
+    else ensureBundledAwards();
     bpWarmRoutes();
   }, [introUp]);
   // Setup waits for the splash. Two full-screen takeovers at z-60 at once would
@@ -382,6 +414,24 @@ export function BigPictureShell() {
     setSources(null);
   }, [routeId]);
 
+  // The player asks for the desktop's source picker when a load is cancelled or a
+  // source dies. A television has nothing that draws it, and the shell hides while
+  // it is up, so the request opens this shell's own list instead.
+  useEffect(() => {
+    if (!picker || !bpTvShell()) return;
+    const attempt = picker.attempt ?? 0;
+    exitPlayback();
+    setSources({
+      meta: picker.meta,
+      episode: picker.episode,
+      resume: picker.resume ?? true,
+      auto: Boolean(picker.autoPlay) && attempt <= AUTO_SOURCE_LIMIT,
+      applyPreference: false,
+      attempt,
+      revision: picker.pickerRevision,
+    });
+  }, [picker, exitPlayback]);
+
   const rootStyle = useMemo<CSSProperties | undefined>(() => {
     const o = bpOverscan();
     const vars = o > 0 ? ({ "--bp-overscan": String(o) } as CSSProperties) : undefined;
@@ -418,7 +468,9 @@ export function BigPictureShell() {
           {route.kind !== "search" &&
             route.kind !== "live" &&
             route.kind !== "sports" &&
-            route.kind !== "sports-event" && (
+            route.kind !== "sports-event" &&
+            !route.kind.startsWith("manga") &&
+            (route.kind === "more-kids" || !route.kind.startsWith("more")) && (
               <BpAmbient pool={mosaicPool} still={route.kind === "anime"} />
             )}
           <BpTopBar active={activeTab} />
@@ -441,7 +493,8 @@ export function BigPictureShell() {
             className="absolute inset-0 [animation:bp-enter_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
           >
             <Suspense fallback={<BpRouteFallback />}>
-              {route.kind === "home" && <BpHome onSelect={openDetail} />}
+              {route.kind === "home" &&
+                (kid ? <BpKids onSelect={openDetail} /> : <BpHome onSelect={openDetail} />)}
               {route.kind === "anime" && <BpAnime onSelect={openDetail} />}
               {route.kind === "shows" && <BpShows onSelect={openDetail} />}
               {route.kind === "movies" && <BpMovies onSelect={openDetail} />}
@@ -496,17 +549,30 @@ export function BigPictureShell() {
                   onSelect={openDetail}
                 />
               )}
+              {route.kind === "manga" && <BpManga />}
+              {route.kind === "manga-search" && <BpMangaSearch />}
+              {route.kind === "manga-sources" && <BpMangaSources />}
+              {route.kind === "manga-title" && (
+                <BpMangaTitle listing={route.listing} resume={route.resume} />
+              )}
+              {route.kind === "more" && <BpMore />}
+              {route.kind === "more-kids" && <BpKids onSelect={openDetail} />}
+              {route.kind === "more-calendar" && <BpCalendar onSelect={openDetail} />}
+              {route.kind === "more-together" && <BpTogether />}
+              {route.kind === "more-addons" && <BpAddonManager />}
+              {route.kind === "more-phone" && <BpPhone />}
               {route.kind === "settings" && <BpSettings />}
             </Suspense>
           </main>
           {sources && (
             <Suspense fallback={<BpRouteFallback />}>
               <BpStreams
-                key={`${sources.meta.id}:${sources.episode?.videoId ?? ""}`}
+                key={`${sources.meta.id}:${sources.episode?.videoId ?? ""}:${sources.revision ?? ""}`}
                 meta={sources.meta}
                 episode={sources.episode}
                 resume={sources.resume}
                 autoPlay={sources.auto}
+                attempt={sources.attempt}
                 applyPreference={sources.applyPreference}
                 onClose={() => setSources(null)}
               />
@@ -523,7 +589,7 @@ export function BigPictureShell() {
             />
           )}
           {who.open && <BpWhoIsWatching onClose={who.close} />}
-          {quickOpen && <BpQuickPanel onClose={() => setQuickOpen(false)} />}
+          {quickOpen && <BpQuickPanel kid={kid !== null} onClose={() => setQuickOpen(false)} />}
           {phoneOpen && <BpPhoneTyping onClose={() => setPhoneOpen(false)} />}
           {confirmExit && (
             <BpExitConfirm
@@ -553,6 +619,10 @@ export function BigPictureShell() {
             jump={layer === "" && route.kind !== "search"}
           />
           <BpScreensaver blocked={introUp || layer !== ""} />
+          <BpTogetherLayer
+            blocked={introUp || onboarding.open || who.open}
+            onSources={openSources}
+          />
           <BpControllerToast />
         </div>,
         document.body,

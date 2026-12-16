@@ -211,10 +211,20 @@ export function bpBoxPx(box: BpArtBox): number {
   return base * bpBoxUpscale();
 }
 
-export const BP_TILE_BOX: Record<"poster" | "wide", BpArtBox> = {
-  poster: { min: 177, vw: 13, max: 220 },
-  wide: { min: 230, vw: 19, max: 380 },
-};
+const GOOGLE_TV =
+  typeof navigator !== "undefined" && (navigator.userAgent || "").includes("Android TV");
+
+// Harbor's Apple TV app draws posters 220 and wide cards 400 across a 1920
+// screen. Google TV takes the same shares, so a row holds as many cards.
+export const BP_TILE_BOX: Record<"poster" | "wide", BpArtBox> = GOOGLE_TV
+  ? {
+      poster: { min: 110, vw: 11.46, max: 220 },
+      wide: { min: 200, vw: 20.83, max: 400 },
+    }
+  : {
+      poster: { min: 177, vw: 13, max: 220 },
+      wide: { min: 230, vw: 19, max: 380 },
+    };
 
 export const BP_FLUID_BOX: Record<"wide", BpArtBox> = {
   wide: { min: 240, vw: 20, max: 400 },

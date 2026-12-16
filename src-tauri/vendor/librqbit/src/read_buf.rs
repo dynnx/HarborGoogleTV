@@ -8,6 +8,9 @@ use peer_binary_protocol::{
 };
 use tokio::io::AsyncReadExt;
 
+// Peers send a keep-alive every two minutes. One that skips it is gone.
+const IDLE_LIMIT: Duration = Duration::from_secs(150);
+
 pub struct ReadBuf {
     buf: Vec<u8>,
     // How many bytes into the buffer we have read from the connection.
@@ -72,7 +75,9 @@ impl ReadBuf {
         &mut self,
         mut conn: impl AsyncReadExt + Unpin,
         timeout: Duration,
+        is_idle: impl Fn() -> bool,
     ) -> anyhow::Result<MessageBorrowed<'_>> {
+        let mut quiet = Duration::ZERO;
         loop {
             let need_additional_bytes =
                 match MessageBorrowed::deserialize(&self.buf[self.processed..self.filled]) {
@@ -90,9 +95,17 @@ impl ReadBuf {
                 };
             self.prepare_for_read(need_additional_bytes);
             debug_assert!(!self.buf[self.filled..].is_empty());
-            let size = with_timeout(timeout, conn.read(&mut self.buf[self.filled..]))
-                .await
-                .context("error reading from peer")?;
+            let read = conn.read(&mut self.buf[self.filled..]);
+            let size = match tokio::time::timeout(timeout, read).await {
+                Ok(size) => size.context("error reading from peer")?,
+                Err(_) => {
+                    quiet += timeout;
+                    if quiet < IDLE_LIMIT && is_idle() {
+                        continue;
+                    }
+                    anyhow::bail!("error reading from peer: timeout at {timeout:?}");
+                }
+            };
             if size == 0 {
                 anyhow::bail!("disconnected while reading, read so far: {}", self.filled)
             }

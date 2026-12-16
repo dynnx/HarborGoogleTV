@@ -37,6 +37,10 @@ pub trait PeerConnectionHandler {
     fn should_transmit_have(&self, id: ValidPieceIndex) -> bool;
     fn on_uploaded_bytes(&self, bytes: u32);
     fn read_chunk(&self, chunk: &ChunkInfo, buf: &mut [u8]) -> anyhow::Result<()>;
+    /// True while we have asked this peer for nothing, so its silence is no fault.
+    fn is_idle(&self) -> bool {
+        false
+    }
     fn update_my_extended_handshake(
         &self,
         _handshake: &mut ExtendedHandshake<ByteBuf>,
@@ -288,7 +292,11 @@ impl<H: PeerConnectionHandler> PeerConnection<H> {
             let keep_alive_interval = self
                 .options
                 .keep_alive_interval
-                .unwrap_or_else(|| Duration::from_secs(120));
+                .unwrap_or_else(|| {
+                    // With a budget we are often silent on purpose. Some clients hang up after 10 s.
+                    let limited = crate::storage_window::storage_budget() > 0;
+                    Duration::from_secs(if limited { 8 } else { 120 })
+                });
 
             if self.handler.should_send_bitfield() {
                 let len = self
@@ -415,7 +423,7 @@ impl<H: PeerConnectionHandler> PeerConnection<H> {
         let reader = async move {
             loop {
                 let message = read_buf
-                    .read_message(&mut read, rwtimeout)
+                    .read_message(&mut read, rwtimeout, || self.handler.is_idle())
                     .await
                     .context("error reading message")?;
                 trace!("received: {:?}", &message);

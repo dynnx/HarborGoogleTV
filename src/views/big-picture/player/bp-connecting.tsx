@@ -70,6 +70,7 @@ export function BpConnecting({
   src,
   snap,
   forceShow,
+  held,
   failed,
   engineStats = null,
   onCancel,
@@ -79,6 +80,8 @@ export function BpConnecting({
   src: PlayerSrc;
   snap: PlayerSnapshot;
   forceShow?: boolean;
+  /** Watch together: the picture is loaded and held at the start until the room begins. */
+  held?: boolean;
   failed?: boolean;
   engineStats?: EngineStats | null;
   onCancel: () => void;
@@ -99,7 +102,7 @@ export function BpConnecting({
 
   const everPlayedRef = useRef(false);
   const hasProgress = usePlaybackFlag(() => getPlaybackPosition() > 0.3);
-  if (hasProgress && (snap.durationSec > 0 || snap.status === "playing")) {
+  if (held || (hasProgress && (snap.durationSec > 0 || snap.status === "playing"))) {
     everPlayedRef.current = true;
   }
   const sessionKey = `${src.meta.id}::${src.episode?.season ?? ""}:${src.episode?.episode ?? ""}`;

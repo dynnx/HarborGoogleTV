@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isAndroidTv } from "@/lib/platform";
 import { useBpT } from "./bp-i18n";
 
 type Kind = "dualsense" | "xbox" | "generic";
@@ -101,7 +102,15 @@ function label(kind: Kind, t: (s: string) => string): string {
 // floor, holds it, and drops it. It listens to the browser's own connect event
 // rather than the app's gamepad store, so it fires even when controller-as-input
 // is switched off in settings, and reads DualSense and Xbox alike off gamepad.id.
+//
+// Not on a television. Listening is what makes Chromium poll every input device for as
+// long as the app is open, 6 percent of a core on an onn. stick, and the stick's own
+// remote counts as a joystick, so what it announces there is the remote.
 export function BpControllerToast() {
+  return isAndroidTv() ? null : <BpControllerCard />;
+}
+
+function BpControllerCard() {
   const t = useBpT();
   const seqRef = useRef(0);
   const [pad, setPad] = useState<{ kind: Kind; key: number } | null>(null);

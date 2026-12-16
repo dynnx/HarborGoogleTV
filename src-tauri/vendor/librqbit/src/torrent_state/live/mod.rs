@@ -89,6 +89,7 @@ use crate::{
     },
     session::CheckedIncomingConnection,
     session_stats::atomic::AtomicSessionStats,
+    storage_window::{can_discard, discard_failed, storage_budget, window},
     torrent_state::{peer::Peer, utils::atomic_inc},
     type_aliases::{DiskWorkQueueSender, FilePriorities, FileStorage, PeerHandle, BF},
 };
@@ -107,7 +108,7 @@ use self::{
 
 use super::{
     paused::TorrentStatePaused,
-    streaming::TorrentStreams,
+    streaming::{TorrentStreams, PER_STREAM_BUF_DEFAULT},
     utils::{timeit, TimedExistence},
     ManagedTorrentShared, TorrentMetadata,
 };
@@ -774,6 +775,83 @@ impl TorrentStateLive {
             )
     }
 
+    pub(crate) fn wake_idle_peers(&self) {
+        if storage_budget() == 0 {
+            return;
+        }
+        self.reconnect_all_not_needed_peers();
+        self.new_pieces_notify.notify_waiters();
+    }
+
+    /// Whether another piece still fits the budget. When it does not, pieces no
+    /// reader is near are given back to the disk first, oldest part of the file
+    /// first.
+    fn make_room(&self, g: &mut TorrentStateLocked, budget: u64) -> anyhow::Result<bool> {
+        let piece = self.lengths.default_piece_length() as u64;
+        let asked = g.inflight_pieces.len() as u64 * piece;
+        let chunks = g.get_chunks_mut()?;
+        let used = chunks.get_hns().have_bytes + asked;
+        if used + piece <= budget {
+            return Ok(true);
+        }
+        if !can_discard() {
+            return Ok(false);
+        }
+        let (ahead, behind) = window(budget);
+        let keep = self.streams.keep(&self.lengths, ahead, behind);
+        // With no reader there is nothing to tell a useful piece from a used one.
+        if keep.is_empty() {
+            return Ok(false);
+        }
+        // A batch, so this does not run again for every piece.
+        let want = (used + piece - budget).max(32 * 1024 * 1024);
+        let mut found = 0;
+        let mut drop = Vec::new();
+        for info in self.lengths.iter_piece_infos() {
+            if found >= want {
+                break;
+            }
+            let id = info.piece_index;
+            if chunks.is_piece_have(id) && !keep.iter().any(|r| r.contains(&id.get())) {
+                found += info.len as u64;
+                drop.push(id);
+            }
+        }
+        if drop.is_empty() {
+            return Ok(false);
+        }
+        // The list of pieces on disk must never claim one that is gone, not even
+        // after the power was cut, so it is saved before any data goes.
+        for id in &drop {
+            chunks.forget_piece(*id, &self.metadata.file_infos);
+        }
+        chunks.get_have_pieces_mut().flush()?;
+        let left = chunks.get_hns().have_bytes;
+        self.stats.have_bytes.store(left, Ordering::Relaxed);
+        for id in &drop {
+            if let Err(e) = self.discard_piece(*id) {
+                warn!("cannot free disk space while streaming: {e:#}");
+                discard_failed();
+                break;
+            }
+        }
+        Ok(left + asked + piece <= budget)
+    }
+
+    fn discard_piece(&self, id: ValidPieceIndex) -> anyhow::Result<()> {
+        let start = self.lengths.piece_offset(id);
+        let end = start + self.lengths.piece_length(id) as u64;
+        for (idx, fi) in self.metadata.file_infos.iter().enumerate() {
+            let from = start.max(fi.offset_in_torrent);
+            let to = end.min(fi.offset_in_torrent + fi.len);
+            if from < to {
+                self.files
+                    .discard(idx, from - fi.offset_in_torrent, to - from)?;
+            }
+        }
+        Ok(())
+    }
+
     fn on_piece_completed(&self, id: ValidPieceIndex) -> anyhow::Result<()> {
         if let Err(e) = self.files.on_piece_completed(id) {
             debug!(?id, "file storage errored in on_piece_completed(): {e:#}");
@@ -1046,7 +1124,28 @@ impl PeerConnectionHandler for &PeerHandler {
     }
 
     fn read_chunk(&self, chunk: &ChunkInfo, buf: &mut [u8]) -> anyhow::Result<()> {
-        self.state.file_ops().read_chunk(self.addr, chunk, buf)
+        self.state.file_ops().read_chunk(self.addr, chunk, buf)?;
+        // The piece may have been given back to the disk while it was being read.
+        if storage_budget() > 0
+            && !self
+                .state
+                .lock_read("read_chunk_still_have")
+                .get_chunks()?
+                .is_piece_have(chunk.piece_index)
+        {
+            bail!("piece {} is no longer stored", chunk.piece_index);
+        }
+        Ok(())
+    }
+
+    fn is_idle(&self) -> bool {
+        storage_budget() > 0
+            && !self.locked.read().i_am_choked
+            && self
+                .state
+                .peers
+                .with_live(self.addr, |live| live.inflight_requests.is_empty())
+                .unwrap_or_default()
     }
 
     fn on_extended_handshake(&self, hs: &ExtendedHandshake<ByteBuf>) -> anyhow::Result<()> {
@@ -1125,6 +1224,10 @@ impl PeerHandler {
             }
         };
         let prev = pe.value_mut().take_state(peers);
+        // It hung up because we had nothing to ask it for: no reason to avoid it.
+        let left_idle = storage_budget() > 0
+            && self.counters.fetched_chunks.load(Ordering::Relaxed) > 0
+            && matches!(&prev, PeerState::Live(live) if live.inflight_requests.is_empty());
 
         match prev {
             PeerState::Connecting(_) => {}
@@ -1163,6 +1266,12 @@ impl PeerHandler {
                 return Ok(());
             }
         };
+
+        if left_idle && !self.incoming {
+            trace!("idle peer left, it is called again when a reader moves on");
+            pe.value_mut().set_state(PeerState::NotNeeded, peers);
+            return Ok(());
+        }
 
         self.counters.errors.fetch_add(1, Ordering::Relaxed);
 
@@ -1236,6 +1345,12 @@ impl PeerHandler {
                     return Ok(None);
                 }
                 let mut g = self.state.lock_write("reserve_next_needed_piece");
+                let budget = storage_budget();
+                let ahead = if budget == 0 || !self.state.make_room(&mut g, budget)? {
+                    PER_STREAM_BUF_DEFAULT
+                } else {
+                    window(budget).0.max(PER_STREAM_BUF_DEFAULT)
+                };
 
                 let n = {
                     let mut n_opt = None;
@@ -1244,13 +1359,21 @@ impl PeerHandler {
                     let priority_streamed_pieces = self
                         .state
                         .streams
-                        .iter_next_pieces(&self.state.lengths)
+                        .iter_next_pieces(&self.state.lengths, ahead)
                         .filter(|pid| {
                             !chunk_tracker.is_piece_have(*pid)
                                 && !g.inflight_pieces.contains_key(pid)
                         });
-                    let natural_order_pieces = chunk_tracker
-                        .iter_queued_pieces(&g.file_priorities, &self.state.metadata.file_infos);
+                    // With a budget only what a reader is about to need is worth the space.
+                    let natural_order_pieces = (budget == 0)
+                        .then(|| {
+                            chunk_tracker.iter_queued_pieces(
+                                &g.file_priorities,
+                                &self.state.metadata.file_infos,
+                            )
+                        })
+                        .into_iter()
+                        .flatten();
                     for n in priority_streamed_pieces.chain(natural_order_pieces) {
                         if bf.get(n.get() as usize).map(|v| *v) == Some(true) {
                             n_opt = Some(n);

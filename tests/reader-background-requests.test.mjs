@@ -302,6 +302,7 @@ test("manga plugin workers isolate background requests and dispose both modes", 
       },
     },
     "./adapter": { toSummaries: (v) => v, toChapters: (v) => v },
+    "../seanime/runtime": {},
   });
   const plugin = { id: "source", name: "Source" };
   await pluginProvider(plugin, true).search("Title", 0);

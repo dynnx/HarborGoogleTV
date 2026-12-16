@@ -40,12 +40,17 @@ export function BpSearchField({
   typing,
   onStartTyping,
   inputRef,
+  placeholder = "Search Harbor",
+  phone = true,
 }: {
   query: string;
   onQuery: (q: string) => void;
   typing: boolean;
   onStartTyping: () => void;
   inputRef: RefObject<HTMLInputElement | null>;
+  placeholder?: string;
+  /** Typing on the phone fills Harbor's own search, so other fields go without. */
+  phone?: boolean;
 }) {
   const t = useBpT();
   // The ring has to be painted here, not by the token sheet. data-bp-tile is on
@@ -90,8 +95,8 @@ export function BpSearchField({
             }
             e.preventDefault();
           }}
-          placeholder={t("Search Harbor")}
-          aria-label={t("Search Harbor")}
+          placeholder={t(placeholder)}
+          aria-label={t(placeholder)}
           className="min-w-0 flex-1 bg-transparent text-[clamp(16px,2.4vh,30px)] font-semibold text-ink outline-none placeholder:text-ink-subtle"
         />
         <button
@@ -105,20 +110,22 @@ export function BpSearchField({
           <Keyboard size={16} strokeWidth={2.2} />
           {t("Type")}
         </button>
-        <button
-          type="button"
-          data-bp-focusable
-          data-bp-chip
-          onClick={() => {
-            SFX.open();
-            window.dispatchEvent(new CustomEvent("bp:phone-typing"));
-          }}
-          aria-label={t("Type on your phone")}
-          className={`${ICON_CHIP} border border-[var(--bp-edge)] text-ink-subtle`}
-        >
-          <Smartphone size={16} strokeWidth={2.2} />
-          {t("Phone")}
-        </button>
+        {phone && (
+          <button
+            type="button"
+            data-bp-focusable
+            data-bp-chip
+            onClick={() => {
+              SFX.open();
+              window.dispatchEvent(new CustomEvent("bp:phone-typing"));
+            }}
+            aria-label={t("Type on your phone")}
+            className={`${ICON_CHIP} border border-[var(--bp-edge)] text-ink-subtle`}
+          >
+            <Smartphone size={16} strokeWidth={2.2} />
+            {t("Phone")}
+          </button>
+        )}
       </div>
     </div>
   );

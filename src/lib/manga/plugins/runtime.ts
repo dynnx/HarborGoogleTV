@@ -1,6 +1,7 @@
 import type { MangaProvider } from "../types";
 import type { InstalledPlugin } from "./types";
 import { PluginWorker, INTERACTIVE_PLUGIN_TIMEOUT_MS } from "./worker-host";
+import { SEANIME_HTTP_POLICY, seanimeSource } from "../seanime/runtime";
 import { toSummaries, toSummary, toChapters, toStrings, toTags } from "./adapter";
 
 const workers = new Map<string, PluginWorker>();
@@ -11,7 +12,8 @@ function workerFor(p: InstalledPlugin, background = false): PluginWorker {
   let w = workers.get(key);
   if (!w) {
     w = new PluginWorker(p, {
-      httpPolicy: { background },
+      httpPolicy: { ...(p.format === "seanime" ? SEANIME_HTTP_POLICY : null), background },
+      source: p.format === "seanime" ? () => seanimeSource(p) : undefined,
       callTimeoutMs: background ? undefined : INTERACTIVE_PLUGIN_TIMEOUT_MS,
       onHttpRequest: (url) => {
         if (sourceOrigins.has(key)) return;

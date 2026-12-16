@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { pushBigPicture } from "@/lib/big-picture";
 import { readSnapshot, useSnapshotVersion } from "@/lib/snapshots";
@@ -9,6 +9,7 @@ import {
   libraryMetaType,
   type LibraryItem,
 } from "@/lib/stremio";
+import { sameBpRowProps } from "./bp-row-same";
 import { forceBpMeta, publishBpMeta, registerBpTarget } from "./bp-focus-meta";
 import { requestBpPlay } from "./bp-play-request";
 import { useBpT } from "./bp-i18n";
@@ -227,7 +228,7 @@ export function BpCwCard({
 
 const CW_PLACEHOLDERS = 5;
 
-export function BpCwRow({
+function BpCwRowBody({
   items,
   onSelect,
   autofocusFirst,
@@ -302,3 +303,5 @@ export function BpCwRow({
     </section>
   );
 }
+
+export const BpCwRow = memo(BpCwRowBody, sameBpRowProps);

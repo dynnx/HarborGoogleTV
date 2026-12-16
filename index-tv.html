@@ -31,6 +31,10 @@
              hero logo at 20vh by 64vw pushing the rows off the bottom; that is
              capped in bp-spotlight.tsx instead. Settled by eye, never derived. */
           var CANVAS = 1140;
+          // Google TV is matched to Harbor's Apple TV app instead, side by side:
+          // at 1280 the type lands on its sizes, and bp-art.ts and bp-tokens.ts
+          // set the posters and margins to its shares of the screen.
+          if (/Android TV/.test(navigator.userAgent || "")) CANVAS = 1280;
           var ua = navigator.userAgent || "";
           var tv =
             /\bAFT[A-Z0-9]+\b/.test(ua) ||

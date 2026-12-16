@@ -1,14 +1,19 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { isHydratableChannel } from "@/lib/iptv/channel-hydration";
 import type { EpgProgram, IptvChannel } from "@/lib/iptv/types";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useView } from "@/lib/view";
 import { usePageVisible } from "@/lib/visibility";
 import { useChannelHydration } from "@/views/live/hooks/use-channel-hydration";
-import { MultiPlayer } from "@/views/multiview/multi-player";
 import { BpGuidePortalArt } from "./bp-guide-portal-art";
 import { useBpT } from "./bp-i18n";
 import { subscribeBpTick } from "./bp-live-tick";
+
+// The stream libraries behind it are 780 KB of script. Home draws this file, so a
+// plain import put them in front of the television's first screen.
+const MultiPlayer = lazy(() =>
+  import("@/views/multiview/multi-player").then((m) => ({ default: m.MultiPlayer })),
+);
 
 // 400ms is what a JSON hover-preview uses. A video mount is heavier than a
 // fetch, so holding Down through a category must not spawn one per channel.
@@ -151,19 +156,21 @@ export function BpGuidePortal({
           className="absolute inset-0 transition-opacity duration-[420ms] ease-[var(--bp-ease)]"
           style={{ opacity: playing ? 1 : 0 }}
         >
-          <MultiPlayer
-            key={channel.id}
-            url={channel.url}
-            muted
-            exclusive
-            cover
-            onPlaying={() => setPlaying(true)}
-            onError={() => {
-              FAILED.add(channel.id);
-              setPlaying(false);
-              markFailed();
-            }}
-          />
+          <Suspense fallback={null}>
+            <MultiPlayer
+              key={channel.id}
+              url={channel.url}
+              muted
+              exclusive
+              cover
+              onPlaying={() => setPlaying(true)}
+              onError={() => {
+                FAILED.add(channel.id);
+                setPlaying(false);
+                markFailed();
+              }}
+            />
+          </Suspense>
         </div>
       )}
 

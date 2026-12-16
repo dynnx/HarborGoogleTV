@@ -69,6 +69,8 @@ export const DURABLE_PREFIXES = [
   "harbor.media-server.connections.v1",
   "harbor.auto-download.v1",
   "harbor.kids.learn.v1",
+  // Which title a manga place on the TV belongs to.
+  "harbor.manga.listings.v1",
 ];
 
 // Exact keys, not prefixes: the profile roster the per-profile keys belong to and the onboarding flags (not harbor.onboarding.bp).

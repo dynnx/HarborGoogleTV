@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { StreamingService } from "@/lib/settings/types";
 import type { SportsGame } from "@/lib/sports/espn-types";
+import type { MangaListing } from "@/lib/manga/directory";
 
 export type BigPictureRoute =
   | { kind: "home" }
@@ -22,6 +23,18 @@ export type BigPictureRoute =
   // base, never addonId: two installs of one addon share an id and only the
   // transport URL tells their catalogs apart.
   | { kind: "addon"; addonId: string; name: string; base: string; logo?: string }
+  | { kind: "manga" }
+  | { kind: "manga-search" }
+  | { kind: "manga-sources" }
+  // resume opens the reader at the saved place as soon as its source answers.
+  | { kind: "manga-title"; listing: MangaListing; resume?: boolean }
+  // More holds the rooms that have no place of their own in the top bar.
+  | { kind: "more" }
+  | { kind: "more-kids" }
+  | { kind: "more-calendar" }
+  | { kind: "more-together" }
+  | { kind: "more-addons" }
+  | { kind: "more-phone" }
   | { kind: "settings" };
 
 type State = {
@@ -100,6 +113,8 @@ export type BigPictureTabKind =
   | "search"
   | "library"
   | "collections"
+  | "manga"
+  | "more"
   | "settings";
 
 // Tabs never stack on themselves. Clicking one and shoulder-cycling to it must
@@ -120,6 +135,7 @@ export function routeKey(route: BigPictureRoute): string {
   if (route.kind === "tmdb-collection") return `tmdb-collection:${route.collectionId}`;
   if (route.kind === "service") return `service:${route.service}`;
   if (route.kind === "addon") return `addon:${route.base}`;
+  if (route.kind === "manga-title") return `manga-title:${route.listing.key}`;
   if (route.kind === "sports-event") return `sports-event:${route.game.id}`;
   return route.kind;
 }

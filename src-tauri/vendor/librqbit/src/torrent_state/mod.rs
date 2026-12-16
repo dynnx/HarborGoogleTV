@@ -221,6 +221,10 @@ impl ManagedTorrent {
         self.shared.magnet_name.clone()
     }
 
+    pub fn output_folder(&self) -> &std::path::Path {
+        &self.shared.options.output_folder
+    }
+
     pub fn shared(&self) -> &ManagedTorrentShared {
         &self.shared
     }

@@ -66,6 +66,7 @@ export function BpBandIdentity({
     <div
       aria-hidden
       data-bp-xfade
+      data-bp-band-copy
       className={`pointer-events-none absolute inset-0 flex flex-col justify-end px-[var(--bp-gutter)] pb-[clamp(26px,3.6vh,58px)] ${
         up && on ? BP_COPY_IN : BP_COPY_OUT
       }`}
@@ -80,7 +81,7 @@ export function BpBandIdentity({
 
       {/* art.title and art.line are runtime strings off the focused cell and
           must never reach t(). Only the band's own literals are translated. */}
-      <span className="mt-[clamp(10px,1.4vh,20px)] flex">
+      <span data-bp-band-title className="mt-[clamp(10px,1.4vh,20px)] flex">
         {showMark ? (
           <img
             src={mark}

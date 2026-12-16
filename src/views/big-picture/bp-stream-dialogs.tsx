@@ -1,13 +1,23 @@
 import { useEffect, useRef } from "react";
 import { Users } from "lucide-react";
-import { exitBigPicture } from "@/lib/big-picture";
+import { exitBigPicture, pushBigPicture } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
 import type { ScoredStream } from "@/lib/streams/types";
 import { useView, type PlayEpisode } from "@/lib/view";
 import { formatSize, streamSummaryParts } from "@/views/play-picker/picker-utils";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
+import { bpTvShell } from "./bp-logic";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
+
+/** Told to whoever asked for the title from elsewhere, such as a paired phone. */
+export const BP_NOTHING_TO_PLAY = "bp:nothing-to-play";
+
+function useNothingToPlay() {
+  useEffect(() => {
+    window.dispatchEvent(new Event(BP_NOTHING_TO_PLAY));
+  }, []);
+}
 
 function useSeededFocus(ref: React.RefObject<HTMLButtonElement | null>, onBack: () => void) {
   useEffect(() => {
@@ -209,6 +219,7 @@ export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: 
   const t = useBpT();
   const { openSettings } = useView();
   const seedRef = useRef<HTMLButtonElement | null>(null);
+  useNothingToPlay();
   useSeededFocus(seedRef, onClose);
 
   return (
@@ -240,12 +251,18 @@ export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: 
         data-bp-chip
         onClick={() => {
           SFX.click();
+          // On a television there is nothing behind Big Picture to leave for.
+          if (bpTvShell()) {
+            onClose();
+            pushBigPicture({ kind: "more-addons" });
+            return;
+          }
           exitBigPicture();
           openSettings("streaming");
         }}
         className={BTN_QUIET}
       >
-        {t("Leave Big Picture and open settings")}
+        {bpTvShell() ? t("Get add-ons") : t("Leave Big Picture and open settings")}
       </button>
     </BpDialogShell>
   );
@@ -266,6 +283,7 @@ export function BpAutoExhaustedDialog({
 }) {
   const t = useBpT();
   const seedRef = useRef<HTMLButtonElement | null>(null);
+  useNothingToPlay();
   useSeededFocus(seedRef, onBrowse);
   const label = episode
     ? `${title} S${episode.imdbSeason ?? episode.season}E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}`

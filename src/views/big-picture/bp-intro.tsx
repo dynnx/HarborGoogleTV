@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Poster } from "@/components/poster";
 import { CustomArtwork } from "@/components/custom-artwork";
 import type { Meta } from "@/lib/cinemeta";
+import { isAndroidTv } from "@/lib/platform";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { bpBoxPx, bpCardArt, bpViewportWidth, type BpArtBox } from "./bp-art";
 import { bpBootSplashDismiss, bpBootSplashUp } from "./bp-boot-splash";
@@ -92,14 +93,22 @@ export function BpIntro({ pool, leaving }: { pool: Meta[]; leaving: boolean }) {
     <div
       aria-hidden
       className={`absolute inset-0 z-[60] overflow-hidden bg-[var(--bp-void)] ${
-        leaving ? "[animation:bp-intro-out_620ms_var(--bp-ease)_forwards]" : ""
+        leaving
+          ? isAndroidTv()
+            ? "[animation:bp-fade-out_200ms_linear_forwards]"
+            : "[animation:bp-intro-out_620ms_var(--bp-ease)_forwards]"
+          : ""
       } motion-reduce:[animation:none]`}
     >
-      <div className="absolute inset-0 flex gap-[clamp(10px,1vw,20px)] px-[clamp(10px,1vw,20px)] opacity-[0.5] [animation:bp-intro-bed_1400ms_var(--bp-ease)_both] motion-reduce:[animation:none]">
-        {Array.from({ length: COLUMNS }, (_, col) => (
-          <BpIntroColumn key={col} idx={col} posters={posters} />
-        ))}
-      </div>
+      {/* Not on a television: ninety-six posters and eight drifting columns, decoded
+          and painted in the seconds home needs to build itself behind them. */}
+      {!isAndroidTv() && (
+        <div className="absolute inset-0 flex gap-[clamp(10px,1vw,20px)] px-[clamp(10px,1vw,20px)] opacity-[0.5] [animation:bp-intro-bed_1400ms_var(--bp-ease)_both] motion-reduce:[animation:none]">
+          {Array.from({ length: COLUMNS }, (_, col) => (
+            <BpIntroColumn key={col} idx={col} posters={posters} />
+          ))}
+        </div>
+      )}
 
       <div
         className="absolute inset-0"

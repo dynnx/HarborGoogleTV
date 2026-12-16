@@ -17,6 +17,7 @@ import {
   getPlaybackPosition,
   usePlaybackFlag,
 } from "@/lib/player/playback-clock";
+import { cannotDecode } from "@/lib/player/exo-video";
 import { isTruncatedEnd } from "@/lib/player/playback-end";
 import { isLocalUrl } from "@/lib/player/local-url";
 import { clearOnePickerCache } from "@/lib/picker-cache";
@@ -40,6 +41,10 @@ import {
 import { GENUINE_FAILURE_WINDOW_MS, type EngineStats } from "@/lib/torrent/engine-stats";
 
 type OpenPicker = (meta: Meta, episode?: PlayEpisode, opts?: PickerOptions) => void;
+
+const LIVE_FREEZE_MS = 12_000;
+const LIVE_STEADY_MS = 30_000;
+const LIVE_MAX_REOPENS = 5;
 
 export type SourceError = { status: number; host: string; exhausted?: boolean };
 
@@ -161,6 +166,7 @@ export function useAutoRetry(params: {
   const p2pReopenedProgressRef = useRef(0);
   const liveRetryCountRef = useRef(0);
   const livePlayedRef = useRef(false);
+  const liveReopensRef = useRef(0);
   const truncatedReloadedRef = useRef(false);
   const resumedAfterTruncatedRef = useRef(false);
   const [transcodedUrl, setTranscodedUrl] = useState<string | null>(null);
@@ -222,6 +228,7 @@ export function useAutoRetry(params: {
     p2pReopenedAtRef.current = 0;
     p2pReopenedProgressRef.current = 0;
     liveRetryCountRef.current = 0;
+    liveReopensRef.current = 0;
     livePlayedRef.current = false;
     truncatedReloadedRef.current = false;
     resumedAfterTruncatedRef.current = false;
@@ -258,8 +265,41 @@ export function useAutoRetry(params: {
     return () => window.clearTimeout(timer);
   }, [isLive, snap.errorCode, src.url, src.subtitles, src.notWebReady, bridgeRef]);
 
+  // A live channel can freeze without ever reporting an error. Waiting does not
+  // bring it back; opening it again does.
+  const liveStalled =
+    isLive &&
+    livePlayedRef.current &&
+    snap.errorCode == null &&
+    (snap.status === "loading" || (snap.status === "playing" && snap.buffering));
+  useEffect(() => {
+    if (!isLive) return;
+    if (!liveStalled) {
+      const steady = window.setTimeout(() => {
+        liveReopensRef.current = 0;
+      }, LIVE_STEADY_MS);
+      return () => window.clearTimeout(steady);
+    }
+    const timer = window.setInterval(() => {
+      if (liveReopensRef.current >= LIVE_MAX_REOPENS) return;
+      liveReopensRef.current += 1;
+      console.warn(`[player] live channel froze; reopening (${liveReopensRef.current})`);
+      void bridgeRef.current
+        ?.load({
+          url: src.url,
+          subtitles: src.subtitles,
+          notWebReady: src.notWebReady,
+          isLive: true,
+          headers: src.headers,
+        })
+        .then(() => bridgeRef.current?.play())
+        .catch(() => {});
+    }, LIVE_FREEZE_MS);
+    return () => window.clearInterval(timer);
+  }, [isLive, liveStalled, src.url, src.subtitles, src.notWebReady, src.headers, bridgeRef]);
+
   const triggerAutoRetry = useCallback(
-    (reason: string, terminalFailure = false) => {
+    (reason: string, terminalFailure = false, unplayable = false) => {
       if (autoRetriedRef.current) return;
       const continuation = src.continuation;
       if (
@@ -279,6 +319,7 @@ export function useAutoRetry(params: {
         directContinuation &&
         continuation &&
         !continuationDecodedRef.current &&
+        !unplayable &&
         (snap.errorCode != null || terminalFailure)
       ) {
         autoRetriedRef.current = true;
@@ -306,7 +347,8 @@ export function useAutoRetry(params: {
       // though mpv can read them, which previously produced a false
       // "No response" error. Keep mpv alive and let the longer startup ceiling
       // or a genuine mpv error own the visible failure state.
-      if (!instantPlay && !inRoom) {
+      const replace = unplayable && !inRoom;
+      if (!instantPlay && !inRoom && !replace) {
         console.warn(`[player] manual source failed (${reason})`);
         setSourceError((prev) => prev ?? { status: 0, host: sourceHost(src) });
         return;
@@ -320,7 +362,8 @@ export function useAutoRetry(params: {
         return;
       }
       autoRetriedRef.current = true;
-      const nextAttempt = currentAttempt + 1;
+      // A picked 4K file this device cannot show gives way to the best source it can.
+      const nextAttempt = instantPlay || inRoom ? currentAttempt + 1 : currentAttempt;
       console.warn(`[player] ${reason} — retrying with candidate #${nextAttempt}`);
       if (bridgeRef.current) {
         bridgeRef.current.destroy();
@@ -332,7 +375,13 @@ export function useAutoRetry(params: {
       openPicker(
         src.meta,
         src.episode,
-        instantPlay || inRoom ? { autoPlay: true, attempt: nextAttempt } : { autoPlay: false },
+        instantPlay || inRoom || replace
+          ? {
+              autoPlay: true,
+              attempt: nextAttempt,
+              resume: replace && (src.resume || !!src.continuation),
+            }
+          : { autoPlay: false },
       );
     },
     [
@@ -376,6 +425,12 @@ export function useAutoRetry(params: {
         !continuationAppliesToSource(src, src.continuation))
     )
       return;
+    // No decoder for this video: no way of loading it again can help. Whether it
+    // played is told by a picture, as a resumed movie starts far from zero.
+    if (cannotDecode(snap.errorMessage) && !continuationDecodedRef.current) {
+      triggerAutoRetry("this device cannot play the video", false, true);
+      return;
+    }
     if (directContinuation && !continuationDecodedRef.current) {
       triggerAutoRetry("saved source failed before playback");
       return;
@@ -585,6 +640,7 @@ export function useAutoRetry(params: {
     triggerAutoRetry(`playback error "${snap.errorCode}"`);
   }, [
     snap.errorCode,
+    snap.errorMessage,
     snap.status,
     triggerAutoRetry,
     stremioServerTranscode,

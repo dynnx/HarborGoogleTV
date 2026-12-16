@@ -3,9 +3,8 @@ import { recentlyPlayed } from "@/lib/playback-history";
 import { tmdbDiscover } from "@/lib/providers/tmdb";
 import { rotateDaily, type RowSpec } from "../movies/movie-specs";
 
-const KID_MOVIE: Record<string, string> = {
+const KID_MOVIE_BASE: Record<string, string> = {
   certification_country: "US",
-  "certification.lte": "PG",
   without_genres: "27,53",
   include_adult: "false",
 };
@@ -15,10 +14,21 @@ const KID_TV: Record<string, string> = {
   include_adult: "false",
 };
 
+export type KidsCap = {
+  /** Highest US movie certificate. */
+  movie: "G" | "PG";
+  /** Only shows filed under TMDB's Kids genre. */
+  kidsGenreTv: boolean;
+};
+
+const DEFAULT_CAP: KidsCap = { movie: "PG", kidsGenreTv: false };
+
 export async function buildKidsHero(
   key: string,
   seen: ReturnType<typeof recentlyPlayed>,
+  cap: KidsCap = DEFAULT_CAP,
 ): Promise<Meta[]> {
+  const KID_MOVIE = { ...KID_MOVIE_BASE, "certification.lte": cap.movie };
   const [familyTop, animPop, familyPop] = await Promise.all([
     tmdbDiscover(key, "movie", {
       with_genres: "10751",
@@ -55,7 +65,8 @@ export async function buildKidsHero(
   return rotateDaily(pool, 10, seen);
 }
 
-export function kidsSpecs(key: string): RowSpec[] {
+export function kidsSpecs(key: string, cap: KidsCap = DEFAULT_CAP): RowSpec[] {
+  const KID_MOVIE = { ...KID_MOVIE_BASE, "certification.lte": cap.movie };
   return [
     {
       key: "trending-kids",
@@ -110,7 +121,7 @@ export function kidsSpecs(key: string): RowSpec[] {
       title: "Family TV Nights",
       fetcher: (p) =>
         tmdbDiscover(key, "tv", {
-          with_genres: "10751",
+          with_genres: cap.kidsGenreTv ? "10751,10762" : "10751",
           sort_by: "popularity.desc",
           page: String(p),
           ...KID_TV,

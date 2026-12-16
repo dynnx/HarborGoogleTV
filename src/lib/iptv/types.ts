@@ -59,3 +59,6 @@ export type XmltvParseResult = {
   programs: EpgProgram[];
   channelMeta: Map<string, EpgChannelMeta>;
 };
+
+/** The part of a guide worth holding on to. Programmes outside it are skipped unread. */
+export type EpgKeep = { fromMs: number; toMs: number };

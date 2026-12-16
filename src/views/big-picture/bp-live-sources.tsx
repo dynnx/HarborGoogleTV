@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Check, Plus } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
+import { Check, Plus, Trash2 } from "lucide-react";
 import type { IptvPlaylistSource } from "@/lib/iptv/types";
+import { readPlaylists, writePlaylists } from "@/lib/iptv/playlists-store";
 import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "./bp-back";
+import { BpConfirm } from "./bp-confirm";
 import { useBpT } from "./bp-i18n";
 import { bpSourceInitials } from "./bp-live-source-button";
 import { BpLiveSetup } from "./bp-live-setup";
+import { BP_ROW_FLUSH } from "./onboarding/bp-step-parts";
 import { bpFirstVisible } from "./bp-visible";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
@@ -37,6 +41,8 @@ export function BpLiveSources({
 }) {
   const t = useBpT();
   const [pane, setPane] = useState<Pane>(startInAdd ? "add" : "list");
+  const [removing, setRemoving] = useState<IptvPlaylistSource | null>(null);
+  const keep = useCallback(() => setRemoving(null), []);
   const seedRef = useRef<HTMLButtonElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const activeAt = Math.max(
@@ -86,6 +92,8 @@ export function BpLiveSources({
     [pane, onClose],
   );
 
+  const root = removing ? document.querySelector<HTMLElement>("[data-bp-root]") : null;
+
   return (
     <div
       role="dialog"
@@ -111,41 +119,62 @@ export function BpLiveSources({
               {sources.map((s, i) => {
                 const on = s.id === activeId;
                 return (
-                  <button
+                  <div
                     key={s.id}
-                    ref={i === activeAt ? seedRef : undefined}
-                    type="button"
-                    data-bp-focusable
-                    data-bp-tile="wide"
-                    style={LIFT}
-                    aria-pressed={on}
-                    onClick={() => {
-                      SFX.click();
-                      onPick(s.id);
-                      onClose();
-                    }}
-                    className="flex h-[clamp(64px,7vh,88px)] shrink-0 items-center gap-[clamp(12px,1.1vw,20px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] px-[clamp(14px,1.3vw,24px)] text-start data-[bp-focus=true]:bg-[var(--bp-focus-face)]"
+                    data-bp-row
+                    style={BP_ROW_FLUSH}
+                    className="flex shrink-0 items-center gap-[clamp(8px,0.8vw,14px)]"
                   >
-                    <span className="grid h-[clamp(40px,4.6vh,58px)] w-[clamp(40px,4.6vh,58px)] shrink-0 place-items-center rounded-[var(--bp-r-xs)] bg-[color-mix(in_oklab,var(--color-ink)_10%,transparent)] text-[clamp(13px,1.7vh,20px)] font-bold text-ink">
-                      {bpSourceInitials(s.name)}
-                    </span>
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate text-[clamp(15px,2vh,24px)] font-semibold text-ink">
-                        {s.name}
+                    <button
+                      ref={i === activeAt ? seedRef : undefined}
+                      type="button"
+                      data-bp-focusable
+                      data-bp-tile="wide"
+                      style={LIFT}
+                      aria-pressed={on}
+                      onClick={() => {
+                        SFX.click();
+                        onPick(s.id);
+                        onClose();
+                      }}
+                      className="flex h-[clamp(64px,7vh,88px)] min-w-0 flex-1 items-center gap-[clamp(12px,1.1vw,20px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] px-[clamp(14px,1.3vw,24px)] text-start data-[bp-focus=true]:bg-[var(--bp-focus-face)]"
+                    >
+                      <span className="grid h-[clamp(40px,4.6vh,58px)] w-[clamp(40px,4.6vh,58px)] shrink-0 place-items-center rounded-[var(--bp-r-xs)] bg-[color-mix(in_oklab,var(--color-ink)_10%,transparent)] text-[clamp(13px,1.7vh,20px)] font-bold text-ink">
+                        {bpSourceInitials(s.name)}
                       </span>
-                      <span className="truncate text-[clamp(11.5px,1.5vh,16px)] font-medium text-ink-subtle">
-                        {kindLabel(s.kind, t)}
-                        {on ? ` · ${t("{n} channels", { n: channelCount.toLocaleString() })}` : ""}
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate text-[clamp(15px,2vh,24px)] font-semibold text-ink">
+                          {s.name}
+                        </span>
+                        <span className="truncate text-[clamp(11.5px,1.5vh,16px)] font-medium text-ink-subtle">
+                          {kindLabel(s.kind, t)}
+                          {on
+                            ? ` · ${t("{n} channels", { n: channelCount.toLocaleString() })}`
+                            : ""}
+                        </span>
                       </span>
-                    </span>
-                    {on && (
-                      <Check
-                        size={22}
-                        strokeWidth={2.6}
-                        className="shrink-0 text-[var(--bp-live)]"
-                      />
-                    )}
-                  </button>
+                      {on && (
+                        <Check
+                          size={22}
+                          strokeWidth={2.6}
+                          className="shrink-0 text-[var(--bp-live)]"
+                        />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      data-bp-focusable
+                      data-bp-chip
+                      aria-label={t("Remove {name}", { name: s.name })}
+                      onClick={() => {
+                        SFX.click();
+                        setRemoving(s);
+                      }}
+                      className="grid h-[clamp(64px,7vh,88px)] w-[clamp(56px,6vh,76px)] shrink-0 place-items-center rounded-[var(--bp-r-sm)] border border-[var(--bp-edge-2)] text-ink-subtle"
+                    >
+                      <Trash2 size={20} strokeWidth={2.2} />
+                    </button>
+                  </div>
                 );
               })}
 
@@ -183,6 +212,26 @@ export function BpLiveSources({
           )}
         </div>
       </div>
+      {removing &&
+        root &&
+        createPortal(
+          <BpConfirm
+            title={t("Remove {name}?", { name: removing.name })}
+            body={t("Its channels leave Live TV on this device. You can add it again later.")}
+            cancelLabel={t("Keep it")}
+            confirmLabel={t("Remove")}
+            onCancel={keep}
+            onConfirm={() => {
+              const gone = removing;
+              setRemoving(null);
+              if (!writePlaylists(readPlaylists().filter((p) => p.id !== gone.id))) return;
+              const next = sources.find((s) => s.id !== gone.id);
+              if (!next) onClose();
+              else if (gone.id === activeId) onPick(next.id);
+            }}
+          />,
+          root,
+        )}
     </div>
   );
 }

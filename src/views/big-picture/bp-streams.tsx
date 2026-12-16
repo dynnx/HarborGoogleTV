@@ -42,6 +42,8 @@ export type BpStreamsProps = {
   mode?: "pick" | "switch";
   resume?: boolean;
   autoPlay?: boolean;
+  /** Sources that already failed before this list opened. */
+  attempt?: number;
   applyPreference?: boolean;
   intent?: "play" | "download";
   onClose: () => void;
@@ -119,6 +121,7 @@ export function BpStreams({
   mode = "pick",
   resume,
   autoPlay,
+  attempt,
   applyPreference = false,
   intent,
   onClose,
@@ -141,7 +144,7 @@ export function BpStreams({
     [setModalNode],
   );
   const s = useBpStreams({ meta, episode });
-  const play = useBpStreamPlay({ meta, episode, s, autoPlay, resume, intent, onPick });
+  const play = useBpStreamPlay({ meta, episode, s, autoPlay, attempt, resume, intent, onPick });
   const download = intent === "download";
   const switching = mode === "switch";
   // Picking a local file routes through openPlayer, which starts a second

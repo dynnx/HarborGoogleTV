@@ -13,6 +13,13 @@ export type BpRailEntry = { key: string; band?: BpBandId; node: ReactNode };
 // media query in bp-tokens rather than restating it here.
 export const BP_PAGE_TOP = "pt-[var(--bp-page-top)]";
 
+/**
+ * Where the rail stands, for the hero above it. On a television the hero makes
+ * room for a whole row of posters and drops to a title line once the first row
+ * is left behind (bp-tokens, data-bp-hero-mode); elsewhere nothing reads this.
+ */
+export const bpHeroMode = (railShift: number): "top" | "slim" => (railShift > 0 ? "slim" : "top");
+
 const BP_RAIL_LEAD = 6;
 const BP_RAIL_FILL = 4;
 const BP_RAIL_FILL_MS = 220;
@@ -49,6 +56,16 @@ export function BpRail({
     id = window.setTimeout(step, BP_RAIL_FILL_MS);
     return () => window.clearTimeout(id);
   }, [entries.length]);
+
+  // The hint bar belongs to the shell, so the page it lies over says when the
+  // viewer is past the first row and the hints would only cover the next one.
+  const slim = bpHeroMode(railShift) === "slim";
+  useEffect(() => {
+    const root = railRef.current?.closest("[data-bp-root]");
+    if (!slim || !root) return;
+    root.setAttribute("data-bp-scrolled", "");
+    return () => root.removeAttribute("data-bp-scrolled");
+  }, [slim, railRef]);
 
   const mounted = Math.max(reach, activeRow + BP_RAIL_LEAD);
 

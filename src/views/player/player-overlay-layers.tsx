@@ -4,6 +4,7 @@ import { cropTransform } from "./hooks/use-video-fill";
 import type { HoldSpeed } from "./hooks/use-hold-speed";
 import { StreamSwitcher } from "@/components/player/stream-switcher";
 import { StreamCheckPill } from "@/components/player/stream-check-pill";
+import { cannotDecode } from "@/lib/player/exo-video";
 import { AdReportButton } from "@/components/player/ad-report-button";
 import { XrayOverlay } from "@/components/player/xray/xray-overlay";
 import { BufferingIndicator } from "@/components/player/buffering-indicator";
@@ -23,6 +24,7 @@ import { LiveLayer } from "./live-layer";
 import { LoaderLayer } from "./loader-layer";
 import { PanelsLayer } from "./panels-layer";
 import { RoomLayer } from "./room-layer";
+import { BpTogetherPlayer } from "@/views/big-picture/together/bp-together-player";
 import { ShellLayer } from "./shell-layer";
 import { StageOverlays } from "./stage-overlays";
 import { ToolsLayer } from "./tools-layer";
@@ -231,6 +233,7 @@ export type PlayerOverlayLayersProps = {
 };
 
 export const PlayerOverlayLayers = memo(function PlayerOverlayLayers(p: PlayerOverlayLayersProps) {
+  const RoomUi = p.tenFoot ? BpTogetherPlayer : RoomLayer;
   const roomAvatarTopLeft =
     p.inRoom && !p.avatarsHidden && p.participants.length > 0 && p.avatarsCorner === "top-left";
   const roomAvatarTopRight =
@@ -476,7 +479,7 @@ export const PlayerOverlayLayers = memo(function PlayerOverlayLayers(p: PlayerOv
 
       <Toaster toast={p.syncToast} />
 
-      <RoomLayer
+      <RoomUi
         inRoom={p.inRoom}
         pipMode={p.pipMode}
         drawMode={p.drawMode}
@@ -528,6 +531,7 @@ export const PlayerOverlayLayers = memo(function PlayerOverlayLayers(p: PlayerOv
           visible
           compact={p.mpvEmbedWindowsActive}
           live={p.liveOverlay.isLive}
+          unplayable={cannotDecode(p.snap.errorMessage)}
           onDismiss={
             p.streamPillVariant === "check"
               ? () => p.setStreamCheckOpen(false)

@@ -191,10 +191,6 @@ export function BpCollectionCell({
   );
 }
 
-// Manga has no Big Picture route of its own, so this hands off to the desktop
-// reader exactly the way BpHeroManga already does. Do not swap it for a
-// pushBigPicture({ kind: "manga" }) until that route actually exists; the detail
-// route cannot resolve a manga id and the card opens nothing.
 export function BpMangaCell({ manga, onOpen }: { manga: MangaSummary; onOpen: () => void }) {
   const src = useProxiedImageSrc(bpCardArt(manga.cover, bpBoxPx(MANGA_BOX)));
   return (

@@ -51,11 +51,12 @@ export function useBpStreamPlay(params: {
   episode?: PlayEpisode;
   s: BpStreams;
   autoPlay?: boolean;
+  attempt?: number;
   resume?: boolean;
   intent?: "play" | "download";
   onPick?: (s: ScoredStream) => void | Promise<void>;
 }): BpStreamPlay {
-  const { meta, episode, s, autoPlay, resume, intent, onPick } = params;
+  const { meta, episode, s, autoPlay, attempt, resume, intent, onPick } = params;
   const { settings, update } = useSettings();
   const { openPlayer } = useView();
   const kid = useActiveKid();
@@ -187,6 +188,7 @@ export function useBpStreamPlay(params: {
       openPlayer: openPlayerGated,
       intent,
       autoActive,
+      attempt,
       autoAttemptIdx,
       autoCandidatesLength: autoCandidates.length,
       autoFiredRef,
@@ -259,8 +261,10 @@ export function useBpStreamPlay(params: {
 
   useEffect(() => {
     if (!autoPlay || !s.done) return;
-    if (autoCandidates.length > 0 || autoExhausted || autoCancelled) return;
-    setAutoExhausted(true);
+    if (autoCancelled) return;
+    if (autoCandidates.length === 0) setAutoExhausted(true);
+    // Sources can still turn up after the search looked empty.
+    else if (!autoFiredRef.current) setAutoExhausted(false);
   }, [autoPlay, s.done, autoCandidates.length, autoExhausted, autoCancelled]);
 
   const play = (stream: ScoredStream) => {

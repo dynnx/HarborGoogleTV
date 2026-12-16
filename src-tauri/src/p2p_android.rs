@@ -45,6 +45,12 @@ pub const DHT_QUERIES_PER_SECOND: &str = "100";
 /// tit-for-tat saturate the link mid-stream.
 pub const MAX_UPLOAD_BPS: u32 = 512 * 1024;
 
+/// Everything downloaded goes to the device's own storage, and a TV stick
+/// writes only 7 to 10 MB a second. Faster than that and the whole device waits
+/// for its storage: picture, sound and remote control freeze. This is still
+/// 40 Mbit/s, more than nearly any 1080p film needs.
+pub const MAX_DOWNLOAD_BPS: u32 = 5 * 1024 * 1024;
+
 const PEER_CONNECT_TIMEOUT: Duration = Duration::from_secs(4);
 const PEER_READ_WRITE_TIMEOUT: Duration = Duration::from_secs(10);
 
@@ -105,7 +111,7 @@ pub fn session_options(
         peer_opts: Some(peer_opts()),
         ratelimits: LimitsConfig {
             upload_bps: NonZeroU32::new(MAX_UPLOAD_BPS),
-            download_bps: None,
+            download_bps: NonZeroU32::new(MAX_DOWNLOAD_BPS),
         },
         ..Default::default()
     }
@@ -166,10 +172,10 @@ mod tests {
     }
 
     #[test]
-    fn upload_is_capped_and_download_is_not() {
+    fn both_directions_are_capped() {
         let o = session_options(&dir(), true, true, true, HashSet::new());
         assert_eq!(o.ratelimits.upload_bps, NonZeroU32::new(MAX_UPLOAD_BPS));
-        assert!(o.ratelimits.download_bps.is_none());
+        assert_eq!(o.ratelimits.download_bps, NonZeroU32::new(MAX_DOWNLOAD_BPS));
     }
 
     #[test]

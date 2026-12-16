@@ -17,6 +17,7 @@ import {
   unpinBpMeta,
   useBpFocusedMeta,
 } from "./bp-focus-meta";
+import { bpHeroMode } from "./bp-rail";
 
 const HERO_H: Record<BpPagePhase, string> = {
   nav: "h-[clamp(374px,58.3vh,630px)]",
@@ -80,6 +81,7 @@ function BpHeroLogo({ title, logo }: { title: string; logo?: string }) {
 
 export function BpAnimeHero({
   phase,
+  railShift,
   heroSlide,
   slides,
   cwItems,
@@ -87,6 +89,7 @@ export function BpAnimeHero({
   onSelect,
 }: {
   phase: BpPagePhase;
+  railShift: number;
   heroSlide?: Meta | null;
   slides: Meta[];
   cwItems: LibraryItem[];
@@ -140,6 +143,7 @@ export function BpAnimeHero({
   return (
     <section
       aria-label={subject?.name}
+      data-bp-anime-hero={phase === "row" ? bpHeroMode(railShift) : "full"}
       className={`relative z-20 shrink-0 transition-[height] duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none [animation:bp-hero-land_var(--bp-dur-slow)_var(--bp-ease)_backwards] motion-reduce:[animation:none] ${HERO_H[phase]}`}
     >
       {/* Vertical stack, bottom anchored in the tall HERO_H box. The box is back
@@ -148,7 +152,10 @@ export function BpAnimeHero({
           buttons and the availability line overflowed upward past the box top and
           the logo hid behind the nav. At 58.3vh the same stack clears the nav at
           every size and the copy uses the width the anime hero has to spend. */}
-      <div className="flex h-full flex-col justify-end px-[var(--bp-gutter)] pb-[clamp(27px,3.8vh,52px)]">
+      <div
+        data-bp-hero-copy
+        className="flex h-full flex-col justify-end px-[var(--bp-gutter)] pb-[clamp(27px,3.8vh,52px)]"
+      >
         <div data-bp-xfade className={fade}>
           <BpHeroMark meta={hero ?? subject} />
           <BpHeroLogo title={hero?.name ?? subject?.name ?? ""} logo={logo} />
@@ -163,15 +170,19 @@ export function BpAnimeHero({
           )}
         </div>
 
-        <BpAnimeHeroActions
-          phase={phase}
-          subject={subject}
-          lead={lead}
-          resume={Boolean(resume)}
-          onSelect={onSelect}
-        />
+        <div data-bp-hero-actions>
+          <BpAnimeHeroActions
+            phase={phase}
+            subject={subject}
+            lead={lead}
+            resume={Boolean(resume)}
+            onSelect={onSelect}
+          />
+        </div>
 
-        <BpAnimeHeroAvailability hero={hero} fade={fade} />
+        <div data-bp-hero-extra>
+          <BpAnimeHeroAvailability hero={hero} fade={fade} />
+        </div>
       </div>
     </section>
   );

@@ -16,7 +16,6 @@ import type {
 } from "./types";
 
 type Pending = {
-
   resolve: (v: unknown) => void;
   reject: (e: Error) => void;
   timer: ReturnType<typeof setTimeout>;
@@ -32,6 +31,8 @@ export type PluginWorkerOptions = {
   readyTimeoutMs?: number;
   denyHttp?: boolean;
   callTimeoutMs?: number;
+  /** Builds the code to run when the stored source is not a Harbor plugin by itself. */
+  source?: () => Promise<string>;
 };
 
 export const INTERACTIVE_PLUGIN_TIMEOUT_MS = TEXT_CHALLENGE_TIMEOUT + 5_000;
@@ -92,11 +93,25 @@ export class PluginWorker {
           if (this.readyReject) this.crash("did not start in time");
         }, this.opts.readyTimeoutMs);
       }
-      w.postMessage({
-        type: "init",
-        source: this.plugin.source,
-        config: this.plugin.config ?? {},
-      } satisfies ToWorker);
+      const start = (source: string) =>
+        w.postMessage({
+          type: "init",
+          source,
+          config: this.plugin.config ?? {},
+        } satisfies ToWorker);
+      if (!this.opts.source) {
+        start(this.plugin.source);
+        return;
+      }
+      // A worker torn down while its code was being built must not be started or blamed.
+      this.opts.source().then(
+        (source) => {
+          if (this.worker === w) start(source);
+        },
+        (e) => {
+          if (this.worker === w) this.crash(errText(e));
+        },
+      );
     });
   }
 

@@ -145,9 +145,10 @@ export function BpAnime({ onSelect }: { onSelect: (m: Meta) => void }) {
       routeKey="anime"
       signature={signature}
       entries={entries}
-      hero={({ phase }) => (
+      hero={({ phase, railShift }) => (
         <BpAnimeHero
           phase={phase}
+          railShift={railShift}
           heroSlide={data.heroSlide}
           slides={data.slides}
           cwItems={data.cwItems}
