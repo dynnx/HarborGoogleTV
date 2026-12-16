@@ -1,5 +1,5 @@
 import type { Settings } from "@/lib/settings";
-import { isWindowsDesktop } from "@/lib/platform";
+import { isMacDesktop, isWindowsDesktop } from "@/lib/platform";
 import { bufferMpvLines, bufferSizeFor } from "./buffer-profile";
 
 const QUALITY_LINES: Record<Settings["mpvQuality"], string[]> = {
@@ -28,6 +28,11 @@ const QUALITY_LINES: Record<Settings["mpvQuality"], string[]> = {
   ],
 };
 
+/** macOS hands over Dolby Digital and DTS as they are, but none of the newer formats. */
+function passthroughCodecs(): string {
+  return isMacDesktop() ? "ac3,dts" : "ac3,eac3,dts-hd,truehd";
+}
+
 export function compileMpvOptions(
   s: Settings,
   opts?: { anime4k?: boolean; totalPhysBytes?: number },
@@ -45,6 +50,9 @@ export function compileMpvOptions(
   else if (s.mpvHwdec === "off") lines.push("hwdec=no");
   lines.push(...bufferMpvLines(bufferSizeFor(s), opts?.totalPhysBytes));
   if (s.mpvDownmixStereo) lines.push("audio-channels=stereo");
+  else if (s.audioPassthrough) lines.push(`audio-spdif=${passthroughCodecs()}`);
+  if (s.mpvDeinterlace !== "off")
+    lines.push(`deinterlace=${s.mpvDeinterlace === "on" ? "yes" : "auto"}`);
   if (s.audioDevice && s.audioDevice !== "auto") lines.push(`audio-device=${s.audioDevice}`);
   if (s.playerDisplayPanel === "oled" && s.playerHdrToSdr) lines.push("target-contrast=inf");
   for (const [k, v] of Object.entries(s.mpvTweaks ?? {})) {

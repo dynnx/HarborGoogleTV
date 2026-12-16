@@ -2,6 +2,7 @@ import { LANGUAGES } from "@/lib/i18n";
 import { SERVICES } from "@/lib/providers/streaming";
 import type { StreamingService } from "@/lib/settings";
 import type { Settings } from "@/lib/settings/types";
+import { STALL_WAIT_OPTIONS, stallWaitSec } from "@/lib/player/stall-wait";
 import { ALL_LANGUAGE_NAMES } from "@/lib/subtitles/language";
 import { mediaServerConnections } from "@/lib/media-server/connections";
 import { bpTvShell } from "./bp-logic";
@@ -273,6 +274,44 @@ export function bpSettingsControls(
           { value: "on", label: t("On") },
           { value: "off", label: t("Off") },
         ],
+      },
+      {
+        kind: "options",
+        id: "passthrough",
+        label: t("Send Dolby and DTS sound untouched"),
+        value: boolValue(s.audioPassthrough),
+        options: onOff(t),
+      },
+      {
+        kind: "options",
+        id: "deinterlace",
+        label: t("Remove comb lines"),
+        value: s.mpvDeinterlace,
+        options: [
+          { value: "auto", label: t("When needed") },
+          { value: "on", label: t("Always") },
+          { value: "off", label: t("Off") },
+        ],
+      },
+      {
+        kind: "options",
+        id: "stall",
+        label: t("Auto-skip stalled streams"),
+        value: s.autoNextStreamOnStall ? String(stallWaitSec(s.autoNextStreamOnStallSec)) : "off",
+        options: [
+          ...STALL_WAIT_OPTIONS.map((sec) => ({
+            value: String(sec),
+            label: sec >= 60 ? t("1 min") : t("{n} sec", { n: sec }),
+          })),
+          { value: "off", label: t("Off") },
+        ],
+      },
+      {
+        kind: "options",
+        id: "seasonSource",
+        label: t("Stay on one source for a season"),
+        value: boolValue(s.seasonSourceLock),
+        options: onOff(t),
       },
       {
         kind: "options",

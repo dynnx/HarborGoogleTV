@@ -41,6 +41,17 @@ export function AudioTab() {
         value={settings.mpvDownmixStereo}
         onChange={(v) => update({ mpvDownmixStereo: v })}
       />
+      <ToggleRow
+        label={t("Send Dolby and DTS sound untouched")}
+        sub={t(
+          "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.",
+        )}
+        value={settings.audioPassthrough}
+        onChange={(v) => update({ audioPassthrough: v })}
+        lockReason={
+          settings.mpvDownmixStereo ? t("Turn off mixing down to stereo first.") : undefined
+        }
+      />
       <SettingRow
         wide
         label={t("Sound profile")}

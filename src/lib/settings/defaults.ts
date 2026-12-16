@@ -471,6 +471,10 @@ export const DEFAULT: Settings = {
   mpvBufferBoost: false,
   mpvBufferSize: "auto",
   mpvDownmixStereo: false,
+  audioPassthrough: false,
+  mpvDeinterlace: "auto",
+  matchDisplayRate: false,
+  holdSpeedRate: 2,
   volumeBoostMax: 2,
   mpvTweaks: {},
   playerSvp: false,
@@ -765,4 +769,14 @@ export const DEFAULT: Settings = {
   auddApiKey: "",
   secondaryPrivileges: { ...DEFAULT_SECONDARY_PRIVILEGES },
   nuvioSecondaryPrivileges: { ...DEFAULT_SECONDARY_PRIVILEGES },
+};
+
+/**
+ * Where a better start was found than an option's older default. Only where nothing was saved yet,
+ * so nobody's Harbor changes under them.
+ */
+export const NEW_INSTALL: Partial<Settings> = {
+  seasonSourceLock: true,
+  autoNextStreamOnStall: true,
+  autoNextStreamOnStallSec: 15,
 };

@@ -66,6 +66,7 @@ function harness(layout: "list" | "grid" | "strip", videos: NonNullable<Meta["vi
     },
     "@/components/poster": { Poster: "Poster" },
     "@/lib/spoilers": spoilers,
+    "@/lib/season-lock": { autoPlaysEpisode: () => true },
     "@/lib/settings": {
       useSettings: () => ({ settings: { episodeLayout: layout, instantPlay: false }, update() {} }),
     },

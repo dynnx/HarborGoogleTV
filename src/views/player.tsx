@@ -53,7 +53,7 @@ import {
   restartCastServer,
 } from "@/lib/stremio-server";
 import { playbackStartupProfile } from "@/lib/player/startup-profile";
-import { isWeb } from "@/lib/platform";
+import { isMacDesktop, isWeb } from "@/lib/platform";
 import { usePauseOnInactive } from "./player/hooks/use-pause-on-inactive";
 import { spoilerMaskFor } from "@/lib/spoilers";
 import { usePlayerWatched } from "./player/hooks/use-player-watched";
@@ -125,6 +125,7 @@ import { useLivePictureEq } from "./player/hooks/use-live-picture-eq";
 import { smartPictureOn, useAnime4k } from "./player/hooks/use-anime4k";
 import { useSmartPicture } from "./player/hooks/use-smart-picture";
 import { useHdrStage } from "./player/hooks/use-hdr-stage";
+import { useMatchDisplayRate } from "./player/hooks/use-match-display-rate";
 import { useSdrBoostGate } from "./player/hooks/use-sdr-boost-gate";
 import { PlayerOverlayLayers, type PlayerOverlayLayersProps } from "./player/player-overlay-layers";
 import { StillWatchingPrompt } from "./player/still-watching-prompt";
@@ -1219,6 +1220,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     getRate: () => snapRef.current.rate,
     canEngage: () => snapRef.current.status === "playing",
     setRate: (rate) => bridgeRef.current?.setRate(rate),
+    rate: settings.holdSpeedRate,
   });
 
   const reloadBusyRef = useRef(false);
@@ -1637,6 +1639,12 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
 
   useMpvEmbed({ engine, embedActive });
 
+  useMatchDisplayRate({
+    bridgeRef,
+    enabled: settings.matchDisplayRate && fullscreen && !pipMode,
+    source: src.url,
+    ready: snap.firstFrameReady,
+  });
   useSdrBoostGate({
     engine,
     hdrGamma: snap.hdrGamma,
@@ -1782,7 +1790,8 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       !drawMode &&
       !loaderActive &&
       !cast.castDevice &&
-      !isLivePlaybackSrc(src),
+      // Over live TV it is there for the subtitles it makes from the sound, which only a Mac can.
+      (!isLivePlaybackSrc(src) || (isMacDesktop() && !docked)),
     tenFoot,
     playerExtras,
     snap,

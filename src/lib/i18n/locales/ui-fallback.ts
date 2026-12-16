@@ -4623,6 +4623,24 @@ const uiFallback: Record<string, string> = {
   "Offer subtitles made from the sound": "Offer subtitles made from the sound",
   "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.":
     "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.",
+  "Pauses in {n} min": "Pauses in {n} min",
+  "Remove comb lines": "Remove comb lines",
+  "Older TV broadcasts and DVDs send every picture in two halves, which shows as thin lines when something moves. When needed fixes only those videos.":
+    "Older TV broadcasts and DVDs send every picture in two halves, which shows as thin lines when something moves. When needed fixes only those videos.",
+  "When needed": "When needed",
+  "Match the display to the video": "Match the display to the video",
+  "In full screen, your display switches to a refresh rate that fits the film, so slow pans look even. It goes black for a moment at the start and the end. Does nothing on displays with one rate.":
+    "In full screen, your display switches to a refresh rate that fits the film, so slow pans look even. It goes black for a moment at the start and the end. Does nothing on displays with one rate.",
+  "Speed while holding": "Speed while holding",
+  "Hold the mouse button on the video, or the play key, to speed it up until you let go.":
+    "Hold the mouse button on the video, or the play key, to speed it up until you let go.",
+  "Send Dolby and DTS sound untouched": "Send Dolby and DTS sound untouched",
+  "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.":
+    "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.",
+  "Turn off mixing down to stereo first.": "Turn off mixing down to stereo first.",
+  "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream.":
+    "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream.",
+  "90 min": "90 min",
 };
 
 export default uiFallback;

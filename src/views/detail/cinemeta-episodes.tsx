@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import {
   HEATMAP_JUMP_EXPIRY_MS,
   scrollToHeatmapEpisode,
@@ -358,7 +359,7 @@ export function CinemetaEpisodes({
                 overview,
               },
               opts: {
-                autoPlay: settings.instantPlay || settings.seasonSourceLock,
+                autoPlay: autoPlaysEpisode(settings, meta, season),
                 resume: opts?.resume,
               },
             }),
@@ -577,7 +578,7 @@ export function CinemetaEpisodeRow({
           playLocalAware({
             meta,
             episode: playEpisode,
-            opts: { autoPlay: settings.instantPlay || settings.seasonSourceLock },
+            opts: { autoPlay: autoPlaysEpisode(settings, meta, playEpisode.season) },
           })
         }
         className="flex min-w-0 flex-1 gap-6 text-start"

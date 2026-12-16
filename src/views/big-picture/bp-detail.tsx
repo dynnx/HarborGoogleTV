@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { type PlayEpisode } from "@/lib/view";
@@ -170,7 +171,7 @@ export function BpDetail({
       (ep.season === mark.ep.season && ep.episode === mark.ep.episode);
     const auto =
       settings.playbackSourcePreference === "online" &&
-      (settings.instantPlay || (fromStrip && settings.seasonSourceLock));
+      (fromStrip ? autoPlaysEpisode(settings, meta, ep?.season) : settings.instantPlay);
     onSources(meta, ep, onResumeTarget, auto, true);
   };
 

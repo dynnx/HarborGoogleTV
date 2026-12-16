@@ -592,6 +592,13 @@ export type Settings = {
   mpvBufferBoost: boolean;
   mpvBufferSize: BufferSizeId;
   mpvDownmixStereo: boolean;
+  /** Dolby and DTS sound goes to the receiver untouched. */
+  audioPassthrough: boolean;
+  mpvDeinterlace: "off" | "auto" | "on";
+  /** In full screen, the display runs at a rate that suits the video. */
+  matchDisplayRate: boolean;
+  /** Speed while holding the mouse button or the play key. */
+  holdSpeedRate: number;
   volumeBoostMax: number;
   mpvTweaks: Record<string, string>;
   playerSvp: boolean;

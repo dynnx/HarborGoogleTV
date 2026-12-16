@@ -81,6 +81,26 @@ export function useBpSettingsWriter(): BpSettingsWriter {
         update({ mpvHwdec: value as Settings["mpvHwdec"] });
         return;
       }
+      if (id === "passthrough") {
+        update({ audioPassthrough: on });
+        return;
+      }
+      if (id === "deinterlace") {
+        update({ mpvDeinterlace: value as Settings["mpvDeinterlace"] });
+        return;
+      }
+      if (id === "stall") {
+        update(
+          value === "off"
+            ? { autoNextStreamOnStall: false }
+            : { autoNextStreamOnStall: true, autoNextStreamOnStallSec: Number(value) },
+        );
+        return;
+      }
+      if (id === "seasonSource") {
+        update({ seasonSourceLock: on });
+        return;
+      }
       if (id === "skipIntro") {
         update({ autoSkipIntro: on });
         return;

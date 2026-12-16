@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { Captions, Check, Gauge, Languages, LoaderCircle } from "lucide-react";
+import { Captions, Check, Gauge, Languages, LoaderCircle, Timer } from "lucide-react";
 import { AllAddonsIcon } from "@/components/icons/harbor-glyphs";
 import type { SubtitleMenuProps } from "@/components/player/subtitle-menu/types";
 import type { PlayerBridge, PlayerSnapshot } from "@/lib/player/bridge";
@@ -21,6 +21,7 @@ import { BpLeaveConfirm } from "@/views/big-picture/player/bp-leave-confirm";
 import { useBpPlayer } from "@/views/big-picture/player/bp-player-context";
 import { BpPlayerAudio, BpPlayerSources } from "@/views/big-picture/player/bp-player-sources";
 import { BpPlayerShell } from "@/views/big-picture/player/bp-player-shell";
+import { BpPlayerTime, type BpPlayerTimeProps } from "@/views/big-picture/player/bp-player-time";
 import { BpPlayerSlot } from "@/views/big-picture/player/bp-player-slots";
 import { BpPlayerSubtitles } from "@/views/big-picture/player/bp-player-subtitles";
 import { BpResumePrompt } from "@/views/big-picture/player/bp-resume-prompt";
@@ -64,6 +65,8 @@ export type BpTenFootProps = {
   pendingResumeSec: number | null;
   onResume: () => void;
   onStartOver: () => void;
+  onRate: (rate: number) => void;
+  sleep: PlayerOverlayLayersProps["sleep"];
 };
 
 /**
@@ -244,6 +247,23 @@ function BpTenFoot(props: BpTenFootProps) {
           </BpPlayerSlot>
         )}
 
+        {!resuming && props.sleep && (
+          <BpPlayerSlot
+            area="panel"
+            id="time"
+            label={t("Speed and sleep timer")}
+            icon={<Timer size={21} strokeWidth={2.2} />}
+            shellNav
+          >
+            <TimePanel
+              rate={snap.rate}
+              onRate={props.onRate}
+              sleep={props.sleep}
+              live={!!src.isLive}
+            />
+          </BpPlayerSlot>
+        )}
+
         {!resuming && src.homeServer && (
           <BpPlayerSlot
             area="panel"
@@ -344,6 +364,11 @@ export function BpTenFootLayer({ p }: { p: PlayerOverlayLayersProps }) {
       pendingResumeSec={p.pendingResumeSec}
       onResume={() => p.acknowledgeResume("resume")}
       onStartOver={() => p.acknowledgeResume("start-over")}
+      onRate={(rate) => {
+        p.bridgeRef.current?.setRate(rate);
+        writePlayerPrefs(p.src.meta.id, { rate });
+      }}
+      sleep={p.sleep}
     />
   );
 }
@@ -358,6 +383,11 @@ function SubtitlesPanel(props: SubtitleMenuProps) {
 function AudioPanel(props: Omit<Parameters<typeof BpPlayerAudio>[0], "onClose">) {
   const { closePanel } = useBpPlayer();
   return <BpPlayerAudio {...props} onClose={closePanel} />;
+}
+
+function TimePanel(props: Omit<BpPlayerTimeProps, "onClose">) {
+  const { closePanel } = useBpPlayer();
+  return <BpPlayerTime {...props} onClose={closePanel} />;
 }
 
 function SourcesPanel(props: Omit<Parameters<typeof BpPlayerSources>[0], "onClose">) {
