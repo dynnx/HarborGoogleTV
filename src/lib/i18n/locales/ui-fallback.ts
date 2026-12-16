@@ -1,6 +1,7 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "Nothing for this age right now.": "Nothing for this age right now.",
   "Free channel lists": "Free channel lists",
   "No provider? These are free to watch. Nothing is added until you say so.":
     "No provider? These are free to watch. Nothing is added until you say so.",
