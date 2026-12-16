@@ -2370,6 +2370,13 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
+    label: "Offline mode",
+    section: "storage",
+    tab: "overview",
+    anchorTitle: "Offline mode",
+    keywords: ["go offline", "airplane mode", "no internet", "saved only", "save data"],
+  },
+  {
     label: "Storage overview",
     section: "storage",
     tab: "overview",

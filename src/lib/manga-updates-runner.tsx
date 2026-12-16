@@ -14,6 +14,7 @@ import { linkedListings } from "@/lib/manga/reading-links";
 import { ensureMangaSources, hasAnyMangaSource } from "@/lib/manga/sources";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { listMangaProgress, listReadMangaChapters } from "@/lib/manga-progress";
+import { isOffline } from "@/lib/offline-mode";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
 
@@ -39,7 +40,7 @@ export function MangaUpdatesRunner() {
     if (!on) return;
     let stopped = false;
     const look = async () => {
-      if (checking || !navigator.onLine) return;
+      if (checking || isOffline()) return;
       if (Date.now() - readUpdates(pid).checkedAt < CHECK_EVERY_MS) return;
       checking = true;
       try {

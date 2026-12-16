@@ -6,10 +6,12 @@ import {
   ListFilter,
   ListVideo,
   X,
+  WifiOff,
 } from "lucide-react";
 import { Poster, usePosterChain } from "@/components/poster";
 import { useSessionState } from "@/lib/session-state";
 import { useScrollMemory } from "@/lib/view";
+import { setOfflineByChoice, useOfflineByChoice } from "@/lib/offline-mode";
 import { useSettings } from "@/lib/settings";
 import {
   downloadsSnapshot,
@@ -173,6 +175,7 @@ export function DownloadsView({ active = false }: { active?: boolean }) {
           <div className="flex shrink-0 items-center gap-2">
             <StreamingNowButton active={active} />
             <AutoDownloadButton />
+            <OfflineSwitch />
             <SaveLocationChip />
           </div>
         </header>
@@ -304,6 +307,28 @@ export function DownloadsView({ active = false }: { active?: boolean }) {
         )}
       </div>
     </main>
+  );
+}
+
+function OfflineSwitch() {
+  const t = useT();
+  const on = useOfflineByChoice();
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      title={t("Home and Manga show only what is saved on this device.")}
+      onClick={() => setOfflineByChoice(!on)}
+      className={`flex h-9 shrink-0 items-center gap-2 rounded-lg border px-3 text-[12.5px] font-medium transition duration-150 active:scale-[0.97] ${
+        on
+          ? "border-ink bg-ink text-canvas"
+          : "border-edge-soft bg-elevated/50 text-ink-muted hover:border-edge hover:text-ink"
+      }`}
+    >
+      <WifiOff size={14} strokeWidth={2.2} />
+      {t("Offline mode")}
+    </button>
   );
 }
 
