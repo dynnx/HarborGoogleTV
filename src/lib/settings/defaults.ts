@@ -378,6 +378,8 @@ export const DEFAULT: Settings = {
   subOffsetIndicatorSize: "medium",
   subShowInPip: true,
   subLiftAboveControls: true,
+  sublingInPlayer: true,
+  sublingKeysFirst: true,
   subHideSdh: false,
   secondarySubLang: "",
   subSecondaryPlacement: "top",

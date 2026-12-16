@@ -57,6 +57,7 @@ export type PlayerControlId =
   | "clip-record"
   | "ab-loop"
   | "stats"
+  | "subling"
   | "jump-start"
   | "jump-end"
   | "jump-digits"
@@ -233,6 +234,7 @@ export const DEFAULT_DEFAULT_CONFIG: PlayerChromeConfig = {
     { id: "shader-menu", slot: "bottom-right", order: 30, hidden: true },
     { id: "speed-menu", slot: "bottom-right", order: 30 },
     { id: "skip-toggle", slot: "bottom-right", order: 35 },
+    { id: "subling", slot: "bottom-right", order: 25 },
     { id: "draw-toggle", slot: "bottom-right", order: 40 },
     { id: "screenshot", slot: "bottom-right", order: 45, hidden: true },
     { id: "song-id", slot: "bottom-right", order: 46 },
@@ -267,6 +269,7 @@ export const DEFAULT_STREMIO_CONFIG: PlayerChromeConfig = {
     { id: "home-server-quality", slot: "bottom-right", order: 5 },
     { id: "audio-menu", slot: "bottom-right", order: 10 },
     { id: "subtitle-menu", slot: "bottom-right", order: 20 },
+    { id: "subling", slot: "bottom-right", order: 21 },
     { id: "chapter-menu", slot: "bottom-right", order: 22, hidden: true },
     { id: "aspect-menu", slot: "bottom-right", order: 25, hidden: true },
     { id: "anime4k-menu", slot: "bottom-right", order: 27 },
@@ -354,6 +357,7 @@ export const CONTROL_META: Record<
   "reload-source": { label: "Reload source", group: "actions", defaultSlot: "bottom-right" },
   "screen-lock": { label: "Lock player controls", group: "actions", defaultSlot: "bottom-right" },
   "ab-loop": { label: "A-B loop", group: "actions", defaultSlot: "bottom-right" },
+  subling: { label: "Subling", group: "menus", defaultSlot: "bottom-right" },
   stats: { label: "Stats overlay", group: "info", defaultSlot: "bottom-right" },
   "jump-start": { label: "Jump to start", group: "transport", defaultSlot: "seek-leading" },
   "jump-end": { label: "Jump to end", group: "transport", defaultSlot: "seek-trailing" },

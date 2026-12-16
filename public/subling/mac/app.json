@@ -1,0 +1,35 @@
+{
+  "version": "2.81.0",
+  "main": [
+    "content/inject.js"
+  ],
+  "content": [
+    "shared/langs.js",
+    "shared/settings.js",
+    "shared/flags.js",
+    "shared/transcripts.js",
+    "content/parse.js",
+    "content/tokenize.js",
+    "content/kana.js",
+    "content/styles.js",
+    "content/styles-card.js",
+    "content/core.js",
+    "content/sites.js",
+    "content/tracks.js",
+    "content/card.js",
+    "content/tape.js",
+    "content/stream.js",
+    "content/fixes.js",
+    "content/made-lines.js",
+    "content/made.js",
+    "content/delay.js",
+    "content/replay.js",
+    "content/player.js",
+    "content/chat.js",
+    "content/reader.js",
+    "mac/flow.js",
+    "mac/mpv-glue.js",
+    "content/main.js"
+  ],
+  "overlay": "mac/overlay.html"
+}

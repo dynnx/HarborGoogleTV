@@ -27,6 +27,7 @@ import { RoomLayer } from "./room-layer";
 import { BpTogetherPlayer } from "@/views/big-picture/together/bp-together-player";
 import { ShellLayer } from "./shell-layer";
 import { StageOverlays } from "./stage-overlays";
+import { SublingLayer } from "@/components/player/subling-layer";
 import { ToolsLayer } from "./tools-layer";
 import { TextSyncOverlay } from "./text-sync-overlay";
 import { Toaster } from "@/views/addons/toaster";
@@ -45,6 +46,7 @@ type Pill = ComponentProps<typeof StreamCheckPill>;
 type Loader = ComponentProps<typeof LoaderLayer>;
 
 export type PlayerOverlayLayersProps = {
+  subling: boolean;
   // Big Picture is driving: every mouse-era surface with a ten-foot replacement
   // is suppressed and BpTenFootLayer renders the replacement. Never both. Two
   // transports on two independent timers shipped that way once.
@@ -301,6 +303,15 @@ export const PlayerOverlayLayers = memo(function PlayerOverlayLayers(p: PlayerOv
         onWheelVolume={p.onVolumeWheel}
         holdSpeed={p.holdSpeed}
       />
+      {p.subling && (
+        <SublingLayer
+          bridgeRef={p.bridgeRef}
+          src={p.src}
+          showChrome={p.showChrome}
+          seekTo={p.seekTo}
+          playPauseToggle={p.playPauseToggle}
+        />
+      )}
 
       {p.tenFoot ? (
         <BpTenFootLayer p={p} />

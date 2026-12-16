@@ -1363,6 +1363,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     fullscreen,
     cycleSubtitles,
     cycleAudio,
+    toggleSubling: () => update({ sublingInPlayer: !settings.sublingInPlayer }),
     onSubSize: stepSubtitleSize,
     onDownload: downloadHotkey,
     onCast: () => cast.openCastMenu(null),
@@ -1759,6 +1760,14 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   };
 
   const overlayProps: PlayerOverlayLayersProps = {
+    subling:
+      settings.sublingInPlayer &&
+      !tenFoot &&
+      !pipMode &&
+      !drawMode &&
+      !loaderActive &&
+      !cast.castDevice &&
+      !isLivePlaybackSrc(src),
     tenFoot,
     playerExtras,
     snap,

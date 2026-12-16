@@ -17,7 +17,7 @@ pub fn settings_read(app: tauri::AppHandle) -> Result<Option<String>, String> {
 }
 
 // Flushed before the rename, so a power loss leaves the old file or the new one, never an empty one.
-fn write_atomic(path: &std::path::Path, content: &str) -> Result<(), String> {
+pub(crate) fn write_atomic(path: &std::path::Path, content: &str) -> Result<(), String> {
     use std::io::Write;
     let tmp = path.with_extension("json.tmp");
     let mut file = std::fs::File::create(&tmp).map_err(|e| e.to_string())?;

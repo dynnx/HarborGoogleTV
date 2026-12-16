@@ -79,6 +79,17 @@ export function customScriptsMpvLines(s: Settings): string {
   return lines.join("\n");
 }
 
+/**
+ * Subling's separate Mac app asks for this line to reach the player. Here Subling is part of the
+ * player, and two of them would draw the same line twice.
+ */
+function withoutSublingSocket(options: string): string {
+  return options
+    .split("\n")
+    .filter((line) => !/^\s*input-ipc-server\s*=.*subling-mpv\.sock/.test(line))
+    .join("\n");
+}
+
 export function mergeMpvOptions(
   s: Settings,
   svpActive: boolean,
@@ -88,7 +99,7 @@ export function mergeMpvOptions(
     compileMpvOptions(s, opts),
     svpMpvLines(s, svpActive),
     customScriptsMpvLines(s),
-    s.mpvExtraOptions || "",
+    withoutSublingSocket(s.mpvExtraOptions || ""),
   ]
     .filter((p) => p.trim())
     .join("\n");

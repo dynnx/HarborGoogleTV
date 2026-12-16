@@ -21,6 +21,27 @@ export function SubtitlesLanguageTab() {
       </Section>
 
       <DualSubtitleSection />
+      <Section
+        title={t("Subling")}
+        subtitle={t("Learn from what you watch: translations, word look-ups and flashcards.")}
+      >
+        <ToggleRow
+          label={t("Subling in the player")}
+          sub={t(
+            "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.",
+          )}
+          value={settings.sublingInPlayer}
+          onChange={(sublingInPlayer) => update({ sublingInPlayer })}
+        />
+        <ToggleRow
+          label={t("Subling's line keys come first")}
+          sub={t(
+            "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
+          )}
+          value={settings.sublingKeysFirst}
+          onChange={(sublingKeysFirst) => update({ sublingKeysFirst })}
+        />
+      </Section>
       <LocalSubtitlesSection
         folder={settings.localSubtitleFolder}
         onChange={(folder) => update({ localSubtitleFolder: folder })}

@@ -41,6 +41,10 @@ mod process_output;
 mod proc_guard;
 mod proc_mem;
 mod settings_store;
+#[cfg(desktop)]
+mod subling;
+#[cfg(target_os = "macos")]
+mod official_import;
 mod stream_proxy;
 mod streams;
 mod stremio_auth;
@@ -1039,6 +1043,8 @@ pub fn run() {
     }
     let context = tauri::generate_context!();
     context_review::prepare(context.config()).expect("unsafe context review configuration");
+    #[cfg(target_os = "macos")]
+    official_import::run(&context.config().identifier);
     if !cfg!(feature = "context-review") {
         let args: Vec<String> = std::env::args().skip(1).collect();
         if let Some(p) = media_file_from_args(&args) {
@@ -1972,6 +1978,14 @@ pub fn run() {
             svp::svp_apply,
             settings_store::settings_read,
             settings_store::settings_write,
+            subling::subling_storage_load,
+            subling::subling_storage_save,
+            subling::subling_fetch,
+            subling::subling_fetch_abort,
+            subling::subling_detect_language,
+            subling::subling_frame,
+            subling::subling_audio,
+            subling::subling_embedded_lines,
             fs_scope::fs_scope_allow,
             settings_store::secrets_read,
             settings_store::secrets_write,

@@ -24,6 +24,7 @@ new Function("require", "module", "exports", compiled)(
     if (id === "@/lib/i18n") return { useT: () => (text) => text };
     if (id === "@/lib/player/captions-popout-state")
       return { useCaptionsPopoutOpen: () => popoutOpen };
+    if (id === "@/lib/subling/state") return { useSublingLineShown: () => false };
     if (id.startsWith("@/components/player/")) {
       return new Proxy({}, { get: (_, name) => name });
     }

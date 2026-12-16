@@ -18,6 +18,12 @@ mkdir -p "$work"
 export PKG_CONFIG_PATH="$work/mpv/lib/pkgconfig:$(brew --prefix)/lib/pkgconfig:$(brew --prefix libarchive)/lib/pkgconfig"
 export HARBOR_MACOS_HIGHEST_MINIMUM="${HARBOR_MACOS_HIGHEST_MINIMUM:-$(sw_vers -productVersion | cut -d. -f1)}"
 export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=10240}"
+# A vendored library still asks for an older cmake than Homebrew's.
+if [ ! -x "$work/tools/bin/cmake" ]; then
+  python3 -m venv "$work/tools"
+  "$work/tools/bin/pip" install --quiet 'cmake<4'
+fi
+export CMAKE="$work/tools/bin/cmake" PATH="$work/tools/bin:$PATH"
 pnpm() { npx --yes pnpm@11.9.0 "$@"; }
 
 [ -d node_modules ] || pnpm install --frozen-lockfile
@@ -29,6 +35,7 @@ official=/Applications/Harbor.app/Contents/Resources/resources
 for part in capstan pokemon-engine; do
   if [ "$(ls "src-tauri/resources/$part" | wc -l)" -eq 0 ] && [ -d "$official/$part" ]; then
     cp -R "$official/$part/." "src-tauri/resources/$part/"
+    chmod -R u+w "src-tauri/resources/$part" # read-only files stop the bundler
   fi
 done
 

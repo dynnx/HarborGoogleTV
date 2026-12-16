@@ -1,5 +1,19 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
+  // Harbor Plus
+  Reader: "Reader",
+  Words: "Words",
+  Subling: "Subling",
+  "Turn Subling off": "Turn Subling off",
+  "Turn Subling on": "Turn Subling on",
+  "Learn from what you watch: translations, word look-ups and flashcards.":
+    "Learn from what you watch: translations, word look-ups and flashcards.",
+  "Subling in the player": "Subling in the player",
+  "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.":
+    "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.",
+  "Subling's line keys come first": "Subling's line keys come first",
+  "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.":
+    "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
   "music.lyrics.providers": "Lyrics providers",
   "music.lyrics.primary": "Primary lyrics provider",
   "music.lyrics.primaryHelp": "Used first for synchronized and plain lyrics.",

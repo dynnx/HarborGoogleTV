@@ -482,6 +482,10 @@ export type Settings = {
   subOffsetIndicatorSize: SubtitleOffsetSize;
   subShowInPip: boolean;
   subLiftAboveControls: boolean;
+  /** Subling over the video: translations, word look-ups and cards. */
+  sublingInPlayer: boolean;
+  /** Its line keys (A, S, D, Q, B) come before Harbor's while it shows subtitles. */
+  sublingKeysFirst: boolean;
   subHideSdh: boolean;
   secondarySubLang: string;
   subSecondaryPlacement: "top" | "bottom";

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-sl-page>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Subling</title>
+<link rel="icon" href="../icons/icon-32.png">
+<link rel="stylesheet" href="../ui/base.css">
+<link rel="stylesheet" href="../ui/langsheet.css">
+<link rel="stylesheet" href="../ui/nav.css">
+<link rel="stylesheet" href="../ui/palette.css">
+<link rel="stylesheet" href="home.css">
+<script src="../host/manifest.js"></script>
+<script src="../host/prelude.js" data-kind="page"></script>
+<script src="../ios/shim.js"></script>
+<script src="../shared/langs.js"></script>
+<script src="../shared/settings.js"></script>
+<script src="../shared/flags.js"></script>
+<script src="../shared/srs.js"></script>
+<script src="../shared/changelog.js"></script>
+</head>
+<body class="boot">
+<script src="../ui/icons.js"></script>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-l">
+      <h1 id="greet">Welcome back</h1>
+      <button class="hero-lang" id="heroLang" title="Change the language you learn" aria-haspopup="dialog"><span id="heroFlag"></span><span id="heroLangText">Learning</span></button>
+    </div>
+    <div class="streak" id="streak" role="group" aria-label="Today and your streak">
+      <div class="goal" id="goal" hidden>
+        <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="rt" cx="20" cy="20" r="17"/><circle class="rf" id="goalArc" cx="20" cy="20" r="17"/></svg>
+        <div class="sv"><b class="num" id="goalN">0</b><span id="goalL">of 15 min today</span></div>
+      </div>
+      <div class="vsep" id="goalSep" hidden></div>
+      <div class="run" id="run">
+        <div class="sv"><b class="num" id="streakN">0</b><span><span id="streakL">days in a row</span><span id="bestBox"> · best <span class="num" id="bestN">0</span></span></span></div>
+        <ol class="week" id="week" aria-label="The last 7 days"></ol>
+      </div>
+    </div>
+  </header>
+
+  <div class="cols">
+    <!-- ============================== MAIN COLUMN ============================== -->
+    <div class="main">
+      <section class="s-today" aria-labelledby="hReview">
+        <div class="sh"><h2 id="hReview">Today</h2></div>
+        <div class="review" id="review">
+          <div class="card rv lead" id="cardsCard">
+            <div class="rv-head"><b class="grow">Cards</b><a class="small" href="../cards/cards.html">All cards</a></div>
+            <div class="rv-nums" id="cardsNums">
+              <div><b class="num c-new" id="hcNew">0</b><span>new</span></div>
+              <div><b class="num c-lrn" id="hcLrn">0</b><span>learning</span></div>
+              <div><b class="num c-rev" id="hcRev">0</b><span>to review</span></div>
+            </div>
+            <div class="rv-none" id="cardsNone" hidden><b>No cards yet</b><span class="muted">Click a word in a video or the Reader and choose Add card. It comes back here before you forget it.</span></div>
+            <div class="rv-act"><a class="btn" id="cardsRead" href="../reader/reader.html" hidden>Open the Reader</a><a class="btn primary" id="cardsStudy" href="../cards/cards.html#study">Study</a><span class="small muted" id="cardsMsg"></span></div>
+          </div>
+          <div class="card rv" id="practiceCard">
+            <div class="rv-head"><b class="grow">Practice</b></div>
+            <div class="rv-nums" id="pNums">
+              <div><b class="num" id="pWords">0</b><span>looked up</span></div>
+              <div><b class="num" id="pLines">0</b><span>saved lines</span></div>
+            </div>
+            <div class="rv-act"><button class="btn" id="pStart" disabled>Start practice</button><span class="small muted" id="pMsg"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="s-watch" aria-labelledby="hWatch">
+        <div class="sh"><h2 id="hWatch">Continue watching</h2><button class="linkbtn" id="watchAll" hidden></button></div>
+        <div class="watch" id="watch"></div>
+        <div class="card empty" id="watchEmpty" hidden>
+          <ol class="steps">
+            <li><b>Open a video with subtitles</b><span>YouTube is the easiest start. Netflix, Disney+, Prime Video and other players work too.</span></li>
+            <li><b>Click a word you don’t know</b><span>You see what it means, hear it, and can mark it Learning or Known.</span></li>
+            <li><b>Add it as a card</b><span>It keeps the line and the picture, and comes back before you forget it.</span></li>
+          </ol>
+          <div class="we-now grow"><b>Nothing in progress</b><div class="small muted">Videos you watch with Subling show up here, so you can pick up where you stopped.</div></div>
+          <div class="we-act">
+            <button class="btn primary" id="findVideos"><svg class="icon"><use href="#i-search"/></svg><span id="findLabel">Find videos</span></button>
+            <span class="we-more small muted">Know some already? <a href="../library/library.html#level">Set your level</a></span>
+            <span class="we-more small muted">Rather read? <a href="../reader/reader.html">Open the Reader</a></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="s-progress" aria-labelledby="hProgress">
+        <div class="sh"><h2 id="hProgress">Progress</h2><span class="small muted" id="progressNote"></span></div>
+        <div class="card progress">
+          <div class="tiles" id="tiles"></div>
+          <div class="chartcard">
+            <div class="ch-head">
+              <div class="grow"><span class="ch-t">Known words</span> <span class="sr" id="chartBig">0</span><span class="small muted num" id="chartSub"></span></div>
+              <div class="seg" id="rangeSeg" role="group" aria-label="Range"><button data-v="30" aria-pressed="false">30 days</button><button data-v="90" class="on" aria-pressed="true">90 days</button><button data-v="365" aria-pressed="false">Year</button></div>
+            </div>
+            <div class="chart" id="chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="s-year" aria-labelledby="hHeat">
+        <div class="sh"><h2 id="hHeat">Your year</h2>
+          <div class="seg" id="heatSeg" role="group" aria-label="Show" hidden><button data-v="activity" class="on" aria-pressed="true">Activity</button><button data-v="anki" id="heatAnki" aria-pressed="false" hidden>Anki reviews</button></div>
+        </div>
+        <div class="card heatcard">
+          <div class="heat" id="heat"></div>
+          <div class="heat-foot">
+            <span class="small muted num" id="heatTotals"></span>
+            <span class="legend small muted" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== RIGHT COLUMN ============================== -->
+    <aside class="side" id="side">
+      <div class="card update" id="update" hidden></div>
+
+      <section class="side-sec s-lookups">
+        <div class="sc-head"><h2>Recent lookups</h2><a class="small" href="../library/library.html#history">History</a></div>
+        <div class="rows" id="lookups"></div>
+      </section>
+
+      <section class="side-sec s-bookmarks">
+        <div class="sc-head"><h2>Bookmarks</h2><a class="small" href="../library/library.html#bookmarks">All</a></div>
+        <div class="rows" id="bookmarks"></div>
+      </section>
+
+      <!-- Anki: among Today's panels once it is used (home.js moves it), a quiet offer here until then -->
+      <div class="rv" id="ankiCard" hidden>
+        <div class="rv-head"><b class="grow">Anki</b><span class="small muted ell" id="ankiDeck">Checking…</span><span class="dot" id="ankiDot"></span></div>
+        <div class="rv-nums" id="ankiNums" hidden>
+          <div><b class="num" id="ankiDue">0</b><span>due</span></div>
+          <div><b class="num" id="ankiNew">0</b><span>new</span></div>
+          <div><b class="num" id="ankiMade">0</b><span>from Subling</span></div>
+        </div>
+        <p class="small muted rv-msg" id="ankiMsg" hidden></p>
+        <div class="rv-act"><button class="btn" id="ankiReview" disabled>Review in Anki</button><button class="btn sm" id="ankiRetry" hidden>Check again</button></div>
+      </div>
+
+      <details class="side-sec news" id="newsCard" hidden>
+        <summary><h2>What’s new</h2><span class="small muted num" id="newsVer"></span><svg class="icon chev" aria-hidden="true"><use href="#i-chevr"/></svg></summary>
+        <div id="news"></div>
+      </details>
+
+      <!-- Only inside the iPhone app, which has no sidebar -->
+      <section class="side-sec goto">
+        <div class="sc-head"><h2>Go to</h2></div>
+        <div class="rows links">
+          <a class="lrow" href="../reader/reader.html"><svg class="icon"><use href="#i-reader"/></svg><span class="grow">Reader</span><svg class="icon chev"><use href="#i-chevr"/></svg></a>
+          <a class="lrow" href="../library/library.html#words"><svg class="icon"><use href="#i-words"/></svg><span class="grow">Word list</span><span class="small muted num" id="lnWords"></span><svg class="icon chev"><use href="#i-chevr"/></svg></a>
+          <a class="lrow" href="../options/options.html#sync"><svg class="icon"><use href="#i-sync"/></svg><span class="grow">Sync</span><span class="small muted sync-state"></span><svg class="icon chev"><use href="#i-chevr"/></svg></a>
+          <a class="lrow" href="../options/options.html"><svg class="icon"><use href="#i-gear"/></svg><span class="grow">Settings</span><svg class="icon chev"><use href="#i-chevr"/></svg></a>
+        </div>
+      </section>
+
+      <p class="small foot"><a href="../options/options.html#sync" title="Sync settings">Sync: <span class="sync-state" id="syncState">checking…</span></a><span class="num" id="ver"></span></p>
+    </aside>
+  </div>
+</div>
+
+<!-- ============================== PRACTICE ============================== -->
+<div class="drill-back" id="drill" hidden>
+  <div class="drill" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="d-head">
+      <h2 id="dTitle">Practice</h2>
+      <span class="small muted num grow" id="dCount"></span>
+      <button class="ls-x d-x" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="d-prog"><i id="dProg"></i></div>
+    <div class="d-body" id="dBody"></div>
+    <div class="d-foot" id="dFoot"></div>
+  </div>
+</div>
+
+<div class="tipbox" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../ui/langsheet.js"></script>
+<script src="../ui/settings-schema.js"></script>
+<script src="../ui/settings-ui.js"></script>
+<script src="../ui/palette.js"></script>
+<script src="../ui/nav.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
