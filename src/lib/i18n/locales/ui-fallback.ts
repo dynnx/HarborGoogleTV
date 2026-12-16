@@ -4496,6 +4496,10 @@ const uiFallback: Record<string, string> = {
   "Harbor on iPhone": "Harbor on iPhone",
   "Paired iPhones": "Paired iPhones",
   "Paired {date}": "Paired {date}",
+  "Keep in sync": "Keep in sync",
+  "Last synced {when}": "Last synced {when}",
+  "Teams, channels, lists and reading choices stay the same on both.":
+    "Teams, channels, lists and reading choices stay the same on both.",
   "Forget {name}?": "Forget {name}?",
   "It can't control this TV until it is paired again.":
     "It can't control this TV until it is paired again.",

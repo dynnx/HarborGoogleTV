@@ -6,6 +6,7 @@ import {
   linkEnabled,
   setLinkEnabled,
   subscribeLinkDevices,
+  updateLinkDevice,
 } from "@/lib/tv-link/devices";
 import { linkAvailable, linkName, linkStatus, subscribeLinkStatus } from "@/lib/tv-link/port";
 import type { LinkDevice } from "@/lib/tv-link/types";
@@ -70,10 +71,10 @@ export function BpPhone() {
           {devices.length > 0 && (
             <>
               <h2 className={HEADING}>{t("Paired iPhones")}</h2>
-              {devices.map((device, i) => (
+              {devices.map((device, i) => [
                 <BpActionRow
                   key={device.id}
-                  index={2 + i}
+                  index={2 + 2 * i}
                   restoreKey={`phone:${device.id}`}
                   name={device.name}
                   note={t("Paired {date}", {
@@ -81,8 +82,26 @@ export function BpPhone() {
                   })}
                   action={t("Forget")}
                   onPress={() => setForgetting(device)}
-                />
-              ))}
+                />,
+                <BpActionRow
+                  key={`${device.id}:sync`}
+                  index={3 + 2 * i}
+                  restoreKey={`phone:${device.id}:sync`}
+                  name={t("Keep in sync")}
+                  note={
+                    device.syncedAt
+                      ? t("Last synced {when}", {
+                          when: new Date(device.syncedAt).toLocaleString(undefined, {
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          }),
+                        })
+                      : t("Teams, channels, lists and reading choices stay the same on both.")
+                  }
+                  action={device.sync === false ? t("Turn on") : t("Turn off")}
+                  onPress={() => updateLinkDevice(device.id, { sync: device.sync === false })}
+                />,
+              ])}
             </>
           )}
         </div>

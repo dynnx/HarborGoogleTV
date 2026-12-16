@@ -50,6 +50,7 @@ import { desktopControl, openListing } from "@/lib/tv-link/desktop";
 import { createLinkRouter, type LinkGate, type LinkOpen } from "@/lib/tv-link/router";
 import { useView } from "@/lib/view";
 import { useBpT } from "../bp-i18n";
+import { useLinkSync } from "./use-link-sync";
 import { BP_NOTHING_TO_PLAY } from "../bp-stream-dialogs";
 
 const REMOVALS_KEY = "harbor.tvlink.removals.v1.";
@@ -168,6 +169,7 @@ function BpPhoneLinkHost() {
   const gate: LinkGate =
     activeId == null || pickerOpen ? "profile" : activeProfile?.kid ? "kids" : "open";
   const live = useRef({ gate, exitPlayer, showManga, activeId, settings, update, t });
+  const sync = useLinkSync(gate === "open");
   live.current = { gate, exitPlayer, showManga, activeId, settings, update, t };
 
   useEffect(() => {
@@ -196,7 +198,10 @@ function BpPhoneLinkHost() {
         if (next) SFX.open();
         setCode(next);
       },
-      add: addLinkDevice,
+      add: (id, name) => {
+        const { gate, activeId } = live.current;
+        return addLinkDevice(id, name, gate === "open" ? (activeId ?? undefined) : undefined);
+      },
       paired: (name) => setNotice(live.current.t("{name} can now control Harbor", { name })),
     });
 
@@ -329,6 +334,7 @@ function BpPhoneLinkHost() {
       control,
       gate: () => live.current.gate,
       open,
+      sync: sync.answer,
       manga: { sync: (body) => syncManga(body, shelf), open: openManga, install },
     });
     const stop = startLink({
@@ -344,7 +350,7 @@ function BpPhoneLinkHost() {
       pairing.end();
       stop();
     };
-  }, [shelf]);
+  }, [shelf, sync]);
 
   if (!code && !notice) return null;
   return createPortal(

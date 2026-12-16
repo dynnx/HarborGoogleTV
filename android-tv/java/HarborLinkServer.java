@@ -55,6 +55,8 @@ public final class HarborLinkServer {
 
   private static final int MAX_HEAD = 16 * 1024;
   private static final int MAX_BODY = 128 * 1024;
+  // Keeping choices in sync takes more room than a command.
+  private static final int MAX_LARGE_BODY = 512 * 1024;
   private static final int MAX_CONNECTIONS = 24;
   private static final int READ_TIMEOUT_MS = 10_000;
   // Installing extensions takes longest; the phone waits three minutes for it.
@@ -212,7 +214,9 @@ public final class HarborLinkServer {
         write(out, 411, "{\"error\":\"length\"}");
         return;
       }
-      if (length < 0 || length > MAX_BODY) {
+      String path = first[1].split("\\?")[0];
+      boolean large = path.equals("/remote/v1/sync") || path.equals("/remote/v1/vault");
+      if (length < 0 || length > (large ? MAX_LARGE_BODY : MAX_BODY)) {
         write(out, 413, "{\"error\":\"too-large\"}");
         return;
       }

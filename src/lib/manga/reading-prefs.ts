@@ -67,11 +67,15 @@ export function setMangaReadingPrefs(patch: Partial<MangaReadingPrefs>): void {
   for (const fn of listeners) fn();
 }
 
+export function subscribeMangaReadingPrefs(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
+
 export function useMangaReadingPrefs(): MangaReadingPrefs {
-  return useSyncExternalStore((fn) => {
-    listeners.add(fn);
-    return () => listeners.delete(fn);
-  }, getMangaReadingPrefs);
+  return useSyncExternalStore(subscribeMangaReadingPrefs, getMangaReadingPrefs);
 }
 
 /** The language chapters are read in. */

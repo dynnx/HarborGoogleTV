@@ -109,6 +109,7 @@ function setup(gate: LinkGate = "open") {
     },
     gate: () => gate,
     open: (request) => void opened.push(request),
+    sync: (body, device) => ({ status: 200, body: { by: device.id, v: body.v } }),
     manga: {
       sync: () => ({ reading: [] }),
       open: () => true,
@@ -157,6 +158,7 @@ test("a phone gets in only with the code on the TV", async () => {
   assert.deepEqual((await tv.call("/info")).body, {
     app: "HarborTV",
     api: 1,
+    sync: 1,
     id: "tv",
     name: "Den",
   });
@@ -490,4 +492,28 @@ test("while watching together the phone's pause and seek go through the room", a
   assert.equal(await monitor.perform("pause", null, null), null);
   assert.equal(await monitor.perform("seek", 300, null), null);
   assert.deepEqual(calls, ["room toggle", "room seek 300"]);
+});
+
+test("keeping in sync needs a paired phone, an open profile and the switch", async () => {
+  const tv = setup();
+  const body = { v: 1, items: {} };
+  assert.equal((await tv.call("/sync", body)).status, 401);
+  await tv.pair();
+  assert.deepEqual((await tv.call("/sync", body)).body, { by: "iphone-123", v: 1 });
+  assert.equal((await tv.call("/sync", body, "token-other")).status, 401);
+  assert.equal((await tv.call("/sync")).status, 405);
+  const large = await tv.call("/sync", { ...body, fill: "x".repeat(513 * 1024) });
+  assert.equal(large.status, 413);
+  tv.devices[0].sync = false;
+  assert.deepEqual((await tv.call("/sync", body)).body, { error: "sync-off" });
+
+  for (const [gate, status, error] of [
+    ["profile", 409, "profile"],
+    ["kids", 403, "kids"],
+  ] as const) {
+    const closed = setup(gate);
+    await closed.pair();
+    const refused = await closed.call("/sync", body);
+    assert.deepEqual([refused.status, refused.body.error], [status, error]);
+  }
 });

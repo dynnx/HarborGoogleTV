@@ -20,6 +20,9 @@ use tokio_util::sync::CancellationToken;
 const SERVICE_TYPE: &str = "_harbor-link._tcp.local.";
 const REQUEST_EVENT: &str = "harbor-link://request";
 const MAX_BODY: usize = 128 * 1024;
+/// Keeping choices in sync takes more room than a command.
+const LARGE_BODY_PATHS: [&str; 2] = ["/remote/v1/sync", "/remote/v1/vault"];
+const MAX_LARGE_BODY: usize = 512 * 1024;
 const MAX_CONNECTIONS: usize = 24;
 /// Installing extensions takes longest; the phone waits three minutes for it.
 const ANSWER_TIMEOUT: Duration = Duration::from_secs(180);
@@ -167,7 +170,14 @@ async fn open_door(
         ids: Arc::default(),
         room: Arc::new(Semaphore::new(MAX_CONNECTIONS)),
     };
-    let app = axum::Router::new()
+    let mut app = axum::Router::new();
+    for path in LARGE_BODY_PATHS {
+        app = app.route(
+            path,
+            axum::routing::any(serve).layer(DefaultBodyLimit::max(MAX_LARGE_BODY)),
+        );
+    }
+    let app = app
         .fallback(serve)
         .layer(DefaultBodyLimit::max(MAX_BODY))
         .with_state(door.clone())
@@ -303,6 +313,30 @@ mod tests {
         assert_eq!(seen["query"], "wait=1");
         assert_eq!(seen["authorization"], "Bearer abc");
         assert_eq!(seen["body"], "{\"command\":\"play\"}");
+        closing.cancel();
+    }
+
+    #[tokio::test]
+    async fn only_syncing_takes_a_larger_body() {
+        let (base, closing) = door().await;
+        let client = reqwest::Client::new();
+        let send = |path: &str, length: usize, origin: bool| {
+            let request = client
+                .post(format!("{base}{path}"))
+                .header("content-type", "application/json")
+                .body("x".repeat(length));
+            if origin {
+                request.header("origin", "http://page.example").send()
+            } else {
+                request.send()
+            }
+        };
+        for path in ["/sync", "/vault"] {
+            assert_eq!(send(path, MAX_BODY + 1, false).await.unwrap().status(), 202);
+            assert_eq!(send(path, 10, true).await.unwrap().status(), 403);
+            assert_eq!(send(path, MAX_LARGE_BODY + 1, false).await.unwrap().status(), 413);
+        }
+        assert_eq!(send("/open", MAX_BODY + 1, false).await.unwrap().status(), 413);
         closing.cancel();
     }
 

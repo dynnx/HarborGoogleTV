@@ -36,6 +36,21 @@ function update(sourceId: string, fn: (p: GroupPrefs) => GroupPrefs) {
   persist(map);
 }
 
+export function readGroupPrefs(): Readonly<Record<string, GroupPrefs>> {
+  return load();
+}
+
+export function setGroupPrefs(sourceId: string, next: GroupPrefs): void {
+  update(sourceId, () => next);
+}
+
+export function subscribeGroupPrefs(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
+
 export function toggleGroupPin(sourceId: string, group: string): void {
   update(sourceId, (p) => ({
     pinned: p.pinned.includes(group) ? p.pinned.filter((g) => g !== group) : [...p.pinned, group],

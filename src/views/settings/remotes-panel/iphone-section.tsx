@@ -6,6 +6,7 @@ import {
   linkEnabled,
   setLinkEnabled,
   subscribeLinkDevices,
+  updateLinkDevice,
 } from "@/lib/tv-link/devices";
 import { linkName, linkStatus, subscribeLinkStatus } from "@/lib/tv-link/port";
 import { ROW_DESC } from "../kit";
@@ -46,19 +47,33 @@ export function IphoneSection() {
       {devices.length > 0 && (
         <ul className="flex flex-col gap-2">
           {devices.map((device) => (
-            <li
-              key={device.id}
-              className="flex items-center gap-3 rounded-[10px] bg-elevated px-4 py-3"
-            >
+            <li key={device.id} className="flex flex-col gap-2 rounded-[10px] bg-elevated px-4 py-3">
+              <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[15.5px] font-medium text-ink">{device.name}</p>
                 <p className="truncate text-[13px] text-ink-subtle">
                   {t("Paired {date}", { date: new Date(device.pairedAt).toLocaleDateString() })}
                 </p>
               </div>
-              <SButton variant="danger" onClick={() => forgetLinkDevice(device.id)}>
-                {t("Forget")}
-              </SButton>
+                <SButton variant="danger" onClick={() => forgetLinkDevice(device.id)}>
+                  {t("Forget")}
+                </SButton>
+              </div>
+              <ToggleRow
+                label={t("Keep in sync")}
+                sub={
+                  device.syncedAt
+                    ? t("Last synced {when}", {
+                        when: new Date(device.syncedAt).toLocaleString(undefined, {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        }),
+                      })
+                    : t("Teams, channels, lists and reading choices stay the same on both.")
+                }
+                value={device.sync !== false}
+                onChange={(on) => updateLinkDevice(device.id, { sync: on })}
+              />
             </li>
           ))}
         </ul>

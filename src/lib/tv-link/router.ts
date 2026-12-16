@@ -1,6 +1,7 @@
 import { controlCommand, type LinkControl } from "./control";
 import { publicArtwork, stateAnswer, type LinkMonitor } from "./monitor";
 import type { LinkPairing } from "./pairing";
+import { SYNC_BODY_MAX } from "./sync";
 import {
   answer,
   cleanNumber,
@@ -36,6 +37,8 @@ export type LinkRouterDeps = {
     open: (body: Record<string, unknown>) => boolean;
     install: (addresses: string[]) => Promise<Record<string, unknown>>;
   };
+  /** Merges what a phone holds with what is held here. */
+  sync: (body: Record<string, unknown>, device: LinkDevice) => LinkAnswer;
   /** What messages to the phone call this device. */
   place?: string;
   sleep?: (ms: number) => Promise<void>;
@@ -157,6 +160,18 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     return answer(await deps.manga.install(urls.slice(0, 12)));
   };
 
+  const sync = (
+    body: Record<string, unknown>,
+    device: LinkDevice,
+    length: number,
+  ): LinkAnswer => {
+    if (length > SYNC_BODY_MAX) return refuse(413, "too-large");
+    const closed = gated(`The ${place} is on a kids profile, which is not kept in sync.`);
+    if (closed) return closed;
+    if (device.sync === false) return refuse(403, "sync-off");
+    return deps.sync(body, device);
+  };
+
   const route = async (request: LinkRequest): Promise<LinkAnswer> => {
     if (stopped) return refuse(503, "off");
     if (!request.path.startsWith(`${PREFIX}/`)) return refuse(404, "not-found");
@@ -170,9 +185,10 @@ export function createLinkRouter(deps: LinkRouterDeps) {
       path === "/pair/finish" ||
       path === "/manga/sync" ||
       path === "/manga/open" ||
-      path === "/manga/extensions";
+      path === "/manga/extensions" ||
+      path === "/sync";
     if (known && request.method !== (reads ? "GET" : "POST")) return refuse(405, "method");
-    if (path === "/info") return answer({ app: "HarborTV", api: 1, ...deps.info() });
+    if (path === "/info") return answer({ app: "HarborTV", api: 1, sync: 1, ...deps.info() });
 
     let body: Record<string, unknown> = {};
     if (request.method === "POST") {
@@ -192,6 +208,7 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     if (path === "/state") return state(request, device);
     if (path === "/command") return command(body);
     if (path === "/open") return open(body);
+    if (path === "/sync") return sync(body, device, request.body.length);
     if (path.startsWith("/manga/") && known) return manga(path.slice("/manga/".length), body);
     return refuse(404, "not-found");
   };
