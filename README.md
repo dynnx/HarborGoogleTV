@@ -65,7 +65,7 @@ Once, on the TV:
 Then, with the computer on the same Wi-Fi, paste this in Terminal:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/dynnx/HarborGoogleTV/main/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/dynnx/HarborGoogleTV/google-tv/install.sh)"
 ```
 
 It finds your TV, downloads Harbor, installs it and opens it. The first time it asks for the pairing code the TV shows. Run the same line again to update. When you're done, you can turn Wireless debugging off.

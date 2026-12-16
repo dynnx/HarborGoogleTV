@@ -4,7 +4,7 @@
 #   ./install.sh 192.168.1.20:41234   use this address instead of searching
 #   ./install.sh --apk FILE    install this file instead of downloading
 # Nothing is built here, so it also runs on its own:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/dynnx/HarborGoogleTV/main/install.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/dynnx/HarborGoogleTV/google-tv/install.sh)"
 RELEASE=https://github.com/dynnx/HarborGoogleTV/releases/latest/download
 PACKAGE=app.harbor
 say() { printf '\033[33m==>\033[0m %s\n' "$1"; }
