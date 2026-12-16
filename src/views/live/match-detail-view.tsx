@@ -31,6 +31,7 @@ import { FieldPreview } from "@/views/sports/field-preview";
 import { EventOdds } from "@/views/sports/event-odds";
 import { AthleteProfileLink } from "@/views/sports/athlete-profile";
 import { TennisMatchPanel } from "./match-detail-view/tennis-match-panel";
+import { MatchExtrasSections } from "@/views/sports/match-extras";
 import { MatchDetailsPanel } from "./match-detail-view/match-details-panel";
 
 const HubEventPage = lazy(() =>
@@ -300,6 +301,11 @@ function HeadToHeadMatchDetail({
               </>
             )}
           </MatchDetailsPanel>
+        )}
+        {detail?.extras && tabs.length > 1 && (
+          <div className="sh-match-sections mt-3">
+            <MatchExtrasSections detail={detail} />
+          </div>
         )}
       </div>
       {showTop && (
