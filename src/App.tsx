@@ -122,6 +122,7 @@ import { useActivitySync } from "@/lib/social/use-activity-sync";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
 import { startSessionRefresh } from "@/lib/account/session-refresh-runner";
 import { useAutoDownloadRunner } from "@/lib/auto-download/runner";
+import { FestiveOverlay } from "@/components/festive/festive-overlay";
 import { ParentalGate } from "@/components/parental-gate";
 import { useOffline } from "@/lib/offline-mode";
 import { MangaUpdatesRunner } from "@/lib/manga-updates-runner";
@@ -2503,6 +2504,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
         <SportsReminderLoop />
         <MemoryHud />
         <TabHotkeys />
+        {!player && !bigPicture && !chromeHidden && !liveTop && <FestiveOverlay />}
         {!player && <OfflineBanner />}
       </div>
     </GameAccessProvider>

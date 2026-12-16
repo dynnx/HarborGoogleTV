@@ -1,6 +1,21 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "Falling snow": "Falling snow",
+  "Drifts over Harbor until 6 January. Never over a video or a book.":
+    "Drifts over Harbor until 6 January. Never over a video or a book.",
+  "Santa's sleigh": "Santa's sleigh",
+  "Flies past now and then.": "Flies past now and then.",
+  "Days until Christmas": "Days until Christmas",
+  "A countdown on Home.": "A countdown on Home.",
+  "Christmas colors": "Christmas colors",
+  "Pine green, gold and cranberry. Your own theme comes back on 7 January.":
+    "Pine green, gold and cranberry. Your own theme comes back on 7 January.",
+  "{n} days until Christmas": "{n} days until Christmas",
+  "It's Christmas Eve": "It's Christmas Eve",
+  "Merry Christmas": "Merry Christmas",
+  "Happy holidays": "Happy holidays",
+  "Happy New Year": "Happy New Year",
   "Lock tabs now": "Lock tabs now",
   "Confirm your current PIN to change which tabs are locked.":
     "Confirm your current PIN to change which tabs are locked.",

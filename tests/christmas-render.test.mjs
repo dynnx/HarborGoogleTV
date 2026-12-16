@@ -9,6 +9,7 @@ import { createRoot } from "react-dom/client";
 import "./_localstorage-stub.ts";
 import * as christmas from "../src/lib/christmas.ts";
 import * as christmasSeason from "../src/lib/christmas-season.ts";
+import * as festive from "../src/lib/festive.ts";
 import * as christmasMusic from "../src/lib/christmas-music.ts";
 import * as sourceConsent from "../src/lib/music/source-consent.ts";
 import * as spooktoberSeason from "../src/lib/spooktober-season.ts";
@@ -239,11 +240,14 @@ function section(state) {
     "@/lib/christmas": christmas,
     "@/hooks/use-local-day": localDay(clockOf(state), timers, 3_600_000),
     "@/lib/christmas-season": christmasSeason,
+    "@/lib/festive": festive,
+    "@/lib/i18n": i18n,
     "@/lib/keyboard-navigation": { focusTvPageDefault: () => calls.pageDefault++ },
     "@/lib/onboarding": { useOnboarding: () => ({ isDismissed, dismiss }) },
     "@/lib/settings": { useSettings: () => ({ settings: state.settings, update }) },
     "@/views/home/home-types": {},
     "./christmas-entry": {
+      ChristmasGreeting: () => React.createElement("div", { "data-greeting": "" }),
       ChristmasInvitation: ({ onOpen, onDismiss, collapsed }) =>
         React.createElement(
           "div",
@@ -1018,6 +1022,7 @@ function seasonalSettings(state) {
     "@/lib/christmas-season": {
       isChristmasSeason: () => christmasSeason.isChristmasSeason(state.now),
     },
+    "@/lib/festive": { isFestiveSeason: () => festive.isFestiveSeason(state.now) },
     "@/lib/spooktober-season": {
       isSpooktoberSeason: () => spooktoberSeason.isSpooktoberSeason(state.now),
     },
@@ -1033,7 +1038,11 @@ function seasonalSettings(state) {
       SettingGroup: ({ children }) => h("div", null, children),
       SettingRow: ({ label, children }) => h("div", { "data-row": label }, children),
     },
-    "../shared": { Section: ({ title, children }) => h("section", { title }, children) },
+    "../shared": {
+      Section: ({ title, children }) => h("section", { title }, children),
+      ToggleRow: ({ value, onChange }) =>
+        h("button", { role: "switch", "aria-checked": value, onClick: () => onChange(!value) }),
+    },
   }).SeasonalEventsSection;
 }
 
@@ -1060,7 +1069,7 @@ test("Settings offers the Christmas banner only in December", async (t) => {
   state.now = new Date(2026, 9, 15, 12);
   await page.render(React.createElement(Section));
   assert.deepEqual(rows(), ["Spooktober banner"]);
-  for (const day of [NOVEMBER, new Date(2027, 0, 1), new Date(2027, 5, 1)]) {
+  for (const day of [NOVEMBER, new Date(2027, 0, 7), new Date(2027, 5, 1)]) {
     state.now = day;
     await page.render(React.createElement(Section));
     assert.ok(!page.host.querySelector("section"), day.toDateString());

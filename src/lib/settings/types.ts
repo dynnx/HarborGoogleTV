@@ -156,6 +156,11 @@ export type Settings = {
   accountProvider: AccountProvider;
   spooktoberBanner: "disabled" | "small" | "below-hero" | undefined;
   christmasBanner: "disabled" | "small" | "below-hero" | undefined;
+  /** The festive touches, each shown from 1 December to 6 January only. */
+  festiveSnow: boolean;
+  festiveSleigh: boolean;
+  festiveCountdown: boolean;
+  festivePalette: boolean;
   soundTheme: "none" | "glass" | "modern" | "retro" | "cinematic";
   sfxVolume: number;
   playerVolumeSfx: boolean;

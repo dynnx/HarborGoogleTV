@@ -496,6 +496,10 @@ export function parseStoredSettings(raw: string | null): {
       christmasBanner: ["disabled", "small", "below-hero"].includes(parsed.christmasBanner ?? "")
         ? parsed.christmasBanner
         : undefined,
+      festiveSnow: parsed.festiveSnow !== false,
+      festiveSleigh: parsed.festiveSleigh !== false,
+      festiveCountdown: parsed.festiveCountdown !== false,
+      festivePalette: parsed.festivePalette === true,
       togetherRelayUrl: migratePublicRelayUrl(
         typeof parsed.togetherRelayUrl === "string"
           ? parsed.togetherRelayUrl
