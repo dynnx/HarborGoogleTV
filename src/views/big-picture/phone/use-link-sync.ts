@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
+import { useLocalDay } from "@/hooks/use-local-day";
 import { readActiveStremioAuthKey } from "@/lib/auth";
 import { putList, readLists, subscribeLists } from "@/lib/custom-lists";
+import { isFestiveSeason } from "@/lib/festive";
 import { useFavorites, type StoredFavorite } from "@/lib/iptv/favorites";
 import { readGroupPrefs, setGroupPrefs, subscribeGroupPrefs } from "@/lib/iptv/group-order";
 import { newPlaylistId } from "@/lib/iptv/playlist-entry";
@@ -35,6 +37,7 @@ import { linkDevices, updateLinkDevice } from "@/lib/tv-link/devices";
 import { playlistKeys, preparePlaylistKeys } from "@/lib/tv-link/playlist-key";
 import { look, readBook, syncAnswer, type SyncBook } from "@/lib/tv-link/sync";
 import { syncLines, type SyncStores } from "@/lib/tv-link/sync-lines";
+import { createThemeHost } from "@/lib/tv-link/theme-host";
 import { LinkVault } from "@/lib/tv-link/vault";
 import { vaultLines } from "@/lib/tv-link/vault-lines";
 import { answer, refuse, type LinkAnswer, type LinkDevice } from "@/lib/tv-link/types";
@@ -44,6 +47,7 @@ const BOOK_KEY = "harbor.tvlink.sync.v1.";
 const VAULT_BOOK_KEY = "harbor.tvlink.vault.v1.";
 const LOOK_AFTER_MS = 400;
 const PROFILE_SETTLES_MS = 1500;
+const THEME_PAINTS_MS = 1200;
 
 /** Keeps the choices made here in step with paired iPhones. */
 export function useLinkSync(open: boolean) {
@@ -51,6 +55,8 @@ export function useLinkSync(open: boolean) {
   const { settings, update } = useSettings();
   const favorites = useFavorites();
   const playlists = usePlaylists();
+  const today = useLocalDay(settings.festivePalette);
+  const festive = settings.festivePalette && isFestiveSeason(today);
   const pid = activeId ?? "default";
 
   // Settings and favorites live in React state, which a sync changes faster than it renders.
@@ -102,6 +108,15 @@ export function useLinkSync(open: boolean) {
     void preparePlaylistKeys(playlists).then(() => sync.current?.changed());
   }, [playlists]);
   useEffect(() => sync.current?.changed(), [settings, favorites.items, pid, open]);
+  useEffect(() => sync.current?.themes.prepare(), [settings.theme]);
+  useEffect(() => {
+    // The theme's own CSS is put in after the colours are.
+    const id = window.setTimeout(() => {
+      sync.current?.themes.note(held.current.settings, festive);
+      sync.current?.changed();
+    }, THEME_PAINTS_MS);
+    return () => window.clearTimeout(id);
+  }, [settings.theme, festive]);
   useEffect(() => {
     const id = window.setTimeout(() => sync.current?.changed(), PROFILE_SETTLES_MS + 100);
     return () => window.clearTimeout(id);
@@ -120,7 +135,12 @@ type Live = Pick<SyncStores, "update" | "toggleFavorite"> & {
 };
 
 function createLinkSync(live: Live) {
-  const lines = syncLines({
+  const themes = createThemeHost({
+    settings: live.settings,
+    update: live.update,
+    changed: () => changed(),
+  });
+  const ownLines = syncLines({
     ...live,
     sports: readFavourites,
     saveSports: writeFavourites,
@@ -158,6 +178,8 @@ function createLinkSync(live: Live) {
     clearWatching: (id) => clearLocalCw(id, live.pid()),
     playing: () => readRemotePlayback()?.src?.meta.id ?? null,
   });
+
+  const lines = [...ownLines, ...themes.lines];
 
   const shelf = bookShelf(
     live.pid,
@@ -232,9 +254,11 @@ function createLinkSync(live: Live) {
 
   return {
     changed,
+    themes,
     listen: () => {
       let settling = 0;
       const stops = [
+        ...themes.listen(),
         // Settings take the stored keys up a render after they have been read.
         subscribeSecretsSettled(() => {
           settling = window.setTimeout(() => {

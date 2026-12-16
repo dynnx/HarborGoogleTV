@@ -9,6 +9,7 @@ import {
   updateLinkDevice,
 } from "@/lib/tv-link/devices";
 import { linkAvailable, linkName, linkStatus, subscribeLinkStatus } from "@/lib/tv-link/port";
+import { setThemeFollows, subscribeThemeFollows, themeFollows } from "@/lib/tv-link/theme-host";
 import type { LinkDevice } from "@/lib/tv-link/types";
 import { BpActionRow } from "../bp-action-row";
 import { BpConfirm } from "../bp-confirm";
@@ -23,6 +24,7 @@ export function BpPhone() {
   const t = useBpT();
   const devices = useSyncExternalStore(subscribeLinkDevices, linkDevices, linkDevices);
   const enabled = useSyncExternalStore(subscribeLinkDevices, linkEnabled, linkEnabled);
+  const follows = useSyncExternalStore(subscribeThemeFollows, themeFollows, themeFollows);
   const status = useSyncExternalStore(subscribeLinkStatus, linkStatus, linkStatus);
   const [forgetting, setForgetting] = useState<LinkDevice | null>(null);
   const root = document.querySelector("[data-bp-root]");
@@ -115,6 +117,14 @@ export function BpPhone() {
                   />
                 ) : null,
               ])}
+              <BpActionRow
+                index={2 + 3 * devices.length}
+                restoreKey="phone:theme"
+                name={t("Use the same theme on all devices")}
+                note={t("Follows the theme you pick on your linked devices. Turn it on there too.")}
+                action={follows ? t("Turn off") : t("Turn on")}
+                onPress={() => setThemeFollows(!follows)}
+              />
             </>
           )}
         </div>

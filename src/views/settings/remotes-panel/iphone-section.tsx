@@ -9,6 +9,7 @@ import {
   updateLinkDevice,
 } from "@/lib/tv-link/devices";
 import { linkName, linkStatus, subscribeLinkStatus } from "@/lib/tv-link/port";
+import { setThemeFollows, subscribeThemeFollows, themeFollows } from "@/lib/tv-link/theme-host";
 import { ROW_DESC } from "../kit";
 import { Section, ToggleRow } from "../shared";
 import { SButton } from "../ui";
@@ -18,6 +19,7 @@ export function IphoneSection() {
   const t = useT();
   const devices = useSyncExternalStore(subscribeLinkDevices, linkDevices, linkDevices);
   const enabled = useSyncExternalStore(subscribeLinkDevices, linkEnabled, linkEnabled);
+  const follows = useSyncExternalStore(subscribeThemeFollows, themeFollows, themeFollows);
   const status = useSyncExternalStore(subscribeLinkStatus, linkStatus, linkStatus);
 
   return (
@@ -87,6 +89,16 @@ export function IphoneSection() {
             </li>
           ))}
         </ul>
+      )}
+      {devices.length > 0 && (
+        <ToggleRow
+          label={t("Use the same theme on all devices")}
+          sub={t(
+            "Follows the theme you pick on your linked devices. Turn it on there too.",
+          )}
+          value={follows}
+          onChange={setThemeFollows}
+        />
       )}
     </Section>
   );
