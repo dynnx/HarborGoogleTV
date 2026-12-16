@@ -11,6 +11,8 @@ import { NightReadingSettings } from "./night-reading-settings";
 import type { NightReadingState } from "@/lib/manga/use-night-reading";
 
 const ICON = "/reader-icons";
+// The drawings are white with orange: turned over for light themes, keeping the orange.
+const ON_LIGHT = "[html[data-theme-mode=light]_&]:[filter:invert(1)_hue-rotate(180deg)]";
 
 type Cat = "mode" | "direction" | "fit" | "nav" | "background" | "zoom" | "night";
 
@@ -37,7 +39,11 @@ const MODES: Array<{ v: ReaderPrefs["mode"]; label: string; icon?: string; glyph
     v: "long-h",
     label: "Horizontal",
     glyph: (
-      <img src={`${ICON}/layout-long.png`} alt="" className="h-12 w-12 rotate-90 object-contain" />
+      <img
+        src={`${ICON}/layout-long.png`}
+        alt=""
+        className={`h-12 w-12 rotate-90 object-contain ${ON_LIGHT}`}
+      />
     ),
   },
   { v: "paged", label: "Single", icon: "layout-single" },
@@ -455,7 +461,7 @@ function TitleNote({ note, onForAll }: { note?: string; onForAll?: () => void })
   if (!note) return null;
   return (
     <div className="flex min-h-7 items-center justify-between gap-4">
-      <p className="text-[12px] leading-snug text-ink-subtle">{note}</p>
+      <p className="text-[12px] leading-snug text-ink-muted">{note}</p>
       {onForAll && (
         <button
           type="button"
@@ -499,7 +505,13 @@ function IconCard({
         {selected && <Check size={12} strokeWidth={3} className="text-canvas" />}
       </span>
       <span className="grid h-14 w-14 place-items-center text-ink">
-        {glyph ?? <img src={`${ICON}/${icon}.png`} alt="" className="h-12 w-12 object-contain" />}
+        {glyph ?? (
+          <img
+            src={`${ICON}/${icon}.png`}
+            alt=""
+            className={`h-12 w-12 object-contain ${ON_LIGHT}`}
+          />
+        )}
       </span>
       <span className="text-[12px] font-medium text-ink">{label}</span>
     </button>

@@ -42,6 +42,16 @@ export function chapterSourceIdFromId(id: string): string {
   return i === -1 ? "" : id.slice(0, i);
 }
 
+/* A chapter of a title that names its source is kept as "source::chapter" by some screens
+ * and as "chapter" by others. Both are the same chapter, so marks are looked up as both. */
+export function chapterIdForms(mangaId: string, chapterId: string): string[] {
+  const at = mangaId.indexOf("::");
+  if (at < 1) return [chapterId];
+  const prefix = mangaId.slice(0, at + 2);
+  if (chapterId.startsWith(prefix)) return [chapterId, chapterId.slice(prefix.length)];
+  return chapterId.includes("::") ? [chapterId] : [chapterId, prefix + chapterId];
+}
+
 /* Build the list of chapters handed to the reader.
  *
  * The reader is index-driven: "next chapter" walks the array it is given, it

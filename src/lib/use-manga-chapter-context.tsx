@@ -21,7 +21,7 @@ import { downloadChapter, mangaDownloadStatus } from "./manga-downloads";
 import type { MangaChapter, MangaSummary } from "./manga/types";
 import type { ContextAction } from "./context-actions";
 import { addMangaBookmark, listMangaBookmarks, removeMangaBookmark } from "./manga-bookmarks";
-import { listReadMangaChapters, removeMangaChapterRead } from "./manga-progress";
+import { readMangaChapterSet, removeMangaChapterRead } from "./manga-progress";
 
 export function useMangaChapterContext<T extends HTMLElement>(
   manga: Pick<MangaSummary, "id" | "title" | "cover">,
@@ -77,7 +77,7 @@ export function useMangaChapterContext<T extends HTMLElement>(
         );
         const read =
           latest.current.chapter.serverRead === true ||
-          listReadMangaChapters(pid, mangaId).includes(chapterId);
+          readMangaChapterSet(pid, mangaId).has(chapterId);
         if (latest.current.onRead)
           actions.push({
             id: `manga:read-chapter:${chapterId}`,
@@ -126,7 +126,7 @@ export function useMangaChapterContext<T extends HTMLElement>(
             disabled:
               read &&
               latest.current.chapter.serverRead === true &&
-              !listReadMangaChapters(pid, mangaId).includes(chapterId),
+              !readMangaChapterSet(pid, mangaId).has(chapterId),
             run: () => {
               if (read) removeMangaChapterRead(pid, mangaId, chapterId);
               else
@@ -140,7 +140,7 @@ export function useMangaChapterContext<T extends HTMLElement>(
                       ? c.title || t("Oneshot")
                       : t("Chapter {n}", { n: c.chapter }),
                 );
-              if (listReadMangaChapters(pid, mangaId).includes(chapterId) === read)
+              if (readMangaChapterSet(pid, mangaId).has(chapterId) === read)
                 throw new Error(
                   t("Could not save the change. Check available storage and try again."),
                 );

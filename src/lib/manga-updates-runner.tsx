@@ -13,7 +13,7 @@ import {
 import { linkedListings } from "@/lib/manga/reading-links";
 import { ensureMangaSources, hasAnyMangaSource } from "@/lib/manga/sources";
 import { useMangaFavorites } from "@/lib/manga-favorites";
-import { listMangaProgress, listReadMangaChapters } from "@/lib/manga-progress";
+import { listMangaProgress, readMangaChapterSet } from "@/lib/manga-progress";
 import { isOffline } from "@/lib/offline-mode";
 import { useTabLocked } from "@/lib/parental";
 import { useProfiles } from "@/lib/profiles";
@@ -62,7 +62,7 @@ export function MangaUpdatesRunner() {
           isRead: (id, chapter) =>
             unreadOf(
               { id, title: "", base: 0, chapters: [chapter], foundAt: 0 },
-              new Set(listReadMangaChapters(pid, id)),
+              readMangaChapterSet(pid, id),
               progress.find((entry) => entry.id === id),
             ).length === 0,
         });

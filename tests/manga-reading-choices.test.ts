@@ -28,7 +28,8 @@ const reader = await import("../src/views/manga/manga-reader/reader-prefs.ts");
 const { matchesChapter } = await import("../src/lib/manga/chapter-search.ts");
 const { chaptersToSave } = await import("../src/lib/manga/save-ahead.ts");
 const { linkListing } = await import("../src/lib/manga/reading-links.ts");
-const { markMangaChapterRead } = await import("../src/lib/manga/read-through.ts");
+const { markMangaChapterRead, markMangaReadThrough } =
+  await import("../src/lib/manga/read-through.ts");
 const progress = await import("../src/lib/manga-progress.ts");
 const { isDurableKey } = await import("../src/lib/durable-store.ts");
 
@@ -179,4 +180,32 @@ test("marking the chapter being read moves the place on, and no other mark does"
   assert.ok(markMangaChapterRead("p", manga, list, list[2], label));
   assert.equal(place().completed, true);
   assert.equal(progress.listReadMangaChapters("p", manga.id).length, 3);
+});
+
+test("a chapter marked on one screen is read on the others, whichever id they use", () => {
+  const read = () => progress.readMangaChapterSet("q", "src::m");
+  progress.recordMangaChaptersRead("q", "src::m", ["5", "src::6", "other::7"]);
+  for (const id of ["5", "src::5", "6", "src::6", "other::7"]) assert.ok(read().has(id), id);
+  assert.equal(read().has("src::other::7"), false);
+  assert.equal(read().has("7"), false);
+  progress.removeMangaChapterRead("q", "src::m", "src::5");
+  assert.equal(read().has("5"), false);
+  progress.recordMangaChaptersRead("q", "m", ["5"]);
+  assert.equal(progress.readMangaChapterSet("q", "m").size, 1);
+});
+
+test("the place moves on when it was kept under the chapter's other id", () => {
+  const manga = { id: "src::n", title: "N" };
+  const list = ["1", "2", "3"].map((n) => ({ ...chapter(n), id: n }));
+  progress.updateMangaTitleProgress("q", {
+    ...manga,
+    chapterId: "src::2",
+    chapterNumber: "2",
+    chapterLabel: "Chapter 2",
+    page: 4,
+    totalPages: 10,
+    updatedAt: 1,
+  });
+  assert.ok(markMangaReadThrough("q", manga, list, list[1], (c) => `Chapter ${c.chapter}`));
+  assert.equal(progress.listMangaProgress("q").find((e) => e.id === "src::n")?.chapterId, "3");
 });

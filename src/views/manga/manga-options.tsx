@@ -8,6 +8,7 @@ import {
   setMangaReadingPrefs,
   useMangaReadingPrefs,
 } from "@/lib/manga/reading-prefs";
+import { CARD } from "./manga-sources-panel/shared";
 import { loadPrefs, saveUsualLayout } from "./manga-reader/reader-prefs";
 import type { ReaderMode } from "./manga-reader/reader-types";
 
@@ -26,7 +27,7 @@ function Row({ label, note, children }: { label: string; note: string; children:
     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-edge-soft/60 px-5 py-4 last:border-b-0">
       <div className="flex min-w-0 max-w-xl flex-1 basis-64 flex-col gap-0.5">
         <span className="text-[14.5px] font-semibold text-ink">{label}</span>
-        <span className="text-[12.5px] leading-snug text-ink-subtle">{note}</span>
+        <span className="text-[12.5px] leading-snug text-ink-muted">{note}</span>
       </div>
       {children}
     </div>
@@ -50,8 +51,6 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
   );
 }
 
-const CARD = "rounded-2xl border border-edge-soft bg-surface/40";
-
 /** How manga is read unless a title says otherwise. */
 export function MangaReadingOptions() {
   const t = useT();
@@ -61,7 +60,7 @@ export function MangaReadingOptions() {
     return held.autoLayout ? AUTOMATIC : held.mode;
   });
   return (
-    <section className={CARD}>
+    <section className={`overflow-hidden ${CARD}`}>
       <Row
         label={t("Chapter language")}
         note={t("What chapters are opened in. A title can be set to another one on its own page.")}
@@ -120,7 +119,7 @@ export function MangaSaveAheadOptions() {
   const t = useT();
   const { saveAhead, deleteRead } = useMangaReadingPrefs();
   return (
-    <section className={CARD}>
+    <section className="rounded-2xl border border-edge-soft bg-surface/40">
       <Row
         label={t("Save ahead")}
         note={t("Downloads the next chapters of what you are reading each time you finish one.")}

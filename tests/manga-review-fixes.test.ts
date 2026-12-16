@@ -49,6 +49,7 @@ test("large history migration preserves all titles and marks, and updates only o
       "./storage-recovery": { persistCritical: put, setItemWithRecovery: put },
       "./durable-store": { syncDurableStore() {} },
       "./manga/reading-stats": { noteChapterFinished() {} },
+      "./manga/chapter-identity": load("src/lib/manga/chapter-identity.ts", {}),
       "./manga/sources/suwayomi/progress-bridge": { queueSuwayomiProgress() {} },
     });
     const key = "harbor.mangaread.v1.fixture";

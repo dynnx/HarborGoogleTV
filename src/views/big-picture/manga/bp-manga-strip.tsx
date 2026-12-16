@@ -44,7 +44,7 @@ export const BpMangaStrip = forwardRef<StripHandle, Props>(function BpMangaStrip
   const box = useRef<HTMLDivElement | null>(null);
   const cells = useRef<Array<HTMLDivElement | null>>([]);
   const [at, setAt] = useState(first);
-  const glide = useRef<{ frame: number; target: number; page?: number } | null>(null);
+  const glide = useRef<{ frame: number; from: number; target: number; page?: number } | null>(null);
   const count = useRef(urls.length);
   count.current = urls.length;
   const atRef = useRef(first);
@@ -62,12 +62,11 @@ export const BpMangaStrip = forwardRef<StripHandle, Props>(function BpMangaStrip
       const el = box.current;
       if (!el) return;
       stop();
-      const from = el.scrollTop;
       const started = performance.now();
-      const job = { frame: 0, target, page };
+      const job = { frame: 0, from: el.scrollTop, target, page };
       const tick = (now: number) => {
         const x = Math.min(1, (now - started) / GLIDE_MS);
-        el.scrollTop = from + (target - from) * (1 - (1 - x) ** 3);
+        el.scrollTop = job.from + (job.target - job.from) * (1 - (1 - x) ** 3);
         if (x < 1) job.frame = requestAnimationFrame(tick);
         else glide.current = null;
       };
@@ -115,6 +114,24 @@ export const BpMangaStrip = forwardRef<StripHandle, Props>(function BpMangaStrip
   }, [urls, stop]);
   useEffect(() => stop, [stop]);
 
+  // Heights are guessed until a page loads. Without this, pages above growing to their real
+  // height would push the reader back to an earlier page.
+  const tops = useRef<{ urls: string[]; list: number[] }>({ urls: [], list: [] });
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const list = urls.map((_, i) => cells.current[i]?.offsetTop ?? 0);
+    const before = tops.current.urls === urls ? tops.current.list[atRef.current] : undefined;
+    tops.current = { urls, list };
+    const moved = before === undefined ? 0 : list[atRef.current] - before;
+    if (moved === 0) return;
+    el.scrollTop += moved;
+    if (glide.current) {
+      glide.current.from += moved;
+      glide.current.target += moved;
+    }
+  }, [urls, sizes, gap]);
+
   const end = useRef(onEnd);
   end.current = onEnd;
   useEffect(() => {
@@ -160,7 +177,7 @@ export const BpMangaStrip = forwardRef<StripHandle, Props>(function BpMangaStrip
     <div
       ref={box}
       onScroll={onScroll}
-      className="absolute inset-0 overflow-y-auto overflow-x-hidden [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="absolute inset-0 overflow-y-auto overflow-x-hidden [overflow-anchor:none] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <div
         className="relative mx-auto flex w-[min(62vw,108vh)] flex-col"

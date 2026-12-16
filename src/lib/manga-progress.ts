@@ -1,3 +1,4 @@
+import { chapterIdForms } from "./manga/chapter-identity";
 import { useEffect, useState } from "react";
 import { useProfiles } from "./profiles";
 import { persistCritical, setItemWithRecovery } from "./storage-recovery";
@@ -287,6 +288,11 @@ export function listReadMangaChapters(pid: string, mangaId: string): string[] {
   }
 }
 
+/** For asking whether a chapter was read: it knows a chapter under either of its ids. */
+export function readMangaChapterSet(pid: string, mangaId: string): Set<string> {
+  return new Set(listReadMangaChapters(pid, mangaId).flatMap((id) => chapterIdForms(mangaId, id)));
+}
+
 export function countReadMangaChapters(pid: string): number {
   try {
     const base = readKeyFor(pid);
@@ -346,11 +352,11 @@ export function recordMangaChaptersRead(
 export function useReadMangaChapterIds(mangaId?: string): Set<string> {
   const { activeId } = useProfiles();
   const pid = activeId ?? "default";
-  const [ids, setIds] = useState<Set<string>>(
-    () => new Set(mangaId ? listReadMangaChapters(pid, mangaId) : []),
+  const [ids, setIds] = useState<Set<string>>(() =>
+    mangaId ? readMangaChapterSet(pid, mangaId) : new Set(),
   );
   useEffect(() => {
-    const sync = () => setIds(new Set(mangaId ? listReadMangaChapters(pid, mangaId) : []));
+    const sync = () => setIds(mangaId ? readMangaChapterSet(pid, mangaId) : new Set());
     sync();
     return subscribeMangaProgress(sync);
   }, [pid, mangaId]);
@@ -365,8 +371,9 @@ export function removeMangaChapterRead(pid: string, mangaId: string, chapterId: 
     const key = sharded ? shardKey(base, mangaId) : base;
     const rec = parseRead(key);
     const prev = Array.isArray(rec[mangaId]) ? rec[mangaId] : [];
-    if (!prev.includes(chapterId)) return;
-    const next = prev.filter((v) => v !== chapterId);
+    const forms = chapterIdForms(mangaId, chapterId);
+    const next = prev.filter((v) => !forms.includes(v));
+    if (next.length === prev.length) return;
     if (next.length === 0) delete rec[mangaId];
     else rec[mangaId] = next;
     if (sharded) persistCritical(key, JSON.stringify(rec));

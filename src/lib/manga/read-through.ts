@@ -1,4 +1,9 @@
-import { chapterGroupKey, chapterSourceIdFromId, resolveReaderChapters } from "./chapter-identity";
+import {
+  chapterGroupKey,
+  chapterIdForms,
+  chapterSourceIdFromId,
+  resolveReaderChapters,
+} from "./chapter-identity";
 import type { MangaChapter } from "./model";
 import {
   listMangaProgress,
@@ -35,7 +40,8 @@ export function markMangaReadThrough(
   const preserve =
     previous &&
     (previous.titleStatus === "completed" ||
-      (!!previous.chapterId && !plan.ids.includes(previous.chapterId)));
+      (!!previous.chapterId &&
+        !chapterIdForms(manga.id, previous.chapterId).some((id) => plan.ids.includes(id))));
   if (!recordMangaChaptersRead(pid, manga.id, plan.ids)) return false;
   if (preserve) return true;
   // Match the ordinary reader: next unread chapter becomes Up Next. When
@@ -57,7 +63,8 @@ export function markMangaChapterRead(
 ): boolean {
   if (!recordMangaChaptersRead(pid, manga.id, [target.id])) return false;
   const place = listMangaProgress(pid).find((e) => e.id === manga.id);
-  if (!manga.title || place?.chapterId !== target.id) return true;
+  if (!manga.title || !place?.chapterId) return true;
+  if (!chapterIdForms(manga.id, target.id).includes(place.chapterId)) return true;
   if (place.completed || place.titleStatus === "completed") return true;
   moveOn(pid, manga, target, readThroughPlan(chapters, target)?.next, label);
   return true;

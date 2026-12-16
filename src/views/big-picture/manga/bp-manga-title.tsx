@@ -32,6 +32,7 @@ import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { BpLibraryFilters } from "../bp-library-filters";
 import { BP_ROW_TITLE } from "../bp-row-header";
+import { setBpFocus } from "../use-bp-focus";
 import { BpMangaChapterMenu } from "./bp-manga-chapter-menu";
 import { bpMangaFacts } from "./bp-manga-facts";
 import { bpChapterLabel } from "./bp-manga-label";
@@ -208,6 +209,18 @@ export function BpMangaTitle({
         label,
       );
     setAsking(null);
+    if (!unreadOnly || how === "unread") return;
+    // The chapter leaves the list, so the nearest one left takes over the focus.
+    const at = chapters.findIndex((one) => one.chapter.id === asking.chapter.id);
+    const near = [...chapters.slice(at + 1), ...chapters.slice(0, at).reverse()].find(
+      (one) => how === "read" || one.index > asking.index,
+    );
+    requestAnimationFrame(() => {
+      const next = [...document.querySelectorAll<HTMLElement>("[data-bp-restore-key]")].find(
+        (one) => one.dataset.bpRestoreKey === `manga-chapter:${near?.chapter.id}`,
+      );
+      if (next) setBpFocus(next, { silent: true });
+    });
   };
 
   const root = document.querySelector("[data-bp-root]");

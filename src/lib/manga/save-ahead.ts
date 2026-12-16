@@ -70,7 +70,7 @@ export function afterChapterFinished(
         const rest = spentChapters().filter((one) => one.chapterId !== finishedId);
         keepSpent([...rest, { pid, mangaId: manga.id, chapterId: finishedId }]);
       }
-      const read = new Set(progress.listReadMangaChapters(pid, manga.id));
+      const read = progress.readMangaChapterSet(pid, manga.id);
       for (const chapter of chaptersToSave(chapters, finishedId, saveAhead, (id) => read.has(id))) {
         const source = mangaContextSource(
           chapter.id,
@@ -101,6 +101,6 @@ export async function sweepReadDownloads(): Promise<void> {
     import("@/lib/manga-progress"),
   ]);
   for (const { pid, mangaId, chapterId } of spent)
-    if (progress.listReadMangaChapters(pid, mangaId).includes(chapterId))
+    if (progress.readMangaChapterSet(pid, mangaId).has(chapterId))
       downloads.deleteMangaDownload(chapterId);
 }

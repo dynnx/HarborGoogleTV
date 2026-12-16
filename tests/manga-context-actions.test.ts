@@ -647,7 +647,7 @@ test("chapter contexts download only the selected chapter and preserve server/lo
       removeMangaBookmark: () => bookmarks.splice(0),
     },
     "./manga-progress": {
-      listReadMangaChapters: () => [...readChapters],
+      readMangaChapterSet: () => new Set(readChapters),
       recordMangaChapterRead: (_pid: string, _mangaId: string, chapterId: string) =>
         readChapters.add(chapterId),
       removeMangaChapterRead: (_pid: string, _mangaId: string, chapterId: string) =>
