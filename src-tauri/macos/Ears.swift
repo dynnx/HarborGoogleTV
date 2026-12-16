@@ -78,7 +78,7 @@ private final class EarsJob: @unchecked Sendable {
 
     func start() {
         // Below the player's own threads: the picture comes first.
-        task = Task(priority: .utility) { [self] in
+        task = Task(priority: .medium) { [self] in
             guard #available(macOS 26, *) else { return send(["type": "failed", "message": "Making subtitles needs macOS 26 or later."]) }
             do {
                 try await run()
@@ -102,7 +102,7 @@ private final class EarsJob: @unchecked Sendable {
         let toFormat = EarsSound(to: format)
         let (input, output) = AsyncStream<AnalyzerInput>.makeStream()
         // Kept in memory for a while, so going on after a jump is quick.
-        let analyzer = SpeechAnalyzer(modules: [module], options: .init(priority: .utility, modelRetention: .lingering))
+        let analyzer = SpeechAnalyzer(modules: [module], options: .init(priority: .medium, modelRetention: .lingering))
         let reader = Task { [self] in
             if let module = module as? SpeechTranscriber {
                 for try await r in module.results { emit(r.text, r.range, r.isFinal) }

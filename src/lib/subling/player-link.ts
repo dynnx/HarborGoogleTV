@@ -280,7 +280,7 @@ export class SublingPlayerLink implements PlayerPort {
   private async lookAhead(): Promise<void> {
     const track = this.liveTrack();
     const snap = this.snap;
-    if (!track || !snap) return;
+    if (!track || !snap || this.input().live) return;
     const key = this.sentTracks;
     const now = getPlaybackPosition();
     const ahead = this.aheadUntil;
