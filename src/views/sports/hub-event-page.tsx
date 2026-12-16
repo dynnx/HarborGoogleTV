@@ -1,9 +1,11 @@
+import { CALENDAR_SOURCE, calendarDates, calendarEvent } from "@/lib/sports/calendar-sports";
+import { CalendarEventDetails } from "./calendar-event";
 import { legacyEsportsMatch } from "@/lib/sports/legacy-esports-match";
 import { LegacyEsportsEvent } from "./legacy-esports-event";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { useScrollMemory, useView } from "@/lib/view";
-import { useT } from "@/lib/i18n";
+import { useT, useUiLanguage } from "@/lib/i18n";
 import { EventField } from "./event-field";
 import { openUrl } from "@/lib/window";
 import type { SportsGame } from "@/lib/sports/espn";
@@ -39,6 +41,8 @@ function StandardHubEventPage({
 }) {
   const t = useT();
   const date = useEventDate();
+  const locale = useUiLanguage();
+  const calendar = game.source === CALENDAR_SOURCE ? calendarEvent(game.id) : undefined;
   const { goBack, openMatchDetail } = useView();
   const scrollRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -78,7 +82,9 @@ function StandardHubEventPage({
             {game.context?.name || game.home.name}
           </h1>
           <p>
-            {date(game.startMs, false, game.dateOnly)}
+            {calendar
+              ? calendarDates(calendar, locale, true)
+              : date(game.startMs, false, game.dateOnly)}
             {game.context?.venue ? ` · ${game.context.venue}` : ""}
           </p>
         </div>
@@ -89,7 +95,9 @@ function StandardHubEventPage({
         <VenuePreview game={game} detail={null} sport={hubLeague(game.league)?.group ?? ""} />
         <WhereToWatch game={game} />
         <WatchSources game={game} />
-        {game.source === "official-boxing" ? (
+        {calendar ? (
+          <CalendarEventDetails game={game} />
+        ) : game.source === "official-boxing" ? (
           <BoxingEventDetails game={game} />
         ) : combat ? (
           <FightCard

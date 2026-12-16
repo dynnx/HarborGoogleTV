@@ -1,3 +1,4 @@
+import { calendarDiscipline } from "@/lib/sports/calendar-sports";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { ModalShell } from "@/components/modal-shell";
@@ -52,6 +53,7 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
   const teamLeagues = HUB_LEAGUES.filter(
     (l) =>
       leagues.includes(l.key) &&
+      !calendarDiscipline(l) &&
       !["combat", "boxing", "esports", "motorsport", "golf", "tennis"].includes(l.group),
   );
   useEffect(() => {

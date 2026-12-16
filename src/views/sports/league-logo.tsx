@@ -1,3 +1,5 @@
+import { CALENDAR_LEAGUES, leagueSportIcon } from "@/lib/sports/calendar-sports";
+import { SportIcon } from "./sport-icon";
 import type { LeagueDef } from "@/lib/sports/espn";
 import { useState } from "react";
 import { leagueLogoSource, LEAGUE_KEY_LOGO_BACKGROUNDS } from "@/lib/sports/league-logo-source";
@@ -20,6 +22,7 @@ export function LeagueLogo({
     [source, LEAGUE_LOGO_FALLBACKS[source]].find(
       (candidate) => candidate && !failed.has(candidate),
     ) || "";
+  const calendar = CALENDAR_LEAGUES.find((item) => item.key === league.key);
   const label = league.tag || league.labelEn || league.key || "";
   return (
     <span
@@ -42,6 +45,8 @@ export function LeagueLogo({
           decoding="async"
           onError={() => setFailed((previous) => new Set(previous).add(image))}
         />
+      ) : calendar ? (
+        <SportIcon name={leagueSportIcon(calendar) ?? "winter"} size={size * 0.8} />
       ) : (
         <span
           className="sh-league-name-mark"

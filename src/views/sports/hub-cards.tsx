@@ -1,3 +1,4 @@
+import { CALENDAR_SOURCE, leagueSportIcon } from "@/lib/sports/calendar-sports";
 import { Play } from "@/components/icons/play-filled";
 import { LEAGUE_LOGO_FALLBACKS } from "@/lib/sports/league-branding";
 import { racingVenue } from "@/lib/sports/racing-venues";
@@ -265,7 +266,7 @@ export function HubCard({
 
                 large
 
-                sport={league?.group}
+                sport={leagueSportIcon(league)}
               />
             )}
           </span>
@@ -273,7 +274,8 @@ export function HubCard({
           <strong className="sh-event-title">{game.context!.name}</strong>
 
           <span className="sh-card-sub">
-            {game.home.name} {game.away.name ? `· ${game.away.name}` : ""}
+            {game.source !== CALENDAR_SOURCE && game.home.name}{" "}
+            {game.away.name ? `· ${game.away.name}` : ""}
           </span>
 
           {(game.home.record || game.away.record) && (
@@ -512,7 +514,8 @@ export function HubHero({
 
   const awayLogo = art.away || game?.away.logo;
 
-  const promotionOnly = race || (combat && !homeLogo && !awayLogo);
+  const promotionOnly =
+    race || game?.source === CALENDAR_SOURCE || (combat && !homeLogo && !awayLogo);
 
   if (!game && loading)
     return (
@@ -658,7 +661,7 @@ export function HubHero({
 
                 large
 
-                sport={league?.group}
+                sport={leagueSportIcon(league)}
               />
             ) : (
               (!showBackdrop || !combat) && (

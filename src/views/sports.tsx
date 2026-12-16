@@ -1,3 +1,4 @@
+import { CALENDAR_SOURCE } from "@/lib/sports/calendar-sports";
 import { SportsSelect } from "./sports/sports-select";
 import { SportsHotEventsSkeleton, SportsRailSkeleton } from "./sports/sports-skeletons";
 import { LeagueLogo } from "./sports/league-logo";
@@ -276,6 +277,7 @@ function SportsHubView({ active = false }: { active?: boolean }) {
         : null;
     if (
       game.source === "thesportsdb-hub" ||
+      game.source === CALENDAR_SOURCE ||
       game.source === "opendota" ||
       ["combat", "motorsport", "golf"].includes(hubLeague(game.league)?.group || "")
     )
