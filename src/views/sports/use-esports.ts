@@ -4,6 +4,8 @@ import { fetchEsportsTeams, type EsportsTeam } from "@/lib/sports/esports-profil
 import { fetchEsportsRankings, type EsportsRankings } from "@/lib/sports/esports-rankings";
 
 const FEEDS: EsportsGameId[] = ["dota2", "lol", "valorant", "cs2", "rocketleague"];
+/** Fetched only when their page is open: Liquipedia allows one page per 30 seconds. */
+const ON_REQUEST: EsportsGameId[] = ["r6", "overwatch", "cod"];
 export function useEsports(
   game: string,
   active: boolean,
@@ -23,7 +25,7 @@ export function useEsports(
   const signature =
     game === "all"
       ? FEEDS.filter((key) => options.games === undefined || options.games.includes(key)).join(",")
-      : FEEDS.includes(game as EsportsGameId)
+      : [...FEEDS, ...ON_REQUEST].includes(game as EsportsGameId)
         ? game
         : "";
   useEffect(() => {

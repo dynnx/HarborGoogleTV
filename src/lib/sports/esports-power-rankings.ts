@@ -1,4 +1,4 @@
-import { extractRiotObjects, type EsportsGameId } from "./esports-feeds";
+import { extractRiotObjects } from "./esports-feeds";
 import { esportsTeamKey } from "./esports-followed-teams";
 
 // World rankings from the publishers: Riot's Global Power Rankings for League of Legends and
@@ -25,7 +25,7 @@ export type PowerRanking = {
   fetchedAt: number;
   teams: PowerRankedTeam[];
 };
-export type PowerRankedGame = Exclude<EsportsGameId, "rocketleague">;
+export type PowerRankedGame = "valorant" | "lol" | "cs2" | "dota2";
 export const POWER_RANKED_GAMES: readonly PowerRankedGame[] = ["valorant", "lol", "cs2", "dota2"];
 
 const DAY = 86_400_000;

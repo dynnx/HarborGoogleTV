@@ -1,5 +1,8 @@
 import { esportsEmbedUrl } from "./esports-streams";
-export type EsportsGameId = "dota2" | "cs2" | "valorant" | "lol" | "rocketleague";
+export type EsportsGameId =
+  "dota2" | "cs2" | "valorant" | "lol" | "rocketleague" | "r6" | "overwatch" | "cod";
+/** Their matches are read from Liquipedia, which allows one page per 30 seconds. */
+export type LiquipediaFeedGame = "cs2" | "r6" | "overwatch" | "cod";
 export type EsportsMatchState = "live" | "upcoming" | "recent";
 
 export interface EsportsTeam {
@@ -61,6 +64,18 @@ const SOURCES: Record<EsportsGameId, EsportsFeed["source"]> = {
     name: "BLAST.tv · official RLCS coverage",
     url: "https://blast.tv/rl",
   },
+  r6: {
+    name: "Liquipedia · CC BY-SA 3.0",
+    url: "https://liquipedia.net/rainbowsix/Liquipedia:Matches",
+  },
+  overwatch: {
+    name: "Liquipedia · CC BY-SA 3.0",
+    url: "https://liquipedia.net/overwatch/Liquipedia:Matches",
+  },
+  cod: {
+    name: "Liquipedia · CC BY-SA 3.0",
+    url: "https://liquipedia.net/callofduty/Liquipedia:Matches",
+  },
 };
 type RecordValue = Record<string, unknown>;
 const object = (value: unknown): RecordValue =>
@@ -97,7 +112,9 @@ export function currentEsportsMatches(matches: EsportsMatch[], now = Date.now())
       continue;
     if (match.state === "upcoming" && (match.startMs < now || match.startMs > now + 30 * DAY))
       continue;
-    if (match.state === "recent" && (match.startMs < now - 2 * DAY || match.startMs > now))
+    // Smaller scenes play less often, so their results stay up longer.
+    const kept = ["r6", "overwatch", "cod"].includes(match.game) ? 14 : 2;
+    if (match.state === "recent" && (match.startMs < now - kept * DAY || match.startMs > now))
       continue;
     if (
       match.state === "live" &&
@@ -643,8 +660,18 @@ async function riotFeed(game: "lol" | "valorant"): Promise<FeedBatch> {
   return { matches: currentEsportsMatches([...schedule, ...live]), partial: false };
 }
 
-/** The v2 tier lists stay as the CS2 fallback: they are the coverage that ships working today. */
+async function liquipediaFeed(game: LiquipediaFeedGame): Promise<EsportsMatch[]> {
+  const ticker = await import("./esports-liquipedia-ticker");
+  return currentEsportsMatches(await ticker.liquipediaMatches(game));
+}
+
+/** Bo3 first because it has team logos; Liquipedia steps in when it refuses. */
 async function cs2Feed(): Promise<FeedBatch> {
+  return bo3Cs2Feed().catch(async () => ({ matches: await liquipediaFeed("cs2"), partial: true }));
+}
+
+/** The v2 tier lists stay as the CS2 fallback: they are the coverage that ships working today. */
+async function bo3Cs2Feed(): Promise<FeedBatch> {
   try {
     const [scheduled, finished] = await Promise.all([
       bo3Matches("cs2", ["current", "upcoming"], MINUTE),
@@ -713,10 +740,12 @@ async function loadFeed(game: EsportsGameId): Promise<EsportsFeed> {
           ? await cs2Feed()
           : game === "dota2"
             ? await dota2Feed()
-            : {
-                matches: parseBlastRocketLeague(await request(source.url, 90_000)),
-                partial: false,
-              };
+            : game === "r6" || game === "overwatch" || game === "cod"
+              ? { matches: await liquipediaFeed(game), partial: false }
+              : {
+                  matches: parseBlastRocketLeague(await request(source.url, 90_000)),
+                  partial: false,
+                };
     const result: EsportsFeed = {
       game,
       matches: allowedEsportsStreams(batch.matches),
