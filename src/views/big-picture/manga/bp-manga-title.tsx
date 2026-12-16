@@ -437,7 +437,7 @@ export function BpMangaTitle({
                           </span>
                         )}
                       </span>
-                      {here ? (
+                      {here && places[0].page > 0 ? (
                         <span className="shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold text-[var(--bp-touch)] group-data-[bp-focus=true]:text-ink">
                           {t("Page {n}", { n: places[0].page })}
                         </span>

@@ -1,5 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 
+// The drawings are white with orange: turned over for light themes, keeping the orange.
+export const ON_LIGHT = "[html[data-theme-mode=light]_&]:[filter:invert(1)_hue-rotate(180deg)]";
+
 export type ReaderSettingsCategory<T extends string> = {
   id: T;
   label: string;
@@ -79,7 +82,7 @@ export function ReaderSettingsFrame<T extends string>({
                     <img
                       src={`/reader-icons/${item.icon}.png`}
                       alt=""
-                      className="h-full w-full object-contain"
+                      className={`h-full w-full object-contain ${ON_LIGHT}`}
                     />
                   )}
                 </span>

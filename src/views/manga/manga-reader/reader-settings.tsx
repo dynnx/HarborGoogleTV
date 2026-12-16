@@ -6,13 +6,15 @@ import { useSettings } from "@/lib/settings";
 import { mangaUpscaleStatus } from "@/lib/manga/upscale";
 import { bestModelStatus } from "@/lib/manga/upscale/best";
 import type { ReaderNavPos, ReaderPrefs } from "./reader-types";
-import { ReaderSettingsFrame, type ReaderSettingsCategory } from "./reader-settings-frame";
+import {
+  ReaderSettingsFrame,
+  type ReaderSettingsCategory,
+  ON_LIGHT,
+} from "./reader-settings-frame";
 import { NightReadingSettings } from "./night-reading-settings";
 import type { NightReadingState } from "@/lib/manga/use-night-reading";
 
 const ICON = "/reader-icons";
-// The drawings are white with orange: turned over for light themes, keeping the orange.
-const ON_LIGHT = "[html[data-theme-mode=light]_&]:[filter:invert(1)_hue-rotate(180deg)]";
 
 type Cat = "mode" | "direction" | "fit" | "nav" | "background" | "zoom" | "night";
 
