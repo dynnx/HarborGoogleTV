@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getUiLanguage } from "@/lib/i18n";
 import { languageName } from "@/lib/manga/model";
+import { SAVE_AHEAD, saveAheadLabel } from "@/lib/manga/reading-prefs";
+import { isAndroidTv } from "@/lib/platform";
 import { loadInstalledPlugins, installedPluginsSync } from "@/lib/manga/plugins";
 import { addMangaSource, removeMangaSource, type MangaSource } from "@/lib/manga/sources";
 import { RECOMMENDED_EXTENSIONS } from "@/lib/manga/seanime/recommended";
@@ -288,6 +290,42 @@ export function BpMangaSources() {
                 ))}
               </BpChipRow>
             </div>
+            <h2 className={HEADING}>{t("Reading")}</h2>
+            <BpActionRow
+              index={row()}
+              restoreKey="manga-data-saver"
+              name={t("Data saver")}
+              note={t("Smaller pages from MangaDex. They load faster and look a little softer.")}
+              action={prefs.dataSaver ? t("On") : t("Off")}
+              onPress={() => setBpMangaPrefs({ dataSaver: !prefs.dataSaver })}
+            />
+            {!isAndroidTv() && (
+              <>
+                <BpActionRow
+                  index={row()}
+                  restoreKey="manga-save-ahead"
+                  name={t("Save ahead")}
+                  note={t(
+                    "Downloads the next chapters of what you are reading each time you finish one.",
+                  )}
+                  action={saveAheadLabel(prefs.saveAhead, t)}
+                  onPress={() =>
+                    setBpMangaPrefs({
+                      saveAhead:
+                        SAVE_AHEAD[(SAVE_AHEAD.indexOf(prefs.saveAhead) + 1) % SAVE_AHEAD.length],
+                    })
+                  }
+                />
+                <BpActionRow
+                  index={row()}
+                  restoreKey="manga-delete-read"
+                  name={t("Delete once read")}
+                  note={t("Removes a downloaded chapter after you finish it and close the reader.")}
+                  action={prefs.deleteRead ? t("On") : t("Off")}
+                  onPress={() => setBpMangaPrefs({ deleteRead: !prefs.deleteRead })}
+                />
+              </>
+            )}
           </>
         </div>
       </div>

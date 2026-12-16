@@ -4,14 +4,22 @@ import { carriedPage, type SourceRow } from "@/lib/manga/source-match";
 import {
   defaultMode,
   looksLikeStrip,
-  READER_MODES,
+  nextPick,
   readsRightToLeft,
   spreadsOf,
   startFrom,
+  tvMode,
   type PageSize,
   type ReaderMode,
   type ReadingStart,
 } from "@/lib/manga/tv-reader";
+import {
+  noteStrip,
+  setTitleLayout,
+  type PageBackground,
+  type TitleLayout,
+} from "@/lib/manga/reading-prefs";
+import { afterChapterFinished, sweepReadDownloads } from "@/lib/manga/save-ahead";
 import { getMangaMatchEntry, normalizeTitle, setMangaMatch } from "@/lib/manga-match";
 import { recordMangaProgress, useReadMangaChapterIds } from "@/lib/manga-progress";
 import { clearMangaReading, setMangaReading } from "@/lib/manga-reading-state";
@@ -34,6 +42,12 @@ const SAVE_MS = 600;
 const TOAST_MS = 2_600;
 const LAST_PAGE = Number.MAX_SAFE_INTEGER;
 const NO_PAGES: string[] = [];
+const BACKGROUND: Record<PageBackground, string> = {
+  black: "bg-black text-white",
+  dark: "bg-[#0b0b0d] text-white",
+  gray: "bg-[#262626] text-white",
+  light: "bg-[#f5f5f5] text-black",
+};
 
 export function BpMangaReader({
   listing,
@@ -76,12 +90,26 @@ export function BpMangaReader({
   const surface = useRef<HTMLButtonElement | null>(null);
   const asking = useRef(false);
 
-  const picked = prefs.modes[listing.key];
-  const mode: ReaderMode =
-    picked ?? (looksLikeStrip([...sizes.values()]) ? "strip" : defaultMode(listing.country));
-  const rtl =
-    (prefs.directions[listing.key] ?? (readsRightToLeft(listing.country) ? "rtl" : "ltr")) ===
-    "rtl";
+  // Private reading leaves no trace, so what is picked then lasts until the reader closes.
+  const [privateLayout, setPrivateLayout] = useState<TitleLayout>({});
+  const layout: TitleLayout = {
+    mode: prefs.modes[listing.key],
+    direction: prefs.directions[listing.key],
+    ...(isPrivate ? privateLayout : null),
+  };
+  const pickLayout = (patch: TitleLayout) => {
+    if (isPrivate) setPrivateLayout((held) => ({ ...held, ...patch }));
+    else setTitleLayout(listing.key, patch);
+  };
+  const tall = looksLikeStrip([...sizes.values()]);
+  useEffect(() => {
+    if (tall && !isPrivate) noteStrip(listing.key);
+  }, [tall, isPrivate, listing.key]);
+  const picked = layout.mode && tvMode(layout.mode);
+  const automatic: ReaderMode =
+    tall || prefs.strips.includes(listing.key) ? "strip" : defaultMode(listing.country);
+  const mode: ReaderMode = picked ?? automatic;
+  const rtl = (layout.direction ?? (readsRightToLeft(listing.country) ? "rtl" : "ltr")) === "rtl";
   const label = useCallback(
     (one: Parameters<typeof bpChapterLabel>[0]) => bpChapterLabel(one, t),
     [t],
@@ -177,6 +205,7 @@ export function BpMangaReader({
     }
   }, [pid, listing]);
 
+  const finished = useRef("");
   const save = useRef<() => void>(() => {});
   save.current = () => {
     if (isPrivate || !chapter || urls.length === 0) return;
@@ -194,6 +223,14 @@ export function BpMangaReader({
       completed: number >= urls.length,
       updatedAt: Date.now(),
     });
+    if (number < urls.length || finished.current === chapter.id) return;
+    finished.current = chapter.id;
+    afterChapterFinished(
+      pid,
+      { id: source.manga.id, title: listing.title, cover: listing.cover ?? source.manga.cover },
+      source.chapters,
+      chapter.id,
+    );
   };
   useEffect(() => {
     if (isPrivate || !chapter || urls.length === 0) {
@@ -216,6 +253,7 @@ export function BpMangaReader({
     () => () => {
       save.current();
       clearMangaReading();
+      void sweepReadDownloads();
     },
     [],
   );
@@ -392,7 +430,7 @@ export function BpMangaReader({
       data-bp-dialog
       role="dialog"
       aria-label={listing.title}
-      className="absolute inset-0 z-[80] bg-black"
+      className={`absolute inset-0 z-[80] ${BACKGROUND[prefs.background] ?? BACKGROUND.black}`}
     >
       <button
         ref={surface}
@@ -407,7 +445,7 @@ export function BpMangaReader({
       />
       <div className="pointer-events-none absolute inset-0">
         {urls.length === 0 ? (
-          <div className="grid h-full place-items-center text-[clamp(14px,2vh,24px)] text-white/70">
+          <div className="grid h-full place-items-center text-[clamp(14px,2vh,24px)] opacity-70">
             {failed
               ? t("{name} didn't send this chapter.", { name: source.name })
               : t("Opening {chapter}…", { chapter: chapter ? label(chapter) : "" })}
@@ -482,6 +520,7 @@ export function BpMangaReader({
           page={page}
           total={urls.length}
           mode={mode}
+          automatic={!picked}
           rtl={rtl}
           prefs={prefs}
           failed={failed || (urls.length > 0 && !sizes.has(page))}
@@ -491,19 +530,8 @@ export function BpMangaReader({
           sourceId={source.id}
           label={label}
           describeSource={describeSource}
-          onMode={() =>
-            setBpMangaPrefs({
-              modes: {
-                ...prefs.modes,
-                [listing.key]: READER_MODES[(READER_MODES.indexOf(mode) + 1) % READER_MODES.length],
-              },
-            })
-          }
-          onDirection={() =>
-            setBpMangaPrefs({
-              directions: { ...prefs.directions, [listing.key]: rtl ? "ltr" : "rtl" },
-            })
-          }
+          onMode={() => pickLayout({ mode: nextPick(picked, automatic) })}
+          onDirection={() => pickLayout({ direction: rtl ? "ltr" : "rtl" })}
           onPrefs={setBpMangaPrefs}
           onPrivate={() => setPrivate((v) => !v)}
           onAutoScroll={() => {

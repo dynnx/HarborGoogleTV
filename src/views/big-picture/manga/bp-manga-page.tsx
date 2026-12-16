@@ -25,7 +25,7 @@ export const BpMangaPage = memo(function BpMangaPage({
     return (
       <p
         dir="auto"
-        className="grid h-full w-full place-items-center p-8 text-center text-[clamp(14px,2vh,24px)] text-white/70"
+        className="grid h-full w-full place-items-center p-8 text-center text-[clamp(14px,2vh,24px)] opacity-70"
       >
         {t("Page {n} didn't load. Press OK, then Try again.", { n: index + 1 })}
       </p>
@@ -34,7 +34,7 @@ export const BpMangaPage = memo(function BpMangaPage({
   if (!src) {
     return (
       <span className="grid h-full w-full place-items-center">
-        <span className="block h-9 w-9 rounded-full border-2 border-white/20 border-t-white/70 [animation:bp-intro-spin_1100ms_linear_infinite] motion-reduce:[animation:none]" />
+        <span className="block h-9 w-9 rounded-full border-2 border-current border-t-transparent opacity-60 [animation:bp-intro-spin_1100ms_linear_infinite] motion-reduce:[animation:none]" />
       </span>
     );
   }

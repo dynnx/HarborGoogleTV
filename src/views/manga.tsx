@@ -45,6 +45,7 @@ import { MangaContinue } from "./manga/manga-continue";
 import { OfflineHome } from "./offline-home";
 import { MangaNewChapters } from "./manga/manga-new-chapters";
 import { MangaDetail } from "./manga/manga-detail";
+import { sweepReadDownloads } from "@/lib/manga/save-ahead";
 import { MangaDownloadsView } from "./manga/manga-downloads";
 import { MangaReader } from "./manga/manga-reader";
 import { PrivateReadingToggle, PrivateReadingIndicator } from "./manga/private-reading-toggle";
@@ -125,6 +126,7 @@ export function MangaView() {
 
   useEffect(() => {
     initMangaSource();
+    void sweepReadDownloads();
   }, []);
 
   useEffect(() => subscribeMangaSources(() => setSourceTick((n) => n + 1)), []);

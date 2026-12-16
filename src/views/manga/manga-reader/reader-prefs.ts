@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 import { MANGA_READER_PREFS_KEY } from "@/lib/manga/private-reading";
-import type { ReaderBg, ReaderFit, ReaderPrefs } from "./reader-types";
+import type { TitleMode } from "@/lib/manga/reading-prefs";
+import type { ReaderBg, ReaderFit, ReaderMode, ReaderPrefs } from "./reader-types";
 
 export const PREFS_KEY = MANGA_READER_PREFS_KEY;
 
 export const DEFAULT_PREFS: ReaderPrefs = {
   mode: "long",
+  autoLayout: false,
   fit: "width",
   bg: "dark",
   zoom: 1,
@@ -25,11 +27,31 @@ export const DEFAULT_PREFS: ReaderPrefs = {
 
 export function loadPrefs(key = PREFS_KEY): ReaderPrefs {
   try {
-    return { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(key) || "{}") };
+    const held = JSON.parse(localStorage.getItem(key) || "{}");
+    return {
+      ...DEFAULT_PREFS,
+      // Whoever picked a layout before Harbor could choose one keeps theirs.
+      autoLayout: key === PREFS_KEY && held?.mode === undefined,
+      ...held,
+    };
   } catch {
     return DEFAULT_PREFS;
   }
 }
+
+/** The layout for titles nothing was picked for, or null to have Harbor choose. */
+export function saveUsualLayout(mode: ReaderMode | null): void {
+  const next = { ...loadPrefs(), autoLayout: mode === null, ...(mode ? { mode } : null) };
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+  } catch {
+    /* the reader keeps the layout it had */
+  }
+}
+
+/** Choices per title are shared with Big Picture, which calls the long layout a strip. */
+export const titleModeOf = (mode: ReaderMode): TitleMode => (mode === "long" ? "strip" : mode);
+export const readerModeOf = (mode: TitleMode): ReaderMode => (mode === "strip" ? "long" : mode);
 
 export const BG: Record<ReaderBg, string> = {
   dark: "bg-[#0b0b0d]",

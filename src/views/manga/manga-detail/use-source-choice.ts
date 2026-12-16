@@ -2,21 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { chapterSourceIdFromId } from "@/lib/manga/chapter-identity";
 import { copyInSource, isCatalogueId, type SourceAnswer } from "@/lib/manga/catalogue-title";
 import type { MangaChapter } from "@/lib/manga/model";
-import { linkedListing } from "@/lib/manga/reading-links";
 import { getMangaReadingPrefs, rememberSource } from "@/lib/manga/reading-prefs";
 import type { SourceRow } from "@/lib/manga/source-match";
 import { aggregateSubProviders } from "@/lib/manga/sources";
+import { titleKeyOf } from "@/lib/manga/title-layout";
 import { ALL_SOURCES, openingSource, titleSourceRows } from "@/lib/manga/title-sources";
 import type { MangaProgressEntry } from "@/lib/manga-progress";
 
 // Long enough for the quick sources to be compared, short enough not to be felt.
 const FIRST_HIT_MS = 2_000;
-
-function titleKey(mangaId: string): string {
-  return isCatalogueId(mangaId)
-    ? `a:${mangaId.slice(4)}`
-    : (linkedListing(mangaId)?.key ?? `s:${mangaId}`);
-}
 
 /** Where a choice made before titles had a key was kept. */
 function olderChoice(mangaId: string): string | undefined {
@@ -80,7 +74,7 @@ export function useSourceChoice({
   }, [any, mangaId]);
 
   const made = choice?.title === mangaId ? choice : null;
-  const key = titleKey(mangaId);
+  const key = titleKeyOf(mangaId);
   const opening = useMemo(() => {
     if (made?.settled || rows.length === 0) return null;
     const prefs = getMangaReadingPrefs();

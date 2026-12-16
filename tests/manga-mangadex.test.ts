@@ -9,6 +9,7 @@ import {
   plainMarkdown,
   toMangaDexSummary,
 } from "../src/lib/manga/sources/mangadex.ts";
+import { setMangaReadingPrefs } from "../src/lib/manga/reading-prefs.ts";
 
 type Answer = { status?: number; headers?: Record<string, string>; body?: unknown };
 
@@ -153,6 +154,27 @@ test("pages come from the server MangaDex names", async () => {
   ]);
   assert.ok(isMangaDexPage(pages[0]));
   assert.ok(!isMangaDexPage("https://uploads.mangadex.org/data/h/1.png"));
+});
+
+test("data saver asks for the smaller pages, and takes the full ones where there are none", async () => {
+  const answer = (dataSaver: unknown) => ({
+    body: {
+      baseUrl: "https://node.hash.mangadex.network/token",
+      chapter: { hash: "h", data: ["1.png"], dataSaver },
+    },
+  });
+  setMangaReadingPrefs({ dataSaver: true });
+  let body = answer(["1.jpg"]);
+  const { provider } = client(() => body);
+  assert.deepEqual(await provider.pageUrls("a"), [
+    "https://node.hash.mangadex.network/token/data-saver/h/1.jpg",
+  ]);
+  body = answer([]);
+  const full = ["https://node.hash.mangadex.network/token/data/h/1.png"];
+  assert.deepEqual(await provider.pageUrls("a"), full);
+  body = answer(["1.jpg"]);
+  setMangaReadingPrefs({ dataSaver: false });
+  assert.deepEqual(await provider.pageUrls("a"), full);
 });
 
 test("languages follow the reader, with English behind", () => {

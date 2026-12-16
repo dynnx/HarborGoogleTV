@@ -59,7 +59,12 @@ import {
 } from "@/lib/manga/chapter-identity";
 import { isCatalogueId, type SourceAnswer } from "@/lib/manga/catalogue-title";
 import { placesFor } from "@/lib/manga/reading-links";
-import { mangaReadingLanguage } from "@/lib/manga/reading-prefs";
+import {
+  mangaReadingLanguage,
+  setTitleLanguage,
+  useMangaReadingPrefs,
+} from "@/lib/manga/reading-prefs";
+import { titleKeyOf } from "@/lib/manga/title-layout";
 import { ALL_SOURCES } from "@/lib/manga/title-sources";
 import { carriedPage, readableChapters } from "@/lib/manga/source-match";
 import {
@@ -257,7 +262,7 @@ export function MangaDetail({
   const [retryTick, setRetryTick] = useState(0);
   const [chapterRefreshTick, setChapterRefreshTick] = useState(0);
   const chaptersMangaId = useRef<string | null>(null);
-  const [pickedLang, setPickedLang] = useState<string | null>(null);
+  const { titleLanguages } = useMangaReadingPrefs();
   const [answers, setAnswers] = useState<ReadonlyMap<string, SourceAnswer>>(new Map());
   const [backdrop, setBackdrop] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -299,8 +304,12 @@ export function MangaDetail({
   const isFavorite = useIsMangaFavorite(mangaId, favoriteSourceId);
   const langs = useMemo(() => chapterLanguages(chapters), [chapters]);
   const reading = mangaReadingLanguage();
+  // A title can be matched to the catalogue once its chapters are in.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const titleKey = useMemo(() => titleKeyOf(mangaId), [mangaId, chapters]);
+  const pickedLang = titleLanguages[titleKey];
   const selectedLang =
-    pickedLang ??
+    (langs.some((l) => l.code === pickedLang) ? pickedLang : undefined) ??
     [reading, "en"].flatMap((code) =>
       langs.filter((l) => l.code === code || l.code.startsWith(`${code}-`)),
     )[0]?.code ??
@@ -375,7 +384,6 @@ export function MangaDetail({
     setDetailPending(true);
     setBackdrop(null);
     setExpanded(false);
-    setPickedLang(null);
 
     mangaDetail(mangaId)
       .then((d) => {
@@ -929,7 +937,7 @@ export function MangaDetail({
           chapters={choice.chapters}
           langs={langs}
           selectedLang={selectedLang}
-          onSelectLang={setPickedLang}
+          onSelectLang={(code) => setTitleLanguage(titleKey, code)}
           readElsewhere={readElsewhere}
           everyCopy={choice.rows.length > 1 && choice.source === ALL_SOURCES}
           sources={

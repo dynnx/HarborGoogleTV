@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import type { MangaChapter } from "@/lib/manga/model";
+import type { PageBackground } from "@/lib/manga/reading-prefs";
 import type { SourceRow } from "@/lib/manga/source-match";
 import type { ReaderMode } from "@/lib/manga/tv-reader";
 import { pushBpBack } from "../bp-back";
@@ -34,6 +35,13 @@ const MODE: Record<ReaderMode, { label: string; icon: ReactNode }> = {
   strip: { label: "One long strip", icon: <ScrollText {...ICON} /> },
 };
 
+const BACKGROUNDS: Array<{ id: PageBackground; label: string }> = [
+  { id: "black", label: "Background: black" },
+  { id: "dark", label: "Background: dark" },
+  { id: "gray", label: "Background: gray" },
+  { id: "light", label: "Background: light" },
+];
+
 type Section = "main" | "chapters" | "sources" | "look";
 
 function step(value: number): number {
@@ -47,6 +55,7 @@ export function BpMangaReaderMenu({
   page,
   total,
   mode,
+  automatic,
   rtl,
   prefs,
   failed,
@@ -73,6 +82,8 @@ export function BpMangaReaderMenu({
   page: number;
   total: number;
   mode: ReaderMode;
+  /** Nothing was picked for this title. */
+  automatic: boolean;
   rtl: boolean;
   prefs: BpMangaPrefs;
   failed: boolean;
@@ -134,6 +145,7 @@ export function BpMangaReaderMenu({
           : rtl
             ? t("Left turns to the next page · Back hides this menu")
             : t("Right turns to the next page · Back hides this menu");
+  const background = BACKGROUNDS.findIndex((one) => one.id === prefs.background);
   const near = Math.max(0, index - 60);
 
   return (
@@ -179,7 +191,15 @@ export function BpMangaReaderMenu({
                   onSelect={onRetry}
                 />
               )}
-              <BpChip label={t(MODE[mode].label)} icon={MODE[mode].icon} onSelect={onMode} />
+              <BpChip
+                label={
+                  automatic
+                    ? t("Choose for me: {layout}", { layout: t(MODE[mode].label) })
+                    : t(MODE[mode].label)
+                }
+                icon={MODE[mode].icon}
+                onSelect={onMode}
+              />
               {mode === "strip" ? (
                 <BpChip
                   label={t("Scroll by itself")}
@@ -275,6 +295,12 @@ export function BpMangaReaderMenu({
               <BpChip
                 label={t("Warmth: {level}", { level: level(prefs.warmth) })}
                 onSelect={() => onPrefs({ warmth: step(prefs.warmth) })}
+              />
+              <BpChip
+                label={t(BACKGROUNDS[Math.max(0, background)].label)}
+                onSelect={() =>
+                  onPrefs({ background: BACKGROUNDS[(background + 1) % BACKGROUNDS.length].id })
+                }
               />
               {mode === "strip" && (
                 <>

@@ -25,6 +25,7 @@ import {
 import { installedPluginsSync } from "@/lib/manga/plugins";
 import { isSeanimePlugin } from "@/lib/manga/seanime/manifest";
 import { CARD, INPUT, PRIMARY_BTN } from "./manga-sources-panel/shared";
+import { MangaReadingOptions } from "./manga-options";
 import { SourceIcon, type SourceIconType } from "./manga-sources-panel/source-icon";
 import { RecommendedSources } from "./manga-sources-panel/recommended-sources";
 import { useSeanimeUpdate } from "./manga-sources-panel/use-seanime";
@@ -393,6 +394,11 @@ export function MangaSourcesView({
       )}
 
       <RecommendedSources />
+
+      <div className="flex flex-col gap-3">
+        <SectionLabel>{t("Reading")}</SectionLabel>
+        <MangaReadingOptions />
+      </div>
 
       <div className="flex flex-col gap-3">
         <SectionLabel>{t("Bring your own")}</SectionLabel>

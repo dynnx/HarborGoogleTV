@@ -53,6 +53,7 @@ function apiHarness(providers) {
     "./sources/suwayomi/source-order": { suwayomiSourceOrderRevision: zero },
     "./library-events": { mangaLibraryRevision: zero },
     "./lang-filter": { mangaLangFilterRevision: zero },
+    "./reading-prefs": { getMangaReadingPrefs: () => ({ dataSaver: false }) },
     "./model": {},
   });
 }
@@ -252,6 +253,7 @@ function detailHarness(providers, storage = { length: 0, key: () => null, getIte
       "./sources/suwayomi/source-order": { suwayomiSourceOrderRevision: zero },
       "./library-events": { mangaLibraryRevision: zero },
       "./lang-filter": { mangaLangFilterRevision: zero },
+      "./reading-prefs": { getMangaReadingPrefs: () => ({ dataSaver: false }) },
       "./model": {},
     },
     storage,

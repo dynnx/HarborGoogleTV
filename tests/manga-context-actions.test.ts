@@ -616,7 +616,12 @@ test("chapter contexts download only the selected chapter and preserve server/lo
   const bookmarks: any[] = [];
   const readChapters = new Set<string>();
   const hook = load("src/lib/use-manga-chapter-context.tsx", {
-    "./manga/read-through": { readThroughPlan: () => undefined, markMangaReadThrough: () => false },
+    "./manga/read-through": {
+      readThroughPlan: () => undefined,
+      markMangaReadThrough: () => false,
+      markMangaChapterRead: (_profile: string, _manga: unknown, _all: unknown, c: any) =>
+        !!readChapters.add(c.id),
+    },
     "./manga/upscale/queue": {
       enqueueChapterUpscale: (...args: unknown[]) => {
         upscales.push(args);

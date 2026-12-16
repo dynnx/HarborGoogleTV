@@ -184,7 +184,13 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     key: "manga",
     label: "Manga",
     description: "Manga library, reading progress, favorites, bookmarks, and reader prefs.",
-    patterns: ["harbor.manga.", "harbor.mangaread.", "harbor.mangafav.", "harbor.mangabookmarks."],
+    patterns: [
+      "harbor.manga.",
+      "harbor.mangaread.",
+      "harbor.mangafav.",
+      "harbor.mangabookmarks.",
+      "harbor.bp.manga.",
+    ],
   },
   {
     key: "miscState",

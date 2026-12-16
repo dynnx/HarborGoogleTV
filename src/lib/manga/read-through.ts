@@ -40,7 +40,36 @@ export function markMangaReadThrough(
   if (preserve) return true;
   // Match the ordinary reader: next unread chapter becomes Up Next. When
   // there is no next chapter, the details page determines the title status.
-  const next = plan.next;
+  moveOn(pid, manga, target, plan.next, label);
+  return true;
+}
+
+/**
+ * Marks one chapter read by hand. Was it the one being read, the next one is up. Like
+ * every mark made by hand this stays here: only reading tells AniList, MAL or a server.
+ */
+export function markMangaChapterRead(
+  pid: string,
+  manga: Pick<MangaProgressEntry, "id" | "title" | "cover" | "sourceId">,
+  chapters: MangaChapter[],
+  target: MangaChapter,
+  label: (chapter: MangaChapter) => string,
+): boolean {
+  if (!recordMangaChaptersRead(pid, manga.id, [target.id])) return false;
+  const place = listMangaProgress(pid).find((e) => e.id === manga.id);
+  if (!manga.title || place?.chapterId !== target.id) return true;
+  if (place.completed || place.titleStatus === "completed") return true;
+  moveOn(pid, manga, target, readThroughPlan(chapters, target)?.next, label);
+  return true;
+}
+
+function moveOn(
+  pid: string,
+  manga: Pick<MangaProgressEntry, "id" | "title" | "cover" | "sourceId">,
+  target: MangaChapter,
+  next: MangaChapter | undefined,
+  label: (chapter: MangaChapter) => string,
+): void {
   updateMangaTitleProgress(pid, {
     ...manga,
     chapterId: (next ?? target).id,
@@ -52,5 +81,4 @@ export function markMangaReadThrough(
     upNext: !!next,
     updatedAt: Date.now(),
   });
-  return true;
 }

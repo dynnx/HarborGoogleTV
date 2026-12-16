@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, Check, Heart, ListPlus, RotateCcw } from "lucide-react";
+import { BookOpen, Check, CheckCheck, Heart, ListPlus, RotateCcw } from "lucide-react";
 import { useAnilist } from "@/lib/anilist/provider";
 import type { MediaListStatus } from "@/lib/anilist/types";
 import { pushBigPicture } from "@/lib/big-picture";
@@ -13,9 +13,16 @@ import { fetchListing, findListing, type MangaListing } from "@/lib/manga/direct
 import { linkedListing, linkListing } from "@/lib/manga/reading-links";
 import { coverage, readableChapters, type SourceRow } from "@/lib/manga/source-match";
 import { mangaTitleKey } from "@/lib/manga/title";
+import type { MangaChapter } from "@/lib/manga/model";
+import { markMangaChapterRead, markMangaReadThrough } from "@/lib/manga/read-through";
+import { setMangaReadingPrefs, useMangaReadingPrefs } from "@/lib/manga/reading-prefs";
 import { chapterName, startFrom, type ReadingStart } from "@/lib/manga/tv-reader";
 import { useMangaFavorites } from "@/lib/manga-favorites";
-import { removeMangaProgressEntry, useReadMangaChapterIds } from "@/lib/manga-progress";
+import {
+  removeMangaChapterRead,
+  removeMangaProgressEntry,
+  useReadMangaChapterIds,
+} from "@/lib/manga-progress";
 import { useProfiles } from "@/lib/profiles";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { SFX } from "@/lib/sfx";
@@ -25,6 +32,7 @@ import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { BpLibraryFilters } from "../bp-library-filters";
 import { BP_ROW_TITLE } from "../bp-row-header";
+import { BpMangaChapterMenu } from "./bp-manga-chapter-menu";
 import { bpMangaFacts } from "./bp-manga-facts";
 import { bpChapterLabel } from "./bp-manga-label";
 import { BpMangaReader } from "./bp-manga-reader";
@@ -64,7 +72,11 @@ export function BpMangaTitle({
   const [reading, setReading] = useState<ReadingStart | null>(null);
   const read = useReadMangaChapterIds(chosen?.manga.id);
   const [shown, setShown] = useState(PAGE);
-  const [newestFirst, setNewestFirst] = useState(false);
+  const { newestFirst } = useMangaReadingPrefs();
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  // While marking, OK on a chapter opens its choices instead of the chapter.
+  const [marking, setMarking] = useState(false);
+  const [asking, setAsking] = useState<{ chapter: MangaChapter; index: number } | null>(null);
   const cover = useProxiedImageSrc(listing.cover);
   const banner = useProxiedImageSrc(listing.banner);
 
@@ -161,10 +173,12 @@ export function BpMangaTitle({
   })();
 
   const chapters = useMemo(() => {
-    const list = (chosen?.chapters ?? []).map((chapter, index) => ({ chapter, index }));
+    const list = (chosen?.chapters ?? [])
+      .map((chapter, index) => ({ chapter, index }))
+      .filter(({ chapter }) => !unreadOnly || !(chapter.serverRead || read.has(chapter.id)));
     return newestFirst ? list.reverse() : list;
-  }, [chosen, newestFirst]);
-  useEffect(() => setShown(PAGE), [chosen?.id, newestFirst]);
+  }, [chosen, newestFirst, unreadOnly, read]);
+  useEffect(() => setShown(PAGE), [chosen?.id, newestFirst, unreadOnly]);
 
   const sentinel = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -173,7 +187,28 @@ export function BpMangaTitle({
     return observe(el, (visible) => {
       if (visible) setShown((n) => n + PAGE);
     });
-  }, [chosen?.id, newestFirst]);
+  }, [chosen?.id, newestFirst, unreadOnly]);
+
+  const mark = (how: "read" | "unread" | "through") => {
+    if (!asking || !chosen) return;
+    const manga = {
+      id: chosen.manga.id,
+      title: listing.title,
+      cover: listing.cover,
+      sourceId: chosen.id,
+    };
+    const label = (one: MangaChapter) => bpChapterLabel(one, t);
+    if (how === "unread") removeMangaChapterRead(pid, manga.id, asking.chapter.id);
+    else
+      (how === "read" ? markMangaChapterRead : markMangaReadThrough)(
+        pid,
+        manga,
+        chosen.chapters,
+        asking.chapter,
+        label,
+      );
+    setAsking(null);
+  };
 
   const root = document.querySelector("[data-bp-root]");
   if (activeProfile?.kid) return null;
@@ -307,14 +342,37 @@ export function BpMangaTitle({
           {chosen && (
             <section data-bp-rail-row="2" className="flex flex-col gap-[clamp(6px,0.9vh,13px)]">
               <h2 className={BP_ROW_TITLE}>{t("Chapters")}</h2>
-              {chosen.chapters.length > 12 && (
+              {chosen.chapters.length > 1 && (
                 <BpChipRow>
                   <BpChip
                     label={newestFirst ? t("Newest first") : t("Oldest first")}
                     restoreKey="manga-title:order"
-                    onSelect={() => setNewestFirst((v) => !v)}
+                    onSelect={() => setMangaReadingPrefs({ newestFirst: !newestFirst })}
+                  />
+                  <BpChip
+                    label={t("Unread only")}
+                    selected={unreadOnly}
+                    restoreKey="manga-title:unread"
+                    onSelect={() => setUnreadOnly((v) => !v)}
+                  />
+                  <BpChip
+                    label={t("Mark chapters")}
+                    icon={<CheckCheck size={18} />}
+                    selected={marking}
+                    restoreKey="manga-title:mark"
+                    onSelect={() => setMarking((v) => !v)}
                   />
                 </BpChipRow>
+              )}
+              {marking && (
+                <p role="status" className="text-[clamp(13px,1.8vh,21px)] text-ink-muted">
+                  {t("Pick a chapter to mark it read or unread.")}
+                </p>
+              )}
+              {unreadOnly && chapters.length === 0 && (
+                <p className="text-[clamp(13px,1.8vh,21px)] text-ink-muted">
+                  {t("Every chapter here is read.")}
+                </p>
               )}
               <div
                 data-bp-grid
@@ -325,7 +383,7 @@ export function BpMangaTitle({
               >
                 {chapters.slice(0, shown).map(({ chapter, index }) => {
                   const { number, title } = chapterName(chapter);
-                  const done = read.has(chapter.id);
+                  const done = chapter.serverRead === true || read.has(chapter.id);
                   const here = places[0]?.chapterId === chapter.id && !places[0].completed;
                   return (
                     <button
@@ -336,9 +394,17 @@ export function BpMangaTitle({
                       data-bp-restore-key={`manga-chapter:${chapter.id}`}
                       onClick={() => {
                         SFX.click();
+                        if (marking) {
+                          setAsking({ chapter, index });
+                          return;
+                        }
                         setReading(
                           here && start?.index === index ? start : { index, page: 0, total: 0 },
                         );
+                      }}
+                      onContextMenu={(e) => {
+                        e.preventDefault();
+                        setAsking({ chapter, index });
                       }}
                       className="group flex min-h-[clamp(52px,6.6vh,78px)] items-center gap-3 rounded-[var(--bp-r-xs)] bg-[var(--bp-panel)] px-[clamp(13px,1.1vw,22px)] text-start"
                     >
@@ -398,6 +464,27 @@ export function BpMangaTitle({
               },
             ]}
             onClose={() => setPicking(false)}
+          />,
+          root,
+        )}
+      {asking &&
+        chosen &&
+        root &&
+        createPortal(
+          <BpMangaChapterMenu
+            title={bpChapterLabel(asking.chapter, t)}
+            read={asking.chapter.serverRead === true || read.has(asking.chapter.id)}
+            // The server has the last word on what was read there.
+            canUnmark={read.has(asking.chapter.id) && !asking.chapter.serverRead}
+            earlierUnread={chosen.chapters
+              .slice(0, asking.index)
+              .some((one) => !one.serverRead && !read.has(one.id))}
+            onStart={() => {
+              setAsking(null);
+              setReading({ index: asking.index, page: 0, total: 0 });
+            }}
+            onMark={mark}
+            onClose={() => setAsking(null)}
           />,
           root,
         )}

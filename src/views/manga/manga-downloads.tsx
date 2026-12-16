@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { MangaUpscaleQueuePanel } from "./manga-upscale-queue";
+import { MangaSaveAheadOptions } from "./manga-options";
 import { MangaIndividualPages } from "./manga-individual-pages";
 import { DownloadUpscaleChoice, savedChapterTargets } from "./download-upscale-actions";
 import { allowFsPaths } from "@/lib/fs-scope";
@@ -378,6 +379,7 @@ export function MangaDownloadsView({
       </div>
 
       <LocationCard />
+      <MangaSaveAheadOptions />
       <MangaUpscaleQueuePanel />
       <div
         role="group"
