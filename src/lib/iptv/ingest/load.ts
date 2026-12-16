@@ -51,10 +51,10 @@ async function loadM3u(
   onProgress?: (channels: IptvChannel[]) => void,
   signal?: AbortSignal,
 ): Promise<IptvPlaylist> {
-  const text = await fetchM3uText(url, signal);
+  const text = await fetchM3uText(url, signal, src.userAgent);
   if (isM3u(text)) return parseAndShape(withHeaderEpg(src, text, url), text, onProgress, signal);
   if (middleware) {
-    const recovered = await probeMiddleware(url, signal);
+    const recovered = await probeMiddleware(url, signal, src.userAgent);
     if (recovered)
       return parseAndShape(
         withHeaderEpg({ ...src, url: recovered.url }, recovered.text, recovered.url),
@@ -78,6 +78,7 @@ function withHeaderEpg(src: IptvPlaylistSource, text: string, baseUrl: string): 
 async function probeMiddleware(
   baseUrl: string,
   signal?: AbortSignal,
+  userAgent?: string,
 ): Promise<{ url: string; text: string } | null> {
   let origin: string;
   try {
@@ -90,7 +91,7 @@ async function probeMiddleware(
     const candidate = origin + path;
     if (candidate === baseUrl) continue;
     try {
-      const text = await fetchM3uText(candidate, signal);
+      const text = await fetchM3uText(candidate, signal, userAgent);
       if (isM3u(text)) return { url: candidate, text };
     } catch {
       signal?.throwIfAborted();

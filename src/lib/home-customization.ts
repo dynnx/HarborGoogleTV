@@ -13,7 +13,17 @@ export type HomeRowCustomization = {
   secondaryMoreInfo?: boolean;
   cwTop?: boolean;
   addonNames?: boolean;
+  shown?: string[];
 };
+
+/** Rows that wait in "Customize home" until they are switched on there. */
+export const HOME_ROWS_OFF_AT_FIRST: ReadonlySet<string> = new Set([
+  "tmdb-airing-today",
+  "tmdb-anime-crunchyroll",
+  "tmdb-anime-netflix",
+  "tmdb-anime-manga",
+  "tmdb-anime-long",
+]);
 
 export function applyHomeRowCustomization(
   rows: HomeRow[],
@@ -21,7 +31,7 @@ export function applyHomeRowCustomization(
   includeHidden = false,
 ): HomeRow[] {
   const renamed = rows
-    .filter((r) => includeHidden || !custom.hidden.includes(r.key))
+    .filter((r) => includeHidden || !isRowHidden(custom, r.key))
     .map((r) => ({
       ...r,
       name: custom.renamed[r.key] ?? r.name,
@@ -50,8 +60,12 @@ export function leadWithUnplacedRows(
   return unplaced.length > 0 ? { ...custom, order: [...unplaced, ...custom.order] } : custom;
 }
 
-export function isRowHidden(custom: HomeRowCustomization, key: string): boolean {
-  return custom.hidden.includes(key);
+export function isRowHidden(
+  custom: Pick<HomeRowCustomization, "hidden" | "shown">,
+  key: string,
+): boolean {
+  if (custom.hidden?.includes(key)) return true;
+  return HOME_ROWS_OFF_AT_FIRST.has(key) && !custom.shown?.includes(key);
 }
 
 export function effectiveOrder(rows: HomeRow[], custom: HomeRowCustomization): string[] {
@@ -103,11 +117,12 @@ export function moveShownRow(
 }
 
 export function toggleRowHidden(custom: HomeRowCustomization, key: string): HomeRowCustomization {
-  const has = custom.hidden.includes(key);
-  return {
-    ...custom,
-    hidden: has ? custom.hidden.filter((k) => k !== key) : [...custom.hidden, key],
-  };
+  const hidden = custom.hidden.filter((k) => k !== key);
+  if (!HOME_ROWS_OFF_AT_FIRST.has(key)) {
+    return { ...custom, hidden: custom.hidden.includes(key) ? hidden : [...hidden, key] };
+  }
+  const shown = (custom.shown ?? []).filter((k) => k !== key);
+  return { ...custom, hidden, shown: isRowHidden(custom, key) ? [...shown, key] : shown };
 }
 
 export function renameRow(
@@ -151,6 +166,14 @@ export function toggleAddonNames(custom: HomeRowCustomization): HomeRowCustomiza
   return { ...custom, addonNames: !custom.addonNames };
 }
 
+/** Whether a row is drawn with big numbers: a Top 10 starts that way, any other is switched to it. */
+export function isRowRanked(
+  custom: Pick<HomeRowCustomization, "numerals">,
+  row: Pick<HomeRow, "key" | "rank">,
+): boolean {
+  return (custom.numerals ?? []).includes(row.key) !== !!row.rank;
+}
+
 /** The addon name to show beside a row's title, or null when there is nothing to add. */
 export function homeRowAddonLabel(
   row: Pick<HomeRow, "addonName">,
@@ -187,5 +210,6 @@ export function resetHomeRows(): HomeRowCustomization {
     secondaryMoreInfo: false,
     cwTop: false,
     addonNames: false,
+    shown: [],
   };
 }

@@ -312,6 +312,7 @@ export function parseStoredSettings(raw: string | null): {
       ? parsed.sportsHiddenRows.filter((row) => typeof row === "string")
       : [];
     parsed.sportsOnlyMyTeams = parsed.sportsOnlyMyTeams === true;
+    parsed.sportsHideScores = parsed.sportsHideScores === true;
     parsed.sportsTeamReminders = parsed.sportsTeamReminders === true;
     if (
       typeof parsed.songIdAiModel === "string" &&

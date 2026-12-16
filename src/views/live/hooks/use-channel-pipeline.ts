@@ -28,6 +28,8 @@ export function useChannelPipeline(params: {
   favorites: Favorites;
   allPlaylists: Map<string, IptvPlaylist>;
   allSources: IptvPlaylistSource[];
+  /** Switched off: their favorites wait until they are back on. */
+  offSources: ReadonlySet<string>;
 }) {
   const {
     playlist,
@@ -39,6 +41,7 @@ export function useChannelPipeline(params: {
     favorites,
     allPlaylists,
     allSources,
+    offSources,
   } = params;
   const inFavorites = group === FAVORITES_GROUP_KEY;
   const langKey = preferredLanguages.join(",");
@@ -115,7 +118,7 @@ export function useChannelPipeline(params: {
   const favoriteChannels = useMemo(() => {
     if (!inFavorites) return [];
     const nameById = new Map(allSources.map((s) => [s.id, s.name] as const));
-    const ready = [...favorites.items.values()].filter((f) => f.url);
+    const ready = [...favorites.items.values()].filter((f) => f.url && !offSources.has(f.sourceId));
     ready.sort((a, b) => {
       const na = nameById.get(a.sourceId) ?? a.sourceId;
       const nb = nameById.get(b.sourceId) ?? b.sourceId;
@@ -132,7 +135,7 @@ export function useChannelPipeline(params: {
       durationSec: null,
       attrs: {},
     }));
-  }, [inFavorites, favorites.items, allSources]);
+  }, [inFavorites, favorites.items, allSources, offSources]);
 
   const { visible: standardVisible, counts } = useChannelFilter(
     orderedChannels,

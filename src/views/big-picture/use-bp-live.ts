@@ -3,6 +3,7 @@ import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { recordChannelPlay } from "@/lib/iptv/channel-stats";
 import { liveChannelSource } from "@/lib/iptv/playback-source";
+import { channelSources } from "@/lib/iptv/playlist-sources";
 import { usePlaylists } from "@/lib/iptv/playlists-store";
 import { isHydratableChannel } from "@/lib/iptv/channel-hydration";
 import { computeTvgIdCounts } from "@/lib/iptv/epg-resolver";
@@ -132,20 +133,7 @@ export function useBpLive(enabled = true): BpLive {
   const favorites = useFavorites();
   const play = useBpLivePlay();
 
-  const sources = useMemo<IptvPlaylistSource[]>(
-    () =>
-      playlists
-        .filter((p) => (p.kind ?? "m3u") !== "epg")
-        .map((p) => ({
-          id: p.id,
-          name: p.name,
-          url: p.url,
-          epgUrl: p.epgUrl,
-          kind: p.kind,
-          xtream: p.xtream,
-        })),
-    [playlists],
-  );
+  const sources = useMemo<IptvPlaylistSource[]>(() => channelSources(playlists), [playlists]);
 
   const [storedId, setStoredId] = useState<string | null>(() => readActiveId());
   const activeSource = useMemo(
@@ -161,11 +149,7 @@ export function useBpLive(enabled = true): BpLive {
   const { state, refresh } = useIptvPlaylist(enabled ? activeSource : null);
   const playlist = state.kind === "ready" ? state.playlist : null;
 
-  const epgOnlyUrls = useMemo(
-    () => playlists.filter((s) => s.kind === "epg").map((s) => s.epgUrl || s.url),
-    [playlists],
-  );
-  const { index: baseEpg } = useEpg(enabled ? activeSource : null, epgOnlyUrls);
+  const { index: baseEpg } = useEpg(enabled ? activeSource : null);
   const epg = useXtreamEpgFallback(activeSource, playlist?.channels ?? EMPTY_CHANNELS, baseEpg);
 
   const channels = useMemo(() => {
@@ -203,7 +187,7 @@ export function useBpLive(enabled = true): BpLive {
   }, [boundary, setBoundary]);
 
   return {
-    hasPlaylists: sources.length > 0,
+    hasPlaylists: playlists.length > 0,
     loading: state.kind === "loading" && channels.length === 0,
     error: state.kind === "error" ? state.message : null,
     sources,

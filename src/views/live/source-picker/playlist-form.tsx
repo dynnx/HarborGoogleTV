@@ -30,9 +30,9 @@ const KINDS: Array<{ id: PlaylistKind; label: string; icon: React.ReactNode; sub
   },
   {
     id: "epg",
-    label: "EPG",
+    label: "Guide",
     icon: <CalendarRange size={14} strokeWidth={1.9} />,
-    sub: "XMLTV only",
+    sub: "Listings only",
   },
 ];
 
@@ -53,6 +53,7 @@ export function PlaylistForm({
   const [url, setUrl] = useState(initial.url);
   const [epgUrl, setEpgUrl] = useState(initial.epgUrl);
   const [xtream, setXtream] = useState(initial.xtream);
+  const [userAgent, setUserAgent] = useState(initial.userAgent ?? "");
 
   const canSave = (() => {
     if (kind === "m3u") return /^https?:\/\//i.test(url.trim());
@@ -78,6 +79,7 @@ export function PlaylistForm({
         username: xtream.username.trim(),
         password: xtream.password.trim(),
       },
+      userAgent: userAgent.trim(),
     });
   };
 
@@ -206,11 +208,26 @@ export function PlaylistForm({
           </Field>
           <p className="text-[11px] leading-snug text-ink-subtle">
             {t(
-              "Stored as a standalone EPG source. No channels are loaded for EPG-only entries; they're kept here for future attachment to existing playlists.",
+              "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.",
             )}
           </p>
         </>
       )}
+
+      <Field label={t("User-Agent (optional)")}>
+        <input
+          type="text"
+          value={userAgent}
+          onChange={(e) => setUserAgent(e.target.value)}
+          placeholder={t("Harbor's own")}
+          autoComplete="off"
+          spellCheck={false}
+          className="h-10 rounded-lg border border-edge-soft/70 bg-canvas px-3 font-mono text-[11.5px] text-ink placeholder:text-ink-subtle focus:border-edge focus:outline-none"
+        />
+        <span className="text-[11px] leading-snug text-ink-subtle">
+          {t("The name Harbor gives your provider. Only fill this in if they asked for one.")}
+        </span>
+      </Field>
 
       <div className="flex items-center justify-end gap-2 pt-1">
         <button

@@ -1,5 +1,18 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
+  // Live TV
+  "A guide has no channels of its own": "A guide has no channels of its own",
+  "No playlist is switched on": "No playlist is switched on",
+  "Add a playlist from the menu above and these listings fill it in.": "Add a playlist from the menu above and these listings fill it in.",
+  "Open the playlist menu above and switch one on.": "Open the playlist menu above and switch one on.",
+  "Guide only": "Guide only",
+  "User-Agent": "User-Agent",
+  "Harbor's own": "Harbor's own",
+  "The name Harbor gives your provider. Only fill this in if they asked for one.": "The name Harbor gives your provider. Only fill this in if they asked for one.",
+  "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.": "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.",
+  "User-Agent (optional)": "User-Agent (optional)",
+  "Listings only": "Listings only",
+  "An XMLTV address. Its listings are added to the playlists you have.": "An XMLTV address. Its listings are added to the playlists you have.",
   // Manga
   "Choose for me": "Choose for me",
   "Choose for me: {layout}": "Choose for me: {layout}",

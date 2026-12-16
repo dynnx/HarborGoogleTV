@@ -13,6 +13,7 @@ import {
 import type { IptvChannel, IptvPlaylist, IptvPlaylistSource } from "./types";
 import { clearSeriesInfoCache } from "./xtream-vod";
 import { fetchBoundedText } from "./bounded-response";
+import { DEFAULT_USER_AGENT } from "./user-agent";
 
 const cache = new Map<string, IptvPlaylist>();
 const inflight = new Map<string, Promise<IptvPlaylist>>();
@@ -219,11 +220,15 @@ export function commitHydratedPlaylist(src: IptvPlaylistSource, channels: IptvCh
 }
 
 const CONNECT_TIMEOUT_S = 30;
-export async function fetchM3uText(url: string, signal?: AbortSignal): Promise<string> {
+export async function fetchM3uText(
+  url: string,
+  signal?: AbortSignal,
+  userAgent?: string,
+): Promise<string> {
   const text = await fetchBoundedText(
     async (requestSignal) => {
       try {
-        return await iptvFetch(url, requestSignal);
+        return await iptvFetch(url, requestSignal, userAgent);
       } catch (error) {
         requestSignal.throwIfAborted();
         throw new Error(networkErrorMessage(error));
@@ -237,7 +242,7 @@ export async function fetchM3uText(url: string, signal?: AbortSignal): Promise<s
   return text;
 }
 
-async function iptvFetch(url: string, signal?: AbortSignal): Promise<Response> {
+async function iptvFetch(url: string, signal?: AbortSignal, userAgent?: string): Promise<Response> {
   if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window) {
     const { fetch: tauriFetch } = await import("@tauri-apps/plugin-http");
     try {
@@ -245,7 +250,7 @@ async function iptvFetch(url: string, signal?: AbortSignal): Promise<Response> {
         method: "GET",
         signal,
         headers: {
-          "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+          "User-Agent": userAgent || DEFAULT_USER_AGENT,
           Accept: "audio/x-mpegurl, application/x-mpegURL, application/octet-stream, */*",
         },
         connectTimeout: CONNECT_TIMEOUT_S * 1000,
@@ -257,7 +262,7 @@ async function iptvFetch(url: string, signal?: AbortSignal): Promise<Response> {
       return safeFetch(url, {
         signal,
         headers: {
-          "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+          "User-Agent": userAgent || DEFAULT_USER_AGENT,
           Accept: "audio/x-mpegurl, application/x-mpegURL, application/octet-stream, */*",
         },
       });

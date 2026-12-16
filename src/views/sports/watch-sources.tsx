@@ -4,7 +4,7 @@ import { Check, Link2, X, Play, ChevronDown, Settings2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Search } from "@/components/icons/search-icon";
 import { useT } from "@/lib/i18n";
-import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { useEnabledPlaylists } from "@/lib/iptv/playlists-store";
 import { getCachedEpg, subscribeEpg } from "@/lib/iptv/epg-store";
 import { computeTvgIdCounts, epgProgramsForChannel } from "@/lib/iptv/epg-resolver";
 import { epgOffsetHoursPref } from "@/lib/iptv/settings-bridge";
@@ -45,7 +45,7 @@ const EMPTY_INDEX: SportsChannelIndex = { channels: [], scanned: 0 };
 export function useSportsChannelIndex(): SportsChannelIndex & {
   loading: boolean;
 } {
-  const sources = usePlaylists();
+  const sources = useEnabledPlaylists();
   const playlists = useAllPlaylists(sources, true);
   const [fetching, setFetching] = useState(true);
   useEffect(() => {
@@ -143,7 +143,7 @@ function ActiveWatchSources({ game, index, broadcastNames }: WatchSourcesProps) 
   const { setView } = useView();
   const playStream = useStreamPlayer();
   const playChannel = useChannelPlayer();
-  const sources = usePlaylists();
+  const sources = useEnabledPlaylists();
   const own = useSportsChannelIndex();
   const active = index ?? own;
   const attachments = useAttachments();

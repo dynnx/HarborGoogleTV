@@ -315,6 +315,24 @@ function classifyError(raw: string): { title: string; hint: string; raw: string 
   };
 }
 
+/** There are playlists, but none of them has channels to show right now. */
+export function NothingOn({ guideOnly }: { guideOnly: boolean }) {
+  const t = useT();
+  return (
+    <div className="mx-auto flex max-w-[440px] flex-col items-center gap-3 px-6 py-16 text-center">
+      <Tv size={26} strokeWidth={1.6} className="text-ink-subtle" />
+      <h2 className="text-[16.5px] font-semibold text-ink">
+        {guideOnly ? t("A guide has no channels of its own") : t("No playlist is switched on")}
+      </h2>
+      <p className="text-[13.5px] text-ink-muted">
+        {guideOnly
+          ? t("Add a playlist from the menu above and these listings fill it in.")
+          : t("Open the playlist menu above and switch one on.")}
+      </p>
+    </div>
+  );
+}
+
 export function EmptyResult({ onClear }: { onClear: () => void }) {
   const t = useT();
   return (

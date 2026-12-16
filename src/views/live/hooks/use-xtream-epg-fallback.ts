@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { hydrateShortEpg } from "@/lib/iptv/xtream-short-epg";
-import { credsFromServer } from "@/lib/iptv/xtream";
+import { credsFromSource } from "@/lib/iptv/ingest/xtream-creds";
 import type { EpgIndex, IptvChannel, IptvPlaylistSource } from "@/lib/iptv/types";
 
 const MAX_CHANNELS = 120;
@@ -14,8 +14,8 @@ export function useXtreamEpgFallback(
 
   const creds = useMemo(() => {
     if (source?.kind !== "xtream" || !source.xtream) return null;
-    return credsFromServer(source.xtream.server, source.xtream.username, source.xtream.password);
-  }, [source?.kind, source?.xtream]);
+    return credsFromSource(source);
+  }, [source]);
 
   const baseEmpty = !base || base.byChannel.size === 0;
   const subset = useMemo(() => channels.slice(0, MAX_CHANNELS), [channels]);

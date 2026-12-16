@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { useSettings } from "@/lib/settings";
-import { usePlaylists, writePlaylists } from "@/lib/iptv/playlists-store";
+import { setPlaylistEnabled, usePlaylists, writePlaylists } from "@/lib/iptv/playlists-store";
+import { channelSources } from "@/lib/iptv/playlist-sources";
 import { clearPlaylistCache } from "@/lib/iptv/store";
 import { clearEpg } from "@/lib/iptv/epg-store";
 import { deleteIptvCache } from "@/lib/iptv/persistent-cache";
@@ -49,7 +50,7 @@ export function usePlaylistMutations(params: {
   const removePlaylist = useCallback(
     (id: string) => {
       const next = playlists.filter((s) => s.id !== id);
-      if (activeId === id) setActiveId(next[0]?.id ?? null);
+      if (activeId === id) setActiveId(channelSources(next)[0]?.id ?? null);
       writePlaylists(next);
       purgePlaylistState(id, favorites.removeForSource);
     },
@@ -58,7 +59,7 @@ export function usePlaylistMutations(params: {
 
   const editPlaylist = useCallback(
     (id: string, entry: PlaylistFormValue) => {
-      const next = playlists.map((s) => (s.id === id ? materializePlaylistEntry(id, entry) : s));
+      const next = playlists.map((s) => (s.id === id ? materializePlaylistEntry(id, entry, s) : s));
       writePlaylists(next);
       clearPlaylistCache(id);
       void deleteIptvCache("xtream-vod", id);
@@ -67,6 +68,10 @@ export function usePlaylistMutations(params: {
     },
     [playlists, activeId, refresh],
   );
+
+  const togglePlaylist = useCallback((id: string, on: boolean) => {
+    setPlaylistEnabled(id, on);
+  }, []);
 
   const reorderPlaylist = useCallback(
     (id: string, delta: number) => {
@@ -92,5 +97,12 @@ export function usePlaylistMutations(params: {
     [playlists],
   );
 
-  return { addPlaylist, removePlaylist, editPlaylist, reorderPlaylist, movePlaylistTop };
+  return {
+    addPlaylist,
+    removePlaylist,
+    editPlaylist,
+    togglePlaylist,
+    reorderPlaylist,
+    movePlaylistTop,
+  };
 }

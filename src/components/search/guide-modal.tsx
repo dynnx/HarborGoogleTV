@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Meta } from "@/lib/cinemeta";
 import { getCachedPlaylist } from "@/lib/iptv/store";
+import { channelSources } from "@/lib/iptv/playlist-sources";
 import { usePlaylists } from "@/lib/iptv/playlists-store";
 import type { IptvChannel, IptvPlaylistSource } from "@/lib/iptv/types";
 import { useView } from "@/lib/view";
@@ -30,15 +31,11 @@ export function GuideModal({ onClose }: { onClose: () => void }) {
   const t = useT();
   const playlists = usePlaylists();
   const { openPlayer } = useView();
-  const m3uSources = useMemo(
-    () => playlists.filter((p) => (p.kind ?? "m3u") !== "epg"),
-    [playlists],
-  );
+  const m3uSources = useMemo(() => channelSources(playlists), [playlists]);
   const [sourceId, setSourceId] = useState<string | null>(() => m3uSources[0]?.id ?? null);
   const source: IptvPlaylistSource | null = useMemo(() => {
     if (!sourceId) return null;
-    const found = m3uSources.find((s) => s.id === sourceId);
-    return found ? { id: found.id, name: found.name, url: found.url, epgUrl: found.epgUrl } : null;
+    return m3uSources.find((s) => s.id === sourceId) ?? null;
   }, [sourceId, m3uSources]);
 
   const { state } = useIptvPlaylist(source);
