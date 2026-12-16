@@ -35,6 +35,7 @@ export function MultiPlayer({
   volume,
   cover = false,
   exclusive = false,
+  maxHeight = Infinity,
   onPlaying,
   onError,
 }: {
@@ -43,6 +44,8 @@ export function MultiPlayer({
   volume?: number;
   cover?: boolean;
   exclusive?: boolean;
+  /** Skips versions of the channel taller than this, when it offers several. */
+  maxHeight?: number;
   onPlaying?: () => void;
   onError?: () => void;
 }) {
@@ -137,6 +140,11 @@ export function MultiPlayer({
       hls.loadSource(url);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        if (hls && Number.isFinite(maxHeight)) {
+          // Levels come smallest first. With none small enough, the smallest there is.
+          const fits = hls.levels.map((level, i) => (level.height <= maxHeight ? i : -1));
+          hls.autoLevelCapping = Math.max(0, ...fits);
+        }
         video.play().catch(() => {});
       });
       // hls.js documents fatal network and media errors as RECOVERABLE, and a
@@ -164,7 +172,11 @@ export function MultiPlayer({
     } else if (kind === "mpegts" && mpegts.isSupported()) {
       ts = mpegts.createPlayer(
         { type: "mpegts", url, isLive: true, cors: true },
-        { enableWorker: true, liveBufferLatencyChasing: false, lazyLoad: false },
+        {
+          enableWorker: true,
+          liveBufferLatencyChasing: false,
+          lazyLoad: false,
+        },
       );
       ts.attachMediaElement(video);
       ts.on(mpegts.Events.ERROR, handleError);
@@ -220,7 +232,7 @@ export function MultiPlayer({
       cleanupRef.current?.();
       cleanupRef.current = null;
     };
-  }, [url]);
+  }, [url, maxHeight]);
 
   useEffect(() => {
     if (ref.current) ref.current.muted = muted;

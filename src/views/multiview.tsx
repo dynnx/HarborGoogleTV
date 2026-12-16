@@ -12,7 +12,15 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { lastMultiviewChannels, useMultiviewStore, type Layout } from "@/lib/multiview/store";
+import {
+  lastMultiviewChannels,
+  QUALITY_HEIGHT,
+  readMultiviewQuality,
+  saveMultiviewQuality,
+  useMultiviewStore,
+  type Layout,
+  type MultiviewQuality,
+} from "@/lib/multiview/store";
 import type { EpgIndex, IptvChannel, IptvPlaylist, IptvPlaylistSource } from "@/lib/iptv/types";
 import { useT } from "@/lib/i18n";
 import { WindowControls } from "@/chrome/window-controls";
@@ -48,6 +56,7 @@ export function MultiviewView({
   const t = useT();
   const store = useMultiviewStore();
   const [pickerSlot, setPickerSlot] = useState<number | null>(null);
+  const [quality, setQuality] = useState(readMultiviewQuality);
   const [collapsed, setCollapsed] = useState(false);
   const windowFullscreen = useWindowFullscreen();
   const hideControls = collapsed || windowFullscreen;
@@ -168,6 +177,21 @@ export function MultiviewView({
                 {t("Open last channels")}
               </button>
             )}
+            <select
+              value={quality}
+              aria-label={t("Picture quality")}
+              title={t("Picture quality")}
+              onChange={(event) => {
+                const next = event.target.value as MultiviewQuality;
+                setQuality(next);
+                saveMultiviewQuality(next);
+              }}
+              className="h-9 rounded-xl border border-edge-soft/55 bg-transparent px-3 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+            >
+              <option value="best">{t("Best quality")}</option>
+              <option value="balanced">{t("Balanced")}</option>
+              <option value="saver">{t("Data saver")}</option>
+            </select>
             <button
               onClick={() => store.reset()}
               className="flex h-9 items-center gap-2 rounded-xl border border-edge-soft/55 px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:border-danger/40 hover:text-danger"
@@ -231,6 +255,7 @@ export function MultiviewView({
           onClose={closeSlot}
           onFocus={(s) => store.setAudioFocus(s)}
           onMute={() => store.setAudioFocus(-1)}
+          maxHeight={QUALITY_HEIGHT[quality]}
           onSplitChange={(pct) => store.setSplit(pct)}
           onSplitRowChange={(pct) => store.setSplitRow(pct)}
           onSplitRow2Change={(pct) => store.setSplitRow2(pct)}

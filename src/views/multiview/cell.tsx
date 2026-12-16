@@ -21,6 +21,7 @@ const BACKOFF_MS = [2500, 6000];
 export function Cell({
   channel,
   focused,
+  maxHeight,
   onPick,
   onClose,
   onFocus,
@@ -30,6 +31,7 @@ export function Cell({
   channel: SlotChannel | null;
   focused: boolean;
   status?: SlotStatus;
+  maxHeight?: number;
   onPick: () => void;
   onClose: () => void;
   onFocus: () => void;
@@ -163,6 +165,7 @@ export function Cell({
             key={playerKey}
             url={channel.url}
             muted={!focused}
+            maxHeight={maxHeight}
             onPlaying={onPlayerPlaying}
             onError={onPlayerError}
           />

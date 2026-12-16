@@ -1,6 +1,28 @@
 import { useCallback, useState } from "react";
 import { MAX_SLOTS } from "./bridge";
 
+export type MultiviewQuality = "best" | "balanced" | "saver";
+/** The tallest picture a tile asks for, when its channel offers several. */
+export const QUALITY_HEIGHT: Record<MultiviewQuality, number> = {
+  best: Infinity,
+  balanced: 720,
+  saver: 480,
+};
+const QUALITY_KEY = "harbor.multiview.quality";
+
+export function readMultiviewQuality(): MultiviewQuality {
+  const value = typeof localStorage !== "undefined" ? localStorage.getItem(QUALITY_KEY) : null;
+  return value === "balanced" || value === "saver" ? value : "best";
+}
+
+export function saveMultiviewQuality(value: MultiviewQuality): void {
+  try {
+    localStorage.setItem(QUALITY_KEY, value);
+  } catch {
+    /* ignore */
+  }
+}
+
 export type Layout = "1" | "2" | "2v" | "3" | "2x2";
 
 export type SlotChannel = { name: string; url: string; userAgent?: string };
@@ -119,14 +141,17 @@ export function useMultiviewStore() {
     [],
   );
 
-  const setSlot = useCallback((i: number, ch: SlotChannel | null) => {
-    setSlots((cur) => {
-      const next = cur.slice();
-      next[i] = ch;
-      if (next.some(Boolean)) persist(LAST_KEY)(JSON.stringify(next));
-      return next;
-    });
-  }, [persist]);
+  const setSlot = useCallback(
+    (i: number, ch: SlotChannel | null) => {
+      setSlots((cur) => {
+        const next = cur.slice();
+        next[i] = ch;
+        if (next.some(Boolean)) persist(LAST_KEY)(JSON.stringify(next));
+        return next;
+      });
+    },
+    [persist],
+  );
 
   const openLast = useCallback(() => {
     const last = lastMultiviewChannels();

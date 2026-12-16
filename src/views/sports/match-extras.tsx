@@ -6,6 +6,7 @@ import {
   Info,
   LineChart,
   ListOrdered,
+  MessageSquareText,
   Star,
   TrendingUp,
 } from "lucide-react";
@@ -16,6 +17,7 @@ import type {
   MatchDrive,
   MatchExtras,
   MatchInjury,
+  MatchPlay,
   MatchShot,
   Performer,
   Side,
@@ -39,7 +41,10 @@ export function MatchExtrasSections({ detail }: { detail: SportsMatchDetail }) {
   const { facts, performers } = extras;
   const known = [
     { what: t("Where"), value: facts.place },
-    { what: t("Crowd"), value: facts.crowd ? facts.crowd.toLocaleString(locale) : "" },
+    {
+      what: t("Crowd"),
+      value: facts.crowd ? facts.crowd.toLocaleString(locale) : "",
+    },
     { what: t("Weather"), value: facts.weather },
     { what: t("Officials"), value: facts.officials.slice(0, 4).join(", ") },
   ].filter((fact) => fact.value);
@@ -89,6 +94,11 @@ export function MatchExtrasSections({ detail }: { detail: SportsMatchDetail }) {
           scroll={false}
         >
           <Drives drives={extras.drives} sides={sides} />
+        </MatchDisclosure>
+      )}
+      {extras.plays?.length > 0 && (
+        <MatchDisclosure title={t("Plays")} icon={MessageSquareText}>
+          <Plays plays={extras.plays} sides={sides} />
         </MatchDisclosure>
       )}
       {(extras.form.home.length > 0 || extras.form.away.length > 0) && (
@@ -453,6 +463,50 @@ function Drives({ drives, sides }: { drives: MatchDrive[]; sides: Sides }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+const PLAYS_AT_ONCE = 60;
+
+/** The key moments, or every play, newest first. A basketball game scores too often for moments, so it starts on every play. */
+function Plays({ plays, sides }: { plays: MatchPlay[]; sides: Sides }) {
+  const t = useT();
+  const moments = plays.filter((play) => play.key);
+  const useful = moments.length > 0 && moments.length < plays.length;
+  const [all, setAll] = useState(!useful || moments.length > 40);
+  const [limit, setLimit] = useState(PLAYS_AT_ONCE);
+  const list = all || !useful ? plays : moments;
+  return (
+    <div>
+      {useful && (
+        <div className="mx-plays-choice" role="group" aria-label={t("Plays")}>
+          <button type="button" aria-pressed={!all} onClick={() => setAll(false)}>
+            {t("Key moments")}
+          </button>
+          <button type="button" aria-pressed={all} onClick={() => setAll(true)}>
+            {t("Every play")}
+          </button>
+        </div>
+      )}
+      <ul className="mx-list">
+        {list.slice(0, limit).map((play) => (
+          <li key={play.id}>
+            {play.side && <EventLogo side={sides[play.side]} />}
+            <span>
+              {play.key ? <strong>{play.text}</strong> : play.text}
+              {play.time && <small>{play.time}</small>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {list.length > limit && (
+        <div className="mx-plays-choice">
+          <button type="button" onClick={() => setLimit(limit + PLAYS_AT_ONCE)}>
+            {t("Show more")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
