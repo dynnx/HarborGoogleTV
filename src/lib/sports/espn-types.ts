@@ -56,6 +56,8 @@ export type SportsGame = {
   artwork?: string;
   poster?: string;
   broadcasts?: string[];
+  /** Set on the copy made by hide-scores, where the result is left out. */
+  scoreCovered?: true;
 };
 
 export type MatchPlayer = {

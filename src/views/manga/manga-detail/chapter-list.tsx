@@ -32,7 +32,9 @@ import {
   useMangaDownloadGroup,
   type MangaDownloadInfo,
 } from "@/lib/manga-downloads";
+import { matchesChapter } from "@/lib/manga/chapter-search";
 import { chapterGroupKey } from "@/lib/manga/chapter-identity";
+import { setMangaReadingPrefs, useMangaReadingPrefs } from "@/lib/manga/reading-prefs";
 import { readableChapters } from "@/lib/manga/source-match";
 import { useMangaChapterContext } from "@/lib/use-manga-chapter-context";
 
@@ -386,7 +388,8 @@ export function ChapterList({
 }) {
   const t = useT();
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<"newest" | "oldest">("oldest");
+  const { newestFirst } = useMangaReadingPrefs();
+  const [unreadOnly, setUnreadOnly] = useState(false);
   const [view, setView] = useState<ChapterView>(readView);
   const [range, setRange] = useState<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -483,10 +486,7 @@ export function ChapterList({
   const q = query.trim().toLowerCase();
   const searched = useMemo(() => {
     if (!q) return scoped;
-    return scoped.filter((c) => {
-      const label = c.chapter == null ? "oneshot" : `chapter ${c.chapter}`;
-      return label.includes(q) || (c.title?.toLowerCase().includes(q) ?? false);
-    });
+    return scoped.filter((c) => matchesChapter(c, q));
   }, [scoped, q]);
 
   const showPager = !q && scoped.length > 60 && ranges.length > 1;
@@ -497,12 +497,17 @@ export function ChapterList({
   }, [searched, showPager, range, nums]);
 
   const ascending = useMemo(
-    () => [...narrowed].sort((a, b) => (nums.get(a.id) ?? 0) - (nums.get(b.id) ?? 0)),
-    [narrowed, nums],
+    () =>
+      narrowed
+        .filter((c) => !unreadOnly || !isRead(c))
+        .sort((a, b) => (nums.get(a.id) ?? 0) - (nums.get(b.id) ?? 0)),
+    // isRead changes with these two.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [narrowed, nums, unreadOnly, readIds, readElsewhere],
   );
   const ordered = useMemo(
-    () => (sort === "newest" ? [...ascending].reverse() : ascending),
-    [ascending, sort],
+    () => (newestFirst ? [...ascending].reverse() : ascending),
+    [ascending, newestFirst],
   );
   const visible = useMemo(() => ordered.slice(0, visibleCount), [ordered, visibleCount]);
   const remaining = ordered.length - visible.length;
@@ -678,15 +683,30 @@ export function ChapterList({
               <button
                 key={s}
                 type="button"
-                onClick={() => setSort(s)}
+                aria-pressed={newestFirst === (s === "newest")}
+                onClick={() => setMangaReadingPrefs({ newestFirst: s === "newest" })}
                 className={`h-9 rounded-lg px-4 text-[13px] font-medium transition-colors ${
-                  sort === s ? "bg-elevated text-ink" : "text-ink-muted hover:text-ink"
+                  newestFirst === (s === "newest")
+                    ? "bg-elevated text-ink"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {s === "newest" ? t("Newest") : t("Oldest")}
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            aria-pressed={unreadOnly}
+            onClick={() => setUnreadOnly((v) => !v)}
+            className={`h-11 rounded-xl border px-4 text-[13px] font-medium transition-colors ${
+              unreadOnly
+                ? "border-accent bg-accent/12 text-accent"
+                : "border-edge-soft bg-surface/60 text-ink-muted hover:bg-elevated/60 hover:text-ink"
+            }`}
+          >
+            {t("Unread only")}
+          </button>
           {mangaId && ascending.length > 0 && (
             <button
               type="button"
@@ -825,7 +845,11 @@ export function ChapterList({
 
       {ordered.length === 0 ? (
         <div className="rounded-2xl border border-edge-soft bg-surface/40 px-6 py-14 text-center">
-          <p className="text-[15px] text-ink-muted">{t("No chapters match your search.")}</p>
+          <p className="text-[15px] text-ink-muted">
+            {unreadOnly && !q
+              ? t("Every chapter here is read.")
+              : t("No chapters match your search.")}
+          </p>
         </div>
       ) : view === "list" ? (
         <div className="overflow-hidden rounded-2xl border border-edge-soft bg-surface/40">

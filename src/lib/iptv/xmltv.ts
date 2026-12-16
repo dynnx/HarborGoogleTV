@@ -1,17 +1,22 @@
 import type { EpgChannelMeta, EpgKeep, EpgProgram, XmltvParseResult } from "./types";
+import { DEFAULT_USER_AGENT } from "./user-agent";
 
 const MAX_BYTES = 200 * 1024 * 1024;
 const CONNECT_TIMEOUT_MS = 30_000;
 const STALL_TIMEOUT_MS = 25_000;
 
-export async function iptvFetch(url: string, signal: AbortSignal): Promise<Response> {
+export async function iptvFetch(
+  url: string,
+  signal: AbortSignal,
+  userAgent?: string,
+): Promise<Response> {
   if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window) {
     const { fetch: tauriFetch } = await import("@tauri-apps/plugin-http");
     try {
       return await tauriFetch(url, {
         method: "GET",
         headers: {
-          "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+          "User-Agent": userAgent || DEFAULT_USER_AGENT,
           Accept: "application/xml, text/xml, application/octet-stream, */*",
         },
         connectTimeout: CONNECT_TIMEOUT_MS,
@@ -24,7 +29,7 @@ export async function iptvFetch(url: string, signal: AbortSignal): Promise<Respo
       return safeFetch(url, {
         signal,
         headers: {
-          "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+          "User-Agent": userAgent || DEFAULT_USER_AGENT,
           Accept: "application/xml, text/xml, application/octet-stream, */*",
         },
       });
@@ -36,6 +41,7 @@ export async function iptvFetch(url: string, signal: AbortSignal): Promise<Respo
 export async function fetchAndParseXmltv(
   url: string,
   onProgress?: (programs: EpgProgram[], channelMeta: Map<string, EpgChannelMeta>) => void,
+  userAgent?: string,
 ): Promise<XmltvParseResult> {
   const ac = new AbortController();
   let stallTimer: ReturnType<typeof setTimeout> | null = null;
@@ -49,7 +55,7 @@ export async function fetchAndParseXmltv(
   armStall();
   console.info(`[epg] GET ${url}`);
   try {
-    const res = await iptvFetch(url, ac.signal);
+    const res = await iptvFetch(url, ac.signal, userAgent);
     armStall();
     if (!res.ok) throw new Error(`EPG fetch failed: ${res.status} ${res.statusText}`);
     console.info(

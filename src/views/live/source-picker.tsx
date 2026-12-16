@@ -15,6 +15,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { confirmDialog } from "@/lib/dialog";
 import { useT } from "@/lib/i18n";
+import { playlistFormFrom } from "@/lib/iptv/playlist-entry";
 import type { IptvPlaylistSource } from "@/lib/iptv/types";
 import { LiveSuggestions } from "./live-suggestions";
 import { EMPTY_FORM, PlaylistForm, type PlaylistFormValue } from "./source-picker/playlist-form";
@@ -32,6 +33,7 @@ export function SourcePicker({
   onRemove,
   onMove,
   onMoveTop,
+  onToggle,
   onRefresh,
   onExport,
   fetchedAt,
@@ -49,6 +51,8 @@ export function SourcePicker({
   onRemove: (id: string) => void;
   onMove?: (id: string, delta: number) => void;
   onMoveTop?: (id: string) => void;
+  /** Switches a playlist on or off. Left out where the list only holds the ones in use. */
+  onToggle?: (id: string, on: boolean) => void;
   onRefresh: () => void;
   onExport: (id: string) => void;
   fetchedAt: number | null;
@@ -145,7 +149,13 @@ export function SourcePicker({
                         isMenuOpen={isOpen}
                         copied={isOpen && (actions?.copied ?? false)}
                         exportEnabled={exportEnabled && isActive}
+                        onToggle={onToggle ? (on) => onToggle(s.id, on) : undefined}
                         onSelect={() => {
+                          if (s.kind === "epg") {
+                            setActions(isOpen ? null : { id: s.id, copied: false });
+                            return;
+                          }
+                          if (s.enabled === false) onToggle?.(s.id, true);
                           onSelect(s.id);
                           close();
                         }}
@@ -156,7 +166,7 @@ export function SourcePicker({
                           setMode("edit");
                           setActions(null);
                         }}
-                        onCopy={() => void copyUrl(s.url, s.id)}
+                        onCopy={() => void copyUrl(s.url || s.epgUrl || "", s.id)}
                         onExport={() => {
                           onExport(s.id);
                           setActions(null);
@@ -207,25 +217,21 @@ export function SourcePicker({
               </div>
             )}
             {mode === "edit" && editing && (
-              <PlaylistForm
-                initial={{
-                  name: editing.name,
-                  kind: editing.kind ?? "m3u",
-                  url: editing.url,
-                  epgUrl: editing.epgUrl ?? "",
-                  xtream: editing.xtream ?? { server: "", username: "", password: "" },
-                }}
-                submitLabel={t("Save")}
-                onCancel={() => {
-                  setMode("list");
-                  setEditingId(null);
-                }}
-                onSubmit={(v) => {
-                  onEdit(editing.id, v);
-                  setMode("list");
-                  setEditingId(null);
-                }}
-              />
+              <div className="max-h-[min(640px,70vh)] overflow-y-auto">
+                <PlaylistForm
+                  initial={playlistFormFrom(editing)}
+                  submitLabel={t("Save")}
+                  onCancel={() => {
+                    setMode("list");
+                    setEditingId(null);
+                  }}
+                  onSubmit={(v) => {
+                    onEdit(editing.id, v);
+                    setMode("list");
+                    setEditingId(null);
+                  }}
+                />
+              </div>
             )}
           </div>
         )}
@@ -253,6 +259,7 @@ function SourceRow({
   copied,
   exportEnabled,
   onSelect,
+  onToggle,
   onToggleMenu,
   onCloseMenu,
   onEdit,
@@ -270,6 +277,7 @@ function SourceRow({
   copied: boolean;
   exportEnabled: boolean;
   onSelect: () => void;
+  onToggle?: (on: boolean) => void;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
   onEdit: () => void;
@@ -279,6 +287,8 @@ function SourceRow({
 }) {
   const t = useT();
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const on = source.enabled !== false;
+  const guideOnly = source.kind === "epg";
   return (
     <>
       <div
@@ -288,14 +298,21 @@ function SourceRow({
       >
         <button
           onClick={onSelect}
-          className="flex flex-1 items-center gap-2.5 px-3.5 py-2.5 text-start text-[13.5px]"
+          className="flex min-w-0 flex-1 items-center gap-2.5 px-3.5 py-2.5 text-start text-[13.5px]"
         >
           <span
             className={`h-2 w-2 shrink-0 rounded-full ${
               isActive ? "bg-danger" : "bg-ink-subtle/45"
             }`}
           />
-          <span className="truncate">{source.name}</span>
+          <span className={`flex min-w-0 flex-col ${on ? "" : "opacity-55"}`}>
+            <span className="truncate">{source.name}</span>
+            {(guideOnly || !on) && (
+              <span className="truncate text-[11px] text-ink-subtle">
+                {!on ? t("Off") : t("Guide only")}
+              </span>
+            )}
+          </span>
         </button>
         {onMove && total > 1 && (
           <div className="flex shrink-0 flex-col opacity-0 transition-opacity group-hover:opacity-100">
@@ -324,6 +341,28 @@ function SourceRow({
               <ChevronDown size={13} strokeWidth={2.2} />
             </button>
           </div>
+        )}
+        {onToggle && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={on}
+            aria-label={t("Use {name}", { name: source.name })}
+            title={on ? t("Turn off") : t("Turn on")}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggle(!on);
+            }}
+            className={`relative h-[18px] w-8 shrink-0 rounded-full transition-colors motion-reduce:transition-none ${
+              on ? "bg-ink" : "bg-edge"
+            }`}
+          >
+            <span
+              className={`absolute top-[2px] h-[14px] w-[14px] rounded-full transition-[inset-inline-start] motion-reduce:transition-none ${
+                on ? "start-4 bg-canvas" : "start-[2px] bg-ink-subtle"
+              }`}
+            />
+          </button>
         )}
         <button
           ref={triggerRef}
@@ -360,20 +399,22 @@ function SourceRow({
           >
             {copied ? t("Copied to clipboard") : t("Copy URL")}
           </MenuItem>
-          <MenuItem
-            icon={<Download size={14} strokeWidth={1.9} />}
-            onClick={onExport}
-            disabled={!exportEnabled}
-            hint={!isActive ? t("Switch to this playlist first") : undefined}
-          >
-            {t("Export as .m3u")}
-          </MenuItem>
+          {!guideOnly && (
+            <MenuItem
+              icon={<Download size={14} strokeWidth={1.9} />}
+              onClick={onExport}
+              disabled={!exportEnabled}
+              hint={!isActive ? t("Switch to this playlist first") : undefined}
+            >
+              {t("Export as .m3u")}
+            </MenuItem>
+          )}
           <div className="my-0.5 mx-2 h-px bg-edge-soft/60" />
           <MenuItem icon={<Trash2 size={14} strokeWidth={1.9} />} onClick={onDelete} danger>
             {t("Delete")}
           </MenuItem>
           <div className="border-t border-edge-soft/40 px-3 py-2 text-[10.5px] uppercase tracking-[0.16em] text-ink-subtle">
-            {source.epgUrl ? t("URL + EPG saved") : t("URL saved")}
+            {guideOnly ? t("Guide only") : source.epgUrl ? t("URL + EPG saved") : t("URL saved")}
           </div>
         </PortalMenu>
       )}

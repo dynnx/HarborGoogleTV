@@ -711,6 +711,8 @@ export type Settings = {
   nuvioDefaultProfileId: string;
   sportsLeagues: string[];
   sportsShowOdds: boolean;
+  /** Scores stay covered until they are asked for. lib/sports/hide-scores.ts reads it. */
+  sportsHideScores: boolean;
   /** Sports home rows switched off in Personalize. */
   sportsHiddenRows: string[];
   /** Keep the Sports home to followed teams, once there are any. */
@@ -835,6 +837,8 @@ export type Settings = {
     secondaryMoreInfo?: boolean;
     cwTop?: boolean;
     addonNames?: boolean;
+    /** Rows that start switched off and have been switched on. */
+    shown?: string[];
   };
   navCustomization: {
     order: string[];
@@ -963,6 +967,8 @@ export type Settings = {
       username: string;
       password: string;
     };
+    enabled?: boolean;
+    userAgent?: string;
   }>;
 
   iptvLiveContainer: "ts" | "m3u8";

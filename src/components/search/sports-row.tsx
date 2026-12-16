@@ -1,7 +1,7 @@
 import { Trophy } from "lucide-react";
 import { CoverImg } from "@/components/cover-img";
 import type { SportsEventHit } from "@/lib/sports/search-events";
-import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { useEnabledPlaylists } from "@/lib/iptv/playlists-store";
 import { useT } from "@/lib/i18n";
 import { useView } from "@/lib/view";
 
@@ -19,7 +19,7 @@ function dayLabel(ms: number): string {
 
 export function SportsRow({ items, onClose }: { items: SportsEventHit[]; onClose: () => void }) {
   const { setView } = useView();
-  const playlists = usePlaylists();
+  const playlists = useEnabledPlaylists();
   const t = useT();
   if (items.length === 0) return null;
 

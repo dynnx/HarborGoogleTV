@@ -4,7 +4,7 @@ import { useSearch } from "@/lib/search-context";
 import { getSearchDisplayState } from "@/lib/search-display-state";
 import { useSettings } from "@/lib/settings";
 import { useInstallFeatures, useInstallFeaturesReady } from "@/lib/features/install";
-import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { useEnabledPlaylists } from "@/lib/iptv/playlists-store";
 import { useParental } from "@/lib/parental";
 import { useUiLanguage } from "@/lib/i18n";
 import { matchPersonForQuery } from "@/lib/search-top-match";
@@ -350,7 +350,7 @@ export function useBpSearch(filter: BpSearchFilter): BpSearchState {
   const { settings } = useSettings();
   const installFeatures = useInstallFeatures();
   const mangaInstalled = useInstallFeaturesReady() && installFeatures.manga;
-  const playlists = usePlaylists();
+  const playlists = useEnabledPlaylists();
   const { locked, hiddenTabs } = useParental();
   const mangaLocked = locked && hiddenTabs.manga;
 

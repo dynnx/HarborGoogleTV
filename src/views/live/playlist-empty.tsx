@@ -70,8 +70,8 @@ const KIND_META: KindMeta[] = [
   },
   {
     id: "epg",
-    label: "EPG / XMLTV only",
-    blurb: "Standalone guide source to attach to existing playlists.",
+    label: "Guide only",
+    blurb: "An XMLTV address. Its listings are added to the playlists you have.",
     icon: <CalendarRange size={16} strokeWidth={1.9} />,
   },
 ];
@@ -91,6 +91,7 @@ function Form({
   const [server, setServer] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [userAgent, setUserAgent] = useState("");
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -130,6 +131,7 @@ function Form({
         username: username.trim(),
         password: password.trim(),
       },
+      userAgent: userAgent.trim(),
     };
     onSave(value);
   };
@@ -295,6 +297,22 @@ function Form({
               />
             </Field>
           )}
+
+          <Field label={t("User-Agent")} hint={t("Optional")}>
+            <input
+              type="text"
+              value={userAgent}
+              onChange={(e) => setUserAgent(e.target.value)}
+              placeholder={t("Harbor's own")}
+              autoComplete="off"
+              spellCheck={false}
+              onKeyDown={(e) => e.key === "Enter" && submit()}
+              className="h-12 w-full rounded-xl border border-edge-soft/70 bg-canvas/70 px-4 font-mono text-[13px] text-ink placeholder:text-ink-subtle/70 transition-colors focus:border-edge focus:outline-none"
+            />
+            <span className="text-[12.5px] leading-relaxed text-ink-subtle">
+              {t("The name Harbor gives your provider. Only fill this in if they asked for one.")}
+            </span>
+          </Field>
 
           <div className="flex items-center justify-end gap-3 pt-2">
             <button

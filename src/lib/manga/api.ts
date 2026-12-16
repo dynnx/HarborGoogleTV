@@ -29,6 +29,7 @@ import {
 import { suwayomiSourcesRevision } from "./sources/suwayomi/source-events";
 import { suwayomiSourceOrderRevision } from "./sources/suwayomi/source-order";
 import { mangaLibraryRevision } from "./library-events";
+import { getMangaReadingPrefs } from "./reading-prefs";
 import { loadMangaLangFilter, mangaLangFilterRevision } from "./lang-filter";
 import type { MangaChapter, MangaProvider, MangaSummary } from "./types";
 
@@ -793,7 +794,9 @@ export function chapterPages(chapterId: string, refresh = false) {
   const run = routed
     ? () => routed.provider.pageUrls(routed.orig)
     : (p: MangaProvider) => p.pageUrls(chapterId);
-  return cached("pages", chapterId, refresh ? 0 : 5 * MIN, run, { timeout: PAGES_TIMEOUT });
+  // MangaDex names other files with data saver on.
+  const key = getMangaReadingPrefs().dataSaver ? `${chapterId}|small` : chapterId;
+  return cached("pages", key, refresh ? 0 : 5 * MIN, run, { timeout: PAGES_TIMEOUT });
 }
 
 export function mangaTags() {

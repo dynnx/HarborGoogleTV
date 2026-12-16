@@ -15,17 +15,13 @@ import { useContextTarget } from "./context-menu";
 import { useProfiles } from "./profiles";
 import { useT } from "./i18n";
 import { mangaContextSource } from "./manga-context-actions";
-import { markMangaReadThrough, readThroughPlan } from "./manga/read-through";
+import { markMangaChapterRead, markMangaReadThrough, readThroughPlan } from "./manga/read-through";
 import { activeMangaSourceId, listMangaSources } from "./manga/sources";
 import { downloadChapter, mangaDownloadStatus } from "./manga-downloads";
 import type { MangaChapter, MangaSummary } from "./manga/types";
 import type { ContextAction } from "./context-actions";
 import { addMangaBookmark, listMangaBookmarks, removeMangaBookmark } from "./manga-bookmarks";
-import {
-  listReadMangaChapters,
-  recordMangaChapterRead,
-  removeMangaChapterRead,
-} from "./manga-progress";
+import { readMangaChapterSet, removeMangaChapterRead } from "./manga-progress";
 
 export function useMangaChapterContext<T extends HTMLElement>(
   manga: Pick<MangaSummary, "id" | "title" | "cover">,
@@ -81,7 +77,7 @@ export function useMangaChapterContext<T extends HTMLElement>(
         );
         const read =
           latest.current.chapter.serverRead === true ||
-          listReadMangaChapters(pid, mangaId).includes(chapterId);
+          readMangaChapterSet(pid, mangaId).has(chapterId);
         if (latest.current.onRead)
           actions.push({
             id: `manga:read-chapter:${chapterId}`,
@@ -126,10 +122,25 @@ export function useMangaChapterContext<T extends HTMLElement>(
             icon: read ? <EyeOff size={16} /> : <Check size={16} />,
             label: t(read ? "Mark as unread" : "Mark as read"),
             checked: read,
+            // A chapter the server has as read can only be marked unread there.
+            disabled:
+              read &&
+              latest.current.chapter.serverRead === true &&
+              !readMangaChapterSet(pid, mangaId).has(chapterId),
             run: () => {
               if (read) removeMangaChapterRead(pid, mangaId, chapterId);
-              else recordMangaChapterRead(pid, mangaId, chapterId);
-              if (listReadMangaChapters(pid, mangaId).includes(chapterId) === read)
+              else
+                markMangaChapterRead(
+                  pid,
+                  { ...latest.current.manga, sourceId: source?.id ?? activeMangaSourceId() },
+                  latest.current.readThroughChapters ?? [latest.current.chapter],
+                  latest.current.chapter,
+                  (c) =>
+                    c.chapter == null
+                      ? c.title || t("Oneshot")
+                      : t("Chapter {n}", { n: c.chapter }),
+                );
+              if (readMangaChapterSet(pid, mangaId).has(chapterId) === read)
                 throw new Error(
                   t("Could not save the change. Check available storage and try again."),
                 );

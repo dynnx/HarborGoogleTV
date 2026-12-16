@@ -75,6 +75,9 @@ export const DURABLE_PREFIXES = [
   "harbor.media-server.connections.v1",
   "harbor.auto-download.v1",
   "harbor.kids.learn.v1",
+  // How manga is read: layouts and languages picked per title, and the reader's own choices.
+  "harbor.bp.manga.v1",
+  "harbor.manga.reader.v1",
   // Which title a manga place on the TV belongs to.
   "harbor.manga.listings.v1",
 ];

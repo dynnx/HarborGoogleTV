@@ -380,6 +380,7 @@ function mangaApiFixture(hasSource) {
       "./sources/suwayomi/source-order": { suwayomiSourceOrderRevision: () => 0 },
       "./library-events": {},
       "./lang-filter": {},
+      "./reading-prefs": { getMangaReadingPrefs: () => ({ dataSaver: false }) },
       "./model": {},
     },
     { window: { setTimeout, clearTimeout }, localStorage: { getItem: () => null } },

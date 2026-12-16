@@ -32,6 +32,10 @@ export type IptvPlaylistSource = {
     username: string;
     password: string;
   };
+  /** Off when false: kept in the list, but left out of Live TV. */
+  enabled?: boolean;
+  /** Sent in place of Harbor's own, for providers that only answer certain players. */
+  userAgent?: string;
 };
 
 export type EpgProgram = {

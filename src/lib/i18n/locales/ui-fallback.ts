@@ -1,5 +1,61 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
+  // Live TV
+  "A guide has no channels of its own": "A guide has no channels of its own",
+  "No playlist is switched on": "No playlist is switched on",
+  "Add a playlist from the menu above and these listings fill it in.": "Add a playlist from the menu above and these listings fill it in.",
+  "Open the playlist menu above and switch one on.": "Open the playlist menu above and switch one on.",
+  "Guide only": "Guide only",
+  "User-Agent": "User-Agent",
+  "Harbor's own": "Harbor's own",
+  "The name Harbor gives your provider. Only fill this in if they asked for one.": "The name Harbor gives your provider. Only fill this in if they asked for one.",
+  "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.": "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.",
+  "User-Agent (optional)": "User-Agent (optional)",
+  "Listings only": "Listings only",
+  "An XMLTV address. Its listings are added to the playlists you have.": "An XMLTV address. Its listings are added to the playlists you have.",
+  // Manga
+  "Choose for me": "Choose for me",
+  "Choose for me: {layout}": "Choose for me: {layout}",
+  "Remembered for this title.": "Remembered for this title.",
+  "Your usual layout.": "Your usual layout.",
+  "Webtoons scroll and manga turns pages. Now: {layout}.":
+    "Webtoons scroll and manga turns pages. Now: {layout}.",
+  "Use for every title": "Use for every title",
+  "Unread only": "Unread only",
+  "Every chapter here is read.": "Every chapter here is read.",
+  "Chapter language": "Chapter language",
+  "What chapters are opened in. A title can be set to another one on its own page.":
+    "What chapters are opened in. A title can be set to another one on its own page.",
+  Layout: "Layout",
+  "Choose for me scrolls webtoons and turns pages for manga. What you pick in the reader is remembered for that title.":
+    "Choose for me scrolls webtoons and turns pages for manga. What you pick in the reader is remembered for that title.",
+  "Data saver": "Data saver",
+  "Smaller pages from MangaDex. They load faster and look a little softer.":
+    "Smaller pages from MangaDex. They load faster and look a little softer.",
+  "Save ahead": "Save ahead",
+  "Downloads the next chapters of what you are reading each time you finish one.":
+    "Downloads the next chapters of what you are reading each time you finish one.",
+  "Delete once read": "Delete once read",
+  "Removes a downloaded chapter after you finish it and close the reader.":
+    "Removes a downloaded chapter after you finish it and close the reader.",
+  "Next chapter": "Next chapter",
+  "Next {n} chapters": "Next {n} chapters",
+  "Mark chapters": "Mark chapters",
+  "Pick a chapter to mark it read or unread.": "Pick a chapter to mark it read or unread.",
+  "Mark this and earlier as read": "Mark this and earlier as read",
+  "Read from the first page": "Read from the first page",
+  "Background: black": "Background: black",
+  "Background: dark": "Background: dark",
+  "Background: gray": "Background: gray",
+  "Background: light": "Background: light",
+  Reading: "Reading",
+  "Long strip": "Long strip",
+  Horizontal: "Horizontal",
+  Single: "Single",
+  Double: "Double",
+  Book: "Book",
+  "Newest first": "Newest first",
+  "Oldest first": "Oldest first",
   // Harbor Plus
   "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step.":
     "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step.",

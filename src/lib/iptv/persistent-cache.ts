@@ -57,6 +57,8 @@ export function iptvSourceSignature(source: IptvPlaylistSource): string {
     source.xtream?.server ?? "",
     source.xtream?.username ?? "",
     source.xtream?.password ?? "",
+    // Only when set, so lists saved before this was possible keep their cache.
+    ...(source.userAgent ? [source.userAgent] : []),
   ]);
   let hash = 0x811c9dc5;
   for (let index = 0; index < input.length; index += 1) {

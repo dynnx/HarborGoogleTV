@@ -38,6 +38,7 @@ test("reading history survives 501 chapters and progress survives 25 manga witho
       "./storage-recovery": { persistCritical: (k, v) => values.set(k, v) },
       "./durable-store": { syncDurableStore() {} },
       "./manga/reading-stats": { noteChapterFinished() {} },
+      "./manga/chapter-identity": load("src/lib/manga/chapter-identity.ts", {}),
       "./manga/sources/suwayomi/progress-bridge": { queueSuwayomiProgress() {} },
     });
     for (let i = 1; i <= 501; i++) p.recordMangaChapterRead("fixture", "series", "chapter-" + i);

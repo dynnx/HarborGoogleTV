@@ -1,6 +1,6 @@
 import { safeFetch } from "@/lib/safe-fetch";
 import { registerServerPageHeaders } from "../plugins/adapter";
-import { mangaReadingLanguage } from "../reading-prefs";
+import { getMangaReadingPrefs, mangaReadingLanguage } from "../reading-prefs";
 import type { MangaChapter, MangaProvider, MangaSummary, MangaTag } from "../types";
 
 /**
@@ -55,6 +55,7 @@ type Deps = {
   sleep: (ms: number) => Promise<void>;
   now: () => number;
   language: () => string;
+  dataSaver: () => boolean;
 };
 
 /** The codes to ask for: the reading language, with English behind it. */
@@ -170,6 +171,7 @@ const defaults: Deps = {
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   now: () => Date.now(),
   language: mangaReadingLanguage,
+  dataSaver: () => getMangaReadingPrefs().dataSaver,
 };
 
 export function createMangaDex(overrides: Partial<Deps> = {}): MangaProvider {
@@ -293,10 +295,13 @@ export function createMangaDex(overrides: Partial<Deps> = {}): MangaProvider {
     // Handed out per reading session: the addresses stop working after about 15 minutes.
     pageUrls: async (chapterId) => {
       const json = await get(`/at-home/server/${encodeURIComponent(chapterId)}`);
-      const files = json.chapter?.data;
+      const small = json.chapter?.dataSaver;
+      const saver = deps.dataSaver() && Array.isArray(small) && small.length > 0;
+      const files = saver ? small : json.chapter?.data;
       if (typeof json.baseUrl !== "string" || !json.chapter?.hash || !Array.isArray(files))
         throw new Error("MangaDex didn't send this chapter's pages.");
-      const pages = files.map((file) => `${json.baseUrl}/data/${json.chapter.hash}/${file}`);
+      const folder = saver ? "data-saver" : "data";
+      const pages = files.map((file) => `${json.baseUrl}/${folder}/${json.chapter.hash}/${file}`);
       // MangaDex's own servers turn a WebView away, so there the app asks under its own name.
       if (!isMangaDexPage(json.baseUrl))
         for (const page of pages) registerServerPageHeaders(page, { "User-Agent": "Harbor" });

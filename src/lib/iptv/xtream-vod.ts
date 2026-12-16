@@ -77,8 +77,8 @@ export async function fetchXtreamVod(
   options?: XtreamCatalogBatchOptions,
 ): Promise<IptvChannel[]> {
   const [catsRaw, streamsRaw] = await Promise.all([
-    xtreamFetch(apiUrl(creds, "get_vod_categories")),
-    xtreamFetch(apiUrl(creds, "get_vod_streams")),
+    xtreamFetch(apiUrl(creds, "get_vod_categories"), undefined, creds.userAgent),
+    xtreamFetch(apiUrl(creds, "get_vod_streams"), undefined, creds.userAgent),
   ]);
   const cats = catMap(catsRaw);
   const rows: VodRow[] = Array.isArray(streamsRaw) ? (streamsRaw as VodRow[]) : [];
@@ -111,8 +111,8 @@ export async function fetchXtreamSeries(
   options?: XtreamCatalogBatchOptions,
 ): Promise<IptvChannel[]> {
   const [catsRaw, seriesRaw] = await Promise.all([
-    xtreamFetch(apiUrl(creds, "get_series_categories")),
-    xtreamFetch(apiUrl(creds, "get_series")),
+    xtreamFetch(apiUrl(creds, "get_series_categories"), undefined, creds.userAgent),
+    xtreamFetch(apiUrl(creds, "get_series"), undefined, creds.userAgent),
   ]);
   const cats = catMap(catsRaw);
   const series: SeriesRow[] = Array.isArray(seriesRaw) ? (seriesRaw as SeriesRow[]) : [];
@@ -150,6 +150,8 @@ export async function fetchXtreamSeriesEpisodes(
   if (!info) {
     info = (await xtreamFetch(
       apiUrl(creds, "get_series_info", { series_id: String(series.series_id) }),
+      undefined,
+      creds.userAgent,
     )) as SeriesInfo;
     seriesInfoCache.set(cacheKey, info);
   }

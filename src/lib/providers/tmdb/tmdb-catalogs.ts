@@ -150,6 +150,30 @@ export async function tmdbTrending(
       );
 }
 
+/** Movies and series in one list, as TMDB ranks them today or this week. */
+export async function tmdbTrendingMix(
+  key: string,
+  window: "day" | "week" = "day",
+  page = 1,
+): Promise<Meta[]> {
+  const lang = titleRequestLanguage();
+  const path = `trending/all/${window}`;
+  const params: Record<string, string> = {
+    page: String(page),
+    ...(lang ? { language: lang } : {}),
+  };
+  const data = await get<Page<(RawMovie | RawSeries) & { media_type?: string }>>(key, path, params);
+  const results = (data?.results ?? []).filter(
+    (item) => item.media_type === "movie" || item.media_type === "tv",
+  );
+  const english = await englishNameMap(key, path, params, results);
+  return results.map((item) =>
+    item.media_type === "movie"
+      ? movieMeta(item as RawMovie, english?.get(item.id), params.language)
+      : seriesMeta(item as RawSeries, english?.get(item.id), params.language),
+  );
+}
+
 export async function tmdbDiscover(
   key: string,
   type: "movie" | "tv",

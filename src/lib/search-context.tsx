@@ -50,7 +50,7 @@ import { useAuth } from "@/lib/auth";
 import { useSettings } from "@/lib/settings";
 import { effectiveBinding, eventToBinding } from "@/lib/hotkeys";
 import { useInstallFeatures, useInstallFeaturesReady } from "@/lib/features/install";
-import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { useEnabledPlaylists } from "@/lib/iptv/playlists-store";
 import { isMagnetInput, isDirectVideoUrl } from "@/lib/torrent/magnet";
 import { useView, type Frame } from "@/lib/view";
 
@@ -204,7 +204,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     !(locked && hiddenTabs.manga);
   const musicAllowed = installFeaturesReady && installFeatures.music;
   const ebookAllowed = installFeaturesReady && installFeatures.ebook;
-  const playlists = usePlaylists();
+  const playlists = useEnabledPlaylists();
   const { authKey } = useAuth();
   const [open, setOpen] = useState(false);
   const [query, setQueryState] = useState("");

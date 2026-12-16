@@ -11,7 +11,7 @@ import {
   type MangaUpdate,
 } from "@/lib/manga/new-chapters";
 import { useMangaFavorites } from "@/lib/manga-favorites";
-import { listReadMangaChapters, useMangaProgressList } from "@/lib/manga-progress";
+import { readMangaChapterSet, useMangaProgressList } from "@/lib/manga-progress";
 import { useProfiles } from "@/lib/profiles";
 import { useMangaContext } from "@/lib/use-manga-context";
 
@@ -31,7 +31,7 @@ export function MangaNewChapters({ onOpen }: { onOpen: (mangaId: string) => void
         .updates.flatMap((update) => {
           const place = progress.find((entry) => entry.id === update.id);
           if (!place && !favorites.has(update.id)) return [];
-          const unread = unreadOf(update, new Set(listReadMangaChapters(pid, update.id)), place);
+          const unread = unreadOf(update, readMangaChapterSet(pid, update.id), place);
           return unread.length > 0 ? [{ update, unread }] : [];
         })
         .sort((a, b) => b.update.foundAt - a.update.foundAt),
