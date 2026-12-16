@@ -2,13 +2,21 @@ import { MediaStartPage } from "@/components/media-start-page";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CalendarRange, Globe2, Tv } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { LiveSuggestions } from "./live-suggestions";
 import {
   EMPTY_FORM,
   type PlaylistFormValue,
   type PlaylistKind,
 } from "./source-picker/playlist-form";
 
-export function PlaylistEmpty({ onSave }: { onSave: (entry: PlaylistFormValue) => void }) {
+export function PlaylistEmpty({
+  onSave,
+  offerFree = false,
+}: {
+  onSave: (entry: PlaylistFormValue) => void;
+  /** Also offer the free channel lists. */
+  offerFree?: boolean;
+}) {
   const [stage, setStage] = useState<"intro" | "form">("intro");
   const actionRef = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
@@ -19,7 +27,16 @@ export function PlaylistEmpty({ onSave }: { onSave: (entry: PlaylistFormValue) =
     }
   }, [stage]);
   return stage === "intro" ? (
-    <MediaStartPage kind="live" actionRef={actionRef} onSetup={() => setStage("form")} />
+    <>
+      <MediaStartPage kind="live" actionRef={actionRef} onSetup={() => setStage("form")} />
+      {offerFree && (
+        <div className="w-full px-[clamp(24px,5vw,64px)] pb-16 pt-4">
+          <div className="mx-auto max-w-[720px]">
+            <LiveSuggestions onAdd={onSave} />
+          </div>
+        </div>
+      )}
+    </>
   ) : (
     <Form
       onBack={() => {

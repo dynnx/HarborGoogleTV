@@ -50,6 +50,8 @@ export type AnilistMediaEntry = {
   progressVolumes?: number;
   score: number;
   private?: boolean;
+  /** Seconds. */
+  updatedAt?: number;
   media: AnilistMedia;
 };
 

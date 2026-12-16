@@ -122,6 +122,7 @@ import { useActivitySync } from "@/lib/social/use-activity-sync";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
 import { startSessionRefresh } from "@/lib/account/session-refresh-runner";
 import { useAutoDownloadRunner } from "@/lib/auto-download/runner";
+import { MangaUpdatesRunner } from "@/lib/manga-updates-runner";
 import { RemindersRunner } from "@/lib/reminders-runner";
 import { GameDownloadNotificationsRunner } from "@/lib/games/download-notifications-runner";
 import { GameSourceAlertsRunner } from "@/lib/games/source-alerts-runner";
@@ -642,6 +643,7 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                         <NuvioMutationRetryRunner />
                                                         <AutoDownloadRunner />
                                                         <RemindersRunner />
+                                                        <MangaUpdatesRunner />
                                                         <GameDownloadNotificationsRunner />
                                                         <GameSourceAlertsRunner />
                                                         <MangaTrackingRunner />

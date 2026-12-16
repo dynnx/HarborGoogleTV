@@ -41,6 +41,7 @@ import type { SuwayomiSource } from "@/lib/manga/sources/suwayomi/provider";
 import { MangaCollections } from "./manga/manga-collections";
 import { MangaLibrary } from "./manga/manga-library";
 import { MangaContinue } from "./manga/manga-continue";
+import { MangaNewChapters } from "./manga/manga-new-chapters";
 import { MangaDetail } from "./manga/manga-detail";
 import { MangaDownloadsView } from "./manga/manga-downloads";
 import { MangaReader } from "./manga/manga-reader";
@@ -344,7 +345,11 @@ export function MangaView() {
           <LibraryCta onClick={() => setMode({ screen: "library" })} />
         </div>
         <div className="mt-8">
-          <MangaContinue onResume={resume} />
+          <MangaNewChapters onOpen={(id) => setMode({ screen: "detail", mangaId: id })} />
+          <MangaContinue
+            onResume={resume}
+            onOpen={(id) => setMode({ screen: "detail", mangaId: id })}
+          />
         </div>
         <MangaHiddenRows />
         <LazyMount minHeight={280}>

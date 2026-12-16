@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useProfiles } from "./profiles";
 import { persistCritical, setItemWithRecovery } from "./storage-recovery";
 import { syncDurableStore } from "./durable-store";
+import { noteChapterFinished } from "./manga/reading-stats";
 import { queueSuwayomiProgress } from "./manga/sources/suwayomi/progress-bridge";
 
 export type MangaProgressEntry = {
@@ -286,6 +287,20 @@ export function listReadMangaChapters(pid: string, mangaId: string): string[] {
   }
 }
 
+export function countReadMangaChapters(pid: string): number {
+  try {
+    const base = readKeyFor(pid);
+    const keys = isSharded(base)
+      ? Array.from({ length: SHARDS }, (_, i) => `${base}.bucket.${i}`)
+      : [base];
+    return keys
+      .flatMap((key) => Object.values(parseRead(key)))
+      .reduce((sum, ids) => sum + (Array.isArray(ids) ? ids.length : 0), 0);
+  } catch {
+    return 0;
+  }
+}
+
 export function recordMangaChapterRead(
   pid: string,
   mangaId: string,
@@ -319,6 +334,8 @@ export function recordMangaChaptersRead(
     else writeRead(base, rec);
     const saved = new Set(listReadMangaChapters(pid, mangaId));
     if (!ids.every((id) => saved.has(id))) return false;
+    // Marking a whole run as read is catching up, not a day's reading.
+    if (ids.length === 1) noteChapterFinished(pid);
   } catch {
     return false;
   }

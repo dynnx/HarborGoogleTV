@@ -10,6 +10,7 @@ import { VirtualGrid } from "@/components/virtual-grid";
 import { useMangaContext } from "@/lib/use-manga-context";
 import { observeWithin } from "@/lib/visibility";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
+import { MangaReadingStats } from "./manga-reading-stats";
 import { useOpenTitle } from "./use-open-title";
 
 type LibrarySection = "favorites" | "lists";
@@ -175,6 +176,7 @@ export function MangaLibrary({ scrollRef }: { scrollRef: React.RefObject<HTMLEle
   return (
     <div className="flex flex-col gap-8">
       <div ref={swapRef} className="animate-media-swap flex flex-col gap-8">
+        <MangaReadingStats />
         <section id="manga-favorites" className="flex flex-col gap-4 -mx-4 px-4 pb-4 -mb-4">
           <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Favorites")}</h2>
           {favs.length === 0 ? (

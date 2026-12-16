@@ -7691,6 +7691,13 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["glass", "minimal", "solid", "accent", "clock design"],
   },
   {
+    label: "New manga chapters",
+    section: "webhooks",
+    tab: "what",
+    anchorTitle: "Manga",
+    keywords: ["manga alerts", "chapter notification", "new chapter", "manga updates"],
+  },
+  {
     label: "Where alerts go",
     section: "webhooks",
     tab: "destinations",

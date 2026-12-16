@@ -21,6 +21,25 @@ const uiFallback: Record<string, string> = {
   "Subling's line keys come first": "Subling's line keys come first",
   "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.":
     "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
+  "Free channel lists": "Free channel lists",
+  "No provider? These are free to watch. Nothing is added until you say so.":
+    "No provider? These are free to watch. Nothing is added until you say so.",
+  "Chapter {n} · Up Next": "Chapter {n} · Up Next",
+  "From your AniList": "From your AniList",
+  "Your reading": "Your reading",
+  "Chapters read": "Chapters read",
+  "Days in a row": "Days in a row",
+  "Chapters finished on each of the last {n} days":
+    "Chapters finished on each of the last {n} days",
+  "{date}: 1 chapter": "{date}: 1 chapter",
+  "{date}: {n} chapters": "{date}: {n} chapters",
+  "New manga chapters": "New manga chapters",
+  "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.":
+    "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.",
+  "New chapters": "New chapters",
+  "Hide these new chapters": "Hide these new chapters",
+  "{n} new chapters": "{n} new chapters",
+  "Ch. {first} to {last}": "Ch. {first} to {last}",
   "Mahou Shoujo": "Mahou Shoujo",
   Manhwa: "Manhwa",
   Manhua: "Manhua",

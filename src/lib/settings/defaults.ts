@@ -339,6 +339,7 @@ export const DEFAULT: Settings = {
   playerSmartLineThinner: true,
   playerSmartDirs: {},
   playerSmartStepDown: {},
+  mangaChapterAlerts: true,
   mangaUpscaleEnabled: false,
   mangaUpscaleQuality: "fast",
   mangaAdaptiveEnhancement: false,

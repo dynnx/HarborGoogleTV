@@ -1,28 +1,14 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { Plus } from "lucide-react";
-import {
-  offeredSuggestions,
-  suggestionPlaylist,
-  type LiveSuggestion,
-} from "@/lib/iptv/suggestions";
+import { suggestionPlaylist, type LiveSuggestion } from "@/lib/iptv/suggestions";
 import { usePlaylists, writePlaylists } from "@/lib/iptv/playlists-store";
-import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
 import { BpConfirm } from "./bp-confirm";
 import { useBpT } from "./bp-i18n";
 
-export function useBpLiveSuggestions(): LiveSuggestion[] {
-  const { settings } = useSettings();
-  const { activeProfile } = useProfiles();
-  const playlists = usePlaylists();
-  const kid = !!activeProfile?.kid;
-  return useMemo(
-    () => offeredSuggestions(settings.region, playlists, kid),
-    [settings.region, playlists, kid],
-  );
-}
+export { useLiveSuggestions as useBpLiveSuggestions } from "@/lib/iptv/use-live-suggestions";
 
 /**
  * The free channel lists, one rail row each from `firstRow`. Picking one says

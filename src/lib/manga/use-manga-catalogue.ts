@@ -167,7 +167,11 @@ export function useMangaSourceList(): {
 }
 
 /** The reader's AniList: what is being read and what is planned. */
-export function useAnilistMangaLists(): { reading: MangaListing[]; planned: MangaListing[] } {
+export function useAnilistMangaLists(): {
+  reading: MangaListing[];
+  planned: MangaListing[];
+  groups: AnilistListGroup[];
+} {
   const { isConnected, session } = useAnilist();
   const userId = isConnected ? session?.userId : undefined;
   const [groups, setGroups] = useState<AnilistListGroup[]>(() =>
@@ -194,7 +198,7 @@ export function useAnilistMangaLists(): { reading: MangaListing[]; planned: Mang
       .filter((g) => g.status === status)
       .flatMap((g) => g.entries)
       .map((entry) => toListing(entry.media));
-  return { reading: of("CURRENT"), planned: of("PLANNING") };
+  return { reading: of("CURRENT"), planned: of("PLANNING"), groups };
 }
 
 /** A title to open blind, from the first pages of what the filter allows. */
