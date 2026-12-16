@@ -38,7 +38,13 @@ export type MatchInjury = {
   returnMs: number;
   image: string;
 };
-export type DrivePlay = { id: string; time: string; down: string; text: string; scoring: boolean };
+export type DrivePlay = {
+  id: string;
+  time: string;
+  down: string;
+  text: string;
+  scoring: boolean;
+};
 export type MatchDrive = {
   id: string;
   side: Side;
@@ -55,9 +61,27 @@ export type MatchDrive = {
   plays: DrivePlay[];
 };
 export type Possession = { homeShare: number; home: string; away: string };
-export type MatchFacts = { place: string; crowd: number; weather: string; officials: string[] };
+export type MatchFacts = {
+  place: string;
+  crowd: number;
+  weather: string;
+  officials: string[];
+};
 /** Who leads a team in one thing: in this game, or over the season before it starts. */
-export type Performer = { id: string; what: string; name: string; value: string; image: string };
+export type Performer = {
+  id: string;
+  what: string;
+  name: string;
+  value: string;
+  image: string;
+};
+export type MatchPlay = {
+  id: string;
+  time: string;
+  text: string;
+  side: Side | null;
+  key: boolean;
+};
 export type MatchExtras = {
   field?: MatchField;
   shots: MatchShot[];
@@ -70,10 +94,17 @@ export type MatchExtras = {
   injuries: Record<Side, MatchInjury[]>;
   facts: MatchFacts;
   performers: Record<Side, Performer[]>;
+  /** Newest first. Football tells the same through its drives. */
+  plays: MatchPlay[];
 };
 
 type Json = Record<string, any>;
-type Teams = { homeId: string; awayId: string; homeName: string; awayName: string };
+type Teams = {
+  homeId: string;
+  awayId: string;
+  homeName: string;
+  awayName: string;
+};
 
 const rows = (value: unknown): Json[] =>
   Array.isArray(value) ? value.filter((row) => row && typeof row === "object") : [];
@@ -124,7 +155,12 @@ function soccerKind(type: string): SoccerKind {
   return value.includes("corner") ? "corner" : "";
 }
 
-type SoccerPlay = { play: Json; kind: SoccerKind; side: Side | null; minute: number | null };
+type SoccerPlay = {
+  play: Json;
+  kind: SoccerKind;
+  side: Side | null;
+  minute: number | null;
+};
 
 /** Smaller leagues publish only goals and cards, as key events. */
 function soccerPlays(data: Json, teams: Teams): SoccerPlay[] {
@@ -437,7 +473,10 @@ function parsePossession(data: Json, teams: Teams): Possession | undefined {
     const stat = ["possessionPct", "possessionTime"]
       .map((name) => stats.find((row) => row.name === name))
       .find(Boolean);
-    return { shown: text(stat?.displayValue), percent: stat?.name === "possessionPct" };
+    return {
+      shown: text(stat?.displayValue),
+      percent: stat?.name === "possessionPct",
+    };
   };
   const home = value("home");
   const away = value("away");
@@ -460,7 +499,8 @@ function parseFacts(data: Json): MatchFacts {
   const info: Json = data.gameInfo ?? {};
   const address: Json = info.venue?.address ?? {};
   const weather: Json = info.weather ?? {};
-  const degrees = within(weather.temperature, -80, 140) ?? within(weather.highTemperature, -80, 140);
+  const degrees =
+    within(weather.temperature, -80, 140) ?? within(weather.highTemperature, -80, 140);
   return {
     place: [text(info.venue?.fullName), text(address.city), text(address.state)]
       .filter(Boolean)
@@ -495,6 +535,53 @@ function parsePerformers(entry: Json): Performer[] {
   });
 }
 
+const PLAYS_LIMIT = 600;
+
+function parsePlays(data: Json, group: string, teams: Teams, soccer: SoccerPlay[]): MatchPlay[] {
+  if (group === "football") return [];
+  if (group === "soccer") {
+    const key = /goal|penalty|red card|yellow card|woodwork|var /i;
+    return soccer
+      .flatMap(({ play, kind, side }, index) => {
+        const words = text(play.text) || text(play.type?.text);
+        if (!words) return [];
+        return [
+          {
+            id: text(play.id) || `play-${index}`,
+            time: text(play.clock?.displayValue),
+            text: words,
+            side,
+            key:
+              kind === "goal" ||
+              (kind === "" &&
+                key.test(text(play.type?.text)) &&
+                !/goal kick/i.test(text(play.type?.text))),
+          },
+        ];
+      })
+      .reverse()
+      .slice(0, PLAYS_LIMIT);
+  }
+  return rows(data.plays)
+    .flatMap((play, index) => {
+      const words = text(play.text);
+      // Baseball publishes every pitch; the result of the at-bat carries the words.
+      if (!words || (group === "baseball" && text(play.type?.text) !== "Play Result")) return [];
+      const inning = [text(play.period?.type), text(play.period?.number)].filter(Boolean).join(" ");
+      return [
+        {
+          id: text(play.id) || `play-${index}`,
+          time: group === "baseball" ? inning : when(group, play),
+          text: words,
+          side: sideOf(play.team, teams),
+          key: play.scoringPlay === true,
+        },
+      ];
+    })
+    .reverse()
+    .slice(0, PLAYS_LIMIT);
+}
+
 export function parseMatchExtras(data: Json, group: string, teams: Teams): MatchExtras {
   const soccer = group === "soccer" ? soccerPlays(data, teams) : [];
   const plays = rows(data.plays);
@@ -523,5 +610,6 @@ export function parseMatchExtras(data: Json, group: string, teams: Teams): Match
     ),
     facts: parseFacts(data),
     performers: bySide(rows(data.leaders), teams, parsePerformers),
+    plays: parsePlays(data, group, teams, soccer),
   };
 }

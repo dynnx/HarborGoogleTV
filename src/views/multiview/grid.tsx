@@ -304,6 +304,7 @@ export function Grid({
   onClose,
   onFocus,
   onMute,
+  maxHeight,
   onSplitChange,
   onSplitRowChange,
   onSplitRow2Change,
@@ -322,6 +323,7 @@ export function Grid({
   onClose: (slot: number) => void;
   onFocus: (slot: number) => void;
   onMute: () => void;
+  maxHeight?: number;
   onSplitChange: (pct: number) => void;
   onSplitRowChange: (pct: number) => void;
   onSplitRow2Change: (pct: number) => void;
@@ -355,6 +357,7 @@ export function Grid({
       onClose={() => onClose(index)}
       onFocus={() => onFocus(index)}
       onMute={onMute}
+      maxHeight={maxHeight}
     />
   );
 
