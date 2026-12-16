@@ -22,19 +22,20 @@ import {
 import {
   resumeChapters,
   streamChapters,
-  popularManga,
-  searchManga,
   type MangaChapter,
   type MangaSummary,
 } from "@/lib/manga/api";
-import { listMangaProgress, type MangaProgressEntry } from "@/lib/manga-progress";
+import type { MangaProgressEntry } from "@/lib/manga-progress";
 import { MangaContextNavigation } from "@/lib/use-manga-context";
 import { mangaResumeChapterIndex } from "@/lib/manga-context-actions";
 import { useProfiles } from "@/lib/profiles";
+import { browseManga, MANGA_SHELVES, type MangaListing } from "@/lib/manga/directory";
 import { takeMangaReadIntent } from "@/lib/manga/read-intent";
 import { MangaHero } from "./manga/manga-hero";
 import { MangaBootstrap, MangaBootstrapError } from "./manga/manga-boot";
 import { MangaBrowse } from "./manga/manga-browse";
+import { MangaCatalogue } from "./manga/manga-catalogue";
+import { useListingCards } from "./manga/use-listing-cards";
 import { BrowseResults } from "./manga/manga-sources-panel/suwayomi/browse-results";
 import type { SuwayomiSource } from "@/lib/manga/sources/suwayomi/provider";
 import { MangaCollections } from "./manga/manga-collections";
@@ -42,7 +43,6 @@ import { MangaLibrary } from "./manga/manga-library";
 import { MangaContinue } from "./manga/manga-continue";
 import { MangaDetail } from "./manga/manga-detail";
 import { MangaDownloadsView } from "./manga/manga-downloads";
-import { MangaRail } from "./manga/manga-rail";
 import { MangaReader } from "./manga/manga-reader";
 import { PrivateReadingToggle, PrivateReadingIndicator } from "./manga/private-reading-toggle";
 import { RecommendedSources } from "./manga/manga-sources-panel/recommended-sources";
@@ -60,12 +60,15 @@ type MangaMeta = {
   completionContext?: import("@/lib/manga/title-completion").MangaCompletionContext;
 };
 
+const TRENDING = MANGA_SHELVES.find((shelf) => shelf.id === "trending")!.filter;
+
 type Mode =
   | { screen: "browse" }
   | { screen: "collections" }
   | { screen: "library" }
   | { screen: "universes" }
   | { screen: "sources" }
+  | { screen: "source-browse" }
   | { screen: "downloads"; from?: string }
   | { screen: "browse-extension"; source: SuwayomiSource; baseUrl?: string; from?: string }
   | { screen: "detail"; mangaId: string; downloadRequest?: number }
@@ -88,8 +91,10 @@ export function MangaView() {
   const [mode, setMode] = useState<Mode>(
     mangaId ? { screen: "detail", mangaId } : { screen: "browse" },
   );
-  const [featured, setFeatured] = useState<MangaSummary[]>([]);
-  const [sourceTick, setSourceTick] = useState(0);
+  const [trending, setTrending] = useState<MangaListing[]>([]);
+  const [, setSourceTick] = useState(0);
+  const card = useListingCards();
+  const featured = useMemo(() => trending.map(card), [trending, card]);
 
   const modeRef = useRef(mode);
   modeRef.current = mode;
@@ -98,6 +103,7 @@ export function MangaView() {
   const detailScrollRef = useRef<HTMLElement>(null);
   const browseScrollRef = useRef<HTMLElement>(null);
   const browseExtensionScrollRef = useRef<HTMLElement>(null);
+  const sourceBrowseScrollRef = useRef<HTMLElement>(null);
   const libraryScrollRef = useRef<HTMLElement>(null);
   const resumeRef = useRef<(entry: MangaProgressEntry) => void>(() => {});
   const resumeRequest = useRef(0);
@@ -111,31 +117,6 @@ export function MangaView() {
 
   const openMangaItem = (item: MangaSummary) => {
     setMode({ screen: "detail", mangaId: item.id });
-  };
-
-  const openMangaByTitle = (item: MangaSummary) => {
-    const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-    const key = norm(item.title);
-    const openId = (id: string) => setMode({ screen: "detail", mangaId: id });
-    const pick = (hits: MangaSummary[]) =>
-      hits.find((h) => norm(h.title) === key || (h.altTitle != null && norm(h.altTitle) === key)) ??
-      hits[0] ??
-      null;
-    void (async () => {
-      try {
-        const hit = pick(await searchManga(item.title, 0));
-        if (hit) return openId(hit.id);
-        const alt = item.title.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-        if (alt && alt !== item.title) {
-          const hit2 = pick(await searchManga(alt, 0));
-          if (hit2) return openId(hit2.id);
-        }
-      } catch {
-        /* fall through to reading progress */
-      }
-      const entry = listMangaProgress(activeId ?? "default").find((e) => norm(e.title) === key);
-      if (entry) openId(entry.id);
-    })();
   };
 
   useEffect(() => {
@@ -170,18 +151,22 @@ export function MangaView() {
   useEffect(() => {
     if (!settings.mangaEnabled || !isBrowse || topKind !== "manga") return;
     let cancelled = false;
-    // Never leave the previous source's hero on screen when the new source is
-    // still loading (or its request fails).
-    setFeatured([]);
-    popularManga(0)
-      .then((list) => {
-        if (!cancelled) setFeatured(list.filter((m) => m.cover).slice(0, 6));
-      })
-      .catch(() => {});
+    void (async () => {
+      // AniList limits how often it answers; the next wait is longer.
+      for (const wait of [0, 4_000, 15_000]) {
+        if (wait) await new Promise((r) => setTimeout(r, wait));
+        if (cancelled) return;
+        const page = await browseManga(TRENDING).catch(() => null);
+        if (!page) continue;
+        if (!cancelled)
+          setTrending(page.items.filter((one) => one.cover && one.synopsis).slice(0, 6));
+        return;
+      }
+    })();
     return () => {
       cancelled = true;
     };
-  }, [settings.mangaEnabled, sourceTick, isBrowse, topKind]);
+  }, [settings.mangaEnabled, isBrowse, topKind]);
 
   useEffect(() => {
     if (mode.screen !== "reader" || topKind !== "manga") return;
@@ -363,31 +348,16 @@ export function MangaView() {
         </div>
         <MangaHiddenRows />
         <LazyMount minHeight={280}>
-          <AnilistMangaRows onOpen={openMangaByTitle} />
+          <AnilistMangaRows onOpen={openMangaItem} />
         </LazyMount>
-        <div className="mt-8">
-          <LazyMount minHeight={300}>
-            <MangaRail
-              key={activeMangaSourceId()}
-              title={t("Popular Manga")}
-              subtitle={t("Most read right now")}
-              collapsibleKey="harbor.manga.popularRowOpen"
-              hideKey="popular"
-              scrollKey="manga:Popular Manga"
-              load={() => popularManga(0)}
-              onOpen={openMangaItem}
-            />
-          </LazyMount>
-        </div>
-        <div className="mb-6 mt-3 flex items-center justify-between gap-4">
-          <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Browse manga")}</h2>
-        </div>
-        <MangaBrowse
+        <h2 className="mb-6 mt-10 text-[22px] font-medium tracking-tight text-ink">
+          {t("All manga")}
+        </h2>
+        <MangaCatalogue
           onOpen={(id) => setMode({ screen: "detail", mangaId: id })}
           onManageSources={() => setMode({ screen: "sources" })}
           onOpenDownloads={() => setMode({ screen: "downloads" })}
-          onBrowseExtension={(source) => setMode({ screen: "browse-extension", source })}
-          onOpenLibrary={() => setMode({ screen: "library" })}
+          onBrowseSources={() => setMode({ screen: "source-browse" })}
         />
         <BackToTop scrollRef={browseScrollRef} />
       </main>
@@ -447,6 +417,33 @@ export function MangaView() {
             }
           />
           <BackToTop scrollRef={detailScrollRef} />
+        </main>
+      )}
+
+      {mode.screen === "source-browse" && (
+        <main
+          ref={sourceBrowseScrollRef}
+          className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+        >
+          <button
+            type="button"
+            onClick={() => setMode({ screen: "browse" })}
+            className="mb-7 inline-flex items-center gap-1.5 rounded-full border border-edge-soft bg-canvas/40 px-4 py-2 text-[14px] text-ink-muted transition-colors hover:bg-elevated hover:text-ink"
+          >
+            <ChevronLeft size={18} />
+            {t("Back")}
+          </button>
+          <h1 className="mb-8 font-display text-[32px] font-medium tracking-tight text-ink">
+            {t("Browse one source")}
+          </h1>
+          <MangaBrowse
+            onOpen={(id) => setMode({ screen: "detail", mangaId: id })}
+            onManageSources={() => setMode({ screen: "sources" })}
+            onOpenDownloads={() => setMode({ screen: "downloads" })}
+            onBrowseExtension={(source) => setMode({ screen: "browse-extension", source })}
+            onOpenLibrary={() => setMode({ screen: "library" })}
+          />
+          <BackToTop scrollRef={sourceBrowseScrollRef} />
         </main>
       )}
 

@@ -1,6 +1,17 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "Mahou Shoujo": "Mahou Shoujo",
+  Manhwa: "Manhwa",
+  Manhua: "Manhua",
+  "Best rated": "Best rated",
+  "Most loved": "Most loved",
+  "Manga (Japan)": "Manga (Japan)",
+  "Manhwa (Korea)": "Manhwa (Korea)",
+  "Manhua (China)": "Manhua (China)",
+  "On hiatus": "On hiatus",
+  "Browse one source": "Browse one source",
+  "Every copy of each chapter": "Every copy of each chapter",
   "Free and run by volunteers. Chapters come from the groups that translate them.":
     "Free and run by volunteers. Chapters come from the groups that translate them.",
   "The largest catalogue, in several languages.": "The largest catalogue, in several languages.",

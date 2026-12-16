@@ -110,8 +110,13 @@ export async function streamAggregateChapters(
   id: string,
   onChunk: (chs: MangaChapter[]) => void,
   ownHintId?: string,
-  opts?: { refresh?: boolean },
+  opts?: {
+    refresh?: boolean;
+    onSource?: (sourceId: string, answer: "found" | "missing" | "failed") => void;
+  },
 ): Promise<void> {
+  const tell = (source: string, chapters: MangaChapter[]) =>
+    opts?.onSource?.(source, chapters.length ? "found" : "missing");
   const subs = aggregateSubProviders();
   const sepIdx = id.indexOf(SEP);
   const hintReal = !!ownHintId && subs.some((p) => p.id === ownHintId);
@@ -121,8 +126,14 @@ export async function streamAggregateChapters(
   const ownP = subById(source);
   const ownChaptersP = ownP
     .chapters(orig, opts)
-    .then((cs) => labelChapters(cs, ownP))
-    .catch(() => [] as MangaChapter[]);
+    .then((cs) => {
+      tell(ownP.id, cs);
+      return labelChapters(cs, ownP);
+    })
+    .catch(() => {
+      opts?.onSource?.(ownP.id, "failed");
+      return [] as MangaChapter[];
+    });
   const detail = await ownP.detail(orig).catch(() => null);
   const title = detail?.title;
   // Alternate chapters are background discovery, not a request to verify other sources.
@@ -134,16 +145,16 @@ export async function streamAggregateChapters(
     ...others.map((p) =>
       withTimeout(
         (async () => {
-          const hit = pickSameTitle(
-            await p.search(title as string, 0).catch(() => []),
-            title as string,
-          );
-          if (!hit) return;
-          const labeled = labelChapters(await p.chapters(hit.id, opts).catch(() => []), p);
+          const hit = pickSameTitle(await p.search(title as string, 0), title as string);
+          const labeled = hit ? labelChapters(await p.chapters(hit.id, opts), p) : [];
           if (labeled.length) onChunk(labeled);
+          tell(p.id, labeled);
+          return true;
         })(),
-        undefined,
-      ).catch(() => {}),
+        false,
+      ).then((answered) => {
+        if (!answered) opts?.onSource?.(p.id, "failed");
+      }),
     ),
   ]);
 }

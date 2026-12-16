@@ -358,6 +358,7 @@ function mangaApiFixture(hasSource) {
   const api = load(
     "lib/manga/api.ts",
     {
+      "./catalogue-title": { isCatalogueId: () => false },
       "./portable-title": {
         ...portable,
         portableMangaDetail: async () => ({ title: "Manga", year: 2020 }),

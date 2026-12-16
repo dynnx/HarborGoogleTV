@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useAnilist } from "@/lib/anilist/provider";
 import { fetchMangaListCollection, readCachedMangaCollection } from "@/lib/anilist/manga-lists";
 import type { AnilistListGroup, AnilistMediaEntry, MediaListStatus } from "@/lib/anilist/types";
+import { listingId } from "@/lib/manga/catalogue-title";
+import { toListing } from "@/lib/manga/directory";
 import type { MangaSummary } from "@/lib/manga/types";
 
 export type MangaListRail = { key: string; title: string; items: MangaSummary[] };
@@ -19,7 +21,7 @@ function entryToSummary(entry: AnilistMediaEntry): MangaSummary | null {
   const title = m.title.english || m.title.userPreferred || m.title.romaji;
   if (!title) return null;
   return {
-    id: `anilist:${m.id}`,
+    id: listingId(toListing(m)),
     title,
     cover: m.coverImage.extraLarge ?? m.coverImage.large ?? undefined,
     year: m.seasonYear ?? undefined,
