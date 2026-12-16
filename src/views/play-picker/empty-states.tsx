@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
 import type { Rejection } from "@/lib/streams/trust";
-import { groupRejections } from "./picker-utils";
+import { hiddenGroups } from "@/lib/streams/hidden-reasons";
 
 export function EmptyState({
   message,
@@ -82,39 +82,7 @@ export function FilteredOutState({
   onSearchWider: () => void;
 }) {
   const t = useT();
-  const rejectionLabel = (label: string) => {
-    switch (label) {
-      case "sketchy files":
-        return t("sketchy files");
-      case "cam rips":
-        return t("cam rips");
-      case "tiny stubs":
-        return t("tiny stubs");
-      case "oversized":
-        return t("oversized");
-      case "year mismatch":
-        return t("year mismatch");
-      case "wrong episode":
-        return t("wrong episode");
-      case "season packs":
-        return t("season packs");
-      case "scam metadata":
-        return t("scam metadata");
-      case "dead torrents":
-        return t("dead torrents");
-      case "language":
-        return t("language");
-      case "trailers/extras":
-        return t("trailers/extras");
-      case "stub files":
-        return t("stub files");
-      case "wrong movie":
-        return t("wrong movie");
-      default:
-        return label;
-    }
-  };
-  const groups = groupRejections(rejected);
+  const groups = hiddenGroups(t, rejected);
   return (
     <div className="relative overflow-hidden rounded-3xl border border-edge-soft/70 bg-canvas/80 px-9 py-11">
       <div className="flex flex-col items-center gap-5 text-center">
@@ -138,7 +106,7 @@ export function FilteredOutState({
                 key={g.label}
                 className="rounded-full border border-edge-soft/60 bg-canvas/60 px-3 py-1 text-[12px] font-semibold tracking-[0.06em] text-ink-muted"
               >
-                {g.count} {rejectionLabel(g.label)}
+                {g.names.length} · {g.label}
               </li>
             ))}
           </ul>

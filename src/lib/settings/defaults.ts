@@ -623,6 +623,12 @@ export const DEFAULT: Settings = {
   cwSnapshotFullQuality: false,
   cwPreferEpisodeStill: false,
   streamFilterLevel: "strict",
+  streamMinQuality: "any",
+  streamMaxQuality: "any",
+  streamHideCinema: false,
+  streamSeasonPacks: "auto",
+  streamMaxSizeGb: 0,
+  streamPreferHdr: true,
   animePreferImdbStreams: true,
   blockTrackers: true,
   homeRows: {
@@ -779,4 +785,5 @@ export const NEW_INSTALL: Partial<Settings> = {
   seasonSourceLock: true,
   autoNextStreamOnStall: true,
   autoNextStreamOnStallSec: 15,
+  streamHideCinema: true,
 };

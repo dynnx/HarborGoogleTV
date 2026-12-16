@@ -4,6 +4,7 @@ import type { ThemeSettings } from "@/lib/theme";
 import type { CustomList } from "@/lib/lists/types";
 import type { SourceRow } from "@/lib/custom-sources";
 import type { CustomStreamFilter } from "@/lib/streams/custom-filters";
+import type { QualityLimit, SeasonPackChoice } from "@/lib/streams/limits";
 import type { ModernSort } from "@/lib/streams/modern-sort";
 import type { SourceSort } from "@/lib/streams/source-sort";
 import type { SyncIndicatorPosition } from "@/lib/sync-toast-position";
@@ -813,6 +814,13 @@ export type Settings = {
   cwSnapshotFullQuality: boolean;
   cwPreferEpisodeStill: boolean;
   streamFilterLevel: "strict" | "balanced" | "off";
+  /** Simple limits on the found sources, see lib/streams/limits.ts. */
+  streamMinQuality: QualityLimit;
+  streamMaxQuality: QualityLimit;
+  streamHideCinema: boolean;
+  streamSeasonPacks: SeasonPackChoice;
+  streamMaxSizeGb: number;
+  streamPreferHdr: boolean;
   animePreferImdbStreams: boolean;
   blockTrackers: boolean;
   homeRows: {

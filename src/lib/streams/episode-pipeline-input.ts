@@ -1,3 +1,4 @@
+import { streamLimitsOf } from "./limits";
 import { addonBasesForOrigin, type Addon } from "@/lib/addons";
 import { isAddonNativeMeta, type Meta } from "@/lib/cinemeta";
 import type { DebridStore } from "@/lib/debrid/types";
@@ -70,6 +71,8 @@ export function buildEpisodePipelineInput(params: {
   strictMode: boolean;
   filterDisabled: boolean;
   animeTitles?: string[] | null;
+  /** "Show everything" was asked for, or a download is being picked: no limits from Settings. */
+  showEverything?: boolean;
   /** Prefer this addon's copy when the same stream is offered by several addons. */
   preferredAddonId?: string | null;
   /** Resolve the item's own plugin when it names one, even where plugins are otherwise kept out.
@@ -236,11 +239,12 @@ export function buildEpisodePipelineInput(params: {
       preferredLanguages: settings.preferredLanguages,
       preferredAudioLangs: settings.preferredAudioLangs,
       requirePreferredLanguage: strictMode && settings.requirePreferredLanguage,
-      allowSeasonPacks: !strictMode,
+      allowSeasonPacks: !strictMode || settings.streamSeasonPacks === "allow",
       allowSizeOutliers: !strictMode,
       isAnime: animeReq,
       expectedTitles: animeReq ? (animeTitles ?? null) : (meta.alternateTitles ?? null),
     },
+    limits: params.showEverything ? undefined : streamLimitsOf(settings),
     score: {
       activeDebrids: debrids.map((d) => d.slug),
       preferredLanguages: settings.preferredLanguages,

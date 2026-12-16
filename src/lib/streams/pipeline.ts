@@ -14,6 +14,7 @@ import { enhanceAnimeStreams } from "./anitomy";
 import { partitionByExactAnimeEpisode } from "./anime-identity-core";
 import { fetchLibraryStreams, type LibraryListings, type LibraryQuery } from "./library";
 import { parseStream } from "./parser";
+import { applyStreamLimits, type StreamLimits } from "./limits";
 import { applyTrust, type Rejection, type TrustOptions } from "./trust";
 import { computeCorpusStats, rankAndPick, scoreStream, type ScoreOptions } from "./scoring";
 import type { ParsedStream, RankedPicker, Stream } from "./types";
@@ -75,6 +76,29 @@ function finalizeWithRescue(
   return { picker: newPicker, rejected: rejected.filter((r) => !rescued.has(r.stream)) };
 }
 
+/** The last steps every list goes through: rescued leaks, the limits from Settings, then addon order. */
+function finishList(
+  picker: RankedPicker,
+  rejected: Rejection[],
+  input: PipelineInput,
+  priorityActive: boolean,
+  settled?: (picker: RankedPicker) => void,
+): { picker: RankedPicker; rejected: Rejection[] } {
+  const fin = finalizeWithRescue(picker, rejected, input.trust ?? {}, input.score);
+  settled?.(fin.picker);
+  const limited = applyStreamLimits(fin, input.limits, {
+    activeDebrids: input.score.activeDebrids,
+    preferAac: PREFER_AAC,
+    respectAddonOrder: input.score.respectAddonOrder === true,
+    byAddon: priorityActive,
+    episode: input.trust?.kind === "series",
+  });
+  return {
+    picker: applyStreamPriority(limited.picker, priorityActive, input.score.activeDebrids),
+    rejected: limited.rejected,
+  };
+}
+
 function applyAnimeEpisodeFilter(
   parsed: ParsedStream[],
   input: PipelineInput,
@@ -110,6 +134,8 @@ export type PipelineInput = {
   addons: Addon[];
   debrids: DebridStore[];
   trust?: TrustOptions;
+  /** The limits picked in Settings; left out when everything is to be shown. */
+  limits?: StreamLimits;
   score: ScoreOptions;
   isAnime?: boolean;
   animeAbsoluteEpisode?: number | null;
@@ -246,9 +272,9 @@ export async function runPipeline(
       PREFER_AAC,
       input.score.respectAddonOrder === true,
     );
-    const fin = finalizeWithRescue(picker, rejected, input.trust ?? {}, input.score);
+    const fin = finishList(picker, rejected, input, priorityActive);
     return {
-      picker: applyStreamPriority(fin.picker, priorityActive, input.score.activeDebrids),
+      picker: fin.picker,
       rejected: [...fin.rejected, ...extraRejected],
       raw: { addon: addonStreams, library },
       debridErrors: debridErrors.length > 0 ? debridErrors : undefined,
@@ -424,10 +450,15 @@ export async function runPipeline(
         `[pipeline] (core) trust kept ${core.picker.all.length}/${parsed.length} · rejected: ${summary}`,
       );
     }
-    const fin = finalizeWithRescue(core.picker, core.rejected, input.trust ?? {}, input.score);
-    restoreCacheVerification(fin.picker);
+    const fin = finishList(
+      core.picker,
+      core.rejected,
+      input,
+      priorityActive,
+      restoreCacheVerification,
+    );
     return {
-      picker: applyStreamPriority(fin.picker, priorityActive, input.score.activeDebrids),
+      picker: fin.picker,
       rejected: [...fin.rejected, ...animeRejected],
       raw: { addon: addonStreams, library },
       debridErrors: debridErrors.length > 0 ? debridErrors : undefined,
@@ -457,10 +488,9 @@ export async function runPipeline(
     PREFER_AAC,
     input.score.respectAddonOrder === true,
   );
-  const fin = finalizeWithRescue(picker, rejected, input.trust ?? {}, input.score);
-  restoreCacheVerification(fin.picker);
+  const fin = finishList(picker, rejected, input, priorityActive, restoreCacheVerification);
   return {
-    picker: applyStreamPriority(fin.picker, priorityActive, input.score.activeDebrids),
+    picker: fin.picker,
     rejected: [...fin.rejected, ...animeRejected],
     raw: { addon: addonStreams, library },
     debridErrors: debridErrors.length > 0 ? debridErrors : undefined,

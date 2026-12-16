@@ -4,6 +4,7 @@ import { AddonLogo } from "@/components/addon-logo";
 import { CopyLinkButton, resolveStreamLink } from "@/components/player/copy-link-button";
 import { FlagStack } from "@/components/flag";
 import { FormatBadge, RuleBadges, streamBadges } from "@/components/format-badge";
+import { hiddenReason } from "@/lib/streams/hidden-reasons";
 import type { ScoredStream } from "@/lib/streams/types";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
@@ -162,7 +163,7 @@ export function SwitcherRow({
         <div className="flex shrink-0 items-center gap-2 pt-0.5">
           {filterReason && (
             <span
-              title={t("Hidden by filter: {reason}", { reason: filterReason })}
+              title={hiddenReason(t, filterReason)}
               className="rounded-md bg-danger/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-danger ring-1 ring-danger/30"
             >
               {t("Filtered")}
