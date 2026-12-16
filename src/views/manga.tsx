@@ -346,7 +346,10 @@ export function MangaView() {
         </div>
         <div className="mt-8">
           <MangaNewChapters onOpen={(id) => setMode({ screen: "detail", mangaId: id })} />
-          <MangaContinue onResume={resume} />
+          <MangaContinue
+            onResume={resume}
+            onOpen={(id) => setMode({ screen: "detail", mangaId: id })}
+          />
         </div>
         <MangaHiddenRows />
         <LazyMount minHeight={280}>

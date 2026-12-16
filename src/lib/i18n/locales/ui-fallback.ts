@@ -1,6 +1,8 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "Chapter {n} · Up Next": "Chapter {n} · Up Next",
+  "From your AniList": "From your AniList",
   "Your reading": "Your reading",
   "Chapters read": "Chapters read",
   "Days in a row": "Days in a row",
