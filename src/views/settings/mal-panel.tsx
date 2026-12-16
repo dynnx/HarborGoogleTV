@@ -12,6 +12,7 @@ import { useT } from "@/lib/i18n";
 import { Section, ToggleRow } from "./shared";
 import { ModalButton, ROW_DESC, SettingsModal } from "./kit";
 import { SButton } from "./ui";
+import { OwnAppIdRow } from "./own-app-id-row";
 import { SyncIndicatorSetting } from "./sync-indicator-setting";
 
 export function MalPanel() {
@@ -166,6 +167,8 @@ export function MalPanel() {
       )}
 
       {isConnected && <SyncIndicatorSetting tracker="mal" />}
+
+      <OwnAppIdRow service="mal" />
 
       {modalOpen && <MalConnectModal onClose={() => setModalOpen(false)} />}
     </>

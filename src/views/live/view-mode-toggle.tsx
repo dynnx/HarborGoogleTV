@@ -8,6 +8,19 @@ export function supportsMultiview(): boolean {
 
 export type ViewMode = "home" | "grid" | "guide" | "multiview";
 
+export const VIEW_MODE_KEY = "harbor.iptv.viewMode";
+export const VIEW_MODE_EVENT = "harbor:live-view-mode";
+
+/** Makes Live TV open in this mode, whether or not its page is already there. */
+export function requestLiveMode(mode: ViewMode): void {
+  try {
+    localStorage.setItem(VIEW_MODE_KEY, mode);
+  } catch {
+    /* ignore */
+  }
+  window.dispatchEvent(new CustomEvent<ViewMode>(VIEW_MODE_EVENT, { detail: mode }));
+}
+
 export function ViewModeToggle({
   mode,
   onChange,

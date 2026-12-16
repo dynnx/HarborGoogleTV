@@ -36,6 +36,8 @@ const LAYOUTS: { id: Layout }[] = [
   { id: "2v" },
   { id: "3" },
   { id: "2x2" },
+  { id: "2x3" },
+  { id: "3x3" },
 ];
 
 export function MultiviewView({
@@ -116,6 +118,11 @@ export function MultiviewView({
     store.reset();
   }, [active, store]);
 
+  const { takeQueued } = store;
+  useEffect(() => {
+    if (active) takeQueued();
+  }, [active, takeQueued]);
+
   const closeSlot = (slot: number) => {
     store.setSlot(slot, null);
     if (store.audioFocus === slot) {
@@ -146,7 +153,9 @@ export function MultiviewView({
                         ? t("Stacked")
                         : l.id === "3"
                           ? t("Triple")
-                          : t("Quad");
+                          : l.id === "2x2"
+                            ? t("Quad")
+                            : t("{n} channels", { n: l.id === "2x3" ? 6 : 9 });
                 return (
                   <button
                     key={l.id}
@@ -156,14 +165,14 @@ export function MultiviewView({
                       isActive ? "bg-ink text-canvas" : "text-ink-muted hover:text-ink"
                     }`}
                   >
-                    {l.id === "2x2" ? (
+                    {l.id.includes("x") ? (
                       <Grid2x2 size={13} />
                     ) : l.id === "2v" ? (
                       <Rows2 size={13} />
                     ) : (
                       <Square size={12} />
                     )}
-                    {l.id === "2x2" ? "2x2" : l.id === "2v" ? label : l.id}
+                    {l.id === "2v" ? label : l.id}
                   </button>
                 );
               })}

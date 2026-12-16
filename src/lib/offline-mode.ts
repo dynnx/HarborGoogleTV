@@ -77,3 +77,20 @@ export function useOffline(): boolean {
 export function useOfflineByChoice(): boolean {
   return useSyncExternalStore(subscribe, isOfflineByChoice, () => false);
 }
+
+let homeStuck = false;
+
+/** Home gave up loading although there is a connection, so offline mode is worth offering. */
+export function setHomeStuck(stuck: boolean): void {
+  if (homeStuck === stuck) return;
+  homeStuck = stuck;
+  notify();
+}
+
+export function useHomeStuck(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => homeStuck,
+    () => false,
+  );
+}

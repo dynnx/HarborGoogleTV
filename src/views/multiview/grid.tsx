@@ -519,6 +519,20 @@ export function Grid({
     );
   }
 
+  if (layout === "2x3" || layout === "3x3") {
+    return (
+      <div
+        className={`grid h-full w-full grid-cols-3 gap-2 ${layout === "2x3" ? "grid-rows-2" : "grid-rows-3"}`}
+      >
+        {Array.from({ length: count }, (_, index) => (
+          <div key={index} className="flex min-h-0 min-w-0">
+            {renderCell(index)}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="grid h-full w-full grid-cols-1 grid-rows-1">
       {Array.from({ length: count }, (_, index) => renderCell(index))}

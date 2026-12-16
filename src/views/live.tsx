@@ -27,10 +27,16 @@ import { useEpg, useNowTick } from "./live/hooks/use-epg";
 import { useXtreamEpgFallback } from "./live/hooks/use-xtream-epg-fallback";
 import { useIptvPlaylist } from "./live/hooks/use-iptv-playlist";
 import { MultiviewView } from "./multiview";
-import { supportsMultiview, ViewModeToggle, type ViewMode } from "./live/view-mode-toggle";
+import {
+  supportsMultiview,
+  VIEW_MODE_EVENT,
+  VIEW_MODE_KEY,
+  ViewModeToggle,
+  type ViewMode,
+} from "./live/view-mode-toggle";
 
 const ACTIVE_KEY = "harbor.iptv.active";
-const MODE_KEY = "harbor.iptv.viewMode";
+const MODE_KEY = VIEW_MODE_KEY;
 const EMPTY_CHANNELS: IptvChannel[] = [];
 
 function readActiveId(): string | null {
@@ -133,6 +139,11 @@ export function LiveView({ active }: { active: boolean }) {
   const setMode = useCallback((m: ViewMode) => {
     setModeState(m);
     writeMode(m);
+  }, []);
+  useEffect(() => {
+    const onRequest = (event: Event) => setModeState((event as CustomEvent<ViewMode>).detail);
+    window.addEventListener(VIEW_MODE_EVENT, onRequest);
+    return () => window.removeEventListener(VIEW_MODE_EVENT, onRequest);
   }, []);
   const goLiveHome = useCallback(() => {
     setMode("home");

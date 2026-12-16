@@ -3,6 +3,7 @@ import { getSession, setSession } from "./session";
 import { inheritMalSessionOwner } from "./session-owner";
 import type { MalSession } from "./types";
 import { activeProfileId } from "@/lib/active-profile-id";
+import { ownAppId } from "@/lib/own-app-ids";
 
 function generateVerifier(): string {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
@@ -46,6 +47,21 @@ function getPendingAuthorization(): PendingAuthorization | null {
   return pending;
 }
 
+/** Harbor's id goes through its own token page. An own app of type Other has no secret and asks MyAnimeList itself. */
+function tokenRequest(clientId: string | undefined, fields: Record<string, string>) {
+  if (!clientId)
+    return tauriFetch(MAL_TOKEN_PROXY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(fields),
+    });
+  return tauriFetch("https://myanimelist.net/v1/oauth2/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: clientId, ...fields }).toString(),
+  });
+}
+
 export function buildAuthorizeUrl(): string {
   const verifier = generateVerifier();
   const state = generateVerifier();
@@ -56,7 +72,7 @@ export function buildAuthorizeUrl(): string {
 
   const params = new URLSearchParams({
     response_type: "code",
-    client_id: MAL_CLIENT_ID,
+    client_id: ownAppId("mal") || MAL_CLIENT_ID,
     code_challenge: verifier,
     code_challenge_method: "plain",
     state,
@@ -113,6 +129,7 @@ export async function completeAuthorization(
     createdAt: now,
     expiresAt: now + tokenData.expires_in * 1000,
     userName,
+    clientId: ownAppId("mal") || undefined,
   };
   setSession(session);
   return session;
@@ -122,14 +139,10 @@ async function exchangeCode(
   code: string,
   codeVerifier: string,
 ): Promise<{ access_token: string; refresh_token: string; expires_in: number }> {
-  const res = await tauriFetch(MAL_TOKEN_PROXY, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      grant_type: "authorization_code",
-      code,
-      code_verifier: codeVerifier,
-    }),
+  const res = await tokenRequest(ownAppId("mal") || undefined, {
+    grant_type: "authorization_code",
+    code,
+    code_verifier: codeVerifier,
   });
 
   if (!res.ok) {
@@ -147,13 +160,9 @@ export async function refreshAccessToken(): Promise<MalSession | null> {
   const owned = () => activeProfileId() === profile && getSession() === current;
   if (!current?.refreshToken) return null;
   try {
-    const res = await tauriFetch(MAL_TOKEN_PROXY, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        grant_type: "refresh_token",
-        refresh_token: current.refreshToken,
-      }),
+    const res = await tokenRequest(current.clientId, {
+      grant_type: "refresh_token",
+      refresh_token: current.refreshToken,
     });
     if (!res.ok) {
       // Only a rejected refresh token ends the session; a 429 or 5xx is retried on the next request.
@@ -172,6 +181,7 @@ export async function refreshAccessToken(): Promise<MalSession | null> {
       createdAt: now,
       expiresAt: now + data.expires_in * 1000,
       userName: current.userName,
+      clientId: current.clientId,
     };
     if (!owned()) return null;
     inheritMalSessionOwner(current, next);

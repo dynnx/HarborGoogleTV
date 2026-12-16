@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Info, Pin, Tv, Play, PinOff } from "lucide-react";
+import { Grid2x2, Info, Pin, Tv, Play, PinOff } from "lucide-react";
+import { emitListToast } from "@/components/lists/list-toast";
+import { queueForMultiview } from "@/lib/multiview/store";
+import { supportsMultiview } from "./view-mode-toggle";
 import type { Meta } from "@/lib/cinemeta";
 import { useFavorites } from "@/lib/iptv/favorites";
 import { togglePin, usePinnedOrder } from "@/lib/iptv/pins";
@@ -77,6 +80,19 @@ export function ChannelCard({
           togglePin(channel.id);
         },
       },
+      ...(supportsMultiview()
+        ? [
+            {
+              id: "channel:multiview",
+              icon: <Grid2x2 size={16} />,
+              label: t("Add to Multiview"),
+              run: () => {
+                queueForMultiview({ name: channel.name, url: channel.url });
+                emitListToast(t("{name} is ready in Multiview", { name: channel.name }));
+              },
+            },
+          ]
+        : []),
       ...(hydrated && onInfo
         ? [
             {
