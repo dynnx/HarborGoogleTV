@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import { useMemo } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { matchingEpisodeVideos } from "@/lib/episode-search";
@@ -47,7 +48,7 @@ export function CrossSeasonResults({
         name: v.name || undefined,
         still: v.thumbnail || undefined,
       },
-      opts: { autoPlay: settings.instantPlay || settings.seasonSourceLock },
+      opts: { autoPlay: autoPlaysEpisode(settings, meta, v.season ?? 1) },
       imdbId,
       videos: playbackVideos ?? videos,
     });

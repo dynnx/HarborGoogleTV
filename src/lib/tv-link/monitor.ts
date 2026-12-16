@@ -93,6 +93,8 @@ type MonitorDeps = {
   skip: () => SkipSegment | null;
   stop: () => void;
   typing?: () => LinkTyping | null;
+  /** What the phone shows this as. */
+  kind?: string;
   now?: () => number;
 };
 
@@ -222,7 +224,7 @@ export class LinkMonitor {
       player: null,
       // Tells the phone to draw a whole remote; Harbor on an Apple TV has no such keys.
       keys: true,
-      kind: "googletv",
+      kind: this.deps.kind ?? "googletv",
     };
     if (this.typing) out.typing = this.typing;
     if (this.opening) out.opening = this.opening;

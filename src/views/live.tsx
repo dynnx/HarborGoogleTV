@@ -5,6 +5,7 @@ import { usePlaylistMutations } from "./live/hooks/use-playlist-mutations";
 import { useLiveActions } from "./live/hooks/use-live-actions";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
+import { channelSources, isPlaylistOn, toPlaylistSource } from "@/lib/iptv/playlist-sources";
 import { usePlaylists } from "@/lib/iptv/playlists-store";
 import { useScrollMemory, useView } from "@/lib/view";
 import { useLocalBackCapability } from "@/lib/use-local-back-capability";
@@ -13,7 +14,7 @@ import { clearPlaylistCache, getCachedPlaylist } from "@/lib/iptv/store";
 import { pushActivityHint } from "@/lib/discord/activity-hint";
 import type { IptvChannel, IptvPlaylistSource } from "@/lib/iptv/types";
 import { CategorySidebar } from "./live/category-sidebar";
-import { ChannelGrid, EmptyResult, ErrorBlock } from "./live/channel-grid";
+import { ChannelGrid, EmptyResult, ErrorBlock, NothingOn } from "./live/channel-grid";
 import { GridSkeleton, GuideSkeleton } from "./live/skeletons";
 import { PlaylistEmpty } from "./live/playlist-empty";
 import { SourcePicker } from "./live/source-picker";
@@ -70,37 +71,33 @@ export function LiveView({ active }: { active: boolean }) {
   const { settings } = useSettings();
   const { openMeta, setView } = useView();
   const sources = usePlaylists();
+  const allSources = useMemo(() => channelSources(sources), [sources]);
+  const managedSources = useMemo(() => sources.map(toPlaylistSource), [sources]);
+  const offSources = useMemo(
+    () => new Set(sources.filter((s) => !isPlaylistOn(s)).map((s) => s.id)),
+    [sources],
+  );
 
   const [activeId, setActiveId] = useState<string | null>(() => readActiveId());
   useEffect(() => {
-    if (sources.length === 0) {
+    if (allSources.length === 0) {
       if (activeId !== null) {
         setActiveId(null);
         writeActiveId(null);
       }
       return;
     }
-    if (!activeId || !sources.find((s) => s.id === activeId)) {
-      const fallback = sources[0]?.id ?? null;
+    if (!activeId || !allSources.find((s) => s.id === activeId)) {
+      const fallback = allSources[0]?.id ?? null;
       setActiveId(fallback);
       writeActiveId(fallback);
     }
-  }, [sources, activeId]);
+  }, [allSources, activeId]);
 
   const activeSource: IptvPlaylistSource | null = useMemo(() => {
     if (!activeId) return null;
-    const found = sources.find((s) => s.id === activeId);
-    return found
-      ? {
-          id: found.id,
-          name: found.name,
-          url: found.url,
-          epgUrl: found.epgUrl,
-          kind: found.kind,
-          xtream: found.xtream,
-        }
-      : null;
-  }, [activeId, sources]);
+    return allSources.find((s) => s.id === activeId) ?? null;
+  }, [activeId, allSources]);
 
   const { state, refresh } = useIptvPlaylist(active ? activeSource : null);
   const cachedForActive = getCachedPlaylist(activeSource?.id ?? "");
@@ -110,24 +107,24 @@ export function LiveView({ active }: { active: boolean }) {
       : cachedForActive && cachedForActive.id === activeId
         ? cachedForActive
         : null;
-  const epgOnlyUrls = useMemo(
-    () => sources.filter((s) => s.kind === "epg").map((s) => s.epgUrl || s.url),
-    [sources],
-  );
   const {
     index: baseEpg,
     loading: epgLoading,
     error: epgError,
     configured: epgConfigured,
-  } = useEpg(active ? activeSource : null, epgOnlyUrls);
+  } = useEpg(active ? activeSource : null);
   const [epgErrorHidden, setEpgErrorHidden] = useState<string | null>(null);
   const epgErrorShown = epgError && epgError !== epgErrorHidden ? epgError : null;
   const epg = useXtreamEpgFallback(activeSource, playlist?.channels ?? EMPTY_CHANNELS, baseEpg);
   const nowMs = useNowTick(30_000);
 
   const favorites = useFavorites();
-  const favoritesCountRef = useRef(favorites.count);
-  favoritesCountRef.current = favorites.count;
+  const favoritesCount = useMemo(() => {
+    if (offSources.size === 0) return favorites.count;
+    return [...favorites.items.values()].filter((f) => !offSources.has(f.sourceId)).length;
+  }, [favorites.count, favorites.items, offSources]);
+  const favoritesCountRef = useRef(favoritesCount);
+  favoritesCountRef.current = favoritesCount;
   const [group, setGroup] = useState<string | null>(() =>
     favoritesCountRef.current > 0 ? FAVORITES_GROUP_KEY : null,
   );
@@ -186,32 +183,6 @@ export function LiveView({ active }: { active: boolean }) {
     settings.preferredLanguages.length > 0 ? settings.preferredLanguages : ["English"];
 
   const inFavorites = group === FAVORITES_GROUP_KEY;
-  const allSources = useMemo<IptvPlaylistSource[]>(
-    () =>
-      sources
-        .filter((p) => (p.kind ?? "m3u") !== "epg")
-        .map((p) => ({
-          id: p.id,
-          name: p.name,
-          url: p.url,
-          epgUrl: p.epgUrl,
-          kind: p.kind,
-          xtream: p.xtream,
-        })),
-    [sources],
-  );
-  const managedSources = useMemo<IptvPlaylistSource[]>(
-    () =>
-      sources.map((p) => ({
-        id: p.id,
-        name: p.name,
-        url: p.url,
-        epgUrl: p.epgUrl,
-        kind: p.kind,
-        xtream: p.xtream,
-      })),
-    [sources],
-  );
   const stubSources = useMemo(() => {
     const ids = new Set<string>();
     for (const f of favorites.items.values()) if (!f.url) ids.add(f.sourceId);
@@ -244,6 +215,7 @@ export function LiveView({ active }: { active: boolean }) {
     favorites,
     allPlaylists,
     allSources,
+    offSources,
   });
 
   const selectActive = useCallback((id: string | null) => {
@@ -251,8 +223,14 @@ export function LiveView({ active }: { active: boolean }) {
     writeActiveId(id);
   }, []);
 
-  const { addPlaylist, removePlaylist, editPlaylist, reorderPlaylist, movePlaylistTop } =
-    usePlaylistMutations({ activeId, setActiveId: selectActive, refresh });
+  const {
+    addPlaylist,
+    removePlaylist,
+    editPlaylist,
+    togglePlaylist,
+    reorderPlaylist,
+    movePlaylistTop,
+  } = usePlaylistMutations({ activeId, setActiveId: selectActive, refresh });
 
   const { handlePlay, handlePlayCatchup, exportPlaylist } = useLiveActions({
     epg,
@@ -271,7 +249,7 @@ export function LiveView({ active }: { active: boolean }) {
   if (sources.length === 0) {
     return (
       <main data-rail-flush data-live-page className="media-start-scroll pt-24">
-        <PlaylistEmpty onSave={(entry) => addPlaylist(entry)} />
+        <PlaylistEmpty offerFree onSave={(entry) => addPlaylist(entry)} />
       </main>
     );
   }
@@ -293,7 +271,7 @@ export function LiveView({ active }: { active: boolean }) {
             onSelect={setGroup}
             counts={counts}
             groupLogos={groupLogos}
-            favoritesCount={favorites.count}
+            favoritesCount={favoritesCount}
             sourceId={activeId ?? ""}
           />
         )}
@@ -309,10 +287,12 @@ export function LiveView({ active }: { active: boolean }) {
                 writeActiveId(id);
               }}
               onAdd={addPlaylist}
+              offerFree
               onEdit={editPlaylist}
               onRemove={removePlaylist}
               onMove={reorderPlaylist}
               onMoveTop={movePlaylistTop}
+              onToggle={togglePlaylist}
               onRefresh={() => {
                 if (activeId) clearPlaylistCache(activeId);
                 refresh();
@@ -373,7 +353,9 @@ export function LiveView({ active }: { active: boolean }) {
             </button>
           </div>
         )}
-        {mode === "multiview" ? (
+        {allSources.length === 0 ? (
+          <NothingOn guideOnly={sources.every((s) => s.kind === "epg")} />
+        ) : mode === "multiview" ? (
           <div className="flex min-h-0 flex-1 flex-col pt-2">
             <MultiviewView
               channels={mvChannels}

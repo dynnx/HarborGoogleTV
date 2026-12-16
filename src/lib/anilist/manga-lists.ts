@@ -14,6 +14,7 @@ const COLLECTION_QUERY = `query ($userId: Int) {
         progress
         score
         private
+        updatedAt
         media {
           id
           idMal

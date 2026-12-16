@@ -1,6 +1,7 @@
 import { controlCommand, type LinkControl } from "./control";
 import { publicArtwork, stateAnswer, type LinkMonitor } from "./monitor";
 import type { LinkPairing } from "./pairing";
+import { SYNC_BODY_MAX } from "./sync";
 import {
   answer,
   cleanNumber,
@@ -36,6 +37,19 @@ export type LinkRouterDeps = {
     open: (body: Record<string, unknown>) => boolean;
     install: (addresses: string[]) => Promise<Record<string, unknown>>;
   };
+  /** Merges what a phone holds with what is held here. */
+  sync: (body: Record<string, unknown>, device: LinkDevice) => LinkAnswer;
+  /** The sealed half: channel lists and keys. */
+  vault: {
+    offer: (device: LinkDevice) => Promise<string>;
+    answer: (
+      body: Record<string, unknown>,
+      device: LinkDevice,
+      token: string,
+    ) => Promise<LinkAnswer>;
+  };
+  /** What messages to the phone call this device. */
+  place?: string;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
 };
@@ -62,6 +76,7 @@ function token(request: LinkRequest): string {
 export function createLinkRouter(deps: LinkRouterDeps) {
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
   const now = deps.now ?? Date.now;
+  const place = deps.place ?? "TV";
   const polls = new Map<string, symbol[]>();
   let stopped = false;
 
@@ -109,7 +124,8 @@ export function createLinkRouter(deps: LinkRouterDeps) {
 
   const gated = (kids: string): LinkAnswer | null => {
     const gate = deps.gate();
-    if (gate === "profile") return refuse(409, "profile", "Choose a profile on the TV first.");
+    if (gate === "profile")
+      return refuse(409, "profile", `Choose a profile on the ${place} first.`);
     return gate === "kids" ? refuse(403, "kids", kids) : null;
   };
 
@@ -118,7 +134,9 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     if (!id || typeof body.type !== "string" || !TYPES.includes(body.type))
       return refuse(400, "invalid", "Only films and shows can be opened.");
     // Nothing here knows what suits a child.
-    const closed = gated("The TV is on a kids profile, which doesn't open titles sent to it.");
+    const closed = gated(
+      `The ${place} is on a kids profile, which doesn't open titles sent to it.`,
+    );
     if (closed) return closed;
     const at = episodeOf(cleanText(body.videoId, 300));
     const position = cleanNumber(body.position);
@@ -135,18 +153,37 @@ export function createLinkRouter(deps: LinkRouterDeps) {
   };
 
   const manga = async (action: string, body: Record<string, unknown>): Promise<LinkAnswer> => {
-    const closed = gated("The TV is on a kids profile, which doesn't take manga from an iPhone.");
+    const closed = gated(
+      `The ${place} is on a kids profile, which doesn't take manga from an iPhone.`,
+    );
     if (closed) return closed;
     if (action === "sync") return answer(deps.manga.sync(body));
     if (action === "open")
       return deps.manga.open(body)
         ? answer({ accepted: true }, 202)
-        : refuse(400, "invalid", "The TV can't look that title up.");
+        : refuse(400, "invalid", `The ${place} can't look that title up.`);
     const urls = (Array.isArray(body.urls) ? body.urls : []).flatMap(
       (url) => cleanText(url, 1000) ?? [],
     );
     if (urls.length === 0) return refuse(400, "invalid", "There is nothing to install.");
     return answer(await deps.manga.install(urls.slice(0, 12)));
+  };
+
+  const syncRefused = (request: LinkRequest, device: LinkDevice): LinkAnswer | null => {
+    if (request.body.length > SYNC_BODY_MAX) return refuse(413, "too-large");
+    const closed = gated(`The ${place} is on a kids profile, which is not kept in sync.`);
+    if (closed) return closed;
+    return device.sync === false ? refuse(403, "sync-off") : null;
+  };
+
+  const vault = async (
+    request: LinkRequest,
+    body: Record<string, unknown>,
+    device: LinkDevice,
+  ): Promise<LinkAnswer> => {
+    if (!device.key) return refuse(403, "key");
+    if (request.method === "GET") return answer({ pub: await deps.vault.offer(device) });
+    return deps.vault.answer(body, device, token(request));
   };
 
   const route = async (request: LinkRequest): Promise<LinkAnswer> => {
@@ -162,9 +199,12 @@ export function createLinkRouter(deps: LinkRouterDeps) {
       path === "/pair/finish" ||
       path === "/manga/sync" ||
       path === "/manga/open" ||
-      path === "/manga/extensions";
+      path === "/manga/extensions" ||
+      path === "/sync";
+    if (path === "/vault" && request.method !== "GET" && request.method !== "POST")
+      return refuse(405, "method");
     if (known && request.method !== (reads ? "GET" : "POST")) return refuse(405, "method");
-    if (path === "/info") return answer({ app: "HarborTV", api: 1, ...deps.info() });
+    if (path === "/info") return answer({ app: "HarborTV", api: 1, sync: 1, ...deps.info() });
 
     let body: Record<string, unknown> = {};
     if (request.method === "POST") {
@@ -184,6 +224,11 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     if (path === "/state") return state(request, device);
     if (path === "/command") return command(body);
     if (path === "/open") return open(body);
+    if (path === "/sync" || path === "/vault") {
+      const refused = syncRefused(request, device);
+      if (refused) return refused;
+      return path === "/sync" ? deps.sync(body, device) : vault(request, body, device);
+    }
     if (path.startsWith("/manga/") && known) return manga(path.slice("/manga/".length), body);
     return refuse(404, "not-found");
   };

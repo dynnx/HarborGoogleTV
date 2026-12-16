@@ -1,10 +1,27 @@
 import type { MangaProgressEntry } from "@/lib/manga-progress";
 import type { MangaChapter } from "./model";
+import type { TitleMode } from "./reading-prefs";
 
 export type ReaderMode = "paged" | "double" | "strip";
 export type PageSize = { w: number; h: number };
 
 export const READER_MODES: ReaderMode[] = ["paged", "double", "strip"];
+
+/** Big Picture has one kind of strip and one of two pages; the desktop has more. */
+export function tvMode(mode: TitleMode): ReaderMode {
+  if (mode === "long-h" || mode === "strip") return "strip";
+  return mode === "paged" ? "paged" : "double";
+}
+
+/** The next press of the layout button. Undefined hands the choice back to Harbor. */
+export function nextPick(
+  picked: ReaderMode | undefined,
+  automatic: ReaderMode,
+): ReaderMode | undefined {
+  if (picked === automatic) return undefined;
+  const at = READER_MODES.indexOf(picked ?? automatic);
+  return READER_MODES[(at + 1) % READER_MODES.length];
+}
 
 /** Webtoons come as tall slices, so a chapter of them reads as one long strip. */
 export function looksLikeStrip(sizes: PageSize[]): boolean {

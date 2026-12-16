@@ -64,7 +64,7 @@ const JUMP_TARGETS: Jump[] = [
   {
     view: "manga",
     label: "Manga",
-    parentalKey: "anime",
+    parentalKey: "manga",
     icon: <NavGlyph name="manga" className="h-[26px] w-[26px] p-[2px]" />,
   },
   {
@@ -88,7 +88,7 @@ export function EmptyState({
 }) {
   const { recent, removeRecent, clearRecent, setQuery } = useSearch();
   const { setView, openMeta } = useView();
-  const { hiddenTabs } = useParental();
+  const { locked, hiddenTabs } = useParental();
   const { settings } = useSettings();
   const t = useT();
   const [surpriseBusy, setSurpriseBusy] = useState(false);
@@ -252,7 +252,7 @@ export function EmptyState({
   const exhausted = items.length > 0 && (!wantMovies || movieDone) && (!wantSeries || tvDone);
 
   const visibleJumps = JUMP_TARGETS.filter((j) => {
-    if (j.parentalKey && hiddenTabs[j.parentalKey]) return false;
+    if (locked && j.parentalKey && hiddenTabs[j.parentalKey]) return false;
     return j.view !== "manga" || settings.mangaEnabled;
   });
   const visibleGenres = Object.keys(MOVIE_GENRES).filter((name) => {

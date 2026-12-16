@@ -1,3 +1,6 @@
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import { isMobileDevice } from "@/lib/platform";
 import type { LinkAnswer, LinkRequest } from "./types";
 
 type Port = {
@@ -15,9 +18,14 @@ function port(): Port | null {
   return (window as Window & { HarborLink?: Port }).HarborLink ?? null;
 }
 
-/** Only Harbor's Android TV app can be found by an iPhone (android-tv/java/HarborLink.kt). */
+/** Harbor on a computer, where src-tauri/src/phone_link.rs listens. */
+export function linkOnDesktop(): boolean {
+  return port() === null && isTauri() && !isMobileDevice();
+}
+
+/** An iPhone can find Harbor's Android TV app (android-tv/java/HarborLink.kt) and a computer. */
 export function linkAvailable(): boolean {
-  return port() !== null;
+  return port() !== null || linkOnDesktop();
 }
 
 /** Something only the Android side can do: press a key or change the volume. */
@@ -55,12 +63,59 @@ export function subscribeLinkStatus(fn: () => void): () => void {
   };
 }
 
-export function startLink(options: {
+type LinkOptions = {
   id: string;
   port: number;
   onPort: (port: number) => void;
   route: (request: LinkRequest) => Promise<LinkAnswer>;
-}): () => void {
+};
+
+/** Every start and stop waits for the one before it, so a quick off and on ends up on. */
+let queue: Promise<unknown> = Promise.resolve();
+
+function startOnDesktop(options: LinkOptions): () => void {
+  let stopped = false;
+  const unlisten = listen<LinkRequest>("harbor-link://request", ({ payload }) => {
+    options
+      .route(payload)
+      .catch((error): LinkAnswer => {
+        console.warn("[tv-link] request failed", error);
+        return { status: 500, body: { error: "failed" } };
+      })
+      .then(({ status, body }) =>
+        invoke("phone_link_reply", { id: payload.id, status, body: JSON.stringify(body) }),
+      )
+      .catch(() => {});
+  });
+  setStatus("starting");
+  queue = queue.then(async () => {
+    if (stopped) return;
+    try {
+      await unlisten;
+      const { id, port: wanted } = options;
+      const ready = await invoke<{ port: number; name: string }>("phone_link_start", {
+        id,
+        port: wanted,
+      });
+      if (stopped) return;
+      name = ready.name || name;
+      options.onPort(ready.port);
+      setStatus("on");
+    } catch (error) {
+      console.warn("[tv-link]", error);
+      if (!stopped) setStatus("failed");
+    }
+  });
+  return () => {
+    stopped = true;
+    void unlisten.then((off) => off());
+    queue = queue.then(() => invoke("phone_link_stop")).catch(() => {});
+    setStatus("off");
+  };
+}
+
+export function startLink(options: LinkOptions): () => void {
+  if (linkOnDesktop()) return startOnDesktop(options);
   const native = port();
   if (!native) return () => {};
   const say = (message: Record<string, unknown>) => native.postMessage(JSON.stringify(message));

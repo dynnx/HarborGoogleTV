@@ -41,6 +41,16 @@ mod process_output;
 mod proc_guard;
 mod proc_mem;
 mod settings_store;
+#[cfg(desktop)]
+mod subling;
+#[cfg(desktop)]
+mod display_rate;
+#[cfg(desktop)]
+mod subling_made;
+#[cfg(desktop)]
+mod unlock;
+#[cfg(target_os = "macos")]
+mod official_import;
 mod stream_proxy;
 mod streams;
 mod stremio_auth;
@@ -111,6 +121,10 @@ mod fullscreen;
 mod games;
 #[cfg(desktop)]
 mod harbor_lan;
+#[cfg(desktop)]
+mod phone_link;
+#[cfg(feature = "check")]
+mod check_door;
 #[cfg(desktop)]
 mod hdr_overlay;
 mod install_features;
@@ -1039,6 +1053,8 @@ pub fn run() {
     }
     let context = tauri::generate_context!();
     context_review::prepare(context.config()).expect("unsafe context review configuration");
+    #[cfg(target_os = "macos")]
+    official_import::run(&context.config().identifier);
     if !cfg!(feature = "context-review") {
         let args: Vec<String> = std::env::args().skip(1).collect();
         if let Some(p) = media_file_from_args(&args) {
@@ -1254,6 +1270,8 @@ pub fn run() {
                     }
                 }
             }
+            #[cfg(feature = "check")]
+            check_door::install(app.handle());
             cast_server::ensure_started_on_setup(&app.handle());
             torrent_engine::ensure_started_on_setup(&app.handle());
             {
@@ -1972,6 +1990,24 @@ pub fn run() {
             svp::svp_apply,
             settings_store::settings_read,
             settings_store::settings_write,
+            subling::subling_storage_load,
+            subling::subling_storage_save,
+            subling::subling_fetch,
+            subling::subling_fetch_abort,
+            subling::subling_detect_language,
+            subling::subling_frame,
+            subling::subling_audio,
+            subling::subling_embedded_lines,
+            display_rate::display_match_rate,
+            display_rate::display_restore_rate,
+            unlock::unlock_available,
+            unlock::unlock_ask,
+            #[cfg(all(target_os = "macos", feature = "check"))]
+            media_controls::check_now_playing,
+            subling_made::subling_made_check,
+            subling_made::subling_made_start,
+            subling_made::subling_made_allow,
+            subling_made::subling_made_stop,
             fs_scope::fs_scope_allow,
             settings_store::secrets_read,
             settings_store::secrets_write,
@@ -2373,6 +2409,9 @@ pub fn run() {
             harbor_lan::harbor_lan_advertise,
             harbor_lan::harbor_lan_stop_advertise,
             harbor_lan::harbor_lan_discover,
+            phone_link::phone_link_start,
+            phone_link::phone_link_stop,
+            phone_link::phone_link_reply,
             dlna::lan_ip,
             cast::cast_load,
             cast::cast_play,

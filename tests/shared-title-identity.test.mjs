@@ -358,6 +358,7 @@ function mangaApiFixture(hasSource) {
   const api = load(
     "lib/manga/api.ts",
     {
+      "./catalogue-title": { isCatalogueId: () => false },
       "./portable-title": {
         ...portable,
         portableMangaDetail: async () => ({ title: "Manga", year: 2020 }),
@@ -379,6 +380,7 @@ function mangaApiFixture(hasSource) {
       "./sources/suwayomi/source-order": { suwayomiSourceOrderRevision: () => 0 },
       "./library-events": {},
       "./lang-filter": {},
+      "./reading-prefs": { getMangaReadingPrefs: () => ({ dataSaver: false }) },
       "./model": {},
     },
     { window: { setTimeout, clearTimeout }, localStorage: { getItem: () => null } },

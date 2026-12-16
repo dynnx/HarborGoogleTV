@@ -36,7 +36,7 @@ import { TogetherProvider } from "@/lib/together/provider";
 import { TopRankModalProvider } from "@/lib/top-rank-modal";
 import { TraktProvider } from "@/lib/trakt/provider";
 import { ViewProvider, useView } from "@/lib/view";
-import { BpPhoneLink } from "./phone/bp-phone-link";
+import { PhoneLink } from "./phone/bp-phone-link";
 import { setBpTvShell } from "./bp-logic";
 import { setBpOverscanDefault, TEN_FOOT_OVERSCAN } from "./bp-safe-area";
 
@@ -124,7 +124,7 @@ function BpTvRoot() {
       <MangaTrackingRunner />
       <RemoteHostMount />
       <RemoteOpenBridge />
-      <BpPhoneLink />
+      <PhoneLink />
       {player && (
         <Suspense fallback={null}>
           <PlayerView

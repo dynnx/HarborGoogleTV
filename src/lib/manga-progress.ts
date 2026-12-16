@@ -1,7 +1,9 @@
+import { chapterIdForms } from "./manga/chapter-identity";
 import { useEffect, useState } from "react";
 import { useProfiles } from "./profiles";
 import { persistCritical, setItemWithRecovery } from "./storage-recovery";
 import { syncDurableStore } from "./durable-store";
+import { noteChapterFinished } from "./manga/reading-stats";
 import { queueSuwayomiProgress } from "./manga/sources/suwayomi/progress-bridge";
 
 export type MangaProgressEntry = {
@@ -18,8 +20,12 @@ export type MangaProgressEntry = {
   /** Source-page fraction at the viewport center, independent of zoom or viewport. */
   fraction?: number;
   updatedAt: number;
+  /** This chapter is finished; not necessarily the entire title. */
   completed?: boolean;
   upNext?: boolean;
+  titleStatus?: "reading" | "caught-up" | "completed";
+  /** Manual completion is independent of actual chapter progress. */
+  manualTitleStatus?: boolean;
 };
 
 const PREFIX = "harbor.mangaread.v1.";
@@ -147,7 +153,7 @@ function write(pid: string, list: MangaProgressEntry[]): void {
   }
 }
 
-export function recordMangaProgress(pid: string, entry: MangaProgressEntry): void {
+function saveMangaProgress(pid: string, entry: MangaProgressEntry): void {
   if (!entry.id || !entry.title) return;
   const base = keyFor(pid);
   if (isSharded(base)) {
@@ -164,6 +170,40 @@ export function recordMangaProgress(pid: string, entry: MangaProgressEntry): voi
     const prev = listMangaProgress(pid).filter((e) => e.id !== entry.id);
     write(pid, [entry, ...prev]);
   }
+}
+
+export function recordMangaProgress(pid: string, entry: MangaProgressEntry): void {
+  if (!entry.id || !entry.title) return;
+  const base = keyFor(pid);
+  let previous: MangaProgressEntry | undefined;
+  try {
+    previous = (
+      isSharded(base) ? parseArray(shardKey(base, entry.id)) : listMangaProgress(pid)
+    ).find((e) => e.id === entry.id);
+  } catch {
+    /* unavailable storage */
+  }
+  if (previous?.manualTitleStatus && previous.titleStatus === "completed") {
+    entry = { ...entry, titleStatus: "completed", manualTitleStatus: true };
+  } else if (
+    previous?.chapterId === entry.chapterId &&
+    previous.completed &&
+    (previous.titleStatus === "completed" || previous.titleStatus === "caught-up") &&
+    !entry.upNext &&
+    (!entry.completed || !entry.titleStatus)
+  ) {
+    // Returning a few pages after the finish or a delayed autosave must not
+    // turn a completed chapter/title back into a partial read.
+    entry = {
+      ...entry,
+      page: previous.page,
+      totalPages: previous.totalPages,
+      completed: true,
+      titleStatus: previous.titleStatus,
+      manualTitleStatus: previous.manualTitleStatus,
+    };
+  }
+  saveMangaProgress(pid, entry);
   if (entry.completed === true) {
     recordMangaChapterRead(pid, entry.id, entry.chapterId, true);
   }
@@ -175,6 +215,35 @@ export function recordMangaProgress(pid: string, entry: MangaProgressEntry): voi
     page: Math.max(0, entry.page - 1),
     totalPages: entry.totalPages,
     completed: entry.completed === true,
+  });
+}
+
+/** Status-only edits never manufacture chapter progress or push to a server. */
+export function updateMangaTitleProgress(pid: string, entry: MangaProgressEntry): void {
+  saveMangaProgress(pid, entry);
+  notify();
+}
+
+export function setMangaTitleStatus(
+  pid: string,
+  manga: Pick<MangaProgressEntry, "id" | "title" | "cover" | "sourceId">,
+  status: "reading" | "completed",
+): void {
+  const previous = listMangaProgress(pid).find((e) => e.id === manga.id);
+  updateMangaTitleProgress(pid, {
+    chapterId: "",
+    chapterNumber: null,
+    chapterLabel: "",
+    page: 0,
+    totalPages: 0,
+    ...previous,
+    ...manga,
+    ...(status === "reading" && previous?.completed
+      ? { completed: false, page: 1, scroll: undefined, fraction: undefined }
+      : {}),
+    titleStatus: status,
+    manualTitleStatus: true,
+    updatedAt: Date.now(),
   });
 }
 
@@ -219,37 +288,75 @@ export function listReadMangaChapters(pid: string, mangaId: string): string[] {
   }
 }
 
+/** For asking whether a chapter was read: it knows a chapter under either of its ids. */
+export function readMangaChapterSet(pid: string, mangaId: string): Set<string> {
+  return new Set(listReadMangaChapters(pid, mangaId).flatMap((id) => chapterIdForms(mangaId, id)));
+}
+
+export function countReadMangaChapters(pid: string): number {
+  try {
+    const base = readKeyFor(pid);
+    const keys = isSharded(base)
+      ? Array.from({ length: SHARDS }, (_, i) => `${base}.bucket.${i}`)
+      : [base];
+    return keys
+      .flatMap((key) => Object.values(parseRead(key)))
+      .reduce((sum, ids) => sum + (Array.isArray(ids) ? ids.length : 0), 0);
+  } catch {
+    return 0;
+  }
+}
+
 export function recordMangaChapterRead(
   pid: string,
   mangaId: string,
   chapterId: string,
   silent = false,
 ): void {
-  if (!mangaId || !chapterId) return;
+  recordMangaChaptersRead(pid, mangaId, [chapterId], silent);
+}
+
+/** One storage write and one notification even for hundreds of chapters. */
+export function recordMangaChaptersRead(
+  pid: string,
+  mangaId: string,
+  chapterIds: readonly string[],
+  silent = false,
+): boolean {
+  if (!mangaId) return false;
+  const ids = [...new Set(chapterIds.filter(Boolean))];
+  if (!ids.length) return false;
   try {
     const base = readKeyFor(pid);
     const sharded = isSharded(base);
     const key = sharded ? shardKey(base, mangaId) : base;
     const rec = parseRead(key);
     const prev = Array.isArray(rec[mangaId]) ? rec[mangaId] : [];
-    if (prev.includes(chapterId)) return;
-    rec[mangaId] = [chapterId, ...prev];
+    const known = new Set(prev);
+    const added = ids.filter((id) => !known.has(id));
+    if (!added.length) return true;
+    rec[mangaId] = [...added, ...prev];
     if (sharded) persistCritical(key, JSON.stringify(rec));
     else writeRead(base, rec);
+    const saved = new Set(listReadMangaChapters(pid, mangaId));
+    if (!ids.every((id) => saved.has(id))) return false;
+    // Marking a whole run as read is catching up, not a day's reading.
+    if (ids.length === 1) noteChapterFinished(pid);
   } catch {
-    return;
+    return false;
   }
   if (!silent) notify();
+  return true;
 }
 
 export function useReadMangaChapterIds(mangaId?: string): Set<string> {
   const { activeId } = useProfiles();
   const pid = activeId ?? "default";
-  const [ids, setIds] = useState<Set<string>>(
-    () => new Set(mangaId ? listReadMangaChapters(pid, mangaId) : []),
+  const [ids, setIds] = useState<Set<string>>(() =>
+    mangaId ? readMangaChapterSet(pid, mangaId) : new Set(),
   );
   useEffect(() => {
-    const sync = () => setIds(new Set(mangaId ? listReadMangaChapters(pid, mangaId) : []));
+    const sync = () => setIds(mangaId ? readMangaChapterSet(pid, mangaId) : new Set());
     sync();
     return subscribeMangaProgress(sync);
   }, [pid, mangaId]);
@@ -264,8 +371,9 @@ export function removeMangaChapterRead(pid: string, mangaId: string, chapterId: 
     const key = sharded ? shardKey(base, mangaId) : base;
     const rec = parseRead(key);
     const prev = Array.isArray(rec[mangaId]) ? rec[mangaId] : [];
-    if (!prev.includes(chapterId)) return;
-    const next = prev.filter((v) => v !== chapterId);
+    const forms = chapterIdForms(mangaId, chapterId);
+    const next = prev.filter((v) => !forms.includes(v));
+    if (next.length === prev.length) return;
     if (next.length === 0) delete rec[mangaId];
     else rec[mangaId] = next;
     if (sharded) persistCritical(key, JSON.stringify(rec));

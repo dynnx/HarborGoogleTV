@@ -20,6 +20,7 @@ import {
   mergeEsportsTeamHistory,
   type EsportsTeamHistory,
 } from "@/lib/sports/esports-team-history";
+import { EsportsFollowButton } from "./esports-follow-button";
 import { EsportsImage } from "./esports-image";
 import "./esports-teams.css";
 import type { EsportsTeamSelection } from "./esports-team-dialog";
@@ -160,9 +161,19 @@ export function TeamMatches({
           <span className="ea-kicker">{game.name}</span>
           <h2 id={id}>{team.name}</h2>
         </div>
-        <button ref={close} className="sh-icon" onClick={onClose} aria-label={t("Close")}>
-          <X size={19} />
-        </button>
+        <div className="ea-dialog-actions">
+          <EsportsFollowButton
+            team={{
+              game: team.game as EsportsMatch["game"],
+              id: team.id,
+              name: team.name,
+              logo: team.logo ?? "",
+            }}
+          />
+          <button ref={close} className="sh-icon" onClick={onClose} aria-label={t("Close")}>
+            <X size={19} />
+          </button>
+        </div>
       </div>
       <div className="ea-team-summary">
         <div className="ea-team-summary-head">

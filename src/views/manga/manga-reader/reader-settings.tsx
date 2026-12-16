@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
-import { Check, Maximize, Minus, Moon, Plus, RotateCcw } from "lucide-react";
+import { Check, Maximize, Minus, Moon, Plus, RotateCcw, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import { mangaUpscaleStatus } from "@/lib/manga/upscale";
 import { bestModelStatus } from "@/lib/manga/upscale/best";
 import type { ReaderNavPos, ReaderPrefs } from "./reader-types";
-import { ReaderSettingsFrame, type ReaderSettingsCategory } from "./reader-settings-frame";
+import {
+  ReaderSettingsFrame,
+  type ReaderSettingsCategory,
+  ON_LIGHT,
+} from "./reader-settings-frame";
 import { NightReadingSettings } from "./night-reading-settings";
 import type { NightReadingState } from "@/lib/manga/use-night-reading";
 
@@ -37,7 +41,11 @@ const MODES: Array<{ v: ReaderPrefs["mode"]; label: string; icon?: string; glyph
     v: "long-h",
     label: "Horizontal",
     glyph: (
-      <img src={`${ICON}/layout-long.png`} alt="" className="h-12 w-12 rotate-90 object-contain" />
+      <img
+        src={`${ICON}/layout-long.png`}
+        alt=""
+        className={`h-12 w-12 rotate-90 object-contain ${ON_LIGHT}`}
+      />
     ),
   },
   { v: "paged", label: "Single", icon: "layout-single" },
@@ -52,12 +60,26 @@ const DIRECTIONS: Array<{ v: boolean; label: string; icon: string }> = [
 
 const BGS: Array<{ v: ReaderPrefs["bg"]; label: string; color: string }> = [
   { v: "dark", label: "Dark", color: "#0b0b0d" },
-  { v: "gray", label: "Dim", color: "#404040" },
+  { v: "gray", label: "Dim", color: "#262626" },
   { v: "light", label: "Light", color: "#f5f5f5" },
 ];
 
+/** What is picked for the title being read, apart from the reader's usual choices. */
+export type TitleChoices = {
+  /** Harbor chooses the layout of titles nothing was picked for. */
+  automatic: boolean;
+  modePicked: boolean;
+  directionPicked: boolean;
+  stripGap: boolean;
+  onChooseForMe: () => void;
+  onModeForAll: () => void;
+  onDirectionForAll: () => void;
+  onStripGap: () => void;
+};
+
 export function ReaderSettings({
   prefs,
+  title,
   onChange,
   onClose,
   backgroundControls,
@@ -65,6 +87,7 @@ export function ReaderSettings({
   night,
 }: {
   prefs: ReaderPrefs;
+  title?: TitleChoices;
   onChange: (patch: Partial<ReaderPrefs>) => void;
   onClose: () => void;
   backgroundControls?: ReactNode;
@@ -74,6 +97,7 @@ export function ReaderSettings({
   const t = useT();
   const { settings, update } = useSettings();
   const [cat, setCat] = useState<Cat>("mode");
+  const automatic = !!title && title.automatic && !title.modePicked;
   const [upscaleInstalled, setUpscaleInstalled] = useState(false);
   const [bestAvailable, setBestAvailable] = useState(false);
 
@@ -104,17 +128,46 @@ export function ReaderSettings({
       {cat === "mode" && (
         <div className="flex flex-col gap-4">
           <CardRow>
+            {title && (
+              <IconCard
+                glyph={<Sparkles size={30} strokeWidth={1.6} />}
+                label={t("Choose for me")}
+                selected={automatic}
+                onClick={title.onChooseForMe}
+              />
+            )}
             {MODES.map((m) => (
               <IconCard
                 key={m.v}
                 icon={m.icon}
                 glyph={m.glyph}
                 label={t(m.label)}
-                selected={prefs.mode === m.v}
+                selected={!automatic && prefs.mode === m.v}
                 onClick={() => onChange({ mode: m.v })}
               />
             ))}
           </CardRow>
+          {title && (
+            <TitleNote
+              note={
+                title.modePicked
+                  ? t("Remembered for this title.")
+                  : automatic
+                    ? t("Webtoons scroll and manga turns pages. Now: {layout}.", {
+                        layout: t(MODES.find((m) => m.v === prefs.mode)?.label ?? ""),
+                      })
+                    : t("Your usual layout.")
+              }
+              onForAll={title.modePicked ? title.onModeForAll : undefined}
+            />
+          )}
+          {title && prefs.mode === "long" && (
+            <ToggleRow
+              label={t("Gap between pages")}
+              on={title.stripGap}
+              onToggle={title.onStripGap}
+            />
+          )}
           {(prefs.mode === "double" || prefs.mode === "book") && (
             <>
               {prefs.mode === "double" && (
@@ -147,6 +200,12 @@ export function ReaderSettings({
               />
             ))}
           </CardRow>
+          {title && (
+            <TitleNote
+              note={title.directionPicked ? t("Remembered for this title.") : undefined}
+              onForAll={title.directionPicked ? title.onDirectionForAll : undefined}
+            />
+          )}
           <ToggleRow
             label={t("Auto next chapter")}
             on={prefs.autoNextChapter}
@@ -399,6 +458,25 @@ export function ReaderSettings({
   );
 }
 
+function TitleNote({ note, onForAll }: { note?: string; onForAll?: () => void }) {
+  const t = useT();
+  if (!note) return null;
+  return (
+    <div className="flex min-h-7 items-center justify-between gap-4">
+      <p className="text-[12px] leading-snug text-ink-muted">{note}</p>
+      {onForAll && (
+        <button
+          type="button"
+          onClick={onForAll}
+          className="shrink-0 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold text-accent transition duration-150 hover:bg-accent/10 active:scale-95"
+        >
+          {t("Use for every title")}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function CardRow({ children }: { children: ReactNode }) {
   return <div className="flex items-stretch gap-3">{children}</div>;
 }
@@ -429,7 +507,13 @@ function IconCard({
         {selected && <Check size={12} strokeWidth={3} className="text-canvas" />}
       </span>
       <span className="grid h-14 w-14 place-items-center text-ink">
-        {glyph ?? <img src={`${ICON}/${icon}.png`} alt="" className="h-12 w-12 object-contain" />}
+        {glyph ?? (
+          <img
+            src={`${ICON}/${icon}.png`}
+            alt=""
+            className={`h-12 w-12 object-contain ${ON_LIGHT}`}
+          />
+        )}
       </span>
       <span className="text-[12px] font-medium text-ink">{label}</span>
     </button>

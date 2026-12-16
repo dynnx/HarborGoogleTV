@@ -169,6 +169,7 @@ export function buildPickerConfigHash(parts: {
   debridSlugs: string[];
   scraperKeys: string[];
   filterMode: string;
+  limits?: string;
   animePreferImdbStreams?: boolean;
   preferredAnimeImdbId?: string;
   preferredAddonId?: string | null;
@@ -176,6 +177,7 @@ export function buildPickerConfigHash(parts: {
   const tokens = [
     TRUST_LOGIC_VERSION,
     `filter:${parts.filterMode}`,
+    ...(parts.limits ? [`limits:${parts.limits}`] : []),
     `preferred-addon:${parts.preferredAddonId ?? ""}`,
     ...(parts.animePreferImdbStreams != null
       ? [`anime-imdb:${parts.animePreferImdbStreams}:${parts.preferredAnimeImdbId ?? ""}`]

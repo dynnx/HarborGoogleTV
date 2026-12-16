@@ -6,7 +6,11 @@ import {
 } from "./esports-feeds";
 
 /** A compact cross-game selection; only fresh provider states can occupy live slots. */
-export function esportsRailMatches(feeds: EsportsFeed[], now = Date.now()): EsportsMatch[] {
+export function esportsRailMatches(
+  feeds: EsportsFeed[],
+  now = Date.now(),
+  followed: (match: EsportsMatch) => boolean = () => false,
+): EsportsMatch[] {
   const matches = currentEsportsMatches(
     feeds.flatMap((feed) =>
       feed.matches.filter(
@@ -25,10 +29,18 @@ export function esportsRailMatches(feeds: EsportsFeed[], now = Date.now()): Espo
     return count < 3;
   });
   const selected = [...live, ...first, ...upcoming.filter((match) => !first.includes(match))];
-  return (selected.length ? selected : matches.filter((match) => match.state === "recent")).slice(
-    0,
-    12,
-  );
+  return followedFirst(
+    selected.length ? selected : matches.filter((match) => match.state === "recent"),
+    followed,
+  ).slice(0, 12);
+}
+
+/** Matches of followed teams lead; everything else keeps its order. */
+export function followedFirst(
+  matches: EsportsMatch[],
+  followed: (match: EsportsMatch) => boolean,
+): EsportsMatch[] {
+  return [...matches.filter(followed), ...matches.filter((match) => !followed(match))];
 }
 
 const LEAGUE_GAMES: Record<string, EsportsGameId> = {
@@ -51,12 +63,20 @@ export function esportsRailGames(leagueKeys?: readonly string[]): EsportsGameId[
 export function selectedEsportsFeeds(
   feeds: EsportsFeed[],
   leagueKeys?: readonly string[],
+  followed: (match: EsportsMatch) => boolean = () => false,
 ): EsportsFeed[] {
   if (leagueKeys === undefined) return feeds;
   const games = esportsRailGames(leagueKeys)!;
   return feeds
     .filter((feed) => games.includes(feed.game))
-    .map((feed) => ({ ...feed, matches: lolSelection(feed.matches, leagueKeys) }));
+    .map((feed) => {
+      const chosen = new Set(lolSelection(feed.matches, leagueKeys));
+      // A followed team stays, whichever split it plays in.
+      return {
+        ...feed,
+        matches: feed.matches.filter((match) => chosen.has(match) || followed(match)),
+      };
+    });
 }
 
 const lolLeague = (match: EsportsMatch) => match.event.name.split("·")[0].trim().toUpperCase();

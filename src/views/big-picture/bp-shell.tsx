@@ -28,6 +28,7 @@ import { ensureBigPictureTokens } from "./bp-tokens";
 import { bpOverscan } from "./bp-safe-area";
 import { useBpFocusRoot } from "./use-bp-focus";
 import { BpAmbient } from "./bp-ambient";
+import { BpLocked } from "./bp-locked";
 import { BpExitConfirm } from "./bp-exit-confirm";
 import { BpPhoneTyping } from "./bp-phone-typing";
 import { BpTopBar, bpTabKinds, useBpTabGate } from "./bp-top-bar";
@@ -549,11 +550,15 @@ export function BigPictureShell() {
                   onSelect={openDetail}
                 />
               )}
-              {route.kind === "manga" && <BpManga />}
-              {route.kind === "manga-search" && <BpMangaSearch />}
-              {route.kind === "manga-sources" && <BpMangaSources />}
-              {route.kind === "manga-title" && (
-                <BpMangaTitle listing={route.listing} resume={route.resume} />
+              {route.kind.startsWith("manga") && (
+                <BpLocked tab="manga">
+                  {route.kind === "manga" && <BpManga />}
+                  {route.kind === "manga-search" && <BpMangaSearch />}
+                  {route.kind === "manga-sources" && <BpMangaSources />}
+                  {route.kind === "manga-title" && (
+                    <BpMangaTitle listing={route.listing} resume={route.resume} />
+                  )}
+                </BpLocked>
               )}
               {route.kind === "more" && <BpMore />}
               {route.kind === "more-kids" && <BpKids onSelect={openDetail} />}
@@ -561,7 +566,11 @@ export function BigPictureShell() {
               {route.kind === "more-together" && <BpTogether />}
               {route.kind === "more-addons" && <BpAddonManager />}
               {route.kind === "more-phone" && <BpPhone />}
-              {route.kind === "settings" && <BpSettings />}
+              {route.kind === "settings" && (
+                <BpLocked tab="settings">
+                  <BpSettings />
+                </BpLocked>
+              )}
             </Suspense>
           </main>
           {sources && (

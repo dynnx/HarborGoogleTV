@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 import {
   IPTV_CREDENTIALS_KEY,
@@ -18,6 +18,7 @@ import {
   serializeCredentials,
   splitCredentials,
 } from "./playlist-credentials";
+import { enabledPlaylists, playlistIdOf } from "./playlist-sources";
 
 export type StoredPlaylist = {
   id: string;
@@ -28,6 +29,10 @@ export type StoredPlaylist = {
   xtream?: { server: string; username: string; password: string };
   /** Set once an M3U fetch has looked for a guide URL in the playlist header. */
   epgHeaderChecked?: boolean;
+  /** Off when false: kept in the list, but left out of Live TV. Missing means on. */
+  enabled?: boolean;
+  /** Sent to this provider in place of Harbor's own. */
+  userAgent?: string;
 };
 
 const STORAGE_KEY = "harbor.iptv.playlists.v1";
@@ -262,6 +267,29 @@ export function writePlaylists(playlists: StoredPlaylist[]): boolean {
   return persisted;
 }
 
+/** Switches one playlist on or off. Its channels, favorites and settings are kept. */
+export function setPlaylistEnabled(id: string, on: boolean): boolean {
+  const lists = readPlaylists();
+  if (!lists.some((entry) => entry.id === id)) return false;
+  return writePlaylists(
+    lists.map((entry) => {
+      if (entry.id !== id) return entry;
+      const { enabled: _was, ...rest } = entry;
+      return on ? rest : { ...rest, enabled: false };
+    }),
+  );
+}
+
+export function readEnabledPlaylists(): StoredPlaylist[] {
+  return enabledPlaylists(readPlaylists());
+}
+
+/** The User-Agent set for the playlist a channel belongs to. */
+export function userAgentForChannel(channelId: string): string | undefined {
+  const id = playlistIdOf(channelId);
+  return cache.find((entry) => entry.id === id)?.userAgent || undefined;
+}
+
 export function subscribePlaylists(cb: () => void): () => void {
   subs.add(cb);
   return () => subs.delete(cb);
@@ -277,4 +305,10 @@ export function usePlaylists(): StoredPlaylist[] {
     () => cache,
     () => cache,
   );
+}
+
+/** Only the playlists that are switched on. */
+export function useEnabledPlaylists(): StoredPlaylist[] {
+  const playlists = usePlaylists();
+  return useMemo(() => enabledPlaylists(playlists), [playlists]);
 }

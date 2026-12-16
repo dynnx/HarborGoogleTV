@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Subling's shadowing records you repeating a line, so you can compare. Nothing leaves this Mac.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Harbor finds your TVs, media servers and the Harbor app on your phone on your home network.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_googlecast._tcp</string>
+		<string>_harbor-link._tcp</string>
+	</array>
+</dict>
+</plist>

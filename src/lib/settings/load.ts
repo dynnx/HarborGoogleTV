@@ -44,7 +44,7 @@ const RETIRED_GEMINI = new Set([
   "gemini-pro",
   "gemini-3-pro-preview",
 ]);
-import { DEFAULT, HARBOR_CURSOR_SCALE, STORAGE_KEY } from "./defaults";
+import { DEFAULT, HARBOR_CURSOR_SCALE, NEW_INSTALL, STORAGE_KEY } from "./defaults";
 import type { Settings } from "./types";
 import { adoptLegacyPlaylists, readPlaylists } from "@/lib/iptv/playlists-store";
 import { sanitizeDisplaySelection } from "@/lib/monitors";
@@ -189,6 +189,7 @@ export function parseStoredSettings(raw: string | null): {
     return {
       settings: {
         ...DEFAULT,
+        ...NEW_INSTALL,
         seekBackStepSec: sanitizeSeekStep(legacySeekStep("back"), DEFAULT.seekBackStepSec),
         seekForwardStepSec: sanitizeSeekStep(legacySeekStep("forward"), DEFAULT.seekForwardStepSec),
       },
@@ -308,6 +309,12 @@ export function parseStoredSettings(raw: string | null): {
       }
       parsed._tennisWtaV1 = true;
     }
+    parsed.sportsHiddenRows = Array.isArray(parsed.sportsHiddenRows)
+      ? parsed.sportsHiddenRows.filter((row) => typeof row === "string")
+      : [];
+    parsed.sportsOnlyMyTeams = parsed.sportsOnlyMyTeams === true;
+    parsed.sportsHideScores = parsed.sportsHideScores === true;
+    parsed.sportsTeamReminders = parsed.sportsTeamReminders === true;
     if (
       typeof parsed.songIdAiModel === "string" &&
       RETIRED_GEMINI.has(parsed.songIdAiModel.trim())
@@ -496,6 +503,10 @@ export function parseStoredSettings(raw: string | null): {
       christmasBanner: ["disabled", "small", "below-hero"].includes(parsed.christmasBanner ?? "")
         ? parsed.christmasBanner
         : undefined,
+      festiveSnow: parsed.festiveSnow !== false,
+      festiveSleigh: parsed.festiveSleigh !== false,
+      festiveCountdown: parsed.festiveCountdown !== false,
+      festivePalette: parsed.festivePalette === true,
       togetherRelayUrl: migratePublicRelayUrl(
         typeof parsed.togetherRelayUrl === "string"
           ? parsed.togetherRelayUrl
@@ -606,6 +617,7 @@ export function parseStoredSettings(raw: string | null): {
           ? parsed.localSubtitleToastPosition
           : DEFAULT.localSubtitleToastPosition,
       castAlwaysTranscode: parsed.castAlwaysTranscode ?? DEFAULT.castAlwaysTranscode,
+      mangaChapterAlerts: parsed.mangaChapterAlerts !== false,
       mangaUpscaleQuality: parsed.mangaUpscaleQuality === "best" ? "best" : "fast",
       mangaAdaptiveEnhancement: parsed.mangaAdaptiveEnhancement === true,
       mangaUpscaleAutoDownload: parsed.mangaUpscaleAutoDownload !== false,

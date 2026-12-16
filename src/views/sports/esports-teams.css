@@ -246,3 +246,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.ea-dialog-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}

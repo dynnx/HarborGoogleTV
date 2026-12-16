@@ -12,7 +12,7 @@ import {
 import { getCachedPlaylist } from "./iptv/store";
 import { fetchAndParseXmltv, indexProgramsByChannel } from "./iptv/xmltv";
 import { computeTvgIdCounts, epgProgramsForChannel } from "./iptv/epg-resolver";
-import { readPlaylists } from "./iptv/playlists-store";
+import { readEnabledPlaylists } from "./iptv/playlists-store";
 import type { Settings, WebhookTrigger } from "./settings";
 import { getSession as getTraktSession } from "./trakt/session";
 
@@ -169,7 +169,7 @@ async function fetchLiveTvEvents(
   favoritesOnly: boolean,
   channelIds: string[] | null,
 ): Promise<CalendarItem[]> {
-  const playlists = readPlaylists().filter((p) => (p.kind ?? "m3u") !== "epg");
+  const playlists = readEnabledPlaylists().filter((p) => (p.kind ?? "m3u") !== "epg");
   if (playlists.length === 0) return [];
   const now = Date.now();
   const cutoff = now + leadMinutes * 60_000;
@@ -182,7 +182,7 @@ async function fetchLiveTvEvents(
     if (!pl.epgUrl) continue;
     let parsed;
     try {
-      parsed = await fetchAndParseXmltv(pl.epgUrl);
+      parsed = await fetchAndParseXmltv(pl.epgUrl, undefined, pl.userAgent);
     } catch {
       continue;
     }

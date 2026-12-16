@@ -4,7 +4,7 @@ import { useSearch } from "@/lib/search-context";
 import { getSearchDisplayState } from "@/lib/search-display-state";
 import { useSettings } from "@/lib/settings";
 import { useInstallFeatures, useInstallFeaturesReady } from "@/lib/features/install";
-import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { useEnabledPlaylists } from "@/lib/iptv/playlists-store";
 import { useParental } from "@/lib/parental";
 import { useUiLanguage } from "@/lib/i18n";
 import { matchPersonForQuery } from "@/lib/search-top-match";
@@ -350,8 +350,9 @@ export function useBpSearch(filter: BpSearchFilter): BpSearchState {
   const { settings } = useSettings();
   const installFeatures = useInstallFeatures();
   const mangaInstalled = useInstallFeaturesReady() && installFeatures.manga;
-  const playlists = usePlaylists();
-  const { hiddenTabs } = useParental();
+  const playlists = useEnabledPlaylists();
+  const { locked, hiddenTabs } = useParental();
+  const mangaLocked = locked && hiddenTabs.manga;
 
   // Mirrors search-context's own gating exactly. Read it from there if these ever
   // need to change: a slot that pulses for a source nobody asked for is worse than
@@ -359,7 +360,7 @@ export function useBpSearch(filter: BpSearchFilter): BpSearchState {
   const gates = useMemo<BpSourceGates>(
     () => ({
       anime: !hiddenTabs.anime && !settings.hideContent.anime,
-      manga: settings.mangaEnabled && mangaInstalled,
+      manga: settings.mangaEnabled && mangaInstalled && !mangaLocked,
       liveTv: !hiddenTabs.liveTv && playlists.some((p) => (p.kind ?? "m3u") !== "epg"),
     }),
     // The dedicated playlist store publishes only when IPTV sources change, so
@@ -370,6 +371,7 @@ export function useBpSearch(filter: BpSearchFilter): BpSearchState {
       settings.hideContent.anime,
       settings.mangaEnabled,
       mangaInstalled,
+      mangaLocked,
       playlists,
     ],
   );

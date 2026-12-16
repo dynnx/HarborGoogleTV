@@ -37,6 +37,8 @@ test("reading history survives 501 chapters and progress survives 25 manga witho
       "./profiles": {},
       "./storage-recovery": { persistCritical: (k, v) => values.set(k, v) },
       "./durable-store": { syncDurableStore() {} },
+      "./manga/reading-stats": { noteChapterFinished() {} },
+      "./manga/chapter-identity": load("src/lib/manga/chapter-identity.ts", {}),
       "./manga/sources/suwayomi/progress-bridge": { queueSuwayomiProgress() {} },
     });
     for (let i = 1; i <= 501; i++) p.recordMangaChapterRead("fixture", "series", "chapter-" + i);
@@ -156,6 +158,7 @@ test("offline validation rejects corrupt bytes and a valid but modified page", a
       "@/lib/manga/api": {},
       "@/lib/manga/sources/suwayomi/auth-registry": {},
       "./manga/plugins/adapter": {},
+      "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/upscale/download-policy": {
         getDownloadUpscalePolicy: () => ({ enabled: false, quality: "fast", autoDownload: true }),
       },
@@ -230,6 +233,7 @@ test("repair keeps healthy matching pages and refetches both corrupt and revised
       },
       "@/lib/manga/sources/suwayomi/auth-registry": {},
       "./manga/plugins/adapter": { pageHeadersFor: () => ({}) },
+      "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/upscale/download-policy": {
         getDownloadUpscalePolicy: () => ({ enabled: false, quality: "fast", autoDownload: true }),
       },
@@ -348,6 +352,7 @@ test("completed chapter queues optional offline pre-upscale without delaying or 
       "@/lib/manga/api": { chapterPages: async () => ["https://fixture.invalid/page.png"] },
       "@/lib/manga/sources/suwayomi/auth-registry": {},
       "./manga/plugins/adapter": { pageHeadersFor: () => ({}) },
+      "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/download-integrity": d,
       "./manga/upscale/download-policy": { getDownloadUpscalePolicy: () => policy },
       "./manga/upscale/queue": {

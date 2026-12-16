@@ -9,6 +9,7 @@ import {
 export function hasSportsSource(sources: readonly StoredPlaylist[]) {
   return sources.some(
     (source) =>
+      source.enabled !== false &&
       source.kind !== "epg" &&
       Boolean(
         source.url.trim() ||

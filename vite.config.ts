@@ -162,6 +162,7 @@ export default defineConfig(({ mode }) => {
           "prosettings.net",
           "www.speedrun.com",
           "graphql.anilist.co",
+          "api.mangadex.org",
           "graphql.imdb.com",
           "api.graphql.imdb.com",
           "openlibrary.org",
@@ -169,6 +170,8 @@ export default defineConfig(({ mode }) => {
           "www.googleapis.com",
           "www.wikidata.org",
           "api.deepseek.com",
+          "lolesports.com",
+          "valorantesports.com",
         ].map((host) => [
           `/api-proxy/${host}`,
           {

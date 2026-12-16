@@ -36,6 +36,7 @@ export function usePlayerHotkeys(params: {
   fullscreen: boolean;
   cycleSubtitles: (direction: 1 | -1) => TrackInfo | null | undefined;
   cycleAudio: (direction: 1 | -1) => void;
+  toggleSubling: () => void;
   onSubSize: (direction: 1 | -1) => void;
   onDownload?: () => void;
   onCast?: () => void;
@@ -82,6 +83,7 @@ export function usePlayerHotkeys(params: {
     fullscreen,
     cycleSubtitles,
     cycleAudio,
+    toggleSubling,
     onSubSize,
     onDownload,
     onCast,
@@ -145,6 +147,7 @@ export function usePlayerHotkeys(params: {
     fullscreen,
     cycleSubtitles,
     cycleAudio,
+    toggleSubling,
     onSubSize,
     onDownload,
     onCast,

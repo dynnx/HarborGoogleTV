@@ -1,3 +1,5 @@
+import type { MatchExtras } from "./match-extras";
+
 export type SportsSide = {
   id: string;
   name: string;
@@ -54,6 +56,8 @@ export type SportsGame = {
   artwork?: string;
   poster?: string;
   broadcasts?: string[];
+  /** Set on the copy made by hide-scores, where the result is left out. */
+  scoreCovered?: true;
 };
 
 export type MatchPlayer = {
@@ -144,6 +148,7 @@ export type SportsMatchDetail = SportsGame & {
   events: MatchEvent[];
   homeProfile?: MMAFighterProfile;
   awayProfile?: MMAFighterProfile;
+  extras?: MatchExtras;
 };
 
 export type FootballSituation = {

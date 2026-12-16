@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import { Check, Eye } from "lucide-react";
 import { EpisodeReleaseCountdown } from "@/components/episode-release-countdown";
 import { Play } from "@/components/icons/play-filled";
@@ -104,7 +105,7 @@ export function EpisodeRow({
             meta,
             episode: playEpisode,
             opts: {
-              autoPlay: settings.instantPlay || settings.seasonSourceLock,
+              autoPlay: autoPlaysEpisode(settings, meta, playEpisode.season),
               resume: !progress.watched && progress.ratio > 0.01,
             },
             imdbId: seriesImdbId,

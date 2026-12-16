@@ -7,6 +7,7 @@ import { buildEpisodePipelineInput } from "@/lib/streams/episode-pipeline-input"
 import { runPipeline } from "@/lib/streams/pipeline";
 import { pluginCacheTokens } from "@/lib/streams/plugins";
 import { buildPickerConfigHash, getPickerCache, setPickerCache } from "@/lib/picker-cache";
+import { streamLimitsKey, streamLimitsOf } from "@/lib/streams/limits";
 import { useStreamIds } from "@/views/play-picker/use-stream-ids";
 import { useAddons } from "@/views/play-picker/use-addons";
 import { stampAddonOrder } from "@/views/play-picker/picker-utils";
@@ -36,6 +37,7 @@ export function useSwitcherRefresh(params: {
       : undefined;
   const strictMode = settings.streamFilterLevel === "strict";
   const filterDisabled = settings.streamFilterLevel === "off";
+  const limits = streamLimitsKey(streamLimitsOf(settings));
   const configHash = useMemo(
     () =>
       buildPickerConfigHash({
@@ -43,10 +45,11 @@ export function useSwitcherRefresh(params: {
         debridSlugs: debrids.map((d) => d.slug),
         scraperKeys: pluginCacheTokens(),
         filterMode: filterDisabled ? "off" : strictMode ? "strict" : "balanced",
+        limits,
         animePreferImdbStreams: animePreference,
         preferredAnimeImdbId,
       }),
-    [addons, debrids, filterDisabled, strictMode, animePreference, preferredAnimeImdbId],
+    [addons, debrids, filterDisabled, strictMode, limits, animePreference, preferredAnimeImdbId],
   );
 
   useEffect(() => {

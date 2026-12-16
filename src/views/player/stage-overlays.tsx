@@ -26,6 +26,7 @@ import {
 } from "@/components/player/content-advisory-toast";
 import { useT } from "@/lib/i18n";
 import { useCaptionsPopoutOpen } from "@/lib/player/captions-popout-state";
+import { useSublingLineShown } from "@/lib/subling/state";
 import { ContentAdvisoryPrompt } from "@/components/player/content-advisory-prompt";
 
 export const StageOverlays = memo(function StageOverlays({
@@ -94,6 +95,7 @@ export const StageOverlays = memo(function StageOverlays({
 }) {
   const t = useT();
   const captionsPopout = useCaptionsPopoutOpen();
+  const sublingLine = useSublingLineShown();
   const showVolumeIndicator = volumeIndicator.visible;
   const showActionIndicator = actionIndicator.visible && !holdSpeedActive;
   const showSpeedIndicator = speedIndicator.visible && !holdSpeedActive;
@@ -107,6 +109,7 @@ export const StageOverlays = memo(function StageOverlays({
     <>
       {(!pipMode || subShowInPip) &&
         !captionsPopout &&
+        !sublingLine &&
         (!subAssNative || snap.secondarySubText) && (
           <SubtitleOverlay
             text={primarySubtitleVisible ? snap.subText : ""}

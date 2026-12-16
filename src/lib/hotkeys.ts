@@ -35,6 +35,7 @@ export type HotkeyId =
   | "playerStart"
   | "playerEnd"
   | "playerStats"
+  | "playerSubling"
   | "playerAnime4kToggle"
   | "playerAnime4kOn"
   | "playerAnime4kOff"
@@ -235,6 +236,14 @@ export const HOTKEYS: HotkeyDef[] = [
     label: "Toggle stats overlay",
     description: "Show or hide the playback stats overlay.",
     defaultBinding: "i",
+  },
+  {
+    id: "playerSubling",
+    scope: "Player",
+    group: "Playback",
+    label: "Subling on / off",
+    description: "Show or hide Subling over the video: translations, word look-ups and cards.",
+    defaultBinding: "shift+u",
   },
   {
     id: "playerSkipSegment",

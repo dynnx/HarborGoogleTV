@@ -529,6 +529,7 @@ test("existing chapter downloader keeps provider headers, rejects unsupported pa
     },
     "./manga/download-integrity": downloadIntegrity,
     "@/lib/manga/sources/suwayomi/auth-registry": { isSuwayomiServerUrl: () => false },
+    "./manga/sources/mangadex": { reportMangaDexPage() {} },
     "./manga/plugins/adapter": {
       pageHeadersFor: () => ({ Referer: "https://provider.invalid/reader" }),
     },
@@ -615,6 +616,12 @@ test("chapter contexts download only the selected chapter and preserve server/lo
   const bookmarks: any[] = [];
   const readChapters = new Set<string>();
   const hook = load("src/lib/use-manga-chapter-context.tsx", {
+    "./manga/read-through": {
+      readThroughPlan: () => undefined,
+      markMangaReadThrough: () => false,
+      markMangaChapterRead: (_profile: string, _manga: unknown, _all: unknown, c: any) =>
+        !!readChapters.add(c.id),
+    },
     "./manga/upscale/queue": {
       enqueueChapterUpscale: (...args: unknown[]) => {
         upscales.push(args);
@@ -640,7 +647,7 @@ test("chapter contexts download only the selected chapter and preserve server/lo
       removeMangaBookmark: () => bookmarks.splice(0),
     },
     "./manga-progress": {
-      listReadMangaChapters: () => [...readChapters],
+      readMangaChapterSet: () => new Set(readChapters),
       recordMangaChapterRead: (_pid: string, _mangaId: string, chapterId: string) =>
         readChapters.add(chapterId),
       removeMangaChapterRead: (_pid: string, _mangaId: string, chapterId: string) =>

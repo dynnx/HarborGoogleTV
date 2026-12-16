@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { goBigPictureTab } from "@/lib/big-picture";
-import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { useEnabledPlaylists } from "@/lib/iptv/playlists-store";
 import type { SportsGame } from "@/lib/sports/espn-types";
 import { matchChannelsForGameAsync, type ChannelMatch } from "@/lib/sports/iptv-match";
 import type { EsportsStream } from "@/lib/sports/esports-streams";
@@ -53,7 +53,7 @@ export function useBpSportsWatch(
   addons?: BpSportsWatchAddons,
 ): BpSportsWatchState {
   const t = useBpT();
-  const sources = usePlaylists();
+  const sources = useEnabledPlaylists();
   const index = useSportsChannelIndex();
   const attachments = useAttachments();
   const playChannel = useBpSportsPlayChannel();

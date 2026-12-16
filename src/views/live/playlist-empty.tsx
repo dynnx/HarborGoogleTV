@@ -2,13 +2,21 @@ import { MediaStartPage } from "@/components/media-start-page";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CalendarRange, Globe2, Tv } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { LiveSuggestions } from "./live-suggestions";
 import {
   EMPTY_FORM,
   type PlaylistFormValue,
   type PlaylistKind,
 } from "./source-picker/playlist-form";
 
-export function PlaylistEmpty({ onSave }: { onSave: (entry: PlaylistFormValue) => void }) {
+export function PlaylistEmpty({
+  onSave,
+  offerFree = false,
+}: {
+  onSave: (entry: PlaylistFormValue) => void;
+  /** Also offer the free channel lists. */
+  offerFree?: boolean;
+}) {
   const [stage, setStage] = useState<"intro" | "form">("intro");
   const actionRef = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
@@ -19,7 +27,16 @@ export function PlaylistEmpty({ onSave }: { onSave: (entry: PlaylistFormValue) =
     }
   }, [stage]);
   return stage === "intro" ? (
-    <MediaStartPage kind="live" actionRef={actionRef} onSetup={() => setStage("form")} />
+    <>
+      <MediaStartPage kind="live" actionRef={actionRef} onSetup={() => setStage("form")} />
+      {offerFree && (
+        <div className="w-full px-[clamp(24px,5vw,64px)] pb-16 pt-4">
+          <div className="mx-auto max-w-[720px]">
+            <LiveSuggestions onAdd={onSave} />
+          </div>
+        </div>
+      )}
+    </>
   ) : (
     <Form
       onBack={() => {
@@ -53,8 +70,8 @@ const KIND_META: KindMeta[] = [
   },
   {
     id: "epg",
-    label: "EPG / XMLTV only",
-    blurb: "Standalone guide source to attach to existing playlists.",
+    label: "Guide only",
+    blurb: "An XMLTV address. Its listings are added to the playlists you have.",
     icon: <CalendarRange size={16} strokeWidth={1.9} />,
   },
 ];
@@ -74,6 +91,7 @@ function Form({
   const [server, setServer] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [userAgent, setUserAgent] = useState("");
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -113,6 +131,7 @@ function Form({
         username: username.trim(),
         password: password.trim(),
       },
+      userAgent: userAgent.trim(),
     };
     onSave(value);
   };
@@ -278,6 +297,22 @@ function Form({
               />
             </Field>
           )}
+
+          <Field label={t("User-Agent")} hint={t("Optional")}>
+            <input
+              type="text"
+              value={userAgent}
+              onChange={(e) => setUserAgent(e.target.value)}
+              placeholder={t("Harbor's own")}
+              autoComplete="off"
+              spellCheck={false}
+              onKeyDown={(e) => e.key === "Enter" && submit()}
+              className="h-12 w-full rounded-xl border border-edge-soft/70 bg-canvas/70 px-4 font-mono text-[13px] text-ink placeholder:text-ink-subtle/70 transition-colors focus:border-edge focus:outline-none"
+            />
+            <span className="text-[12.5px] leading-relaxed text-ink-subtle">
+              {t("The name Harbor gives your provider. Only fill this in if they asked for one.")}
+            </span>
+          </Field>
 
           <div className="flex items-center justify-end gap-3 pt-2">
             <button

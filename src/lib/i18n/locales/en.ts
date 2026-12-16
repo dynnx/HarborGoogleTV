@@ -169,6 +169,7 @@ const en: Record<string, string> = {
   "nav.anime": "Anime",
   "nav.manga": "Manga",
   "nav.ebook": "eBook",
+  "nav.subling": "Subling",
   "nav.live": "Live TV",
   "nav.sports": "Sports",
   "nav.playlists": "Playlists",

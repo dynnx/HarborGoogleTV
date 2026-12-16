@@ -76,7 +76,7 @@ fn app_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
 }
 
-fn sanitize_host(raw: &str) -> String {
+pub(crate) fn sanitize_host(raw: &str) -> String {
     let mut out: String = raw
         .chars()
         .map(|c| {

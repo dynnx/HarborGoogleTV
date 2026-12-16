@@ -239,5 +239,5 @@ export function useDownloadActions() {
     });
   };
 
-  return { actions, batchActions };
+  return { actions, batchActions, play };
 }

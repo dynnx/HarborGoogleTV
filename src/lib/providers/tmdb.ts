@@ -30,6 +30,7 @@ export {
   tmdbMovieRow,
   tmdbSeriesRow,
   tmdbTrending,
+  tmdbTrendingMix,
   tmdbDiscover,
   tmdbSearchMovie,
   tmdbSearchTitle,

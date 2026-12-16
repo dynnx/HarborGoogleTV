@@ -100,6 +100,8 @@ export type ListStore = {
   renameList: (id: string, name: string) => void;
   updateListDescription: (id: string, description: string) => void;
   deleteList: (id: string) => void;
+  /** Writes a list as another device has it; null takes it off. */
+  putList: (id: string, next: { name: string; items: ListItem[] } | null) => void;
   addToList: (listId: string, item: ListItemInput, profile?: MembershipProfile) => MembershipResult;
   removeFromList: (listId: string, itemId: string) => void;
   updateListItem: (
@@ -372,6 +374,17 @@ export function createListStore(storageKey: string): ListStore {
     write(next);
   }
 
+  function putList(id: string, next: { name: string; items: ListItem[] } | null): void {
+    if (!next) return deleteList(id);
+    const lists = read();
+    const at = lists.findIndex((list) => list.id === id);
+    const now = Date.now();
+    if (at >= 0) lists[at] = { ...lists[at], ...next, updatedAt: now };
+    else if (lists.length < MAX_LISTS) lists.push({ id, createdAt: now, updatedAt: now, ...next });
+    else return;
+    write(lists);
+  }
+
   function readPersistedListSnapshot(profile: MembershipProfile) {
     if (memoryFallback) return { status: "error", reason: "unsaved-changes" } as const;
     return readMembershipSnapshot(storageKey, profile);
@@ -562,6 +575,7 @@ export function createListStore(storageKey: string): ListStore {
     renameList,
     updateListDescription,
     deleteList,
+    putList,
     addToList,
     removeFromList,
     updateListItem,
@@ -594,6 +608,7 @@ export const {
   renameList,
   updateListDescription,
   deleteList,
+  putList,
   addToList,
   removeFromList,
   toggleInList,

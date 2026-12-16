@@ -110,6 +110,7 @@ test("routed chapter requests retain the owning extension's verification deadlin
   const api = loadModule(
     "../src/lib/manga/api.ts",
     {
+      "./catalogue-title": { isCatalogueId: () => false },
       "./portable-title": { isPortableMangaId: () => false },
       "@/lib/storage-recovery": {},
       "./sources": {
@@ -122,6 +123,7 @@ test("routed chapter requests retain the owning extension's verification deadlin
       "./sources/suwayomi/source-order": { suwayomiSourceOrderRevision: () => 0 },
       "./library-events": {},
       "./lang-filter": {},
+      "./reading-prefs": { getMangaReadingPrefs: () => ({ dataSaver: false }) },
       "./model": {},
     },
     {

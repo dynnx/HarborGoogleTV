@@ -1,5 +1,165 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
+  // Live TV
+  "A guide has no channels of its own": "A guide has no channels of its own",
+  "No playlist is switched on": "No playlist is switched on",
+  "Add a playlist from the menu above and these listings fill it in.": "Add a playlist from the menu above and these listings fill it in.",
+  "Open the playlist menu above and switch one on.": "Open the playlist menu above and switch one on.",
+  "Guide only": "Guide only",
+  "User-Agent": "User-Agent",
+  "Harbor's own": "Harbor's own",
+  "The name Harbor gives your provider. Only fill this in if they asked for one.": "The name Harbor gives your provider. Only fill this in if they asked for one.",
+  "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.": "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.",
+  "User-Agent (optional)": "User-Agent (optional)",
+  "Listings only": "Listings only",
+  "An XMLTV address. Its listings are added to the playlists you have.": "An XMLTV address. Its listings are added to the playlists you have.",
+  // Manga
+  "Choose for me": "Choose for me",
+  "Choose for me: {layout}": "Choose for me: {layout}",
+  "Remembered for this title.": "Remembered for this title.",
+  "Your usual layout.": "Your usual layout.",
+  "Webtoons scroll and manga turns pages. Now: {layout}.":
+    "Webtoons scroll and manga turns pages. Now: {layout}.",
+  "Use for every title": "Use for every title",
+  "Unread only": "Unread only",
+  "Every chapter here is read.": "Every chapter here is read.",
+  "Chapter language": "Chapter language",
+  "What chapters are opened in. A title can be set to another one on its own page.":
+    "What chapters are opened in. A title can be set to another one on its own page.",
+  Layout: "Layout",
+  "Choose for me scrolls webtoons and turns pages for manga. What you pick in the reader is remembered for that title.":
+    "Choose for me scrolls webtoons and turns pages for manga. What you pick in the reader is remembered for that title.",
+  "Data saver": "Data saver",
+  "Smaller pages from MangaDex. They load faster and look a little softer.":
+    "Smaller pages from MangaDex. They load faster and look a little softer.",
+  "Save ahead": "Save ahead",
+  "Downloads the next chapters of what you are reading each time you finish one.":
+    "Downloads the next chapters of what you are reading each time you finish one.",
+  "Delete once read": "Delete once read",
+  "Removes a downloaded chapter after you finish it and close the reader.":
+    "Removes a downloaded chapter after you finish it and close the reader.",
+  "Next chapter": "Next chapter",
+  "Next {n} chapters": "Next {n} chapters",
+  "Mark chapters": "Mark chapters",
+  "Pick a chapter to mark it read or unread.": "Pick a chapter to mark it read or unread.",
+  "Mark this and earlier as read": "Mark this and earlier as read",
+  "Read from the first page": "Read from the first page",
+  "Background: black": "Background: black",
+  "Background: dark": "Background: dark",
+  "Background: gray": "Background: gray",
+  "Background: light": "Background: light",
+  Reading: "Reading",
+  "Long strip": "Long strip",
+  Horizontal: "Horizontal",
+  Single: "Single",
+  Double: "Double",
+  Book: "Book",
+  "Newest first": "Newest first",
+  "Oldest first": "Oldest first",
+  // Harbor Plus
+  "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step.":
+    "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step.",
+  "Let iPhones find this computer": "Let iPhones find this computer",
+  "Only on your own Wi-Fi, and only after typing the code this computer shows once.":
+    "Only on your own Wi-Fi, and only after typing the code this computer shows once.",
+  "This computer couldn't be announced on your Wi-Fi. Turn this off and on to try again.":
+    "This computer couldn't be announced on your Wi-Fi. Turn this off and on to try again.",
+  Reader: "Reader",
+  Words: "Words",
+  Subling: "Subling",
+  "Turn Subling off": "Turn Subling off",
+  "Turn Subling on": "Turn Subling on",
+  "Learn from what you watch: translations, word look-ups and flashcards.":
+    "Learn from what you watch: translations, word look-ups and flashcards.",
+  "Subling in the player": "Subling in the player",
+  "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.":
+    "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.",
+  "Subling's line keys come first": "Subling's line keys come first",
+  "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.":
+    "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
+  "Falling snow": "Falling snow",
+  "Drifts over Harbor until 6 January. Never over a video or a book.":
+    "Drifts over Harbor until 6 January. Never over a video or a book.",
+  "Santa's sleigh": "Santa's sleigh",
+  "Flies past now and then.": "Flies past now and then.",
+  "Days until Christmas": "Days until Christmas",
+  "A countdown on Home.": "A countdown on Home.",
+  "Christmas colors": "Christmas colors",
+  "Pine green, gold and cranberry. Your own theme comes back on 7 January.":
+    "Pine green, gold and cranberry. Your own theme comes back on 7 January.",
+  "{n} days until Christmas": "{n} days until Christmas",
+  "It's Christmas Eve": "It's Christmas Eve",
+  "Merry Christmas": "Merry Christmas",
+  "Happy holidays": "Happy holidays",
+  "Happy New Year": "Happy New Year",
+  "Lock tabs now": "Lock tabs now",
+  "Confirm your current PIN to change which tabs are locked.":
+    "Confirm your current PIN to change which tabs are locked.",
+  "{page} is locked. Enter this profile's PIN to open it.":
+    "{page} is locked. Enter this profile's PIN to open it.",
+  "Enter PIN": "Enter PIN",
+  "This page is locked": "This page is locked",
+  "Leave Big Picture and enter this profile's PIN to open it.":
+    "Leave Big Picture and enter this profile's PIN to open it.",
+  "Offline mode is on": "Offline mode is on",
+  "Go online": "Go online",
+  "Home and Manga show only what is saved on this device.":
+    "Home and Manga show only what is saved on this device.",
+  "Offline mode": "Offline mode",
+  "Home and Manga show only what is saved on this device, as they do without a connection. For Wi-Fi that leads nowhere, or to spare a data plan.":
+    "Home and Manga show only what is saved on this device, as they do without a connection. For Wi-Fi that leads nowhere, or to spare a data plan.",
+  "Movies and shows": "Movies and shows",
+  "Nothing is saved on this device yet. Downloads show up here.":
+    "Nothing is saved on this device yet. Downloads show up here.",
+  "Everything saved on this device is here.": "Everything saved on this device is here.",
+  "Nothing for this age right now.": "Nothing for this age right now.",
+  "Free channel lists": "Free channel lists",
+  "No provider? These are free to watch. Nothing is added until you say so.":
+    "No provider? These are free to watch. Nothing is added until you say so.",
+  "Chapter {n} · Up Next": "Chapter {n} · Up Next",
+  "From your AniList": "From your AniList",
+  "Your reading": "Your reading",
+  "Chapters read": "Chapters read",
+  "Days in a row": "Days in a row",
+  "Chapters finished on each of the last {n} days":
+    "Chapters finished on each of the last {n} days",
+  "{date}: 1 chapter": "{date}: 1 chapter",
+  "{date}: {n} chapters": "{date}: {n} chapters",
+  "New manga chapters": "New manga chapters",
+  "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.":
+    "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.",
+  "New chapters": "New chapters",
+  "Hide these new chapters": "Hide these new chapters",
+  "{n} new chapters": "{n} new chapters",
+  "Ch. {first} to {last}": "Ch. {first} to {last}",
+  "Mahou Shoujo": "Mahou Shoujo",
+  Manhwa: "Manhwa",
+  Manhua: "Manhua",
+  "Best rated": "Best rated",
+  "Most loved": "Most loved",
+  "Manga (Japan)": "Manga (Japan)",
+  "Manhwa (Korea)": "Manhwa (Korea)",
+  "Manhua (China)": "Manhua (China)",
+  "On hiatus": "On hiatus",
+  "Browse one source": "Browse one source",
+  "Every copy of each chapter": "Every copy of each chapter",
+  "Free and run by volunteers. Chapters come from the groups that translate them.":
+    "Free and run by volunteers. Chapters come from the groups that translate them.",
+  "The largest catalogue, in several languages.": "The largest catalogue, in several languages.",
+  "Quick, with new chapters in English.": "Quick, with new chapters in English.",
+  "That extension isn't available right now.": "That extension isn't available right now.",
+  "Couldn't reach that link. Check your connection.":
+    "Couldn't reach that link. Check your connection.",
+  "That isn't a web address.": "That isn't a web address.",
+  "This extension needs settings of its own, which Harbor can't enter yet.":
+    "This extension needs settings of its own, which Harbor can't enter yet.",
+  "There are no extensions at that link.": "There are no extensions at that link.",
+  "There are no manga extensions at that link.": "There are no manga extensions at that link.",
+  "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.":
+    "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.",
+  Extension: "Extension",
+  "Works with manga extensions made for Seanime. Harbor runs them apart from your files.":
+    "Works with manga extensions made for Seanime. Harbor runs them apart from your files.",
   "music.lyrics.providers": "Lyrics providers",
   "music.lyrics.primary": "Primary lyrics provider",
   "music.lyrics.primaryHelp": "Used first for synchronized and plain lyrics.",
@@ -4392,6 +4552,16 @@ const uiFallback: Record<string, string> = {
   "Harbor on iPhone": "Harbor on iPhone",
   "Paired iPhones": "Paired iPhones",
   "Paired {date}": "Paired {date}",
+  "Keep in sync": "Keep in sync",
+  "Use the same theme on all devices": "Use the same theme on all devices",
+  "Follows the theme you pick on your linked devices. Turn it on there too.":
+    "Follows the theme you pick on your linked devices. Turn it on there too.",
+  "Give it channel lists and keys": "Give it channel lists and keys",
+  "Only for an iPhone of your own. It can then use the logins saved here. They travel sealed.":
+    "Only for an iPhone of your own. It can then use the logins saved here. They travel sealed.",
+  "Last synced {when}": "Last synced {when}",
+  "Teams, channels, lists and reading choices stay the same on both.":
+    "Teams, channels, lists and reading choices stay the same on both.",
   "Forget {name}?": "Forget {name}?",
   "It can't control this TV until it is paired again.":
     "It can't control this TV until it is paired again.",
@@ -4405,6 +4575,138 @@ const uiFallback: Record<string, string> = {
     "Nothing for this age right now. Try another age below.",
   "This device can't play this video format. Try a 1080p source.":
     "This device can't play this video format. Try a 1080p source.",
+  "Starts in {n} minutes": "Starts in {n} minutes",
+  "Starting now": "Starting now",
+  "{name} is live": "{name} is live",
+  Races: "Races",
+  "This season": "This season",
+  "Dates from the ISU's 2026/27 event calendars.": "Dates from the ISU's 2026/27 event calendars.",
+  "Dates from the FIS and IBU 2026/27 calendars; races called off for weather are left out, and more can be.":
+    "Dates from the FIS and IBU 2026/27 calendars; races called off for weather are left out, and more can be.",
+  Men: "Men",
+  Women: "Women",
+  Pairs: "Pairs",
+  "Ice dance": "Ice dance",
+  Medals: "Medals",
+  "Medals could not be loaded.": "Medals could not be loaded.",
+  "No medals have been listed yet.": "No medals have been listed yet.",
+  "Results from Wikipedia (CC BY-SA)": "Results from Wikipedia (CC BY-SA)",
+  "Teams you follow": "Teams you follow",
+  "No world ranking is published for this game.": "No world ranking is published for this game.",
+  "Game {n}": "Game {n}",
+  "Watch replay": "Watch replay",
+  "No statistics were published for this game.": "No statistics were published for this game.",
+  "Updated about a minute behind play.": "Updated about a minute behind play.",
+  Gold: "Gold",
+  Towers: "Towers",
+  Dragons: "Dragons",
+  Barons: "Barons",
+  "Level {n}": "Level {n}",
+  "Recent form": "Recent form",
+  "Highlights for you": "Highlights for you",
+  "From the leagues you picked. Video by ESPN.": "From the leagues you picked. Video by ESPN.",
+  "Remind me of every game": "Remind me of every game",
+  "A notification on this computer 10 minutes before a team you follow plays.":
+    "A notification on this computer 10 minutes before a team you follow plays.",
+  "All day": "All day",
+  "Allow notifications for Harbor in your system settings to receive these.":
+    "Allow notifications for Harbor in your system settings to receive these.",
+  "That is not a Twitch channel name.": "That is not a Twitch channel name.",
+  "Live alerts": "Live alerts",
+  "A notification when a Twitch channel goes live, while Harbor is open.":
+    "A notification when a Twitch channel goes live, while Harbor is open.",
+  "Add a Twitch channel": "Add a Twitch channel",
+  "Tell me when {name} is live": "Tell me when {name} is live",
+  "Win probability": "Win probability",
+  "Hit chart": "Hit chart",
+  "Shot map": "Shot map",
+  "Pressure and possession": "Pressure and possession",
+  Drives: "Drives",
+  "Last five games": "Last five games",
+  Injuries: "Injuries",
+  "Biggest swings": "Biggest swings",
+  Out: "Out",
+  Made: "Made",
+  Missed: "Missed",
+  Goal: "Goal",
+  "On target": "On target",
+  "Missed or blocked": "Missed or blocked",
+  "Both teams": "Both teams",
+  "{team} attacks to the right": "{team} attacks to the right",
+  "Point at or choose a mark to read what happened.":
+    "Point at or choose a mark to read what happened.",
+  Pressure: "Pressure",
+  "Worked out from shots, corners and goals, five minutes at a time.":
+    "Worked out from shots, corners and goals, five minutes at a time.",
+  "{home} goal line on the left, {away} goal line on the right.":
+    "{home} goal line on the left, {away} goal line on the right.",
+  "In progress": "In progress",
+  "Expected back {date}": "Expected back {date}",
+  "Only my teams": "Only my teams",
+  "Keep the Sports home to the teams you follow. Needs at least one followed team.":
+    "Keep the Sports home to the teams you follow. Needs at least one followed team.",
+  "Rows on the Sports home": "Rows on the Sports home",
+  "{n} of {total} shown": "{n} of {total} shown",
+  "Send to": "Send to",
+  "Also send to Discord or Telegram": "Also send to Discord or Telegram",
+  "Christmas Day": "Christmas Day",
+  "The NBA and NFL games on 25 December.": "The NBA and NFL games on 25 December.",
+  "Playoff picture": "Playoff picture",
+  "Who would be in if the season ended today, and the college bracket.":
+    "Who would be in if the season ended today, and the college bracket.",
+  "Seeds today": "Seeds today",
+  "In the hunt": "In the hunt",
+  "College Football Playoff": "College Football Playoff",
+  "To be decided": "To be decided",
+  Last: "Last",
+  "No injuries are listed by this source.": "No injuries are listed by this source.",
+  "No news from this source.": "No news from this source.",
+  "Games your own Live TV channels should be showing.":
+    "Games your own Live TV channels should be showing.",
+  "Showing this game": "Showing this game",
+  "Listed for this game": "Listed for this game",
+  "Usually carries it": "Usually carries it",
+  "Match in focus": "Match in focus",
+  "First round": "First round",
+  Quarterfinals: "Quarterfinals",
+  Semifinals: "Semifinals",
+  Championship: "Championship",
+  "Making subtitles from the sound needs macOS 26 or later.":
+    "Making subtitles from the sound needs macOS 26 or later.",
+  "This Mac can't turn {language} speech into text.":
+    "This Mac can't turn {language} speech into text.",
+  "This sound isn't in {language}. Pick a {language} audio track first.":
+    "This sound isn't in {language}. Pick a {language} audio track first.",
+  "Subling stopped listening. This channel allows one connection at a time, and the picture needs it.":
+    "Subling stopped listening. This channel allows one connection at a time, and the picture needs it.",
+  "Subling stopped listening, because the video kept waiting for data.":
+    "Subling stopped listening, because the video kept waiting for data.",
+  "Subling couldn't read the sound of this video.":
+    "Subling couldn't read the sound of this video.",
+  "The listening stopped.": "The listening stopped.",
+  "To write {language} subtitles, your Mac needs Apple's speech files for {language}. They come from Apple, a few hundred MB, only this once. The sound is turned into text on this Mac and goes nowhere else. Download them now?":
+    "To write {language} subtitles, your Mac needs Apple's speech files for {language}. They come from Apple, a few hundred MB, only this once. The sound is turned into text on this Mac and goes nowhere else. Download them now?",
+  "Offer subtitles made from the sound": "Offer subtitles made from the sound",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.":
+    "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.",
+  "Pauses in {n} min": "Pauses in {n} min",
+  "Remove comb lines": "Remove comb lines",
+  "Older TV broadcasts and DVDs send every picture in two halves, which shows as thin lines when something moves. When needed fixes only those videos.":
+    "Older TV broadcasts and DVDs send every picture in two halves, which shows as thin lines when something moves. When needed fixes only those videos.",
+  "When needed": "When needed",
+  "Match the display to the video": "Match the display to the video",
+  "In full screen, your display switches to a refresh rate that fits the film, so slow pans look even. It goes black for a moment at the start and the end. Does nothing on displays with one rate.":
+    "In full screen, your display switches to a refresh rate that fits the film, so slow pans look even. It goes black for a moment at the start and the end. Does nothing on displays with one rate.",
+  "Speed while holding": "Speed while holding",
+  "Hold the mouse button on the video, or the play key, to speed it up until you let go.":
+    "Hold the mouse button on the video, or the play key, to speed it up until you let go.",
+  "Send Dolby and DTS sound untouched": "Send Dolby and DTS sound untouched",
+  "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.":
+    "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.",
+  "Turn off mixing down to stereo first.": "Turn off mixing down to stereo first.",
+  "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream.":
+    "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream.",
+  "90 min": "90 min",
 };
 
 export default uiFallback;

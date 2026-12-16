@@ -1,4 +1,5 @@
 import type { Settings } from "@/lib/settings";
+import type { IptvPlaylistSource } from "./types";
 
 export type PlaylistKind = "m3u" | "xtream" | "epg";
 
@@ -8,6 +9,8 @@ export type PlaylistFormValue = {
   url: string;
   epgUrl: string;
   xtream: { server: string; username: string; password: string };
+  /** Empty means Harbor's own. */
+  userAgent?: string;
 };
 
 export type StoredPlaylist = Settings["iptvPlaylists"][number];
@@ -35,7 +38,46 @@ export function buildXtreamUrls(server: string, username: string, password: stri
  * screen and the desktop source picker both route through here so a playlist
  * added on a TV is byte-identical to the same playlist added on a desktop.
  */
-export function materializePlaylistEntry(id: string, entry: PlaylistFormValue): StoredPlaylist {
+export function materializePlaylistEntry(
+  id: string,
+  entry: PlaylistFormValue,
+  previous?: StoredPlaylist,
+): StoredPlaylist {
+  const userAgent = cleanUserAgent(entry.userAgent);
+  return {
+    ...entryForKind(id, entry),
+    // Whether it is on is not part of the form, so an edit must not change it.
+    ...(previous?.enabled === false ? { enabled: false } : {}),
+    ...(userAgent ? { userAgent } : {}),
+  };
+}
+
+/** One line of plain text: a line break would end the header early. */
+export function cleanUserAgent(value: string | undefined): string {
+  return (value ?? "")
+    .replace(/[^\x20-\x7e]+/g, " ")
+    .trim()
+    .slice(0, 300);
+}
+
+/** What the form starts from when an existing playlist is edited. */
+export function playlistFormFrom(source: IptvPlaylistSource): PlaylistFormValue {
+  const xtream = source.xtream ?? EMPTY_PLAYLIST_FORM.xtream;
+  const built = source.xtream
+    ? buildXtreamUrls(xtream.server, xtream.username, xtream.password).epg
+    : null;
+  return {
+    name: source.name,
+    kind: source.kind ?? "m3u",
+    url: source.url,
+    // The address Harbor worked out itself follows the login, so it is not shown as typed.
+    epgUrl: source.epgUrl && source.epgUrl !== built ? source.epgUrl : "",
+    xtream,
+    userAgent: source.userAgent ?? "",
+  };
+}
+
+function entryForKind(id: string, entry: PlaylistFormValue): StoredPlaylist {
   if (entry.kind === "xtream") {
     const { m3u, epg } = buildXtreamUrls(
       entry.xtream.server,
@@ -46,7 +88,7 @@ export function materializePlaylistEntry(id: string, entry: PlaylistFormValue): 
       id,
       name: entry.name,
       url: m3u,
-      epgUrl: epg,
+      epgUrl: entry.epgUrl || epg,
       kind: "xtream",
       xtream: {
         server: entry.xtream.server.replace(/\/+$/, ""),

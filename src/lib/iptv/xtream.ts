@@ -5,6 +5,7 @@ export type XtreamCreds = {
   base: string;
   username: string;
   password: string;
+  userAgent?: string;
 };
 
 export type XtreamContainer = "ts" | "m3u8";
@@ -66,6 +67,7 @@ type UserInfo = {
     status?: string;
     message?: string;
     allowed_output_formats?: string[];
+    max_connections?: number | string;
   };
   server_info?: { server_protocol?: string; https_port?: string | number; port?: string | number };
 };
@@ -82,13 +84,21 @@ type ShortEpgRow = {
   stop_timestamp?: number | string;
 };
 
-export async function xtreamFetch(url: string, signal?: AbortSignal): Promise<unknown> {
-  const text = await xtreamFetchText(url, signal);
+export async function xtreamFetch(
+  url: string,
+  signal?: AbortSignal,
+  userAgent?: string,
+): Promise<unknown> {
+  const text = await xtreamFetchText(url, signal, userAgent);
   signal?.throwIfAborted();
   return parseJsonStrict(text);
 }
 
-async function xtreamFetchText(url: string, parentSignal?: AbortSignal): Promise<string> {
+async function xtreamFetchText(
+  url: string,
+  parentSignal?: AbortSignal,
+  userAgent?: string,
+): Promise<string> {
   return fetchBoundedText(
     async (signal) => {
       if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window) {
@@ -99,7 +109,7 @@ async function xtreamFetchText(url: string, parentSignal?: AbortSignal): Promise
             method: "GET",
             signal,
             headers: {
-              "User-Agent": XTREAM_UA,
+              "User-Agent": userAgent || XTREAM_UA,
               Accept: "application/json, */*",
             },
             connectTimeout: 30_000,
@@ -110,7 +120,7 @@ async function xtreamFetchText(url: string, parentSignal?: AbortSignal): Promise
           const { safeFetch } = await import("@/lib/safe-fetch");
           res = await safeFetch(url, {
             signal,
-            headers: { "User-Agent": XTREAM_UA, Accept: "application/json, */*" },
+            headers: { "User-Agent": userAgent || XTREAM_UA, Accept: "application/json, */*" },
           });
         }
         return res;
@@ -160,7 +170,7 @@ export async function fetchXtreamUserInfo(
   creds: XtreamCreds,
   signal?: AbortSignal,
 ): Promise<XtreamServerCaps> {
-  const raw = (await xtreamFetch(userInfoUrl(creds), signal)) as UserInfo;
+  const raw = (await xtreamFetch(userInfoUrl(creds), signal, creds.userAgent)) as UserInfo;
   const info = raw?.user_info;
   if (!info || typeof info !== "object") {
     throw new XtreamAuthError("Xtream login did not return account info. Check the server URL.");
@@ -180,6 +190,26 @@ export async function fetchXtreamUserInfo(
     ? info.allowed_output_formats.map((f) => String(f).toLowerCase())
     : [];
   return { allowedFormats, streamBase: deriveStreamBase(creds, raw.server_info) };
+}
+
+/** How many streams at a time the account behind a channel's address allows, when the server says. */
+export async function xtreamConnections(
+  streamUrl: string,
+  signal?: AbortSignal,
+): Promise<number | null> {
+  const match = /^(https?:\/\/[^/]+)\/(?:live\/)?([^/]+)\/([^/]+)\/\d+(?:\.\w+)?(?:\?|$)/i.exec(
+    streamUrl,
+  );
+  if (!match) return null;
+  const [, base, username, password] = match;
+  const creds = {
+    base,
+    username: decodeURIComponent(username),
+    password: decodeURIComponent(password),
+  };
+  const raw = (await xtreamFetch(userInfoUrl(creds), signal)) as UserInfo;
+  const most = Number(raw?.user_info?.max_connections);
+  return most > 0 ? most : null;
 }
 
 function deriveStreamBase(creds: XtreamCreds, server?: UserInfo["server_info"]): string {
@@ -215,8 +245,8 @@ export async function fetchXtreamLiveChannels(
   const resolvedContainer = pickContainer(container, caps?.allowedFormats ?? []);
   const streamBase = caps?.streamBase ?? creds.base;
   const [categoriesRaw, streamsRaw] = await Promise.all([
-    xtreamFetch(apiUrl(creds, "get_live_categories"), signal),
-    xtreamFetch(apiUrl(creds, "get_live_streams"), signal),
+    xtreamFetch(apiUrl(creds, "get_live_categories"), signal, creds.userAgent),
+    xtreamFetch(apiUrl(creds, "get_live_streams"), signal, creds.userAgent),
   ]);
   const categoryName = new Map<string, string>();
   if (Array.isArray(categoriesRaw)) {
@@ -279,7 +309,11 @@ export async function fetchXtreamShortEpg(
 ): Promise<Array<{ title: string; description: string | null; startMs: number; endMs: number }>> {
   let raw: unknown;
   try {
-    raw = await xtreamFetch(apiUrl(creds, "get_short_epg", { stream_id: streamId, limit: "8" }));
+    raw = await xtreamFetch(
+      apiUrl(creds, "get_short_epg", { stream_id: streamId, limit: "8" }),
+      undefined,
+      creds.userAgent,
+    );
   } catch {
     return [];
   }

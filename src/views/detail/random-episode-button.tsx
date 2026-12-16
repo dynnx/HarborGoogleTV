@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import { Shuffle } from "lucide-react";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import type { Meta } from "@/lib/cinemeta";
@@ -28,7 +29,7 @@ export function RandomEpisodeButton({ meta, seasons }: { meta: Meta; seasons: Se
   const onClick = () => {
     const pick = pickRandomEpisode(seasons);
     if (!pick) return;
-    openPicker(meta, pick, { autoPlay: settings.instantPlay || settings.seasonSourceLock });
+    openPicker(meta, pick, { autoPlay: autoPlaysEpisode(settings, meta, pick.season) });
   };
   return (
     <HoverTooltip label={t("Play a random episode")} align="center" className="shrink-0">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { topMovies, type Meta } from "@/lib/cinemeta";
-import { kidsCap, type KidsAge } from "@/lib/kids-age";
+import { kidsCap } from "@/lib/kids-age";
 import { recentlyPlayed } from "@/lib/playback-history";
 import { useSettings } from "@/lib/settings";
 import type { HomeRow } from "@/views/home/home-types";
@@ -13,7 +13,7 @@ const TV_ROWS = new Set(["kids-tv", "family-tv"]);
 
 const safe = (metas: Meta[]) => dropUnsafeGenres(dropUnreleased(metas));
 
-async function fromTmdb(key: string, age: KidsAge): Promise<HomeRow[]> {
+async function fromTmdb(key: string, age: number): Promise<HomeRow[]> {
   const cap = kidsCap(age);
   const specs = kidsSpecs(key, cap);
   const [hero, ...pages] = await Promise.all([
@@ -71,7 +71,7 @@ function withoutRepeats(rows: HomeRow[]): HomeRow[] {
     .filter((row) => row.metas.length >= SHORTEST_ROW);
 }
 
-export function useBpKids(age: KidsAge): {
+export function useBpKids(age: number): {
   rows: HomeRow[];
   state: "loading" | "ready" | "empty";
   tmdbKey: string;

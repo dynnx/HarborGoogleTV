@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import { useMemo, useState } from "react";
 import { X } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
@@ -94,7 +95,7 @@ export function EpisodeAiMode({
         name: v.name || undefined,
         still: v.thumbnail || undefined,
       },
-      opts: { autoPlay: settings.instantPlay || settings.seasonSourceLock },
+      opts: { autoPlay: autoPlaysEpisode(settings, meta, v.season ?? 1) },
       imdbId,
       videos: playbackVideos ?? videos,
     });

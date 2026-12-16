@@ -11,6 +11,7 @@ import {
 import { useSettings } from "@/lib/settings";
 import { clearAddonStreamCache, type AddonProgress } from "@/lib/streams/addons";
 import { pluginCacheTokens } from "@/lib/streams/plugins";
+import { streamLimitsKey, streamLimitsOf } from "@/lib/streams/limits";
 import { runPipeline, type PipelineResult } from "@/lib/streams/pipeline";
 import { buildEpisodePipelineInput } from "@/lib/streams/episode-pipeline-input";
 import { hasAnimeStreamIds, preferredAnimeImdbStreamId } from "@/lib/streams/stream-ids";
@@ -35,6 +36,7 @@ export function usePipelineResult({
   settings,
   strictMode,
   filterDisabled,
+  showEverything = false,
   animeTitles,
   preferredAddonId = null,
 }: {
@@ -48,6 +50,8 @@ export function usePipelineResult({
   settings: Settings;
   strictMode: boolean;
   filterDisabled: boolean;
+  /** No limits from Settings either. */
+  showEverything?: boolean;
   animeTitles: string[] | null;
   preferredAddonId?: string | null;
 }) {
@@ -72,6 +76,7 @@ export function usePipelineResult({
     animePreference && streamIds
       ? preferredAnimeImdbStreamId(meta.id, episode, imdbId, imdbIdVerified, streamIds)
       : undefined;
+  const limits = streamLimitsKey(showEverything ? undefined : streamLimitsOf(settings));
   const configHash = useMemo(
     () =>
       buildPickerConfigHash({
@@ -79,6 +84,7 @@ export function usePipelineResult({
         debridSlugs: debrids.map((d) => d.slug),
         scraperKeys: pluginCacheTokens(),
         filterMode: filterDisabled ? "off" : strictMode ? "strict" : "balanced",
+        limits,
         animePreferImdbStreams: animePreference,
         preferredAnimeImdbId,
         preferredAddonId,
@@ -88,6 +94,7 @@ export function usePipelineResult({
       debrids,
       filterDisabled,
       strictMode,
+      limits,
       animePreference,
       preferredAnimeImdbId,
       preferredAddonId,
@@ -139,6 +146,7 @@ export function usePipelineResult({
         settings,
         strictMode,
         filterDisabled,
+        showEverything,
         animeTitles,
         preferredAddonId,
       }),

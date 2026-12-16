@@ -1,7 +1,9 @@
 import {
   ArrowRight,
+  ArrowUpCircle,
   ChevronLeft,
   FolderOpen,
+  Loader2,
   Pencil,
   Plug,
   Plus,
@@ -9,7 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { allowFsPaths } from "@/lib/fs-scope";
-import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LocalFolderTutorial } from "./manga-sources-panel/local-tutorial";
 import {
   addMangaSource,
@@ -20,7 +22,13 @@ import {
   type MangaSource,
   type MangaSourceKind,
 } from "@/lib/manga/sources";
+import { installedPluginsSync } from "@/lib/manga/plugins";
+import { isSeanimePlugin } from "@/lib/manga/seanime/manifest";
 import { CARD, INPUT, PRIMARY_BTN } from "./manga-sources-panel/shared";
+import { MangaReadingOptions } from "./manga-options";
+import { SourceIcon, type SourceIconType } from "./manga-sources-panel/source-icon";
+import { RecommendedSources } from "./manga-sources-panel/recommended-sources";
+import { useSeanimeUpdate } from "./manga-sources-panel/use-seanime";
 import { ExtensionsSection } from "./manga-sources-panel/extensions-section";
 import { PluginGuide } from "./manga-sources-panel/plugin-guide";
 import { SetupGuide } from "./manga-sources-panel/setup-guide";
@@ -37,8 +45,8 @@ const KIND_LABEL: Record<string, string> = {
   plugin: "Plugin",
   html: "Site",
   mangayomi: "Extension",
+  mangadex: "Site",
 };
-type IconType = ComponentType<{ size?: number; className?: string }>;
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
@@ -48,29 +56,9 @@ function SectionLabel({ children }: { children: ReactNode }) {
   );
 }
 
-function SourceIcon({ src, name, icon: Icon }: { src?: string; name?: string; icon?: IconType }) {
-  const [failed, setFailed] = useState(false);
-  const initials =
-    (name ?? "")
-      .replace(/[^a-z0-9]/gi, "")
-      .slice(0, 2)
-      .toUpperCase() || "?";
-  return (
-    <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-canvas ring-1 ring-edge-soft">
-      {src && !failed ? (
-        <img src={src} alt="" className="h-7 w-7 object-contain" onError={() => setFailed(true)} />
-      ) : Icon ? (
-        <Icon size={20} className="text-ink-muted" />
-      ) : (
-        <span className="text-[13px] font-bold text-ink-muted">{initials}</span>
-      )}
-    </span>
-  );
-}
-
 const BYOS: Array<{
   kind: MangaSourceKind;
-  icon: IconType;
+  icon: SourceIconType;
   iconUrl?: string;
   title: string;
   subtitle: string;
@@ -111,6 +99,8 @@ function CustomRow({
       setRemoveError(true);
     }
   };
+  const extension = useSeanimeUpdate(source.id);
+  const plugin = installedPluginsSync().find((p) => p.id === source.id);
   const editable = source.kind === "html" || source.kind === "suwayomi" || source.kind === "local";
   const Icon = source.kind === "local" ? FolderOpen : source.kind === "suwayomi" ? Server : Plug;
   return (
@@ -134,11 +124,36 @@ function CustomRow({
             <div className="flex items-center gap-2.5">
               <span className="truncate text-[16px] font-semibold text-ink">{source.name}</span>
               <span className="shrink-0 rounded-md bg-raised px-2 py-0.5 text-[11px] font-bold text-ink-muted ring-1 ring-edge-soft">
-                {t(KIND_LABEL[source.kind ?? "suwayomi"])}
+                {plugin && isSeanimePlugin(plugin)
+                  ? t("Extension")
+                  : t(KIND_LABEL[source.kind ?? "suwayomi"])}
               </span>
             </div>
-            <span className="truncate text-[13px] text-ink-subtle">{source.baseUrl}</span>
+            <span className="truncate text-[13px] text-ink-subtle">
+              {extension.error
+                ? t(extension.error)
+                : extension.update
+                  ? t("Version {version} is out.", { version: extension.update.version })
+                  : plugin
+                    ? t("Version {version}", { version: plugin.version })
+                    : source.baseUrl}
+            </span>
           </span>
+          {extension.update && (
+            <button
+              type="button"
+              onClick={() => void extension.install()}
+              disabled={extension.busy}
+              className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-raised px-4 text-[14px] font-semibold text-accent ring-1 ring-edge-soft transition-all hover:opacity-90 active:scale-95 disabled:opacity-60 motion-reduce:active:scale-100"
+            >
+              {extension.busy ? (
+                <Loader2 size={16} className="animate-spin motion-reduce:animate-none" />
+              ) : (
+                <ArrowUpCircle size={16} />
+              )}
+              {t("Update")}
+            </button>
+          )}
           {editable && (
             <button
               type="button"
@@ -377,6 +392,13 @@ export function MangaSourcesView({
           ))}
         </div>
       )}
+
+      <RecommendedSources />
+
+      <div className="flex flex-col gap-3">
+        <SectionLabel>{t("Reading")}</SectionLabel>
+        <MangaReadingOptions />
+      </div>
 
       <div className="flex flex-col gap-3">
         <SectionLabel>{t("Bring your own")}</SectionLabel>

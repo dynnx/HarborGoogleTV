@@ -13,6 +13,8 @@ import { getLeagueLabel } from "@/lib/sports/espn";
 import { AthleteProfile } from "./athlete-profile";
 import { LeagueLogo } from "./league-logo";
 import { TeamLinkIcon, TeamFactValue } from "./team-profile-details";
+import { espnTeamPath } from "@/lib/sports/team-extras";
+import { FollowTeamButton, TeamInjuries, TeamNews } from "./team-extras";
 import "./team-profile.css";
 
 function TeamImage({ src, player = false }: { src?: string; player?: boolean }) {
@@ -131,9 +133,18 @@ export function TeamProfile({ team, onClose }: { team: TeamIdentity; onClose: ()
               </div>
             )}
           </div>
+          <FollowTeamButton team={team} logo={data?.logo} />
         </div>
         <nav className="sh-team-profile-tabs" aria-label={t("Team profile")}>
-          {["Overview", "Roster", "Statistics", "Results", "Honors"].map((label) => (
+          {[
+            "Overview",
+            "Roster",
+            "Statistics",
+            "Results",
+            ...(espnTeamPath(team) ? ["Injuries"] : []),
+            "Honors",
+            ...(espnTeamPath(team) ? ["News"] : []),
+          ].map((label) => (
             <button
               key={label}
               aria-pressed={label === tab}
@@ -312,6 +323,8 @@ export function TeamProfile({ team, onClose }: { team: TeamIdentity; onClose: ()
               )}
             </>
           )}
+          {tab === "Injuries" && <TeamInjuries team={team} />}
+          {tab === "News" && <TeamNews team={team} />}
           {tab === "Honors" && (
             <>
               {data?.honors.map((honor, index) => (

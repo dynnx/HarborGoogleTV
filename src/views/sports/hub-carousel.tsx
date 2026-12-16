@@ -1,3 +1,4 @@
+import { leagueSportIcon } from "@/lib/sports/calendar-sports";
 import { racingVenue } from "@/lib/sports/racing-venues";
 import { useEventVenuePhoto } from "./use-event-venue-photo";
 import { TeamProfileLink, teamIdentity } from "./team-profile-link";
@@ -309,7 +310,7 @@ export function HubCarousel({
 
                       fallback={hubLeague(item.league)?.logo}
 
-                      sport={hubLeague(item.league)?.group}
+                      sport={leagueSportIcon(hubLeague(item.league))}
                     />
                   )}
                 </span>

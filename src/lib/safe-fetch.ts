@@ -77,6 +77,7 @@ const PROXY_HOSTS = new Set([
   "openlibrary.org",
   "covers.openlibrary.org",
   "graphql.anilist.co",
+  "api.mangadex.org",
   "graphql.imdb.com",
   "api.graphql.imdb.com",
   "www.googleapis.com",
@@ -99,6 +100,8 @@ const PROXY_HOSTS = new Set([
   "kick.com",
   "prosettings.net",
   "cdn.cloudflare.steamstatic.com",
+  "lolesports.com",
+  "valorantesports.com",
 ]);
 const DEV_PROXY_HOSTS = new Set([
   "mcp-api.op.gg",
@@ -116,6 +119,7 @@ const DEV_PROXY_HOSTS = new Set([
   "partner.steamgames.com",
   "help.steampowered.com",
   "graphql.anilist.co",
+  "api.mangadex.org",
   "graphql.imdb.com",
   "api.graphql.imdb.com",
   "openlibrary.org",
@@ -123,6 +127,8 @@ const DEV_PROXY_HOSTS = new Set([
   "www.googleapis.com",
   "www.wikidata.org",
   "api.deepseek.com",
+  "lolesports.com",
+  "valorantesports.com",
 ]);
 
 const PROXY_SUFFIXES = [

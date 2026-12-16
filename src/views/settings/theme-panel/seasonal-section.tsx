@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { Dropdown } from "@/components/dropdown";
 import { isChristmasSeason } from "@/lib/christmas-season";
+import { isFestiveSeason } from "@/lib/festive";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import type { Settings } from "@/lib/settings/types";
 import { isSpooktoberSeason } from "@/lib/spooktober-season";
 import { Moon, Snowflake } from "../icons";
 import { SettingGroup, SettingRow } from "../kit";
-import { Section } from "../shared";
+import { Section, ToggleRow } from "../shared";
 
 type SeasonalBanner = NonNullable<Settings["spooktoberBanner"]>;
 
@@ -46,7 +47,8 @@ export function SeasonalEventsSection() {
   const { settings, update } = useSettings();
   const spooktoberSeason = isSpooktoberSeason();
   const christmasSeason = isChristmasSeason();
-  if (!spooktoberSeason && !christmasSeason) return null;
+  const festiveSeason = isFestiveSeason();
+  if (!spooktoberSeason && !christmasSeason && !festiveSeason) return null;
   return (
     <Section title={t("seasonal.settings.title")} subtitle={t("seasonal.settings.subtitle")}>
       <SettingGroup>
@@ -67,6 +69,34 @@ export function SeasonalEventsSection() {
             value={settings.christmasBanner}
             onChange={(christmasBanner) => update({ christmasBanner })}
           />
+        )}
+        {festiveSeason && (
+          <>
+            <ToggleRow
+              label={t("Falling snow")}
+              sub={t("Drifts over Harbor until 6 January. Never over a video or a book.")}
+              value={settings.festiveSnow}
+              onChange={(festiveSnow) => update({ festiveSnow })}
+            />
+            <ToggleRow
+              label={t("Santa's sleigh")}
+              sub={t("Flies past now and then.")}
+              value={settings.festiveSleigh}
+              onChange={(festiveSleigh) => update({ festiveSleigh })}
+            />
+            <ToggleRow
+              label={t("Days until Christmas")}
+              sub={t("A countdown on Home.")}
+              value={settings.festiveCountdown}
+              onChange={(festiveCountdown) => update({ festiveCountdown })}
+            />
+            <ToggleRow
+              label={t("Christmas colors")}
+              sub={t("Pine green, gold and cranberry. Your own theme comes back on 7 January.")}
+              value={settings.festivePalette}
+              onChange={(festivePalette) => update({ festivePalette })}
+            />
+          </>
         )}
       </SettingGroup>
     </Section>

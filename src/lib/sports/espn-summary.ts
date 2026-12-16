@@ -14,6 +14,7 @@ import { SITE_BASE, leagueByTag } from "./espn-leagues";
 import { fetchCombatSummary } from "./espn-summary-combat";
 import { fetchTennisSummary } from "./espn-summary-tennis";
 import { parseEspnVolleyballSets } from "./event-enrichment";
+import { parseMatchExtras } from "./match-extras";
 import { parseBaseballSituation } from "./baseball";
 import { parseFootballEvents, parseFootballSituation } from "./football-situation";
 import {
@@ -217,6 +218,12 @@ export function parseTeamSummary(
         : parsePlayerStatTables(data.boxscore),
     events:
       def.group === "football" ? parseFootballEvents(data) : parseKeyEvents(data.keyEvents || []),
+    extras: parseMatchExtras(data, def.group, {
+      homeId: game.home.id,
+      awayId: game.away.id,
+      homeName: game.home.name,
+      awayName: game.away.name,
+    }),
   };
 }
 

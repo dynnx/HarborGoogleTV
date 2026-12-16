@@ -14,7 +14,7 @@ import {
   viewportReadingPosition,
   type ReadingPosition,
 } from "@/lib/manga/reading-position";
-import { adaptivePreloadPlan, ReadingPace } from "@/lib/manga/adaptive-preload";
+import { adaptivePreloadPlan, ReadingPace, stripPreloadCount } from "@/lib/manga/adaptive-preload";
 import { chapterImageStatistics, chapterImageBlob } from "./manga-reader/chapter-image-cache";
 import { pageHeadersFor } from "@/lib/manga/plugins/adapter";
 import { t, useT } from "@/lib/i18n";
@@ -52,6 +52,16 @@ import {
   isBindingSet,
 } from "@/lib/hotkeys";
 import { useSettings } from "@/lib/settings";
+import { linkedListing } from "@/lib/manga/reading-links";
+import {
+  noteStrip,
+  setMangaReadingPrefs,
+  setTitleLayout,
+  useMangaReadingPrefs,
+  type TitleLayout,
+} from "@/lib/manga/reading-prefs";
+import { afterChapterFinished, sweepReadDownloads } from "@/lib/manga/save-ahead";
+import { chosenLayout, titleKeyOf, usualDirection } from "@/lib/manga/title-layout";
 import { useNightReading } from "@/lib/manga/use-night-reading";
 import {
   toggleWindowFullscreen,
@@ -96,12 +106,13 @@ import { ReaderMatchPicker } from "./manga-reader/reader-match-picker";
 import { useReaderProgress } from "./manga-reader/hooks/use-reader-progress";
 import { useReaderPaging } from "./manga-reader/hooks/use-reader-paging";
 import { readerKeyAction, readerScrollTarget } from "./manga-reader/reader-keyboard";
-import { detectWebtoon } from "./manga-reader/reader-utils";
+import { detectWebtoon, knownPageAspect } from "./manga-reader/reader-utils";
 import { buildSpreads, spreadAt, visibleSpreadNumbers } from "@/lib/manga/spread-layout";
 import { useSpreadAspects } from "./manga-reader/hooks/use-spread-aspects";
 import { addMangaBookmark, type MangaBookmark } from "@/lib/manga-bookmarks";
 import { chapterSourceOf } from "./manga-reader/reader-source-menu";
 import { chapterGroupKey, resolveReaderChapters } from "@/lib/manga/chapter-identity";
+import { finishedTitleStatus, type MangaCompletionContext } from "@/lib/manga/title-completion";
 import { useMangaRemoteBinding } from "@/lib/remote/use-manga-remote-binding";
 import { useBookTurnQueue } from "./manga-reader/hooks/use-book-turn-queue";
 import {
@@ -111,6 +122,8 @@ import {
   loadPrefs,
   pageStyle,
   PREFS_KEY,
+  readerModeOf,
+  titleModeOf,
 } from "./manga-reader/reader-prefs";
 import {
   EndOfChapterHint,
@@ -118,7 +131,7 @@ import {
   ReaderFailed,
   ReaderLoading,
 } from "./manga-reader/reader-states";
-import type { ReaderPrefs, MangaPage } from "./manga-reader/reader-types";
+import type { ReaderMode, ReaderPrefs, MangaPage } from "./manga-reader/reader-types";
 import { useMangaChapterContext } from "@/lib/use-manga-chapter-context";
 
 export function MangaReader({
@@ -137,7 +150,7 @@ export function MangaReader({
 }: {
   chapters: MangaChapter[];
   index: number;
-  manga: { id: string; title: string; cover?: string };
+  manga: { id: string; title: string; cover?: string; completionContext?: MangaCompletionContext };
   startPage?: number;
   startScroll?: number;
   startFraction?: number;
@@ -280,14 +293,56 @@ export function MangaReader({
         : null;
   const atFirstChapter = orderPos <= 0;
   const atLastChapter = orderPos === -1 || orderPos === readingOrder.length - 1;
-  const effMode = autoLong ? "long" : prefs.mode;
+  // Choices per title are for manga. Other books opened here keep one layout for all.
+  const perTitle = prefsKey === PREFS_KEY && !disableMangaPersistence;
+  const shared = useMangaReadingPrefs();
+  const layoutKey = useMemo(() => (perTitle ? titleKeyOf(manga.id) : ""), [perTitle, manga.id]);
+  const country = useMemo(
+    () => (perTitle ? linkedListing(manga.id)?.country : undefined),
+    [perTitle, manga.id],
+  );
+  // Private reading leaves no trace, so what is picked then lasts until the reader closes.
+  const [privateLayout, setPrivateLayout] = useState<TitleLayout>({});
+  const picked: TitleLayout = {
+    mode: shared.modes[layoutKey],
+    direction: shared.directions[layoutKey],
+    ...(privateReading ? privateLayout : null),
+  };
+  const pickLayout = (patch: TitleLayout) => {
+    if (privateRef.current) setPrivateLayout((held) => ({ ...held, ...patch }));
+    else setTitleLayout(layoutKey, patch);
+  };
+  const effMode: ReaderMode = !perTitle
+    ? autoLong
+      ? "long"
+      : prefs.mode
+    : picked.mode
+      ? readerModeOf(picked.mode)
+      : prefs.autoLayout
+        ? readerModeOf(
+            chosenLayout({
+              country,
+              strip: autoLong || shared.strips.includes(layoutKey),
+              usual: titleModeOf(prefs.mode),
+            }),
+          )
+        : autoLong
+          ? "long"
+          : prefs.mode;
+  useEffect(() => {
+    if (perTitle && autoLong && !privateReading) noteStrip(layoutKey);
+  }, [perTitle, autoLong, privateReading, layoutKey]);
   const effModeRef = useRef(effMode);
   effModeRef.current = effMode;
   const double = effMode === "double";
   const book = effMode === "book";
   const horizontal = effMode === "long-h";
   const paged = effMode === "paged" || double || book;
-  const rtl = prefs.rtl;
+  const rtl = picked.direction
+    ? picked.direction === "rtl"
+    : perTitle
+      ? usualDirection(country, prefs.rtl)
+      : prefs.rtl;
   const autoNext = prefs.autoNextChapter;
   const {
     aspects,
@@ -342,6 +397,18 @@ export function MangaReader({
       }
       return next;
     });
+  };
+
+  const chooseMode = (mode: ReaderMode) => {
+    if (perTitle) pickLayout({ mode: titleModeOf(mode) });
+    else {
+      setAutoLong(false);
+      patchPrefs({ mode });
+    }
+  };
+  const chooseDirection = (right: boolean) => {
+    if (perTitle) pickLayout({ direction: right ? "rtl" : "ltr" });
+    else patchPrefs({ rtl: right });
   };
 
   const zoomBy = (delta: number) =>
@@ -596,6 +663,12 @@ export function MangaReader({
     () => (disableMangaPersistence ? undefined : clearMangaReading),
     [disableMangaPersistence],
   );
+  useEffect(
+    () => () => {
+      if (!disableMangaPersistence) void sweepReadDownloads();
+    },
+    [disableMangaPersistence],
+  );
 
   const label = chapterLabel(chapter);
   useLayoutEffect(() => {
@@ -626,9 +699,17 @@ export function MangaReader({
       page: total,
       totalPages: total,
       completed: true,
+      titleStatus:
+        nextIndex == null ? finishedTitleStatus(chapter, manga.completionContext) : undefined,
       updatedAt: Date.now(),
     });
     recordMangaChapterRead(pid, manga.id, chapter.id);
+    afterChapterFinished(
+      pid,
+      manga,
+      collapsed.map((c, i) => (i === orderPos ? chapter : c)),
+      chapter.id,
+    );
     if (nextIndex == null) return;
     const n = chapters[nextIndex];
     if (!n) return;
@@ -678,7 +759,7 @@ export function MangaReader({
     paged,
     double,
     horizontal,
-    rtl: prefs.rtl,
+    rtl,
     total,
     currentPage,
     spreads,
@@ -916,20 +997,43 @@ export function MangaReader({
   planRef.current = plan;
   const nearChapterEnd =
     total > 0 &&
-    lastVisiblePage >= Math.max(0, total - Math.max(5, plan.leadPages), Math.floor(total * 0.45));
+    lastVisiblePage >= Math.max(0, total - Math.max(5, plan.leadPages), Math.floor(total * 0.45)) &&
+    (effMode !== "long" ||
+      knownPageAspect(pages[lastVisiblePage]?.url ?? "") < 6 ||
+      lastVisiblePage >= total - 2);
   useEffect(() => {
     if (loading || failed || !visibleDocument || !pages.length || pagesOverride) return;
     let cancelled = false;
     const timer = window.setTimeout(() => {
       const budget = planRef.current;
-      const next = pages.slice(lastVisiblePage + 1, lastVisiblePage + 1 + budget.pages);
+      const upcoming = pages.slice(lastVisiblePage + 1, lastVisiblePage + 1 + budget.pages);
+      const root = scrollRef.current;
+      const count =
+        effMode === "long" && root
+          ? stripPreloadCount(
+              upcoming.map((p) => knownPageAspect(p.url)),
+              budget.pages,
+              root.clientHeight / Math.max(1, Math.min(root.clientWidth, 880 * prefs.zoom)),
+            )
+          : budget.pages;
+      const next = upcoming.slice(0, count);
       void warmReaderPages(next, budget.maxBytes / 2, () => !cancelled);
     }, 150);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [lastVisiblePage, pages, chapterKey, loading, failed, visibleDocument, pagesOverride]);
+  }, [
+    lastVisiblePage,
+    pages,
+    chapterKey,
+    loading,
+    failed,
+    visibleDocument,
+    pagesOverride,
+    effMode,
+    prefs.zoom,
+  ]);
   useEffect(() => {
     if (
       !nearChapterEnd ||
@@ -1180,11 +1284,11 @@ export function MangaReader({
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       e.preventDefault();
-      root.scrollBy({ left: (prefs.rtl ? -1 : 1) * e.deltaY });
+      root.scrollBy({ left: (rtl ? -1 : 1) * e.deltaY });
     };
     root.addEventListener("wheel", onWheel, { passive: false });
     return () => root.removeEventListener("wheel", onWheel);
-  }, [horizontal, loading, failed, prefs.rtl]);
+  }, [horizontal, loading, failed, rtl]);
   const spread = double && !complete && total > 0 ? spreadAt(spreads, displayPage) : [];
   const orderedSpread = rtl ? spread.slice().reverse() : spread;
 
@@ -1334,7 +1438,12 @@ export function MangaReader({
     const root = scrollRef.current;
     if (!root) return;
     let timer: number | undefined;
-    let localAnchor: { page: number; fraction: number; centerOffset: number } | null = null;
+    let localAnchor: {
+      page: number;
+      fraction: number;
+      centerOffset: number;
+      atStart: boolean;
+    } | null = null;
     let contentExtent = horizontal ? root.scrollWidth : root.scrollHeight;
     let resizeWriting = false;
     const remember = () => {
@@ -1350,7 +1459,12 @@ export function MangaReader({
       const start = horizontal ? b.left : b.top;
       const size = horizontal ? b.width : b.height;
       const fraction = Math.max(0, Math.min(1, (center - start) / Math.max(1, size)));
-      localAnchor = { page: pos.page, fraction, centerOffset: start + size * fraction - center };
+      localAnchor = {
+        page: pos.page,
+        fraction,
+        centerOffset: start + size * fraction - center,
+        atStart: Math.abs(horizontal ? root.scrollLeft : root.scrollTop) <= 2,
+      };
     };
     const measure = () => {
       timer = undefined;
@@ -1420,6 +1534,12 @@ export function MangaReader({
           horizontal ? { left: offset, behavior: "auto" } : { top: offset, behavior: "auto" },
         );
       } else if (layoutChanged && localAnchor && settled.current) {
+        if (localAnchor.atStart) {
+          root.scrollTo(horizontal ? { left: 0, behavior: "auto" } : { top: 0, behavior: "auto" });
+          remember();
+          schedule();
+          return;
+        }
         const el = pageEls.current[localAnchor.page];
         if (el) {
           const a = root.getBoundingClientRect(),
@@ -1604,7 +1724,7 @@ export function MangaReader({
     followRaf.current = requestAnimationFrame(step);
   };
 
-  const remoteUpscaledPageUrls = useRemoteMangaUpscale({
+  const remoteUpscale = useRemoteMangaUpscale({
     mangaId: manga.id,
     chapterId: chapter.id,
     pages,
@@ -1751,7 +1871,8 @@ export function MangaReader({
     doubleSpreads: double || (smartBook && bookLayoutReady) ? spreads : undefined,
     bookWidePages: smartBook && bookLayoutReady ? widePages : undefined,
     pageUrls,
-    upscaledPageUrls: remoteUpscaledPageUrls,
+    upscaledPageUrls: remoteUpscale.urls,
+    upscaledStripSegments: remoteUpscale.segments,
     upscaleMode: settings.mangaUpscaleEnabled ? settings.mangaUpscaleQuality : "off",
 
     upscaleModels,
@@ -1818,15 +1939,12 @@ export function MangaReader({
       stopAutoScroll();
       if (book) bookApi.current?.dragEnd?.(commit, dir);
     },
-    setRtl: (r) => patchPrefs({ rtl: r }),
+    setRtl: chooseDirection,
     setPagesHidden: (h) => {
       if (h) stopAutoScroll();
       setPagesHidden(h);
     },
-    setMode: (m) => {
-      setAutoLong(false);
-      patchPrefs({ mode: m });
-    },
+    setMode: chooseMode,
     setFit: (f) => patchPrefs({ fit: f }),
     setBg: (b) => patchPrefs({ bg: b }),
     isPrivate: () => disableMangaPersistence || privateRef.current || getPrivateReading(prefsKey),
@@ -1837,9 +1955,12 @@ export function MangaReader({
     exitLocalReader: exitLocalSeq,
   });
 
+  const titleCompleted =
+    atLastChapter && finishedTitleStatus(chapter, manga.completionContext) === "completed";
   const completeCard = (
     <ReaderComplete
       atLastChapter={atLastChapter}
+      titleCompleted={titleCompleted}
       label={chapterLabel(chapter)}
       onNext={() => nextIndex != null && onChangeIndex(nextIndex)}
       onExit={onExit}
@@ -2008,7 +2129,9 @@ export function MangaReader({
             </div>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-0 pb-28">
+          <div
+            className={`flex flex-col items-center pb-28 ${perTitle && shared.gap ? "gap-4" : "gap-0"}`}
+          >
             {pages.map((page, i) => (
               <div
                 key={i}
@@ -2097,6 +2220,7 @@ export function MangaReader({
         <EndOfChapterHint
           visible={atChapterEnd && !prefs.hideChapterEndHint && !hintDismissed}
           atLastChapter={atLastChapter}
+          titleCompleted={titleCompleted}
           nextLabel={nextIndex != null ? chapterLabel(chapters[nextIndex]) : undefined}
           onNext={() => nextIndex != null && onChangeIndex(nextIndex)}
           onDismiss={() => setHintDismissed(true)}
@@ -2125,10 +2249,34 @@ export function MangaReader({
 
       {settingsOpen && (
         <ReaderSettings
-          prefs={{ ...prefs, privateReading }}
-          onChange={(patch) => {
-            if (patch.mode) setAutoLong(false);
-            patchPrefs(patch);
+          prefs={{ ...prefs, mode: effMode, rtl, privateReading }}
+          title={
+            perTitle
+              ? {
+                  automatic: prefs.autoLayout,
+                  modePicked: !!picked.mode,
+                  directionPicked: !!picked.direction,
+                  stripGap: shared.gap,
+                  onChooseForMe: () => {
+                    pickLayout({ mode: undefined });
+                    if (!prefs.autoLayout) patchPrefs({ autoLayout: true });
+                  },
+                  onModeForAll: () => {
+                    pickLayout({ mode: undefined });
+                    patchPrefs({ mode: effMode, autoLayout: false });
+                  },
+                  onDirectionForAll: () => {
+                    pickLayout({ direction: undefined });
+                    patchPrefs({ rtl });
+                  },
+                  onStripGap: () => setMangaReadingPrefs({ gap: !shared.gap }),
+                }
+              : undefined
+          }
+          onChange={({ mode, rtl: right, ...patch }) => {
+            if (mode) chooseMode(mode);
+            if (right !== undefined) chooseDirection(right);
+            if (Object.keys(patch).length > 0) patchPrefs(patch);
           }}
           onClose={() => setSettingsOpen(false)}
           night={night}

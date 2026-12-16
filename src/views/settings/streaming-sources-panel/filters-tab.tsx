@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useSettings } from "@/lib/settings";
 import { tvHover } from "@/lib/keyboard-navigation";
+import { StreamLimitsSection } from "./stream-limits";
 import { Section, ToggleRow } from "../shared";
 import { AddonTimeoutSetting } from "../addon-timeout-setting";
 import { useT } from "@/lib/i18n";
@@ -19,6 +20,7 @@ export function FiltersTab() {
           onChange={(value) => update({ streamFilterLevel: value })}
         />
       </Section>
+      <StreamLimitsSection />
       <Section title={t("Prefer IMDb IDs for anime")}>
         <ToggleRow
           label={t("Prefer IMDb IDs for anime")}

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { isTauri } from "@tauri-apps/api/core";
 import { pageHeadersFor } from "@/lib/manga/plugins/adapter";
+import { getMangaReadingPrefs } from "@/lib/manga/reading-prefs";
+import { downloadedPages } from "@/lib/manga-downloads";
 import { splitRouted } from "@/lib/manga/source-match";
 import type { MangaProvider } from "@/lib/manga/types";
 import {
@@ -19,15 +21,21 @@ export function chapterPages(
   id: string,
   refresh = false,
 ): Promise<string[]> {
-  const held = lists.get(id);
+  // MangaDex names other files with data saver on.
+  const name = getMangaReadingPrefs().dataSaver ? `${id}|small` : id;
+  const held = lists.get(name);
   if (held && !refresh) return held;
-  const run = provider.pageUrls(splitRouted(id)?.local ?? id).then((urls) => {
+  const run = (async () => {
+    const saved = refresh || !isTauri() ? null : await downloadedPages(id).catch(() => null);
+    const urls = saved ?? (await provider.pageUrls(splitRouted(id)?.local ?? id));
     if (urls.length === 0) throw new Error("no pages");
+    // A download can be deleted at any time, so its files are looked up anew each time.
+    if (saved) lists.delete(name);
     return urls;
-  });
-  lists.set(id, run);
+  })();
+  lists.set(name, run);
   run.catch(() => {
-    if (lists.get(id) === run) lists.delete(id);
+    if (lists.get(name) === run) lists.delete(name);
   });
   for (const key of lists.keys()) {
     if (lists.size <= LISTS_KEPT) break;

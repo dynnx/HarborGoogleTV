@@ -40,6 +40,7 @@ test("exact and alternate titles rank ahead of sequels, stable within ties", () 
 function apiHarness(providers) {
   const zero = () => 0;
   return load("src/lib/manga/api.ts", {
+    "./catalogue-title": { isCatalogueId: () => false },
     "./portable-title": {},
     "@/lib/storage-recovery": {},
     "./sources": {
@@ -52,6 +53,7 @@ function apiHarness(providers) {
     "./sources/suwayomi/source-order": { suwayomiSourceOrderRevision: zero },
     "./library-events": { mangaLibraryRevision: zero },
     "./lang-filter": { mangaLangFilterRevision: zero },
+    "./reading-prefs": { getMangaReadingPrefs: () => ({ dataSaver: false }) },
     "./model": {},
   });
 }
@@ -231,6 +233,7 @@ function detailHarness(providers, storage = { length: 0, key: () => null, getIte
   return load(
     "src/lib/manga/api.ts",
     {
+      "./catalogue-title": { isCatalogueId: () => false },
       "./portable-title": { isPortableMangaId: () => false },
       "@/lib/storage-recovery": {},
       "./sources": {
@@ -250,6 +253,7 @@ function detailHarness(providers, storage = { length: 0, key: () => null, getIte
       "./sources/suwayomi/source-order": { suwayomiSourceOrderRevision: zero },
       "./library-events": { mangaLibraryRevision: zero },
       "./lang-filter": { mangaLangFilterRevision: zero },
+      "./reading-prefs": { getMangaReadingPrefs: () => ({ dataSaver: false }) },
       "./model": {},
     },
     storage,

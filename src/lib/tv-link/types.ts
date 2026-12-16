@@ -15,6 +15,17 @@ export type LinkDevice = {
   name: string;
   tokenHash: string;
   pairedAt: number;
+  /** The profile this phone was paired with; its choices never reach another one. */
+  profile?: string;
+  /** False when "Keep in sync" was switched off here. */
+  sync?: boolean;
+  syncedAt?: number;
+  /** The phone's own key, shown while pairing. A phone without one can't exchange logins. */
+  key?: string;
+  /** True when this phone may be given the channel lists and keys kept here. */
+  gives?: boolean;
+  /** Logins were exchanged with this phone before. */
+  met?: boolean;
 };
 
 export function answer(body: Record<string, unknown>, status = 200): LinkAnswer {

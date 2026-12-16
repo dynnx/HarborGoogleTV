@@ -45,15 +45,17 @@ import {
 } from "@/lib/tv-link/manga";
 import { LinkMonitor } from "@/lib/tv-link/monitor";
 import { LinkPairing, type LinkCode } from "@/lib/tv-link/pairing";
-import { linkAvailable, linkName, startLink, tellDevice } from "@/lib/tv-link/port";
+import { linkAvailable, linkName, linkOnDesktop, startLink, tellDevice } from "@/lib/tv-link/port";
+import { desktopControl, openListing } from "@/lib/tv-link/desktop";
 import { createLinkRouter, type LinkGate, type LinkOpen } from "@/lib/tv-link/router";
+import { linkIdentity } from "@/lib/tv-link/vault";
 import { useView } from "@/lib/view";
 import { useBpT } from "../bp-i18n";
+import { useLinkSync } from "./use-link-sync";
 import { BP_NOTHING_TO_PLAY } from "../bp-stream-dialogs";
 
 const REMOVALS_KEY = "harbor.tvlink.removals.v1.";
 const OPEN_WAIT_MS = 45_000;
-const NOTHING_STARTED = "Nothing started on the TV. Pick a source there.";
 const NOTICE_MS = 5_000;
 
 function readRemovals(pid: string): Removals {
@@ -148,10 +150,10 @@ function useMangaShelf() {
 }
 
 /**
- * Harbor on an iPhone as this television's remote, the way it works with an Apple
- * TV. Draws nothing but the pairing code, and is there only in the Android TV app.
+ * Harbor on an iPhone as the remote of this television or computer, the way it works with an
+ * Apple TV. Draws nothing but the pairing code.
  */
-export function BpPhoneLink() {
+export function PhoneLink() {
   const enabled = useSyncExternalStore(subscribeLinkDevices, linkEnabled, linkEnabled);
   return linkAvailable() && enabled ? <BpPhoneLinkHost /> : null;
 }
@@ -159,7 +161,7 @@ export function BpPhoneLink() {
 function BpPhoneLinkHost() {
   const t = useBpT();
   const { activeId, activeProfile, pickerOpen } = useProfiles();
-  const { exitPlayer } = useView();
+  const { exitPlayer, openManga: showManga } = useView();
   const { settings, update } = useSettings();
   const shelf = useMangaShelf();
   const [code, setCode] = useState<LinkCode | null>(null);
@@ -167,8 +169,9 @@ function BpPhoneLinkHost() {
 
   const gate: LinkGate =
     activeId == null || pickerOpen ? "profile" : activeProfile?.kid ? "kids" : "open";
-  const live = useRef({ gate, exitPlayer, settings, update, t });
-  live.current = { gate, exitPlayer, settings, update, t };
+  const live = useRef({ gate, exitPlayer, showManga, activeId, settings, update, t });
+  const sync = useLinkSync(gate === "open");
+  live.current = { gate, exitPlayer, showManga, activeId, settings, update, t };
 
   useEffect(() => {
     if (!notice) return;
@@ -178,6 +181,9 @@ function BpPhoneLinkHost() {
 
   useEffect(() => {
     let opening = 0;
+    const desktop = linkOnDesktop();
+    const place = desktop ? "Mac" : "TV";
+    const nothingStarted = `Nothing started on the ${place}. Pick a source there.`;
     void loadInstalledPlugins().catch(() => {});
 
     const monitor = new LinkMonitor({
@@ -186,13 +192,21 @@ function BpPhoneLinkHost() {
       skip: () => activeSegment(readSkipSegments(), getPlaybackPosition()),
       stop: () => live.current.exitPlayer(),
       typing: readTyping,
+      kind: desktop ? "mac" : "googletv",
     });
     const pairing = new LinkPairing({
       show: (next) => {
         if (next) SFX.open();
         setCode(next);
       },
-      add: addLinkDevice,
+      add: (id, name, key) => {
+        const { gate, activeId } = live.current;
+        return addLinkDevice(id, name, {
+          ...(gate === "open" && activeId ? { profile: activeId } : {}),
+          ...(key ? { key } : {}),
+        });
+      },
+      key: async () => (await linkIdentity()).publicKey,
       paired: (name) => setNotice(live.current.t("{name} can now control Harbor", { name })),
     });
 
@@ -211,7 +225,7 @@ function BpPhoneLinkHost() {
     const nothing = () => {
       if (!monitor.isOpening()) return;
       window.clearInterval(opening);
-      monitor.finishOpening(NOTHING_STARTED);
+      monitor.finishOpening(nothingStarted);
     };
     window.addEventListener(BP_NOTHING_TO_PLAY, nothing);
 
@@ -247,7 +261,7 @@ function BpPhoneLinkHost() {
         }
         seek = null;
         return true;
-      }, NOTHING_STARTED);
+      }, nothingStarted);
     };
 
     const openManga = (body: Record<string, unknown>): boolean => {
@@ -257,7 +271,12 @@ function BpPhoneLinkHost() {
       live.current.exitPlayer();
       const last = getMangaReading();
       window.setTimeout(() => {
-        const { stack } = getBigPictureState();
+        const { active, stack } = getBigPictureState();
+        if (desktop && !active) {
+          const { activeId: profile, showManga: show } = live.current;
+          openListing(listing, profile ?? "default", show);
+          return;
+        }
         const top = stack[stack.length - 1];
         // The same page on top would stay as it is instead of opening the chapter.
         if (top?.kind === "manga-title" && top.listing.key === listing.key) popBigPicture();
@@ -266,7 +285,7 @@ function BpPhoneLinkHost() {
       follow(() => {
         const now = getMangaReading();
         return now !== null && now !== last;
-      }, `No source on the TV has “${listing.title}”.`);
+      }, `No source on the ${place} has “${listing.title}”.`);
       return true;
     };
 
@@ -292,28 +311,36 @@ function BpPhoneLinkHost() {
       return { added, failed, extensions };
     };
 
-    const control: LinkControl = {
+    const television: Omit<LinkControl, "type"> = {
       press: (key) => tellDevice({ c: "key", key }),
+      page: goBigPictureTab,
+      volume: (step) => tellDevice({ c: "volume", step }),
+      // Down leaves the field from where the ring is; a blur first would lose its place.
+      done: () => tellDevice({ c: "key", key: "down" }),
+    };
+    const device = desktop ? desktopControl : television;
+    const control: LinkControl = {
+      ...device,
       page: (page) => {
         // Nobody has said whose pages these are yet.
         if (live.current.gate === "profile") return;
         live.current.exitPlayer();
-        window.setTimeout(() => goBigPictureTab(page), 60);
+        window.setTimeout(() => device.page(page), 60);
       },
-      volume: (step) => tellDevice({ c: "volume", step }),
       type: typeText,
-      // Down leaves the field from where the ring is; a blur first would lose its place.
-      done: () => tellDevice({ c: "key", key: "down" }),
     };
 
     const router = createLinkRouter({
       info: () => ({ id: linkId(), name: linkName() }),
+      place,
       pairing,
       device: findLinkDevice,
       monitor,
       control,
       gate: () => live.current.gate,
       open,
+      sync: sync.answer,
+      vault: sync.vault,
       manga: { sync: (body) => syncManga(body, shelf), open: openManga, install },
     });
     const stop = startLink({
@@ -329,7 +356,7 @@ function BpPhoneLinkHost() {
       pairing.end();
       stop();
     };
-  }, [shelf]);
+  }, [shelf, sync]);
 
   if (!code && !notice) return null;
   return createPortal(

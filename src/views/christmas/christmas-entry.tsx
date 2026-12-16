@@ -7,10 +7,13 @@ export function ChristmasInvitation({
   onOpen,
   onDismiss,
   collapsed = false,
+  greeting,
 }: {
   onOpen: () => void;
   onDismiss: () => void;
   collapsed?: boolean;
+  /** "10 days until Christmas", while the countdown is on. */
+  greeting?: string;
 }) {
   const t = useT();
   // Dismissal keeps a small entry point; the seasonal setting can hide it entirely.
@@ -24,7 +27,7 @@ export function ChristmasInvitation({
         title={t("christmas.enter")}
       >
         <ChristmasTree className="christmas-invitation-chip-art" />
-        <span>{t("christmas.title")}</span>
+        <span>{greeting ?? t("christmas.title")}</span>
       </button>
     );
   return (
@@ -45,7 +48,7 @@ export function ChristmasInvitation({
         </span>
         <span className="christmas-invitation-copy">
           <strong>{t("christmas.title")}</strong>
-          <span>{t("christmas.cta.description")}</span>
+          <span>{greeting ?? t("christmas.cta.description")}</span>
         </span>
         <span className="christmas-invitation-action">
           {t("christmas.enter")}
@@ -66,5 +69,15 @@ export function ChristmasInvitation({
         </button>
       </span>
     </div>
+  );
+}
+
+/** The countdown by itself, where there is no Christmas page to open. */
+export function ChristmasGreeting({ greeting }: { greeting: string }) {
+  return (
+    <span className="christmas-invitation-chip" data-christmas-greeting>
+      <ChristmasTree className="christmas-invitation-chip-art" />
+      <span>{greeting}</span>
+    </span>
   );
 }

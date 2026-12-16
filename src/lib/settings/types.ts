@@ -4,6 +4,7 @@ import type { ThemeSettings } from "@/lib/theme";
 import type { CustomList } from "@/lib/lists/types";
 import type { SourceRow } from "@/lib/custom-sources";
 import type { CustomStreamFilter } from "@/lib/streams/custom-filters";
+import type { QualityLimit, SeasonPackChoice } from "@/lib/streams/limits";
 import type { ModernSort } from "@/lib/streams/modern-sort";
 import type { SourceSort } from "@/lib/streams/source-sort";
 import type { SyncIndicatorPosition } from "@/lib/sync-toast-position";
@@ -156,6 +157,11 @@ export type Settings = {
   accountProvider: AccountProvider;
   spooktoberBanner: "disabled" | "small" | "below-hero" | undefined;
   christmasBanner: "disabled" | "small" | "below-hero" | undefined;
+  /** The festive touches, each shown from 1 December to 6 January only. */
+  festiveSnow: boolean;
+  festiveSleigh: boolean;
+  festiveCountdown: boolean;
+  festivePalette: boolean;
   soundTheme: "none" | "glass" | "modern" | "retro" | "cinematic";
   sfxVolume: number;
   playerVolumeSfx: boolean;
@@ -437,6 +443,8 @@ export type Settings = {
   playerSmartDirs: Record<string, string>;
   /** Levels the slow-GPU guard took off, by content and resolution ("anime:FHD"). */
   playerSmartStepDown: Record<string, number>;
+  /** Notify when a title being read or saved gets a new chapter. */
+  mangaChapterAlerts: boolean;
   mangaUpscaleEnabled: boolean;
   mangaUpscaleQuality: "fast" | "best";
   mangaAdaptiveEnhancement: boolean;
@@ -482,6 +490,12 @@ export type Settings = {
   subOffsetIndicatorSize: SubtitleOffsetSize;
   subShowInPip: boolean;
   subLiftAboveControls: boolean;
+  /** Subling over the video: translations, word look-ups and cards. */
+  sublingInPlayer: boolean;
+  /** Its line keys (A, S, D, Q, B) come before Harbor's while it shows subtitles. */
+  sublingKeysFirst: boolean;
+  /** Offer to make subtitles from the sound over a video that has none. */
+  sublingOfferMade: boolean;
   subHideSdh: boolean;
   secondarySubLang: string;
   subSecondaryPlacement: "top" | "bottom";
@@ -579,6 +593,13 @@ export type Settings = {
   mpvBufferBoost: boolean;
   mpvBufferSize: BufferSizeId;
   mpvDownmixStereo: boolean;
+  /** Dolby and DTS sound goes to the receiver untouched. */
+  audioPassthrough: boolean;
+  mpvDeinterlace: "off" | "auto" | "on";
+  /** In full screen, the display runs at a rate that suits the video. */
+  matchDisplayRate: boolean;
+  /** Speed while holding the mouse button or the play key. */
+  holdSpeedRate: number;
   volumeBoostMax: number;
   mpvTweaks: Record<string, string>;
   playerSvp: boolean;
@@ -690,6 +711,14 @@ export type Settings = {
   nuvioDefaultProfileId: string;
   sportsLeagues: string[];
   sportsShowOdds: boolean;
+  /** Scores stay covered until they are asked for. lib/sports/hide-scores.ts reads it. */
+  sportsHideScores: boolean;
+  /** Sports home rows switched off in Personalize. */
+  sportsHiddenRows: string[];
+  /** Keep the Sports home to followed teams, once there are any. */
+  sportsOnlyMyTeams: boolean;
+  /** Notify 10 minutes before every game of a followed team. */
+  sportsTeamReminders: boolean;
   /** Scores and schedules need no provider; streams do. Off until asked for. */
   sportsWithoutProvider: boolean;
   hideSpoilers: boolean;
@@ -787,6 +816,13 @@ export type Settings = {
   cwSnapshotFullQuality: boolean;
   cwPreferEpisodeStill: boolean;
   streamFilterLevel: "strict" | "balanced" | "off";
+  /** Simple limits on the found sources, see lib/streams/limits.ts. */
+  streamMinQuality: QualityLimit;
+  streamMaxQuality: QualityLimit;
+  streamHideCinema: boolean;
+  streamSeasonPacks: SeasonPackChoice;
+  streamMaxSizeGb: number;
+  streamPreferHdr: boolean;
   animePreferImdbStreams: boolean;
   blockTrackers: boolean;
   homeRows: {
@@ -801,6 +837,8 @@ export type Settings = {
     secondaryMoreInfo?: boolean;
     cwTop?: boolean;
     addonNames?: boolean;
+    /** Rows that start switched off and have been switched on. */
+    shown?: string[];
   };
   navCustomization: {
     order: string[];
@@ -929,6 +967,8 @@ export type Settings = {
       username: string;
       password: string;
     };
+    enabled?: boolean;
+    userAgent?: string;
   }>;
 
   iptvLiveContainer: "ts" | "m3u8";

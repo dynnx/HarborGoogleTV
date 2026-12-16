@@ -9,7 +9,7 @@ import {
 } from "@/lib/iptv/persistent-cache";
 import type { IptvChannel, IptvPlaylist, IptvPlaylistSource } from "@/lib/iptv/types";
 import { buildVodLibrary, type VodLibrary, type VodMovie, type VodSeries } from "@/lib/iptv/vod";
-import { credsFromServer } from "@/lib/iptv/xtream";
+import { credsFromSource } from "@/lib/iptv/ingest/xtream-creds";
 import { fetchXtreamSeries, fetchXtreamVod } from "@/lib/iptv/xtream-vod";
 
 type Snapshot = {
@@ -98,11 +98,7 @@ async function load(source: IptvPlaylistSource, force = false): Promise<void> {
   const pending = inflight.get(source.id);
   if (pending?.revision === revision) return pending.promise;
 
-  const creds = credsFromServer(
-    source.xtream.server,
-    source.xtream.username,
-    source.xtream.password,
-  );
+  const creds = credsFromSource(source);
   if (!creds) return;
 
   const isCurrent = () => (revisions.get(source.id) ?? 0) === revision;

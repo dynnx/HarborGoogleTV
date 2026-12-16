@@ -3,7 +3,7 @@ import { useSportsEnabled } from "@/lib/sports/enabled";
 import { usePluginCataloguesAvailable } from "@/lib/streams/plugins/available";
 import { useInstallFeatures } from "@/lib/features/install";
 import { SportsNavIcon } from "@/components/icons/sports-nav-icon";
-import { Popcorn, Puzzle } from "lucide-react";
+import { BookA, Popcorn, Puzzle } from "lucide-react";
 import { NavGlyph } from "@/components/icons/nav-glyph";
 import { NavLottie } from "@/components/icons/nav-lottie";
 import lotHome from "@/assets/lottie/nav/home.json";
@@ -68,6 +68,7 @@ export type NavItemId =
   | "anime"
   | "manga"
   | "ebook"
+  | "subling"
   | "live"
   | "sports"
   | "vod"
@@ -173,7 +174,7 @@ const NAV_ITEMS_ALL: NavItem[] = [
       />
     ),
     view: "manga",
-    parentalKey: "anime",
+    parentalKey: "manga",
   },
   {
     id: "ebook",
@@ -187,6 +188,12 @@ const NAV_ITEMS_ALL: NavItem[] = [
     ),
     view: "ebook",
     parentalKey: "anime",
+  },
+  {
+    id: "subling",
+    label: "nav.subling",
+    render: () => <BookA className="h-[26px] w-[26px] p-[2px]" strokeWidth={1.9} />,
+    view: "subling",
   },
   {
     id: "music",

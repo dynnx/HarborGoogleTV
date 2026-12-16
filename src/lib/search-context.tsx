@@ -50,7 +50,7 @@ import { useAuth } from "@/lib/auth";
 import { useSettings } from "@/lib/settings";
 import { effectiveBinding, eventToBinding } from "@/lib/hotkeys";
 import { useInstallFeatures, useInstallFeaturesReady } from "@/lib/features/install";
-import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { useEnabledPlaylists } from "@/lib/iptv/playlists-store";
 import { isMagnetInput, isDirectVideoUrl } from "@/lib/torrent/magnet";
 import { useView, type Frame } from "@/lib/view";
 
@@ -196,12 +196,16 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   // Until the native answer is here the store reports every component as installed. An optional
   // source is not asked before that, so no query is sent for a component that was left out.
   const installFeaturesReady = useInstallFeaturesReady();
-  const mangaAllowed = settings.mangaEnabled && installFeaturesReady && installFeatures.manga;
+  const { locked, hiddenTabs } = useParental();
+  const mangaAllowed =
+    settings.mangaEnabled &&
+    installFeaturesReady &&
+    installFeatures.manga &&
+    !(locked && hiddenTabs.manga);
   const musicAllowed = installFeaturesReady && installFeatures.music;
   const ebookAllowed = installFeaturesReady && installFeatures.ebook;
-  const playlists = usePlaylists();
+  const playlists = useEnabledPlaylists();
   const { authKey } = useAuth();
-  const { hiddenTabs } = useParental();
   const [open, setOpen] = useState(false);
   const [query, setQueryState] = useState("");
   const [results, setResults] = useState<SearchResults | null>(null);
@@ -615,6 +619,13 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, overlayKey]);
+
+  // A phone's remote asks for it (lib/remote/session.ts).
+  useEffect(() => {
+    const onAsk = () => setOpen(true);
+    window.addEventListener("harbor:open-search", onAsk);
+    return () => window.removeEventListener("harbor:open-search", onAsk);
+  }, []);
 
   const setQuery = useCallback((q: string) => setQueryState(q), []);
 

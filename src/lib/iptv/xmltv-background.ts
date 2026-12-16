@@ -10,7 +10,11 @@ const STALL_TIMEOUT_MS = 25_000;
  * 38 MB of text: read on the page's own thread it held up the remote for many
  * seconds on a TV stick, and left most of that text in memory.
  */
-export async function loadXmltvInBackground(url: string, keep: EpgKeep): Promise<EpgIndex> {
+export async function loadXmltvInBackground(
+  url: string,
+  keep: EpgKeep,
+  userAgent?: string,
+): Promise<EpgIndex> {
   const worker = new Worker(new URL("./xmltv.worker.ts", import.meta.url), { type: "module" });
   const abort = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -40,7 +44,7 @@ export async function loadXmltvInBackground(url: string, keep: EpgKeep): Promise
   });
 
   const download = async () => {
-    const response = await iptvFetch(url, abort.signal);
+    const response = await iptvFetch(url, abort.signal, userAgent);
     if (!response.ok) throw new Error(`EPG fetch failed: ${response.status}`);
     if (!response.body) throw new Error("EPG response has no body");
     const reader = response.body.getReader();

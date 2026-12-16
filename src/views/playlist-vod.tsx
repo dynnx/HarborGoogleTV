@@ -7,7 +7,7 @@ import { normalizeArabic } from "@/lib/iptv/rtl";
 import { getCachedPlaylist } from "@/lib/iptv/store";
 import type { IptvPlaylistSource } from "@/lib/iptv/types";
 import { buildVodLibrary, type VodEpisode, type VodMovie, type VodSeries } from "@/lib/iptv/vod";
-import { credsFromServer } from "@/lib/iptv/xtream";
+import { credsFromSource } from "@/lib/iptv/ingest/xtream-creds";
 import { fetchXtreamSeriesEpisodes } from "@/lib/iptv/xtream-vod";
 import { useSessionState } from "@/lib/session-state";
 import { useSettings } from "@/lib/settings";
@@ -123,6 +123,9 @@ export function PlaylistVodView({ active }: { active: boolean }) {
   const visibleMovies = movies.slice(0, visibleCount);
   const visibleSeries = series.slice(0, visibleCount);
 
+  const userAgent = activeSource?.userAgent;
+  const headers = useMemo(() => (userAgent ? { "User-Agent": userAgent } : undefined), [userAgent]);
+
   const playMovie = useCallback(
     (m: VodMovie) => {
       openPlayer({
@@ -131,9 +134,10 @@ export function PlaylistVodView({ active }: { active: boolean }) {
         title: m.title,
         subtitle: m.year ? String(m.year) : m.playlistName,
         notWebReady: true,
+        headers,
       });
     },
-    [openPlayer],
+    [openPlayer, headers],
   );
 
   const playEpisode = useCallback(
@@ -145,20 +149,17 @@ export function PlaylistVodView({ active }: { active: boolean }) {
         title: ep.title,
         subtitle: `${s.title} · S${ep.season} · E${ep.episode}`,
         notWebReady: true,
+        headers,
       });
     },
-    [openPlayer],
+    [openPlayer, headers],
   );
 
   const openSeries = useCallback(
     (series: VodSeries) => {
       setSelected(series);
       if (!series.xtreamSeriesId || activeSource?.kind !== "xtream" || !activeSource.xtream) return;
-      const creds = credsFromServer(
-        activeSource.xtream.server,
-        activeSource.xtream.username,
-        activeSource.xtream.password,
-      );
+      const creds = credsFromSource(activeSource);
       if (!creds) return;
 
       setLoadingSeriesId(series.id);

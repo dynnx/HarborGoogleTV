@@ -48,6 +48,8 @@ test("large history migration preserves all titles and marks, and updates only o
       "./profiles": {},
       "./storage-recovery": { persistCritical: put, setItemWithRecovery: put },
       "./durable-store": { syncDurableStore() {} },
+      "./manga/reading-stats": { noteChapterFinished() {} },
+      "./manga/chapter-identity": load("src/lib/manga/chapter-identity.ts", {}),
       "./manga/sources/suwayomi/progress-bridge": { queueSuwayomiProgress() {} },
     });
     const key = "harbor.mangaread.v1.fixture";
@@ -144,6 +146,7 @@ test("a transient HTTP failure does not poison image origin routing", async () =
     const upscale = load("src/views/manga/manga-reader/manga-upscale.ts", {
       "@/lib/manga/upscale": {},
       "@/lib/manga/upscale/eligibility": {},
+      "@/lib/manga/upscale/strip-segments": { needsSegmentedUpscale: () => false },
       "@/lib/manga/upscale/page-color": {},
       "@/lib/manga/upscale/best": {},
       "./chapter-image-cache": { cachedChapterImage: () => null },
@@ -178,6 +181,7 @@ test("Suwayomi enhancement uses the reader queue and never bypasses its rate lim
     const upscale = load("src/views/manga/manga-reader/manga-upscale.ts", {
       "@/lib/manga/upscale": {},
       "@/lib/manga/upscale/eligibility": {},
+      "@/lib/manga/upscale/strip-segments": { needsSegmentedUpscale: () => false },
       "@/lib/manga/upscale/page-color": {},
       "@/lib/manga/upscale/best": {},
       "@/lib/manga/sources/suwayomi/auth-registry": { isSuwayomiServerUrl: () => true },

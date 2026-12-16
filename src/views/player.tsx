@@ -53,7 +53,7 @@ import {
   restartCastServer,
 } from "@/lib/stremio-server";
 import { playbackStartupProfile } from "@/lib/player/startup-profile";
-import { isWeb } from "@/lib/platform";
+import { isMacDesktop, isWeb } from "@/lib/platform";
 import { usePauseOnInactive } from "./player/hooks/use-pause-on-inactive";
 import { spoilerMaskFor } from "@/lib/spoilers";
 import { usePlayerWatched } from "./player/hooks/use-player-watched";
@@ -112,6 +112,7 @@ import type { PlayerExtras } from "@/components/player/transport/player-extras";
 import { usePlayerOsd } from "./player/hooks/use-player-osd";
 import type { ActionFeedback } from "@/components/player/action-indicator";
 import { clearMediaControls, updateMediaControls } from "@/lib/media-session";
+import { nowPlayingOf } from "@/lib/player/now-playing";
 import { usePlayerMedia } from "./player/hooks/use-player-media";
 import { useTrickplay } from "./player/hooks/use-trickplay";
 import { useSeekr } from "./player/hooks/use-seekr";
@@ -124,6 +125,7 @@ import { useLivePictureEq } from "./player/hooks/use-live-picture-eq";
 import { smartPictureOn, useAnime4k } from "./player/hooks/use-anime4k";
 import { useSmartPicture } from "./player/hooks/use-smart-picture";
 import { useHdrStage } from "./player/hooks/use-hdr-stage";
+import { useMatchDisplayRate } from "./player/hooks/use-match-display-rate";
 import { useSdrBoostGate } from "./player/hooks/use-sdr-boost-gate";
 import { PlayerOverlayLayers, type PlayerOverlayLayersProps } from "./player/player-overlay-layers";
 import { StillWatchingPrompt } from "./player/still-watching-prompt";
@@ -1218,6 +1220,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     getRate: () => snapRef.current.rate,
     canEngage: () => snapRef.current.status === "playing",
     setRate: (rate) => bridgeRef.current?.setRate(rate),
+    rate: settings.holdSpeedRate,
   });
 
   const reloadBusyRef = useRef(false);
@@ -1363,6 +1366,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     fullscreen,
     cycleSubtitles,
     cycleAudio,
+    toggleSubling: () => update({ sublingInPlayer: !settings.sublingInPlayer }),
     onSubSize: stepSubtitleSize,
     onDownload: downloadHotkey,
     onCast: () => cast.openCastMenu(null),
@@ -1416,13 +1420,29 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       clearMediaControls();
       return;
     }
-    const ep = src.episode;
-    const subtitle = ep ? `S${ep.season} E${ep.episode}${ep.name ? ` · ${ep.name}` : ""}` : "";
-    const artUrl = src.episode?.still || src.meta.background || src.meta.poster || null;
+    const { title, subtitle, artUrl } = nowPlayingOf(src, isLiveLike);
     const vol = snap.muted ? 0 : snap.volume;
+    const publish = (playing: boolean, position: number, duration: number) =>
+      updateMediaControls(
+        playing,
+        title,
+        subtitle,
+        artUrl,
+        isLiveLike ? null : duration,
+        isLiveLike ? null : position,
+        vol,
+        "video",
+        null,
+        {
+          live: isLiveLike,
+          rate: snap.rate,
+          previous: hasPrevEpisodeNow,
+          next: hasNextEpisodeNow,
+          stepSec: settings.seekForwardStepSec,
+        },
+      );
     const isPlaying = snap.status === "playing" && (snap.firstFrameReady || snap.positionSec > 0.3);
-    const pos = getPlaybackPosition();
-    updateMediaControls(isPlaying, src.meta.name, subtitle, artUrl, snap.durationSec, pos, vol);
+    publish(isPlaying, getPlaybackPosition(), snap.durationSec);
 
     const unsub = subscribePlaybackClock(() => {
       const livePos = getPlaybackPosition();
@@ -1437,15 +1457,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       }
       const playingNow =
         currentSnap.status === "playing" && (currentSnap.firstFrameReady || livePos > 0.3);
-      updateMediaControls(
-        playingNow,
-        src.meta.name,
-        subtitle,
-        artUrl,
-        currentSnap.durationSec,
-        livePos,
-        vol,
-      );
+      publish(playingNow, livePos, currentSnap.durationSec);
     });
     return () => unsub();
   }, [
@@ -1453,8 +1465,14 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     snap.firstFrameReady,
     src.meta.name,
     src.episode,
+    src.liveProgram,
     src.meta.poster,
     src.meta.background,
+    isLiveLike,
+    hasPrevEpisodeNow,
+    hasNextEpisodeNow,
+    settings.seekForwardStepSec,
+    snap.rate,
     snap.durationSec,
     snap.volume,
     snap.muted,
@@ -1621,6 +1639,12 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
 
   useMpvEmbed({ engine, embedActive });
 
+  useMatchDisplayRate({
+    bridgeRef,
+    enabled: settings.matchDisplayRate && fullscreen && !pipMode,
+    source: src.url,
+    ready: snap.firstFrameReady,
+  });
   useSdrBoostGate({
     engine,
     hdrGamma: snap.hdrGamma,
@@ -1759,6 +1783,15 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   };
 
   const overlayProps: PlayerOverlayLayersProps = {
+    subling:
+      settings.sublingInPlayer &&
+      !tenFoot &&
+      !pipMode &&
+      !drawMode &&
+      !loaderActive &&
+      !cast.castDevice &&
+      // Over live TV it is there for the subtitles it makes from the sound, which only a Mac can.
+      (!isLivePlaybackSrc(src) || (isMacDesktop() && !docked)),
     tenFoot,
     playerExtras,
     snap,

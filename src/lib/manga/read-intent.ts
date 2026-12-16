@@ -1,3 +1,4 @@
+import type { MangaChapter } from "@/lib/manga/model";
 import type { MangaProgressEntry } from "@/lib/manga-progress";
 
 let pending: MangaProgressEntry | null = null;
@@ -10,6 +11,26 @@ export function takeMangaReadIntent(mangaId: string): MangaProgressEntry | null 
   const p = pending;
   pending = null;
   return p && p.id === mangaId ? p : null;
+}
+
+/** Chapters saved on this device, to open in the reader without asking their source. */
+export type SavedMangaIntent = {
+  manga: { id: string; title: string; cover?: string };
+  chapters: MangaChapter[];
+  index: number;
+  startPage?: number;
+};
+
+let pendingSaved: SavedMangaIntent | null = null;
+
+export function setSavedMangaIntent(intent: SavedMangaIntent): void {
+  pendingSaved = intent;
+}
+
+export function takeSavedMangaIntent(mangaId: string): SavedMangaIntent | null {
+  const p = pendingSaved;
+  pendingSaved = null;
+  return p && p.manga.id === mangaId ? p : null;
 }
 
 export type MangaChapterIntent = { mangaId: string; chapterId: string };

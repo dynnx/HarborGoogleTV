@@ -1,0 +1,124 @@
+.sh-playoff-card {
+  flex: 0 0 auto;
+  width: calc((100% - 48px) / 3.35);
+  min-width: 290px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  scroll-snap-align: start;
+}
+.sh-playoff-card h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.sh-playoff-card h3 small,
+.sh-playoff-card h4 {
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.sh-playoff-card h4 {
+  margin: 12px 0 8px;
+}
+.sh-playoff-seed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  border-top: 1px solid var(--color-edge-soft);
+  font-size: 13px;
+  text-align: start;
+}
+.sh-playoff-seed > b {
+  flex: none;
+  width: 14px;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sh-playoff-card .sh-team-logo,
+.sh-playoff-card .sh-team-logo img {
+  width: 24px;
+  height: 24px;
+}
+.sh-playoff-seed strong,
+.sh-playoff-game strong {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-playoff-seed i {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in oklch, var(--color-success) 22%, transparent);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.sh-playoff-seed > small {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sh-playoff-hunt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.sh-playoff-hunt > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.sh-playoff-hunt small {
+  color: var(--color-ink-muted);
+  font-size: 11px;
+}
+.sh-playoff-game {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-edge-soft);
+  font-size: 13px;
+  text-align: start;
+}
+.sh-playoff-game:not(:disabled):hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sh-playoff-game > small {
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-playoff-game > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 24px;
+}
+.sh-playoff-game > span small {
+  color: var(--color-ink-subtle);
+}
+.sh-playoff-game > span b {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.sh-playoff-game em {
+  color: var(--color-ink-subtle);
+  font-style: normal;
+}

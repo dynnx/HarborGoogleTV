@@ -1,15 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isAndroid } from "@/lib/platform";
 import { pushBigPicture } from "@/lib/big-picture";
-import {
-  mergeSearch,
-  searchListings,
-  type MangaListing,
-  type MangaListingPage,
-} from "@/lib/manga/directory";
-import type { MangaSummary } from "@/lib/manga/model";
-import { routedId } from "@/lib/manga/source-match";
-import { aggregateSubProviders, ensureMangaSources } from "@/lib/manga/sources";
+import type { MangaListing } from "@/lib/manga/directory";
+import { searchCatalogue } from "@/lib/manga/search-catalogue";
 import { BP_POSTER_COLUMNS, BpGrid, BpGridScroller } from "../bp-grid";
 import { useBpT } from "../bp-i18n";
 import { BpKeyboardSheet } from "../bp-keyboard-sheet";
@@ -18,7 +11,6 @@ import { markBpInteracted, setBpFocus } from "../use-bp-focus";
 import { BpMangaCard } from "./bp-manga-card";
 
 const TYPING_MS = 350;
-const SOURCE_TIMEOUT_MS = 20_000;
 
 // Back from a title lands on the same results.
 const last: { query: string; items: MangaListing[] } = { query: "", items: [] };
@@ -44,39 +36,12 @@ export function BpMangaSearch() {
     let stopped = false;
     setState("busy");
     const timer = window.setTimeout(() => {
-      let page: MangaListingPage | null = null;
-      let failed = false;
-      const hits: MangaSummary[] = [];
-      const show = () => {
+      void searchCatalogue(asked, (merged) => {
         if (stopped) return;
-        const merged = mergeSearch(asked, page, hits);
         last.query = asked;
         last.items = merged;
         setItems(merged);
-      };
-      const catalogue = searchListings(asked)
-        .then((next) => {
-          page = next;
-          show();
-        })
-        .catch(() => {
-          failed = true;
-        });
-      const sources = ensureMangaSources().then(() =>
-        Promise.all(
-          aggregateSubProviders().map(async (provider) => {
-            const found = await Promise.race([
-              provider.search(asked, 0).catch(() => []),
-              new Promise<MangaSummary[]>((r) => setTimeout(() => r([]), SOURCE_TIMEOUT_MS)),
-            ]);
-            hits.push(...found.map((one) => ({ ...one, id: routedId(provider.id, one.id) })));
-            // Catalogue titles come first, so a source that is quicker waits for them.
-            await catalogue;
-            if (found.length > 0) show();
-          }),
-        ),
-      );
-      void Promise.allSettled([catalogue, sources]).then(() => {
+      }).then(({ failed }) => {
         if (!stopped) setState(failed && last.items.length === 0 ? "failed" : "done");
       });
     }, TYPING_MS);

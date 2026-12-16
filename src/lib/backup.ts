@@ -184,7 +184,13 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
     key: "manga",
     label: "Manga",
     description: "Manga library, reading progress, favorites, bookmarks, and reader prefs.",
-    patterns: ["harbor.manga.", "harbor.mangaread.", "harbor.mangafav.", "harbor.mangabookmarks."],
+    patterns: [
+      "harbor.manga.",
+      "harbor.mangaread.",
+      "harbor.mangafav.",
+      "harbor.mangabookmarks.",
+      "harbor.bp.manga.",
+    ],
   },
   {
     key: "miscState",
@@ -281,6 +287,9 @@ function isPortable(key: string): boolean {
   if (key === "harbor.auth" || key.startsWith("harbor.auth.")) return false;
   if (key.startsWith(`${STREMIO_SESSION_SECRET_PREFIX}.`)) return false;
   if (key === "harbor.together.clientId") return false;
+  // Proves this device, and only this one, to the iPhones it was paired with.
+  if (key === "harbor.tvlink.identity.v1" || key.startsWith("harbor.tvlink.vault.v1."))
+    return false;
   // A link back to a watch party on this device, not something to restore elsewhere.
   if (key === "harbor.together.lastRoom") return false;
   return true;

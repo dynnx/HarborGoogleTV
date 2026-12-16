@@ -8,6 +8,7 @@ import {
   Clapperboard,
   History,
   ImagePlay,
+  BookA,
   LayoutTemplate,
   Lock,
   Minus,
@@ -40,6 +41,7 @@ export const EXTRA_CONTROL_IDS = [
   "reload-source",
   "restart-server",
   "stats",
+  "subling",
   "jump-start",
   "jump-end",
   "jump-digits",
@@ -50,6 +52,20 @@ export type ExtraControlId = (typeof EXTRA_CONTROL_IDS)[number];
 
 export function isExtraControl(id: PlayerControlId): id is ExtraControlId {
   return (EXTRA_CONTROL_IDS as readonly PlayerControlId[]).includes(id);
+}
+
+function SublingButton({ ctx }: { ctx: ExtraControlCtx }) {
+  const t = useT();
+  const { settings, update } = useSettings();
+  const on = settings.sublingInPlayer;
+  const label = on ? t("Turn Subling off") : t("Turn Subling on");
+  return (
+    <Tooltip label={withHotkey(label, "playerSubling")}>
+      <ctx.Button onClick={() => update({ sublingInPlayer: !on })} ariaLabel={label} active={on}>
+        <BookA size={ctx.iconSize} strokeWidth={1.9} />
+      </ctx.Button>
+    </Tooltip>
+  );
 }
 
 /** The bar's own button look, so an extra control matches the theme it sits in. */
@@ -126,6 +142,8 @@ export function ExtraControl({ id, ctx }: { id: ExtraControlId; ctx: ExtraContro
         </Tooltip>
       );
     }
+    case "subling":
+      return <SublingButton ctx={ctx} />;
     case "ab-loop":
       if (!x?.loop && !ctx.editing) return null;
       return <AbLoopButton ctx={ctx} />;

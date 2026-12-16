@@ -4,10 +4,13 @@ export type EsportsStream = {
   platform: "twitch" | "youtube" | "kick" | "external";
 };
 
-/** Kick's documented standalone chat page, opened in a separate window. */
+/** Kick's and Twitch's own standalone chat pages, opened in a separate window. */
 export function esportsChatPopoutUrl(stream: EsportsStream): string | null {
-  if (stream.platform !== "kick" || !esportsEmbedUrl(stream, "localhost")) return null;
+  if (!["kick", "twitch"].includes(stream.platform) || !esportsEmbedUrl(stream, "localhost"))
+    return null;
   const channel = new URL(stream.url).pathname.split("/").filter(Boolean)[0];
+  if (stream.platform === "twitch")
+    return `https://www.twitch.tv/popout/${encodeURIComponent(channel)}/chat`;
   return `https://kick.com/popout/${encodeURIComponent(channel)}/chat`;
 }
 
@@ -59,8 +62,11 @@ export function esportsEmbedUrl(stream: EsportsStream, hostname: string): string
       host === "youtu.be"
         ? url.pathname.slice(1)
         : url.searchParams.get("v") || url.pathname.match(/^\/(?:live|embed)\/([^/]+)/)?.[1];
-    if (id && /^[a-zA-Z0-9_-]{11}$/.test(id))
-      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=0&rel=0`;
+    if (id && /^[a-zA-Z0-9_-]{11}$/.test(id)) {
+      // A replay link points at the moment its game starts inside a long recording.
+      const start = /^\d{1,6}$/.exec(url.searchParams.get("t") ?? "")?.[0];
+      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=0&rel=0${start ? `&start=${start}` : ""}`;
+    }
   }
   return null;
 }

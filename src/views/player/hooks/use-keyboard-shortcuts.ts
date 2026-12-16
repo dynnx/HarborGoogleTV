@@ -223,6 +223,7 @@ export function useKeyboardShortcuts(params: {
   fullscreen: boolean;
   cycleSubtitles: (direction: 1 | -1) => TrackInfo | null | undefined;
   cycleAudio?: (direction: 1 | -1) => void;
+  toggleSubling?: () => void;
   onSubSize?: (direction: 1 | -1) => void;
   onDownload?: () => void;
   onCast?: () => void;
@@ -280,6 +281,7 @@ export function useKeyboardShortcuts(params: {
     togglePip,
     cycleSubtitles,
     cycleAudio,
+    toggleSubling,
     onSubSize,
     onDownload,
     onCast,
@@ -698,7 +700,7 @@ export function useKeyboardShortcuts(params: {
           h.timer = null;
           h.engaged = true;
           setHoldSpeedActive(true);
-          bridgeRef.current?.setRate(holdSpeedRate(h.baseRate));
+          bridgeRef.current?.setRate(holdSpeedRate(h.baseRate, settings.holdSpeedRate));
         }, HOLD_SPEED_DELAY_MS);
         return;
       }
@@ -915,6 +917,11 @@ export function useKeyboardShortcuts(params: {
         });
         return;
       }
+      if (match("playerSubling")) {
+        e.preventDefault();
+        if (!e.repeat) toggleSubling?.();
+        return;
+      }
       const audioForward = match("playerAudioCycle");
       if ((audioForward || match("playerAudioCycleBack")) && cycleAudio) {
         e.preventDefault();
@@ -1125,6 +1132,7 @@ export function useKeyboardShortcuts(params: {
     setShowShortcuts,
     canShowShortcuts,
     cycleAudio,
+    toggleSubling,
     onSubSize,
     onDownload,
     onCast,

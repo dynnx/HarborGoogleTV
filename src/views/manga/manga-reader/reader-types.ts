@@ -7,6 +7,8 @@ export type ReaderBg = "dark" | "gray" | "light";
 export type ReaderNavPos = "stack-br" | "stack-bl" | "sides" | "bottom";
 export type ReaderPrefs = {
   mode: ReaderMode;
+  /** Strips and pages picked to suit each title, with `mode` as the usual layout. */
+  autoLayout: boolean;
   fit: ReaderFit;
   bg: ReaderBg;
   zoom: number;

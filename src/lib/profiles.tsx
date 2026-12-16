@@ -118,6 +118,9 @@ const PROFILE_KEY_PREFIXES = [
   "harbor.mangafav.v1.",
   "harbor.mangaread.v1.",
   "harbor.mangaread.chapters.v1.",
+  "harbor.mangaread.days.v1.",
+  "harbor.manga.updates.v1.",
+  "harbor.manga.anilist-hidden.v1.",
   "harbor.manga.match.mal.v1.",
   "harbor.manga.match.anilist.v1.",
   "harbor.localwatchlist.v1.",
@@ -150,6 +153,7 @@ const PROFILE_KEY_PREFIXES = [
   "harbor.addons.disabled.",
   "harbor.stremio.freshwatched.v1.",
   "harbor.tvlink.removals.v1.",
+  "harbor.tvlink.sync.v1.",
 ];
 
 function purgeProfileStorage(id: string): void {

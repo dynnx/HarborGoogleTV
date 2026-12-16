@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { MangaUpscaleQueuePanel } from "./manga-upscale-queue";
+import { MangaSaveAheadOptions } from "./manga-options";
 import { MangaIndividualPages } from "./manga-individual-pages";
 import { DownloadUpscaleChoice, savedChapterTargets } from "./download-upscale-actions";
 import { allowFsPaths } from "@/lib/fs-scope";
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import type { MangaChapter } from "@/lib/manga/model";
+import { savedChapters as readerChapters } from "@/lib/saved-titles";
 import {
   cancelMangaDownload,
   defaultMangaDownloadDir,
@@ -36,17 +38,6 @@ import {
 } from "@/lib/manga-downloads";
 
 type MangaMeta = { id: string; title: string; cover?: string };
-
-function readerChapters(group: MangaDownloadGroup): MangaChapter[] {
-  return group.chapters
-    .filter((c) => !c.rec || c.rec.status === "done")
-    .map((c) => ({
-      id: c.chapterId,
-      chapter: c.chapterRaw === undefined ? null : c.chapterRaw,
-      pages: c.pages,
-      language: "en",
-    }));
-}
 
 function DownloadGroupSection({
   group,
@@ -388,6 +379,7 @@ export function MangaDownloadsView({
       </div>
 
       <LocationCard />
+      <MangaSaveAheadOptions />
       <MangaUpscaleQueuePanel />
       <div
         role="group"

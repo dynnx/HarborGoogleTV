@@ -18,6 +18,7 @@ import {
   type EsportsRecordMatch,
   type EsportsTeamRecord,
 } from "@/lib/sports/esports-profiles";
+import { EsportsFollowButton } from "./esports-follow-button";
 import "./esports-profile.css";
 
 function ProfileImage({ src, player = false }: { src?: string; player?: boolean }) {
@@ -285,6 +286,16 @@ export function EsportsTeamProfile({ teamId, onClose }: { teamId: number; onClos
                 ? `${t("Last recorded match")} · ${new Date(value.team.lastMatchTime).toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric" })}`
                 : t("Professional Dota 2 records")}
             </p>
+            {value?.team?.name && (
+              <EsportsFollowButton
+                team={{
+                  game: "dota2",
+                  id: String(teamId),
+                  name: value.team.name,
+                  logo: value.team.logo ?? "",
+                }}
+              />
+            )}
           </div>
         </div>
         <ProfileStatus busy={busy} error={error} partial={value?.partial} retry={retry} />

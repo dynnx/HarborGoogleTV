@@ -1,0 +1,111 @@
+.erg-games {
+  margin-top: 26px;
+}
+.erg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.erg-tabs > button:not(.sh-button) {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: var(--color-elevated);
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.erg-tabs > button[aria-pressed="true"] {
+  background: var(--color-raised);
+  color: var(--color-ink);
+}
+.erg-tabs > .sh-button {
+  margin-inline-start: auto;
+}
+.erg-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.erg-side {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.erg-side header,
+.erg-side li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.erg-side header .ea-image {
+  width: 34px;
+  height: 34px;
+}
+.erg-side header strong {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 650;
+}
+.erg-side header b {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.erg-side dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 14px 0 8px;
+}
+.erg-side dt,
+.erg-side small {
+  color: var(--color-ink-muted);
+  font-size: 11.5px;
+}
+.erg-side dd {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.erg-side li {
+  min-height: 54px;
+  border-top: 1px solid var(--color-edge-soft);
+}
+.erg-side li .ea-image {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.erg-side li > span:not(.ea-image) {
+  flex: 1;
+  min-width: 0;
+}
+.erg-side li strong,
+.erg-side li small {
+  display: block;
+}
+.erg-side li strong,
+.erg-numbers b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.erg-side li > .erg-numbers {
+  flex: none;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.erg-note {
+  margin-top: 10px;
+  color: var(--color-ink-subtle);
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .erg-sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

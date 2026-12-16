@@ -1,3 +1,4 @@
+import { CALENDAR_LEAGUES, calendarDiscipline, calendarSlice } from "./calendar-sports";
 import { allowDirectHost, safeFetch } from "@/lib/safe-fetch";
 import { isFinishedStatus, publishedDateOnly } from "./event-status";
 import { LEAGUES, LEAGUE_GROUPS, SITE_BASE } from "./espn-leagues";
@@ -46,6 +47,7 @@ export const HUB_LEAGUES = [
   ...EXPANDED_SPORTS_LEAGUES,
   ...AUSTRALIAN_DB_LEAGUES,
   ...ADDITIONAL_LEAGUES.filter((league) => /^\d+$/.test(league.path)),
+  ...CALENDAR_LEAGUES,
   {
     ...dbLeague("DOTA2", "Dota 2", "opendota", "esports"),
     logo: ESPORTS_GAMES.find((game) => game.id === "dota2")!.logo,
@@ -267,6 +269,7 @@ export async function fetchHubSlice(key: string, signal: AbortSignal): Promise<S
   if (!def) return [];
   // Esports rail titles: the match feeds carry their schedule, so a day slice has no source.
   if (def.path === "esports-feed") return [];
+  if (calendarDiscipline(def)) return calendarSlice(def, day, mode, dayStamp(new Date()));
   const paidLeague = apiLeagueForHub(leagueKey);
   if (paidLeague && mode !== "upcoming" && readSportsApiKey()) {
     const { fetchApiSportsScoreboard } = await import("./providers/api-sports");

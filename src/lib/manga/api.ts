@@ -4,6 +4,13 @@ import {
   portableMangaInfo,
   mangaName,
 } from "./portable-title";
+import {
+  catalogueListing,
+  isCatalogueId,
+  listingSummary,
+  streamCatalogueChapters,
+  type SourceAnswer,
+} from "./catalogue-title";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 import {
   activeMangaProvider,
@@ -22,6 +29,7 @@ import {
 import { suwayomiSourcesRevision } from "./sources/suwayomi/source-events";
 import { suwayomiSourceOrderRevision } from "./sources/suwayomi/source-order";
 import { mangaLibraryRevision } from "./library-events";
+import { getMangaReadingPrefs } from "./reading-prefs";
 import { loadMangaLangFilter, mangaLangFilterRevision } from "./lang-filter";
 import type { MangaChapter, MangaProvider, MangaSummary } from "./types";
 
@@ -569,6 +577,10 @@ export function searchMangaStream(
 
 export async function mangaDetail(id: string): Promise<MangaSummary | null> {
   if (isPortableMangaId(id)) return portableMangaDetail(id);
+  if (isCatalogueId(id)) {
+    const listing = await catalogueListing(id);
+    return listing && listingSummary(listing);
+  }
   await ensureMangaSources();
   const routed = routeById(id);
   const active = activeMangaSourceId();
@@ -684,6 +696,10 @@ export function mangaChapters(
   opts?: { tries?: number; timeout?: number; refresh?: boolean },
 ): Promise<MangaChapter[]> {
   if (isPortableMangaId(id)) return portableChapters(id, opts);
+  if (isCatalogueId(id)) {
+    const all: MangaChapter[] = [];
+    return streamCatalogueChapters(id, (chunk) => all.push(...chunk)).then(() => all);
+  }
   return cached(
     "chapters",
     id,
@@ -697,7 +713,7 @@ export function mangaChapters(
 }
 
 export function resumeChapters(id: string): Promise<MangaChapter[]> {
-  if (isPortableMangaId(id)) return mangaChapters(id);
+  if (isPortableMangaId(id) || isCatalogueId(id)) return mangaChapters(id);
   // Resume only needs the copy the user was reading, not every source's copy
   // by title. The aggregate title search fans out to all providers and almost
   // always exceeds the resume timeout, which pushed Continue Reading back to
@@ -738,8 +754,9 @@ export function resumeChapters(id: string): Promise<MangaChapter[]> {
 export async function streamChapters(
   id: string,
   onChunk: (chs: MangaChapter[]) => void,
-  opts?: { refresh?: boolean },
+  opts?: { refresh?: boolean; onSource?: (sourceId: string, answer: SourceAnswer) => void },
 ): Promise<void> {
+  if (isCatalogueId(id)) return streamCatalogueChapters(id, onChunk, opts?.onSource);
   if (isPortableMangaId(id)) {
     const chapters = await mangaChapters(id, opts).catch(() => [] as MangaChapter[]);
     if (chapters.length) onChunk(chapters);
@@ -777,7 +794,9 @@ export function chapterPages(chapterId: string, refresh = false) {
   const run = routed
     ? () => routed.provider.pageUrls(routed.orig)
     : (p: MangaProvider) => p.pageUrls(chapterId);
-  return cached("pages", chapterId, refresh ? 0 : 5 * MIN, run, { timeout: PAGES_TIMEOUT });
+  // MangaDex names other files with data saver on.
+  const key = getMangaReadingPrefs().dataSaver ? `${chapterId}|small` : chapterId;
+  return cached("pages", key, refresh ? 0 : 5 * MIN, run, { timeout: PAGES_TIMEOUT });
 }
 
 export function mangaTags() {

@@ -5,6 +5,7 @@ import {
   ChevronRight,
   ExternalLink,
   Gamepad2,
+  ListOrdered,
   Play,
   Radio,
   RefreshCw,
@@ -18,6 +19,11 @@ import { useDragScroll } from "@/lib/use-drag-scroll";
 import { ESPORTS_GAMES, type EsportsGameDef } from "@/lib/sports/esports-catalog";
 import type { EsportsMatch, EsportsTeam } from "@/lib/sports/esports-feeds";
 import type { EsportsStream } from "@/lib/sports/esports-streams";
+import { followedFirst } from "@/lib/sports/esports-match-rail";
+import { followsEsportsMatch } from "@/lib/sports/esports-followed-teams";
+import { useFollowedEsportsTeams } from "./esports-follow-button";
+import { LiveAlertsPanel } from "./live-alerts-panel";
+import { EsportsPowerRankings } from "./esports-power-rankings";
 import { EsportsTeams } from "./esports-teams";
 import { useEsports } from "./use-esports";
 import { EsportsImage, EsportsGameLogo } from "./esports-image";
@@ -46,7 +52,7 @@ const Team = lazy(() =>
     default: module.EsportsTeamProfile,
   })),
 );
-type Section = "matches" | "results" | "teams" | "watch";
+type Section = "matches" | "results" | "teams" | "rankings" | "watch";
 const gameDef = (id: string) => ESPORTS_GAMES.find((game) => game.id === id);
 
 export function EsportsMatchRow({
@@ -279,14 +285,22 @@ export function EsportsHub({ active, refresh = 0 }: { active: boolean; refresh?:
       );
     return [...new Map(list.map((item) => [`${item.game}:${item.id}`, item])).values()];
   }, [feeds, teams, selected, now]);
-  const live = matches.filter((item) => item.state === "live");
-  const upcoming = matches
-    .filter((item) => item.state === "upcoming")
-    .sort((a, b) => a.startMs - b.startMs);
-  const results = matches
-    .filter((item) => item.state === "recent")
-    .sort((a, b) => b.startMs - a.startMs);
-  const mainMatches = section === "results" ? results : [...live, ...upcoming];
+  const followedTeams = useFollowedEsportsTeams();
+  const followed = (item: EsportsMatch) => followsEsportsMatch(followedTeams, item);
+  const live = followedFirst(
+    matches.filter((item) => item.state === "live"),
+    followed,
+  );
+  const upcoming = followedFirst(
+    matches.filter((item) => item.state === "upcoming").sort((a, b) => a.startMs - b.startMs),
+    followed,
+  );
+  const results = followedFirst(
+    matches.filter((item) => item.state === "recent").sort((a, b) => b.startMs - a.startMs),
+    followed,
+  );
+  const mainMatches =
+    section === "results" ? results : followedFirst([...live, ...upcoming], followed);
   const events = [
     ...new Map(
       mainMatches.map((item) => [
@@ -526,6 +540,7 @@ export function EsportsHub({ active, refresh = 0 }: { active: boolean; refresh?:
             ["matches", "Live & upcoming", Radio],
             ["results", "Results", Trophy],
             ["teams", "Teams", Users],
+            ["rankings", "Rankings", ListOrdered],
             ["watch", "Watch", Play],
           ] as const
         ).map(([key, label, Icon]) => (
@@ -737,6 +752,14 @@ export function EsportsHub({ active, refresh = 0 }: { active: boolean; refresh?:
             onRetry={() => setRetry((value) => value + 1)}
           />
         )}
+        {section === "rankings" && (
+          <EsportsPowerRankings
+            selected={selected}
+            matches={matches}
+            csTeams={rankings?.teams}
+            onTeam={setSelectedTeam}
+          />
+        )}
         {section === "watch" && (
           <>
             <div className="ea-board-heading">
@@ -750,6 +773,7 @@ export function EsportsHub({ active, refresh = 0 }: { active: boolean; refresh?:
               </div>
             </div>
             <BroadcastTiles games={displayGames} onWatch={setStream} />
+            <LiveAlertsPanel onWatch={setStream} />
           </>
         )}
         {section === "matches" &&

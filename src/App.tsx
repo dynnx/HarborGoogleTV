@@ -122,10 +122,18 @@ import { useActivitySync } from "@/lib/social/use-activity-sync";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
 import { startSessionRefresh } from "@/lib/account/session-refresh-runner";
 import { useAutoDownloadRunner } from "@/lib/auto-download/runner";
+import { FestiveOverlay } from "@/components/festive/festive-overlay";
+import { ParentalGate } from "@/components/parental-gate";
+import { useOffline } from "@/lib/offline-mode";
+import { MangaUpdatesRunner } from "@/lib/manga-updates-runner";
 import { RemindersRunner } from "@/lib/reminders-runner";
 import { GameDownloadNotificationsRunner } from "@/lib/games/download-notifications-runner";
 import { GameSourceAlertsRunner } from "@/lib/games/source-alerts-runner";
 import { MangaTrackingRunner } from "@/lib/manga-tracking";
+import { OPEN_SUBLING_EVENT } from "@/lib/subling/pages";
+import { SublingEngine } from "@/components/subling/subling-engine";
+import { linkOnDesktop } from "@/lib/tv-link/port";
+import { PhoneLink } from "@/views/big-picture/phone/bp-phone-link";
 import { RemoteHostMount } from "@/lib/remote/host-mount";
 import { RemoteOpenBridge } from "@/lib/remote/remote-open-bridge";
 import { PlayOnModal } from "@/components/play-on-modal";
@@ -364,6 +372,10 @@ const PlaylistVodView = lazy(() => importVod().then((m) => ({ default: m.Playlis
 const SportsView = lazy(() => importSports().then((m) => ({ default: m.SportsView })));
 const DownloadsView = lazy(() => importDownloads().then((m) => ({ default: m.DownloadsView })));
 const MangaView = lazy(() => import("@/views/manga").then((m) => ({ default: m.MangaView })));
+const SublingView = lazy(() => import("@/views/subling").then((m) => ({ default: m.SublingView })));
+const OfflineHome = lazy(() =>
+  import("@/views/offline-home").then((m) => ({ default: m.OfflineHome })),
+);
 const EBookView = lazy(() => import("@/views/ebook").then((m) => ({ default: m.EBookView })));
 const OnboardingModal = lazy(() =>
   importOnboarding().then((m) => ({ default: m.OnboardingModal })),
@@ -621,6 +633,8 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                         <StremioLeachedExpungeRunner />
                                                         <NuvioSyncLoopRunner />
                                                         <RemoteHostMount />
+                                                        {linkOnDesktop() && <PhoneLink />}
+                                                        <SublingEngine />
                                                         <RemoteOpenBridge />
                                                       </AfterFirstPaint>
                                                       <AfterFirstPaint delayMs={1500}>
@@ -635,6 +649,7 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                         <NuvioMutationRetryRunner />
                                                         <AutoDownloadRunner />
                                                         <RemindersRunner />
+                                                        <MangaUpdatesRunner />
                                                         <GameDownloadNotificationsRunner />
                                                         <GameSourceAlertsRunner />
                                                         <MangaTrackingRunner />
@@ -1636,6 +1651,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
   const wrappedTop = topKind === "wrapped";
   const queueTop = topKind === "queue";
   const serviceTop = topKind === "service";
+  const offline = useOffline();
   const homeTop = topKind === "home";
   const moviesTop = topKind === "movies";
   const kidsTop = topKind === "kids";
@@ -1657,6 +1673,12 @@ function Shell({ onReady }: { onReady?: () => void }) {
   useEffect(() => {
     if (!sportsEnabled && (topKind === "sports" || topKind === "match-detail")) setView("live");
   }, [sportsEnabled, topKind, setView]);
+  // Subling's own code asks for one of its pages: from the player's card, its palette, a reminder.
+  useEffect(() => {
+    const open = () => setView("subling");
+    window.addEventListener(OPEN_SUBLING_EVENT, open);
+    return () => window.removeEventListener(OPEN_SUBLING_EVENT, open);
+  }, [setView]);
   const pluginCatalogues = usePluginCataloguesAvailable();
   const pluginsTop = topKind === "plugins" && pluginCatalogues && installFeatures.plugins;
   useEffect(() => {
@@ -1685,6 +1707,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
   const downloadsTop = topKind === "downloads";
   const mangaTop = topKind === "manga" && installFeatures.manga;
   const ebookTop = topKind === "ebook" && installFeatures.ebook;
+  const sublingTop = topKind === "subling";
   const peopleTop = topKind === "people";
 
   const [immersive, setImmersive] = useState(false);
@@ -1821,6 +1844,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
   const downloadsAlive = useIdleEvict(downloadsTop);
   const mangaAlive = useIdleEvict(mangaTop);
   const ebookAlive = useIdleEvict(ebookTop);
+  const sublingAlive = useIdleEvict(sublingTop);
   const peopleAlive = useIdleEvict(peopleTop);
 
   const quickLibraryVisible =
@@ -1961,16 +1985,25 @@ function Shell({ onReady }: { onReady?: () => void }) {
             className={`relative flex min-h-0 min-w-0 flex-1 flex-col ${playerActive ? "invisible" : ""}`}
           >
             {homeAlive && (
-              <div {...parkLayerProps(homeTop)}>
+              <div {...parkLayerProps(homeTop && !offline)}>
                 <Profiled id="view.home">
-                  <MemoSpooktoberHome active={homeTop} onReady={onReady} />
+                  <MemoSpooktoberHome active={homeTop && !offline} onReady={onReady} />
                 </Profiled>
+              </div>
+            )}
+            {homeTop && offline && (
+              <div {...layerProps(true)}>
+                <Suspense fallback={null}>
+                  <OfflineHome onReady={onReady} />
+                </Suspense>
               </div>
             )}
             {settingsAlive && (
               <div {...layerProps(settingsTop)}>
                 <Suspense fallback={null}>
-                  <Settings visible={settingsTop} />
+                  <ParentalGate tab="settings">
+                    <Settings visible={settingsTop} />
+                  </ParentalGate>
                 </Suspense>
               </div>
             )}
@@ -2163,7 +2196,9 @@ function Shell({ onReady }: { onReady?: () => void }) {
             {mangaAlive && (
               <div {...layerProps(mangaTop)}>
                 <Suspense fallback={null}>
-                  <MangaView />
+                  <ParentalGate tab="manga">
+                    <MangaView />
+                  </ParentalGate>
                 </Suspense>
               </div>
             )}
@@ -2171,6 +2206,13 @@ function Shell({ onReady }: { onReady?: () => void }) {
               <div {...layerProps(ebookTop)}>
                 <Suspense fallback={null}>
                   <EBookView />
+                </Suspense>
+              </div>
+            )}
+            {sublingAlive && (
+              <div {...layerProps(sublingTop)}>
+                <Suspense fallback={null}>
+                  <SublingView active={sublingTop} />
                 </Suspense>
               </div>
             )}
@@ -2484,6 +2526,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
         <SportsReminderLoop />
         <MemoryHud />
         <TabHotkeys />
+        {!player && !bigPicture && !chromeHidden && !liveTop && <FestiveOverlay />}
         {!player && <OfflineBanner />}
       </div>
     </GameAccessProvider>

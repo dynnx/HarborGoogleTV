@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { anyTabLocked, DEFAULT_HIDDEN, type HiddenTabs, type LockableTab } from "./lockable-tabs";
+import { anyTabLocked, fillHiddenTabs, type HiddenTabs, type LockableTab } from "./lockable-tabs";
 import { hashProfilePassword, verifyProfilePassword } from "./profile-password";
 import { verifyNuvioPin } from "./nuvio/nuvio-profiles";
 import { useProfiles } from "./profiles";
@@ -16,6 +16,8 @@ export { LOCKABLE_TABS, type LockableTab, type HiddenTabs } from "./lockable-tab
 
 type ParentalValue = {
   hasPin: boolean;
+  /** There are tabs to lock, and a PIN to open them again. */
+  canLock: boolean;
   locked: boolean;
   hiddenTabs: HiddenTabs;
   setTabHidden: (tab: LockableTab, hidden: boolean) => void;
@@ -31,7 +33,7 @@ export function ParentalProvider({ children }: { children: ReactNode }) {
   const { activeProfile, updateProfile, sessionUnlockedIds } = useProfiles();
 
   const hiddenTabs: HiddenTabs = useMemo(
-    () => ({ ...DEFAULT_HIDDEN, ...activeProfile?.lockedTabs }),
+    () => fillHiddenTabs(activeProfile?.lockedTabs),
     [activeProfile?.id, activeProfile?.lockedTabs],
   );
   const hasPin = !!activeProfile?.passwordHash;
@@ -39,18 +41,20 @@ export function ParentalProvider({ children }: { children: ReactNode }) {
   const wantsLock = hasPin && hasAnyLocked;
 
   const [sessionUnlockedFor, setSessionUnlockedFor] = useState<string | null>(null);
+  // Opening a profile with its PIN unlocks its tabs too, until they are locked again by hand.
+  const [relocked, setRelocked] = useState(false);
   useEffect(() => {
     setSessionUnlockedFor(null);
+    setRelocked(false);
   }, [activeProfile?.id]);
 
-  const loginUnlocked = !!activeProfile && sessionUnlockedIds.has(activeProfile.id);
+  const loginUnlocked = !relocked && !!activeProfile && sessionUnlockedIds.has(activeProfile.id);
   const locked = wantsLock && sessionUnlockedFor !== activeProfile?.id && !loginUnlocked;
 
   const setTabHidden = useCallback(
     (tab: LockableTab, hidden: boolean) => {
       if (!activeProfile) return;
-      const current = activeProfile.lockedTabs ?? DEFAULT_HIDDEN;
-      const next: HiddenTabs = { ...DEFAULT_HIDDEN, ...current, [tab]: hidden };
+      const next: HiddenTabs = { ...fillHiddenTabs(activeProfile.lockedTabs), [tab]: hidden };
       const stillAny = anyTabLocked(next);
       updateProfile(activeProfile.id, { lockedTabs: stillAny ? next : null });
     },
@@ -74,6 +78,7 @@ export function ParentalProvider({ children }: { children: ReactNode }) {
   }, [activeProfile, updateProfile]);
 
   const lock = useCallback(() => {
+    setRelocked(true);
     setSessionUnlockedFor(null);
   }, []);
 
@@ -103,6 +108,7 @@ export function ParentalProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ParentalValue>(
     () => ({
       hasPin,
+      canLock: wantsLock,
       locked,
       hiddenTabs,
       setTabHidden,
@@ -111,10 +117,16 @@ export function ParentalProvider({ children }: { children: ReactNode }) {
       lock,
       unlock,
     }),
-    [hasPin, locked, hiddenTabs, setTabHidden, setPin, clearPin, lock, unlock],
+    [hasPin, wantsLock, locked, hiddenTabs, setTabHidden, setPin, clearPin, lock, unlock],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** Whether a page is behind the PIN right now. Never without a PIN. */
+export function useTabLocked(tab: LockableTab): boolean {
+  const { locked, hiddenTabs } = useParental();
+  return locked && hiddenTabs[tab];
 }
 
 export function useParental() {

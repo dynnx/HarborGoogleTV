@@ -4,6 +4,7 @@ import type { Meta } from "@/lib/cinemeta";
 import { prepareCachedDebridStreams } from "@/lib/debrid/playback-preparation";
 import { useDebridClients } from "@/lib/debrid/registry";
 import { buildPickerConfigHash, getPickerCache, setPickerCache } from "@/lib/picker-cache";
+import { streamLimitsKey, streamLimitsOf } from "@/lib/streams/limits";
 import { useSettings } from "@/lib/settings";
 import { buildEpisodePipelineInput } from "@/lib/streams/episode-pipeline-input";
 import { hasAnimeStreamIds, preferredAnimeImdbStreamId } from "@/lib/streams/stream-ids";
@@ -34,6 +35,7 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
 
   const strictMode = settings.streamFilterLevel === "strict";
   const filterDisabled = settings.streamFilterLevel === "off";
+  const limits = streamLimitsKey(streamLimitsOf(settings));
 
   const animePreference =
     streamIds && hasAnimeStreamIds(streamIds) ? settings.animePreferImdbStreams : undefined;
@@ -48,10 +50,11 @@ export function VoyagePrefetch({ meta }: { meta: Meta }) {
         debridSlugs: debrids.map((d) => d.slug),
         scraperKeys: pluginCacheTokens(),
         filterMode: filterDisabled ? "off" : strictMode ? "strict" : "balanced",
+        limits,
         animePreferImdbStreams: animePreference,
         preferredAnimeImdbId,
       }),
-    [addons, debrids, filterDisabled, strictMode, animePreference, preferredAnimeImdbId],
+    [addons, debrids, filterDisabled, strictMode, limits, animePreference, preferredAnimeImdbId],
   );
 
   useEffect(() => {

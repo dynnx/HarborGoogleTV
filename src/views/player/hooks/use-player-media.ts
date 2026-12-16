@@ -48,6 +48,7 @@ import { publishAutoSync } from "@/components/player/autosync/autosync-store";
 import { useVideoDownload } from "./use-video-download";
 import { useWebviewMemory } from "./use-webview-memory";
 import { useCaptionsPopoutOpen } from "@/lib/player/captions-popout-state";
+import { useSublingLineShown } from "@/lib/subling/state";
 import { sdhSafeForLanguage } from "@/lib/subtitles/sdh-filter";
 
 const HDR_NATIVE_GAMMAS = new Set(["pq", "hlg"]);
@@ -315,10 +316,11 @@ export function usePlayerMedia(params: {
     sdhFilterAllowed,
   });
   const captionsPopout = useCaptionsPopoutOpen();
+  const sublingLine = useSublingLineShown();
   useEffect(() => {
     if (!subEmbed && !hdrNativeSurface && !mpvNativeWindow) return;
     if (!bridgeReady) return;
-    bridgeRef.current?.setSubVisible(subNativeRender && !captionsPopout);
+    bridgeRef.current?.setSubVisible(subNativeRender && !captionsPopout && !sublingLine);
   }, [
     subEmbed,
     mpvNativeWindow,
@@ -328,6 +330,7 @@ export function usePlayerMedia(params: {
     bridgeReady,
     bridgeKey,
     captionsPopout,
+    sublingLine,
   ]);
   useEffect(() => {
     if (engine !== "html5") return;

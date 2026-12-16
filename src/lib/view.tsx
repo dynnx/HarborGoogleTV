@@ -62,6 +62,7 @@ export type View =
   | "wrapped"
   | "manga"
   | "ebook"
+  | "subling"
   | "people";
 
 export type PlayEpisode = {
@@ -226,6 +227,7 @@ export type Frame =
   | { kind: "downloads" }
   | { kind: "manga"; mangaId?: string }
   | { kind: "ebook"; ebookId?: string }
+  | { kind: "subling" }
   | { kind: "people"; source?: RankSource; dept?: PeopleDept; focusSource?: boolean; nonce: number }
   | { kind: "service"; service: StreamingService }
   | {
@@ -518,6 +520,8 @@ function frameKey(f: Frame): string {
       return f.mangaId ? `manga:${f.mangaId}` : "manga";
     case "ebook":
       return f.ebookId ? `ebook:${f.ebookId}` : "ebook";
+    case "subling":
+      return "subling";
     case "people":
       return "people";
     case "service":
@@ -684,6 +688,7 @@ export function ViewProvider({ children }: { children: ReactNode }) {
       if (f.kind === "downloads") return "downloads";
       if (f.kind === "manga") return "manga";
       if (f.kind === "ebook") return "ebook";
+      if (f.kind === "subling") return "subling";
       if (f.kind === "people") return "people";
       if (f.kind === "home") return "home";
     }
@@ -1011,6 +1016,11 @@ export function ViewProvider({ children }: { children: ReactNode }) {
           scrollMem.current.clear();
           rowScrollMem.current.clear();
           return [{ kind: "ebook" }];
+        }
+        if (v === "subling") {
+          scrollMem.current.clear();
+          rowScrollMem.current.clear();
+          return [{ kind: "subling" }];
         }
         if (v === "people") {
           scrollMem.current.clear();

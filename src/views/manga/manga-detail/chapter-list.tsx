@@ -5,7 +5,6 @@ import {
   Check,
   ChevronDown,
   Download,
-  Globe,
   LayoutGrid,
   List,
   Loader2,
@@ -33,8 +32,10 @@ import {
   useMangaDownloadGroup,
   type MangaDownloadInfo,
 } from "@/lib/manga-downloads";
-import { activeMangaSourceId, listMangaSources, sourceIconUrl } from "@/lib/manga/sources";
+import { matchesChapter } from "@/lib/manga/chapter-search";
 import { chapterGroupKey } from "@/lib/manga/chapter-identity";
+import { setMangaReadingPrefs, useMangaReadingPrefs } from "@/lib/manga/reading-prefs";
+import { readableChapters } from "@/lib/manga/source-match";
 import { useMangaChapterContext } from "@/lib/use-manga-chapter-context";
 
 function ChapterContextButton({
@@ -42,6 +43,7 @@ function ChapterContextButton({
   mangaTitle,
   mangaCover,
   chapter,
+  readThroughChapters,
   onClick,
   className,
   children,
@@ -50,6 +52,7 @@ function ChapterContextButton({
   mangaTitle?: string;
   mangaCover?: string;
   chapter: MangaChapter;
+  readThroughChapters?: MangaChapter[];
   onClick: () => void;
   className: string;
   children: ReactNode;
@@ -58,6 +61,8 @@ function ChapterContextButton({
     { id: mangaId, title: mangaTitle ?? "", cover: mangaCover },
     chapter,
     onClick,
+    undefined,
+    readThroughChapters,
   );
   return (
     <button ref={ref} type="button" onClick={onClick} className={className}>
@@ -227,24 +232,6 @@ function ChapterProgress({ page, total }: { page: number; total: number }) {
   );
 }
 
-function chapterSourceId(id: string): string {
-  const i = id.indexOf("::");
-  return i === -1 ? "" : id.slice(0, i);
-}
-
-// The owning provider of an aggregate manga id ("providerId::orig"). A
-// single-source browse feed returns unprefixed ids, so the active source owns
-// those instead.
-function ownSourceId(mangaId?: string): string {
-  if (mangaId) {
-    const i = mangaId.indexOf("::");
-    if (i !== -1) return mangaId.slice(0, i);
-  }
-  const active = activeMangaSourceId();
-  return active === "all" ? "" : active;
-}
-
-const CHAPTER_SOURCE_KEY = "harbor.manga.chaptersource.v1.";
 const CHAPTER_SCAN_KEY = "harbor.manga.chapterscan.v1.";
 
 function readStored(key: string): string | null {
@@ -265,7 +252,13 @@ function writeStored(key: string, value: string): void {
 }
 
 function isCurrentChapter(progress: MangaProgressEntry | undefined, c: MangaChapter): boolean {
-  if (!progress) return false;
+  if (
+    !progress ||
+    progress.completed ||
+    progress.titleStatus === "completed" ||
+    !progress.chapterId
+  )
+    return false;
   return progress.chapterId === c.id;
 }
 
@@ -331,98 +324,6 @@ function ChapterDownloadButton({
   );
 }
 
-function SourceIcon({ iconUrl }: { iconUrl?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!iconUrl || failed) return <Globe size={15} className="text-ink-subtle" />;
-  return (
-    <img
-      src={iconUrl}
-      alt=""
-      className="h-[15px] w-[15px] shrink-0 rounded-[3px] object-cover"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-function SourceRow({
-  label,
-  iconUrl,
-  active,
-  onClick,
-}: {
-  label: string;
-  iconUrl?: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`flex w-full items-center gap-2 px-4 py-2.5 text-left text-[14px] transition-colors hover:bg-raised ${
-        active ? "text-ink" : "text-ink-muted"
-      }`}
-    >
-      {active ? <Check size={15} className="text-accent" /> : <span className="w-[15px]" />}
-      <SourceIcon iconUrl={iconUrl} />
-      <span className="truncate">{label}</span>
-    </button>
-  );
-}
-
-function SourceFilterDropdown({
-  options,
-  selected,
-  onSelect,
-}: {
-  options: Array<{ id: string; name: string; iconUrl?: string }>;
-  selected: string;
-  onSelect: (id: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    window.addEventListener("mousedown", onDown);
-    return () => window.removeEventListener("mousedown", onDown);
-  }, [open]);
-  const t = useT();
-  const active = options.find((o) => o.id === selected);
-  return (
-    <div ref={rootRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 items-center gap-2 rounded-xl border border-edge-soft bg-surface/60 px-4 text-[14px] text-ink transition-colors hover:border-edge hover:bg-elevated/60"
-      >
-        <SourceIcon iconUrl={active?.iconUrl} />
-        <span>{active ? active.name : t("All sources")}</span>
-        <ChevronDown
-          size={16}
-          className={`text-ink-subtle transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
-        <div className="absolute right-0 z-30 mt-2 max-h-80 w-56 overflow-y-auto rounded-xl border border-edge-soft bg-elevated py-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
-          <SourceRow label={t("All sources")} active={!selected} onClick={() => onSelect("")} />
-          {options.map((o) => (
-            <SourceRow
-              key={o.id}
-              label={o.name}
-              iconUrl={o.iconUrl}
-              active={o.id === selected}
-              onClick={() => onSelect(o.id)}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 function AnimeEndTag() {
   const t = useT();
   return (
@@ -459,6 +360,9 @@ export function ChapterList({
   mangaTitle,
   mangaCover,
   animeEndChapter,
+  readElsewhere,
+  everyCopy = false,
+  sources,
   pending = false,
   onRefresh,
   scrollRoot,
@@ -472,27 +376,26 @@ export function ChapterList({
   mangaTitle?: string;
   mangaCover?: string;
   animeEndChapter?: number;
+  /** Chapters read in another source's copy, by their group key. */
+  readElsewhere?: ReadonlySet<string>;
+  /** List each translation of a chapter instead of one. */
+  everyCopy?: boolean;
+  /** The choice of source, above the chapters. */
+  sources?: ReactNode;
   pending?: boolean;
   onRefresh?: () => void;
   scrollRoot?: RefObject<HTMLElement | null>;
 }) {
   const t = useT();
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<"newest" | "oldest">("oldest");
+  const { newestFirst } = useMangaReadingPrefs();
+  const [unreadOnly, setUnreadOnly] = useState(false);
   const [view, setView] = useState<ChapterView>(readView);
   const [range, setRange] = useState<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [sourceFilter, setSourceFilterState] = useState("");
   const [scanFilter, setScanFilterState] = useState("");
-  const filterInitRef = useRef("");
-  const userPickedSourceRef = useRef(false);
   const batch = useMangaDownloadBatch(mangaId ?? "");
 
-  const chooseSource = (id: string) => {
-    userPickedSourceRef.current = true;
-    setSourceFilterState(id);
-    writeStored(CHAPTER_SOURCE_KEY + (mangaId ?? ""), id);
-  };
   const chooseScan = (name: string) => {
     setScanFilterState(name);
     writeStored(CHAPTER_SCAN_KEY + (mangaId ?? ""), name);
@@ -502,45 +405,9 @@ export function ChapterList({
     localStorage.setItem(VIEW_KEY, view);
   }, [view]);
 
-  // A new manga resets the one-shot filter handling below.
   useEffect(() => {
-    userPickedSourceRef.current = false;
+    setScanFilterState(readStored(CHAPTER_SCAN_KEY + (mangaId ?? "")) ?? "");
   }, [mangaId]);
-
-  const sourceOptions = useMemo(() => {
-    const all = listMangaSources();
-    const ids = new Set<string>();
-    for (const c of chapters) ids.add(chapterSourceId(c.id));
-    return [...ids].filter(Boolean).map((sid) => {
-      const s = all.find((x) => x.id === sid);
-      return { id: sid, name: s?.name ?? sid, iconUrl: s ? sourceIconUrl(s) : undefined };
-    });
-  }, [chapters]);
-
-  // Restore the persisted source/scanlator filter, defaulting to the owning
-  // source instead of "All" as soon as that source has chapters. Waiting for
-  // every source would leave the filter on "All" for the whole refresh.
-  useEffect(() => {
-    const key = mangaId ?? "";
-    if (!key || filterInitRef.current === key || userPickedSourceRef.current) return;
-    const stored = readStored(CHAPTER_SOURCE_KEY + key);
-    const own = ownSourceId(mangaId);
-    let next: string | null = null;
-    if (stored && sourceOptions.some((o) => o.id === stored)) {
-      next = stored;
-    } else if (stored === "") {
-      next = "";
-    } else if (own && sourceOptions.some((o) => o.id === own)) {
-      next = own;
-    } else if (!pending) {
-      next = "";
-    }
-    if (next == null) return;
-    filterInitRef.current = key;
-    setSourceFilterState(next);
-    const storedScan = readStored(CHAPTER_SCAN_KEY + key);
-    setScanFilterState(storedScan ?? "");
-  }, [mangaId, pending, sourceOptions]);
 
   useEffect(() => {
     setRange(null);
@@ -549,18 +416,10 @@ export function ChapterList({
 
   const progress = useMangaProgressEntry(mangaId, mangaTitle);
   const readIds = useReadMangaChapterIds(mangaId);
-  const isRead = (c: MangaChapter) => c.serverRead === true || readIds.has(c.id);
+  const isRead = (c: MangaChapter) =>
+    c.serverRead === true || readIds.has(c.id) || readElsewhere?.has(chapterGroupKey(c)) === true;
 
-  useEffect(() => {
-    if (pending) return;
-    if (sourceFilter && !sourceOptions.some((o) => o.id === sourceFilter)) setSourceFilterState("");
-  }, [sourceOptions, sourceFilter, pending]);
-
-  const rawScoped = useMemo(
-    () =>
-      sourceFilter ? chapters.filter((c) => chapterSourceId(c.id) === sourceFilter) : chapters,
-    [chapters, sourceFilter],
-  );
+  const rawScoped = chapters;
 
   const sameChapterIds = useMemo(() => {
     const ids = new Map<string, string[]>();
@@ -586,10 +445,10 @@ export function ChapterList({
     if (scanFilter && !scanOptions.some((o) => o.name === scanFilter)) chooseScan("");
   }, [scanOptions, scanFilter, pending]);
 
-  const scoped = useMemo(
-    () => (scanFilter ? rawScoped.filter((c) => displayGroup(c.group) === scanFilter) : rawScoped),
-    [rawScoped, scanFilter],
-  );
+  const scoped = useMemo(() => {
+    if (scanFilter) return rawScoped.filter((c) => displayGroup(c.group) === scanFilter);
+    return everyCopy ? rawScoped : readableChapters(rawScoped, selectedLang);
+  }, [rawScoped, scanFilter, everyCopy, selectedLang]);
 
   const animeEndId = useMemo(() => {
     if (animeEndChapter == null) return null;
@@ -627,10 +486,7 @@ export function ChapterList({
   const q = query.trim().toLowerCase();
   const searched = useMemo(() => {
     if (!q) return scoped;
-    return scoped.filter((c) => {
-      const label = c.chapter == null ? "oneshot" : `chapter ${c.chapter}`;
-      return label.includes(q) || (c.title?.toLowerCase().includes(q) ?? false);
-    });
+    return scoped.filter((c) => matchesChapter(c, q));
   }, [scoped, q]);
 
   const showPager = !q && scoped.length > 60 && ranges.length > 1;
@@ -641,12 +497,17 @@ export function ChapterList({
   }, [searched, showPager, range, nums]);
 
   const ascending = useMemo(
-    () => [...narrowed].sort((a, b) => (nums.get(a.id) ?? 0) - (nums.get(b.id) ?? 0)),
-    [narrowed, nums],
+    () =>
+      narrowed
+        .filter((c) => !unreadOnly || !isRead(c))
+        .sort((a, b) => (nums.get(a.id) ?? 0) - (nums.get(b.id) ?? 0)),
+    // isRead changes with these two.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [narrowed, nums, unreadOnly, readIds, readElsewhere],
   );
   const ordered = useMemo(
-    () => (sort === "newest" ? [...ascending].reverse() : ascending),
-    [ascending, sort],
+    () => (newestFirst ? [...ascending].reverse() : ascending),
+    [ascending, newestFirst],
   );
   const visible = useMemo(() => ordered.slice(0, visibleCount), [ordered, visibleCount]);
   const remaining = ordered.length - visible.length;
@@ -660,8 +521,9 @@ export function ChapterList({
     overscan: 8,
   });
   const readChapter = (chapter: MangaChapter) => {
-    const index = ascending.findIndex((c) => c.id === chapter.id);
-    onRead(ascending, index >= 0 ? index : 0);
+    const readingList = [...scoped].sort((a, b) => (nums.get(a.id) ?? 0) - (nums.get(b.id) ?? 0));
+    const index = readingList.findIndex((c) => c.id === chapter.id);
+    onRead(readingList, index >= 0 ? index : 0);
   };
   const showMore = () => setVisibleCount((n) => n + PAGE_SIZE);
   const refreshButton = onRefresh && (
@@ -686,6 +548,7 @@ export function ChapterList({
           <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Chapters")}</h2>
           {refreshButton}
         </div>
+        {sources}
         <div className="rounded-2xl border border-edge-soft bg-surface/40 px-6 py-14 text-center">
           {pending ? (
             <p className="flex items-center justify-center gap-2 text-[15px] text-ink-muted">
@@ -732,6 +595,7 @@ export function ChapterList({
         mangaTitle={mangaTitle}
         mangaCover={mangaCover}
         chapter={c}
+        readThroughChapters={pending ? undefined : rawScoped}
         onClick={() => readChapter(c)}
         className={`group relative flex min-h-[64px] w-full items-center justify-between gap-4 ${last ? "" : "border-b border-edge-soft/60 "}px-5 py-3.5 text-start transition-colors hover:bg-elevated/40 ${
           cur ? "bg-accent/5" : ""
@@ -784,7 +648,7 @@ export function ChapterList({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-baseline gap-3">
           <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Chapters")}</h2>
-          <span className="text-[15px] text-ink-subtle">{chapters.length}</span>
+          <span className="text-[15px] text-ink-subtle">{scoped.length}</span>
           {pending && (
             <span className="flex items-center gap-1.5 text-[12.5px] text-ink-subtle">
               <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" />
@@ -819,15 +683,30 @@ export function ChapterList({
               <button
                 key={s}
                 type="button"
-                onClick={() => setSort(s)}
+                aria-pressed={newestFirst === (s === "newest")}
+                onClick={() => setMangaReadingPrefs({ newestFirst: s === "newest" })}
                 className={`h-9 rounded-lg px-4 text-[13px] font-medium transition-colors ${
-                  sort === s ? "bg-elevated text-ink" : "text-ink-muted hover:text-ink"
+                  newestFirst === (s === "newest")
+                    ? "bg-elevated text-ink"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {s === "newest" ? t("Newest") : t("Oldest")}
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            aria-pressed={unreadOnly}
+            onClick={() => setUnreadOnly((v) => !v)}
+            className={`h-11 rounded-xl border px-4 text-[13px] font-medium transition-colors ${
+              unreadOnly
+                ? "border-accent bg-accent/12 text-accent"
+                : "border-edge-soft bg-surface/60 text-ink-muted hover:bg-elevated/60 hover:text-ink"
+            }`}
+          >
+            {t("Unread only")}
+          </button>
           {mangaId && ascending.length > 0 && (
             <button
               type="button"
@@ -878,18 +757,13 @@ export function ChapterList({
               )}
             </button>
           )}
-          {sourceOptions.length > 1 && (
-            <SourceFilterDropdown
-              options={sourceOptions}
-              selected={sourceFilter}
-              onSelect={chooseSource}
-            />
-          )}
           {langs.length > 1 && (
             <LangDropdown langs={langs} selected={selectedLang} onSelect={onSelectLang} />
           )}
         </div>
       </div>
+
+      {sources}
 
       <div className="relative">
         <Search
@@ -971,7 +845,11 @@ export function ChapterList({
 
       {ordered.length === 0 ? (
         <div className="rounded-2xl border border-edge-soft bg-surface/40 px-6 py-14 text-center">
-          <p className="text-[15px] text-ink-muted">{t("No chapters match your search.")}</p>
+          <p className="text-[15px] text-ink-muted">
+            {unreadOnly && !q
+              ? t("Every chapter here is read.")
+              : t("No chapters match your search.")}
+          </p>
         </div>
       ) : view === "list" ? (
         <div className="overflow-hidden rounded-2xl border border-edge-soft bg-surface/40">
@@ -1013,6 +891,7 @@ export function ChapterList({
                 mangaTitle={mangaTitle}
                 mangaCover={mangaCover}
                 chapter={c}
+                readThroughChapters={pending ? undefined : rawScoped}
                 onClick={() => readChapter(c)}
                 className={`group relative flex min-h-[64px] flex-col justify-between gap-2 rounded-xl border bg-surface/60 px-4 py-3.5 text-start transition-colors hover:bg-elevated/60 ${
                   cur ? "border-accent/70" : "border-edge-soft hover:border-edge"

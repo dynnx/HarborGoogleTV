@@ -30,6 +30,8 @@ export const DURABLE_PREFIXES = [
   // Manga reading position per title and the chapters marked read, one key per profile.
   "harbor.mangaread.v1",
   "harbor.mangaread.chapters.v1",
+  // Manga chapters finished per day.
+  "harbor.mangaread.days.v1",
   // Bookmarks and annotations made in the manga and eBook readers (not eBook line positions or resume points).
   "harbor.mangabookmarks.v1",
   "harbor.ebook.bookmarks.v1",
@@ -54,6 +56,10 @@ export const DURABLE_PREFIXES = [
   // Sports reminders and streams attached to leagues or games.
   "harbor.sports.reminders.v1",
   "harbor.sports.sources.v1",
+  // Esports teams you follow.
+  "harbor.sports.esports-teams.v1",
+  // Twitch channels to be told about when they go live.
+  "harbor.sports.live-alerts.v1",
   // Discovery queue saves and blocks (not the snoozes).
   "harbor.feed.saved",
   "harbor.feed.blocked",
@@ -69,6 +75,9 @@ export const DURABLE_PREFIXES = [
   "harbor.media-server.connections.v1",
   "harbor.auto-download.v1",
   "harbor.kids.learn.v1",
+  // How manga is read: layouts and languages picked per title, and the reader's own choices.
+  "harbor.bp.manga.v1",
+  "harbor.manga.reader.v1",
   // Which title a manga place on the TV belongs to.
   "harbor.manga.listings.v1",
 ];
