@@ -59,8 +59,11 @@ export function esportsEmbedUrl(stream: EsportsStream, hostname: string): string
       host === "youtu.be"
         ? url.pathname.slice(1)
         : url.searchParams.get("v") || url.pathname.match(/^\/(?:live|embed)\/([^/]+)/)?.[1];
-    if (id && /^[a-zA-Z0-9_-]{11}$/.test(id))
-      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=0&rel=0`;
+    if (id && /^[a-zA-Z0-9_-]{11}$/.test(id)) {
+      // A replay link points at the moment its game starts inside a long recording.
+      const start = /^\d{1,6}$/.exec(url.searchParams.get("t") ?? "")?.[0];
+      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=0&rel=0${start ? `&start=${start}` : ""}`;
+    }
   }
   return null;
 }

@@ -169,6 +169,8 @@ export default defineConfig(({ mode }) => {
           "www.googleapis.com",
           "www.wikidata.org",
           "api.deepseek.com",
+          "lolesports.com",
+          "valorantesports.com",
         ].map((host) => [
           `/api-proxy/${host}`,
           {

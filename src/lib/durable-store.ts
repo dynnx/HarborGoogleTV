@@ -54,6 +54,8 @@ export const DURABLE_PREFIXES = [
   // Sports reminders and streams attached to leagues or games.
   "harbor.sports.reminders.v1",
   "harbor.sports.sources.v1",
+  // Esports teams you follow.
+  "harbor.sports.esports-teams.v1",
   // Discovery queue saves and blocks (not the snoozes).
   "harbor.feed.saved",
   "harbor.feed.blocked",

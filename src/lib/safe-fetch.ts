@@ -99,6 +99,8 @@ const PROXY_HOSTS = new Set([
   "kick.com",
   "prosettings.net",
   "cdn.cloudflare.steamstatic.com",
+  "lolesports.com",
+  "valorantesports.com",
 ]);
 const DEV_PROXY_HOSTS = new Set([
   "mcp-api.op.gg",
@@ -123,6 +125,8 @@ const DEV_PROXY_HOSTS = new Set([
   "www.googleapis.com",
   "www.wikidata.org",
   "api.deepseek.com",
+  "lolesports.com",
+  "valorantesports.com",
 ]);
 
 const PROXY_SUFFIXES = [
@@ -161,7 +165,7 @@ function webProxyAvailable(): boolean {
 }
 
 function rewriteForWeb(url: string, init?: RequestInit): { url: string; init?: RequestInit } {
-  if (isTauri) return { url, init };
+  if (isTauri || typeof window === "undefined") return { url, init };
   let parsed: URL;
   try {
     parsed = new URL(url);
