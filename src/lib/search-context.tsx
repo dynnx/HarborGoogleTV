@@ -196,12 +196,16 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   // Until the native answer is here the store reports every component as installed. An optional
   // source is not asked before that, so no query is sent for a component that was left out.
   const installFeaturesReady = useInstallFeaturesReady();
-  const mangaAllowed = settings.mangaEnabled && installFeaturesReady && installFeatures.manga;
+  const { locked, hiddenTabs } = useParental();
+  const mangaAllowed =
+    settings.mangaEnabled &&
+    installFeaturesReady &&
+    installFeatures.manga &&
+    !(locked && hiddenTabs.manga);
   const musicAllowed = installFeaturesReady && installFeatures.music;
   const ebookAllowed = installFeaturesReady && installFeatures.ebook;
   const playlists = usePlaylists();
   const { authKey } = useAuth();
-  const { hiddenTabs } = useParental();
   const [open, setOpen] = useState(false);
   const [query, setQueryState] = useState("");
   const [results, setResults] = useState<SearchResults | null>(null);

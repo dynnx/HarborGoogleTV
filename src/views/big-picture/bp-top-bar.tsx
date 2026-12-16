@@ -89,6 +89,7 @@ const TABS: BpTab[] = [
     kind: "manga",
     label: "Manga",
     icon: () => <NavGlyph name="manga" className="h-[26px] w-[26px] p-[2px]" />,
+    parentalKey: "manga",
     navId: "manga",
   },
   // Deliberately not gated on hasLive. A TV-only viewer has never seen the

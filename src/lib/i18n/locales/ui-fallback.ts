@@ -1,6 +1,15 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "Lock tabs now": "Lock tabs now",
+  "Confirm your current PIN to change which tabs are locked.":
+    "Confirm your current PIN to change which tabs are locked.",
+  "{page} is locked. Enter this profile's PIN to open it.":
+    "{page} is locked. Enter this profile's PIN to open it.",
+  "Enter PIN": "Enter PIN",
+  "This page is locked": "This page is locked",
+  "Leave Big Picture and enter this profile's PIN to open it.":
+    "Leave Big Picture and enter this profile's PIN to open it.",
   "Offline mode is on": "Offline mode is on",
   "Go online": "Go online",
   "Home and Manga show only what is saved on this device.":

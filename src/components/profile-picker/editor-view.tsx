@@ -14,6 +14,8 @@ import { useEffect, useRef, useState } from "react";
 import traktLogo from "@/assets/trakt.svg";
 import simklLogo from "@/assets/simkl.png";
 import { AddonsIcon } from "@/components/icons/addons-icon";
+import { NavGlyph } from "@/components/icons/nav-glyph";
+import { SettingsIcon } from "@/components/icons/settings-icon";
 import { AnimeIcon } from "@/components/icons/anime-icon";
 import { CalendarIcon } from "@/components/icons/calendar-icon";
 import { DiscoverIcon } from "@/components/icons/discover-icon";
@@ -24,7 +26,7 @@ import { SportsIcon } from "@/components/icons/sports-icon";
 import { TvIcon } from "@/components/icons/tv-icon";
 import {
   anyTabLocked,
-  DEFAULT_HIDDEN,
+  fillHiddenTabs,
   LOCKABLE_TABS,
   type HiddenTabs,
   type LockableTab,
@@ -89,6 +91,7 @@ type SubView =
   | { kind: "pin-set" }
   | { kind: "pin-change" }
   | { kind: "pin-remove" }
+  | { kind: "pin-tabs" }
   | { kind: "tabs" }
   | { kind: "pin-delete" };
 
@@ -656,6 +659,27 @@ export function EditorView({
     );
   }
 
+  if (subView.kind === "pin-tabs" && editing?.passwordHash) {
+    const targetHash = editing.passwordHash;
+    return (
+      <PinEntry
+        key={subView.kind}
+        title={t("Enter current PIN")}
+        subtitle={t("Confirm your current PIN to change which tabs are locked.")}
+        mode="verify"
+        onBack={() => setSubView({ kind: "security" })}
+        verify={async (pin) => {
+          if (isNuvio && nuvioSlot) {
+            const res = await verifyNuvioPin(nuvioSlot, pin);
+            return { ok: res.unlocked, message: res.message };
+          }
+          return verifyProfilePassword(pin, targetHash);
+        }}
+        onComplete={() => setSubView({ kind: "tabs" })}
+      />
+    );
+  }
+
   if (
     subView.kind === "pin-delete" &&
     editing &&
@@ -736,7 +760,11 @@ export function EditorView({
             setDraftPin(null);
           }
         }}
-        onOpenTabs={() => setSubView({ kind: "tabs" })}
+        onOpenTabs={() =>
+          setSubView({
+            kind: editing?.passwordHash && anyTabLocked(editing.lockedTabs) ? "pin-tabs" : "tabs",
+          })
+        }
         canLockTabs={canEditAdvanced}
       />
     );
@@ -1793,6 +1821,8 @@ function TabIcon({ iconKey }: { iconKey: LockableTabMeta["iconKey"] }) {
       return <SportsIcon active={false} />;
     case "anime":
       return <AnimeIcon active={false} />;
+    case "manga":
+      return <NavGlyph name="manga" className="h-[26px] w-[26px] p-[2px]" />;
     case "liveTv":
       return <LiveTvIcon active={false} />;
     case "calendar":
@@ -1801,6 +1831,8 @@ function TabIcon({ iconKey }: { iconKey: LockableTabMeta["iconKey"] }) {
       return <LibraryIcon active={false} />;
     case "addons":
       return <AddonsIcon active={false} />;
+    case "settings":
+      return <SettingsIcon active={false} />;
   }
 }
 
@@ -1814,7 +1846,7 @@ function TabsView({
   onSave: (next: HiddenTabs) => void;
 }) {
   const t = useT();
-  const [tabs, setTabs] = useState<HiddenTabs>({ ...DEFAULT_HIDDEN, ...initial });
+  const [tabs, setTabs] = useState<HiddenTabs>(() => fillHiddenTabs(initial));
   const toggle = (key: LockableTab) => setTabs((prev) => ({ ...prev, [key]: !prev[key] }));
   const count = Object.values(tabs).filter(Boolean).length;
   return (

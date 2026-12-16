@@ -122,6 +122,7 @@ import { useActivitySync } from "@/lib/social/use-activity-sync";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
 import { startSessionRefresh } from "@/lib/account/session-refresh-runner";
 import { useAutoDownloadRunner } from "@/lib/auto-download/runner";
+import { ParentalGate } from "@/components/parental-gate";
 import { useOffline } from "@/lib/offline-mode";
 import { MangaUpdatesRunner } from "@/lib/manga-updates-runner";
 import { RemindersRunner } from "@/lib/reminders-runner";
@@ -1984,7 +1985,9 @@ function Shell({ onReady }: { onReady?: () => void }) {
             {settingsAlive && (
               <div {...layerProps(settingsTop)}>
                 <Suspense fallback={null}>
-                  <Settings visible={settingsTop} />
+                  <ParentalGate tab="settings">
+                    <Settings visible={settingsTop} />
+                  </ParentalGate>
                 </Suspense>
               </div>
             )}
@@ -2177,7 +2180,9 @@ function Shell({ onReady }: { onReady?: () => void }) {
             {mangaAlive && (
               <div {...layerProps(mangaTop)}>
                 <Suspense fallback={null}>
-                  <MangaView />
+                  <ParentalGate tab="manga">
+                    <MangaView />
+                  </ParentalGate>
                 </Suspense>
               </div>
             )}

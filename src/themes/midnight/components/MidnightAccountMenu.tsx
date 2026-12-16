@@ -21,6 +21,7 @@ import {
   Users,
 } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { useParental } from "@/lib/parental";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { getSecondaryPrivileges } from "@/lib/profiles/privileges";
@@ -276,6 +277,7 @@ function MidnightAccountPanel({
   openGroups: () => void;
 }) {
   const t = useT();
+  const { canLock, locked, lock } = useParental();
   const { settings } = useSettings();
   const isNuvio = settings.accountProvider === "nuvio";
   const previewShape = usePreviewShape();
@@ -913,6 +915,22 @@ function MidnightAccountPanel({
                 </button>
               )}
             </div>
+          )}
+
+          {canLock && !locked && (
+            <button
+              type="button"
+              tabIndex={0}
+              role="menuitem"
+              onClick={() => {
+                lock();
+                setMenuOpen(false);
+              }}
+              className={`${ITEM} border-t border-white/10`}
+            >
+              <Lock size={14} strokeWidth={2.2} />
+              <span>{t("Lock tabs now")}</span>
+            </button>
           )}
 
           {/* 6. Sign Out / Sign In */}

@@ -12,10 +12,13 @@ export function ParentalPinModal({
   mode,
   verify,
   kids = false,
+  reason,
 }: {
   mode: Mode;
   verify?: (pin: string) => Promise<boolean>;
   kids?: boolean;
+  /** What the PIN is asked for, where it is not Settings. */
+  reason?: string;
 }) {
   const t = useT();
   const [stage, setStage] = useState<"enter" | "confirm">("enter");
@@ -107,7 +110,7 @@ export function ParentalPinModal({
     mode.kind === "unlock"
       ? kids
         ? t("Ask a grown-up to enter the parent PIN.")
-        : t("Parental controls are on. Enter your PIN to access settings.")
+        : (reason ?? t("Parental controls are on. Enter your PIN to access settings."))
       : stage === "enter"
         ? t("You'll need this to access settings while controls are on.")
         : t("Type the same PIN one more time.");
