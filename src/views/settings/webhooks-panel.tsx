@@ -2,7 +2,12 @@ import { useSubTabs } from "./sub-tabs";
 import { Globe, Library, Star } from "./icons";
 import { useRef, useState } from "react";
 import traktLogo from "@/assets/trakt.svg";
-import { fireWebhook, type WebhookKind, type WebhookPayload } from "@/lib/calendar";
+import {
+  ensureDesktopNotifyPermission,
+  fireWebhook,
+  type WebhookKind,
+  type WebhookPayload,
+} from "@/lib/calendar";
 import { useAuth } from "@/lib/auth";
 import { useSettings, type Settings } from "@/lib/settings";
 import { useTrakt } from "@/lib/trakt/provider";
@@ -99,6 +104,11 @@ export function WebhooksPanel() {
 
   const setNotify = (key: "notifyMovies" | "notifyTv" | "notifyAnime", on: boolean) =>
     update({ webhooks: { ...settings.webhooks, [key]: on } });
+
+  const setMangaAlerts = async (on: boolean) => {
+    update({ mangaChapterAlerts: on });
+    if (on) await ensureDesktopNotifyPermission();
+  };
 
   const send = async (kind: WebhookKind) => {
     if (inFlightRef.current[kind]) return;
@@ -222,6 +232,17 @@ export function WebhooksPanel() {
               sub={t("Include anime episodes and seasons, even when TV is turned off.")}
               value={settings.webhooks.notifyAnime}
               onChange={(v) => setNotify("notifyAnime", v)}
+            />
+          </Section>
+
+          <Section title={t("Manga")}>
+            <ToggleRow
+              label={t("New manga chapters")}
+              sub={t(
+                "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.",
+              )}
+              value={settings.mangaChapterAlerts}
+              onChange={(v) => void setMangaAlerts(v)}
             />
           </Section>
         </>

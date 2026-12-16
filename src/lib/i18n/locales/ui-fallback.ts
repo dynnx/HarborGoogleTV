@@ -1,6 +1,13 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "New manga chapters": "New manga chapters",
+  "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.":
+    "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.",
+  "New chapters": "New chapters",
+  "Hide these new chapters": "Hide these new chapters",
+  "{n} new chapters": "{n} new chapters",
+  "Ch. {first} to {last}": "Ch. {first} to {last}",
   "Mahou Shoujo": "Mahou Shoujo",
   Manhwa: "Manhwa",
   Manhua: "Manhua",

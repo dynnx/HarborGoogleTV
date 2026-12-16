@@ -606,6 +606,7 @@ export function parseStoredSettings(raw: string | null): {
           ? parsed.localSubtitleToastPosition
           : DEFAULT.localSubtitleToastPosition,
       castAlwaysTranscode: parsed.castAlwaysTranscode ?? DEFAULT.castAlwaysTranscode,
+      mangaChapterAlerts: parsed.mangaChapterAlerts !== false,
       mangaUpscaleQuality: parsed.mangaUpscaleQuality === "best" ? "best" : "fast",
       mangaAdaptiveEnhancement: parsed.mangaAdaptiveEnhancement === true,
       mangaUpscaleAutoDownload: parsed.mangaUpscaleAutoDownload !== false,

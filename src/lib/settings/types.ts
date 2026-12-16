@@ -437,6 +437,8 @@ export type Settings = {
   playerSmartDirs: Record<string, string>;
   /** Levels the slow-GPU guard took off, by content and resolution ("anime:FHD"). */
   playerSmartStepDown: Record<string, number>;
+  /** Notify when a title being read or saved gets a new chapter. */
+  mangaChapterAlerts: boolean;
   mangaUpscaleEnabled: boolean;
   mangaUpscaleQuality: "fast" | "best";
   mangaAdaptiveEnhancement: boolean;
