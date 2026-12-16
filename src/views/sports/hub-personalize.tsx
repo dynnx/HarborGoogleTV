@@ -33,6 +33,7 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
   const [showOdds, setShowOdds] = useState(settings.sportsShowOdds);
   const [hiddenRows, setHiddenRows] = useState(settings.sportsHiddenRows);
   const [onlyMine, setOnlyMine] = useState(settings.sportsOnlyMyTeams);
+  const [hideScores, setHideScores] = useState(settings.sportsHideScores);
   const [teamReminders, setTeamReminders] = useState(settings.sportsTeamReminders);
   const [step, setStep] = useState(0);
   const [leagues, setLeagues] = useState(selected);
@@ -116,6 +117,7 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
       sportsHiddenRows: hiddenRows,
       sportsOnlyMyTeams: onlyMine,
       sportsTeamReminders: teamReminders,
+      sportsHideScores: hideScores,
     });
     onClose();
   }
@@ -170,6 +172,14 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
               onChange={(event) => setShowOdds(event.target.checked)}
             />
           </label>
+        )}
+        {step === 0 && (
+          <SetupSwitch
+            title={t("Hide scores until I ask")}
+            description={t("Scores and winners stay covered until you open a game and show them.")}
+            checked={hideScores}
+            onChange={setHideScores}
+          />
         )}
         {step === 0 && (
           <PersonalizeRows

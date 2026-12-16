@@ -809,6 +809,10 @@ export type Settings = {
   pluginsPosterQuality: boolean;
   cwPerProfile: boolean;
   closeToTray: boolean;
+  /** Ask for Touch ID, the password or the profile's PIN when Harbor opens or comes back. */
+  appLock: boolean;
+  /** The page Harbor opens on, one of START_PAGES. */
+  startPage: string;
   trayAlwaysOnTop: boolean;
   pauseMinimized: boolean;
   pauseUnfocused: boolean;

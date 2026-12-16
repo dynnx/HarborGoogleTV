@@ -1,3 +1,4 @@
+import { SportsTodayLine } from "./sports/today-line";
 import { CALENDAR_SOURCE } from "@/lib/sports/calendar-sports";
 import { SportsSelect } from "./sports/sports-select";
 import { SportsHotEventsSkeleton, SportsRailSkeleton } from "./sports/sports-skeletons";
@@ -332,6 +333,7 @@ function SportsHubView({ active = false }: { active?: boolean }) {
         <div>
           <span className="sh-eyebrow">HARBOR SPORTS</span>
           <h1>{t("Every game. Your game.")}</h1>
+          <SportsTodayLine games={all} />
         </div>
         <SportsPersonalizeHint active={active && !setup} onPersonalize={() => setSetup(true)} />
       </header>

@@ -1,6 +1,7 @@
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import { Section, Segmented } from "../shared";
+import { OpeningSection } from "../opening-section";
 import { TrayRow } from "../tray-row";
 import { DownloadsSection } from "../player-panel";
 import { DesktopOnlyBlock, isTauri } from "../player-panel/internals";
@@ -29,6 +30,8 @@ export function SystemTab() {
           </div>
         )}
       </Section>
+
+      <OpeningSection />
 
       {isTauri && (
         <Section

@@ -258,6 +258,10 @@ export const jikanByGenre = (genreId: number, page = 1) =>
     page,
   });
 
+/** The best rated anime that fit, or the order the caller asks for. */
+export const jikanBest = (params: Record<string, string | number>, page = 1) =>
+  jikanQuery("/anime", { order_by: "score", sort: "desc", sfw: "true", ...params, page });
+
 export const jikanSearchByTitle = (title: string, limit = 1) =>
   jikanQuery("/anime", {
     q: title,

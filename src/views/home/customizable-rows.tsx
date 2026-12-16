@@ -11,9 +11,15 @@ import { TopRankCard } from "@/components/top-rank-card";
 import { LetterboxdRowMenu } from "@/components/letterboxd/letterboxd-row-menu";
 import { useLetterboxd } from "@/lib/stremboxd/provider";
 import { useT } from "@/lib/i18n";
-import { homeRowAddonLabel, type HomeRowCustomization } from "@/lib/home-customization";
+import {
+  homeRowAddonLabel,
+  isRowHidden,
+  isRowRanked,
+  type HomeRowCustomization,
+} from "@/lib/home-customization";
 import { useViewActions } from "@/lib/view";
 import type { HomeRow } from "./home-types";
+import { HomeMangaRow, HomeSportsRow } from "./own-rows";
 import { RowControls } from "./row-controls";
 import type { WatchedSet } from "@/lib/playback-history";
 import { collapseWatchedKeys, isTitleWatched } from "@/lib/watched-title";
@@ -22,6 +28,14 @@ import { useSettings } from "@/lib/settings";
 type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
 const BUILT_IN_HOME_ROW_TITLES: Readonly<Record<string, string>> = {
+  "home-sports": "Your Games",
+  "home-manga": "Continue Reading",
+  "tmdb-top10-mix": "Top 10 Today",
+  "tmdb-airing-today": "Airing Today",
+  "tmdb-anime-crunchyroll": "On Crunchyroll",
+  "tmdb-anime-netflix": "Netflix Anime",
+  "tmdb-anime-manga": "Based on Manga",
+  "tmdb-anime-long": "Long-Running Series",
   "library-groups": "My Groups",
   "christmas-picks": "Christmas Picks",
   "tmdb-trending-movies": "Trending This Week",
@@ -252,7 +266,7 @@ const CustomizableRow = memo(function CustomizableRow({
   );
   const isWatched = (m: { id: string; name?: string }) =>
     isTitleWatched(m, { traktKeys, localWatched, stremioWatched });
-  const hidden = customization.hidden.includes(row.key);
+  const hidden = isRowHidden(customization, row.key);
   if (hidden && !editMode) return null;
   let metas = row.metas.filter((m) => typeof m.id === "string");
   if (homeLanguages && homeLanguages.length > 0) {
@@ -261,8 +275,9 @@ const CustomizableRow = memo(function CustomizableRow({
   if (hideWatched) metas = metas.filter((m) => !isWatched(m));
   if (hideUnreleased) metas = metas.filter((m) => !isUnreleased(m));
   if (
-    (hideWatched || hideUnreleased || (homeLanguages && homeLanguages.length > 0)) &&
     metas.length === 0 &&
+    !editMode &&
+    !row.kind &&
     !row.sourceRow &&
     !row.libraryGroups
   )
@@ -273,10 +288,14 @@ const CustomizableRow = memo(function CustomizableRow({
   const viewAll = row.fetcher
     ? () => openGrid({ title, fetcher: row.fetcher!, initial: row.metas, initialPage: 0 })
     : undefined;
-  const ranked = (customization.numerals ?? []).includes(row.key) && metas.length >= 10;
+  const ranked = isRowRanked(customization, row) && metas.length >= 10;
   const renderRow = () => {
     let rowEl;
-    if (row.libraryGroups) {
+    if (row.kind === "sports") {
+      rowEl = <HomeSportsRow title={title} />;
+    } else if (row.kind === "manga") {
+      rowEl = <HomeMangaRow title={title} />;
+    } else if (row.libraryGroups) {
       rowEl = <HomeGroups title={title} groups={row.libraryGroups} />;
     } else if (row.sourceRow) {
       rowEl = (
@@ -333,7 +352,7 @@ const CustomizableRow = memo(function CustomizableRow({
           onRename={(label) => onRename(row.key, label)}
           onResetName={() => onRename(row.key, "")}
           isRenamed={row.key in customization.renamed}
-          numeralsActive={(customization.numerals ?? []).includes(row.key)}
+          numeralsActive={isRowRanked(customization, row)}
           canNumerals={row.metas.length >= 10}
           onToggleNumerals={() => onToggleNumerals(row.key)}
           heroActive={customization.heroSource === row.key}

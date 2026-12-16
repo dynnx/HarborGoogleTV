@@ -3,6 +3,7 @@ import type { Meta } from "@/lib/cinemeta";
 import {
   GENRE,
   jikanAiringNow,
+  jikanBest,
   jikanByEra,
   jikanByGenre,
   jikanTopAiring,
@@ -24,6 +25,9 @@ export type Spec = {
   rank?: boolean;
   pool?: RowPool;
 };
+
+/** The first of January, this many years back. */
+const yearsAgo = (years: number) => `${new Date().getFullYear() - years}-01-01`;
 
 export const SPECS: Spec[] = [
   { key: "airing", title: "Airing Now", fetcher: jikanAiringNow },
@@ -105,6 +109,110 @@ export const SPECS: Spec[] = [
     title: "Horror & Supernatural",
     pool: "genre",
     fetcher: (p) => jikanByGenre(GENRE.Horror, p),
+  },
+  {
+    key: "recent-best",
+    title: "Best of the Last Few Years",
+    fetcher: (p) => jikanBest({ type: "tv", start_date: yearsAgo(3), min_score: 8 }, p),
+  },
+  {
+    key: "new-movies",
+    title: "New Anime Movies",
+    fetcher: (p) => jikanBest({ type: "movie", start_date: yearsAgo(3), status: "complete", order_by: "members" }, p),
+  },
+  {
+    key: "ghibli",
+    title: "Studio Ghibli",
+    fetcher: (p) => jikanBest({ producers: 21 }, p),
+  },
+  {
+    key: "era-classics",
+    title: "Classics (80s and Earlier)",
+    pool: "era",
+    fetcher: (p) => jikanBest({ start_date: "1960-01-01", end_date: "1989-12-31" }, p),
+  },
+  {
+    key: "shounen",
+    title: "Shounen Hits",
+    pool: "genre",
+    fetcher: (p) => jikanBest({ genres: 27, type: "tv", min_score: 7.5 }, p),
+  },
+  {
+    key: "seinen",
+    title: "Seinen",
+    pool: "genre",
+    fetcher: (p) => jikanBest({ genres: 42, type: "tv", min_score: 7.5 }, p),
+  },
+  {
+    key: "shoujo",
+    title: "Shoujo",
+    pool: "genre",
+    fetcher: (p) => jikanBest({ genres: 25, type: "tv", min_score: 7.3 }, p),
+  },
+  {
+    key: "genre-comedy",
+    title: "Comedy",
+    pool: "genre",
+    fetcher: (p) => jikanByGenre(GENRE.Comedy, p),
+  },
+  {
+    key: "genre-drama",
+    title: "Drama",
+    pool: "genre",
+    fetcher: (p) => jikanByGenre(GENRE.Drama, p),
+  },
+  {
+    key: "genre-mystery",
+    title: "Mystery",
+    pool: "genre",
+    fetcher: (p) => jikanByGenre(GENRE.Mystery, p),
+  },
+  {
+    key: "genre-thriller",
+    title: "Thriller",
+    pool: "genre",
+    fetcher: (p) => jikanByGenre(GENRE.Thriller, p),
+  },
+  {
+    key: "genre-adventure",
+    title: "Adventure",
+    pool: "genre",
+    fetcher: (p) => jikanByGenre(GENRE.Adventure, p),
+  },
+  {
+    key: "genre-sports",
+    title: "Sports",
+    pool: "genre",
+    fetcher: (p) => jikanByGenre(GENRE.Sports, p),
+  },
+  {
+    key: "genre-music",
+    title: "Music",
+    pool: "genre",
+    fetcher: (p) => jikanByGenre(GENRE.Music, p),
+  },
+  {
+    key: "movies-fantasy",
+    title: "Fantasy Movies",
+    pool: "genre",
+    fetcher: (p) => jikanBest({ type: "movie", genres: GENRE.Fantasy, min_score: 7 }, p),
+  },
+  {
+    key: "movies-scifi",
+    title: "Sci-Fi Movies",
+    pool: "genre",
+    fetcher: (p) => jikanBest({ type: "movie", genres: GENRE.SciFi, min_score: 7 }, p),
+  },
+  {
+    key: "movies-romance",
+    title: "Romance Movies",
+    pool: "genre",
+    fetcher: (p) => jikanBest({ type: "movie", genres: GENRE.Romance, min_score: 7 }, p),
+  },
+  {
+    key: "kids",
+    title: "Family & Kids",
+    fetcher: (p) => jikanBest({ genres: 15, order_by: "members" }, p),
   },
 ];
 

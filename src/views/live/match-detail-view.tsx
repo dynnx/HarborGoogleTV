@@ -1,7 +1,8 @@
 import { ScoreMetric, ScoreBreakdown } from "@/views/sports/score-breakdown";
+import { useGameCover } from "@/lib/sports/hide-scores";
 import { TeamProfileLink, teamIdentity } from "@/views/sports/team-profile-link";
 import { lazy, useState, useMemo, useRef } from "react";
-import { ArrowLeft, ArrowUp } from "lucide-react";
+import { ArrowLeft, ArrowUp, Eye } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { useView } from "@/lib/view";
 import { openUrl } from "@/lib/window";
@@ -40,16 +41,34 @@ const HubEventPage = lazy(() =>
 
 export function MatchDetailView({
   eventGames,
+  game: opened,
   ...props
 }: {
   game: SportsGame;
   shellBackAvailable?: boolean;
   eventGames?: SportsGame[];
 }) {
-  return eventGames ? (
-    <HubEventPage {...props} games={eventGames} />
+  const t = useT();
+  const { game, covered, reveal } = useGameCover(opened);
+  const page = eventGames ? (
+    <HubEventPage {...props} game={game} games={eventGames} />
   ) : (
-    <HeadToHeadMatchDetail {...props} />
+    <HeadToHeadMatchDetail {...props} game={game} />
+  );
+  return (
+    <>
+      {page}
+      {covered && (
+        <button
+          className="sh-button primary"
+          style={{ position: "absolute", bottom: 28, insetInlineEnd: 32, zIndex: 20 }}
+          onClick={reveal}
+        >
+          <Eye size={18} />
+          {t("Show the score")}
+        </button>
+      )}
+    </>
   );
 }
 

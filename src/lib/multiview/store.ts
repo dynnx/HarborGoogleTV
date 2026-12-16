@@ -17,6 +17,7 @@ export type MultiviewState = {
 };
 
 const LAYOUT_KEY = "harbor.multiview.layout";
+const LAST_KEY = "harbor.multiview.last";
 const SPLIT_KEY = "harbor.multiview.split";
 const SPLIT_ROW_KEY = "harbor.multiview.split-row";
 const SPLIT_ROW2_KEY = "harbor.multiview.split-row2";
@@ -74,6 +75,19 @@ export function layoutSlotCount(l: Layout): number {
   return 4;
 }
 
+/** The channels that were on last time, for "Open last channels". They never start by themselves. */
+export function lastMultiviewChannels(): (SlotChannel | null)[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(LAST_KEY) ?? "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved
+      .slice(0, MAX_SLOTS)
+      .map((one) => (typeof one?.url === "string" && typeof one?.name === "string" ? one : null));
+  } catch {
+    return [];
+  }
+}
+
 export function useMultiviewStore() {
   const [slots, setSlots] = useState<(SlotChannel | null)[]>(() =>
     Array.from({ length: MAX_SLOTS }, () => null),
@@ -109,8 +123,15 @@ export function useMultiviewStore() {
     setSlots((cur) => {
       const next = cur.slice();
       next[i] = ch;
+      if (next.some(Boolean)) persist(LAST_KEY)(JSON.stringify(next));
       return next;
     });
+  }, [persist]);
+
+  const openLast = useCallback(() => {
+    const last = lastMultiviewChannels();
+    setSlots(Array.from({ length: MAX_SLOTS }, (_, at) => last[at] ?? null));
+    setAudioFocus(Math.max(0, last.findIndex(Boolean)));
   }, []);
 
   const setLayout = useCallback(
@@ -181,6 +202,7 @@ export function useMultiviewStore() {
     split3a,
     split3b,
     setSlot,
+    openLast,
     setLayout,
     setAudioFocus,
     setSplit,

@@ -12,11 +12,14 @@ export function ParentalPinModal({
   mode,
   verify,
   kids = false,
+  onTop = false,
   reason,
 }: {
   mode: Mode;
   verify?: (pin: string) => Promise<boolean>;
   kids?: boolean;
+  /** Above everything, the cover of a locked Harbor included. */
+  onTop?: boolean;
   /** What the PIN is asked for, where it is not Settings. */
   reason?: string;
 }) {
@@ -128,7 +131,7 @@ export function ParentalPinModal({
 
   return createPortal(
     <div
-      className="pointer-events-auto fixed inset-0 z-[280] flex items-center justify-center bg-black/72 backdrop-blur-md animate-in fade-in duration-200"
+      className={`pointer-events-auto fixed inset-0 ${onTop ? "z-[9001]" : "z-[280]"} flex items-center justify-center bg-black/72 backdrop-blur-md animate-in fade-in duration-200`}
       onClick={(e) => {
         if (e.target === e.currentTarget) mode.onCancel();
       }}
