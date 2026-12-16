@@ -296,7 +296,7 @@ test("global search queries only the components this installation has", () => {
     bigPicture,
     /const mangaInstalled = useInstallFeaturesReady\(\) && installFeatures\.manga;/,
   );
-  assert.match(bigPicture, /manga: settings\.mangaEnabled && mangaInstalled,/);
+  assert.match(bigPicture, /manga: settings\.mangaEnabled && mangaInstalled && !mangaLocked,/);
   const gateDependencies = bigPicture.match(/useMemo<BpSourceGates>\([^[]*\[([^\]]*)\]/)?.[1];
   assert.match(gateDependencies ?? "", /\bmangaInstalled\b/);
 });
