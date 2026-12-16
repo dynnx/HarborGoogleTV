@@ -185,6 +185,21 @@ async fn open_door(
     Ok((door, port))
 }
 
+/// The name in System Settings > Sharing; a Mac's host name is often just "Mac".
+fn computer_name() -> String {
+    #[cfg(target_os = "macos")]
+    if let Ok(output) = std::process::Command::new("/usr/sbin/scutil")
+        .args(["--get", "ComputerName"])
+        .output()
+    {
+        let name = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        if !name.is_empty() {
+            return name;
+        }
+    }
+    crate::harbor_lan::identity().name
+}
+
 fn advertise(id: &str, name: &str, port: u16) -> Result<(ServiceDaemon, String), String> {
     let daemon = ServiceDaemon::new().map_err(|e| e.to_string())?;
     let props = HashMap::from([
@@ -219,7 +234,7 @@ fn shut() {
 #[tauri::command]
 pub async fn phone_link_start(app: AppHandle, id: String, port: u16) -> Result<LinkReady, String> {
     shut();
-    let name = crate::harbor_lan::identity().name;
+    let name = computer_name();
     let closing = CancellationToken::new();
     let ask: Ask = Arc::new(move |request| {
         // The main window alone: a request carries the phone's token.
