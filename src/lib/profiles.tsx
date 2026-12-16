@@ -118,6 +118,8 @@ const PROFILE_KEY_PREFIXES = [
   "harbor.mangafav.v1.",
   "harbor.mangaread.v1.",
   "harbor.mangaread.chapters.v1.",
+  "harbor.mangaread.days.v1.",
+  "harbor.manga.updates.v1.",
   "harbor.manga.match.mal.v1.",
   "harbor.manga.match.anilist.v1.",
   "harbor.localwatchlist.v1.",

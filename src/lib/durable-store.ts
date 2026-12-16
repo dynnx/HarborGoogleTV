@@ -30,6 +30,8 @@ export const DURABLE_PREFIXES = [
   // Manga reading position per title and the chapters marked read, one key per profile.
   "harbor.mangaread.v1",
   "harbor.mangaread.chapters.v1",
+  // Manga chapters finished per day.
+  "harbor.mangaread.days.v1",
   // Bookmarks and annotations made in the manga and eBook readers (not eBook line positions or resume points).
   "harbor.mangabookmarks.v1",
   "harbor.ebook.bookmarks.v1",
