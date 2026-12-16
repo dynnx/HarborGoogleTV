@@ -1,4 +1,6 @@
 import { lazy } from "react";
+import { isAndroidTv } from "@/lib/platform";
+import { bpRingMoving } from "./bp-ring-motion";
 
 /**
  * What a split route shows while its chunk resolves.
@@ -112,12 +114,26 @@ const WARM: Array<() => Promise<unknown>> = [
 
 let warmed = false;
 
+// A stick has one slow core to spare and little memory. Reading ahead may not
+// compete with the remote or with a video, so it goes one piece at a time and
+// only while nobody is doing anything.
+const TV_STEP_MS = 700;
+
+/** Runs `work` at the next moment the remote has rested and no video is open. */
+export function whenBpQuiet(work: () => void, afterMs = TV_STEP_MS): void {
+  window.setTimeout(() => {
+    if (bpRingMoving() || document.documentElement.dataset.mpvEmbed) whenBpQuiet(work);
+    else work();
+  }, afterMs);
+}
+
 export function bpWarmRoutes(): void {
   if (warmed) return;
   warmed = true;
   let i = 0;
-  const idle: (cb: () => void) => void =
-    typeof requestIdleCallback === "function"
+  const idle: (cb: () => void) => void = isAndroidTv()
+    ? whenBpQuiet
+    : typeof requestIdleCallback === "function"
       ? (cb) => requestIdleCallback(() => cb(), { timeout: 2000 })
       : (cb) => window.setTimeout(cb, 120);
   const next = () => {

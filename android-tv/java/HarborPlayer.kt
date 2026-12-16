@@ -195,10 +195,15 @@ class HarborPlayer(private val activity: MainActivity, private val web: WebView)
     activity.keepScreenOn(false)
   }
 
+  // The page works through every report, so a paused video, which has nothing
+  // new to say, reports once a second. Any change is sent at once by `events`.
+  private var quiet = 0
   private val tick = object : Runnable {
     override fun run() {
-      if (exo == null) return
-      state()
+      val p = exo ?: return
+      val resting = !p.playWhenReady && p.playbackState == Player.STATE_READY
+      quiet = if (resting) (quiet + 1) % 4 else 0
+      if (quiet == 0) state()
       main.postDelayed(this, 250)
     }
   }

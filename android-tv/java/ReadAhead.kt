@@ -18,7 +18,9 @@ import kotlin.concurrent.thread
  * Wi-Fi brings in, and once that queue is full everything waits for it: picture,
  * sound, remote control and Android itself.
  *
- * Nothing here knows about Android, so it can be tested on a computer.
+ * Nothing here knows about Android, so it can be tested on a computer. Its rules
+ * are in android-tv/formal, with a checker that tries them in every order. Change
+ * them there too.
  */
 class ReadAhead private constructor(
   private val url: String,
@@ -102,7 +104,15 @@ class ReadAhead private constructor(
           users++
           break
         }
-        failure?.let { throw IOException(it.message, it) }
+        // Other parts may fail while this one is still arriving.
+        if (here?.loading != true) failure?.let {
+          // The player asks again after an error, and that has to be a new try:
+          // the Wi-Fi may be back by then.
+          failures = 0
+          failure = null
+          lock.notifyAll()
+          throw IOException(it.message, it)
+        }
         val filled = here?.filled ?: 0
         if (filled != seen) {
           seen = filled
@@ -146,14 +156,25 @@ class ReadAhead private constructor(
       if (closed) return
       closed = true
       lock.notifyAll()
-      open.filterNotNull()
+      open.any { it != null }
     }
     workers.forEach { it.interrupt() }
     // A worker waiting for the network would hold on to the memory for up to 20
     // seconds, just when the next video wants it. Hanging up is network work
     // too, which the screen's thread may not do.
-    if (busy.isNotEmpty()) thread(isDaemon = true) { busy.forEach { runCatching { it.disconnect() } } }
+    if (busy) thread(isDaemon = true) { hangUp() }
     leave()
+  }
+
+  // Again until all are gone: one that is only just connecting may not notice
+  // the first time.
+  private fun hangUp() {
+    while (true) {
+      val busy = synchronized(lock) { open.filterNotNull() }
+      if (busy.isEmpty()) return
+      busy.forEach { runCatching { it.disconnect() } }
+      Thread.sleep(100)
+    }
   }
 
   private fun work(me: Int, into: ByteBuffer) {
@@ -172,16 +193,31 @@ class ReadAhead private constructor(
         }
       }
       val mine = chunk ?: return
-      try {
+      val error = try {
         fetch(me, index, mine, into)
-        synchronized(lock) { failures = 0 }
-      } catch (e: IOException) {
-        if (!recover(e)) return
-      } finally {
-        synchronized(lock) {
-          mine.loading = false
-          lock.notifyAll()
+        null
+      } catch (e: Exception) {
+        // Hanging up on a connection in use can upset it in other ways too, and
+        // anything uncaught here would close the app.
+        e as? IOException ?: IOException(e)
+      }
+      // Given back before any pause, so another worker can try it meanwhile.
+      val pause = synchronized(lock) {
+        mine.loading = false
+        lock.notifyAll()
+        if (closed) return
+        if (error != null) {
+          failed(error)
+        } else {
+          failures = 0
+          failure = null
+          0L
         }
+      }
+      try {
+        if (pause > 0) Thread.sleep(pause)
+      } catch (e: InterruptedException) {
+        return
       }
     }
   }
@@ -217,10 +253,16 @@ class ReadAhead private constructor(
   private fun fetch(me: Int, index: Long, chunk: Chunk, into: ByteBuffer) {
     val from = synchronized(lock) { direct }
     val start = index * CHUNK
-    val connection = open(from, headers, start + chunk.filled, start + chunk.size - 1)
+    var connection: HttpURLConnection? = null
     var whole = false
-    synchronized(lock) { open[me] = connection }
     try {
+      // Known to close() before it waits for the server, not only after.
+      connection = open(from, headers, start + chunk.filled, start + chunk.size - 1) {
+        synchronized(lock) {
+          if (closed) throw IOException("closed")
+          open[me] = it
+        }
+      }
       if (connection.responseCode != HttpURLConnection.HTTP_PARTIAL) {
         throw Refused(connection.responseCode, from)
       }
@@ -244,30 +286,21 @@ class ReadAhead private constructor(
     } finally {
       synchronized(lock) { open[me] = null }
       // Read to its end, a connection is used again for the next part.
-      if (!whole) connection.disconnect()
+      if (!whole) connection?.disconnect()
     }
   }
 
-  /** False when the worker should stop for good. */
-  private fun recover(e: IOException): Boolean {
-    val pause = synchronized(lock) {
-      if (closed) return false
-      failures++
-      if (e is Refused) {
-        // Busy: the service wants fewer connections. Anything else usually means
-        // the direct link ran out, so the next try starts from the first one.
-        if (e.code == 429 || e.code == 503 || e.code == 509) allowed = 1
-        else if (direct == e.from) direct = url
-      }
-      if (failures > MAX_FAILURES) failure = e
-      (250L * failures).coerceAtMost(3000)
+  // Under the lock. How long to wait before the next try, in milliseconds.
+  private fun failed(e: IOException): Long {
+    failures++
+    if (e is Refused) {
+      // Busy: the service wants fewer connections. Anything else usually means
+      // the direct link ran out, so the next try starts from the first one.
+      if (e.code == 429 || e.code == 503 || e.code == 509) allowed = 1
+      else if (direct == e.from) direct = url
     }
-    return try {
-      Thread.sleep(pause)
-      true
-    } catch (i: InterruptedException) {
-      false
-    }
+    if (failures > MAX_FAILURES) failure = e
+    return (250L * failures).coerceAtMost(3000)
   }
 
   private class Refused(val code: Int, val from: String) : IOException("Response code: $code")
@@ -300,7 +333,13 @@ class ReadAhead private constructor(
       ReadAhead(url, headers, found, memory, free)
 
     // Follows redirects itself: Java will not go from http to https on its own.
-    private fun open(url: String, headers: Map<String, String>, from: Long, to: Long): HttpURLConnection {
+    private fun open(
+      url: String,
+      headers: Map<String, String>,
+      from: Long,
+      to: Long,
+      starting: (HttpURLConnection) -> Unit = {},
+    ): HttpURLConnection {
       var target = URL(url)
       repeat(10) {
         val connection = target.openConnection() as HttpURLConnection
@@ -310,6 +349,7 @@ class ReadAhead private constructor(
         headers.forEach { (name, value) -> connection.setRequestProperty(name, value) }
         connection.setRequestProperty("Range", "bytes=$from-$to")
         connection.setRequestProperty("Accept-Encoding", "identity")
+        starting(connection)
         if (connection.responseCode !in listOf(301, 302, 303, 307, 308)) return connection
         val location = connection.getHeaderField("Location")
         connection.disconnect()

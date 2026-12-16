@@ -64,6 +64,7 @@ import {
   BpRouteFallback,
   BpStreams,
   bpWarmRoutes,
+  whenBpQuiet,
 } from "./bp-routes";
 import { bpAddonIngestRows } from "./addons/bp-addon-posters";
 import { useBpCatalog } from "./use-bp-catalog";
@@ -148,6 +149,8 @@ type BpSourcesTarget = {
   revision?: number;
 };
 
+const TV_AWARDS_AFTER_MS = 20_000;
+
 // After this many dead sources in a row the list waits for a choice.
 const AUTO_SOURCE_LIMIT = 5;
 
@@ -228,7 +231,9 @@ export function BigPictureShell() {
   useEffect(() => {
     if (introUp) return;
     bpBootSplashDismiss(true);
-    ensureBundledAwards();
+    // 2 MB to read and 16,000 titles to index, for small marks on some posters.
+    if (isAndroidTv()) whenBpQuiet(ensureBundledAwards, TV_AWARDS_AFTER_MS);
+    else ensureBundledAwards();
     bpWarmRoutes();
   }, [introUp]);
   // Setup waits for the splash. Two full-screen takeovers at z-60 at once would
