@@ -1,0 +1,24 @@
+.sh-form {
+  display: inline-flex;
+  gap: 4px;
+}
+.sh-form i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: color-mix(in oklch, var(--color-ink-subtle) 22%, transparent);
+  color: var(--color-ink-muted);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+.sh-form i[data-outcome="win"] {
+  background: color-mix(in oklch, var(--color-success) 24%, transparent);
+  color: var(--color-ink);
+}
+.sh-form i[data-outcome="loss"] {
+  background: color-mix(in oklch, var(--color-danger) 24%, transparent);
+  color: var(--color-ink);
+}

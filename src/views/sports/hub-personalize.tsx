@@ -19,6 +19,8 @@ import { LeagueLogo } from "./league-logo";
 import { SportsSelect } from "./sports-select";
 import { useSettings } from "@/lib/settings";
 import { PolymarketLogo } from "./polymarket-logo";
+import { ensureDesktopNotifyPermission } from "@/lib/calendar";
+import { PersonalizeRows, SetupSwitch } from "./personalize-rows";
 import { matchesTeamSearch, normalizeSportsSearch } from "@/lib/sports/search-text";
 
 export function HubPersonalize({ selected, onClose }: { selected: string[]; onClose: () => void }) {
@@ -26,6 +28,9 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
   const { settings, update } = useSettings();
   const fav = useFavourites();
   const [showOdds, setShowOdds] = useState(settings.sportsShowOdds);
+  const [hiddenRows, setHiddenRows] = useState(settings.sportsHiddenRows);
+  const [onlyMine, setOnlyMine] = useState(settings.sportsOnlyMyTeams);
+  const [teamReminders, setTeamReminders] = useState(settings.sportsTeamReminders);
   const [step, setStep] = useState(0);
   const [leagues, setLeagues] = useState(selected);
   const [chosenGroups, setChosenGroups] = useState<string[]>([]);
@@ -101,7 +106,13 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
       setSaveError(true);
       return;
     }
-    update({ sportsLeagues: leagues, sportsShowOdds: showOdds });
+    update({
+      sportsLeagues: leagues,
+      sportsShowOdds: showOdds,
+      sportsHiddenRows: hiddenRows,
+      sportsOnlyMyTeams: onlyMine,
+      sportsTeamReminders: teamReminders,
+    });
     onClose();
   }
   const next = () => {
@@ -155,6 +166,14 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
               onChange={(event) => setShowOdds(event.target.checked)}
             />
           </label>
+        )}
+        {step === 0 && (
+          <PersonalizeRows
+            hidden={hiddenRows}
+            onHidden={setHiddenRows}
+            onlyMine={onlyMine}
+            onOnlyMine={setOnlyMine}
+          />
         )}
         {step === 0 && (
           <div className="mb-4 flex justify-end">
@@ -220,6 +239,19 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
         )}
         {step === 2 && (
           <>
+            {teams.length > 0 && (
+              <SetupSwitch
+                title={t("Remind me of every game")}
+                description={t(
+                  "A notification on this computer 10 minutes before a team you follow plays.",
+                )}
+                checked={teamReminders}
+                onChange={(on) => {
+                  setTeamReminders(on);
+                  if (on) void ensureDesktopNotifyPermission();
+                }}
+              />
+            )}
             {teamLeagues.length > 0 ? (
               <>
                 <div className="sh-select-label">

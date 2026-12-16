@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { allowDirectHost, safeFetch } from "@/lib/safe-fetch";
 import { createTeamCatalog } from "./team-catalog";
 import { readTeamCatalogDisk, writeTeamCatalogDisk } from "./team-catalog-storage";
-import { HUB_LEAGUES, parseDbEvents } from "./hub-data";
+import { HUB_LEAGUES, hubLeague, parseDbEvents } from "./hub-data";
 import { SPORTSDB_LEAGUES } from "./providers/sportsdb";
 import { loadTeamProviderJson, readSportsDbTeamSchedule } from "./team-provider";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
@@ -205,7 +205,17 @@ function sameSide(side: SportsSide, team: TeamRef): boolean {
   return !!team.name && !!side.name && side.name.toLowerCase() === team.name.toLowerCase();
 }
 
-export function involvesTeam(game: SportsGame, team: TeamRef): boolean {
+/** "BOS" is a team in four sports, so a followed team only meets games of its own one. */
+export function involvesTeam(game: SportsGame, team: TeamRef & { leagueKey?: string }): boolean {
+  const own = team.leagueKey ? leagueOf(team.leagueKey) : undefined;
+  if (own && game.league !== own.tag) {
+    const other = hubLeague(game.league);
+    if (other && other.group !== own.group) return false;
+    // Another competition of the same sport: a club keeps its name there, not its abbreviation.
+    const named = (side: SportsSide) =>
+      !!team.name && side.name.toLowerCase() === team.name.toLowerCase();
+    return named(game.home) || named(game.away);
+  }
   return sameSide(game.home, team) || sameSide(game.away, team);
 }
 

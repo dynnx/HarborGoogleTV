@@ -690,6 +690,12 @@ export type Settings = {
   nuvioDefaultProfileId: string;
   sportsLeagues: string[];
   sportsShowOdds: boolean;
+  /** Sports home rows switched off in Personalize. */
+  sportsHiddenRows: string[];
+  /** Keep the Sports home to followed teams, once there are any. */
+  sportsOnlyMyTeams: boolean;
+  /** Notify 10 minutes before every game of a followed team. */
+  sportsTeamReminders: boolean;
   /** Scores and schedules need no provider; streams do. Off until asked for. */
   sportsWithoutProvider: boolean;
   hideSpoilers: boolean;

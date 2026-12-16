@@ -36,6 +36,12 @@ import {
 import { SportsAccessGate } from "./sports/access-gate";
 import { SportsNoProviderNote } from "./sports/no-provider-note";
 import { SportsPersonalizeHint } from "./sports/personalize-hint";
+import { gamesOfTeams, showsHomeRow, showsOnlyMyTeams } from "@/lib/sports/home-rows";
+import { hasSportsSource } from "@/lib/sports/enabled";
+import { usePlaylists } from "@/lib/iptv/playlists-store";
+import { TeamCardsRow } from "./sports/team-cards-row";
+import { HighlightsRow } from "./sports/highlights-row";
+import { ChristmasRow, PlayoffRow } from "./sports/special-rows";
 
 const LIVE_SCOREBOARDS = liveScoreboardKeys(HUB_LEAGUES);
 
@@ -48,6 +54,9 @@ const EsportsArena = lazy(() =>
 );
 const Personalize = lazy(() =>
   import("./sports/hub-personalize").then((m) => ({ default: m.HubPersonalize })),
+);
+const WatchNowRow = lazy(() =>
+  import("./sports/watch-now-row").then((m) => ({ default: m.WatchNowRow })),
 );
 const LinkedEsportsMatch = lazy(() =>
   import("./sports/esports-match").then((m) => ({ default: m.EsportsMatchView })),
@@ -250,10 +259,15 @@ function SportsHubView({ active = false }: { active?: boolean }) {
       ? selected.some((k) => HUB_LEAGUES.find((l) => l.key === k)?.tag === g.league)
       : hubLeague(g.league)?.group === group,
   );
-  const heroes = featuredEvents(live, group === "all" ? next : coming);
+  const hiddenRows = settings.sportsHiddenRows;
+  const onlyMine = showsOnlyMyTeams(settings.sportsOnlyMyTeams, fav.teams) && !browsing;
+  const mine = (games: SportsGame[]) => (onlyMine ? gamesOfTeams(games, fav.teams) : games);
+  const hasChannels = hasSportsSource(usePlaylists());
+  const shownTeams = fav.teams.filter((team) => group === "all" || team.group === group);
+  const heroes = featuredEvents(mine(live), mine(group === "all" ? next : coming));
+  const pitchGames = mine(board.games).filter((g) => hubLeague(g.league)?.group === "soccer");
   const pitchGame =
-    board.games.find((g) => g.state === "in" && hubLeague(g.league)?.group === "soccer") ||
-    board.games.find((g) => g.state === "pre" && hubLeague(g.league)?.group === "soccer");
+    pitchGames.find((g) => g.state === "in") || pitchGames.find((g) => g.state === "pre");
   const open = (game: SportsGame) => {
     const trigger = document.activeElement;
     eventTrigger.current =
@@ -527,20 +541,51 @@ function SportsHubView({ active = false }: { active?: boolean }) {
                   : "Latest saved scores",
               )}
               description={t("The action happening across your sports.")}
-              games={live}
+              games={showsHomeRow(hiddenRows, "live") ? mine(live) : []}
               onOpen={open}
               stale={board.stale}
             />
+            {hasChannels && showsHomeRow(hiddenRows, "watch") && (
+              <Suspense fallback={null}>
+                <WatchNowRow games={mine(board.games)} active={active && !setup} />
+              </Suspense>
+            )}
+            {showsHomeRow(hiddenRows, "teamCards") && (
+              <TeamCardsRow teams={shownTeams} board={all} onOpen={open} />
+            )}
             <HubRow
               title={t("Your teams")}
-              games={following.filter((g) => g.state !== "post")}
+              games={
+                showsHomeRow(hiddenRows, "teams") ? following.filter((g) => g.state !== "post") : []
+              }
               onOpen={open}
               stale={board.stale || upcoming.stale}
             />
-            {day !== today && (
+            {showsHomeRow(hiddenRows, "highlights") && (
+              <HighlightsRow
+                leagueKeys={leagues}
+                teams={shownTeams}
+                onlyMine={onlyMine}
+                active={active && !setup}
+                refresh={refresh}
+              />
+            )}
+            {showsHomeRow(hiddenRows, "christmas") && (
+              <ChristmasRow
+                leagueKeys={leagues}
+                filter={mine}
+                onOpen={open}
+                active={active}
+                refresh={refresh}
+              />
+            )}
+            {showsHomeRow(hiddenRows, "playoffs") && (
+              <PlayoffRow leagueKeys={leagues} onOpen={open} active={active} refresh={refresh} />
+            )}
+            {day !== today && showsHomeRow(hiddenRows, "schedule") && (
               <HubSchedule
                 title={dateTitle}
-                games={board.games}
+                games={mine(board.games)}
                 onOpen={open}
                 stale={board.stale}
                 loading={board.pending > 0}
@@ -550,39 +595,45 @@ function SportsHubView({ active = false }: { active?: boolean }) {
             <HubRow
               title={t("Coming up")}
               description={t("Clear your calendar. These are worth a look.")}
-              games={diverseEvents(coming)}
+              games={showsHomeRow(hiddenRows, "coming") ? diverseEvents(mine(coming)) : []}
               onOpen={open}
               stale={upcoming.stale}
             />
-            {(group === "all" || group === "combat" || group === "boxing") && (
-              <HubRow
-                title={t("Fight nights")}
-                description={t("The headline events. The full card. The next big matchup.")}
-                games={fights}
-                onOpen={open}
-                stale={upcoming.stale}
-              />
-            )}
-            {pitchGame && <HubPitchSpotlight game={pitchGame} active={active} onOpen={open} />}
-            {group === "all" && esportsLeagues.length > 0 && (
-              <Suspense fallback={<SportsRailSkeleton />}>
-                <EsportsMatchRail
-                  leagueKeys={esportsLeagues}
-                  active={active && !setup}
-                  refresh={refresh}
-                  onExplore={() => {
-                    setBrowsing(true);
-                    setGroup("esports");
-                    setLeagueFilter("");
-                    scrollRef.current?.scrollTo({ top: 0 });
-                  }}
+            {(group === "all" || group === "combat" || group === "boxing") &&
+              !onlyMine &&
+              showsHomeRow(hiddenRows, "fights") && (
+                <HubRow
+                  title={t("Fight nights")}
+                  description={t("The headline events. The full card. The next big matchup.")}
+                  games={fights}
+                  onOpen={open}
+                  stale={upcoming.stale}
                 />
-              </Suspense>
+              )}
+            {pitchGame && showsHomeRow(hiddenRows, "spotlight") && (
+              <HubPitchSpotlight game={pitchGame} active={active} onOpen={open} />
             )}
-            {day === today && (
+            {group === "all" &&
+              esportsLeagues.length > 0 &&
+              showsHomeRow(hiddenRows, "esports") && (
+                <Suspense fallback={<SportsRailSkeleton />}>
+                  <EsportsMatchRail
+                    leagueKeys={esportsLeagues}
+                    active={active && !setup}
+                    refresh={refresh}
+                    onExplore={() => {
+                      setBrowsing(true);
+                      setGroup("esports");
+                      setLeagueFilter("");
+                      scrollRef.current?.scrollTo({ top: 0 });
+                    }}
+                  />
+                </Suspense>
+              )}
+            {day === today && showsHomeRow(hiddenRows, "schedule") && (
               <HubSchedule
                 title={dateTitle}
-                games={board.games}
+                games={mine(board.games)}
                 onOpen={open}
                 stale={board.stale}
                 loading={board.pending > 0}
