@@ -1,11 +1,14 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { PlayerBridge, PlayerSnapshot, TrackInfo } from "@/lib/player/bridge";
-import { getPlaybackPosition } from "@/lib/player/playback-clock";
+import { xtreamConnections } from "@/lib/iptv/xtream";
+import { getPlaybackBuffered, getPlaybackPosition } from "@/lib/player/playback-clock";
 import { embeddedSubIndex, getCuesAnySource, resolveReadableUrl } from "@/lib/subtitles/extract";
 import { fetchAndParse, type SubCue } from "@/lib/subtitles/parser";
 import { toSrt } from "@/lib/subtitles/serialize";
 import type { OverlayStatus, PlayerPort, SublingWindow } from "./host";
-import { cutAudio, cutFrame, embeddedLines, type MediaSource } from "./native";
+import { MadeSession, type MadePlayer } from "./made";
+import { madeTexts, mayDownloadSpeech } from "./made-texts";
+import { cutAudio, cutFrame, embeddedLines, macEars, type MediaSource } from "./native";
 import { pictureRect, trackAddress, tracksForSubling } from "./player-tracks";
 
 /**
@@ -19,6 +22,8 @@ export type LinkInput = {
   mediaId: string;
   title: string;
   source: MediaSource;
+  live: boolean;
+  offersMade: boolean;
   seekTo: (sec: number) => void;
   playPauseToggle: () => void;
 };
@@ -44,6 +49,7 @@ export class SublingPlayerLink implements PlayerPort {
   private aheadUntil = { key: "", sec: 0, busy: false };
   private lastLine = "";
   private languages = { learning: "", native: "" };
+  private made: MadeSession | null = null;
 
   constructor(
     private frame: () => SublingWindow | null,
@@ -61,7 +67,12 @@ export class SublingPlayerLink implements PlayerPort {
     return this.input().title;
   }
 
+  offersMade(): boolean {
+    return this.input().offersMade;
+  }
+
   close(): void {
+    this.made?.stop();
     clearInterval(this.timer);
     this.unsubscribe();
   }
@@ -101,11 +112,17 @@ export class SublingPlayerLink implements PlayerPort {
     return this.snap?.status === "playing";
   }
 
+  /** 0 for live TV: its length grows as it plays, and Subling tells live from that. */
+  private duration(): number {
+    return this.input().live ? 0 : (this.snap?.durationSec ?? 0);
+  }
+
   private sendMedia(): void {
     const snap = this.snap;
     const { mediaId, title } = this.input();
-    if (!snap || !(snap.durationSec > 0)) return;
-    const key = `${mediaId}|${snap.durationSec}|${snap.videoWidth}x${snap.videoHeight}`;
+    const duration = this.duration();
+    if (!snap || (!duration && !snap.firstFrameReady)) return;
+    const key = `${mediaId}|${duration}|${snap.videoWidth}x${snap.videoHeight}`;
     if (key === this.sentMedia) return;
     if (!this.sentMedia.startsWith(`${mediaId}|`)) this.sentTracks = "";
     this.sentMedia = key;
@@ -113,7 +130,7 @@ export class SublingPlayerLink implements PlayerPort {
       t: "media",
       id: mediaId,
       title,
-      duration: snap.durationSec,
+      duration,
       w: snap.videoWidth,
       h: snap.videoHeight,
       time: getPlaybackPosition(),
@@ -136,7 +153,7 @@ export class SublingPlayerLink implements PlayerPort {
       // Waiting for data: Subling's clock stands still too.
       paused: !this.playing() || snap.buffering,
       speed: snap.rate,
-      duration: snap.durationSec,
+      duration: this.duration(),
       restart: settled,
       eof: snap.status === "ended",
     });
@@ -263,7 +280,7 @@ export class SublingPlayerLink implements PlayerPort {
   private async lookAhead(): Promise<void> {
     const track = this.liveTrack();
     const snap = this.snap;
-    if (!track || !snap) return;
+    if (!track || !snap || this.input().live) return;
     const key = this.sentTracks;
     const now = getPlaybackPosition();
     const ahead = this.aheadUntil;
@@ -290,6 +307,12 @@ export class SublingPlayerLink implements PlayerPort {
   chrome(shown: boolean, top: number, bottom: number): void {
     const fromPicture = Math.max(0, top - this.picturePlace().y);
     this.frame()?.__slHarbor?.chrome({ shown, top: fromPicture, bottom });
+  }
+
+  private audio(): { index: number; lang?: string } {
+    const tracks = this.snap?.audioTracks.filter((track) => !track.external) ?? [];
+    const at = tracks.findIndex((track) => track.selected);
+    return { index: Math.max(0, at), lang: tracks[at]?.lang };
   }
 
   private picturePlace() {
@@ -330,6 +353,40 @@ export class SublingPlayerLink implements PlayerPort {
     return await cutFrame(this.media(), time, maxW);
   }
 
+  /**
+   * Subtitles made from the sound, asked for over the video (public/subling/host/overlay.js).
+   * Gives back how to stop.
+   */
+  listen(language: string, asked: boolean, tell: (message: object) => void): () => void {
+    this.made?.stop();
+    const { bridge } = this.input();
+    const player: MadePlayer = {
+      picture: () => {
+        const snap = this.snap;
+        return {
+          live: this.input().live,
+          position: getPlaybackPosition(),
+          duration: snap?.durationSec ?? 0,
+          buffered: getPlaybackBuffered(),
+          paused: snap?.status === "paused",
+          waiting: !!snap?.buffering,
+          broken: snap?.status === "error",
+        };
+      },
+      media: () => this.media(),
+      audio: () => this.audio(),
+      startTime: async () =>
+        Number(await bridge.readProp?.("demuxer-start-time").catch(() => null)) || 0,
+      connections: () =>
+        xtreamConnections(this.media().url, AbortSignal.timeout(4000)).catch(() => null),
+      mayDownload: (wanted) => mayDownloadSpeech(wanted, asked),
+    };
+    const session = new MadeSession(macEars, player, madeTexts, tell);
+    this.made = session;
+    void session.start(language, asked);
+    return () => session.stop();
+  }
+
   async handle(op: string, message: Record<string, unknown>): Promise<unknown> {
     const { bridge, seekTo, playPauseToggle } = this.input();
     switch (op) {
@@ -351,11 +408,7 @@ export class SublingPlayerLink implements PlayerPort {
       case "frame":
         return { data: await this.picture(Number(message.time), Number(message.maxW)) };
       case "audio": {
-        const tracks = this.snap?.audioTracks.filter((track) => !track.external) ?? [];
-        const index = Math.max(
-          0,
-          tracks.findIndex((track) => track.selected),
-        );
+        const { index } = this.audio();
         const { start, end } = message;
         return {
           data: await cutAudio(this.media(), Number(start), Number(end), index),

@@ -34,6 +34,8 @@ import {
   sanitizeSeekStep,
   sanitizeSpeedStep,
 } from "@/lib/seek-step";
+import { Dropdown } from "@/components/dropdown";
+import { HOLD_SPEED_RATES } from "@/lib/player/hold-speed";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { Section, ToggleRow } from "./shared";
@@ -342,6 +344,22 @@ export function HotkeysPanel() {
               onBack={(seekBackStepLongSec) => update({ seekBackStepLongSec })}
               onForward={(seekForwardStepLongSec) => update({ seekForwardStepLongSec })}
             />
+            <SettingRow
+              label={t("Speed while holding")}
+              desc={t(
+                "Hold the mouse button on the video, or the play key, to speed it up until you let go.",
+              )}
+            >
+              <Dropdown
+                className="w-32"
+                value={String(settings.holdSpeedRate)}
+                onChange={(rate) => update({ holdSpeedRate: Number(rate) })}
+                options={HOLD_SPEED_RATES.map((rate) => ({
+                  value: String(rate),
+                  label: `${rate}×`,
+                }))}
+              />
+            </SettingRow>
             <SettingRow
               label={t("Clip length")}
               desc={t("How many seconds Save video clip keeps, counting back from where you are.")}

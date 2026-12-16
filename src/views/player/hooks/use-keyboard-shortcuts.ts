@@ -700,7 +700,7 @@ export function useKeyboardShortcuts(params: {
           h.timer = null;
           h.engaged = true;
           setHoldSpeedActive(true);
-          bridgeRef.current?.setRate(holdSpeedRate(h.baseRate));
+          bridgeRef.current?.setRate(holdSpeedRate(h.baseRate, settings.holdSpeedRate));
         }, HOLD_SPEED_DELAY_MS);
         return;
       }

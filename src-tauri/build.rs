@@ -105,6 +105,7 @@ fn main() {
                 }
             }
         }
+        build_swift(&manifest.join("macos"));
         println!("cargo:rustc-link-arg=-Wl,-rpath,@executable_path/../Frameworks");
         println!("cargo:rustc-link-arg=-Wl,-rpath,@loader_path/../Frameworks");
     }
@@ -168,4 +169,46 @@ fn main() {
 
     let _ = manifest;
     tauri_build::build()
+}
+
+/// Speech recognition, Now Playing and Touch ID are Swift on the Mac (`macos/*.swift`). The Swift
+/// runtime itself is part of the system.
+fn build_swift(dir: &std::path::Path) {
+    println!("cargo:rerun-if-changed={}", dir.display());
+    let mut files: Vec<PathBuf> = std::fs::read_dir(dir)
+        .expect("src-tauri/macos")
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| path.extension().is_some_and(|e| e == "swift"))
+        .collect();
+    files.sort();
+    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
+    let arch = match std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() {
+        Ok("aarch64") => "arm64",
+        _ => "x86_64",
+    };
+    let run = |args: &[&str]| -> String {
+        let output = std::process::Command::new("xcrun").args(args).output();
+        let output = output.expect("xcrun (install Xcode or its command line tools)");
+        String::from_utf8_lossy(&output.stdout).trim().to_string()
+    };
+    let status = std::process::Command::new("xcrun")
+        .args(["swiftc", "-parse-as-library", "-emit-library", "-static", "-O"])
+        .args(["-module-name", "HarborMac", "-target"])
+        .arg(format!("{arch}-apple-macosx12.0"))
+        .args(&files)
+        .arg("-o")
+        .arg(out.join("libharbor_mac.a"))
+        .status()
+        .expect("swiftc");
+    assert!(status.success(), "swiftc could not build src-tauri/macos");
+    println!("cargo:rustc-link-search=native={}", out.display());
+    println!("cargo:rustc-link-lib=static=harbor_mac");
+    let sdk = run(&["--sdk", "macosx", "--show-sdk-path"]);
+    println!("cargo:rustc-link-search=native={sdk}/usr/lib/swift");
+    let swiftc = PathBuf::from(run(&["--find", "swiftc"]));
+    if let Some(usr) = swiftc.parent().and_then(|bin| bin.parent()) {
+        println!("cargo:rustc-link-search=native={}", usr.join("lib/swift/macosx").display());
+    }
+    println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
 }

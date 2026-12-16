@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import { Shuffle } from "lucide-react";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import type { Meta } from "@/lib/cinemeta";
@@ -37,7 +38,7 @@ export function AnimeRandomButton({
         absoluteNumber: ep.absoluteNumber ?? ep.number,
         tvdbEpisodeId: ep.tvdbEpisodeId,
       },
-      { autoPlay: settings.instantPlay || settings.seasonSourceLock },
+      { autoPlay: autoPlaysEpisode(settings, metaForEp(ep), ep.seasonNumber || 1) },
     );
   };
   return (

@@ -4,6 +4,7 @@ import type { ThemeSettings } from "@/lib/theme";
 import type { CustomList } from "@/lib/lists/types";
 import type { SourceRow } from "@/lib/custom-sources";
 import type { CustomStreamFilter } from "@/lib/streams/custom-filters";
+import type { QualityLimit, SeasonPackChoice } from "@/lib/streams/limits";
 import type { ModernSort } from "@/lib/streams/modern-sort";
 import type { SourceSort } from "@/lib/streams/source-sort";
 import type { SyncIndicatorPosition } from "@/lib/sync-toast-position";
@@ -493,6 +494,8 @@ export type Settings = {
   sublingInPlayer: boolean;
   /** Its line keys (A, S, D, Q, B) come before Harbor's while it shows subtitles. */
   sublingKeysFirst: boolean;
+  /** Offer to make subtitles from the sound over a video that has none. */
+  sublingOfferMade: boolean;
   subHideSdh: boolean;
   secondarySubLang: string;
   subSecondaryPlacement: "top" | "bottom";
@@ -590,6 +593,13 @@ export type Settings = {
   mpvBufferBoost: boolean;
   mpvBufferSize: BufferSizeId;
   mpvDownmixStereo: boolean;
+  /** Dolby and DTS sound goes to the receiver untouched. */
+  audioPassthrough: boolean;
+  mpvDeinterlace: "off" | "auto" | "on";
+  /** In full screen, the display runs at a rate that suits the video. */
+  matchDisplayRate: boolean;
+  /** Speed while holding the mouse button or the play key. */
+  holdSpeedRate: number;
   volumeBoostMax: number;
   mpvTweaks: Record<string, string>;
   playerSvp: boolean;
@@ -804,6 +814,13 @@ export type Settings = {
   cwSnapshotFullQuality: boolean;
   cwPreferEpisodeStill: boolean;
   streamFilterLevel: "strict" | "balanced" | "off";
+  /** Simple limits on the found sources, see lib/streams/limits.ts. */
+  streamMinQuality: QualityLimit;
+  streamMaxQuality: QualityLimit;
+  streamHideCinema: boolean;
+  streamSeasonPacks: SeasonPackChoice;
+  streamMaxSizeGb: number;
+  streamPreferHdr: boolean;
   animePreferImdbStreams: boolean;
   blockTrackers: boolean;
   homeRows: {

@@ -124,6 +124,7 @@ export function useBpStreams(params: { meta: Meta; episode?: PlayEpisode }): BpS
     settings,
     strictMode,
     filterDisabled,
+    showEverything: forceShowAll,
     animeTitles,
   });
 
@@ -346,7 +347,10 @@ export function useBpStreams(params: { meta: Meta; episode?: PlayEpisode }): BpS
     rememberedStream,
     strictMode,
     forceShowAll,
-    canLoosen: strictMode || !filterDisabled,
+    canLoosen:
+      strictMode ||
+      !filterDisabled ||
+      (!forceShowAll && streamLimitsHide(streamLimitsOf(settings))),
     searchWider: () => setStrictMode(false),
     showEverything: () => setForceShowAll(true),
   };

@@ -809,16 +809,118 @@ mod linux {
     }
 }
 
+#[cfg(target_os = "macos")]
+mod mac {
+    use std::ffi::{c_char, CStr, CString};
+    use std::sync::OnceLock;
+    use tauri::{AppHandle, Emitter};
+
+    static APP: OnceLock<AppHandle> = OnceLock::new();
+
+    // macos/NowPlaying.swift, all on the main thread.
+    extern "C" {
+        fn harbor_now_playing_show(item: *const c_char, press: extern "C" fn(*const c_char, f64));
+        fn harbor_now_playing_moved(position: f64);
+        fn harbor_now_playing_clear();
+        #[cfg(feature = "check")]
+        fn harbor_now_playing_read() -> *mut c_char;
+    }
+
+    extern "C" fn pressed(name: *const c_char, value: f64) {
+        let Some(app) = APP.get() else { return };
+        // SAFETY: Swift passes a C string that lives until this call returns.
+        let name = unsafe { CStr::from_ptr(name) }.to_string_lossy().into_owned();
+        let _ = match name.as_str() {
+            "skip" => app.emit("harbor://media-seek-relative", value),
+            "seek" => app.emit("harbor://media-seek-absolute", value),
+            _ => app.emit("harbor://media-key", name),
+        };
+    }
+
+    pub fn init(app: &AppHandle) {
+        let _ = APP.set(app.clone());
+    }
+
+    fn on_main(run: impl FnOnce() + Send + 'static) {
+        if let Some(app) = APP.get() {
+            let _ = app.run_on_main_thread(run);
+        }
+    }
+
+    pub fn update(item: serde_json::Value) {
+        let Ok(item) = CString::new(item.to_string()) else {
+            return;
+        };
+        // SAFETY: the string is copied before the call returns.
+        on_main(move || unsafe { harbor_now_playing_show(item.as_ptr(), pressed) });
+    }
+
+    pub fn seeked(position_sec: f64) {
+        on_main(move || unsafe { harbor_now_playing_moved(position_sec) });
+    }
+
+    pub fn clear() {
+        on_main(|| unsafe { harbor_now_playing_clear() });
+    }
+
+    #[cfg(feature = "check")]
+    pub fn read() -> String {
+        // SAFETY: Swift gives a malloc'd C string, freed here.
+        unsafe {
+            let text = harbor_now_playing_read();
+            if text.is_null() {
+                return String::new();
+            }
+            let out = CStr::from_ptr(text).to_string_lossy().into_owned();
+            libc::free(text.cast());
+            out
+        }
+    }
+
+    /// As if the key was pressed, for the test build.
+    #[cfg(feature = "check")]
+    pub fn press(name: &str, value: f64) {
+        if let Ok(name) = CString::new(name) {
+            pressed(name.as_ptr(), value);
+        }
+    }
+}
+
+/// Only in the test build: what Control Center was told.
+#[cfg(all(target_os = "macos", feature = "check"))]
+#[tauri::command]
+pub fn check_now_playing(press: Option<String>, value: Option<f64>) -> String {
+    if let Some(name) = press {
+        mac::press(&name, value.unwrap_or_default());
+    }
+    mac::read()
+}
+
 pub fn ensure_started_on_setup(app: &tauri::AppHandle) {
     #[cfg(windows)]
     win::init(app);
     #[cfg(target_os = "linux")]
     linux::init(app);
-    #[cfg(not(any(windows, target_os = "linux")))]
+    #[cfg(target_os = "macos")]
+    mac::init(app);
+    #[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
     let _ = app;
 }
 
+/// What only Control Center on the Mac shows.
+#[derive(Default, serde::Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+pub struct MediaDetails {
+    live: bool,
+    rate: Option<f64>,
+    previous: Option<bool>,
+    next: Option<bool>,
+    step_sec: Option<f64>,
+}
+
 #[tauri::command]
+#[allow(clippy::too_many_arguments)]
 pub fn media_controls_update(
     playing: bool,
     title: String,
@@ -829,7 +931,30 @@ pub fn media_controls_update(
     volume: Option<f64>,
     media_type: String,
     album: Option<String>,
+    details: Option<MediaDetails>,
 ) {
+    #[cfg(target_os = "macos")]
+    {
+        let details = details.unwrap_or_default();
+        let _ = volume;
+        mac::update(serde_json::json!({
+            "playing": playing,
+            "title": title,
+            "subtitle": subtitle,
+            "album": album.unwrap_or_default(),
+            "artwork": art_url.unwrap_or_default(),
+            "duration": duration_sec.unwrap_or(0.0),
+            "position": position_sec.unwrap_or(-1.0),
+            "rate": details.rate.unwrap_or(1.0),
+            "live": details.live,
+            "music": media_type == "music",
+            "previous": details.previous.unwrap_or(true),
+            "next": details.next.unwrap_or(true),
+            "step": details.step_sec.unwrap_or(10.0),
+        }));
+    }
+    #[cfg(not(target_os = "macos"))]
+    let _ = details;
     #[cfg(windows)]
     win::update(
         playing,
@@ -857,7 +982,7 @@ pub fn media_controls_update(
     );
     #[cfg(target_os = "linux")]
     let _ = (media_type, album);
-    #[cfg(not(any(windows, target_os = "linux")))]
+    #[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
     let _ = (
         playing,
         title,
@@ -893,7 +1018,9 @@ pub fn media_controls_seeked(position_sec: f64) {
     win::seeked(position_sec);
     #[cfg(target_os = "linux")]
     linux::seeked(position_sec);
-    #[cfg(not(any(windows, target_os = "linux")))]
+    #[cfg(target_os = "macos")]
+    mac::seeked(position_sec);
+    #[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
     let _ = position_sec;
 }
 
@@ -903,4 +1030,6 @@ pub fn media_controls_clear() {
     win::clear();
     #[cfg(target_os = "linux")]
     linux::clear();
+    #[cfg(target_os = "macos")]
+    mac::clear();
 }

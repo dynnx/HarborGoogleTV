@@ -385,6 +385,7 @@ export const DEFAULT: Settings = {
   subLiftAboveControls: true,
   sublingInPlayer: true,
   sublingKeysFirst: true,
+  sublingOfferMade: false,
   subHideSdh: false,
   secondarySubLang: "",
   subSecondaryPlacement: "top",
@@ -470,6 +471,10 @@ export const DEFAULT: Settings = {
   mpvBufferBoost: false,
   mpvBufferSize: "auto",
   mpvDownmixStereo: false,
+  audioPassthrough: false,
+  mpvDeinterlace: "auto",
+  matchDisplayRate: false,
+  holdSpeedRate: 2,
   volumeBoostMax: 2,
   mpvTweaks: {},
   playerSvp: false,
@@ -618,6 +623,12 @@ export const DEFAULT: Settings = {
   cwSnapshotFullQuality: false,
   cwPreferEpisodeStill: false,
   streamFilterLevel: "strict",
+  streamMinQuality: "any",
+  streamMaxQuality: "any",
+  streamHideCinema: false,
+  streamSeasonPacks: "auto",
+  streamMaxSizeGb: 0,
+  streamPreferHdr: true,
   animePreferImdbStreams: true,
   blockTrackers: true,
   homeRows: {
@@ -764,4 +775,15 @@ export const DEFAULT: Settings = {
   auddApiKey: "",
   secondaryPrivileges: { ...DEFAULT_SECONDARY_PRIVILEGES },
   nuvioSecondaryPrivileges: { ...DEFAULT_SECONDARY_PRIVILEGES },
+};
+
+/**
+ * Where a better start was found than an option's older default. Only where nothing was saved yet,
+ * so nobody's Harbor changes under them.
+ */
+export const NEW_INSTALL: Partial<Settings> = {
+  seasonSourceLock: true,
+  autoNextStreamOnStall: true,
+  autoNextStreamOnStallSec: 15,
+  streamHideCinema: true,
 };

@@ -1,10 +1,12 @@
 import { Clock, Gauge, Pin, Plus, Settings2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  SLEEP_CHOICES,
   SLEEP_PRESETS,
   type SleepMode,
   type SleepTimerState,
 } from "@/views/player/hooks/use-sleep-timer";
+import { PLAYBACK_SPEEDS } from "@/lib/player/hold-speed";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { useMenuSide } from "../menu-side";
@@ -13,9 +15,6 @@ import { KeyChips } from "./hotkey-label";
 import type { HotkeyId } from "@/lib/hotkeys";
 import { watchOutsideMouseDown } from "@/lib/player/overlay-dismiss";
 import { PLAYBACK_RATE_MAX, stepPlaybackRate } from "@/lib/seek-step";
-
-const CURATED_SPEEDS = [0.75, 1, 1.25, 1.5, 2];
-const CURATED_SLEEP_IDS = ["30", "60", "ep", "ep2"];
 
 function formatRemaining(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));
@@ -85,7 +84,7 @@ export function SpeedMenu({
 
   const speedList = useMemo(() => {
     const entries = new Map<number, boolean>();
-    for (const s of CURATED_SPEEDS) entries.set(s, false);
+    for (const s of PLAYBACK_SPEEDS) entries.set(s, false);
     for (const s of settings.customPlaybackSpeeds) if (!entries.has(s)) entries.set(s, true);
     return [...entries.entries()]
       .map(([value, custom]) => ({ value, custom }))
@@ -95,7 +94,7 @@ export function SpeedMenu({
   const sleepList = useMemo(() => {
     const minutes = new Map<number, boolean>();
     for (const p of SLEEP_PRESETS) {
-      if (p.mode.kind === "minutes" && CURATED_SLEEP_IDS.includes(p.id))
+      if (p.mode.kind === "minutes" && SLEEP_CHOICES.includes(p.id))
         minutes.set(p.mode.total, false);
     }
     for (const m of settings.customSleepMinutes) if (!minutes.has(m)) minutes.set(m, true);
@@ -108,7 +107,7 @@ export function SpeedMenu({
         custom,
       }));
     const episodeRows = SLEEP_PRESETS.filter(
-      (p) => CURATED_SLEEP_IDS.includes(p.id) && p.mode.kind !== "minutes",
+      (p) => SLEEP_CHOICES.includes(p.id) && p.mode.kind !== "minutes",
     ).map((p) => ({ id: p.id, label: t(p.label), mode: p.mode, custom: false }));
     return [...minuteRows, ...episodeRows];
   }, [settings.customSleepMinutes, t]);
@@ -128,7 +127,7 @@ export function SpeedMenu({
   const addSpeed = (raw: number) => {
     const v = Math.round(raw * 100) / 100;
     if (!Number.isFinite(v) || v < 0.1 || v > PLAYBACK_RATE_MAX) return false;
-    if (CURATED_SPEEDS.includes(v) || settings.customPlaybackSpeeds.includes(v)) return false;
+    if (PLAYBACK_SPEEDS.includes(v) || settings.customPlaybackSpeeds.includes(v)) return false;
     update({ customPlaybackSpeeds: [...settings.customPlaybackSpeeds, v] });
     return true;
   };

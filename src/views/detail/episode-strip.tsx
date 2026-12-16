@@ -1,3 +1,4 @@
+import { autoPlaysEpisode } from "@/lib/season-lock";
 import { Check, Eye } from "lucide-react";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import { EpisodeRatingBadge } from "./episode-rating-badge";
@@ -97,7 +98,7 @@ export function EpisodeStrip({
                 overview: ep.overview || undefined,
               },
               opts: {
-                autoPlay: settings.instantPlay || settings.seasonSourceLock,
+                autoPlay: autoPlaysEpisode(settings, meta, ep.seasonNumber),
                 resume: opts?.resume,
               },
               imdbId: seriesImdbId,
@@ -269,7 +270,7 @@ function EpisodeStripCard({
         overview: ep.overview || undefined,
       },
       opts: {
-        autoPlay: settings.instantPlay || settings.seasonSourceLock,
+        autoPlay: autoPlaysEpisode(settings, meta, ep.seasonNumber),
         resume: opts?.resume ?? (!progress.watched && progress.ratio > 0.01),
       },
       imdbId: seriesImdbId,

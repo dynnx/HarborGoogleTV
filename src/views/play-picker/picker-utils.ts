@@ -9,7 +9,6 @@ import {
 import { safeFetch } from "@/lib/safe-fetch";
 import type { Meta } from "@/lib/cinemeta";
 import { addonOnlyMetadata } from "@/lib/metadata-policy";
-import type { Rejection } from "@/lib/streams/trust";
 import type { Addon } from "@/lib/addons";
 import type { DebridSlug, ScoredStream, Stream, Tier } from "@/lib/streams/types";
 import { hasCachedMarker, hasUncachedMarker } from "@/lib/streams/cached";
@@ -256,35 +255,6 @@ export function streamLeadBadge(stream: ScoredStream, t: Tier): BadgeKind {
     case "ROUGH":
       return "telesync";
   }
-}
-
-export function groupRejections(rejected: Rejection[]): Array<{ label: string; count: number }> {
-  const counts = new Map<string, number>();
-  for (const r of rejected) {
-    const label = rejectionLabel(r.reason);
-    counts.set(label, (counts.get(label) ?? 0) + 1);
-  }
-  return [...counts.entries()]
-    .map(([label, count]) => ({ label, count }))
-    .sort((a, b) => b.count - a.count);
-}
-
-export function rejectionLabel(reason: string): string {
-  if (reason.startsWith("suspicious-extension:")) return "sketchy files";
-  if (reason.startsWith("cinema-window-")) return "cam rips";
-  if (reason === "size-stub") return "tiny stubs";
-  if (reason.startsWith("size-too-large-")) return "oversized";
-  if (reason.startsWith("year-mismatch")) return "year mismatch";
-  if (reason.startsWith("season-mismatch") || reason.startsWith("episode-mismatch"))
-    return "wrong episode";
-  if (reason === "season-pack-no-file-idx") return "season packs";
-  if (reason.startsWith("scam-score-")) return "scam metadata";
-  if (reason === "dead-torrent-zero-seeders") return "dead torrents";
-  if (reason === "language-mismatch") return "language";
-  if (reason === "trailer-or-extra") return "trailers/extras";
-  if (reason === "movie-stub-too-small") return "stub files";
-  if (reason === "title-mismatch") return "wrong movie";
-  return reason;
 }
 
 export function isRoughSource(s: ScoredStream): boolean {

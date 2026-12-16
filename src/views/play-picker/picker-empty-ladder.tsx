@@ -60,6 +60,7 @@ export function PickerEmptyLadder({
     const trashRejections = rejected.filter(
       (r) =>
         r.reason.startsWith("cinema-window-") ||
+        r.reason === "limit-cinema" ||
         r.reason.startsWith("scam-score-") ||
         r.reason.startsWith("size-too-small-") ||
         r.reason === "dead-torrent-zero-seeders" ||

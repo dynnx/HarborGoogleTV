@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 import { findHotkeyMatch, isTypingTarget } from "@/lib/hotkeys";
 import type { PlayerBridge, PlayerSeekPrecision } from "@/lib/player/bridge";
 import { usePlayerControlsInset } from "@/lib/player/controls-inset";
+import { isLivePlaybackSrc } from "@/lib/player/live-src";
 import { useSettings } from "@/lib/settings";
 import {
   connectPlayer,
@@ -45,6 +46,7 @@ export function SublingLayer(props: Props) {
   const propsRef = useRef(props);
   const overridesRef = useRef(settings.hotkeys);
   const keysFirstRef = useRef(settings.sublingKeysFirst);
+  const offersMadeRef = useRef(settings.sublingOfferMade);
   const [over, setOver] = useState(false);
   const [open, setOpen] = useState(false);
   const [panel, setPanel] = useState(false);
@@ -60,6 +62,7 @@ export function SublingLayer(props: Props) {
     propsRef.current = props;
     overridesRef.current = settings.hotkeys;
     keysFirstRef.current = settings.sublingKeysFirst;
+    offersMadeRef.current = settings.sublingOfferMade;
   });
 
   // The frame's page looks for the host while it loads.
@@ -82,6 +85,8 @@ export function SublingLayer(props: Props) {
         mediaId: id,
         title,
         source: { url: src.url, headers: src.headers },
+        live: isLivePlaybackSrc(src),
+        offersMade: offersMadeRef.current,
         // To the start of a line, not to the picture a file happens to keep near it.
         seekTo: (sec) => seekTo(sec, "exact"),
         playPauseToggle,

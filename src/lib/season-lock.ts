@@ -98,3 +98,18 @@ export function clearSeasonLock(metaId: string, season?: number | null): void {
   delete all[`${metaId}|all`];
   writeAll(all);
 }
+
+/**
+ * Does an episode start by itself when it is clicked? With sources picked by hand, only once this
+ * season has a pick to go on with.
+ */
+export function autoPlaysEpisode(
+  settings: { instantPlay: boolean; seasonSourceLock: boolean },
+  meta: { id: string },
+  season?: number | null,
+): boolean {
+  if (settings.instantPlay) return true;
+  if (!settings.seasonSourceLock) return false;
+  const anime = /^(kitsu|mal|anilist|anidb):/.test(meta.id);
+  return readSeasonLock(meta.id, anime ? null : (season ?? null)) != null;
+}

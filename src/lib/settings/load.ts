@@ -44,7 +44,7 @@ const RETIRED_GEMINI = new Set([
   "gemini-pro",
   "gemini-3-pro-preview",
 ]);
-import { DEFAULT, HARBOR_CURSOR_SCALE, STORAGE_KEY } from "./defaults";
+import { DEFAULT, HARBOR_CURSOR_SCALE, NEW_INSTALL, STORAGE_KEY } from "./defaults";
 import type { Settings } from "./types";
 import { adoptLegacyPlaylists, readPlaylists } from "@/lib/iptv/playlists-store";
 import { sanitizeDisplaySelection } from "@/lib/monitors";
@@ -189,6 +189,7 @@ export function parseStoredSettings(raw: string | null): {
     return {
       settings: {
         ...DEFAULT,
+        ...NEW_INSTALL,
         seekBackStepSec: sanitizeSeekStep(legacySeekStep("back"), DEFAULT.seekBackStepSec),
         seekForwardStepSec: sanitizeSeekStep(legacySeekStep("forward"), DEFAULT.seekForwardStepSec),
       },

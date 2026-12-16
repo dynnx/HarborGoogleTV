@@ -64,6 +64,7 @@ import { CinematicLoader } from "./play-picker/cinematic-loader";
 import { DebridDownModal } from "./play-picker/debrid-down-modal";
 import { P2pConfirmModal } from "./play-picker/p2p-confirm-modal";
 import { CachedFilterPill, LanguageFilterPill } from "./play-picker/filter-pills";
+import { HiddenSources } from "./play-picker/hidden-sources";
 import { PickerEmptyLadder } from "./play-picker/picker-empty-ladder";
 import { PickerBody } from "./play-picker/picker-body";
 import { ModernList } from "./play-picker/modern/modern-list";
@@ -317,6 +318,7 @@ export function PlayPicker({
     settings,
     strictMode,
     filterDisabled,
+    showEverything: forceShowAll || isDownload,
     animeTitles,
     preferredAddonId: lastSeriesSource?.addonId ?? null,
   });
@@ -1534,6 +1536,13 @@ export function PlayPicker({
               </div>
             )}
           </>
+        )}
+
+        {pipelineDone && result && !isDownload && (
+          <HiddenSources
+            rejected={result.rejected}
+            onShowAll={forceShowAll ? undefined : () => setForceShowAll(true)}
+          />
         )}
       </PickerBody>
       {(settings.pickerLayout === "stremio" || isDownload) &&

@@ -1,4 +1,4 @@
-export const STALL_WAIT_OPTIONS = [10, 20, 30, 45, 60] as const;
+export const STALL_WAIT_OPTIONS = [10, 15, 20, 30, 45, 60] as const;
 
 const MIN_SEC = 5;
 const MAX_SEC = 120;

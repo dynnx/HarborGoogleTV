@@ -33,6 +33,8 @@ export function useHoldSpeed(params: {
   getRate: () => number;
   canEngage: () => boolean;
   setRate: (rate: number) => void;
+  /** The speed while holding. */
+  rate: number;
 }): HoldSpeed {
   const latest = useRef(params);
   latest.current = params;
@@ -107,7 +109,7 @@ export function useHoldSpeed(params: {
         return;
       }
       setActive(true);
-      latest.current.setRate(holdSpeedRate(h.baseRate));
+      latest.current.setRate(holdSpeedRate(h.baseRate, latest.current.rate));
     }, HOLD_SPEED_DELAY_MS);
   }, []);
 

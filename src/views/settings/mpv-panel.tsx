@@ -2,6 +2,7 @@ import { Info } from "./icons";
 import { useState } from "react";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
+import { isMacDesktop } from "@/lib/platform";
 import { ROW_DESC, Section, Segmented, ToggleRow } from "./shared";
 import { SettingRow } from "./kit";
 import { isTauri } from "./player-panel/internals";
@@ -90,6 +91,36 @@ export function MpvPanel() {
                 onChange={(v) => update({ mpvHwdec: v })}
               />
             </SettingRow>
+          </Section>
+
+          <Section title={t("Motion")}>
+            <SettingRow
+              wide
+              label={t("Remove comb lines")}
+              desc={t(
+                "Older TV broadcasts and DVDs send every picture in two halves, which shows as thin lines when something moves. When needed fixes only those videos.",
+              )}
+            >
+              <Segmented<typeof settings.mpvDeinterlace>
+                value={settings.mpvDeinterlace}
+                options={[
+                  { value: "auto", label: t("When needed") },
+                  { value: "on", label: t("Always") },
+                  { value: "off", label: t("Off") },
+                ]}
+                onChange={(mpvDeinterlace) => update({ mpvDeinterlace })}
+              />
+            </SettingRow>
+            {isMacDesktop() && (
+              <ToggleRow
+                label={t("Match the display to the video")}
+                sub={t(
+                  "In full screen, your display switches to a refresh rate that fits the film, so slow pans look even. It goes black for a moment at the start and the end. Does nothing on displays with one rate.",
+                )}
+                value={settings.matchDisplayRate}
+                onChange={(matchDisplayRate) => update({ matchDisplayRate })}
+              />
+            )}
           </Section>
 
           <Section

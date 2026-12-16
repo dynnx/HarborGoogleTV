@@ -66,6 +66,7 @@ type UserInfo = {
     status?: string;
     message?: string;
     allowed_output_formats?: string[];
+    max_connections?: number | string;
   };
   server_info?: { server_protocol?: string; https_port?: string | number; port?: string | number };
 };
@@ -180,6 +181,26 @@ export async function fetchXtreamUserInfo(
     ? info.allowed_output_formats.map((f) => String(f).toLowerCase())
     : [];
   return { allowedFormats, streamBase: deriveStreamBase(creds, raw.server_info) };
+}
+
+/** How many streams at a time the account behind a channel's address allows, when the server says. */
+export async function xtreamConnections(
+  streamUrl: string,
+  signal?: AbortSignal,
+): Promise<number | null> {
+  const match = /^(https?:\/\/[^/]+)\/(?:live\/)?([^/]+)\/([^/]+)\/\d+(?:\.\w+)?(?:\?|$)/i.exec(
+    streamUrl,
+  );
+  if (!match) return null;
+  const [, base, username, password] = match;
+  const creds = {
+    base,
+    username: decodeURIComponent(username),
+    password: decodeURIComponent(password),
+  };
+  const raw = (await xtreamFetch(userInfoUrl(creds), signal)) as UserInfo;
+  const most = Number(raw?.user_info?.max_connections);
+  return most > 0 ? most : null;
 }
 
 function deriveStreamBase(creds: XtreamCreds, server?: UserInfo["server_info"]): string {

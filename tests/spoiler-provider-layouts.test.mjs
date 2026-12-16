@@ -42,6 +42,7 @@ const base = {
   "react-dom": { createPortal: stub },
   "lucide-react": new Proxy({}, { get: () => stub }),
   "@/lib/i18n": { useT: () => (s) => s },
+  "@/lib/season-lock": { autoPlaysEpisode: () => false },
   "@/lib/settings": { useSettings: () => ({ settings }) },
   "@/lib/episode-absolute": episodeAbsolute,
   "@/lib/spoilers": spoilers,
