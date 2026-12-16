@@ -116,6 +116,8 @@ mod games;
 #[cfg(desktop)]
 mod harbor_lan;
 #[cfg(desktop)]
+mod phone_link;
+#[cfg(desktop)]
 mod hdr_overlay;
 mod install_features;
 #[cfg(desktop)]
@@ -2387,6 +2389,9 @@ pub fn run() {
             harbor_lan::harbor_lan_advertise,
             harbor_lan::harbor_lan_stop_advertise,
             harbor_lan::harbor_lan_discover,
+            phone_link::phone_link_start,
+            phone_link::phone_link_stop,
+            phone_link::phone_link_reply,
             dlna::lan_ip,
             cast::cast_load,
             cast::cast_play,

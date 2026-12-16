@@ -1,0 +1,68 @@
+import { useSyncExternalStore } from "react";
+import { useT } from "@/lib/i18n";
+import {
+  forgetLinkDevice,
+  linkDevices,
+  linkEnabled,
+  setLinkEnabled,
+  subscribeLinkDevices,
+} from "@/lib/tv-link/devices";
+import { linkName, linkStatus, subscribeLinkStatus } from "@/lib/tv-link/port";
+import { ROW_DESC } from "../kit";
+import { Section, ToggleRow } from "../shared";
+import { SButton } from "../ui";
+
+/** Harbor's iPhone app as this computer's remote, and the iPhones that may use it. */
+export function IphoneSection() {
+  const t = useT();
+  const devices = useSyncExternalStore(subscribeLinkDevices, linkDevices, linkDevices);
+  const enabled = useSyncExternalStore(subscribeLinkDevices, linkEnabled, linkEnabled);
+  const status = useSyncExternalStore(subscribeLinkStatus, linkStatus, linkStatus);
+
+  return (
+    <Section
+      title={t("Harbor on iPhone")}
+      subtitle={t(
+        "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step.",
+      )}
+    >
+      <ToggleRow
+        label={t("Let iPhones find this computer")}
+        sub={t("Only on your own Wi-Fi, and only after typing the code this computer shows once.")}
+        value={enabled}
+        onChange={setLinkEnabled}
+      />
+      {enabled && status !== "off" && (
+        <p role="status" className={`max-w-[70ch] ${ROW_DESC}`}>
+          {status === "failed"
+            ? t(
+                "This computer couldn't be announced on your Wi-Fi. Turn this off and on to try again.",
+              )
+            : t("On the iPhone, open TV remote and choose “{name}”. Both need the same Wi-Fi.", {
+                name: linkName(),
+              })}
+        </p>
+      )}
+      {devices.length > 0 && (
+        <ul className="flex flex-col gap-2">
+          {devices.map((device) => (
+            <li
+              key={device.id}
+              className="flex items-center gap-3 rounded-[10px] bg-elevated px-4 py-3"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[15.5px] font-medium text-ink">{device.name}</p>
+                <p className="truncate text-[13px] text-ink-subtle">
+                  {t("Paired {date}", { date: new Date(device.pairedAt).toLocaleDateString() })}
+                </p>
+              </div>
+              <SButton variant="danger" onClick={() => forgetLinkDevice(device.id)}>
+                {t("Forget")}
+              </SButton>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}

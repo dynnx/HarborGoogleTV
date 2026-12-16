@@ -128,6 +128,8 @@ import { GameSourceAlertsRunner } from "@/lib/games/source-alerts-runner";
 import { MangaTrackingRunner } from "@/lib/manga-tracking";
 import { OPEN_SUBLING_EVENT } from "@/lib/subling/pages";
 import { SublingEngine } from "@/components/subling/subling-engine";
+import { linkOnDesktop } from "@/lib/tv-link/port";
+import { PhoneLink } from "@/views/big-picture/phone/bp-phone-link";
 import { RemoteHostMount } from "@/lib/remote/host-mount";
 import { RemoteOpenBridge } from "@/lib/remote/remote-open-bridge";
 import { PlayOnModal } from "@/components/play-on-modal";
@@ -624,6 +626,7 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                         <StremioLeachedExpungeRunner />
                                                         <NuvioSyncLoopRunner />
                                                         <RemoteHostMount />
+                                                        {linkOnDesktop() && <PhoneLink />}
                                                         <SublingEngine />
                                                         <RemoteOpenBridge />
                                                       </AfterFirstPaint>

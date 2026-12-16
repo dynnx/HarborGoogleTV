@@ -87,8 +87,10 @@ export function forgetLinkDevice(id: string): void {
   save(linkDevices().filter((d) => d.id !== id));
 }
 
+/** On from the start on a television. A computer opens the door only when asked to. */
 export function linkEnabled(): boolean {
-  return held(ON_KEY) !== "0";
+  const chosen = held(ON_KEY);
+  return chosen ? chosen !== "0" : "HarborLink" in globalThis;
 }
 
 export function setLinkEnabled(on: boolean): void {

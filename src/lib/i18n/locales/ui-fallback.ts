@@ -1,6 +1,13 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step.":
+    "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step.",
+  "Let iPhones find this computer": "Let iPhones find this computer",
+  "Only on your own Wi-Fi, and only after typing the code this computer shows once.":
+    "Only on your own Wi-Fi, and only after typing the code this computer shows once.",
+  "This computer couldn't be announced on your Wi-Fi. Turn this off and on to try again.":
+    "This computer couldn't be announced on your Wi-Fi. Turn this off and on to try again.",
   Reader: "Reader",
   Words: "Words",
   Subling: "Subling",

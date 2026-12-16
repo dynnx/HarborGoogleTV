@@ -36,6 +36,8 @@ export type LinkRouterDeps = {
     open: (body: Record<string, unknown>) => boolean;
     install: (addresses: string[]) => Promise<Record<string, unknown>>;
   };
+  /** What messages to the phone call this device. */
+  place?: string;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
 };
@@ -62,6 +64,7 @@ function token(request: LinkRequest): string {
 export function createLinkRouter(deps: LinkRouterDeps) {
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
   const now = deps.now ?? Date.now;
+  const place = deps.place ?? "TV";
   const polls = new Map<string, symbol[]>();
   let stopped = false;
 
@@ -109,7 +112,8 @@ export function createLinkRouter(deps: LinkRouterDeps) {
 
   const gated = (kids: string): LinkAnswer | null => {
     const gate = deps.gate();
-    if (gate === "profile") return refuse(409, "profile", "Choose a profile on the TV first.");
+    if (gate === "profile")
+      return refuse(409, "profile", `Choose a profile on the ${place} first.`);
     return gate === "kids" ? refuse(403, "kids", kids) : null;
   };
 
@@ -118,7 +122,9 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     if (!id || typeof body.type !== "string" || !TYPES.includes(body.type))
       return refuse(400, "invalid", "Only films and shows can be opened.");
     // Nothing here knows what suits a child.
-    const closed = gated("The TV is on a kids profile, which doesn't open titles sent to it.");
+    const closed = gated(
+      `The ${place} is on a kids profile, which doesn't open titles sent to it.`,
+    );
     if (closed) return closed;
     const at = episodeOf(cleanText(body.videoId, 300));
     const position = cleanNumber(body.position);
@@ -135,13 +141,15 @@ export function createLinkRouter(deps: LinkRouterDeps) {
   };
 
   const manga = async (action: string, body: Record<string, unknown>): Promise<LinkAnswer> => {
-    const closed = gated("The TV is on a kids profile, which doesn't take manga from an iPhone.");
+    const closed = gated(
+      `The ${place} is on a kids profile, which doesn't take manga from an iPhone.`,
+    );
     if (closed) return closed;
     if (action === "sync") return answer(deps.manga.sync(body));
     if (action === "open")
       return deps.manga.open(body)
         ? answer({ accepted: true }, 202)
-        : refuse(400, "invalid", "The TV can't look that title up.");
+        : refuse(400, "invalid", `The ${place} can't look that title up.`);
     const urls = (Array.isArray(body.urls) ? body.urls : []).flatMap(
       (url) => cleanText(url, 1000) ?? [],
     );
