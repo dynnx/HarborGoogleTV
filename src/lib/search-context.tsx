@@ -616,6 +616,13 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, overlayKey]);
 
+  // A phone's remote asks for it (lib/remote/session.ts).
+  useEffect(() => {
+    const onAsk = () => setOpen(true);
+    window.addEventListener("harbor:open-search", onAsk);
+    return () => window.removeEventListener("harbor:open-search", onAsk);
+  }, []);
+
   const setQuery = useCallback((q: string) => setQueryState(q), []);
 
   const clear = useCallback(() => {

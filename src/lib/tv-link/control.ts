@@ -63,7 +63,7 @@ export function controlCommand(
       const text = body.text.replace(/[\u0000-\u001f\u007f-\u009f]/g, "");
       return control.type(text)
         ? null
-        : refuse(409, "no-field", "There is no text field open on the TV.");
+        : refuse(409, "no-field", "There is no text field open.");
     }
     case "textDone":
       control.done();

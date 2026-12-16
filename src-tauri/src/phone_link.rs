@@ -9,7 +9,7 @@ use axum::response::{IntoResponse, Response};
 use mdns_sd::{ServiceDaemon, ServiceInfo};
 use serde::Serialize;
 use std::collections::HashMap;
-use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -152,12 +152,14 @@ async fn open_door(
     preferred: u16,
     closing: CancellationToken,
 ) -> std::io::Result<(Door, u16)> {
-    let any = |port| SocketAddr::from((Ipv4Addr::UNSPECIFIED, port));
-    let listener = match tokio::net::TcpListener::bind(any(preferred)).await {
-        Ok(listener) => listener,
-        Err(_) if preferred != 0 => tokio::net::TcpListener::bind(any(0)).await?,
-        Err(error) => return Err(error),
-    };
+    // `::` takes both kinds of address; a Mac with IPv6 off has only the other.
+    let places = [preferred, 0].into_iter().flat_map(|port| {
+        [
+            SocketAddr::from((Ipv6Addr::UNSPECIFIED, port)),
+            SocketAddr::from((Ipv4Addr::UNSPECIFIED, port)),
+        ]
+    });
+    let listener = tokio::net::TcpListener::bind(&places.collect::<Vec<_>>()[..]).await?;
     let port = listener.local_addr()?.port();
     let door = Door {
         ask,

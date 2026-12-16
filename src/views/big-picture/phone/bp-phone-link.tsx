@@ -189,6 +189,7 @@ function BpPhoneLinkHost() {
       skip: () => activeSegment(readSkipSegments(), getPlaybackPosition()),
       stop: () => live.current.exitPlayer(),
       typing: readTyping,
+      kind: desktop ? "mac" : "googletv",
     });
     const pairing = new LinkPairing({
       show: (next) => {
