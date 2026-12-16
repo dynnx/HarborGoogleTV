@@ -110,6 +110,10 @@ function setup(gate: LinkGate = "open") {
     gate: () => gate,
     open: (request) => void opened.push(request),
     sync: (body, device) => ({ status: 200, body: { by: device.id, v: body.v } }),
+    vault: {
+      offer: async (device) => `once-${device.id}`,
+      answer: async () => ({ status: 200, body: { box: "sealed" } }),
+    },
     manga: {
       sync: () => ({ reading: [] }),
       open: () => true,
@@ -506,6 +510,14 @@ test("keeping in sync needs a paired phone, an open profile and the switch", asy
   assert.equal(large.status, 413);
   tv.devices[0].sync = false;
   assert.deepEqual((await tv.call("/sync", body)).body, { error: "sync-off" });
+  tv.devices[0].sync = undefined;
+
+  // Logins need more than the token: a key shown while pairing, which an older phone has none of.
+  assert.equal((await tv.call("/vault", undefined, "token-other")).status, 401);
+  assert.deepEqual((await tv.call("/vault")).body, { error: "key" });
+  tv.devices[0].key = "known";
+  assert.deepEqual((await tv.call("/vault")).body, { pub: "once-iphone-123" });
+  assert.deepEqual((await tv.call("/vault", {})).body, { box: "sealed" });
 
   for (const [gate, status, error] of [
     ["profile", 409, "profile"],
@@ -515,5 +527,7 @@ test("keeping in sync needs a paired phone, an open profile and the switch", asy
     await closed.pair();
     const refused = await closed.call("/sync", body);
     assert.deepEqual([refused.status, refused.body.error], [status, error]);
+    closed.devices[0].key = "known";
+    assert.equal((await closed.call("/vault")).status, status);
   }
 });

@@ -48,6 +48,7 @@ import { LinkPairing, type LinkCode } from "@/lib/tv-link/pairing";
 import { linkAvailable, linkName, linkOnDesktop, startLink, tellDevice } from "@/lib/tv-link/port";
 import { desktopControl, openListing } from "@/lib/tv-link/desktop";
 import { createLinkRouter, type LinkGate, type LinkOpen } from "@/lib/tv-link/router";
+import { linkIdentity } from "@/lib/tv-link/vault";
 import { useView } from "@/lib/view";
 import { useBpT } from "../bp-i18n";
 import { useLinkSync } from "./use-link-sync";
@@ -198,10 +199,14 @@ function BpPhoneLinkHost() {
         if (next) SFX.open();
         setCode(next);
       },
-      add: (id, name) => {
+      add: (id, name, key) => {
         const { gate, activeId } = live.current;
-        return addLinkDevice(id, name, gate === "open" ? (activeId ?? undefined) : undefined);
+        return addLinkDevice(id, name, {
+          ...(gate === "open" && activeId ? { profile: activeId } : {}),
+          ...(key ? { key } : {}),
+        });
       },
+      key: async () => (await linkIdentity()).publicKey,
       paired: (name) => setNotice(live.current.t("{name} can now control Harbor", { name })),
     });
 
@@ -335,6 +340,7 @@ function BpPhoneLinkHost() {
       gate: () => live.current.gate,
       open,
       sync: sync.answer,
+      vault: sync.vault,
       manga: { sync: (body) => syncManga(body, shelf), open: openManga, install },
     });
     const stop = startLink({

@@ -1,4 +1,5 @@
 import { sameSecret } from "@/lib/lan-trust-host";
+import { publicKey } from "./vault";
 import { answer, cleanText, refuse, type LinkAnswer } from "./types";
 
 const LIFETIME_MS = 120_000;
@@ -19,7 +20,9 @@ function randomCode(): string {
 
 type PairingDeps = {
   show: (code: LinkCode | null) => void;
-  add: (id: string, name: string) => Promise<string>;
+  add: (id: string, name: string, key: string | null) => Promise<string>;
+  /** This device's own key, which the phone keeps for later. */
+  key?: () => Promise<string>;
   paired: (name: string) => void;
   now?: () => number;
   code?: () => string;
@@ -76,9 +79,12 @@ export class LinkPairing {
     }
     this.end();
     this.starts = [];
-    const token = await this.deps.add(pairing.deviceId, pairing.name);
+    const theirs = (await publicKey(body.key)) ? (body.key as string) : null;
+    const token = await this.deps.add(pairing.deviceId, pairing.name, theirs);
     this.deps.paired(pairing.name);
-    return answer({ token });
+    // An older phone sends no key and is told none; everything else works as before.
+    const key = theirs ? await this.deps.key?.() : undefined;
+    return answer(key ? { token, key } : { token });
   }
 
   end(): void {

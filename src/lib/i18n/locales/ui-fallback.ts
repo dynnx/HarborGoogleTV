@@ -4497,6 +4497,9 @@ const uiFallback: Record<string, string> = {
   "Paired iPhones": "Paired iPhones",
   "Paired {date}": "Paired {date}",
   "Keep in sync": "Keep in sync",
+  "Give it channel lists and keys": "Give it channel lists and keys",
+  "Only for an iPhone of your own. It can then use the logins saved here. They travel sealed.":
+    "Only for an iPhone of your own. It can then use the logins saved here. They travel sealed.",
   "Last synced {when}": "Last synced {when}",
   "Teams, channels, lists and reading choices stay the same on both.":
     "Teams, channels, lists and reading choices stay the same on both.",

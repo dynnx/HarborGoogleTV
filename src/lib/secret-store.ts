@@ -19,6 +19,9 @@ const SECRET_PREFIXES = [
   "harbor.plex-auth.device.v1",
   "harbor.publicmetadb.session.v1",
   "harbor.refract.key.v1",
+  // This device's key towards paired iPhones, and what was last sent to them.
+  "harbor.tvlink.identity.v1",
+  "harbor.tvlink.vault.v1",
   IPTV_CREDENTIALS_KEY,
   SETTINGS_SECRETS_PREFIX,
 ];

@@ -391,6 +391,7 @@ function liveLines(stores: SyncStores): SyncLine[] {
     {
       key: "live.fav|",
       retry: true,
+      away: (key) => ids(parts(key)[0]).length === 0,
       read: () => {
         const keys = stores.playlists();
         if (!keys) return null;
@@ -434,6 +435,8 @@ function liveLines(stores: SyncStores): SyncLine[] {
     },
     {
       key: "live.group|",
+      retry: true,
+      away: (key) => ids(parts(key)[0]).length === 0,
       read: () => {
         const keys = stores.playlists();
         if (!keys) return null;

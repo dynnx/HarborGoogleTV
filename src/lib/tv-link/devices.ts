@@ -42,6 +42,9 @@ function clean(row: unknown): LinkDevice[] {
       pairedAt: typeof r.pairedAt === "number" ? r.pairedAt : 0,
       ...(typeof r.profile === "string" && r.profile ? { profile: r.profile } : {}),
       ...(r.sync === false ? { sync: false } : {}),
+      ...(typeof r.key === "string" && r.key.length < 200 ? { key: r.key } : {}),
+      ...(r.gives === true ? { gives: true } : {}),
+      ...(r.met === true ? { met: true } : {}),
       ...(typeof r.syncedAt === "number" ? { syncedAt: r.syncedAt } : {}),
     },
   ];
@@ -73,10 +76,14 @@ function save(next: LinkDevice[]): void {
 }
 
 /** Pairs a phone (again) and returns its new token. Only a digest of it is kept. */
-export async function addLinkDevice(id: string, name: string, profile?: string): Promise<string> {
+export async function addLinkDevice(
+  id: string,
+  name: string,
+  more: Pick<LinkDevice, "profile" | "key"> = {},
+): Promise<string> {
   const token = randomHex(32);
-  const device: LinkDevice = { id, name, tokenHash: await hashToken(token), pairedAt: Date.now() };
-  if (profile) device.profile = profile;
+  const tokenHash = await hashToken(token);
+  const device: LinkDevice = { id, name, tokenHash, pairedAt: Date.now(), ...more };
   save([device, ...linkDevices().filter((d) => d.id !== id)].slice(0, MAX_DEVICES));
   return token;
 }
@@ -89,7 +96,7 @@ export async function findLinkDevice(token: string): Promise<LinkDevice | null> 
 
 export function updateLinkDevice(
   id: string,
-  patch: Partial<Pick<LinkDevice, "profile" | "sync" | "syncedAt">>,
+  patch: Partial<Pick<LinkDevice, "profile" | "sync" | "syncedAt" | "gives" | "met">>,
 ): void {
   save(linkDevices().map((device) => (device.id === id ? { ...device, ...patch } : device)));
 }

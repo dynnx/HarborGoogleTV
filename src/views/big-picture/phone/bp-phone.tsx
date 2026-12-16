@@ -74,7 +74,7 @@ export function BpPhone() {
               {devices.map((device, i) => [
                 <BpActionRow
                   key={device.id}
-                  index={2 + 2 * i}
+                  index={2 + 3 * i}
                   restoreKey={`phone:${device.id}`}
                   name={device.name}
                   note={t("Paired {date}", {
@@ -85,7 +85,7 @@ export function BpPhone() {
                 />,
                 <BpActionRow
                   key={`${device.id}:sync`}
-                  index={3 + 2 * i}
+                  index={3 + 3 * i}
                   restoreKey={`phone:${device.id}:sync`}
                   name={t("Keep in sync")}
                   note={
@@ -101,6 +101,19 @@ export function BpPhone() {
                   action={device.sync === false ? t("Turn on") : t("Turn off")}
                   onPress={() => updateLinkDevice(device.id, { sync: device.sync === false })}
                 />,
+                device.key && device.sync !== false ? (
+                  <BpActionRow
+                    key={`${device.id}:gives`}
+                    index={4 + 3 * i}
+                    restoreKey={`phone:${device.id}:gives`}
+                    name={t("Give it channel lists and keys")}
+                    note={t(
+                      "Only for an iPhone of your own. It can then use the logins saved here. They travel sealed.",
+                    )}
+                    action={device.gives ? t("Turn off") : t("Turn on")}
+                    onPress={() => updateLinkDevice(device.id, { gives: !device.gives })}
+                  />
+                ) : null,
               ])}
             </>
           )}

@@ -39,6 +39,15 @@ export type LinkRouterDeps = {
   };
   /** Merges what a phone holds with what is held here. */
   sync: (body: Record<string, unknown>, device: LinkDevice) => LinkAnswer;
+  /** The sealed half: channel lists and keys. */
+  vault: {
+    offer: (device: LinkDevice) => Promise<string>;
+    answer: (
+      body: Record<string, unknown>,
+      device: LinkDevice,
+      token: string,
+    ) => Promise<LinkAnswer>;
+  };
   /** What messages to the phone call this device. */
   place?: string;
   sleep?: (ms: number) => Promise<void>;
@@ -160,16 +169,21 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     return answer(await deps.manga.install(urls.slice(0, 12)));
   };
 
-  const sync = (
-    body: Record<string, unknown>,
-    device: LinkDevice,
-    length: number,
-  ): LinkAnswer => {
-    if (length > SYNC_BODY_MAX) return refuse(413, "too-large");
+  const syncRefused = (request: LinkRequest, device: LinkDevice): LinkAnswer | null => {
+    if (request.body.length > SYNC_BODY_MAX) return refuse(413, "too-large");
     const closed = gated(`The ${place} is on a kids profile, which is not kept in sync.`);
     if (closed) return closed;
-    if (device.sync === false) return refuse(403, "sync-off");
-    return deps.sync(body, device);
+    return device.sync === false ? refuse(403, "sync-off") : null;
+  };
+
+  const vault = async (
+    request: LinkRequest,
+    body: Record<string, unknown>,
+    device: LinkDevice,
+  ): Promise<LinkAnswer> => {
+    if (!device.key) return refuse(403, "key");
+    if (request.method === "GET") return answer({ pub: await deps.vault.offer(device) });
+    return deps.vault.answer(body, device, token(request));
   };
 
   const route = async (request: LinkRequest): Promise<LinkAnswer> => {
@@ -187,6 +201,8 @@ export function createLinkRouter(deps: LinkRouterDeps) {
       path === "/manga/open" ||
       path === "/manga/extensions" ||
       path === "/sync";
+    if (path === "/vault" && request.method !== "GET" && request.method !== "POST")
+      return refuse(405, "method");
     if (known && request.method !== (reads ? "GET" : "POST")) return refuse(405, "method");
     if (path === "/info") return answer({ app: "HarborTV", api: 1, sync: 1, ...deps.info() });
 
@@ -208,7 +224,11 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     if (path === "/state") return state(request, device);
     if (path === "/command") return command(body);
     if (path === "/open") return open(body);
-    if (path === "/sync") return sync(body, device, request.body.length);
+    if (path === "/sync" || path === "/vault") {
+      const refused = syncRefused(request, device);
+      if (refused) return refused;
+      return path === "/sync" ? deps.sync(body, device) : vault(request, body, device);
+    }
     if (path.startsWith("/manga/") && known) return manga(path.slice("/manga/".length), body);
     return refuse(404, "not-found");
   };

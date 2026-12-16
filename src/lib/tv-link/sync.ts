@@ -32,7 +32,9 @@ export type SyncLine = {
   when?: (key: string) => number | undefined;
   /** Offer what couldn't be placed again, such as a channel of a list that is still loading. */
   retry?: boolean;
-  /** For large values: `read` gives a short stamp and this the value. */
+  /** True when what a value belongs to is gone from here, so its absence says nothing. */
+  away?: (key: string) => boolean;
+  /** For large or secret values: `read` gives a short stamp and this the value. */
   load?: (key: string) => Json | undefined;
 };
 
@@ -187,6 +189,7 @@ export function look(book: SyncBook, lines: readonly SyncLine[], now: number): b
     for (const key of Object.keys(book.marks)) {
       if (key in held || ownerOf(lines, key) !== line) continue;
       delete book.marks[key];
+      if (line.away?.(key)) continue;
       book.items[key] = { at: Math.max(now, (book.items[key]?.at ?? 0) + 1), v: null };
     }
     const waiting: Record<string, Json> = {};
@@ -205,7 +208,8 @@ export function look(book: SyncBook, lines: readonly SyncLine[], now: number): b
       const old = first ? Math.max(1, Math.min(now, line.when?.(key) ?? 1)) : 0;
       book.items[key] = { at: first ? old : Math.max(now, (item?.at ?? 0) + 1), v: value };
     }
-    if (first || line.retry)
+    // Secret and large values aren't in the book, so there is nothing to offer again.
+    if ((first || line.retry) && !line.load)
       for (const [key, item] of Object.entries(book.items)) {
         if (key in book.marks || ownerOf(lines, key) !== line) continue;
         if (item.v !== null || (first && key in held)) waiting[key] = item.v;
@@ -253,7 +257,15 @@ export function merge(
   return keys;
 }
 
-type Reply = { v: 1; items: SyncItems; want: string[]; more: boolean; stremio: boolean };
+type Reply = {
+  v: 1;
+  items: SyncItems;
+  want: string[];
+  more: boolean;
+  stremio: boolean;
+  /** This side has things of its own it was not allowed to give. */
+  closed?: boolean;
+};
 
 /** Everything newer here than what the other side has, as far as it fits. */
 export function pick(
@@ -288,6 +300,12 @@ export type SyncHost = {
   book: SyncBook;
   lines: readonly SyncLine[];
   save: (book: SyncBook) => void;
+  /** Keys and channel lists: what is unknown is dropped, and the first exchange replaces nothing. */
+  secret?: boolean;
+  /** The first sealed exchange with this phone. */
+  first?: boolean;
+  /** False when nothing may be given out, only taken in. */
+  gives?: boolean;
   /** Signed in to Stremio here, which then carries progress and the watchlist itself. */
   stremio: boolean;
 };
@@ -304,6 +322,7 @@ export function syncAnswer(host: SyncHost, body: Record<string, unknown>, now: n
   const allowed = (key: string): boolean =>
     (!only || starts(key, only)) && !(carried && starts(key, STREMIO_CARRIES));
 
+  const seen = new Set(host.book.lines);
   look(host.book, host.lines, now);
   const sent = readItems(body.items, now);
   const theirs: Record<string, number> = {};
@@ -318,11 +337,24 @@ export function syncAnswer(host: SyncHost, body: Record<string, unknown>, now: n
         want.push(key);
     }
   const incoming = Object.fromEntries(Object.entries(sent).filter(([key]) => allowed(key)));
+  if (host.secret)
+    for (const [key, item] of Object.entries(incoming)) {
+      const line = ownerOf(host.lines, key);
+      if (!line) delete incoming[key];
+      // Both sides had their own before they met. Each keeps it until someone changes one.
+      else if ((host.first || !seen.has(line.key)) && key in host.book.marks) {
+        const own = host.book.items[key];
+        if (own) own.at = Math.max(own.at, item.at);
+        delete incoming[key];
+      }
+    }
   merge(host.book, host.lines, incoming, now);
   host.save(host.book);
   const reply: Reply = {
     v: 1,
-    ...pick(host.book, host.lines, theirs, allowed),
+    ...(host.gives === false
+      ? { items: {}, more: false, closed: true }
+      : pick(host.book, host.lines, theirs, allowed)),
     want,
     stremio: host.stremio,
   };

@@ -496,6 +496,11 @@ test("live TV: favorites wait for their channels and match by stream, guide id o
   ]);
   look(book, lines, NOW + 1);
   assert.deepEqual([...favorites.keys()].sort(), ["own-id::two.tv::2", "own-id::xt::77"]);
+  // Taking a channel list away here is not taking its favorites off everywhere.
+  const gone = syncLines({ ...self, playlists: () => new Map() });
+  look(book, gone, NOW + 2);
+  assert.ok(book.items["live.fav|feed|x:77"].v);
+  assert.ok(book.items["live.group|feed|Kids|Fun"].v);
   assert.equal(channelKey(channel("a::b::1", " News ", null)), "n:news");
 });
 

@@ -74,6 +74,16 @@ export function IphoneSection() {
                 value={device.sync !== false}
                 onChange={(on) => updateLinkDevice(device.id, { sync: on })}
               />
+              {device.key && device.sync !== false && (
+                <ToggleRow
+                  label={t("Give it channel lists and keys")}
+                  sub={t(
+                    "Only for an iPhone of your own. It can then use the logins saved here. They travel sealed.",
+                  )}
+                  value={device.gives === true}
+                  onChange={(on) => updateLinkDevice(device.id, { gives: on })}
+                />
+              )}
             </li>
           ))}
         </ul>
