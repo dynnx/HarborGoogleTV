@@ -14,6 +14,9 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   return new Response(route.body, { status: route.status ?? 200 });
 }) as typeof fetch;
 
+// Riot's sites are proxied on the web build; any other origin asks them directly.
+Object.assign(globalThis, { window: { location: { hostname: "tauri.localhost" } } });
+
 const feeds = await import("../src/lib/sports/esports-feeds.ts");
 const dota = await import("../src/lib/sports/esports-dota-broadcasts.ts");
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useSettings } from "@/lib/settings";
-import { fireWebhook } from "@/lib/calendar";
+import { fireWebhook, hasDesktopNotifyPermission, sendDesktopNotification } from "@/lib/calendar";
+import { startsIn, useLiveAlerts, useTeamReminders } from "./sports-alert-loops";
 import { getUiLanguage } from "@/lib/i18n/store";
 import { readSportsReminders, saveSportsReminder } from "@/lib/sports/reminders";
 import { dueReminderChannels, reminderMessage } from "@/lib/sports/reminder-state";
@@ -21,6 +22,8 @@ export function SportsReminderLoop() {
     getSportsConsentSnapshot,
     getSportsConsentServerSnapshot,
   );
+  useTeamReminders(consent.status === "accepted");
+  useLiveAlerts(consent.status === "accepted");
   useEffect(() => {
     if (consent.status !== "accepted") return;
     const controller = new AbortController();
@@ -35,18 +38,28 @@ export function SportsReminderLoop() {
           if (!latest || !dueReminderChannels(latest, Date.now()).includes(channel)) continue;
           const url =
             channel === "discord" ? current.current.discordUrl : current.current.telegramUrl;
-          if (!url) continue;
+          if (!url && channel !== "desktop") continue;
           const attempt = { ...latest, attempted: { ...latest.attempted, [channel]: Date.now() } };
           if (!saveSportsReminder(attempt)) continue;
           if (stopped) return;
           const message = reminderMessage(latest, Date.now(), getUiLanguage());
           const text = channel === "telegram" ? message.replace(/([_*`[])/g, "\\$1") : message;
-          const result = await fireWebhook(
-            channel,
-            url,
-            { text, items: [] },
-            AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]),
-          );
+          const result =
+            channel === "desktop"
+              ? {
+                  ok:
+                    (await hasDesktopNotifyPermission()) &&
+                    (await sendDesktopNotification(
+                      latest.name,
+                      `${startsIn(latest.startMs)} · ${latest.league}`,
+                    )),
+                }
+              : await fireWebhook(
+                  channel,
+                  url,
+                  { text, items: [] },
+                  AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]),
+                );
           if (stopped) return;
           const remaining = readSportsReminders().find((item) => item.id === reminder.id);
           if (!remaining || remaining.startMs !== latest.startMs) continue;

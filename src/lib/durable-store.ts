@@ -58,6 +58,8 @@ export const DURABLE_PREFIXES = [
   "harbor.sports.sources.v1",
   // Esports teams you follow.
   "harbor.sports.esports-teams.v1",
+  // Twitch channels to be told about when they go live.
+  "harbor.sports.live-alerts.v1",
   // Discovery queue saves and blocks (not the snoozes).
   "harbor.feed.saved",
   "harbor.feed.blocked",

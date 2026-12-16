@@ -20,6 +20,7 @@ import { LeagueLogo } from "./league-logo";
 import { SportsSelect } from "./sports-select";
 import { useSettings } from "@/lib/settings";
 import { PolymarketLogo } from "./polymarket-logo";
+import { useFollowedEsportsTeams } from "./esports-follow-button";
 import { ensureDesktopNotifyPermission } from "@/lib/calendar";
 import { PersonalizeRows, SetupSwitch } from "./personalize-rows";
 import { matchesTeamSearch, normalizeSportsSearch } from "@/lib/sports/search-text";
@@ -28,6 +29,7 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
   const t = useT();
   const { settings, update } = useSettings();
   const fav = useFavourites();
+  const esportsTeams = useFollowedEsportsTeams();
   const [showOdds, setShowOdds] = useState(settings.sportsShowOdds);
   const [hiddenRows, setHiddenRows] = useState(settings.sportsHiddenRows);
   const [onlyMine, setOnlyMine] = useState(settings.sportsOnlyMyTeams);
@@ -241,7 +243,7 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
         )}
         {step === 2 && (
           <>
-            {teams.length > 0 && (
+            {(teams.length > 0 || esportsTeams.length > 0) && (
               <SetupSwitch
                 title={t("Remind me of every game")}
                 description={t(

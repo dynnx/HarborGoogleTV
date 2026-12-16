@@ -167,7 +167,7 @@ function webProxyAvailable(): boolean {
 }
 
 function rewriteForWeb(url: string, init?: RequestInit): { url: string; init?: RequestInit } {
-  if (isTauri || typeof window === "undefined") return { url, init };
+  if (isTauri) return { url, init };
   let parsed: URL;
   try {
     parsed = new URL(url);

@@ -201,7 +201,8 @@ function BroadcastPlayer({
     if (!chatPopoutUrl) return;
     setChatFailed(false);
     try {
-      if ("__TAURI_INTERNALS__" in window) {
+      // Harbor has one browser window, and a Twitch channel is already playing in it.
+      if ("__TAURI_INTERNALS__" in window && stream.platform !== "twitch") {
         await invoke("browser_open", { url: chatPopoutUrl });
         const { Window: NativeWindow, LogicalSize } = await import("@tauri-apps/api/window");
         const chatWindow = await NativeWindow.getByLabel("harbor-browser");
@@ -345,7 +346,7 @@ function BroadcastPlayer({
           <button
             type="button"
             onClick={() => void popOutChat()}
-            title={`Kick · ${t("Chat")}`}
+            title={`${stream.platform === "twitch" ? "Twitch" : "Kick"} · ${t("Chat")}`}
             aria-label={t("Chat")}
           >
             <MessageSquare size={17} />
