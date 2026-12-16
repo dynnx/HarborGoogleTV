@@ -7,7 +7,6 @@ import {
 } from "@/lib/sports/consent";
 import { useSportsEnabled } from "@/lib/sports/enabled";
 import { useFavourites } from "@/lib/sports/favourites";
-import { useCoveredScores } from "@/lib/sports/hide-scores";
 import { homeSportsPicks, pickHomeGames } from "@/lib/sports/home-games";
 import { mergeSlices } from "@/lib/sports/hub-cache";
 import { dayStamp, HUB_LEAGUES } from "@/lib/sports/hub-data";
@@ -74,7 +73,7 @@ export function useHomeSports(active: boolean) {
     [board.games, coming.games, picks.teams, tags, now],
   );
   return {
-    games: useCoveredScores(games),
+    games,
     loading: games.length === 0 && board.pending + coming.pending > 0,
   };
 }

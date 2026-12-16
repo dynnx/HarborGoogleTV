@@ -2379,6 +2379,7 @@ pub fn run() {
             dvr::dvr_list,
             dvr::dvr_default_dir,
             dvr::dvr_reveal,
+            dvr::dvr_trash,
             multiview::multiview_open,
             multiview::multiview_prespawn,
             multiview::multiview_geometry,

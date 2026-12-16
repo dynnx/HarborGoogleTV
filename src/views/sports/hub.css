@@ -82,6 +82,11 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+.sh-today {
+  margin-top: 8px;
+  color: var(--color-ink-muted);
+  font-size: 15px;
+}
 .sh-view-tabs {
   display: flex;
   align-items: center;

@@ -2,6 +2,7 @@ import {
   ChevronDown,
   ChevronUp,
   Grid2x2,
+  History,
   Info,
   Maximize,
   Minimize,
@@ -11,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useMultiviewStore, type Layout } from "@/lib/multiview/store";
+import { lastMultiviewChannels, useMultiviewStore, type Layout } from "@/lib/multiview/store";
 import type { EpgIndex, IptvChannel, IptvPlaylist, IptvPlaylistSource } from "@/lib/iptv/types";
 import { useT } from "@/lib/i18n";
 import { WindowControls } from "@/chrome/window-controls";
@@ -158,6 +159,15 @@ export function MultiviewView({
                 );
               })}
             </div>
+            {!store.slots.some(Boolean) && lastMultiviewChannels().some(Boolean) && (
+              <button
+                onClick={store.openLast}
+                className="flex h-9 items-center gap-2 rounded-xl border border-edge-soft/55 px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+              >
+                <History size={15} />
+                {t("Open last channels")}
+              </button>
+            )}
             <button
               onClick={() => store.reset()}
               className="flex h-9 items-center gap-2 rounded-xl border border-edge-soft/55 px-4 text-[12.5px] font-semibold text-ink-muted transition-colors hover:border-danger/40 hover:text-danger"

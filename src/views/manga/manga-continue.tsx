@@ -26,7 +26,10 @@ import {
 export function MangaContinue({
   onResume,
   onOpen,
+  title,
 }: {
+  /** Already translated. "Continue reading" when left out. */
+  title?: string;
   onResume: (entry: MangaProgressEntry) => void | Promise<void>;
   onOpen: (mangaId: string) => void;
 }) {
@@ -62,7 +65,7 @@ export function MangaContinue({
     scrollRef.current?.scrollBy({ left: dir * 340, behavior: "smooth" });
   return (
     <section className="group/continue mb-9 flex flex-col gap-3.5">
-      <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Continue reading")}</h2>
+      <h2 className="text-[22px] font-medium tracking-tight text-ink">{title ?? t("Continue reading")}</h2>
       <div className="relative">
         <div
           ref={scrollRef}

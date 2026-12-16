@@ -29,6 +29,7 @@ import type { PeopleDept, RankSource } from "./harbor-rank";
 import { profileFromMeta, trackEvent } from "./discover";
 import type { StreamingService } from "./settings";
 import { useSettings } from "./settings";
+import { startPageOf } from "./start-page";
 import { useSmoothWheel } from "./smooth-scroll";
 import { noteScrollActivity } from "./scroll-activity";
 import { useTogether } from "./together/provider";
@@ -450,7 +451,13 @@ export function useHomeResetTick(): number {
 // that cascaded into every poster (the profiler attributed ~4,800 poster renders to it).
 type ViewActions = Pick<
   ViewValue,
-  "openMeta" | "openPicker" | "openManga" | "openGrid" | "rememberRowScroll" | "recallRowScroll"
+  | "openMeta"
+  | "openPicker"
+  | "openManga"
+  | "openMatchDetail"
+  | "openGrid"
+  | "rememberRowScroll"
+  | "recallRowScroll"
 >;
 
 const ViewActionsContext = createContext<ViewActions | null>(null);
@@ -601,7 +608,11 @@ function lastOfKind<K extends Frame["kind"]>(
 }
 
 export function ViewProvider({ children }: { children: ReactNode }) {
-  const [stack, setStack] = useState<Frame[]>([{ kind: "home" }]);
+  const startPage = startPageOf(useSettings().settings.startPage);
+  // Only the first time: changing it later must not move the page that is open.
+  const [stack, setStack] = useState<Frame[]>(() =>
+    startPage === "home" ? [{ kind: "home" }] : [{ kind: "home" }, { kind: startPage }],
+  );
   const [forwardStack, setForwardStack] = useState<Frame[]>([]);
   const stackRef = useRef(stack);
   const forwardStackRef = useRef(forwardStack);
@@ -1779,8 +1790,24 @@ export function ViewProvider({ children }: { children: ReactNode }) {
   );
 
   const actions = useMemo<ViewActions>(
-    () => ({ openMeta, openPicker, openManga, openGrid, rememberRowScroll, recallRowScroll }),
-    [openMeta, openPicker, openManga, openGrid, rememberRowScroll, recallRowScroll],
+    () => ({
+      openMeta,
+      openPicker,
+      openManga,
+      openMatchDetail,
+      openGrid,
+      rememberRowScroll,
+      recallRowScroll,
+    }),
+    [
+      openMeta,
+      openPicker,
+      openManga,
+      openMatchDetail,
+      openGrid,
+      rememberRowScroll,
+      recallRowScroll,
+    ],
   );
 
   return (

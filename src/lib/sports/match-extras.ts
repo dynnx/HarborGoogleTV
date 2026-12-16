@@ -55,6 +55,9 @@ export type MatchDrive = {
   plays: DrivePlay[];
 };
 export type Possession = { homeShare: number; home: string; away: string };
+export type MatchFacts = { place: string; crowd: number; weather: string; officials: string[] };
+/** Who leads a team in one thing: in this game, or over the season before it starts. */
+export type Performer = { id: string; what: string; name: string; value: string; image: string };
 export type MatchExtras = {
   field?: MatchField;
   shots: MatchShot[];
@@ -65,6 +68,8 @@ export type MatchExtras = {
   drives: MatchDrive[];
   form: Record<Side, FormGame[]>;
   injuries: Record<Side, MatchInjury[]>;
+  facts: MatchFacts;
+  performers: Record<Side, Performer[]>;
 };
 
 type Json = Record<string, any>;
@@ -451,6 +456,45 @@ const FIELDS: Record<string, MatchField> = {
   baseball: "ballpark",
 };
 
+function parseFacts(data: Json): MatchFacts {
+  const info: Json = data.gameInfo ?? {};
+  const address: Json = info.venue?.address ?? {};
+  const weather: Json = info.weather ?? {};
+  const degrees = within(weather.temperature, -80, 140) ?? within(weather.highTemperature, -80, 140);
+  return {
+    place: [text(info.venue?.fullName), text(address.city), text(address.state)]
+      .filter(Boolean)
+      .join(", "),
+    crowd: within(info.attendance, 1, 1_000_000) ?? 0,
+    weather: [text(weather.displayValue), degrees === null ? "" : `${Math.round(degrees)}°F`]
+      .filter(Boolean)
+      .join(", "),
+    officials: rows(info.officials).flatMap((row) => {
+      const name = text(row.displayName) || text(row.fullName);
+      const role = text(row.position?.displayName);
+      return name ? [role ? `${name} (${role})` : name] : [];
+    }),
+  };
+}
+
+function parsePerformers(entry: Json): Performer[] {
+  return rows(entry.leaders).flatMap((kind) => {
+    const best = rows(kind.leaders)[0];
+    const name = text(best?.athlete?.displayName);
+    const value = text(best?.displayValue);
+    if (!name || !value) return [];
+    return [
+      {
+        id: `${text(kind.name)}-${text(best.athlete.id)}`,
+        what: text(kind.displayName) || text(kind.name),
+        name,
+        value,
+        image: text(best.athlete.headshot?.href),
+      },
+    ];
+  });
+}
+
 export function parseMatchExtras(data: Json, group: string, teams: Teams): MatchExtras {
   const soccer = group === "soccer" ? soccerPlays(data, teams) : [];
   const plays = rows(data.plays);
@@ -477,5 +521,7 @@ export function parseMatchExtras(data: Json, group: string, teams: Teams): Match
     injuries: bySide(rows(data.injuries), teams, (entry) =>
       rows(entry.injuries).flatMap((row) => parseInjury(row) ?? []),
     ),
+    facts: parseFacts(data),
+    performers: bySide(rows(data.leaders), teams, parsePerformers),
   };
 }

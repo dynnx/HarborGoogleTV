@@ -1,5 +1,14 @@
 import { useState, type PointerEvent } from "react";
-import { Activity, Crosshair, HeartPulse, LineChart, ListOrdered, TrendingUp } from "lucide-react";
+import {
+  Activity,
+  Crosshair,
+  HeartPulse,
+  Info,
+  LineChart,
+  ListOrdered,
+  Star,
+  TrendingUp,
+} from "lucide-react";
 import { useT, useUiLanguage } from "@/lib/i18n";
 import type { SportsMatchDetail, SportsSide } from "@/lib/sports/espn-types";
 import type {
@@ -8,6 +17,7 @@ import type {
   MatchExtras,
   MatchInjury,
   MatchShot,
+  Performer,
   Side,
 } from "@/lib/sports/match-extras";
 import { FIELD_ART, FIELD_SIZE, ballparkPoint } from "./field-art";
@@ -21,12 +31,32 @@ type Sides = Record<Side, SportsSide>;
 /** The drawn parts of a game page. Each section appears only when the feed published it. */
 export function MatchExtrasSections({ detail }: { detail: SportsMatchDetail }) {
   const t = useT();
+  const locale = useUiLanguage();
   const extras = detail.extras;
   if (!extras) return null;
   const sides: Sides = { home: detail.home, away: detail.away };
   const injured = extras.injuries.home.length + extras.injuries.away.length;
+  const { facts, performers } = extras;
+  const known = [
+    { what: t("Where"), value: facts.place },
+    { what: t("Crowd"), value: facts.crowd ? facts.crowd.toLocaleString(locale) : "" },
+    { what: t("Weather"), value: facts.weather },
+    { what: t("Officials"), value: facts.officials.slice(0, 4).join(", ") },
+  ].filter((fact) => fact.value);
   return (
     <>
+      {(performers.home.length > 0 || performers.away.length > 0) && (
+        <MatchDisclosure
+          title={detail.state === "pre" ? t("Ones to watch") : t("Top performers")}
+          icon={Star}
+          scroll={false}
+        >
+          <div className="mx-columns">
+            <Performers side={sides.away} list={performers.away} />
+            <Performers side={sides.home} list={performers.home} />
+          </div>
+        </MatchDisclosure>
+      )}
       {extras.winChance.length > 2 && (
         <MatchDisclosure title={t("Win probability")} icon={LineChart} scroll={false}>
           <WinChart extras={extras} sides={sides} />
@@ -77,7 +107,42 @@ export function MatchExtrasSections({ detail }: { detail: SportsMatchDetail }) {
           </div>
         </MatchDisclosure>
       )}
+      {known.length > 0 && (
+        <MatchDisclosure title={t("Match facts")} icon={Info} scroll={false}>
+          <ul className="mx-list">
+            {known.map((fact) => (
+              <li key={fact.what}>
+                <span>
+                  <strong>{fact.value}</strong>
+                  <small>{fact.what}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </MatchDisclosure>
+      )}
     </>
+  );
+}
+
+function Performers({ side, list }: { side: SportsSide; list: Performer[] }) {
+  if (!list.length) return null;
+  return (
+    <section>
+      <TeamHeading side={side} />
+      <ul className="mx-list">
+        {list.map((one) => (
+          <li key={one.id}>
+            <InjuryPhoto image={one.image} />
+            <span>
+              <strong>{one.name}</strong>
+              <small>{one.what}</small>
+            </span>
+            <b>{one.value}</b>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

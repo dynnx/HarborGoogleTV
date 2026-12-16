@@ -7,6 +7,7 @@ import {
 import { fetchHubSlice } from "@/lib/sports/hub-data";
 import { readHubSourceSlice, saveHubSourceSlice } from "@/lib/sports/api-hub-cache";
 import { sportsApiRevision, subscribeSportsApiCredentials } from "@/lib/sports/api-credentials";
+import { useCoveredScores } from "@/lib/sports/hide-scores";
 import { hydrateSportsSlices } from "@/lib/sports/slice-storage";
 
 export function useSportsHub(
@@ -93,5 +94,11 @@ export function useSportsHub(
       document.removeEventListener("visibilitychange", visible);
     };
   }, [request, keys, mode, active, refresh]);
-  return result.request === request ? result.snapshot : initial;
+  const snapshot = result.request === request ? result.snapshot : initial;
+  // Every page with games reads them here, so this is where scores are covered.
+  const games = useCoveredScores(snapshot.games);
+  return useMemo(
+    () => (games === snapshot.games ? snapshot : { ...snapshot, games }),
+    [games, snapshot],
+  );
 }

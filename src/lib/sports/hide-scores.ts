@@ -42,6 +42,7 @@ function coverSide(side: SportsSide): SportsSide {
 }
 
 const covered = new WeakMap<SportsGame, SportsGame>();
+const originals = new WeakMap<SportsGame, SportsGame>();
 
 /**
  * The game without its score, winner or running order. Pages read the copy, so a page that
@@ -60,6 +61,7 @@ export function coverScore<T extends SportsGame>(game: T): T {
     scoreCovered: true as const,
   };
   covered.set(game, next);
+  originals.set(next, game);
   return next as T;
 }
 
@@ -85,6 +87,18 @@ export function useCoveredScores(games: SportsGame[]): SportsGame[] {
   const shown = useSyncExternalStore(subscribe, snapshot, snapshot);
   const hidden = settings.sportsHideScores;
   return useMemo(() => coverScores(games, hidden, shown), [games, hidden, shown]);
+}
+
+/** One game on its own page: covered until its score is asked for, then as it really is. */
+export function useGameCover(game: SportsGame): {
+  game: SportsGame;
+  covered: boolean;
+  reveal: () => void;
+} {
+  const { covered: hide, reveal } = useScoreCover(gameKey(game));
+  const real = originals.get(game) ?? game;
+  const shown = hide ? coverScore(real) : real;
+  return { game: shown, covered: shown.scoreCovered === true, reveal };
 }
 
 /** Whether the score under `key` is covered right now, and the way to see it. */

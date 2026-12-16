@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Bell, BellRing, ExternalLink, Heart } from "lucide-react";
+import { Bell, BellRing, ExternalLink, Eye, Heart } from "lucide-react";
 import { openUrl } from "@/lib/window";
 import { useUiLanguage } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
@@ -13,6 +13,7 @@ import {
   useFavourites,
   type FavouriteTeam,
 } from "@/lib/sports/favourites";
+import { useGameCover } from "@/lib/sports/hide-scores";
 import { hubLeague } from "@/lib/sports/hub-data";
 import { sportsLeagueByTag } from "@/lib/sports/provider";
 import { reminderId, saveSportsReminder, useSportsReminders } from "@/lib/sports/reminders";
@@ -40,6 +41,9 @@ const DEFAULT_LEAD = 15;
 
 export type BpSportsEventData = {
   game: SportsGame;
+  /** The score is covered until it is asked for. */
+  covered: boolean;
+  reveal: () => void;
   detail: SportsMatchDetail | null;
   loading: boolean;
   failed: boolean;
@@ -62,7 +66,8 @@ function named(name: string): boolean {
   return name.trim() !== "" && !UNNAMED.test(name);
 }
 
-export function useBpSportsEvent(input: SportsGame): BpSportsEventData {
+export function useBpSportsEvent(opened: SportsGame): BpSportsEventData {
+  const { game: input, covered, reveal } = useGameCover(opened);
   const locale = useUiLanguage();
   const game = useBoxingEvent(input);
   const officialBoxing = game.source === "official-boxing";
@@ -106,6 +111,8 @@ export function useBpSportsEvent(input: SportsGame): BpSportsEventData {
 
   return {
     game,
+    covered,
+    reveal,
     detail,
     loading,
     failed,
@@ -172,6 +179,15 @@ export function useBpSportsEventActions(data: BpSportsEventData): BpDetailAction
 
   return useMemo(() => {
     const out: BpDetailAction[] = [];
+    if (data.covered) {
+      out.push({
+        key: "show-score",
+        label: t("Show the score"),
+        icon: Eye,
+        active: false,
+        onPress: data.reveal,
+      });
+    }
     const remindable =
       game.dateOnly === undefined &&
       game.state === "pre" &&
@@ -217,5 +233,5 @@ export function useBpSportsEventActions(data: BpSportsEventData): BpDetailAction
       });
     }
     return out;
-  }, [t, game, reminded, channels.length, toggleReminder, group, leagueKey, favourites]);
+  }, [t, game, data.covered, data.reveal, reminded, channels.length, toggleReminder, group, leagueKey, favourites]);
 }

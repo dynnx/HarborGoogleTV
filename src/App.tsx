@@ -198,6 +198,7 @@ import { SpooktoberHome } from "@/views/spooktober/spooktober-home";
 // profiler measured rendering ~18 times a second while the user was on other tabs.
 const MemoSpooktoberHome = memo(SpooktoberHome);
 import { useInstallFeatures, useInstallFeaturesReady } from "@/lib/features/install";
+import { AppLock } from "@/components/app-lock";
 import { ParentalProvider } from "@/lib/parental";
 import { TraktProvider } from "@/lib/trakt/provider";
 import { AnilistProvider } from "@/lib/anilist/provider";
@@ -605,6 +606,7 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                       ) : (
                                                         <Profiled id="shell">
                                                           <Shell onReady={onReady} />
+                                                          <AppLock />
                                                         </Profiled>
                                                       )}
                                                       {!isMobileWeb() && !isRemoteRoute() && (

@@ -23,7 +23,9 @@ function load(game: SportsGame) {
   inflight.set(key, task);
   return task;
 }
-export function useMatchDetail(game: SportsGame, enabled = true) {
+export function useMatchDetail(game: SportsGame, wanted = true) {
+  // The details give the score away, so a covered game does not load them.
+  const enabled = wanted && !game.scoreCovered;
   useSyncExternalStore(subscribeSportsApiCredentials, sportsApiRevision);
   const key = detailKey(game);
   const [refresh, setRefresh] = useState(0);
@@ -67,7 +69,7 @@ export function useMatchDetail(game: SportsGame, enabled = true) {
     };
   }, [key, enabled, refresh]);
   return {
-    ...(state.key === key ? state : { detail: null, loading: enabled, failed: false }),
+    ...(enabled && state.key === key ? state : { detail: null, loading: enabled, failed: false }),
     retry: () => {
       cache.delete(key);
       setRefresh((n) => n + 1);

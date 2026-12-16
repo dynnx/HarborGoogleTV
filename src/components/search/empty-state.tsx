@@ -31,7 +31,7 @@ import { useT } from "@/lib/i18n";
 import { useSearch } from "@/lib/search-context";
 import { useSettings } from "@/lib/settings";
 import { surpriseMe } from "@/lib/surprise-me";
-import { tmdbDiscover } from "@/lib/providers/tmdb";
+import { tmdbDiscover, tmdbTrendingMix } from "@/lib/providers/tmdb";
 import { SERVICES, providerIdsFor } from "@/lib/providers/streaming";
 import type { StreamingService } from "@/lib/settings";
 import { useView, type View } from "@/lib/view";
@@ -93,6 +93,23 @@ export function EmptyState({
   const t = useT();
   const [surpriseBusy, setSurpriseBusy] = useState(false);
   const [genreBrowse, setGenreBrowse] = useState<string | null>(null);
+  const [trending, setTrending] = useState<Meta[]>([]);
+  useEffect(() => {
+    let alive = true;
+    const load = settings.tmdbKey
+      ? tmdbTrendingMix(settings.tmdbKey, "day", 1)
+      : Promise.all([topMovies(), topSeries()]).then(([movies, shows]) =>
+          movies.slice(0, 3).flatMap((movie, at) => (shows[at] ? [movie, shows[at]] : [movie])),
+        );
+    void load
+      .then((found) => {
+        if (alive) setTrending(found.slice(0, 6));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [settings.tmdbKey]);
   const [filterTab, setFilterTab] = useState<FilterTab>("all");
   const [items, setItems] = useState<Meta[]>([]);
   const [moviePage, setMoviePage] = useState(1);
@@ -412,6 +429,29 @@ export function EmptyState({
                   <X size={12} strokeWidth={2.4} />
                 </button>
               </span>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {trending.length > 0 && (
+        <section>
+          <h3 className="mb-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
+            {t("Trending now")}
+          </h3>
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+            {trending.map((m, at) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openMeta(m);
+                }}
+                className={`block min-w-0 text-start ${at >= 4 ? "hidden md:block" : ""}`}
+              >
+                <PickCard meta={m} />
+              </button>
             ))}
           </div>
         </section>

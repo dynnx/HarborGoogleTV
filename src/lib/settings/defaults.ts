@@ -617,6 +617,8 @@ export const DEFAULT: Settings = {
   pluginsPosterQuality: false,
   cwPerProfile: false,
   closeToTray: false,
+  appLock: false,
+  startPage: "home",
   trayAlwaysOnTop: false,
   pauseMinimized: true,
   pauseUnfocused: false,

@@ -156,6 +156,7 @@ import {
   mergeRows,
 } from "./home/home-rows";
 import type { HomeRow } from "./home/home-types";
+import { useExtraRows } from "./home/hooks/use-extra-rows";
 import { mergeLoadedHomeRows } from "./home/merge-loaded-rows";
 import { RowSkeleton } from "./home/row-skeleton";
 import { AddSourceModal } from "@/components/add-source-modal";
@@ -1513,7 +1514,12 @@ export function Home({
       animeRows,
     ],
   );
-  const shownFilterableRows = useHideAnimeRows(filterableRows);
+  const ordinaryRows = useHideAnimeRows(filterableRows);
+  const { leading: ownRows, trailing: extraRows } = useExtraRows();
+  const shownFilterableRows = useMemo(
+    () => [...ownRows, ...ordinaryRows, ...extraRows],
+    [ownRows, ordinaryRows, extraRows],
+  );
   const allCustomizableRows = useMemo(
     () => [
       ...libraryGroupHomeRows(settings.libraryGroups, settings.libraryGroupSections).map((row) => ({
