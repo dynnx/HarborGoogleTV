@@ -26,6 +26,7 @@ import { readSeasonLock } from "@/lib/season-lock";
 import { useSettings } from "@/lib/settings";
 import type { PipelineResult } from "@/lib/streams/pipeline";
 import type { ScoredStream } from "@/lib/streams/types";
+import { streamLimitsHide, streamLimitsOf } from "@/lib/streams/limits";
 import { useTogether } from "@/lib/together/provider";
 import { hostSourceMatchesMedia } from "@/lib/together/room-derive";
 import { buildMatchScores, matchBadge } from "@/lib/together/source-match";

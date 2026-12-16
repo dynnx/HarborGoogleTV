@@ -8,7 +8,8 @@ import {
   type QualityLimit,
   type SeasonPackChoice,
 } from "@/lib/streams/limits";
-import { Section, SettingRow, ToggleRow } from "../shared";
+import { SettingRow } from "../kit";
+import { Section, ToggleRow } from "../shared";
 
 const SELECT =
   "h-11 min-w-[190px] rounded-[8px] border border-edge-soft bg-elevated px-3 text-[15px] text-ink";
