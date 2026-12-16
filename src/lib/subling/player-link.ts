@@ -228,15 +228,35 @@ export class SublingPlayerLink implements PlayerPort {
 
   /** The line on screen, of a subtitle inside the stream. */
   private async sendLine(): Promise<void> {
-    const snap = this.snap;
-    if (!snap?.subText || !this.liveTrack()) return;
-    const text = snap.subText;
-    const start = snap.subStartSec > 0 ? snap.subStartSec : getPlaybackPosition();
-    if (`${start}|${text}` === this.lastLine) return;
-    this.lastLine = `${start}|${text}`;
-    const { bridge, mediaId } = this.input();
-    const end = Number(await bridge.readProp?.("sub-end").catch(() => null));
-    this.send({ t: "sub", media: mediaId, text, start, end: end > start ? end : undefined });
+    const text = this.snap?.subText;
+    if (!text || !this.liveTrack()) return;
+    const { mediaId } = this.input();
+    const times = await this.lineTimes();
+    // Another line came meanwhile, with a call of its own.
+    if (!times || this.snap?.subText !== text || this.input().mediaId !== mediaId) return;
+    const line = `${times.start}|${text}`;
+    if (line === this.lastLine) return;
+    this.lastLine = line;
+    this.send({ t: "sub", media: mediaId, text, ...times });
+  }
+
+  /**
+   * When the line on screen starts and ends. Asked of the player itself: around a jump its
+   * separate events still carry the times of the line before.
+   */
+  private async lineTimes(): Promise<{ start: number; end?: number } | null> {
+    const { bridge } = this.input();
+    const { readProp } = bridge;
+    if (!readProp) return { start: this.snap?.subStartSec || getPlaybackPosition() };
+    const read = (name: string) => readProp(name).catch(() => null);
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const before = await read("sub-text");
+      const [start, end] = [await read("sub-start"), await read("sub-end")].map(Number);
+      if (before && before === (await read("sub-text")))
+        return start > 0 || end > 0 ? { start, end: end > start ? end : undefined } : null;
+      await new Promise((done) => setTimeout(done, 80));
+    }
+    return null;
   }
 
   /** The next minutes of that subtitle, so the list, translations and "next line" work. */
