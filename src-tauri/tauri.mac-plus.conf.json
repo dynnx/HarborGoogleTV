@@ -1,0 +1,21 @@
+{
+  "productName": "Harbor Plus",
+  "mainBinaryName": "harbor",
+  "version": "1.2.0",
+  "identifier": "io.github.dynnx.harborplus",
+  "build": {
+    "beforeBuildCommand": "pnpm build"
+  },
+  "bundle": {
+    "targets": ["app"],
+    "macOS": {
+      "entitlements": "Entitlements.mac-plus.plist",
+      "infoPlist": "Info.mac-plus.plist"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/dynnx/HarborMac/releases/latest/download/latest.json"]
+    }
+  }
+}

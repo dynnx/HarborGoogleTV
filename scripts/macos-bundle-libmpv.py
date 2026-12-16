@@ -59,7 +59,8 @@ from macos_macho import (
 )
 
 
-HIGHEST_ALLOWED_MINIMUM_MAJOR = 15
+# A local build for this Mac only may use the Homebrew bottles of a newer macOS (scripts/mac-build.sh).
+HIGHEST_ALLOWED_MINIMUM_MAJOR = int(os.environ.get("HARBOR_MACOS_HIGHEST_MINIMUM", "15"))
 # Sidecar executables staged from Homebrew: name -> (label in errors, arguments that prove it loads).
 HELPERS = {
     "mpv": ("thumbnail mpv", ("--no-config", "--version")),
