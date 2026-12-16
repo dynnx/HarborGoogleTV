@@ -45,7 +45,8 @@ test("seek restart preserves mpv pause state and user seeks use fast keyframes",
   assert.match(mpv, /snap\.status = observedPaused === true \? "paused" : "playing"/);
   assert.match(mpv, /"absolute\+keyframes"/);
   assert.match(mpv, /"absolute\+exact"/);
-  assert.match(controls, /seek\(target, "keyframes"\)/);
+  assert.match(controls, /precision: PlayerSeekPrecision = "keyframes"/);
+  assert.match(controls, /seek\(target, precision\)/);
 });
 
 test("cinematic loader cannot hide from playback time before the first frame", () => {
