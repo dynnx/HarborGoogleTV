@@ -7,7 +7,16 @@ export type FollowedEsportsTeam = { game: EsportsGameId; id: string; name: strin
 type TeamRef = { game: string; name: string };
 
 const KEY = "harbor.sports.esports-teams.v1";
-const GAMES = new Set<string>(["dota2", "cs2", "valorant", "lol", "rocketleague"]);
+const GAMES = new Set<string>([
+  "dota2",
+  "cs2",
+  "valorant",
+  "lol",
+  "rocketleague",
+  "r6",
+  "overwatch",
+  "cod",
+]);
 const MAX_TEAMS = 100;
 const subscribers = new Set<() => void>();
 let cacheJson: string | null = null;

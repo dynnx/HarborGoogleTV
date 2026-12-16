@@ -25,7 +25,10 @@ export type LiquipediaWiki =
   | "dota2"
   | "valorant"
   | "leagueoflegends"
-  | "rocketleague";
+  | "rocketleague"
+  | "rainbowsix"
+  | "overwatch"
+  | "callofduty";
 
 /** The feeds union is the 5-wide one; esports-catalog exports a different 12-wide EsportsGameId. */
 export const LIQUIPEDIA_WIKI: Record<EsportsGameId, LiquipediaWiki> = {
@@ -34,6 +37,9 @@ export const LIQUIPEDIA_WIKI: Record<EsportsGameId, LiquipediaWiki> = {
   valorant: "valorant",
   lol: "leagueoflegends",
   rocketleague: "rocketleague",
+  r6: "rainbowsix",
+  overwatch: "overwatch",
+  cod: "callofduty",
 };
 
 /**
@@ -710,6 +716,29 @@ async function cacheWrite(key: string, entry: Cached): Promise<void> {
 registerEvictable("liquipedia", (aggressive) => {
   if (aggressive) memory.clear();
 });
+
+/** A rendered page, on the 30 second lane. Served from the copy on disk while that is fresh. */
+export async function liquipediaHtml(
+  wiki: LiquipediaWiki,
+  page: string,
+  ttlMs: number,
+): Promise<LiquipediaText> {
+  const key = `html/${wiki}/${normPage(page)}`;
+  const cached = await cacheRead(key);
+  if (cached && Date.now() - cached.at < ttlMs)
+    return { text: cached.text, fetchedAt: cached.at, stale: false };
+  try {
+    const raw = await request(apiUrl(wiki, { action: "parse", page, prop: "text" }), true, {});
+    const text = (JSON.parse(raw) as { parse?: { text?: string } }).parse?.text;
+    if (!text) throw new Error("Liquipedia sent no page");
+    const at = Date.now();
+    await cacheWrite(key, { at, text });
+    return { text, fetchedAt: at, stale: false };
+  } catch (error) {
+    if (cached) return { text: cached.text, fetchedAt: cached.at, stale: true };
+    throw error;
+  }
+}
 
 export interface LiquipediaText {
   text: string;

@@ -357,6 +357,9 @@ const MAP_KIND: Record<EsportsGameId, EsportsGameKind> = {
   lol: "lol",
   valorant: "valorant",
   rocketleague: "rocketleague",
+  r6: "r6",
+  overwatch: "overwatch",
+  cod: "cod",
 };
 // Riot ships internal codenames where the catalog holds display names, so an
 // untranslated Riot map name misses every join and renders nothing at all.

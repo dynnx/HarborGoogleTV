@@ -9,7 +9,10 @@ export type LiquipediaWiki =
   | "dota2"
   | "leagueoflegends"
   | "valorant"
-  | "rocketleague";
+  | "rocketleague"
+  | "rainbowsix"
+  | "overwatch"
+  | "callofduty";
 
 export interface SeriesDef {
   id: string;
@@ -58,6 +61,9 @@ export const LIQUIPEDIA_WIKI: Record<EsportsGameId, LiquipediaWiki> = {
   lol: "leagueoflegends",
   valorant: "valorant",
   rocketleague: "rocketleague",
+  r6: "rainbowsix",
+  overwatch: "overwatch",
+  cod: "callofduty",
 };
 
 const MARQUEE = 100;
@@ -304,6 +310,9 @@ export const ESPORTS_UPCOMING_SOURCE: Record<EsportsGameId, EsportsUpcomingSourc
   valorant: "riot",
   dota2: "opendota",
   rocketleague: null,
+  r6: null,
+  overwatch: null,
+  cod: null,
 };
 
 export const ESPORTS_ROW_GAMES: readonly EsportsGameId[] = [
