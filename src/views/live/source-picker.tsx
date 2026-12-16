@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { confirmDialog } from "@/lib/dialog";
 import { useT } from "@/lib/i18n";
 import type { IptvPlaylistSource } from "@/lib/iptv/types";
+import { LiveSuggestions } from "./live-suggestions";
 import { EMPTY_FORM, PlaylistForm, type PlaylistFormValue } from "./source-picker/playlist-form";
 
 type ActionsState = { id: string; copied: boolean };
@@ -26,6 +27,7 @@ export function SourcePicker({
   exportEnabled,
   onSelect,
   onAdd,
+  offerFree = false,
   onEdit,
   onRemove,
   onMove,
@@ -41,6 +43,8 @@ export function SourcePicker({
   exportEnabled: boolean;
   onSelect: (id: string) => void;
   onAdd: (entry: PlaylistFormValue) => void;
+  /** Also offer the free channel lists when adding. */
+  offerFree?: boolean;
   onEdit: (id: string, entry: PlaylistFormValue) => void;
   onRemove: (id: string) => void;
   onMove?: (id: string, delta: number) => void;
@@ -181,15 +185,26 @@ export function SourcePicker({
               </>
             )}
             {mode === "add" && (
-              <PlaylistForm
-                initial={EMPTY_FORM}
-                submitLabel={t("Add")}
-                onCancel={() => setMode("list")}
-                onSubmit={(v) => {
-                  onAdd(v);
-                  close();
-                }}
-              />
+              <div className="max-h-[min(640px,70vh)] overflow-y-auto">
+                <PlaylistForm
+                  initial={EMPTY_FORM}
+                  submitLabel={t("Add")}
+                  onCancel={() => setMode("list")}
+                  onSubmit={(v) => {
+                    onAdd(v);
+                    close();
+                  }}
+                />
+                {offerFree && (
+                  <LiveSuggestions
+                    compact
+                    onAdd={(v) => {
+                      onAdd(v);
+                      close();
+                    }}
+                  />
+                )}
+              </div>
             )}
             {mode === "edit" && editing && (
               <PlaylistForm

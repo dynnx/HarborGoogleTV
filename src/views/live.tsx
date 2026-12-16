@@ -271,7 +271,7 @@ export function LiveView({ active }: { active: boolean }) {
   if (sources.length === 0) {
     return (
       <main data-rail-flush data-live-page className="media-start-scroll pt-24">
-        <PlaylistEmpty onSave={(entry) => addPlaylist(entry)} />
+        <PlaylistEmpty offerFree onSave={(entry) => addPlaylist(entry)} />
       </main>
     );
   }
@@ -309,6 +309,7 @@ export function LiveView({ active }: { active: boolean }) {
                 writeActiveId(id);
               }}
               onAdd={addPlaylist}
+              offerFree
               onEdit={editPlaylist}
               onRemove={removePlaylist}
               onMove={reorderPlaylist}
