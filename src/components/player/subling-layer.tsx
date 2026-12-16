@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { findHotkeyMatch, isTypingTarget } from "@/lib/hotkeys";
-import type { PlayerBridge } from "@/lib/player/bridge";
+import type { PlayerBridge, PlayerSeekPrecision } from "@/lib/player/bridge";
 import { usePlayerControlsInset } from "@/lib/player/controls-inset";
 import { useSettings } from "@/lib/settings";
 import {
@@ -29,7 +29,7 @@ type Props = {
   bridgeRef: RefObject<PlayerBridge | null>;
   src: PlayerSrc;
   showChrome: boolean;
-  seekTo: (sec: number) => void;
+  seekTo: (sec: number, precision?: PlayerSeekPrecision) => void;
   playPauseToggle: () => void;
 };
 
@@ -82,7 +82,8 @@ export function SublingLayer(props: Props) {
         mediaId: id,
         title,
         source: { url: src.url, headers: src.headers },
-        seekTo,
+        // To the start of a line, not to the picture a file happens to keep near it.
+        seekTo: (sec) => seekTo(sec, "exact"),
         playPauseToggle,
       };
     };

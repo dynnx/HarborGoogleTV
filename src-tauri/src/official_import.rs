@@ -5,6 +5,8 @@
 use std::path::{Path, PathBuf};
 
 const PLUS: &str = "io.github.dynnx.harborplus";
+/// The test build (feature `check`) has folders of its own, so checks never touch real ones.
+const CHECK: &str = "io.github.dynnx.harborplus.check";
 const OFFICIAL: &str = "app.harbor";
 /// Logs, crash reports and half-finished work belong to the app that made them.
 const LEFT_BEHIND: &[&str] = &[
@@ -49,29 +51,29 @@ fn copy_whole(from: &Path, to: &Path, skip: &[&str]) -> std::io::Result<()> {
     std::fs::rename(&half, to)
 }
 
-fn import(library: &Path) -> std::io::Result<bool> {
+fn import(library: &Path, plus: &str) -> std::io::Result<bool> {
     let data = |id: &str| -> PathBuf { library.join("Application Support").join(id) };
     let web = |id: &str| -> PathBuf { library.join("WebKit").join(id).join("WebsiteData") };
-    if data(PLUS).exists() || web(PLUS).exists() || !data(OFFICIAL).is_dir() {
+    if data(plus).exists() || web(plus).exists() || !data(OFFICIAL).is_dir() {
         return Ok(false);
     }
     if web(OFFICIAL).is_dir() {
-        std::fs::create_dir_all(library.join("WebKit").join(PLUS))?;
-        copy_whole(&web(OFFICIAL), &web(PLUS), &[])?;
+        std::fs::create_dir_all(library.join("WebKit").join(plus))?;
+        copy_whole(&web(OFFICIAL), &web(plus), &[])?;
     }
     // Last: this folder is what says the copy is done.
-    copy_whole(&data(OFFICIAL), &data(PLUS), LEFT_BEHIND)?;
+    copy_whole(&data(OFFICIAL), &data(plus), LEFT_BEHIND)?;
     Ok(true)
 }
 
 pub fn run(identifier: &str) {
-    if identifier != PLUS {
+    if identifier != PLUS && identifier != CHECK {
         return;
     }
     let Some(home) = std::env::var_os("HOME") else {
         return;
     };
-    match import(&Path::new(&home).join("Library")) {
+    match import(&Path::new(&home).join("Library"), identifier) {
         Ok(true) => eprintln!("[harbor::import] started from the official Harbor's data"),
         Ok(false) => {}
         Err(error) => eprintln!("[harbor::import] failed: {error}"),
@@ -87,17 +89,29 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("Application Support/app.harbor/harbor-subs")).unwrap();
         std::fs::create_dir_all(dir.join("WebKit/app.harbor/WebsiteData/Default")).unwrap();
-        std::fs::write(dir.join("Application Support/app.harbor/settings.json"), "{}").unwrap();
+        std::fs::write(
+            dir.join("Application Support/app.harbor/settings.json"),
+            "{}",
+        )
+        .unwrap();
         std::fs::write(dir.join("WebKit/app.harbor/WebsiteData/Default/salt"), "s").unwrap();
-        std::fs::write(dir.join("WebKit/app.harbor/WebsiteData/Default/a.sqlite3-shm"), "x").unwrap();
-        std::fs::write(dir.join("WebKit/app.harbor/WebsiteData/Default/a.sqlite3-wal"), "x").unwrap();
+        std::fs::write(
+            dir.join("WebKit/app.harbor/WebsiteData/Default/a.sqlite3-shm"),
+            "x",
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("WebKit/app.harbor/WebsiteData/Default/a.sqlite3-wal"),
+            "x",
+        )
+        .unwrap();
         dir
     }
 
     #[test]
     fn copies_once_and_leaves_the_original() {
         let lib = library("once");
-        assert!(import(&lib).unwrap());
+        assert!(import(&lib, PLUS).unwrap());
         let data = lib.join("Application Support").join(PLUS);
         let web = lib.join("WebKit").join(PLUS).join("WebsiteData/Default");
         assert!(data.join("settings.json").is_file());
@@ -105,10 +119,14 @@ mod tests {
         assert!(web.join("salt").is_file() && web.join("a.sqlite3-wal").is_file());
         assert!(!web.join("a.sqlite3-shm").exists());
         std::fs::write(data.join("settings.json"), "mine").unwrap();
-        assert!(!import(&lib).unwrap());
-        assert_eq!(std::fs::read_to_string(data.join("settings.json")).unwrap(), "mine");
+        assert!(!import(&lib, PLUS).unwrap());
         assert_eq!(
-            std::fs::read_to_string(lib.join("Application Support/app.harbor/settings.json")).unwrap(),
+            std::fs::read_to_string(data.join("settings.json")).unwrap(),
+            "mine"
+        );
+        assert_eq!(
+            std::fs::read_to_string(lib.join("Application Support/app.harbor/settings.json"))
+                .unwrap(),
             "{}"
         );
     }
@@ -117,6 +135,6 @@ mod tests {
     fn nothing_to_copy_is_fine() {
         let lib = library("none");
         std::fs::remove_dir_all(lib.join("Application Support/app.harbor")).unwrap();
-        assert!(!import(&lib).unwrap());
+        assert!(!import(&lib, PLUS).unwrap());
     }
 }

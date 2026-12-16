@@ -4,6 +4,8 @@
 #
 #   scripts/mac-build.sh             build build-mac/Harbor Plus.app
 #   scripts/mac-build.sh --install   and put it in /Applications (a running copy is asked to quit)
+#   scripts/mac-build.sh --check     build build-mac/Harbor Plus Check.app, a test build with its own
+#                                    data that a script can ask questions (src-tauri/src/check_door.rs)
 #
 # The first run builds the pinned mpv into build-mac/mpv (needs Homebrew).
 set -euo pipefail
@@ -50,13 +52,20 @@ export HARBOR_MACOS_FRAMEWORKS_DIR="$work/frameworks" HARBOR_MACOS_LIB_DIR="$wor
 # No build path (with the user's name in it) inside the app.
 export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$root=harbor --remap-path-prefix=$HOME/.cargo=cargo"
 
-pnpm tauri build --target "$target" --bundles app --config "$work/frameworks.json" --config src-tauri/tauri.mac-plus.conf.json
+name="Harbor Plus"
+extra=()
+if [ "${1:-}" = --check ]; then
+  name="Harbor Plus Check"
+  extra=(--features check --config '{"productName":"Harbor Plus Check","identifier":"io.github.dynnx.harborplus.check"}')
+fi
+pnpm tauri build --target "$target" --bundles app --config "$work/frameworks.json" \
+  --config src-tauri/tauri.mac-plus.conf.json ${extra[@]+"${extra[@]}"}
 
-built="$root/src-tauri/target/$target/release/bundle/macos/Harbor Plus.app"
+built="$root/src-tauri/target/$target/release/bundle/macos/$name.app"
 codesign --verify --deep --strict "$built"
-rm -rf "$work/Harbor Plus.app"
-mv "$built" "$work/Harbor Plus.app" # one copy, so Spotlight shows one app
-echo "Built $work/Harbor Plus.app"
+rm -rf "$work/$name.app"
+mv "$built" "$work/$name.app" # one copy, so Spotlight shows one app
+echo "Built $work/$name.app"
 
 if [ "${1:-}" = --install ]; then
   osascript -e 'tell application id "io.github.dynnx.harborplus" to quit' 2>/dev/null || true

@@ -117,6 +117,8 @@ mod games;
 mod harbor_lan;
 #[cfg(desktop)]
 mod phone_link;
+#[cfg(feature = "check")]
+mod check_door;
 #[cfg(desktop)]
 mod hdr_overlay;
 mod install_features;
@@ -1262,6 +1264,8 @@ pub fn run() {
                     }
                 }
             }
+            #[cfg(feature = "check")]
+            check_door::install(app.handle());
             cast_server::ensure_started_on_setup(&app.handle());
             torrent_engine::ensure_started_on_setup(&app.handle());
             {

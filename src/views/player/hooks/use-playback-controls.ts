@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, type RefObject } from "react";
 import type { CastDeviceInfo } from "@/lib/cast";
-import type { PlayerBridge, PlayerSnapshot, TrackInfo } from "@/lib/player/bridge";
+import type {
+  PlayerBridge,
+  PlayerSeekPrecision,
+  PlayerSnapshot,
+  TrackInfo,
+} from "@/lib/player/bridge";
 import { getPlaybackPosition } from "@/lib/player/playback-clock";
 import { writePlayerPrefs } from "@/lib/player-prefs";
 import {
@@ -276,7 +281,7 @@ export function usePlaybackControls(params: {
   };
 
   const seekTo = useCallback(
-    (sec: number) => {
+    (sec: number, precision: PlayerSeekPrecision = "keyframes") => {
       const target = Math.max(0, sec);
       if (castDevice) {
         seekAccumRef.current = { target, at: performance.now(), clock: getPlaybackPosition() };
@@ -294,7 +299,7 @@ export function usePlaybackControls(params: {
         sendCommand({ action: "seek", positionSeconds: target });
         return;
       }
-      bridgeRef.current?.seek(target, "keyframes");
+      bridgeRef.current?.seek(target, precision);
       notifyMediaSeeked(target);
     },
     [
