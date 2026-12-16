@@ -96,8 +96,13 @@ test("Twitch never plays in an iframe, at the packaged origin or anywhere else",
     assert.equal(playback?.mode, "window", `Twitch must open top-level on ${host}`);
     assert.equal(playback?.url, "https://www.twitch.tv/eslcs");
   }
-  // Twitch chat rides along on the channel page, so it is not a second popout window.
-  assert.equal(esportsChatPopoutUrl(stream), null);
+  // Chat is a page of its own, for following it beside another stream.
+  assert.equal(esportsChatPopoutUrl(stream), "https://www.twitch.tv/popout/eslcs/chat");
+  assert.equal(
+    esportsChatPopoutUrl({ ...stream, url: "https://www.twitch.tv/directory" }),
+    null,
+    "only a channel has a chat",
+  );
 });
 
 test("Kick and YouTube still embed inline at the packaged origin", () => {

@@ -82,7 +82,11 @@ function MatchedGames({ games }: { games: SportsGame[] }) {
               <Play size={14} />
               <strong>{match.label || match.channel.name}</strong>
               <small>
-                {match.tier === "exact" ? t("Showing this game") : t("Usually carries it")}
+                {match.tier === "exact"
+                  ? t("Showing this game")
+                  : match.reasons.some((reason) => reason.kind === "listing")
+                    ? t("Listed for this game")
+                    : t("Usually carries it")}
               </small>
             </span>
           </button>

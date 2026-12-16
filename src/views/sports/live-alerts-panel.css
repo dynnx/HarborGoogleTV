@@ -1,0 +1,49 @@
+.ea-live-alerts {
+  margin-top: 38px;
+}
+.ea-live-alerts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+.ea-live-alerts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+.ea-live-alerts-open {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+.ea-live-alerts-open strong,
+.ea-live-alerts-open small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ea-live-alerts-open strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.ea-live-alerts-open:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ea-live-alerts-open small {
+  margin-top: 4px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.ea-live-alerts li .sh-icon[aria-pressed="true"] {
+  color: var(--color-accent);
+}
+.ea-live-alerts-notice {
+  margin-bottom: 14px;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+}

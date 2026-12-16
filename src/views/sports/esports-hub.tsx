@@ -22,6 +22,7 @@ import type { EsportsStream } from "@/lib/sports/esports-streams";
 import { followedFirst } from "@/lib/sports/esports-match-rail";
 import { followsEsportsMatch } from "@/lib/sports/esports-followed-teams";
 import { useFollowedEsportsTeams } from "./esports-follow-button";
+import { LiveAlertsPanel } from "./live-alerts-panel";
 import { EsportsPowerRankings } from "./esports-power-rankings";
 import { EsportsTeams } from "./esports-teams";
 import { useEsports } from "./use-esports";
@@ -772,6 +773,7 @@ export function EsportsHub({ active, refresh = 0 }: { active: boolean; refresh?:
               </div>
             </div>
             <BroadcastTiles games={displayGames} onWatch={setStream} />
+            <LiveAlertsPanel onWatch={setStream} />
           </>
         )}
         {section === "matches" &&

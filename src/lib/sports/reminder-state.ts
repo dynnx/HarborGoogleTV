@@ -1,4 +1,4 @@
-export type SportsReminderChannel = "discord" | "telegram";
+export type SportsReminderChannel = "desktop" | "discord" | "telegram";
 export type SportsReminder = {
   id: string;
   name: string;

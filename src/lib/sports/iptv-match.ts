@@ -222,6 +222,10 @@ function prepare(channel: IptvChannel): PreparedChannel {
 
 const INDEX_CACHE = new WeakMap<readonly IptvChannel[], SportsChannelIndex>();
 
+// Broadcast networks that carry big games without naming a sport. They only match a game that lists them.
+const GENERAL_NETWORK_RE =
+  /^(?:abc|nbc|cbs|fox|(?:the )?cw|usa(?: network)?|tbs|tru ?tv|ion|telemundo|univision|bbc (?:one|two|1|2)|itv ?[1-4]?|ctv|cbc)(?: (?!news|business|weather|kids|family|comedy|drama|series|movies|life)|$)/;
+
 export function buildSportsChannelIndex(channels: readonly IptvChannel[]): SportsChannelIndex {
   const cached = INDEX_CACHE.get(channels);
   if (cached) return cached;
@@ -234,7 +238,8 @@ export function buildSportsChannelIndex(channels: readonly IptvChannel[]): Sport
       p.networks.length > 0 ||
       SPORTY_RE.test(p.norm) ||
       SPORTY_RE.test(p.groupPad) ||
-      SPORTY_RE.test(channel.name.toLowerCase());
+      SPORTY_RE.test(channel.name.toLowerCase()) ||
+      GENERAL_NETWORK_RE.test(p.norm);
     if (!sporty && !/\b(?:vs?\.?|versus)\s/i.test(channel.name)) continue;
     out.push(p);
   }
