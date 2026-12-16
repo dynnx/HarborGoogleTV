@@ -373,6 +373,35 @@ pub async fn dvr_default_dir(app: AppHandle) -> Result<String, String> {
     Ok(dir.to_string_lossy().to_string())
 }
 
+/// Moves one recording to the Trash. Only a recording: an absolute path to a `.ts` file. One that
+/// is already gone counts as done.
+#[tauri::command]
+pub async fn dvr_trash(path: String) -> Result<(), String> {
+    let p = PathBuf::from(&path);
+    if !p.is_absolute() || p.extension().and_then(|e| e.to_str()) != Some("ts") {
+        return Err("not a recording".into());
+    }
+    if !p.exists() {
+        return Ok(());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let status = std::process::Command::new("/usr/bin/trash")
+            .arg(&p)
+            .status()
+            .map_err(|e| e.to_string())?;
+        if status.success() {
+            Ok(())
+        } else {
+            Err("could not move to the Trash".into())
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        Err("not available here".into())
+    }
+}
+
 #[tauri::command]
 pub async fn dvr_reveal(_app: AppHandle, path: String) -> Result<(), String> {
     let p = Path::new(&path);

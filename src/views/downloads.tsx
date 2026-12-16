@@ -23,6 +23,7 @@ import { useContextMenu } from "@/lib/context-menu";
 import { useDownloadActions } from "./downloads/download-actions";
 import { useT } from "@/lib/i18n";
 import { StreamingNowButton } from "./downloads/streaming-now";
+import { Recordings } from "./downloads/recordings";
 import { DownloadRow } from "./downloads/download-row";
 import { SaveLocationChip } from "./downloads/save-location";
 import { AutoDownloadButton, AutoDownloadModal } from "./downloads/auto-download-modal";
@@ -179,6 +180,8 @@ export function DownloadsView({ active = false }: { active?: boolean }) {
             <SaveLocationChip />
           </div>
         </header>
+
+        <Recordings />
 
         {items.length > 0 && (
           <div className="mb-5 flex flex-wrap items-center gap-1.5">

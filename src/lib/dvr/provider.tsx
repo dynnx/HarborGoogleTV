@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { keepRecording } from "./finished";
 import type { DvrSession, DvrStartArgs } from "./types";
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -10,6 +11,7 @@ type DvrContextValue = {
   start: (args: DvrStartArgs) => Promise<string>;
   stop: (id: string) => Promise<void>;
   reveal: (path: string) => Promise<void>;
+  trash: (path: string) => Promise<void>;
   defaultDir: () => Promise<string>;
   dismiss: (id: string) => void;
 };
@@ -49,12 +51,14 @@ export function DvrProvider({ children }: { children: ReactNode }) {
       .catch(() => {});
     listen<DvrSession>("dvr://done", (e) => {
       setSessions((prev) => prev.filter((s) => s.id !== e.payload.id));
+      keepRecording(e.payload);
       setTerminal((prev) => [...prev.filter((s) => s.id !== e.payload.id), e.payload]);
     })
       .then((u) => unlisteners.push(u))
       .catch(() => {});
     listen<DvrSession>("dvr://error", (e) => {
       setSessions((prev) => prev.filter((s) => s.id !== e.payload.id));
+      keepRecording(e.payload);
       setTerminal((prev) => [...prev.filter((s) => s.id !== e.payload.id), e.payload]);
     })
       .then((u) => unlisteners.push(u))
@@ -76,6 +80,10 @@ export function DvrProvider({ children }: { children: ReactNode }) {
     await invoke("dvr_reveal", { path });
   }, []);
 
+  const trash = useCallback(async (path: string) => {
+    await invoke("dvr_trash", { path });
+  }, []);
+
   const defaultDir = useCallback(async () => {
     return invoke<string>("dvr_default_dir");
   }, []);
@@ -87,7 +95,7 @@ export function DvrProvider({ children }: { children: ReactNode }) {
   const all = [...sessions, ...terminal];
 
   return (
-    <DvrContext.Provider value={{ sessions: all, start, stop, reveal, defaultDir, dismiss }}>
+    <DvrContext.Provider value={{ sessions: all, start, stop, reveal, trash, defaultDir, dismiss }}>
       {children}
     </DvrContext.Provider>
   );
