@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useT, useUiLanguage } from "@/lib/i18n";
 import { getLeagueLabel, type SportsGame } from "@/lib/sports/espn";
 import {
@@ -14,7 +14,8 @@ import { fetchTeamSummaryLine, type TeamSummaryLine } from "@/lib/sports/team-su
 import { FormSquares } from "./form-squares";
 import { EventLogo } from "./hub-cards";
 import { SportsRail } from "./sports-rail";
-import { TeamProfileLink } from "./team-profile-link";
+import type { TeamIdentity } from "@/lib/sports/team-profile";
+import { TeamProfileDialog, TeamProfileLink } from "./team-profile-link";
 import { kickoffLabel, useTeamGames } from "./team-row";
 import "./home-rows.css";
 
@@ -31,13 +32,29 @@ export function TeamCardsRow({
   onOpen: (game: SportsGame) => void;
 }) {
   const t = useT();
-  if (!teams.length) return null;
+  // Held here, not in the card: unfollowing from the profile takes the card away.
+  const [profile, setProfile] = useState<TeamIdentity | null>(null);
   return (
-    <SportsRail title={t("Teams you follow")} count={teams.length}>
-      {teams.slice(0, MAX_TEAMS).map((team) => (
-        <TeamCard key={`${team.leagueKey}:${team.id}`} team={team} board={board} onOpen={onOpen} />
-      ))}
-    </SportsRail>
+    <>
+      {teams.length > 0 && (
+        <SportsRail title={t("Teams you follow")} count={teams.length}>
+          {teams.slice(0, MAX_TEAMS).map((team) => (
+            <TeamCard
+              key={`${team.leagueKey}:${team.id}`}
+              team={team}
+              board={board}
+              onOpen={onOpen}
+              onProfile={setProfile}
+            />
+          ))}
+        </SportsRail>
+      )}
+      {profile && (
+        <Suspense fallback={null}>
+          <TeamProfileDialog team={profile} onClose={() => setProfile(null)} />
+        </Suspense>
+      )}
+    </>
   );
 }
 
@@ -45,10 +62,12 @@ function TeamCard({
   team,
   board,
   onOpen,
+  onProfile,
 }: {
   team: FavouriteTeam;
   board: SportsGame[];
   onOpen: (game: SportsGame) => void;
+  onProfile: (team: TeamIdentity) => void;
 }) {
   const t = useT();
   const locale = useUiLanguage();
@@ -72,6 +91,7 @@ function TeamCard({
     <article className="sh-team-card">
       <TeamProfileLink
         className="sh-team-card-head"
+        onOpen={onProfile}
         team={{
           id: team.id,
           name: team.name,

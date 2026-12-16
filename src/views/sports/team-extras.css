@@ -1,0 +1,57 @@
+.sh-follow-team {
+  flex: none;
+  margin-inline-start: auto;
+}
+.sh-follow-team[aria-pressed="true"] {
+  background: var(--color-raised);
+}
+.sh-team-news {
+  display: flex;
+  flex-direction: column;
+}
+.sh-team-news > button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-edge-soft);
+  text-align: start;
+}
+.sh-team-news > button:first-child {
+  border-top: 0;
+}
+.sh-team-news img {
+  flex: none;
+  width: 128px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.sh-team-news span {
+  flex: 1;
+  min-width: 0;
+}
+.sh-team-news strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.sh-team-news small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 4px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-team-news svg {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+@media (max-width: 700px) {
+  .sh-team-news img {
+    width: 92px;
+  }
+}
