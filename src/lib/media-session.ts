@@ -39,6 +39,15 @@ export function mediaKeyGate(source: "video" | "music" = "video"): boolean {
   return true;
 }
 
+/** What Control Center on the Mac shows besides. */
+export type MediaDetails = {
+  live?: boolean;
+  rate?: number;
+  previous?: boolean;
+  next?: boolean;
+  stepSec?: number;
+};
+
 export function updateMediaControls(
   playing: boolean,
   title: string,
@@ -49,6 +58,7 @@ export function updateMediaControls(
   volume?: number | null,
   mediaType: "music" | "video" = "video",
   album?: string | null,
+  details?: MediaDetails,
 ): void {
   if (!isTauri()) return;
   requestedSession = [
@@ -61,6 +71,7 @@ export function updateMediaControls(
     volume,
     mediaType,
     album,
+    details,
   ];
   // A paused session must remain published when the window loses focus.
   const art = artUrl ?? null;
@@ -77,7 +88,7 @@ export function updateMediaControls(
       : null;
 
   const now = Date.now();
-  const state = `${playing ? 1 : 0}|${mediaType}|${title}|${subtitle}|${album ?? ""}|${art ?? ""}|${dur ?? 0}|${volKey}`;
+  const state = `${playing ? 1 : 0}|${mediaType}|${title}|${subtitle}|${album ?? ""}|${art ?? ""}|${dur ?? 0}|${volKey}|${details ? JSON.stringify(details) : ""}`;
   const metadataChanged = state !== lastState;
 
   let positionDrift = false;
@@ -86,7 +97,7 @@ export function updateMediaControls(
       positionDrift = true;
     } else if (playing) {
       const elapsed = (now - lastPositionAt) / 1000;
-      const expected = lastPositionSec + elapsed;
+      const expected = lastPositionSec + elapsed * (details?.rate ?? 1);
       if (Math.abs(pos - expected) > 1.2 || (isWindowsDesktop() && now - lastPositionAt >= 5_000)) {
         positionDrift = true;
       }
@@ -116,6 +127,7 @@ export function updateMediaControls(
     volume: vol,
     mediaType,
     album: album ?? null,
+    ...(details ? { details } : {}),
   });
 }
 

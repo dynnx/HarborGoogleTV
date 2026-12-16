@@ -285,6 +285,11 @@ test("terminal video snapshots clear the session and late clock ticks cannot reo
       snap,
       snapRef: { current: snap },
       src: { meta: { name: "Film" } },
+      isLiveLike: false,
+      hasPrevEpisodeNow: false,
+      hasNextEpisodeNow: false,
+      settings: { seekForwardStepSec: 10 },
+      nowPlayingOf: () => ({ title: "Film", subtitle: "", artUrl: null }),
       clearMediaControls: () => {
         clears++;
       },

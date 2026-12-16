@@ -112,6 +112,7 @@ import type { PlayerExtras } from "@/components/player/transport/player-extras";
 import { usePlayerOsd } from "./player/hooks/use-player-osd";
 import type { ActionFeedback } from "@/components/player/action-indicator";
 import { clearMediaControls, updateMediaControls } from "@/lib/media-session";
+import { nowPlayingOf } from "@/lib/player/now-playing";
 import { usePlayerMedia } from "./player/hooks/use-player-media";
 import { useTrickplay } from "./player/hooks/use-trickplay";
 import { useSeekr } from "./player/hooks/use-seekr";
@@ -1417,13 +1418,29 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       clearMediaControls();
       return;
     }
-    const ep = src.episode;
-    const subtitle = ep ? `S${ep.season} E${ep.episode}${ep.name ? ` · ${ep.name}` : ""}` : "";
-    const artUrl = src.episode?.still || src.meta.background || src.meta.poster || null;
+    const { title, subtitle, artUrl } = nowPlayingOf(src, isLiveLike);
     const vol = snap.muted ? 0 : snap.volume;
+    const publish = (playing: boolean, position: number, duration: number) =>
+      updateMediaControls(
+        playing,
+        title,
+        subtitle,
+        artUrl,
+        isLiveLike ? null : duration,
+        isLiveLike ? null : position,
+        vol,
+        "video",
+        null,
+        {
+          live: isLiveLike,
+          rate: snap.rate,
+          previous: hasPrevEpisodeNow,
+          next: hasNextEpisodeNow,
+          stepSec: settings.seekForwardStepSec,
+        },
+      );
     const isPlaying = snap.status === "playing" && (snap.firstFrameReady || snap.positionSec > 0.3);
-    const pos = getPlaybackPosition();
-    updateMediaControls(isPlaying, src.meta.name, subtitle, artUrl, snap.durationSec, pos, vol);
+    publish(isPlaying, getPlaybackPosition(), snap.durationSec);
 
     const unsub = subscribePlaybackClock(() => {
       const livePos = getPlaybackPosition();
@@ -1438,15 +1455,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       }
       const playingNow =
         currentSnap.status === "playing" && (currentSnap.firstFrameReady || livePos > 0.3);
-      updateMediaControls(
-        playingNow,
-        src.meta.name,
-        subtitle,
-        artUrl,
-        currentSnap.durationSec,
-        livePos,
-        vol,
-      );
+      publish(playingNow, livePos, currentSnap.durationSec);
     });
     return () => unsub();
   }, [
@@ -1454,8 +1463,14 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     snap.firstFrameReady,
     src.meta.name,
     src.episode,
+    src.liveProgram,
     src.meta.poster,
     src.meta.background,
+    isLiveLike,
+    hasPrevEpisodeNow,
+    hasNextEpisodeNow,
+    settings.seekForwardStepSec,
+    snap.rate,
     snap.durationSec,
     snap.volume,
     snap.muted,
