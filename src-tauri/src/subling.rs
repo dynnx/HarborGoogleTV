@@ -281,7 +281,7 @@ pub async fn subling_detect_language(text: String) -> LanguageGuess {
 
 // ---------------------------------------------------------------- pictures and sound for cards
 
-fn input_args(
+pub(crate) fn input_args(
     source: &str,
     headers: &Option<HashMap<String, String>>,
 ) -> Result<Vec<String>, String> {

@@ -43,6 +43,12 @@ mod proc_mem;
 mod settings_store;
 #[cfg(desktop)]
 mod subling;
+#[cfg(desktop)]
+mod display_rate;
+#[cfg(desktop)]
+mod subling_made;
+#[cfg(desktop)]
+mod unlock;
 #[cfg(target_os = "macos")]
 mod official_import;
 mod stream_proxy;
@@ -1992,6 +1998,16 @@ pub fn run() {
             subling::subling_frame,
             subling::subling_audio,
             subling::subling_embedded_lines,
+            display_rate::display_match_rate,
+            display_rate::display_restore_rate,
+            unlock::unlock_available,
+            unlock::unlock_ask,
+            #[cfg(all(target_os = "macos", feature = "check"))]
+            media_controls::check_now_playing,
+            subling_made::subling_made_check,
+            subling_made::subling_made_start,
+            subling_made::subling_made_allow,
+            subling_made::subling_made_stop,
             fs_scope::fs_scope_allow,
             settings_store::secrets_read,
             settings_store::secrets_write,
