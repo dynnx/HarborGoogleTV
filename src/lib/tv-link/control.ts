@@ -61,9 +61,7 @@ export function controlCommand(
         return refuse(400, "invalid", "That text can't be typed.");
       // eslint-disable-next-line no-control-regex
       const text = body.text.replace(/[\u0000-\u001f\u007f-\u009f]/g, "");
-      return control.type(text)
-        ? null
-        : refuse(409, "no-field", "There is no text field open.");
+      return control.type(text) ? null : refuse(409, "no-field", "There is no text field open.");
     }
     case "textDone":
       control.done();
