@@ -1,0 +1,20 @@
+.sh-row-options {
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--color-elevated);
+}
+.sh-row-options summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px;
+  cursor: var(--harbor-cursor-pointer, pointer);
+}
+.sh-row-options summary small {
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-row-options .sh-league-options {
+  padding: 0 16px 16px;
+}

@@ -1,0 +1,131 @@
+.sh-calendar-event,
+.sh-calendar-medals,
+.sh-calendar-season {
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.sh-calendar-event + section,
+.sh-calendar-medals + section {
+  margin-top: 14px;
+}
+.sh-calendar-event h3,
+.sh-calendar-medals h3,
+.sh-calendar-season h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 650;
+}
+.sh-calendar-event dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 44px;
+}
+.sh-calendar-event dt {
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-calendar-event dd {
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.sh-calendar-medals > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px 32px;
+  margin-bottom: 16px;
+}
+.sh-calendar-medals h4 {
+  margin-bottom: 8px;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.sh-calendar-medals li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  font-size: 13.5px;
+}
+.sh-calendar-medals li strong {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.sh-calendar-medals li small {
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-calendar-medals i {
+  display: grid;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9b34a;
+  color: #17130a;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+.sh-calendar-medals i[data-place="2"] {
+  background: #b9bec6;
+}
+.sh-calendar-medals i[data-place="3"] {
+  background: #c28a5c;
+}
+.sh-calendar-season button {
+  display: grid;
+  grid-template-columns: 120px 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  border-top: 1px solid var(--color-edge-soft);
+  font-size: 13.5px;
+  text-align: start;
+}
+.sh-calendar-season li[data-over] {
+  opacity: 0.6;
+}
+.sh-calendar-season button:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sh-calendar-season [aria-current] strong,
+.sh-calendar-season [aria-current] time {
+  color: var(--color-accent);
+}
+.sh-calendar-season time {
+  color: var(--color-ink-muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.sh-calendar-season strong,
+.sh-calendar-season small {
+  display: block;
+}
+.sh-calendar-season strong {
+  font-weight: 600;
+}
+.sh-calendar-season small {
+  margin-top: 2px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-calendar-season > p {
+  margin-top: 14px;
+  font-size: 12px;
+}
+.sh-calendar-medals .sh-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}

@@ -4,7 +4,7 @@ import type { TeamIdentity } from "@/lib/sports/team-profile";
 import { hubLeague } from "@/lib/sports/hub-data";
 import "./team-profile.css";
 
-const Profile = lazy(() =>
+export const TeamProfileDialog = lazy(() =>
   import("./team-profile").then((module) => ({ default: module.TeamProfile })),
 );
 
@@ -45,7 +45,10 @@ export function TeamProfileLink({
   team,
   children,
   className = "",
+  onOpen,
 }: {
+  /** Set when a parent shows the dialog, so it can outlive this link. */
+  onOpen?: (team: TeamIdentity) => void;
   team?: TeamIdentity;
   children: ReactNode;
   className?: string;
@@ -62,14 +65,15 @@ export function TeamProfileLink({
         aria-label={team.name}
         onClick={(event) => {
           event.stopPropagation();
-          setOpen(true);
+          if (onOpen) onOpen(team);
+          else setOpen(true);
         }}
       >
         {children}
       </button>
       {open && (
         <Suspense fallback={null}>
-          <Profile
+          <TeamProfileDialog
             team={team}
             onClose={() => {
               setOpen(false);

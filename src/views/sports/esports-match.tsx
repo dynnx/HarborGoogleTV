@@ -20,6 +20,7 @@ const TeamDialog = lazy(() =>
   import("./esports-team-dialog").then((m) => ({ default: m.EsportsTeamDialog })),
 );
 import { EsportsCsRoster } from "./esports-cs-roster";
+import { EsportsRiotGames } from "./esports-riot-games";
 import { fetchCsMatchDetail } from "@/lib/sports/esports-cs-detail";
 import { useScrollMemory } from "@/lib/view";
 import { BackToTop } from "@/components/back-to-top";
@@ -231,6 +232,9 @@ export function EsportsMatchView({
           </button>
         </div>
         <SportsAddonSources game={game} />
+        {(match.game === "lol" || match.game === "valorant") && (
+          <EsportsRiotGames match={match} onWatch={onWatch} />
+        )}
         {match.game === "cs2" && <EsportsCsRoster match={match} onWatch={onWatch} />}
         <EsportsMap
           game={game}

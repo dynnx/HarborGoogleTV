@@ -1,0 +1,220 @@
+.sh-clip,
+.sh-watch-card,
+.sh-team-card {
+  flex: 0 0 auto;
+  width: calc((100% - 48px) / 3.35);
+  min-width: 290px;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  scroll-snap-align: start;
+}
+.sh-clip {
+  gap: 4px;
+}
+.sh-clip-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.sh-clip-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+.sh-clip:hover .sh-clip-art img {
+  transform: scale(1.03);
+}
+.sh-clip-play {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-canvas) 78%, transparent);
+  color: var(--color-ink);
+}
+.sh-clip-art b {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-canvas) 78%, transparent);
+  color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sh-clip > strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.sh-clip > small {
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-watch-card,
+.sh-team-card {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--color-surface);
+  transition: background 0.18s ease;
+}
+.sh-watch-card:hover {
+  background: var(--color-elevated);
+}
+.sh-watch-sides {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sh-watch-sides > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+.sh-watch-sides strong {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-watch-sides b {
+  margin-inline-start: auto;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.sh-watch-channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 13px;
+}
+.sh-watch-channel strong {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-watch-channel small {
+  margin-inline-start: auto;
+  flex: none;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-team-card {
+  gap: 14px;
+}
+.sh-team-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-align: start;
+}
+.sh-team-card-head > span:last-child {
+  min-width: 0;
+}
+.sh-team-card-head strong,
+.sh-team-card-head small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-team-card-head strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+.sh-team-card-head small {
+  margin-top: 3px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-team-card-games {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+.sh-team-card-games > small {
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.sh-team-card-games > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  border-top: 1px solid var(--color-edge-soft);
+  font-size: 13px;
+  text-align: start;
+}
+.sh-team-card-games > button:hover span {
+  color: var(--color-ink);
+}
+.sh-team-card-games > button small {
+  flex: none;
+  width: 34px;
+  color: var(--color-ink-subtle);
+  font-size: 11px;
+}
+.sh-team-card-games > button small.sh-live {
+  width: auto;
+  color: white;
+  font-size: 10px;
+}
+.sh-team-card-games > button span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-team-card-games > button b {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sh-team-card-games b[data-outcome="win"] {
+  color: color-mix(in oklch, var(--color-success) 70%, var(--color-ink));
+}
+.sh-team-card-games b[data-outcome="loss"] {
+  color: color-mix(in oklch, var(--color-danger) 70%, var(--color-ink));
+}
+.sh-team-card-loading {
+  height: 38px;
+  border-radius: 8px;
+  background: var(--color-elevated);
+}
+.sh-clip:focus-visible,
+.sh-watch-card:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-clip-art img {
+    transition: none;
+  }
+}

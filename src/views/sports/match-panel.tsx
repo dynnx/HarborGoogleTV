@@ -20,6 +20,7 @@ import { StandingsPanel } from "./standings-panel";
 import { PlayerMatchStats } from "./player-match-stats";
 import { BarChart3, Clock3, History } from "lucide-react";
 import { MatchDisclosure } from "./match-disclosure";
+import { MatchExtrasSections } from "./match-extras";
 
 function toNumber(value: string): number {
   const parsed = parseFloat((value || "").replace(/[^0-9.-]/g, ""));
@@ -397,6 +398,8 @@ export function MatchPanel({
           </div>
         </MatchDisclosure>
       )}
+
+      <MatchExtrasSections detail={loaded} />
 
       <PlayerMatchStats detail={loaded} />
 

@@ -1,3 +1,4 @@
+import { CALENDAR_SOURCE, calendarDiscipline } from "@/lib/sports/calendar-sports";
 import { TeamProfileLink, teamIdentity } from "./team-profile-link";
 import { SportsFixturesSkeleton, SportsScheduleSkeleton } from "./sports-skeletons";
 import "./team-links.css";
@@ -228,7 +229,7 @@ export function HubSchedule({
                   <span>{scheduleEvents(matches).length}</span>
                   <ChevronDown size={16} className={closed ? "" : "is-open"} />
                 </button>
-                {league && <LeagueGuideLauncher league={league} />}
+                {league && !calendarDiscipline(league) && <LeagueGuideLauncher league={league} />}
               </div>
             }
           >
@@ -244,16 +245,19 @@ export function HubSchedule({
                   ["combat", "boxing", "motorsport", "golf", "esports"].includes(
                     league?.group || "",
                   ) ||
-                  (game.source === "thesportsdb-hub" && !game.away.name);
+                  ((game.source === "thesportsdb-hub" || game.source === CALENDAR_SOURCE) &&
+                    !game.away.name);
                 const time =
-                  game.dateOnly !== undefined
-                    ? t("Time TBA")
-                    : game.startMs
-                      ? new Date(game.startMs).toLocaleTimeString(locale, {
-                          hour: "numeric",
-                          minute: "2-digit",
-                        })
-                      : t("TBD");
+                  game.source === CALENDAR_SOURCE
+                    ? t("All day")
+                    : game.dateOnly !== undefined
+                      ? t("Time TBA")
+                      : game.startMs
+                        ? new Date(game.startMs).toLocaleTimeString(locale, {
+                            hour: "numeric",
+                            minute: "2-digit",
+                          })
+                        : t("TBD");
                 return (
                   <div
                     className={`sh-fixture ${game.state === "in" && !stale ? "is-live" : ""} ${event ? "is-event" : ""}`}

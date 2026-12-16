@@ -308,6 +308,11 @@ export function parseStoredSettings(raw: string | null): {
       }
       parsed._tennisWtaV1 = true;
     }
+    parsed.sportsHiddenRows = Array.isArray(parsed.sportsHiddenRows)
+      ? parsed.sportsHiddenRows.filter((row) => typeof row === "string")
+      : [];
+    parsed.sportsOnlyMyTeams = parsed.sportsOnlyMyTeams === true;
+    parsed.sportsTeamReminders = parsed.sportsTeamReminders === true;
     if (
       typeof parsed.songIdAiModel === "string" &&
       RETIRED_GEMINI.has(parsed.songIdAiModel.trim())

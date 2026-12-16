@@ -13,6 +13,8 @@ import {
   esportsRailGames,
   selectedEsportsFeeds,
 } from "@/lib/sports/esports-match-rail";
+import { followsEsportsMatch } from "@/lib/sports/esports-followed-teams";
+import { useFollowedEsportsTeams } from "./esports-follow-button";
 import { useEsports } from "./use-esports";
 import { EsportsGameLogo, EsportsImage } from "./esports-image";
 import type { EsportsTeamSelection } from "./esports-team-dialog";
@@ -283,18 +285,22 @@ export function EsportsMatchRail({
     refresh + retry,
     { profiles: false, teamLogos: true, games },
   );
+  const followedTeams = useFollowedEsportsTeams();
   const feeds = selectedEsportsFeeds(
     Object.values(feed.feeds).filter((item): item is EsportsFeed => !!item),
     leagueKeys,
   );
   const matches = useMemo(() => {
     const logoById = new Map(feed.teams.map((team) => [String(team.id), team.logo]));
+    const followed = (match: EsportsMatch) => followsEsportsMatch(followedTeams, match);
     return esportsRailMatches(
       selectedEsportsFeeds(
         Object.values(feed.feeds).filter((item): item is EsportsFeed => !!item),
         leagueKeys,
+        followed,
       ),
       feed.now,
+      followed,
     ).map((match) =>
       match.game !== "dota2"
         ? match
@@ -306,7 +312,7 @@ export function EsportsMatchRail({
             })) as EsportsMatch["teams"],
           },
     );
-  }, [feed.feeds, feed.now, feed.teams, leagueKeys]);
+  }, [feed.feeds, feed.now, feed.teams, leagueKeys, followedTeams]);
   return (
     <section className="sh-section emr-section" ref={root} aria-label={t("Esports")}>
       {heroTarget &&

@@ -126,8 +126,13 @@ export function currentEsportsMatches(matches: EsportsMatch[], now = Date.now())
 
 /** Read only JSON object literals in the official page's SSR data, never execute remote scripts. */
 export function extractRiotEvents(html: string): RecordValue[] {
+  return extractRiotObjects(html, "EventMatch");
+}
+
+/** Every whole object of one GraphQL type that the page ships. */
+export function extractRiotObjects(html: string, typename: string): RecordValue[] {
   if (html.length > 8_000_000) throw new Error("Schedule response is too large");
-  const marker = '{"__typename":"EventMatch"';
+  const marker = `{"__typename":"${typename}"`;
   const events: RecordValue[] = [];
   let offset = 0;
   while (events.length < 500) {

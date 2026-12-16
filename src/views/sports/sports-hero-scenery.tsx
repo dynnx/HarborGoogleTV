@@ -1,3 +1,5 @@
+import { calendarDiscipline, onIce } from "@/lib/sports/calendar-sports";
+import { hubLeague } from "@/lib/sports/hub-data";
 import { racingDefaultPhoto } from "@/lib/sports/racing-default-photo";
 import { useState } from "react";
 import { ESPORTS_GAMES } from "@/lib/sports/esports-catalog";
@@ -46,12 +48,16 @@ export function SportsHeroScenery({
   league?: string;
   priority?: boolean;
 }) {
+  // The rink photograph without its puck, which sits at the right, suits skating.
+  const ice = onIce(calendarDiscipline(hubLeague(league ?? "")));
   const photo =
     sport === "motorsport"
       ? racingDefaultPhoto(league)
-      : PHOTO_SPORTS.has(sport)
-        ? sport
-        : "soccer";
+      : ice
+        ? "hockey"
+        : PHOTO_SPORTS.has(sport)
+          ? sport
+          : "soccer";
   const gameId = sport === "esports" && league ? esportsRailGames([league])?.[0] : undefined;
   const gameArt = gameId ? ESPORTS_GAMES.find((game) => game.id === gameId)?.art : undefined;
   const [failedArt, setFailedArt] = useState("");
@@ -62,6 +68,7 @@ export function SportsHeroScenery({
       className="sh-hero-scenery"
       data-sport={photo}
       style={{
+        ...(ice && { transform: "scale(1.75)", transformOrigin: "0% 35%" }),
         objectPosition:
           !gameArt &&
           ![

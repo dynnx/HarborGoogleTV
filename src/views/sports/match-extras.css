@@ -1,0 +1,412 @@
+.sh-match-disclosure,
+.sh-team-profile-body {
+  --mx-home: var(--color-accent);
+  --mx-away: color-mix(in oklch, var(--color-ink) 62%, var(--color-canvas));
+}
+.mx-home {
+  fill: var(--mx-home);
+}
+.mx-away {
+  fill: var(--mx-away);
+}
+.mx-home-bg,
+.mx-legend [data-side="home"] i,
+.mx-filter i[data-side="home"] {
+  background: var(--mx-home);
+}
+.mx-away-bg,
+.mx-legend [data-side="away"] i,
+.mx-filter i[data-side="away"] {
+  background: var(--mx-away);
+}
+.mx-win,
+.mx-shots,
+.mx-pressure,
+.mx-drives {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.mx-win h4,
+.mx-team {
+  font-size: 13px;
+  font-weight: 600;
+}
+.mx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-size: 13px;
+}
+.mx-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mx-legend i,
+.mx-filter i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.mx-legend strong {
+  font-weight: 600;
+}
+.mx-legend .sh-team-logo,
+.mx-legend .sh-team-logo img,
+.mx-team .sh-team-logo,
+.mx-team .sh-team-logo img,
+.mx-swings .sh-team-logo,
+.mx-swings .sh-team-logo img,
+.mx-drive .sh-team-logo,
+.mx-drive .sh-team-logo img,
+.mx-list .sh-team-logo,
+.mx-list .sh-team-logo img {
+  width: 24px;
+  height: 24px;
+}
+.mx-win-now {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 56px;
+}
+.mx-win-now strong {
+  font-size: 19px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.mx-win-now span,
+.mx-note,
+.mx-picked {
+  color: var(--color-ink-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.mx-win > svg,
+.mx-pressure > svg {
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+  background: var(--color-canvas);
+}
+.mx-win > svg {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.mx-win .mx-home,
+.mx-win .mx-away {
+  opacity: 0.4;
+}
+.mx-curve,
+.mx-mid,
+.mx-cursor {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.mx-mid {
+  stroke: var(--color-edge);
+  stroke-width: 1;
+}
+.mx-cursor {
+  stroke: var(--color-ink-muted);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+.mx-swings button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-edge-soft);
+  font-size: 13px;
+  text-align: start;
+}
+.mx-swings span:not(.sh-team-logo) {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-ink-muted);
+}
+.mx-swings button:hover span {
+  color: var(--color-ink);
+}
+.mx-swings b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.mx-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mx-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--color-elevated);
+  color: var(--color-ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.mx-filter button[aria-pressed="true"] {
+  background: var(--color-raised);
+  color: var(--color-ink);
+}
+.mx-field {
+  align-self: center;
+  width: 100%;
+  max-width: 860px;
+  border-radius: 10px;
+  background: var(--color-canvas);
+}
+.mx-field.is-ballpark {
+  max-width: 560px;
+}
+.mx-lines {
+  fill: none;
+  stroke: var(--color-edge);
+  stroke-width: 1.25;
+}
+.mx-lines * {
+  vector-effect: non-scaling-stroke;
+}
+.mx-line-strong {
+  stroke: color-mix(in oklch, var(--color-ink-subtle) 70%, transparent);
+}
+.mx-shot {
+  --mx-color: var(--color-ink-muted);
+  fill: transparent;
+  stroke: var(--mx-color);
+  stroke-width: 1.75;
+  cursor: var(--harbor-cursor-pointer, pointer);
+  vector-effect: non-scaling-stroke;
+}
+.mx-shot[data-side="home"] {
+  --mx-color: var(--mx-home);
+}
+.mx-shot[data-side="away"] {
+  --mx-color: var(--mx-away);
+}
+.mx-shot[data-result="scored"] {
+  fill: var(--mx-color);
+}
+.mx-shot[data-result="target"] {
+  fill: color-mix(in oklch, var(--mx-color) 40%, transparent);
+}
+.mx-shot[data-result="missed"] {
+  stroke-opacity: 0.75;
+}
+.mx-shot[data-picked] {
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+.mx-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.mx-marks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.mx-marks > span:last-child:not(:has(svg)) {
+  margin-inline-start: auto;
+}
+.mx-marks svg {
+  width: 14px;
+  height: 14px;
+}
+.mx-picked {
+  min-height: 38px;
+}
+.mx-possession {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.mx-possession > span {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.mx-pressure > svg {
+  height: 150px;
+}
+.mx-minutes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8px;
+  color: var(--color-ink-subtle);
+  font-size: 11px;
+}
+.mx-drives {
+  gap: 0;
+}
+.mx-drives > .mx-note {
+  margin: 10px 0 12px;
+}
+.mx-drive {
+  border-top: 1px solid var(--color-edge-soft);
+}
+.mx-drive > button {
+  display: grid;
+  grid-template-columns: 24px minmax(130px, 1fr) minmax(120px, 2fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 0;
+  text-align: start;
+}
+.mx-drive > button:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mx-drive-copy strong,
+.mx-drive-copy small {
+  display: block;
+}
+.mx-drive-copy strong {
+  color: var(--color-ink-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.mx-drive[data-score] .mx-drive-copy strong {
+  color: var(--color-ink);
+}
+.mx-drive-copy small,
+.mx-drive li small {
+  color: var(--color-ink-subtle);
+  font-size: 11.5px;
+}
+.mx-drive svg {
+  width: 100%;
+  height: 24px;
+}
+.mx-drive:not([data-score]) svg .mx-home,
+.mx-drive:not([data-score]) svg .mx-away {
+  opacity: 0.45;
+}
+.mx-yard {
+  stroke: var(--color-edge-soft);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.mx-drive-end {
+  fill: var(--color-ink);
+}
+.mx-drive ol {
+  margin: 0 0 14px 38px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--color-edge-soft);
+}
+.mx-drive li {
+  padding: 7px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.mx-drive li span {
+  display: block;
+  color: var(--color-ink-muted);
+}
+.mx-drive li[data-scoring] span {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.mx-columns {
+  display: grid;
+  gap: 24px 32px;
+}
+.mx-columns > section {
+  min-width: 0;
+}
+.mx-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mx-list {
+  margin-top: 8px;
+}
+.mx-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-edge-soft);
+  font-size: 13px;
+}
+.mx-list li > span:not(.sh-team-logo, .mx-photo) {
+  flex: 1;
+  min-width: 0;
+}
+.mx-list strong,
+.mx-list small {
+  display: block;
+}
+.mx-list strong {
+  font-weight: 600;
+}
+.mx-list small {
+  margin-top: 2px;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+}
+.mx-list em {
+  margin-inline-start: 8px;
+  color: var(--color-ink-subtle);
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 500;
+}
+.mx-list b {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mx-list b[data-outcome="win"] {
+  color: color-mix(in oklch, var(--color-success) 70%, var(--color-ink));
+}
+.mx-list b[data-outcome="loss"] {
+  color: color-mix(in oklch, var(--color-danger) 70%, var(--color-ink));
+}
+.mx-photo {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-elevated);
+}
+.mx-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+@container (min-width: 760px) {
+  .mx-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

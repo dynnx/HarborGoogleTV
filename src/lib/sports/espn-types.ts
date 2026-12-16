@@ -1,3 +1,5 @@
+import type { MatchExtras } from "./match-extras";
+
 export type SportsSide = {
   id: string;
   name: string;
@@ -144,6 +146,7 @@ export type SportsMatchDetail = SportsGame & {
   events: MatchEvent[];
   homeProfile?: MMAFighterProfile;
   awayProfile?: MMAFighterProfile;
+  extras?: MatchExtras;
 };
 
 export type FootballSituation = {

@@ -57,6 +57,8 @@ export const SPORT_ICON_PATHS = {
     '<circle cx="8" cy="22" r="5.5"/><circle cx="25" cy="22" r="5.5"/><path d="m8 22 6-11 5 11H8l4-8h10m-3 8 4-11 2 11M11 10h6m6 1-1-5h5"/>',
   winter:
     '<path d="m11 28 7-21c1-3 5-2 4 1l-7 21Zm9 1 6-18c1-3 5-2 4 1l-6 18M15 17l4 1m5 2 4 1M7 3v10M3 5l8 6M3 11l8-6"/>',
+  skating:
+    '<path d="M9 3v14a5 5 0 0 0 5 5h11c0-4-2-6-5-7l-4-1V3Z"/><path d="M12 22v4m9-4v4M5 26h20c2 0 3-1 3-2M9 7h4m-4 4h4" stroke-width="1.7"/>',
   athletics:
     '<circle cx="20" cy="5" r="3"/><path d="m18 10-5 8 7 4 4 7M13 18l-4 7H3m13-11-6-3-5 4m13-5 6 6h5"/>',
   softball:
