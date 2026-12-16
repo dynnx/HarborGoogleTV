@@ -30,7 +30,8 @@ import { MangaContextNavigation } from "@/lib/use-manga-context";
 import { mangaResumeChapterIndex } from "@/lib/manga-context-actions";
 import { useProfiles } from "@/lib/profiles";
 import { browseManga, MANGA_SHELVES, type MangaListing } from "@/lib/manga/directory";
-import { takeMangaReadIntent } from "@/lib/manga/read-intent";
+import { useOffline } from "@/lib/offline-mode";
+import { takeMangaReadIntent, takeSavedMangaIntent } from "@/lib/manga/read-intent";
 import { MangaHero } from "./manga/manga-hero";
 import { MangaBootstrap, MangaBootstrapError } from "./manga/manga-boot";
 import { MangaBrowse } from "./manga/manga-browse";
@@ -41,6 +42,7 @@ import type { SuwayomiSource } from "@/lib/manga/sources/suwayomi/provider";
 import { MangaCollections } from "./manga/manga-collections";
 import { MangaLibrary } from "./manga/manga-library";
 import { MangaContinue } from "./manga/manga-continue";
+import { OfflineHome } from "./offline-home";
 import { MangaNewChapters } from "./manga/manga-new-chapters";
 import { MangaDetail } from "./manga/manga-detail";
 import { MangaDownloadsView } from "./manga/manga-downloads";
@@ -97,6 +99,7 @@ export function MangaView() {
   const card = useListingCards();
   const featured = useMemo(() => trending.map(card), [trending, card]);
 
+  const offline = useOffline();
   const modeRef = useRef(mode);
   modeRef.current = mode;
   const topKindRef = useRef(topKind);
@@ -144,6 +147,11 @@ export function MangaView() {
 
   useEffect(() => {
     if (!mangaId) return;
+    const saved = takeSavedMangaIntent(mangaId);
+    if (saved) {
+      setMode({ screen: "reader", mangaId, ...saved });
+      return;
+    }
     const intent = takeMangaReadIntent(mangaId);
     if (intent) resumeRef.current(intent);
     else setMode({ screen: "detail", mangaId });
@@ -209,7 +217,17 @@ export function MangaView() {
     );
   }
 
-  if (!hasAnyMangaSource() && !portablePage) {
+  if (offline && mode.screen === "browse") {
+    return (
+      <OfflineHome
+        first="manga"
+        active={topKind === "manga"}
+        onRead={(saved) => setMode({ screen: "reader", mangaId: saved.manga.id, ...saved })}
+      />
+    );
+  }
+
+  if (!hasAnyMangaSource() && !portablePage && !(offline && mode.screen === "reader")) {
     const bootState = mangaSourcesState();
     if (bootState === "loading") return <MangaBootstrap />;
     if (bootState === "error") {

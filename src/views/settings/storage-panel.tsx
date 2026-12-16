@@ -12,7 +12,8 @@ import { clearPlaylistCache } from "@/lib/iptv/store";
 import { clearSeriesInfoCache } from "@/lib/iptv/xtream-vod";
 import { clearDeadStreams } from "@/lib/dead-streams";
 import { clearResurfaceCache } from "@/lib/cw-resurface";
-import { Section } from "./shared";
+import { setOfflineByChoice, useOfflineByChoice } from "@/lib/offline-mode";
+import { Section, ToggleRow } from "./shared";
 import { ROW_DESC, SettingGroup, SettingRow } from "./kit";
 import { TempFilesCard } from "./temp-files-card";
 
@@ -200,6 +201,7 @@ type Tab = "overview" | "video" | "caches";
 
 export function StoragePanel() {
   const t = useT();
+  const offline = useOfflineByChoice();
   const [tab, setTab] = useState<Tab>("overview");
   const [tick, setTick] = useState(0);
   const [estimate, setEstimate] = useState<{ usage: number; quota: number } | null>(null);
@@ -338,6 +340,17 @@ export function StoragePanel() {
                 <span className={READOUT}>{fmtBytes(ls.total)}</span>
               </SettingRow>
             </SettingGroup>
+          </Section>
+
+          <Section title={t("Offline mode")}>
+            <ToggleRow
+              label={t("Offline mode")}
+              sub={t(
+                "Home and Manga show only what is saved on this device, as they do without a connection. For Wi-Fi that leads nowhere, or to spare a data plan.",
+              )}
+              value={offline}
+              onChange={setOfflineByChoice}
+            />
           </Section>
 
           {ls.top.length > 0 && (

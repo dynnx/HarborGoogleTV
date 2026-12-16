@@ -122,6 +122,7 @@ import { useActivitySync } from "@/lib/social/use-activity-sync";
 import { authToken, currentAuthor } from "@/lib/theme-auth";
 import { startSessionRefresh } from "@/lib/account/session-refresh-runner";
 import { useAutoDownloadRunner } from "@/lib/auto-download/runner";
+import { useOffline } from "@/lib/offline-mode";
 import { MangaUpdatesRunner } from "@/lib/manga-updates-runner";
 import { RemindersRunner } from "@/lib/reminders-runner";
 import { GameDownloadNotificationsRunner } from "@/lib/games/download-notifications-runner";
@@ -365,6 +366,9 @@ const PlaylistVodView = lazy(() => importVod().then((m) => ({ default: m.Playlis
 const SportsView = lazy(() => importSports().then((m) => ({ default: m.SportsView })));
 const DownloadsView = lazy(() => importDownloads().then((m) => ({ default: m.DownloadsView })));
 const MangaView = lazy(() => import("@/views/manga").then((m) => ({ default: m.MangaView })));
+const OfflineHome = lazy(() =>
+  import("@/views/offline-home").then((m) => ({ default: m.OfflineHome })),
+);
 const EBookView = lazy(() => import("@/views/ebook").then((m) => ({ default: m.EBookView })));
 const OnboardingModal = lazy(() =>
   importOnboarding().then((m) => ({ default: m.OnboardingModal })),
@@ -1638,6 +1642,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
   const wrappedTop = topKind === "wrapped";
   const queueTop = topKind === "queue";
   const serviceTop = topKind === "service";
+  const offline = useOffline();
   const homeTop = topKind === "home";
   const moviesTop = topKind === "movies";
   const kidsTop = topKind === "kids";
@@ -1963,10 +1968,17 @@ function Shell({ onReady }: { onReady?: () => void }) {
             className={`relative flex min-h-0 min-w-0 flex-1 flex-col ${playerActive ? "invisible" : ""}`}
           >
             {homeAlive && (
-              <div {...parkLayerProps(homeTop)}>
+              <div {...parkLayerProps(homeTop && !offline)}>
                 <Profiled id="view.home">
-                  <MemoSpooktoberHome active={homeTop} onReady={onReady} />
+                  <MemoSpooktoberHome active={homeTop && !offline} onReady={onReady} />
                 </Profiled>
+              </div>
+            )}
+            {homeTop && offline && (
+              <div {...layerProps(true)}>
+                <Suspense fallback={null}>
+                  <OfflineHome onReady={onReady} />
+                </Suspense>
               </div>
             )}
             {settingsAlive && (

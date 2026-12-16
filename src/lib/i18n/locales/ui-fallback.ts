@@ -1,6 +1,17 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
   // Harbor Plus
+  "Offline mode is on": "Offline mode is on",
+  "Go online": "Go online",
+  "Home and Manga show only what is saved on this device.":
+    "Home and Manga show only what is saved on this device.",
+  "Offline mode": "Offline mode",
+  "Home and Manga show only what is saved on this device, as they do without a connection. For Wi-Fi that leads nowhere, or to spare a data plan.":
+    "Home and Manga show only what is saved on this device, as they do without a connection. For Wi-Fi that leads nowhere, or to spare a data plan.",
+  "Movies and shows": "Movies and shows",
+  "Nothing is saved on this device yet. Downloads show up here.":
+    "Nothing is saved on this device yet. Downloads show up here.",
+  "Everything saved on this device is here.": "Everything saved on this device is here.",
   "Nothing for this age right now.": "Nothing for this age right now.",
   "Free channel lists": "Free channel lists",
   "No provider? These are free to watch. Nothing is added until you say so.":
