@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
+  AudioLines,
   Captions,
   Check,
   Gauge,
-  Languages,
   ListOrdered,
   LoaderCircle,
   MonitorSmartphone,
@@ -237,7 +237,7 @@ function BpTenFoot(props: BpTenFootProps) {
             area="panel"
             id="audio"
             label={t("Audio")}
-            icon={<Languages size={21} strokeWidth={2.2} />}
+            icon={<AudioLines size={21} strokeWidth={2.2} />}
             shellNav
           >
             <AudioPanel

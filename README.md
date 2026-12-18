@@ -6,7 +6,7 @@
 
 Movies, shows, anime, manga, sports and live TV from the Stremio addons you choose, made for the remote.
 
-[**Install**](#install) · [**Harbor for Apple TV**](https://github.com/dynnx/HarborTV) · [**Harbor for iPhone and iPad**](https://github.com/dynnx/Harbor-iOS) · [**Harbor for Mac, Windows and Linux**](https://github.com/HarborCommunity/Harbor)
+[**Install**](#install) · [**Harbor for Apple TV**](https://github.com/dynnx/HarborTV) · [**Harbor for iPhone and iPad**](https://github.com/dynnx/Harbor-iOS) · [**Harbor Plus for Mac**](https://github.com/dynnx/HarborMac) · [**Harbor Server**](https://github.com/dynnx/HarborServer)
 
 <img src="docs/google-tv/home.jpg" width="90%" alt="Home">
 
@@ -22,9 +22,11 @@ Movies, shows, anime, manga, sports and live TV from the Stremio addons you choo
 | Device | App | Get it |
 | --- | --- | --- |
 | Google TV, Android TV | **Harbor for Google TV** (you are here) | [Install](#install) |
-| Apple TV | [Harbor for Apple TV](https://github.com/dynnx/HarborTV) | [Install](https://github.com/dynnx/HarborTV#install) |
+| Mac | [Harbor Plus for Mac](https://github.com/dynnx/HarborMac) | [Install](https://github.com/dynnx/HarborMac#install) |
 | iPhone, iPad | [Harbor for iPhone and iPad](https://github.com/dynnx/Harbor-iOS) | [Install](https://github.com/dynnx/Harbor-iOS#install) |
-| Mac, Windows, Linux | [Harbor](https://github.com/HarborCommunity/Harbor), the original | [Releases](https://github.com/HarborCommunity/Harbor/releases) |
+| Apple TV | [Harbor for Apple TV](https://github.com/dynnx/HarborTV) | [Install](https://github.com/dynnx/HarborTV#install) |
+| Any browser, from your own computer | [Harbor Server](https://github.com/dynnx/HarborServer) | [Install](https://github.com/dynnx/HarborServer#install) |
+| Windows, Linux | [Harbor](https://github.com/HarborCommunity/Harbor), the original | [Releases](https://github.com/HarborCommunity/Harbor/releases) |
 
 Have an iPhone too? It becomes the [remote for your TV](#use-your-iphone-as-the-remote).
 
@@ -51,7 +53,7 @@ It's free, needs no account and doesn't expire.
 
 4. Choose **Install**, then **Open**. Afterwards Downloader offers to delete the file; say yes, Harbor doesn't need it.
 
-To update later, do steps 3 and 4 again. Your settings stay.
+Later, Harbor finds new versions itself: pick **Public** or **Beta** in **Settings > Interface > Updates**. Your settings stay.
 
 If the TV says the app isn't compatible, it only runs 64-bit apps. Use `HarborGoogleTV-64bit.apk` at the end of the address instead.
 
@@ -85,9 +87,10 @@ Tired of typing with the remote? Harbor can take links, keys and text from your 
 - **Player:** ExoPlayer, using the TV's own video chip. Subtitles with search and sync, skip intro, next episode, and switching to another version of the same video.
 - **Rooms:** Home, movies, shows, anime, kids, calendar and your library.
 - **Live TV:** your M3U or Xtream playlists with a programme guide, and free channel lists you can choose to add.
-- **Sports:** live scores, standings and match pages.
+- **Sports:** live scores, schedules, standings, match pages and esports.
 - **Manga** on the big screen.
 - **Together:** watch in sync with friends.
+- **The same on every device:** sign in with GitHub and your profiles, themes, teams and settings follow you. With a passphrase only you know, keys, sign-ins, addons and extensions come along too, encrypted.
 - **Your Stremio library,** with Continue Watching.
 
 ## Use your iPhone as the remote

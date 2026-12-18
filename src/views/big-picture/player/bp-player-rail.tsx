@@ -1,4 +1,4 @@
-import { ArrowLeft, Captions, CaptionsOff, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Captions, CaptionsOff, VolumeX } from "lucide-react";
 import { SFX } from "@/lib/sfx";
 import { runBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
@@ -106,19 +106,16 @@ export function BpPlayerRail({
           onPress={playback.toggleSubtitles}
         />
       )}
-      <BpRailChip
-        label={playback.muted ? t("Muted") : t("Sound on")}
-        restoreKey="panel:mute-toggle"
-        icon={
-          playback.muted ? (
-            <VolumeX size={21} strokeWidth={2.2} />
-          ) : (
-            <Volume2 size={21} strokeWidth={2.2} />
-          )
-        }
-        active={playback.muted}
-        onPress={() => playback.setMuted(!playback.muted)}
-      />
+      {/* The remote has its own volume buttons; this only shows while muted, so it can be undone here. */}
+      {playback.muted && (
+        <BpRailChip
+          label={t("Muted")}
+          restoreKey="panel:mute-toggle"
+          icon={<VolumeX size={21} strokeWidth={2.2} />}
+          active
+          onPress={() => playback.setMuted(false)}
+        />
+      )}
     </div>
   );
 }
