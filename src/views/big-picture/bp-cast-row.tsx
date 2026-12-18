@@ -7,7 +7,15 @@ import { SFX } from "@/lib/sfx";
 import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
 import { BpArt } from "./bp-art-img";
 import { useBpT } from "./bp-i18n";
-import { BP_DETAIL_HEADING, BP_DETAIL_TRACK } from "./detail/bp-detail-chrome";
+import {
+  BP_DETAIL_HEADING,
+  BP_DETAIL_TRACK,
+  BPD_CAPTION,
+  BPD_NAME,
+  BPD_PICTURE,
+  BPD_SUB,
+} from "./detail/bp-detail-chrome";
+import { BpsBadge, useBpStudio } from "./studio";
 
 const TMDB_IMG = "https://image.tmdb.org/t/p/w342";
 // One record for the drawn width and the requested one, the rule bp-art states.
@@ -15,8 +23,11 @@ const TMDB_IMG = "https://image.tmdb.org/t/p/w342";
 // decides the bucket, so a 124px cell on a television stops pulling w342.
 const BOX: BpArtBox = { min: 124, vw: 10, max: 196 };
 const CELL = bpBoxCss(BOX);
+// Desktop views/detail/cast-card.tsx: a rounded portrait with the name and
+// role under it, not a plate. The button is only the portrait, so the focus
+// ring and lift frame the picture and the text stays put underneath.
 const SHELL =
-  "flex shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)]";
+  "relative flex w-full shrink-0 overflow-hidden rounded-xl bg-[var(--bp-panel-2)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)]";
 
 // Kitsu and TVDB store absolute profile urls and the desktop guards this at
 // cast-card.tsx:12-16. Concatenating the TMDB base onto one produced
@@ -27,45 +38,61 @@ function profileUrl(path: string | null): string | undefined {
   return path.startsWith("http") ? path : `${TMDB_IMG}${path}`;
 }
 
-function BpCastBody({ person, rank }: { person: CastEntry; rank?: number }) {
+function BpCastPortrait({ person, rank }: { person: CastEntry; rank?: number }) {
   const src = useProxiedImageSrc(bpCardArt(profileUrl(person.profilePath), bpBoxPx(BOX)));
+  const studio = useBpStudio();
   return (
-    <>
-      <span
-        className="relative flex w-full items-center justify-center overflow-hidden bg-[var(--bp-panel-2)]"
-        style={{ aspectRatio: "2 / 3" }}
-      >
-        {src ? (
-          <BpArt src={src} className="object-cover" />
-        ) : (
-          <User size={26} className="text-ink-subtle" strokeWidth={1.7} />
-        )}
-        {rank != null && (
-          <span
-            data-bp-cell-rank
-            className="pointer-events-none absolute start-2 top-2 rounded-full bg-[var(--bp-void)]/85 px-2 py-0.5 text-[clamp(9.5px,1.2vh,13px)] font-bold tabular-nums text-ink ring-1 ring-[var(--bp-edge-2)]"
-          >
-            {rank}
-          </span>
-        )}
-      </span>
-      <span className="flex w-full flex-col gap-0.5 p-[clamp(9px,0.9vw,15px)]">
+    <span
+      className="relative flex w-full items-center justify-center overflow-hidden bg-[var(--bp-panel-2)]"
+      style={{ aspectRatio: "2 / 3" }}
+    >
+      {src ? (
+        <BpArt src={src} className="object-cover" />
+      ) : (
+        <User size={26} className="text-ink-subtle" strokeWidth={1.7} />
+      )}
+      {rank != null && studio && (
+        <BpsBadge className="absolute start-[8px] top-[8px]">{rank}</BpsBadge>
+      )}
+      {rank != null && !studio && (
         <span
-          data-bp-cell-name
-          className="line-clamp-1 w-full text-[clamp(11.5px,1.55vh,17.5px)] font-semibold leading-tight text-ink"
+          data-bp-cell-rank
+          className="pointer-events-none absolute start-2 top-2 rounded-full bg-[var(--bp-void)]/85 px-2 py-0.5 text-[clamp(9.5px,1.2vh,13px)] font-bold tabular-nums text-ink ring-1 ring-[var(--bp-edge-2)]"
         >
-          {person.name}
+          {rank}
         </span>
-        {person.character && (
-          <span
-            data-bp-cell-sub
-            className="line-clamp-1 w-full text-[clamp(10px,1.3vh,14.5px)] font-medium leading-tight text-ink-subtle"
-          >
-            {person.character}
-          </span>
-        )}
+      )}
+    </span>
+  );
+}
+
+function BpCastCaption({ person }: { person: CastEntry }) {
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <span className={BPD_CAPTION}>
+        <span className={BPD_NAME}>{person.name}</span>
+        {person.character && <span className={BPD_SUB}>{person.character}</span>}
       </span>
-    </>
+    );
+  }
+  return (
+    <span className="pointer-events-none mt-[clamp(7px,1.1vh,12px)] flex w-full flex-col gap-0.5 text-start">
+      <span
+        data-bp-cell-name
+        className="line-clamp-1 w-full text-[clamp(12px,1.7vh,18px)] font-medium leading-snug text-ink"
+      >
+        {person.name}
+      </span>
+      {person.character && (
+        <span
+          data-bp-cell-sub
+          className="line-clamp-2 w-full text-[clamp(11px,1.5vh,16px)] leading-tight text-ink-subtle"
+        >
+          {person.character}
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -83,28 +110,31 @@ function BpCastCard({
   rank?: number;
   onOpen?: () => void;
 }) {
+  const studio = useBpStudio();
   const label = person.character ? `${person.name}, ${person.character}` : person.name;
 
   return (
-    <button
-      type="button"
-      data-bp-focusable
-      data-bp-tile
-      data-bp-restore-key={`bp-cast:${person.id}`}
-      onClick={
-        onOpen
-          ? () => {
-              SFX.click();
-              onOpen();
-            }
-          : undefined
-      }
-      aria-label={label}
-      className={SHELL}
-      style={{ width: CELL }}
-    >
-      <BpCastBody person={person} rank={rank} />
-    </button>
+    <div className="flex shrink-0 flex-col" style={{ width: CELL }}>
+      <button
+        type="button"
+        data-bp-focusable
+        data-bp-tile
+        data-bp-restore-key={`bp-cast:${person.id}`}
+        onClick={
+          onOpen
+            ? () => {
+                SFX.click();
+                onOpen();
+              }
+            : undefined
+        }
+        aria-label={label}
+        className={studio ? BPD_PICTURE : SHELL}
+      >
+        <BpCastPortrait person={person} rank={rank} />
+      </button>
+      <BpCastCaption person={person} />
+    </div>
   );
 }
 

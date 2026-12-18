@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./zh/ebook-sources";
 import settingsRefinements from "./zh/settings-refinements";
+import bpSettingsLook from "./zh/bp-settings-look";
 import coverage from "./zh/coverage";
 import subtitles from "./zh/subtitles";
 import sweepA from "./zh/sweep-a";
@@ -300,6 +301,7 @@ const zh: Record<string, string> = {
   ...books,
   ...system,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -436,9 +438,21 @@ const zh: Record<string, string> = {
     "Refract 无法确认观看列表的更改，请重试。",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default zh;
 import videoCast from "./zh/video-cast";
 import castStudio from "./zh/cast-studio";
 import externalAudio from "./zh/external-audio";
+import foreignAddons from "./zh/foreign-addons";
+import ownServers from "./zh/own-servers";
+import videoSites from "./zh/video-sites";
+import readerPlugins from "./zh/reader-plugins";
+import menuPosition from "./zh/menu-position";
+import googleTvStudio from "./zh/google-tv-studio";

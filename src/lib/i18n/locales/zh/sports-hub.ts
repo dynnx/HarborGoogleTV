@@ -20,18 +20,8 @@ export default {
   "Basketball court": "篮球场",
   "American football field": "美式橄榄球场",
   "Loading schedules…": "正在加载赛程…",
-  "Show market odds": "显示市场赔率",
-  "Optional Polymarket prices on event details. Off by default.":
-    "可选择在赛事详情中显示Polymarket价格，默认关闭。",
-  "Market odds": "市场赔率",
-  "Hide odds": "隐藏赔率",
-  "Loading market odds…": "正在加载市场赔率…",
   "No matching market is available.": "暂无匹配的市场。",
   "Market data is unavailable right now.": "市场数据暂不可用。",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "根据市场价格推算的概率。价格可能变化，这并非预测。",
-  "View market": "查看市场",
-  "Fetched {time}": "获取时间：{time}",
   "Minimize player": "最小化播放器",
   "Restore video": "恢复画面",
   "Audio only": "仅音频",

@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { Ban, Bookmark, BookmarkCheck, Clock, Info, ListPlus, type LucideIcon } from "lucide-react";
+import {
+  Ban,
+  Bookmark,
+  BookmarkCheck,
+  Clock,
+  Info,
+  ListChecks,
+  ListPlus,
+  type LucideIcon,
+} from "lucide-react";
 import { Play } from "@/components/icons/play-filled";
 import { useListsContaining } from "@/lib/custom-lists";
 import { SFX } from "@/lib/sfx";
@@ -8,6 +17,8 @@ import { toggleWatchlist, useInWatchlist } from "@/lib/watchlist";
 import { BP_ACTION_RING as FOCUS_RING, BP_ACTION_SOLID } from "../bp-action-style";
 import { useBpT } from "../bp-i18n";
 import { BpListDialog } from "../bp-list-dialog";
+import { useBpStudio } from "../studio";
+import { BpQueueStudioActions } from "./bp-queue-studio";
 import type { BpQueueEntry } from "./use-bp-queue";
 
 const SIZE = "clamp(58px,6.6vh,80px)";
@@ -167,6 +178,7 @@ export function BpQueueRail({
   onDialog: (open: boolean) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const [hint, setHint] = useState("");
   const [listsOpen, setListsOpen] = useState(false);
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -225,35 +237,55 @@ export function BpQueueRail({
       <section ref={sectionRef} data-bp-row data-bp-row-key="queue-rail" style={ROW_STYLE}>
         <div
           data-bp-scroll-x
-          className="flex items-center gap-[clamp(18px,1.6vw,32px)] overflow-x-auto py-[34px] ps-[26px] pe-[26px] -my-[34px] -ms-[26px] -me-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={`flex items-center overflow-x-auto py-[34px] ps-[26px] pe-[26px] -my-[34px] -ms-[26px] -me-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            studio ? "gap-[clamp(10px,0.9vw,18px)]" : "gap-[clamp(18px,1.6vw,32px)]"
+          }`}
         >
-          <button
-            type="button"
-            data-bp-focusable
-            data-bp-restore-key="bp-queue-rail:play"
-            onFocus={() => setHint("")}
-            onClick={() => {
-              SFX.click();
-              onPlay();
-            }}
-            style={{ height: SIZE }}
-            className={`flex shrink-0 items-center gap-[clamp(10px,0.9vw,16px)] px-[clamp(30px,2.6vw,52px)] text-[clamp(16px,2.2vh,26px)] ${BP_ACTION_SOLID} ${FOCUS_RING}`}
-          >
-            <Play size={24} className="fill-current" strokeWidth={0} />
-            {t("Play now")}
-          </button>
+          {studio ? (
+            <BpQueueStudioActions
+              actions={actions.map((a) =>
+                a.key === "lists" && a.active ? { ...a, icon: ListChecks } : a,
+              )}
+              onPlay={onPlay}
+              onHint={setHint}
+            />
+          ) : (
+            <>
+              <button
+                type="button"
+                data-bp-focusable
+                data-bp-restore-key="bp-queue-rail:play"
+                onFocus={() => setHint("")}
+                onClick={() => {
+                  SFX.click();
+                  onPlay();
+                }}
+                style={{ height: SIZE }}
+                className={`flex shrink-0 items-center gap-[clamp(10px,0.9vw,16px)] px-[clamp(30px,2.6vw,52px)] text-[clamp(16px,2.2vh,26px)] ${BP_ACTION_SOLID} ${FOCUS_RING}`}
+              >
+                <Play size={24} className="fill-current" strokeWidth={0} />
+                {t("Play now")}
+              </button>
 
-          <div className="flex shrink-0 items-center gap-[clamp(9px,0.8vw,16px)]">
-            {actions.map((a) => (
-              <BpQueueRound key={a.key} action={a} onHint={setHint} />
-            ))}
-          </div>
+              <div className="flex shrink-0 items-center gap-[clamp(9px,0.8vw,16px)]">
+                {actions.map((a) => (
+                  <BpQueueRound key={a.key} action={a} onHint={setHint} />
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Non-breaking, never a plain space: a collapsible one lets the line box
             vanish and bounces the whole rail baseline every time the ring reaches
             the pill, which is the one cell that clears the hint. */}
-        <p className="pt-[clamp(9px,1.1vh,17px)] text-[clamp(12px,1.6vh,19px)] font-semibold tracking-[0.04em] text-ink-subtle">
+        <p
+          className={
+            studio
+              ? "pt-[clamp(9px,1.3vh,17px)] text-[clamp(14px,1.95vh,21px)] text-ink-muted"
+              : "pt-[clamp(9px,1.1vh,17px)] text-[clamp(12px,1.6vh,19px)] font-semibold tracking-[0.04em] text-ink-subtle"
+          }
+        >
           {hint || " "}
         </p>
       </section>

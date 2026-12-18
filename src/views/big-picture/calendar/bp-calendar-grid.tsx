@@ -7,6 +7,7 @@ import { markBpInteracted, setBpFocus, type BpDir } from "../bp-focus-core";
 import { setBpGuideKeyHandler } from "../bp-guide-key";
 import { useBpT } from "../bp-i18n";
 import { readBpRowPosition, rememberBpPosition, rememberBpRowPosition } from "../bp-restore";
+import { useBpStudio } from "../studio";
 import { bpArtDead, markBpArtDead } from "../use-bp-art";
 import {
   dayThumb,
@@ -33,13 +34,26 @@ const CELL =
   "flex h-[clamp(88px,13.6vh,156px)] flex-col justify-between rounded-[var(--bp-r-sm)] p-[clamp(7px,0.75vw,14px)] text-start";
 const NUMBER = "text-[clamp(14px,1.95vh,22px)] font-bold tabular-nums leading-none";
 
+function cellColor(studio: boolean, isToday: boolean, busy: boolean): string {
+  if (studio) return isToday ? "bg-[var(--bp-panel-2)]" : "bg-[var(--bp-panel)]";
+  if (isToday) return "bg-[color-mix(in_oklab,var(--bp-touch)_24%,var(--bp-panel))]";
+  return busy ? "bg-[var(--bp-panel)]" : "bg-[color-mix(in_oklab,var(--bp-panel)_45%,transparent)]";
+}
+
 const restoreKey = (iso: string) => `day:${iso}`;
 
 /** Puts the ring on a day and has Back and the rows above return to it. */
 export function focusCalendarDay(grid: HTMLElement | null, iso: string, dir?: BpDir): boolean {
   const cell = grid?.querySelector<HTMLElement>(`[data-bp-day="${iso}"]`);
   if (!cell || !setBpFocus(cell, dir ? { dir } : { silent: true })) return false;
-  const scrollTop = cell.closest<HTMLElement>("[data-bp-scroll-y]")?.scrollTop ?? 0;
+  const page = cell.closest<HTMLElement>("[data-bp-scroll-y]");
+  // The month bar stays on top of the grid, so a day stops below it.
+  const bar = page?.querySelector("[data-bp-calendar-bar]");
+  if (page && bar) {
+    const hidden = bar.getBoundingClientRect().bottom + 8 - cell.getBoundingClientRect().top;
+    if (hidden > 0) page.scrollTop -= hidden;
+  }
+  const scrollTop = page?.scrollTop ?? 0;
   rememberBpPosition(ROUTE, { key: restoreKey(iso), scrollTop });
   rememberBpRowPosition(ROUTE, GRID_ROW, restoreKey(iso));
   return true;
@@ -51,11 +65,16 @@ function moveOf(dir: BpDir, rtl: boolean): BpDayMove {
 }
 
 function BpDayThumb({ poster }: { poster: string | null }) {
+  const studio = useBpStudio();
   const [, redraw] = useState(0);
   const small = poster ? dayThumb(poster) : "";
   const src = [small, poster].find((url) => url && !bpArtDead(url)) || undefined;
   return (
-    <span className="relative h-[clamp(42px,6.9vh,80px)] shrink-0 overflow-hidden rounded-[4px] bg-[var(--bp-panel-2)] [aspect-ratio:2/3]">
+    <span
+      className={`relative shrink-0 overflow-hidden rounded-[4px] bg-[var(--bp-panel-2)] [aspect-ratio:2/3] ${
+        studio ? "w-[calc((100%-8px)/3)] max-w-[4.6vh]" : "h-[clamp(42px,6.9vh,80px)]"
+      }`}
+    >
       <BpArt
         src={src}
         className="object-cover"
@@ -80,6 +99,7 @@ const BpDayCell = memo(function BpDayCell({
   onOpen: (iso: string) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const lang = useUiLanguage();
   const titles = useMemo(() => dayTitles(entries), [entries]);
   const releases =
@@ -101,13 +121,11 @@ const BpDayCell = memo(function BpDayCell({
         SFX.open();
         onOpen(iso);
       }}
-      className={`group ${CELL} data-[bp-focus=true]:bg-[var(--bp-focus-face)] ${
-        isToday
-          ? "bg-[color-mix(in_oklab,var(--bp-touch)_24%,var(--bp-panel))]"
-          : entries.length > 0
-            ? "bg-[var(--bp-panel)]"
-            : "bg-[color-mix(in_oklab,var(--bp-panel)_45%,transparent)]"
-      }`}
+      className={`group ${CELL} data-[bp-focus=true]:bg-[var(--bp-focus-face)] ${cellColor(
+        studio,
+        isToday,
+        entries.length > 0,
+      )}`}
     >
       <span className="flex w-full items-center justify-between gap-[6px]">
         <span
@@ -122,7 +140,13 @@ const BpDayCell = memo(function BpDayCell({
           {Number(iso.slice(8))}
         </span>
         {entries.length > 0 && (
-          <span className="rounded-full bg-[var(--bp-edge)] px-[8px] py-[2px] text-[clamp(11px,1.45vh,16px)] font-bold tabular-nums text-ink">
+          <span
+            className={
+              studio
+                ? "text-[clamp(13px,1.75vh,19px)] font-medium tabular-nums leading-none text-ink-muted"
+                : "rounded-full bg-[var(--bp-edge)] px-[8px] py-[2px] text-[clamp(11px,1.45vh,16px)] font-bold tabular-nums text-ink"
+            }
+          >
             {entries.length}
           </span>
         )}
@@ -132,7 +156,8 @@ const BpDayCell = memo(function BpDayCell({
           {titles.slice(0, POSTERS).map((entry) => (
             <BpDayThumb key={entry.id} poster={entry.poster} />
           ))}
-          {titles.length > POSTERS && (
+          {/* Studio has no room for it beside three posters, and the day's number is above. */}
+          {!studio && titles.length > POSTERS && (
             <span className="ps-[2px] text-[clamp(11px,1.45vh,16px)] font-bold tabular-nums text-ink-subtle group-data-[bp-focus=true]:text-ink">
               +{titles.length - POSTERS}
             </span>
@@ -145,12 +170,17 @@ const BpDayCell = memo(function BpDayCell({
 
 export function BpCalendarWeekdays({ mondayFirst }: { mondayFirst: boolean }) {
   const t = useBpT();
+  const studio = useBpStudio();
   return (
     <div aria-hidden className={COLUMNS}>
       {orderedWeekdayNames(mondayFirst).map((name) => (
         <span
           key={name}
-          className="ps-[clamp(7px,0.75vw,14px)] text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.1em] text-ink-subtle"
+          className={`ps-[clamp(7px,0.75vw,14px)] ${
+            studio
+              ? "text-[clamp(13px,1.75vh,19px)] font-medium text-ink-muted"
+              : "text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.1em] text-ink-subtle"
+          }`}
         >
           {t(name)}
         </span>

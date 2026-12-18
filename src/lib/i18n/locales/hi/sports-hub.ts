@@ -20,18 +20,8 @@ export default {
   "Basketball court": "बास्केटबॉल कोर्ट",
   "American football field": "अमेरिकी फ़ुटबॉल मैदान",
   "Loading schedules…": "शेड्यूल लोड हो रहे हैं…",
-  "Show market odds": "बाज़ार की ऑड्स दिखाएँ",
-  "Optional Polymarket prices on event details. Off by default.":
-    "इवेंट की जानकारी में वैकल्पिक Polymarket कीमतें। डिफ़ॉल्ट रूप से बंद।",
-  "Market odds": "बाज़ार की ऑड्स",
-  "Hide odds": "ऑड्स छिपाएँ",
-  "Loading market odds…": "बाज़ार की ऑड्स लोड हो रही हैं…",
   "No matching market is available.": "कोई मिलता-जुलता बाज़ार उपलब्ध नहीं है।",
   "Market data is unavailable right now.": "बाज़ार का डेटा अभी उपलब्ध नहीं है।",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "बाज़ार से निकली संभावनाएँ। कीमतें बदल सकती हैं; यह भविष्यवाणी नहीं है।",
-  "View market": "बाज़ार देखें",
-  "Fetched {time}": "प्राप्त किया गया {time}",
   "Minimize player": "प्लेयर छोटा करें",
   "Restore video": "वीडियो फिर दिखाएँ",
   "Audio only": "केवल ऑडियो",

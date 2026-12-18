@@ -4,6 +4,7 @@ import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "./bp-back";
 import { BpKeyboard } from "./bp-keyboard";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, useBpStudio } from "./studio";
 import { bpFocusables, setBpFocus } from "./use-bp-focus";
 
 // The scrim the keys sit on. Solid at the floor so the last row reads against the
@@ -31,6 +32,7 @@ export function BpKeyboardSheet({
   onDone: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const ref = useRef<HTMLDivElement | null>(null);
 
   // Land the ring on the first key when the sheet opens, and hand Back to onDone
@@ -62,28 +64,43 @@ export function BpKeyboardSheet({
       data-bp-dialog={open ? "" : undefined}
       className={`absolute inset-x-0 bottom-0 z-[60] px-[var(--bp-gutter)] pb-[clamp(52px,6.4vh,86px)] pt-[clamp(16px,2vh,28px)] transition-transform duration-[var(--bp-dur)] ease-[var(--bp-ease)] motion-reduce:transition-none ${
         open ? "translate-y-0" : "translate-y-full"
-      }`}
-      style={{ background: SHEET_WASH }}
+      } ${studio ? "rounded-t-[16px] bg-[var(--bp-panel)]" : ""}`}
+      style={studio ? undefined : { background: SHEET_WASH }}
     >
       <div className="mx-auto flex w-full max-w-[min(94vw,1180px)] flex-col gap-[clamp(5px,0.7vh,9px)]">
         <BpKeyboard disabled={!open} onChar={onChar} onBackspace={onBackspace} onClear={onClear} />
-        <div data-bp-row style={{ paddingInline: 0, marginInline: 0 }}>
-          <button
-            type="button"
-            data-bp-focusable
-            data-bp-key
-            data-bp-disabled={open ? undefined : "true"}
-            tabIndex={open ? undefined : -1}
-            aria-label={t("Done")}
-            onClick={() => {
-              SFX.click();
-              onDone();
-            }}
-            className="flex h-[clamp(44px,5.4vh,64px)] w-full items-center justify-center gap-[10px] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-touch)] text-[clamp(14px,2.15vh,25px)] font-bold text-[var(--bp-void)] transition-[transform,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)]"
-          >
-            <CornerDownLeft size={19} strokeWidth={2.3} />
-            {t("Done")}
-          </button>
+        <div
+          data-bp-row
+          style={{ paddingInline: 0, marginInline: 0 }}
+          className={studio ? "mt-[clamp(10px,1.5vh,18px)] flex justify-center" : undefined}
+        >
+          {studio ? (
+            <BpsButton
+              icon={<CornerDownLeft size={19} strokeWidth={2.2} />}
+              disabled={!open}
+              onSelect={onDone}
+              className="w-[clamp(220px,24vw,420px)]"
+            >
+              {t("Done")}
+            </BpsButton>
+          ) : (
+            <button
+              type="button"
+              data-bp-focusable
+              data-bp-key
+              data-bp-disabled={open ? undefined : "true"}
+              tabIndex={open ? undefined : -1}
+              aria-label={t("Done")}
+              onClick={() => {
+                SFX.click();
+                onDone();
+              }}
+              className="flex h-[clamp(44px,5.4vh,64px)] w-full items-center justify-center gap-[10px] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-touch)] text-[clamp(14px,2.15vh,25px)] font-bold text-[var(--bp-void)] transition-[transform,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)]"
+            >
+              <CornerDownLeft size={19} strokeWidth={2.3} />
+              {t("Done")}
+            </button>
+          )}
         </div>
       </div>
     </div>

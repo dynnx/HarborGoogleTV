@@ -5,6 +5,7 @@ import { useFilmSoundtrack } from "@/lib/providers/musicbrainz-soundtrack";
 import { tmdbCompanyIdByName, type TmdbDetail } from "@/lib/providers/tmdb";
 import { useCriticism } from "@/lib/providers/podcast-criticism";
 import { useAdaptationFamily } from "@/lib/providers/wikidata-graph";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { useT } from "@/lib/i18n";
@@ -40,7 +41,9 @@ export function InfoBlock({ detail, isAnime = false }: { detail: TmdbDetail; isA
   const t = useT();
   const { openFilter, setView } = useView();
   const adaptation = useAdaptationFamily(isAnime ? undefined : (detail.imdbId ?? undefined));
-  const soundtrack = useFilmSoundtrack(detail.imdbId ?? undefined);
+  const soundtrack = useFilmSoundtrack(
+    useInstallFeatures().music ? (detail.imdbId ?? undefined) : undefined,
+  );
   const production = useProductionFacts(
     !isAnime && detail.kind === "movie" && detail.year
       ? {

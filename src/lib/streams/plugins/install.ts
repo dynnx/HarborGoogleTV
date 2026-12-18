@@ -1,16 +1,20 @@
 import { safeFetch, safeFetchBase64, safeFetchBytes } from "@/lib/safe-fetch";
 import { assertSafeUrl } from "@/lib/manga/plugins/host-http";
 import { PluginWorker } from "@/lib/manga/plugins/worker-host";
+import { sha256Hex } from "@/lib/digest";
 import { setSecret } from "@/lib/secret-store";
+import { currentForeignEntry, isForeignFormat, prepareForeignCode } from "./foreign";
+import { fetchRepoJson } from "./fetch-json";
 import { pluginIdFor } from "./manifest";
 import { installNativeArchive, requireAndroidExtensions, uninstallNativeExtension } from "./native";
 import { disposeStreamPlugin } from "./runtime";
-import { SECRET_PREFIX, workerPluginFor } from "./source";
+import { lateSource, SECRET_PREFIX, workerPluginFor } from "./source";
 import { deleteStreamPlugin, saveStreamPlugin, streamPluginById } from "./store";
 import {
   PluginError,
   type InstalledStreamPlugin,
   type StreamPluginSettingsField,
+  type StreamPluginFormat,
   type StreamRepoEntry,
   type StreamRepoRecord,
 } from "./types";
@@ -22,17 +26,6 @@ const MAX_ARCHIVE_BYTES = 16 * 1024 * 1024;
  * This is also what bounds the download, so an icon past it is left to the url rather than stored. */
 const MAX_ICON_BYTES = 512 * 1024;
 const READY_TIMEOUT = 10_000;
-
-async function sha256Bytes(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-async function sha256Hex(text: string): Promise<string> {
-  return sha256Bytes(new TextEncoder().encode(text));
-}
 
 export async function fetchEntryCode(
   entry: StreamRepoEntry,
@@ -111,6 +104,7 @@ async function fetchIcon(url: string | undefined): Promise<string | undefined> {
 
 async function probe(plugin: InstalledStreamPlugin): Promise<void> {
   const worker = new PluginWorker(workerPluginFor(plugin), {
+    source: lateSource(plugin),
     readyTimeoutMs: READY_TIMEOUT,
     httpPolicy: { sameSiteHeaders: true, publicOnly: true },
   });
@@ -143,7 +137,7 @@ function fromEntry(
     repoName: repo.name,
     name: entry.name,
     version: entry.version,
-    format: entry.format,
+    format: entry.format as StreamPluginFormat,
     code,
     hash,
     etag,
@@ -167,7 +161,13 @@ function fromEntry(
     updatedAt: now,
     timeoutMs: entry.timeoutMs,
     previous: prior
-      ? { version: prior.version, code: prior.code, hash: prior.hash, etag: prior.etag }
+      ? {
+          version: prior.version,
+          code: prior.code,
+          hash: prior.hash,
+          etag: prior.etag,
+          foreign: prior.foreign,
+        }
       : null,
     settingsValues: prior?.settingsValues ?? {},
     secretKeys: prior?.secretKeys ?? [],
@@ -176,6 +176,7 @@ function fromEntry(
     listed: true,
     filesChanged: false,
     updateVersion: null,
+    foreign: entry.foreign,
   };
 }
 
@@ -185,7 +186,7 @@ async function installArchiveEntry(
 ): Promise<InstalledStreamPlugin> {
   await requireAndroidExtensions();
   const { bytes, etag } = await fetchArchive(entry);
-  const hash = await sha256Bytes(bytes);
+  const hash = await sha256Hex(bytes);
   if (entry.sha256 && entry.sha256 !== hash) throw new PluginError("checksum");
   const prior = streamPluginById(pluginIdFor(repo.url, entry.id));
   const native = await installNativeArchive(bytes, archiveName(entry));
@@ -199,13 +200,24 @@ async function installArchiveEntry(
   return plugin;
 }
 
+async function foreignCode(
+  listed: StreamRepoEntry,
+): Promise<{ entry: StreamRepoEntry; code: string; etag?: string }> {
+  const { entry, found } = await currentForeignEntry(listed, fetchRepoJson);
+  const held = entry.entry ? await fetchEntryCode(entry) : { code: found.code ?? "" };
+  if (held.code.length > MAX_SOURCE_BYTES) throw new PluginError("too-large");
+  return { ...(await prepareForeignCode(entry, found, held.code)), etag: held.etag };
+}
+
 export async function installEntry(
   repo: StreamRepoRecord,
-  entry: StreamRepoEntry,
+  listed: StreamRepoEntry,
 ): Promise<InstalledStreamPlugin> {
-  if (entry.format === "android-extension") return installArchiveEntry(repo, entry);
-  const { code, etag } = await fetchEntryCode(entry);
-  const hash = await sha256Hex(code);
+  if (listed.format === "android-extension") return installArchiveEntry(repo, listed);
+  const { entry, code, etag } = isForeignFormat(listed.format)
+    ? await foreignCode(listed)
+    : { entry: listed, ...(await fetchEntryCode(listed)) };
+  const hash = await sha256Hex(entry.foreign ? code + JSON.stringify(entry.foreign) : code);
   if (entry.sha256 && entry.sha256 !== hash) throw new PluginError("checksum");
   const prior = streamPluginById(pluginIdFor(repo.url, entry.id));
   const plugin = fromEntry(repo, entry, code, hash, etag, prior);
@@ -226,6 +238,7 @@ export async function revertPlugin(id: string): Promise<void> {
     code: prev.code,
     hash: prev.hash,
     etag: prev.etag,
+    foreign: prev.foreign,
     previous: null,
     updatedAt: Date.now(),
     autoPaused: false,

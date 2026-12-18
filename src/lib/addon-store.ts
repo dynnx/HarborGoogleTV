@@ -251,7 +251,14 @@ export function loadInstalled(): InstalledAddon[] {
   }
 }
 
+/** Fired whenever this profile's addons, their order or which are off are written down. */
+export const ADDON_LIST_SAVED = "harbor:addon-list-saved";
+export function noteAddonListSaved(): void {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(ADDON_LIST_SAVED));
+}
+
 function saveInstalled(list: InstalledAddon[]) {
+  noteAddonListSaved();
   const slim = list.map((a) => ({ ...a, manifest: slimManifest(a.manifest) }));
   try {
     durableSetItem(storeKey("installed"), JSON.stringify(slim));
@@ -302,6 +309,7 @@ export function loadDisabledAddons(): Set<string> {
 }
 
 function saveDisabledAddons(set: Set<string>): void {
+  noteAddonListSaved();
   try {
     durableSetItem(storeKey("disabled"), JSON.stringify([...set]));
   } catch (e) {

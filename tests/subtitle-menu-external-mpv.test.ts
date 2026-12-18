@@ -21,7 +21,7 @@ test("the note doesn't wait for the subtitle search, only its button does", () =
 
 test("the TV subtitle panel says the same with your own mpv", () => {
   assert.match(tv, /const externalMpv = externalMpvEnabled\(settings\);/);
-  assert.match(tv, /\{externalMpv && \(\s*<p className=\{NOTE\}>/);
+  assert.match(tv, /\{externalMpv && \(\s*<p className=\{text\.note\}>/);
   assert.match(tv, NOTE);
   // An empty list there means mpv has the subtitles, not that the filters hide them.
   assert.match(tv, /visible\.length === 0 && !externalMpv && \(/);

@@ -8,6 +8,7 @@ import { awardSummary, useAwards, type AwardEntry, type AwardType } from "@/lib/
 import { SFX } from "@/lib/sfx";
 import { BpAwardMark } from "../bp-award-mark";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import { BP_DETAIL_HEADING } from "./bp-detail-chrome";
 
 export type BpAwardGroup = {
@@ -57,6 +58,7 @@ export function BpAwardsRow({
   onOpen: (type: AwardType) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   if (groups.length === 0) return null;
 
   return (
@@ -83,14 +85,26 @@ export function BpAwardsRow({
               onOpen(g.type);
             }}
             aria-label={AWARD_CATALOG[g.type]?.title ?? g.type}
-            className="flex shrink-0 flex-col items-center gap-[clamp(7px,0.9vh,14px)] rounded-[var(--bp-r-md)] px-[clamp(12px,1vw,20px)] py-[clamp(12px,1.4vh,22px)] text-center"
+            className={`flex shrink-0 flex-col items-center gap-[clamp(7px,0.9vh,14px)] rounded-[var(--bp-r-md)] px-[clamp(12px,1vw,20px)] py-[clamp(12px,1.4vh,22px)] text-center ${studio ? "bg-surface" : ""}`}
             style={{ width: "clamp(150px, 12.5vw, 244px)" }}
           >
             <BpAwardMark type={g.type} size="clamp(56px, 7.2vh, 106px)" />
-            <span className="line-clamp-2 text-[clamp(11.5px,1.55vh,17.5px)] font-semibold leading-tight text-ink">
+            <span
+              className={`line-clamp-2 text-ink ${
+                studio
+                  ? "text-[clamp(13.5px,1.95vh,21px)] font-medium leading-[1.3]"
+                  : "text-[clamp(11.5px,1.55vh,17.5px)] font-semibold leading-tight"
+              }`}
+            >
               {AWARD_CATALOG[g.type]?.title ?? g.type}
             </span>
-            <span className="text-[clamp(10px,1.3vh,14.5px)] font-medium tabular-nums text-ink-subtle">
+            <span
+              className={`tabular-nums ${
+                studio
+                  ? "text-[clamp(12.5px,1.75vh,19px)] text-ink-muted"
+                  : "text-[clamp(10px,1.3vh,14.5px)] font-medium text-ink-subtle"
+              }`}
+            >
               {g.wins > 0
                 ? t("{n} wins", { n: g.wins })
                 : t("{n} nominations", { n: g.nominations })}

@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
-import { Loader2 } from "lucide-react";
+import { Layers, Loader2 } from "lucide-react";
 import { useSettings } from "@/lib/settings";
 import { pushBigPicture } from "@/lib/big-picture";
 import { BpGrid, BpGridScroller } from "./bp-grid";
@@ -20,6 +20,7 @@ import {
   type BpCollectionTarget,
 } from "./use-bp-collections";
 import { setBpFocus } from "./use-bp-focus";
+import { BpsEmptyState, BpsPageHeader, useBpStudio } from "./studio";
 import {
   BP_COLLECTION_SOURCES,
   useBpCollectionFeed,
@@ -33,6 +34,7 @@ type BpItemsOpen = Extract<BpCollectionOpen, { kind: "items" }>;
 
 const GRID_COLUMNS = "repeat(auto-fill, minmax(clamp(196px, 16vw, 320px), 1fr))";
 const GRID_GAP = "clamp(11px,1vw,20px)";
+const STUDIO_GAP = "clamp(16px, 2.8vh, 32px) var(--bp-track-gap)";
 const PLACEHOLDERS = 8;
 
 const SOURCE_LABELS: Record<BpCollectionSource, string> = {
@@ -61,7 +63,8 @@ function BpSourceRow({
   /** Hold the page's arrival seed while there is no card to hand it to. */
   autofocus?: boolean;
 }) {
-  return (
+  const studio = useBpStudio();
+  const row = (
     <BpChipRow trailing={trailing}>
       {options.map((value) => (
         <BpChip
@@ -74,6 +77,13 @@ function BpSourceRow({
         />
       ))}
     </BpChipRow>
+  );
+  // Without its real height the row claims 340px for a moment when the ring leaves it,
+  // and the page scrolls past the first cards.
+  return studio ? (
+    <div className="shrink-0 [&>[data-bp-row]]:![contain-intrinsic-size:auto_45px]">{row}</div>
+  ) : (
+    row
   );
 }
 
@@ -111,6 +121,7 @@ function endMessage(
 
 export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget) => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings } = useSettings();
   const [source, setSource] = useBpPersistedState<BpCollectionSource>("collectionSource", "all");
   const [category, setCategory] = useBpPersistedState<string>(
@@ -150,7 +161,9 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
   );
 
   const empty = feed.entries.length === 0 && feed.done;
-  const first = feed.entries.length === 0 && feed.loading;
+  const first = feed.entries.length === 0 && (feed.loading || (studio && !feed.done));
+  const gap = studio ? STUDIO_GAP : GRID_GAP;
+  const total = t("{count} collections", { count: feed.entries.length });
 
   // Picking this card unmounts it, and it is the element holding focus. Nothing
   // else on the page removes itself on activation, so nothing else needs this.
@@ -180,6 +193,12 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
 
   return (
     <div className="flex h-full flex-col gap-[clamp(11px,1.4vh,22px)] bg-[var(--bp-void)] px-[var(--bp-gutter)] pb-[var(--bp-hint-h)] pt-[var(--bp-page-top)]">
+      {studio && (
+        <BpsPageHeader
+          title={t("Collections")}
+          subtitle={feed.entries.length > 1 ? total : t("Every saga in one place.")}
+        />
+      )}
       <BpSourceRow
         options={BP_COLLECTION_SOURCES}
         active={source}
@@ -193,9 +212,11 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
         // the same render so the page never carries two markers or none.
         autofocus={feed.entries.length === 0}
         trailing={
-          <span className="ms-auto shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
-            {t("{count} collections", { count: feed.entries.length })}
-          </span>
+          studio ? undefined : (
+            <span className="ms-auto shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+              {total}
+            </span>
+          )
         }
       />
 
@@ -212,14 +233,14 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
       <BpGridScroller>
         {first ? (
           <div aria-hidden>
-            <BpGrid columns={GRID_COLUMNS} gap={GRID_GAP}>
+            <BpGrid columns={GRID_COLUMNS} gap={gap}>
               {Array.from({ length: PLACEHOLDERS }).map((_, i) => (
                 <BpCollectionCardSkeleton key={i} />
               ))}
             </BpGrid>
           </div>
         ) : (
-          <BpGrid columns={GRID_COLUMNS} gap={GRID_GAP}>
+          <BpGrid columns={GRID_COLUMNS} gap={gap}>
             {feed.entries.map((entry, i) => (
               <Fragment key={entry.key}>
                 <BpCollectionCard entry={entry} onOpen={open} autofocus={i === 0} />
@@ -238,7 +259,13 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
           <div key={i} ref={ref} className="h-px w-full" />
         ))}
         {feed.loading && !first && (
-          <p className="flex items-center justify-center gap-2 pb-8 text-[clamp(12px,1.65vh,19px)] font-semibold text-ink-subtle">
+          <p
+            className={`flex items-center justify-center gap-2 pb-8 text-ink-subtle ${
+              studio
+                ? "text-[clamp(14px,1.95vh,21px)] font-medium"
+                : "text-[clamp(12px,1.65vh,19px)] font-semibold"
+            }`}
+          >
             <Loader2
               size={17}
               strokeWidth={2.4}
@@ -247,8 +274,18 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
             {t("Loading more collections...")}
           </p>
         )}
-        {feed.done && (
-          <p className="flex items-center justify-center pb-8 text-[clamp(12px,1.65vh,19px)] font-medium text-ink-subtle">
+        {studio && empty ? (
+          <BpsEmptyState
+            icon={<Layers size={28} strokeWidth={1.8} aria-hidden />}
+            title={endMessage(t, source, empty, feed)}
+          />
+        ) : null}
+        {feed.done && !(studio && empty) && (
+          <p
+            className={`flex items-center justify-center pb-8 font-medium text-ink-subtle ${
+              studio ? "text-[clamp(14px,1.95vh,21px)]" : "text-[clamp(12px,1.65vh,19px)]"
+            }`}
+          >
             {endMessage(t, source, empty, feed)}
           </p>
         )}

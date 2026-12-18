@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { chapterPages } from "@/lib/manga/api";
-import { isSuwayomiServerUrl } from "@/lib/manga/sources/suwayomi/auth-registry";
+import {
+  isSuwayomiServerUrl,
+  serverImageRequest,
+} from "@/lib/manga/sources/suwayomi/auth-registry";
 import { pageHeadersFor } from "./manga/plugins/adapter";
+import { finishPage } from "./manga/plugins/page-work";
 import { reportMangaDexPage } from "./manga/sources/mangadex";
 import { getDownloadUpscalePolicy } from "./manga/upscale/download-policy";
 import type { EnhancedPage } from "./manga/upscale/export-page";
@@ -839,14 +843,15 @@ async function runChapterDownload(
       const signal = controller.signal;
       const decode = async (r: Response) => {
         if (!r.ok) throw new Error(`Page fetch failed (${r.status})`);
-        const bytes = new Uint8Array(await r.arrayBuffer());
+        const bytes = await finishPage(url, new Uint8Array(await r.arrayBuffer()));
         const ext = await validateRaster(bytes);
         if (!ext) throw new Error("Invalid manga image");
         return { bytes, ext };
       };
       if (signal.aborted) throw new DOMException("aborted", "AbortError");
       try {
-        const r = await tauriFetch(url, {
+        const asked = isSuwayomiServerUrl(url) ? serverImageRequest(url).url : url;
+        const r = await tauriFetch(asked, {
           headers: { ...IMG_HEADERS, ...pageHeadersFor(url) },
           signal,
         });
@@ -1023,7 +1028,7 @@ export async function downloadMangaPage(
           const { invoke } = await import("@tauri-apps/api/core");
           const resp = (await invoke("harbor_fetch", {
             args: {
-              url: pageUrl,
+              url: isSuwayomiServerUrl(pageUrl) ? serverImageRequest(pageUrl).url : pageUrl,
               method: "GET",
               headers: fetchHeaders,
               responseType: "base64",

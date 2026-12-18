@@ -5,6 +5,7 @@ import { MIN_CELL_PX, type GuideMetrics } from "./bp-guide-geometry";
 import type { BpGuideCell } from "./bp-guide-lane";
 import { bpSameText } from "./bp-guide-title";
 import { subscribeBpTick } from "./bp-live-tick";
+import { useBpStudio } from "./studio";
 
 const NARROW_PX = 44;
 const FULL_PX = 150;
@@ -39,7 +40,17 @@ const PAST =
 const RING =
   "data-[bp-focus=true]:z-[3] data-[bp-focus=true]:opacity-100 data-[bp-focus=true]:bg-[var(--bp-focus-face)] data-[bp-focus=true]:text-ink data-[bp-focus=true]:shadow-[inset_0_0_0_2px_var(--bp-focus-stroke)]";
 
+const STUDIO_FUTURE = "bg-surface text-ink-subtle";
+const STUDIO_AIRING = "bg-elevated text-ink-muted";
+const STUDIO_PAST = "bg-surface text-ink-subtle opacity-[0.55]";
+// The white fill comes from data-bps. A cell without a program has no text of its
+// own to turn dark, so it gets the ring instead.
+const STUDIO_FOCUS = "data-[bp-focus=true]:z-[3] data-[bp-focus=true]:opacity-100";
+const STUDIO_GAP_FOCUS =
+  "data-[bp-focus=true]:z-[3] data-[bp-focus=true]:shadow-[inset_0_0_0_3px_var(--color-ink)]";
+
 function BlockProgress({ startMs, endMs }: { startMs: number; endMs: number }) {
+  const studio = useBpStudio();
   const ref = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
@@ -58,9 +69,16 @@ function BlockProgress({ startMs, endMs }: { startMs: number; endMs: number }) {
   return (
     <span
       aria-hidden
-      className="mt-[2px] block h-[3px] w-full overflow-hidden rounded-full bg-[var(--bp-edge-2)]"
+      className={`mt-[2px] block h-[3px] w-full overflow-hidden rounded-full bg-[var(--bp-edge-2)] ${
+        studio ? "group-data-[bp-focus=true]:bg-canvas/25" : ""
+      }`}
     >
-      <span ref={ref} className="block h-full rounded-full bg-[var(--bp-live)]" />
+      <span
+        ref={ref}
+        className={`block h-full rounded-full ${
+          studio ? "bg-ink group-data-[bp-focus=true]:bg-canvas" : "bg-[var(--bp-live)]"
+        }`}
+      />
     </span>
   );
 }
@@ -86,6 +104,7 @@ export function BpGuideBlock({
   channelName: string;
   onPlay: () => void;
 }) {
+  const studio = useBpStudio();
   const program = cell.program;
   const raw = (cell.endMs - cell.startMs) * metrics.pxPerMs;
   const left = (cell.startMs - windowStart) * metrics.pxPerMs;
@@ -106,7 +125,21 @@ export function BpGuideBlock({
   // the column already says the name. The rectangle stays either way, so the
   // lane never loses a cell and cellIndexAt can never return -1.
   const titled = title !== "" && !bpSameText(title, channelName);
-  const paint = program == null ? "" : airing ? AIRING : past ? PAST : FUTURE;
+  const paint =
+    program == null
+      ? ""
+      : airing
+        ? studio
+          ? STUDIO_AIRING
+          : AIRING
+        : past
+          ? studio
+            ? STUDIO_PAST
+            : PAST
+          : studio
+            ? STUDIO_FUTURE
+            : FUTURE;
+  const focusPaint = !studio ? RING : program ? `group ${STUDIO_FOCUS}` : STUDIO_GAP_FOCUS;
   const ariaLabel = program
     ? range
       ? `${title}, ${range}`
@@ -119,13 +152,14 @@ export function BpGuideBlock({
       data-bp-focusable
       data-bp-guide-row={row}
       data-bp-guide-cell="program"
+      data-bps={studio && program ? "cell" : undefined}
       data-bp-cell-start={cell.startMs}
       data-bp-cell-end={cell.endMs}
       data-bp-autofocus={focused ? "true" : undefined}
       onClick={onPlay}
       aria-label={ariaLabel}
       style={{ left, width, top: BLOCK_INSET_Y_PX, bottom: BLOCK_INSET_Y_PX }}
-      className={`${SHELL} ${RING} ${paint} ${narrow ? "px-[5px]" : "px-[clamp(6px,0.55vw,13px)]"}`}
+      className={`${SHELL} ${focusPaint} ${paint} ${narrow ? "px-[5px]" : "px-[clamp(6px,0.55vw,13px)]"}`}
     >
       {program == null ? null : (
         <>
@@ -140,7 +174,9 @@ export function BpGuideBlock({
             {titled && (
               <span
                 dir="auto"
-                className={`line-clamp-1 min-w-0 flex-1 font-semibold leading-[1.2] text-ink ${
+                className={`line-clamp-1 min-w-0 flex-1 leading-[1.2] ${
+                  studio ? "font-medium" : "font-semibold"
+                } ${studio && !airing ? "text-ink-muted" : "text-ink"} ${
                   narrow ? "text-[clamp(12px,1.3vh,15px)]" : "text-[clamp(16px,1.85vh,23px)]"
                 }`}
               >

@@ -55,10 +55,13 @@ function describe(error: SourceError): { title: string; detail: string; offline:
 
 export function SourceErrorCard({
   error,
+  onlySource = false,
   onChoose,
   onRetry,
 }: {
   error: SourceError;
+  /** A site video or a file on the viewer's own server: there is nothing else to pick from. */
+  onlySource?: boolean;
   onChoose: () => void;
   onRetry: () => void;
 }) {
@@ -115,8 +118,8 @@ export function SourceErrorCard({
             onClick={onChoose}
             className="flex h-11 flex-[1.4] items-center justify-center gap-2 rounded-xl bg-accent text-[14px] font-semibold text-canvas transition-opacity hover:opacity-90"
           >
-            <ListVideo size={17} strokeWidth={2.2} />
-            {t("Choose another source")}
+            {!onlySource && <ListVideo size={17} strokeWidth={2.2} />}
+            {onlySource ? t("Back") : t("Choose another source")}
           </button>
         </div>
       </div>

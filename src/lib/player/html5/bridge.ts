@@ -33,6 +33,8 @@ import type { SubTrack } from "./types";
 import type { SubtitleLoadMetadata } from "@/lib/subtitles/types";
 import { bufferedAhead, keepTracks, readAudioTracks, videoAudio } from "./audio-tracks";
 import { createExoVideo, exoAvailable, isExoVideo } from "../exo-video";
+import { isWeb } from "@/lib/platform";
+import { browserCastCaps } from "@/lib/cast/system-cast";
 import { mapErrorCode } from "./error-map";
 import { noteSubtitleOrigin } from "@/lib/subtitles/subtitle-memory";
 import { mountCustomPip } from "./pip";
@@ -766,6 +768,9 @@ export function createHtml5Bridge(): PlayerBridge {
       video = v;
       bind();
     },
+    mediaElement() {
+      return video && !isExoVideo(video) ? video : null;
+    },
     detach() {
       mediaRevision += 1;
       mainSubtitleSelection.invalidate();
@@ -1317,16 +1322,16 @@ export function createHtml5Bridge(): PlayerBridge {
       }
     },
     capabilities(): PlayerCapabilities {
+      const browserCast = browserCastCaps(isWeb());
       const nativePiP =
         "pictureInPictureEnabled" in document ? document.pictureInPictureEnabled : false;
       const docPiP = "documentPictureInPicture" in window;
       return {
         engine: "html5",
         pictureInPicture: !!nativePiP || docPiP,
-        airplay:
-          typeof (window as { WebKitPlaybackTargetAvailabilityEvent?: unknown })
-            .WebKitPlaybackTargetAvailabilityEvent !== "undefined",
-        chromecast: false,
+        airplay: browserCast.airplay,
+        // Only a browser has a Google Cast picker; the desktop app casts through cast.rs.
+        chromecast: browserCast.googleCast,
         hdrPassthrough: false,
         hardwareDecode: true,
       };

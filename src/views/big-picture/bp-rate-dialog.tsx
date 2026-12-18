@@ -5,11 +5,71 @@ import { useRating } from "@/lib/ratings/store";
 import type { RatingTarget } from "@/lib/ratings/types";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, BpsDialog, bpsFocus, useBpStudio } from "./studio";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 const SCORES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-export function BpRateDialog({ target, onClose }: { target: RatingTarget; onClose: () => void }) {
+type RateProps = { target: RatingTarget; onClose: () => void };
+
+export function BpRateDialog(props: RateProps) {
+  return useBpStudio() ? <StudioRateDialog {...props} /> : <ClassicRateDialog {...props} />;
+}
+
+function StudioRateDialog({ target, onClose }: RateProps) {
+  const t = useBpT();
+  const score = useRating(target.itemKey)?.score ?? 0;
+  return (
+    <BpsDialog
+      title={t("Rate this")}
+      description={target.title}
+      onClose={onClose}
+      width="860px"
+      actions={
+        <>
+          <BpsButton onSelect={onClose}>{t("Close")}</BpsButton>
+          {score > 0 && (
+            <BpsButton
+              tone="danger"
+              onSelect={() => {
+                void unrate(target.itemKey).catch(() => {});
+                onClose();
+              }}
+            >
+              {t("Remove rating")}
+            </BpsButton>
+          )}
+        </>
+      }
+    >
+      <div data-bp-row style={{ paddingInline: 0, marginInline: 0 }}>
+        <div className="flex items-center justify-between gap-[clamp(6px,0.6vw,12px)] px-[clamp(10px,1vw,16px)] py-[10px]">
+          {SCORES.map((n) => (
+            <button
+              key={n}
+              {...bpsFocus({
+                autofocus: n === (score || 8),
+                onSelect: () => {
+                  void rate(target, n).catch(() => {});
+                  onClose();
+                },
+              })}
+              data-bps="pill"
+              aria-pressed={score === n}
+              className={`grid aspect-square min-w-0 max-w-[72px] flex-1 place-items-center rounded-full text-[clamp(17px,2.5vh,28px)] font-semibold tabular-nums ${
+                score === n ? "bg-ink text-canvas" : "bg-raised text-ink"
+              }`}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+      </div>
+    </BpsDialog>
+  );
+}
+
+function ClassicRateDialog({ target, onClose }: RateProps) {
   const t = useBpT();
   const existing = useRating(target.itemKey);
   const score = existing?.score ?? 0;

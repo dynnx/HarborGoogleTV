@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import {
   entityToMeta,
@@ -9,12 +9,14 @@ import { BpTile } from "./bp-tile";
 import {
   BpCollectionEmpty,
   BpCollectionGrid,
+  BpCollectionHead,
   BpCollectionShell,
   BpCollectionSkeleton,
 } from "./bp-collection-shell";
 import { HYDRATE_LANES } from "./bp-collection-steps";
 import { bpMapLimit } from "./use-bp-collections";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, useBpStudio } from "./studio";
 
 const MAX_ENTRIES = 40;
 
@@ -25,7 +27,12 @@ type CollectionState = {
   loading: boolean;
 };
 
-function useBpCollection(id: number, fallbackName: string): CollectionState {
+function useBpCollection(
+  id: number,
+  fallbackName: string,
+): CollectionState & { retry: () => void } {
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
   const [state, setState] = useState<CollectionState>({
     name: fallbackName,
     overview: null,
@@ -68,9 +75,9 @@ function useBpCollection(id: number, fallbackName: string): CollectionState {
     return () => {
       alive = false;
     };
-  }, [id, fallbackName]);
+  }, [id, fallbackName, attempt]);
 
-  return state;
+  return { ...state, retry };
 }
 
 export function BpCollection({
@@ -85,7 +92,53 @@ export function BpCollection({
   onSelect: (m: Meta) => void;
 }) {
   const t = useBpT();
-  const { name: title, overview, metas, loading } = useBpCollection(collectionId, name);
+  const studio = useBpStudio();
+  const { name: title, overview, metas, loading, retry } = useBpCollection(collectionId, name);
+
+  if (studio) {
+    return (
+      <BpCollectionShell
+        backdrop={null}
+        header={
+          <BpCollectionHead
+            kind={t("Collection")}
+            title={title}
+            facts={metas.length > 0 && !loading ? t("{count} items", { count: metas.length }) : ""}
+            overview={overview}
+            parts={metas}
+            poster={image}
+            loading={loading}
+          />
+        }
+      >
+        {metas.length > 0 ? (
+          <BpCollectionGrid>
+            {metas.map((m, i) => (
+              <BpTile
+                key={`${m.id}-${i}`}
+                meta={m}
+                onSelect={onSelect}
+                autofocus={i === 0}
+                fluid
+                caption
+              />
+            ))}
+          </BpCollectionGrid>
+        ) : loading ? (
+          <BpCollectionSkeleton />
+        ) : (
+          <BpCollectionEmpty
+            text={t("Couldn't load this collection right now.")}
+            action={
+              <BpsButton autofocus onSelect={retry}>
+                {t("Try again")}
+              </BpsButton>
+            }
+          />
+        )}
+      </BpCollectionShell>
+    );
+  }
 
   return (
     <BpCollectionShell

@@ -104,6 +104,11 @@ function sameRow(a: BpRect, b: BpRect): boolean {
   return Math.abs(a.cy - b.cy) <= Math.max(ROW_TOLERANCE, Math.min(a.h, b.h) * 0.4);
 }
 
+/** Two boxes standing side by side: more than half of the shorter one's height is shared. */
+export function bpSameLine(a: BpRect, b: BpRect): boolean {
+  return overlap(a.y, a.h, b.y, b.h) > Math.min(a.h, b.h) * 0.5;
+}
+
 export function gridStep(from: number, rects: BpRect[], dir: BpDir, rtl = false): number {
   if (from < 0 || from >= rects.length) return -1;
 

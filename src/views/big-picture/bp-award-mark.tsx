@@ -3,6 +3,7 @@ import { laurelColorFor } from "@/components/icons/award-logo";
 import { Laurel } from "@/components/icons/laurel";
 import { useAwardIcon } from "@/lib/award-icons";
 import type { AwardType } from "@/lib/providers/wikidata";
+import { useBpStudio } from "./studio";
 
 // defaultAwardIcon() only maps ten of the eighteen bodies and drops the rest on
 // a generic trophy, even though every real mark ships in public/awards.
@@ -84,10 +85,14 @@ export function BpAwardMark({
   size: string;
   laurel?: boolean;
 }) {
+  const studio = useBpStudio();
   const pack = useAwardIcon(type);
   const [broken, setBroken] = useState(false);
   const src = pack ?? bpAwardMarkSrc(type);
-  const mark = broken ? null : (
+  const mark = broken ? (
+    // Several bodies ship no picture, and Studio never shows an empty laurel.
+    studio && <img src={MARKS.other} alt="" draggable={false} className="max-h-full w-auto" />
+  ) : (
     <img
       src={src}
       alt=""
@@ -95,7 +100,9 @@ export function BpAwardMark({
       loading="lazy"
       decoding="async"
       onError={() => setBroken(true)}
-      className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]"
+      className={`max-h-full w-auto max-w-full object-contain ${
+        studio ? "" : "drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]"
+      }`}
     />
   );
 

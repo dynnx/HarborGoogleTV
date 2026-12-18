@@ -159,7 +159,6 @@ export type Settings = {
   christmasBanner: "disabled" | "small" | "below-hero" | undefined;
   /** The festive touches, each shown from 1 December to 6 January only. */
   festiveSnow: boolean;
-  festiveSleigh: boolean;
   festiveCountdown: boolean;
   festivePalette: boolean;
   soundTheme: "none" | "glass" | "modern" | "retro" | "cinematic";
@@ -211,6 +210,8 @@ export type Settings = {
   showQualityBadge: boolean;
   qualityBadgeStyle: "bar" | "chips";
   showCardBadges: boolean;
+  /** Big Picture in Studio: New, dub and other stickers on cards. Kept on this device. */
+  studioCardLabels: boolean;
   homeLanguages: string[];
   posterScale: number;
   posterRadius: number;
@@ -581,6 +582,7 @@ export type Settings = {
   playerD3d11Flip: boolean;
   /** One-time reset of the old default-on compatibility mode. */
   _lineFreeOptInV1: boolean;
+  _studioDefaultV1: boolean;
   mpvExtraOptions: string;
   mpvInputConf: string;
   customGlslShaders: CustomFileItem[];
@@ -710,7 +712,10 @@ export type Settings = {
   defaultProfileId: string;
   nuvioDefaultProfileId: string;
   sportsLeagues: string[];
+  /** Unused since Polymarket was taken out. Goes away with event-odds.tsx and its helpers. */
   sportsShowOdds: boolean;
+  /** Show the main sports next to the picked ones. The picks themselves stay as they are. */
+  sportsMainSports: boolean;
   /** Scores stay covered until they are asked for. lib/sports/hide-scores.ts reads it. */
   sportsHideScores: boolean;
   /** Sports home rows switched off in Personalize. */
@@ -979,6 +984,10 @@ export type Settings = {
   iptvForceProxy: boolean;
   iptvEpgOffsetHours: number;
   sidebarCollapsed: boolean;
+  /** Studio's left menu: true keeps it open with names, false leaves icons until it has focus. */
+  studioRailOpen: boolean;
+  /** Big Picture in Studio: how the left menu is drawn. Kept on this device. */
+  studioMenuStyle: "classic" | "floating";
   showQuickGameLibrary: boolean;
   gamesOpenInLibrary: boolean;
   wrappedButton: boolean;

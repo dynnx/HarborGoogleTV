@@ -309,7 +309,11 @@ export function useAutoRetry(params: {
       )
         return;
       // An exact-file source never silently changes scope to another candidate.
-      if (src.streamRef?.selection?.scope === "file") {
+      if (
+        src.ownServer ||
+        src.streamRef?.selection?.scope === "file" ||
+        src.meta.id?.startsWith("vod:site:")
+      ) {
         autoRetriedRef.current = true;
         console.warn(`[player] exact-file source failed: ${reason}; not switching source`);
         setSourceError((prev) => prev ?? { status: 0, host: sourceHost(src), exhausted: true });
@@ -760,7 +764,8 @@ export function useAutoRetry(params: {
       noVideoSinceRef.current = null;
       return;
     }
-    if (snap.status !== "playing") {
+    // An audiobook never has a picture.
+    if (src.ownServer || snap.status !== "playing") {
       noVideoSinceRef.current = null;
       return;
     }
@@ -790,6 +795,7 @@ export function useAutoRetry(params: {
     snap.videoHeight,
     triggerAutoRetry,
     src.url,
+    src.ownServer,
     isP2pEngine,
     engineFailure,
   ]);

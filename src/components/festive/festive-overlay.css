@@ -75,36 +75,6 @@
     transform: translate3d(calc(-0.5 * var(--drift)), var(--fall), 0);
   }
 }
-.festive-sleigh {
-  position: absolute;
-  top: 84px;
-  left: 0;
-  width: 190px;
-  color: var(--color-ink);
-  opacity: 0.85;
-  animation: festive-sleigh 14s linear both;
-}
-.festive-sleigh > svg {
-  display: block;
-  width: 100%;
-  animation: festive-sleigh-bob 2.6s ease-in-out infinite alternate;
-}
-@keyframes festive-sleigh {
-  from {
-    transform: translate3d(calc(100vw + 20px), 24px, 0);
-  }
-  to {
-    transform: translate3d(-210px, -16px, 0);
-  }
-}
-@keyframes festive-sleigh-bob {
-  from {
-    transform: translateY(-7px) rotate(-2deg);
-  }
-  to {
-    transform: translateY(7px) rotate(2deg);
-  }
-}
 .festive-overlay[data-paused] * {
   animation-play-state: paused;
 }

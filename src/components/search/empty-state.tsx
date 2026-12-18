@@ -26,6 +26,7 @@ const TV_GENRE_FOR_MOVIE: Record<string, number> = {
   War: 10768,
   Family: 10751,
 };
+import { useInstallFeatures } from "@/lib/features/install";
 import { useParental } from "@/lib/parental";
 import { useT } from "@/lib/i18n";
 import { useSearch } from "@/lib/search-context";
@@ -268,8 +269,11 @@ export function EmptyState({
 
   const exhausted = items.length > 0 && (!wantMovies || movieDone) && (!wantSeries || tvDone);
 
+  const features = useInstallFeatures();
   const visibleJumps = JUMP_TARGETS.filter((j) => {
     if (locked && j.parentalKey && hiddenTabs[j.parentalKey]) return false;
+    if (j.view === "music") return features.music;
+    if (j.view === "ebook") return features.ebook;
     return j.view !== "manga" || settings.mangaEnabled;
   });
   const visibleGenres = Object.keys(MOVIE_GENRES).filter((name) => {

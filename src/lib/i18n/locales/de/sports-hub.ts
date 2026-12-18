@@ -20,18 +20,8 @@ export default {
   "Basketball court": "Basketballfeld",
   "American football field": "American-Football-Feld",
   "Loading schedules…": "Spielpläne werden geladen…",
-  "Show market odds": "Marktquoten anzeigen",
-  "Optional Polymarket prices on event details. Off by default.":
-    "Optionale Polymarket-Preise in den Eventdetails. Standardmäßig deaktiviert.",
-  "Market odds": "Marktquoten",
-  "Hide odds": "Quoten ausblenden",
-  "Loading market odds…": "Marktquoten werden geladen…",
   "No matching market is available.": "Kein passender Markt verfügbar.",
   "Market data is unavailable right now.": "Marktdaten sind momentan nicht verfügbar.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "Vom Markt abgeleitete Wahrscheinlichkeiten. Preise können sich ändern; dies ist keine Vorhersage.",
-  "View market": "Markt ansehen",
-  "Fetched {time}": "Abgerufen {time}",
   "Minimize player": "Player minimieren",
   "Restore video": "Video wieder anzeigen",
   "Audio only": "Nur Audio",

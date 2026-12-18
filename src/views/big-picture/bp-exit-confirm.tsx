@@ -4,6 +4,7 @@ import { BpExitPreview } from "./bp-exit-preview";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
+import { BpsButton, BpsDialog, useBpStudio } from "./studio";
 
 const BTN = "clamp(56px, 6.6vh, 78px)";
 
@@ -12,13 +13,33 @@ function motionReduced(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function BpExitConfirm({
-  onConfirm,
-  onCancel,
-}: {
-  onConfirm: () => void;
-  onCancel: () => void;
-}) {
+type Props = { onConfirm: () => void; onCancel: () => void };
+
+export function BpExitConfirm(props: Props) {
+  return useBpStudio() ? <StudioExitConfirm {...props} /> : <ClassicExitConfirm {...props} />;
+}
+
+// No restore keys here either: it must always open on Not now.
+function StudioExitConfirm({ onConfirm, onCancel }: Props) {
+  const t = useBpT();
+  return (
+    <BpsDialog
+      title={t("Back to the window?")}
+      description={t("Big Picture closes. Harbor keeps running behind it.")}
+      onClose={onCancel}
+      actions={
+        <>
+          <BpsButton autofocus onSelect={onCancel}>
+            {t("Not now")}
+          </BpsButton>
+          <BpsButton onSelect={onConfirm}>{t("Leave Big Picture")}</BpsButton>
+        </>
+      }
+    />
+  );
+}
+
+function ClassicExitConfirm({ onConfirm, onCancel }: Props) {
   useEffect(
     () =>
       pushBpBack(() => {

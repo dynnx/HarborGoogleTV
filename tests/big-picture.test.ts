@@ -12,6 +12,7 @@ import {
   BP_NAV_JUMP,
   directionScore,
   gridEscapes,
+  bpSameLine,
   gridStep,
   navigationMode,
   railEscapes,
@@ -414,4 +415,18 @@ test("the standalone TV shell mounts the player opened by ViewProvider", () => {
   assert.match(tv, /const \{ player \} = useView\(\)/);
   assert.match(tv, /\{player && \(/);
   assert.match(tv, /<PlayerView/);
+});
+
+test("a lifted card and its neighbours stand on one line, the row below does not", () => {
+  const box = (x: number, y: number, h: number) => ({
+    x,
+    y,
+    w: 200,
+    h,
+    cx: x + 100,
+    cy: y + h / 2,
+  });
+  const lifted = box(0, 94, 134);
+  assert.equal(bpSameLine(lifted, box(220, 100, 130)), true);
+  assert.equal(bpSameLine(lifted, box(0, 260, 130)), false);
 });

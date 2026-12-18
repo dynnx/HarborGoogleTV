@@ -4,8 +4,11 @@ import { useBpT } from "./bp-i18n";
 import { BpLeadTile } from "./bp-lead-tile";
 import { BP_GENRES, useBpGenreArt } from "./use-bp-discover";
 import { bpCardArt } from "./bp-art";
+import { BpArt } from "./bp-art-img";
+import { useBpStudio } from "./studio";
 
 const CELL = "clamp(178px, 15vw, 300px)";
+const STUDIO_ART_PX = 300;
 
 function BpGenreTile({
   genre,
@@ -21,6 +24,45 @@ function BpGenreTile({
   const t = useBpT();
   const art = useBpGenreArt(genre, active);
   const palette = GENRE_PALETTE[genre] ?? GENRE_PALETTE.Drama;
+  const studio = useBpStudio();
+
+  if (studio) {
+    const still = art.find((m) => m.background) ?? art[0];
+    return (
+      <button
+        type="button"
+        data-bp-focusable
+        data-bp-tile
+        data-bp-restore-key={`bp-genre:${genre}`}
+        onFocus={() => onFocus?.(palette.from)}
+        onClick={() => {
+          SFX.click();
+          onOpen(genre);
+        }}
+        aria-label={t(genre)}
+        className="relative flex shrink-0 items-end overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] p-[clamp(12px,1.1vw,22px)] text-start"
+        style={{ width: CELL, aspectRatio: "16 / 9" }}
+      >
+        {still && (
+          <>
+            <BpArt
+              src={bpCardArt(still.background ?? still.poster, STUDIO_ART_PX)}
+              className="object-cover opacity-0 transition-opacity duration-[var(--bp-dur-slow)] data-[on=true]:opacity-100"
+              onLoad={(e) => e.currentTarget.setAttribute("data-on", "true")}
+            />
+            <span aria-hidden className="absolute inset-0 bg-black/50" />
+          </>
+        )}
+        <span
+          className={`relative text-[clamp(16px,2.3vh,26px)] font-semibold leading-tight ${
+            still ? "text-white" : "text-ink"
+          }`}
+        >
+          {t(genre)}
+        </span>
+      </button>
+    );
+  }
 
   return (
     <button
@@ -111,11 +153,16 @@ export function BpGenresBand({
   onTint?: (tint: string) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   return (
     <section data-bp-row data-bp-row-key="genres" aria-label={t("Genres")} className="relative">
       <div
         data-bp-scroll-x
-        className="flex gap-[clamp(9px,0.85vw,17px)] overflow-x-auto px-[var(--bp-gutter)] pt-[clamp(22px,2.6vh,40px)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={`flex overflow-x-auto px-[var(--bp-gutter)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          studio
+            ? "gap-[var(--bp-track-gap)] pt-[clamp(12px,1.5vh,24px)]"
+            : "gap-[clamp(9px,0.85vw,17px)] pt-[clamp(22px,2.6vh,40px)]"
+        }`}
       >
         {BP_GENRES.map((g) => (
           <BpGenreTile key={g} genre={g} active={active} onOpen={onOpen} onFocus={onTint} />
@@ -124,6 +171,7 @@ export function BpGenresBand({
           label={t("Surprise me")}
           action={t("Genres")}
           restoreKey="bp-lead:genres"
+          ratio={studio ? "16 / 9" : undefined}
           onSelect={onSurprise}
         />
       </div>

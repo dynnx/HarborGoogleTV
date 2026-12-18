@@ -24,7 +24,7 @@ export function BpTasteDetail({ meta }: { meta: Meta | null }) {
       >
         {art && (
           <span
-            className="relative block w-full overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)]"
+            className="relative block w-full overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)] [[data-bp-studio]_&]:ring-0"
             style={{ aspectRatio: "16 / 9" }}
           >
             <img
@@ -35,7 +35,7 @@ export function BpTasteDetail({ meta }: { meta: Meta | null }) {
               className="h-full w-full object-cover"
             />
             <span
-              className="absolute inset-0"
+              className="absolute inset-0 [[data-bp-studio]_&]:hidden"
               style={{
                 background: "linear-gradient(0deg, var(--bp-void) 6%, transparent 58%)",
               }}
@@ -58,7 +58,7 @@ export function BpTasteDetail({ meta }: { meta: Meta | null }) {
         )}
 
         {(rating || facts.length > 0) && (
-          <span className="flex flex-wrap items-center gap-x-[clamp(8px,0.9vw,15px)] gap-y-[clamp(3px,0.4vh,7px)] text-[clamp(10px,1.35vh,15px)] font-semibold text-ink-subtle">
+          <span className="flex flex-wrap items-center gap-x-[clamp(8px,0.9vw,15px)] gap-y-[clamp(3px,0.4vh,7px)] text-[clamp(10px,1.35vh,15px)] [[data-bp-studio]_&]:text-[clamp(12px,1.6vh,18px)] font-semibold text-ink-subtle">
             {rating && (
               <span className="flex items-center gap-[clamp(5px,0.5vw,9px)] text-ink">
                 <ImdbIcon className="h-[1.45em] w-auto shrink-0" />
@@ -79,7 +79,7 @@ export function BpTasteDetail({ meta }: { meta: Meta | null }) {
         )}
 
         {meta.description && (
-          <span className="line-clamp-3 max-w-[46ch] text-[clamp(10.5px,1.4vh,16px)] leading-relaxed text-ink-subtle">
+          <span className="line-clamp-3 max-w-[46ch] text-[clamp(10.5px,1.4vh,16px)] [[data-bp-studio]_&]:text-[clamp(12px,1.65vh,19px)] leading-relaxed text-ink-subtle">
             {meta.description}
           </span>
         )}

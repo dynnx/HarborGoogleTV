@@ -92,6 +92,11 @@ port()?.addEventListener?.("message", (event) => {
 });
 port()?.postMessage(JSON.stringify({ c: "can" }));
 
+/** Whether the device has a decoder for video above Full HD. */
+export function playsUhd(): boolean {
+  return uhd;
+}
+
 /** Whether ExoPlayer gave up because the device has no decoder for the video. */
 export function cannotDecode(message: string | null): boolean {
   return /EXCEEDS_CAPABILITIES|FORMAT_UNSUPPORTED|DECODER_INIT_FAILED|DECODING_FAILED/.test(
@@ -132,7 +137,7 @@ export function playableFirst<T extends Candidate>(streams: T[]): T[] {
 }
 
 export function isExoVideo(video: HTMLVideoElement | null): video is ExoVideo {
-  return video != null && "embeddedCue" in video;
+  return video != null && "open" in video;
 }
 
 // One native player exists at a time; numbering its loads tells a late message
@@ -144,6 +149,23 @@ let loads = 0;
 // through Harbor's own local relay rather than opening that up.
 function needsRelay(url: string): boolean {
   return /^http:\/\//i.test(url) && !/^http:\/\/(127\.0\.0\.1|localhost)[:/]/i.test(url);
+}
+
+// A site that keeps picture and sound apart is handed over as the one joined address
+// mpv opens (joinedAddress in lib/video-sites/streams.ts). ExoPlayer takes the two parts.
+export function splitJoined(url: string): { video: string; sound: string } | null {
+  if (!url.startsWith("edl://")) return null;
+  const bytes = new TextEncoder().encode(url);
+  const parts: string[] = [];
+  for (let i = 0; i < bytes.length; i++) {
+    if (bytes[i] !== 37) continue;
+    const end = bytes.indexOf(37, i + 1);
+    const length = Number(new TextDecoder().decode(bytes.subarray(i + 1, end)));
+    if (end < 0 || !Number.isInteger(length) || length <= 0) return null;
+    parts.push(new TextDecoder().decode(bytes.subarray(end + 1, end + 1 + length)));
+    i = end + length;
+  }
+  return parts.length === 2 ? { video: parts[0], sound: parts[1] } : null;
 }
 
 // Harbor's torrent engine fetches ahead by itself.
@@ -179,7 +201,7 @@ export function createExoVideo(): ExoVideo {
   let cue = { text: "", startSec: 0 };
   let waitingPlay: { resolve: () => void; reject: (e: Error) => void }[] = [];
 
-  let relay: string | null = null;
+  let relays: string[] = [];
   let held: Record<string, unknown>[] | null = null;
 
   // While a relay is being set up the native player has no video yet, so what is
@@ -205,14 +227,14 @@ export function createExoVideo(): ExoVideo {
     fire("error");
   };
 
-  const dropRelay = (session: string | null) => {
-    if (session) void unregisterStreamProxy(session).catch(() => {});
+  const dropRelays = (sessions: string[]) => {
+    for (const session of sessions) void unregisterStreamProxy(session).catch(() => {});
   };
 
   const clear = () => {
     held = null;
-    dropRelay(relay);
-    relay = null;
+    dropRelays(relays);
+    relays = [];
     position = 0;
     duration = Number.NaN;
     buffered = 0;
@@ -388,31 +410,42 @@ export function createExoVideo(): ExoVideo {
         url = source.url;
         wantsPlay = source.play === true;
         hidePage();
-        const bare = url.toLowerCase();
+        const joined = splitJoined(url);
+        const picture = joined?.video ?? url;
+        const bare = picture.toLowerCase();
         // Addons often hide the playlist behind a path with no extension.
         const playlist = /m3u8|\/playlist\//.test(bare);
-        const start = (from: string, headers: Record<string, string>) =>
+        const start = (from: string, headers: Record<string, string>, sound?: string) =>
           native.postMessage(
             JSON.stringify({
               c: "load",
               load: mine,
               url: from,
+              sound,
               headers,
               ms: source.isLive ? 0 : Math.round((source.startAtSec ?? 0) * 1000),
               play: source.play === true,
-              ahead: !source.isLive && !playlist && bare.startsWith("http") && !ENGINE_RX.test(url),
+              ahead:
+                !source.isLive &&
+                !playlist &&
+                !joined &&
+                bare.startsWith("http") &&
+                !ENGINE_RX.test(url),
               mime: playlist ? "application/x-mpegURL" : "",
             }),
           );
-        if (needsRelay(url)) {
+        const parts = joined ? [joined.video, joined.sound] : [url];
+        if (parts.some(needsRelay)) {
           held = [];
-          void registerStreamProxy(url, source.headers).then(
+          // All through the relay or none: the player sends one set of headers to both.
+          void Promise.all(parts.map((part) => registerStreamProxy(part, source.headers))).then(
             (via) => {
-              if (load !== mine || !url) return dropRelay(via.sessionId);
-              relay = via.sessionId;
+              const sessions = via.map((one) => one.sessionId);
+              if (load !== mine || !url) return dropRelays(sessions);
+              relays = sessions;
               const waiting = held ?? [];
               held = null;
-              start(via.url, {});
+              start(via[0].url, {}, via[1]?.url);
               waiting.forEach(say);
             },
             () => {
@@ -421,7 +454,7 @@ export function createExoVideo(): ExoVideo {
               fail(MEDIA_ERR_NETWORK, "relay unavailable");
             },
           );
-        } else start(url, source.headers ?? {});
+        } else start(picture, source.headers ?? {}, joined?.sound);
         say({ c: "volume", v: muted ? 0 : volume });
         if (rate !== 1) say({ c: "rate", r: rate });
       },

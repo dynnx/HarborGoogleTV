@@ -2233,6 +2233,14 @@ function sourceFallback(ebook: EBook): EBook {
         .at(-1)
         ?.replace(/[-_]+/g, " ") ?? "";
   } catch {}
+  // The address only stands in for a title in another script. It can be a bare id.
+  const readable =
+    language === "ru"
+      ? /^[\p{Script=Cyrillic}\P{L}]+$/u
+      : language === "ar"
+        ? /^[\p{Script=Arabic}\P{L}]+$/u
+        : /^[\p{Script=Latin}\P{L}]+$/u;
+  if (readable.test(ebook.title)) slug = "";
   const alternatives = [...(ebook.altTitle?.split("|") ?? []), slug].filter(Boolean);
   const localized = alternatives.find((title) =>
     language === "ar"

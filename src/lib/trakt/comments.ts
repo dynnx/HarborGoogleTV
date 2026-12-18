@@ -211,7 +211,7 @@ export async function getUserRating(target: TraktTarget): Promise<number | null>
       headers: {
         "Content-Type": "application/json",
         "trakt-api-version": "2",
-        "trakt-api-key": TRAKT_CLIENT_ID,
+        "trakt-api-key": getSession()?.clientId || TRAKT_CLIENT_ID,
         Authorization: `Bearer ${session.accessToken}`,
       },
       redirect: "manual",

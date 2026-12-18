@@ -10,8 +10,10 @@ import { hubLeague } from "@/lib/sports/hub-data";
 import { BpArt } from "../bp-art-img";
 import { useBpT } from "../bp-i18n";
 import { subscribeBpTick } from "../bp-live-tick";
+import { BpsBadge, useBpStudio } from "../studio";
 import { bpSportsCardArt, bpSportsGroup, bpSportsSingleSubject } from "./bp-sports-art";
 import { BpSportsLeagueMark, BpSportsMark } from "./bp-sports-mark";
+import { bpScorePart } from "./bp-sports-score";
 import type { BpSportsSelect } from "./bp-sports-types";
 
 export const BP_SPORTS_CARD_WIDTH = "clamp(318px, 26vw, 470px)";
@@ -22,16 +24,16 @@ const LEAGUE_MARK = "clamp(26px, 3vh, 38px)";
 const WATERMARK = "clamp(150px, 15vw, 250px)";
 
 const SHELL =
-  "group relative flex shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] text-start";
+  "bp-sp-card bp-sp-round group relative flex shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] text-start";
 
 const ART_SCRIM =
   "linear-gradient(178deg, color-mix(in oklab, var(--bp-void) 52%, transparent) 0%, color-mix(in oklab, var(--bp-void) 74%, transparent) 46%, color-mix(in oklab, var(--bp-void) 96%, transparent) 100%)";
 
 const EYEBROW =
-  "min-w-0 truncate text-[calc(clamp(10px,1.32vh,14.5px)*var(--bp-up,1))] font-bold uppercase tracking-[0.18em] text-ink-muted";
+  "bp-sp-label bp-sp-small min-w-0 truncate text-[calc(clamp(10px,1.32vh,14.5px)*var(--bp-up,1))] font-bold uppercase tracking-[0.18em] text-ink-muted";
 
 const STATE =
-  "min-w-0 truncate text-[calc(clamp(10px,1.32vh,14.5px)*var(--bp-up,1))] font-bold uppercase tracking-[0.16em] text-ink-subtle";
+  "bp-sp-label bp-sp-small min-w-0 truncate text-[calc(clamp(10px,1.32vh,14.5px)*var(--bp-up,1))] font-bold uppercase tracking-[0.16em] text-ink-subtle";
 
 const NAME =
   "min-w-0 truncate text-[calc(clamp(15px,2.05vh,24px)*var(--bp-up,1))] font-bold leading-[1.15] tracking-[-0.01em]";
@@ -44,6 +46,9 @@ const QUIET =
 
 const TITLE =
   "line-clamp-2 text-[calc(clamp(18px,2.5vh,31px)*var(--bp-up,1))] font-bold leading-[1.14] tracking-[-0.015em] text-ink";
+
+/** A flag is a solid block, so behind the card it would only cover the names. */
+const FLAG = /\/(countries|flags)\//;
 
 const SOON_MS = 90 * 60_000;
 
@@ -99,7 +104,14 @@ function BpSportsState({
   locale: string;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   if (stale) return <span className={STATE}>{t("Saved")}</span>;
+  if (game.state === "in" && studio)
+    return (
+      <BpsBadge tone="danger" className="min-w-0">
+        <span className="truncate">{game.detail || t("Live")}</span>
+      </BpsBadge>
+    );
   if (game.state === "in")
     return (
       <span
@@ -144,7 +156,9 @@ function BpSportsSideRow({
   sport: string;
   scored: boolean;
 }) {
+  const studio = useBpStudio();
   const dim = scored && !side.winner;
+  const score = bpScorePart(side.score);
   return (
     <span className="flex min-w-0 items-center gap-[clamp(10px,0.9vw,18px)]">
       <BpSportsMark side={side} fallback={fallback} sport={sport} size={TEAM_MARK} />
@@ -165,7 +179,16 @@ function BpSportsSideRow({
       </span>
       {scored ? (
         <span className={`${SCORE} ${dim ? "text-ink-muted" : "text-ink"}`}>
-          {side.score || "0"}
+          {studio && score.note ? (
+            <>
+              {score.main}
+              <span className="ms-[0.4em] text-[0.56em] font-medium text-ink-muted">
+                {score.note}
+              </span>
+            </>
+          ) : (
+            side.score || "0"
+          )}
         </span>
       ) : null}
     </span>
@@ -184,6 +207,7 @@ export function BpSportsCard({
   onFocusGame?: (game: SportsGame) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const locale = useUiLanguage();
   const watch = useContext(WatchContext);
   const league = hubLeague(game.league);
@@ -200,7 +224,8 @@ export function BpSportsCard({
       ? [game.home.name, game.away.name].filter(Boolean).join(" · ")
       : formatSportsEventDate(game.startMs, locale, false, game.dateOnly);
   const leagueName = league ? getLeagueLabel(league) : game.league;
-  const watermark = single ? "" : game.home.logo || league?.logo || "";
+  const badge = game.home.logo || league?.logo || "";
+  const watermark = single || (studio && (group === "cricket" || FLAG.test(badge))) ? "" : badge;
 
   return (
     <button

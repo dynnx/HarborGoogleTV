@@ -25,6 +25,12 @@ cpSync(join(here, "java"), join(main, "java/app/harbor"), { recursive: true });
 cpSync(join(here, "res"), join(main, "res"), { recursive: true });
 
 edit(join(main, "AndroidManifest.xml"), [
+  // HarborUpdate.kt installs Harbor's own updates.
+  [
+    "REQUEST_INSTALL_PACKAGES",
+    "    <application\n",
+    '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n\n    <application\n',
+  ],
   [
     "android.hardware.touchscreen",
     "    <application\n",

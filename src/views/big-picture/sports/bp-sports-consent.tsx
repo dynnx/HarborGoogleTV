@@ -10,13 +10,9 @@ import {
   SPORTS_USAGE_SUMMARY,
 } from "@/lib/sports/usage-notice";
 import { useBpT } from "../bp-i18n";
-import {
-  BP_ROW_FLUSH,
-  BpDecisionAction,
-  BpDecisionNote,
-  BpDecisionRow,
-} from "../onboarding/bp-step-parts";
+import { BP_ROW_FLUSH, BpDecisionNote, BpDecisionRow } from "../onboarding/bp-step-parts";
 import { recoverBpFocus } from "../use-bp-focus";
+import { BpSportsAction } from "./bp-sports-action";
 
 const ACK =
   "I understand this notice and agree to use Sports only with sources and content I have permission to access.";
@@ -32,18 +28,18 @@ const MEASURE = "max-w-[min(74ch,62vw)]";
 const ROW = { ...BP_ROW_FLUSH, containIntrinsicSize: "auto 96px" } as const;
 
 const EYEBROW =
-  "text-[calc(clamp(10px,1.3vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.2em] text-ink-subtle";
+  "bp-sp-gone text-[calc(clamp(10px,1.3vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.2em] text-ink-subtle";
 
 const TITLE =
-  "font-display text-[calc(clamp(26px,4.2vh,52px)*var(--bp-up,1))] font-semibold leading-[1.04] tracking-[-0.02em] text-ink";
+  "bp-page-title font-display text-[calc(clamp(26px,4.2vh,52px)*var(--bp-up,1))] font-semibold leading-[1.04] tracking-[-0.02em] text-ink";
 
 const SUMMARY = "text-[calc(clamp(14px,1.95vh,24px)*var(--bp-up,1))] leading-[1.55] text-ink";
 
 const PANEL =
-  "flex flex-col gap-[clamp(5px,0.7vh,10px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(16px,1.5vw,30px)] py-[clamp(13px,1.7vh,26px)]";
+  "bp-sp-card flex flex-col gap-[clamp(5px,0.7vh,10px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(16px,1.5vw,30px)] py-[clamp(13px,1.7vh,26px)]";
 
 const PANEL_TITLE =
-  "text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle";
+  "bp-sp-label text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle";
 
 const PANEL_TEXT =
   "text-[calc(clamp(13px,1.8vh,21px)*var(--bp-up,1))] leading-[1.6] text-ink-muted";
@@ -51,7 +47,7 @@ const PANEL_TEXT =
 const DETAIL = "text-[calc(clamp(12px,1.65vh,19px)*var(--bp-up,1))] leading-[1.6] text-ink-subtle";
 
 const ACK_ROW =
-  "flex w-full items-center gap-[clamp(12px,1.2vw,24px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(15px,1.4vw,28px)] py-[clamp(11px,1.4vh,20px)] text-start text-[calc(clamp(13px,1.85vh,22px)*var(--bp-up,1))] font-semibold leading-[1.4] text-ink transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none";
+  "bp-sp-day flex w-full items-center gap-[clamp(12px,1.2vw,24px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(15px,1.4vw,28px)] py-[clamp(11px,1.4vh,20px)] text-start text-[calc(clamp(13px,1.85vh,22px)*var(--bp-up,1))] font-semibold leading-[1.4] text-ink transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none";
 
 function BpAckMark({ on }: { on: boolean }) {
   return (
@@ -157,7 +153,7 @@ export function BpSportsConsent() {
 
       {overflows && (
         <BpDecisionRow>
-          <BpDecisionAction label={t("Read the rest")} tone="quiet" onSelect={page} />
+          <BpSportsAction label={t("Read the rest")} tone="quiet" onSelect={page} />
         </BpDecisionRow>
       )}
 
@@ -180,8 +176,8 @@ export function BpSportsConsent() {
       </div>
 
       <BpDecisionRow>
-        <BpDecisionAction label={t("Decline and hide Sports")} tone="quiet" onSelect={decline} />
-        <BpDecisionAction label={t("Agree and open Sports")} disabled={!agreed} onSelect={accept} />
+        <BpSportsAction label={t("Decline and hide Sports")} tone="quiet" onSelect={decline} />
+        <BpSportsAction label={t("Agree and open Sports")} disabled={!agreed} onSelect={accept} />
       </BpDecisionRow>
 
       <div className={MEASURE}>

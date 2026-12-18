@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Trophy } from "lucide-react";
 import { pushBigPicture } from "@/lib/big-picture";
 import type { CategoryWinner } from "@/lib/awards-history";
 import type { Meta } from "@/lib/cinemeta";
@@ -16,6 +17,7 @@ import { useBpAutoPage } from "./use-bp-auto-page";
 import { useBundledAwardsVersion } from "@/lib/use-bundled-awards";
 import { bpAwardDetail } from "./use-bp-discover";
 import { resolveBpAwardWork } from "./use-bp-award-work";
+import { BpsButton, BpsEmptyState, BpsPageHeader, useBpStudio } from "./studio";
 
 const ALL = "all";
 const COLUMNS = "repeat(auto-fill, minmax(clamp(240px, 22vw, 420px), 1fr))";
@@ -40,6 +42,7 @@ export function BpAward({
   onSelect?: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const awardsV = useBundledAwardsVersion();
   const detail = useMemo(() => bpAwardDetail(awardType), [awardsV, awardType]);
   const [decade, setDecade] = useState<number | null>(null);
@@ -104,32 +107,47 @@ export function BpAward({
     <div className="flex h-full flex-col pt-[var(--bp-page-top)]">
       <div className="flex items-center gap-[clamp(14px,1.4vw,30px)] px-[var(--bp-gutter)]">
         <BpAwardMark type={awardType} size="clamp(76px, 7vw, 148px)" />
-        <div className="flex min-w-0 flex-col gap-[clamp(2px,0.4vh,6px)]">
-          <span
-            className="truncate text-[clamp(13px,1.6vh,16px)] font-bold uppercase tracking-[0.2em]"
-            style={{ color: tint }}
-          >
-            {detail.meta.shorthand}
-          </span>
-          <h1 className="truncate font-display text-[clamp(32px,4.4vh,50px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
-            {t(detail.meta.title)}
-          </h1>
-          <p className="truncate text-[clamp(15px,2vh,20px)] font-semibold text-ink-muted">
-            {t("{n} winners", { n: shown.wins })}
-            {shown.span && (
-              <>
-                <span aria-hidden className="mx-[0.55em] opacity-40">
-                  •
-                </span>
-                {shown.span}
-              </>
-            )}
-            <span aria-hidden className="mx-[0.55em] opacity-40">
-              •
+        {studio ? (
+          <BpsPageHeader
+            className="min-w-0 flex-1"
+            title={t(detail.meta.title)}
+            subtitle={[
+              detail.meta.shorthand,
+              t("{n} winners", { n: shown.wins }),
+              shown.span,
+              t("{n} categories", { n: groups.length }),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          />
+        ) : (
+          <div className="flex min-w-0 flex-col gap-[clamp(2px,0.4vh,6px)]">
+            <span
+              className="truncate text-[clamp(13px,1.6vh,16px)] font-bold uppercase tracking-[0.2em]"
+              style={{ color: tint }}
+            >
+              {detail.meta.shorthand}
             </span>
-            {t("{n} categories", { n: groups.length })}
-          </p>
-        </div>
+            <h1 className="truncate font-display text-[clamp(32px,4.4vh,50px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+              {t(detail.meta.title)}
+            </h1>
+            <p className="truncate text-[clamp(15px,2vh,20px)] font-semibold text-ink-muted">
+              {t("{n} winners", { n: shown.wins })}
+              {shown.span && (
+                <>
+                  <span aria-hidden className="mx-[0.55em] opacity-40">
+                    •
+                  </span>
+                  {shown.span}
+                </>
+              )}
+              <span aria-hidden className="mx-[0.55em] opacity-40">
+                •
+              </span>
+              {t("{n} categories", { n: groups.length })}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="mt-[clamp(9px,1.3vh,20px)] flex flex-col gap-[clamp(6px,0.9vh,14px)] px-[var(--bp-gutter)]">
@@ -178,7 +196,22 @@ export function BpAward({
 
       <div className="mt-[clamp(9px,1.3vh,20px)] flex min-h-0 flex-1 flex-col px-[var(--bp-gutter)]">
         <BpGridScroller>
-          {groups.length === 0 ? (
+          {groups.length === 0 && studio ? (
+            <BpsEmptyState
+              icon={<Trophy size={26} strokeWidth={1.75} />}
+              title={t("No winners match these filters.")}
+              action={
+                <BpsButton
+                  onSelect={() => {
+                    setDecade(null);
+                    setCategoryKey(ALL);
+                  }}
+                >
+                  {t("Clear filters")}
+                </BpsButton>
+              }
+            />
+          ) : groups.length === 0 ? (
             <p className="max-w-[min(52vw,820px)] pt-[clamp(14px,2vh,28px)] text-[clamp(17px,2.3vh,22px)] text-ink-subtle">
               {t("No winners match these filters.")}
             </p>
@@ -186,11 +219,29 @@ export function BpAward({
             <div className="flex flex-col gap-[clamp(18px,2.6vh,42px)]">
               {paged.map((g, gi) => (
                 <section key={g.category.key} className="flex flex-col gap-[clamp(7px,1vh,15px)]">
-                  <div className="flex items-baseline justify-between gap-[clamp(9px,1vw,18px)] border-b border-[var(--bp-edge)] pb-[clamp(5px,0.7vh,11px)]">
-                    <h2 className="text-[clamp(19px,2.6vh,28px)] font-bold tracking-[-0.01em] text-ink">
+                  <div
+                    className={`flex items-baseline justify-between gap-[clamp(9px,1vw,18px)] ${
+                      studio
+                        ? "pb-[clamp(2px,0.4vh,6px)]"
+                        : "border-b border-[var(--bp-edge)] pb-[clamp(5px,0.7vh,11px)]"
+                    }`}
+                  >
+                    <h2
+                      className={`tracking-[-0.01em] text-ink ${
+                        studio
+                          ? "text-[length:var(--bp-row-title)] font-semibold"
+                          : "text-[clamp(19px,2.6vh,28px)] font-bold"
+                      }`}
+                    >
                       {g.category.name}
                     </h2>
-                    <span className="shrink-0 text-[clamp(12px,1.6vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+                    <span
+                      className={`shrink-0 ${
+                        studio
+                          ? "text-[clamp(13px,1.85vh,20px)] tabular-nums text-ink-muted"
+                          : "text-[clamp(12px,1.6vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
+                      }`}
+                    >
                       {t("{n} winners", { n: g.entries.length })}
                     </span>
                   </div>
@@ -231,6 +282,7 @@ function BpAwardWinner({
   onSelect?: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings } = useSettings();
   const [busy, setBusy] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -309,13 +361,17 @@ function BpAwardWinner({
       // press reads as "this is disabled", which is the opposite of what is
       // happening, and a group opacity under the ring is a live offscreen pass.
       // The lookup answers in the second text row instead.
-      className={`flex min-h-[clamp(72px,8.6vh,92px)] items-center gap-[clamp(9px,0.9vw,16px)] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(6px,0.55vw,11px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)] ${
-        unlinked ? "opacity-70" : ""
-      }`}
+      className={`flex min-h-[clamp(72px,8.6vh,92px)] items-center gap-[clamp(9px,0.9vw,16px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)] p-[clamp(6px,0.55vw,11px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)] ${
+        studio ? "" : "border border-[var(--bp-edge)]"
+      } ${unlinked ? "opacity-70" : ""}`}
     >
       <span
         className="relative flex h-[clamp(56px,6.6vh,76px)] w-[clamp(38px,4.4vh,52px)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)] text-[clamp(11px,1.5vh,14px)] font-bold tabular-nums text-ink-subtle"
-        style={{ boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${tint} 22%, transparent)` }}
+        style={
+          studio
+            ? undefined
+            : { boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${tint} 22%, transparent)` }
+        }
       >
         {poster ? (
           <BpArt

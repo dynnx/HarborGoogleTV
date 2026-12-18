@@ -17,8 +17,10 @@ import {
 import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import { ensureBigPictureTokens } from "../bp-tokens";
 import { currentBpFocus, setBpFocus, type BpDir } from "../use-bp-focus";
+import { S_PILL_MAIN, S_PILL_QUIET, S_TEXT, S_TITLE } from "./bp-player-studio";
 
 const BTN = "clamp(52px, 6vh, 72px)";
 const CHIP =
@@ -32,6 +34,7 @@ const CHIP_STYLE: CSSProperties = {
 
 export function BpLeaveConfirm() {
   const t = useBpT();
+  const studio = useBpStudio();
   const state = useSyncExternalStore(subscribeLeaveConfirm, getLeaveConfirm);
   const [remember, setRemember] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -126,51 +129,76 @@ export function BpLeaveConfirm() {
     <div
       ref={rootRef}
       data-bp-root
+      data-bp-studio={studio ? "" : undefined}
       data-bp-overlay="true"
       role="dialog"
       aria-modal="true"
       className="fixed inset-0 z-[950] grid place-items-center px-[var(--bp-gutter)] text-ink"
-      style={{ background: "color-mix(in oklab, var(--bp-void) 88%, transparent)" }}
+      style={{
+        background: studio
+          ? "rgba(0, 0, 0, 0.7)"
+          : "color-mix(in oklab, var(--bp-void) 88%, transparent)",
+      }}
     >
       <div
         data-bp-dialog
-        className="relative flex w-[clamp(360px,34vw,600px)] max-w-full flex-col items-center gap-[clamp(14px,1.8vh,28px)] p-[clamp(24px,2.8vh,46px)] text-center [animation:bp-rise_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
-        style={{
-          borderRadius: "var(--bp-r-lg)",
-          border: "1px solid var(--bp-edge-2)",
-          background: "var(--bp-panel-2)",
-          boxShadow: "0 40px 120px -30px rgba(0, 0, 0, 0.9)",
-        }}
+        className={
+          studio
+            ? "relative flex w-[clamp(480px,48vw,820px)] max-w-full flex-col gap-[clamp(16px,2.6vh,30px)] rounded-[var(--bps-r-dialog)] bg-elevated p-[clamp(22px,3.2vh,40px)] [animation:bp-rise_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+            : "relative flex w-[clamp(360px,34vw,600px)] max-w-full flex-col items-center gap-[clamp(14px,1.8vh,28px)] p-[clamp(24px,2.8vh,46px)] text-center [animation:bp-rise_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+        }
+        style={
+          studio
+            ? undefined
+            : {
+                borderRadius: "var(--bp-r-lg)",
+                border: "1px solid var(--bp-edge-2)",
+                background: "var(--bp-panel-2)",
+                boxShadow: "0 40px 120px -30px rgba(0, 0, 0, 0.9)",
+              }
+        }
       >
-        <div className="flex flex-col items-center gap-[clamp(5px,0.7vh,11px)]">
+        <div
+          className={`flex flex-col gap-[clamp(5px,0.7vh,11px)] ${studio ? "" : "items-center"}`}
+        >
           <h2
-            className="font-display text-ink"
-            style={{
-              fontSize: "clamp(28px, 3.7vh, 40px)",
-              fontWeight: 500,
-              lineHeight: 1.1,
-              letterSpacing: "-0.015em",
-            }}
+            className={studio ? S_TITLE : "font-display text-ink"}
+            style={
+              studio
+                ? undefined
+                : {
+                    fontSize: "clamp(28px, 3.7vh, 40px)",
+                    fontWeight: 500,
+                    lineHeight: 1.1,
+                    letterSpacing: "-0.015em",
+                  }
+            }
           >
             {t("Leave the show?")}
           </h2>
           <p
-            className="text-ink-muted"
-            style={{ maxWidth: "34ch", fontSize: "clamp(16px, 2.2vh, 23px)", lineHeight: 1.45 }}
+            className={studio ? S_TEXT : "text-ink-muted"}
+            style={
+              studio
+                ? undefined
+                : { maxWidth: "34ch", fontSize: "clamp(16px, 2.2vh, 23px)", lineHeight: 1.45 }
+            }
           >
             {t("We'll save your spot so you can pick up right where you left off.")}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-[clamp(10px,1.2vh,20px)]">
+        <div
+          className={`flex flex-wrap items-center gap-[clamp(10px,1.2vh,20px)] ${studio ? "" : "justify-center"}`}
+        >
           <button
             type="button"
             data-bp-focusable
             data-bp-chip
             data-bp-autofocus="true"
             onClick={close}
-            className={CHIP}
-            style={CHIP_STYLE}
+            className={studio ? S_PILL_MAIN : CHIP}
+            style={studio ? undefined : CHIP_STYLE}
           >
             {t("Keep watching")}
           </button>
@@ -179,8 +207,8 @@ export function BpLeaveConfirm() {
             data-bp-focusable
             data-bp-chip
             onClick={leave}
-            className={CHIP}
-            style={CHIP_STYLE}
+            className={studio ? S_PILL_QUIET : CHIP}
+            style={studio ? undefined : CHIP_STYLE}
           >
             {t("Leave")}
           </button>
@@ -190,8 +218,8 @@ export function BpLeaveConfirm() {
             data-bp-chip
             aria-pressed={remember}
             onClick={() => setRemember((r) => !r)}
-            className={CHIP}
-            style={CHIP_STYLE}
+            className={studio ? S_PILL_QUIET : CHIP}
+            style={studio ? undefined : CHIP_STYLE}
           >
             {remember ? <Check size={19} strokeWidth={2.6} /> : null}
             {t("Don't ask again")}

@@ -47,13 +47,13 @@ const QUAL =
 const FIELD_BASE =
   "h-11 min-w-0 rounded-[10px] border border-edge-soft bg-elevated px-4 text-[16.5px] text-ink outline-none placeholder:text-ink-subtle/55 focus-visible:border-edge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-const FIELD = `${FIELD_BASE} w-full max-w-[520px]`;
+export const FIELD = `${FIELD_BASE} w-full max-w-[520px]`;
 
 const DROPDOWN_SLOT = "w-[280px] max-w-full";
 
 const TOKEN_HELP_MIN_H = 240;
 
-function FieldBlock({
+export function FieldBlock({
   label,
   htmlLabel = true,
   children,
@@ -72,7 +72,7 @@ function FieldBlock({
   return <label className="flex flex-col gap-2">{body}</label>;
 }
 
-function BusyButton({
+export function BusyButton({
   busy,
   variant = "secondary",
   disabled,

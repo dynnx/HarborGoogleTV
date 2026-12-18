@@ -1,4 +1,5 @@
 import { DmUnreadBadge } from "@/components/dm/dm-unread-badge";
+import { GitHubAccountDialog } from "@/views/account/github-account-dialog";
 import { HarborAccountDialog } from "@/views/account/harbor-account-dialog";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { useT } from "@/lib/i18n";
@@ -41,6 +42,7 @@ export function AccountMenu({
     user,
     activeProfile,
     author,
+    synced,
     status,
     menuOpen,
     setMenuOpen,
@@ -143,28 +145,28 @@ export function AccountMenu({
           >
             <div className="truncate text-[14.5px] font-medium tracking-tight text-ink">{name}</div>
             <div className="text-[12px] text-ink-subtle">
-              {!author && !kid && !collapsed ? (
+              {!synced && !kid && !collapsed ? (
                 <button
                   type="button"
                   onClick={ctrl.openHarborAuth}
-                  aria-label={t("Sign in to Harbor")}
+                  aria-label={t("Sign in with GitHub")}
                   className="group/harbor-signin pointer-events-auto grid max-w-full text-start underline underline-offset-2 transition-colors hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <span
                     aria-hidden
                     className="col-start-1 row-start-1 truncate group-hover/harbor-signin:invisible group-focus-visible/harbor-signin:invisible"
                   >
-                    {t("Signed out of Harbor")}
+                    {t("Not synced")}
                   </span>
                   <span
                     aria-hidden
                     className="invisible col-start-1 row-start-1 truncate group-hover/harbor-signin:visible group-focus-visible/harbor-signin:visible"
                   >
-                    {t("Sign in to Harbor")}
+                    {t("Sign in with GitHub")}
                   </span>
                 </button>
               ) : (
-                <SubtitleText author={author} />
+                <SubtitleText />
               )}
             </div>
           </div>
@@ -219,8 +221,14 @@ export function AccountMenu({
       )}
 
       {ctrl.authOpen && (
-        <HarborAccountDialog
+        <GitHubAccountDialog
           onClose={() => ctrl.setAuthOpen(false)}
+          returnFocus={ctrl.authReturnFocus.current}
+        />
+      )}
+      {ctrl.harborAuthOpen && (
+        <HarborAccountDialog
+          onClose={() => ctrl.setHarborAuthOpen(false)}
           returnFocus={ctrl.authReturnFocus.current}
         />
       )}

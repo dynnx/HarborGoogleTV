@@ -2,6 +2,7 @@ import { memo, useMemo } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { bpCardArt, bpViewportWidth } from "./bp-art";
 import { useBpDecorMotion } from "./bp-decor-motion";
+import { useBpStudio } from "./studio";
 
 const COLUMNS = 6;
 const PER_COLUMN = 4;
@@ -83,4 +84,7 @@ function BpMosaicBody({
   );
 }
 
-export const BpMosaic = memo(BpMosaicBody);
+// Studio pages are a flat canvas, so the drifting posters behind them stay away.
+export const BpMosaic = memo(function BpMosaic(props: Parameters<typeof BpMosaicBody>[0]) {
+  return useBpStudio() ? null : <BpMosaicBody {...props} />;
+});

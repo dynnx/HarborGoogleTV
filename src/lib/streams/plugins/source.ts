@@ -1,3 +1,7 @@
+import { composeSeanimeStream } from "@/lib/addon-formats/seanime-stream";
+import { composeSeanimeTorrent } from "@/lib/addon-formats/seanime-torrent";
+import { missingSettings, type SeanimeMeta } from "@/lib/addon-formats/shared/seanime";
+import { composeSora } from "@/lib/addon-formats/sora";
 import type { InstalledPlugin } from "@/lib/manga/plugins/types";
 import { getSecret } from "@/lib/secret-store";
 import { composeHarborSource, composeProviderSource } from "./provider-compat/prelude";
@@ -14,7 +18,47 @@ export function settingsValuesFor(plugin: InstalledStreamPlugin): Record<string,
   return out;
 }
 
+function seanimeMeta(plugin: InstalledStreamPlugin): SeanimeMeta {
+  return {
+    id: plugin.entryId,
+    name: plugin.name,
+    fields: plugin.foreign?.fields,
+    requiresConfig: plugin.foreign?.requiresConfig,
+    settings: settingsValuesFor(plugin),
+  };
+}
+
+/** Names of the settings an add-on can't work without, still to be filled in. */
+export function settingsStillNeeded(plugin: InstalledStreamPlugin): string[] {
+  return plugin.foreign?.requiresConfig ? missingSettings(seanimeMeta(plugin)) : [];
+}
+
+/** Seanime add-ons run on a half-megabyte runtime, loaded when one is first started. */
+export function lateSource(plugin: InstalledStreamPlugin): (() => Promise<string>) | undefined {
+  const compose =
+    plugin.format === "seanime-stream"
+      ? composeSeanimeStream
+      : plugin.format === "seanime-torrent"
+        ? composeSeanimeTorrent
+        : null;
+  if (!compose) return undefined;
+  return async () => {
+    const runtime = await import("@/assets/manga-extensions/runtime.js?raw");
+    return compose(plugin.code, seanimeMeta(plugin), runtime.default);
+  };
+}
+
 export function composedSource(plugin: InstalledStreamPlugin): string {
+  if (plugin.format === "sora") {
+    return composeSora(plugin.code, {
+      id: plugin.entryId,
+      name: plugin.name,
+      module: plugin.foreign?.module ?? {},
+      settings: settingsValuesFor(plugin),
+    });
+  }
+  // Built by lateSource instead.
+  if (plugin.format === "seanime-stream" || plugin.format === "seanime-torrent") return "";
   if (plugin.format === "provider-script") {
     return composeProviderSource(plugin.code, {
       id: plugin.entryId,

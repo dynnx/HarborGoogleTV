@@ -29,9 +29,15 @@ export class SimklApiError extends Error {
   }
 }
 
-function baseHeaders(method: string): Record<string, string> {
+/** A sign-in from somebody's own app only works under that app's id. */
+function clientIdFor(token: string | undefined): string {
+  const held = getSession();
+  return (token && held?.accessToken === token && held.clientId) || SIMKL_CLIENT_ID;
+}
+
+function baseHeaders(method: string, clientId: string): Record<string, string> {
   const headers: Record<string, string> = {
-    "simkl-api-key": SIMKL_CLIENT_ID,
+    "simkl-api-key": clientId,
     "User-Agent": SIMKL_USER_AGENT,
   };
   if (method === "POST" || method === "PUT") {
@@ -42,13 +48,14 @@ function baseHeaders(method: string): Record<string, string> {
 
 async function doFetch(path: string, opts: SimklRequestOptions): Promise<Response> {
   const method = opts.method ?? "GET";
-  const headers = baseHeaders(method);
+  const clientId = clientIdFor(opts.token);
+  const headers = baseHeaders(method, clientId);
   if (opts.token) {
     headers["Authorization"] = `Bearer ${opts.token}`;
   }
 
   const url = new URL(`${SIMKL_API_BASE}${path}`);
-  url.searchParams.set("client_id", SIMKL_CLIENT_ID);
+  url.searchParams.set("client_id", clientId);
   url.searchParams.set("app-name", SIMKL_APP_NAME);
   url.searchParams.set("app-version", SIMKL_APP_VERSION);
 

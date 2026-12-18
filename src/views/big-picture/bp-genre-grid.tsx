@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { Clapperboard, EyeOff, KeyRound, WifiOff } from "lucide-react";
 import { GENRE_PALETTE } from "@/components/genre-tiles";
 import { pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
@@ -8,6 +9,7 @@ import { BpEmptyState } from "./bp-empty";
 import { BP_POSTER_COLUMNS, BpGrid, BpGridScroller } from "./bp-grid";
 import { useBpT } from "./bp-i18n";
 import { BpTile } from "./bp-tile";
+import { BpsButton, BpsEmptyState, BpsPageHeader, useBpStudio } from "./studio";
 import type { BpGenreStatus } from "./use-bp-genre-grid";
 
 export function BpGenreGrid({
@@ -26,6 +28,7 @@ export function BpGenreGrid({
   onSelect: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const moreRef = useRef(onMore);
   const palette = GENRE_PALETTE[genre] ?? GENRE_PALETTE.Drama;
@@ -50,24 +53,30 @@ export function BpGenreGrid({
 
   return (
     <div className="relative flex h-full flex-col pt-[var(--bp-page-top)]">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[38vh]"
-        style={{
-          background: `linear-gradient(to bottom, oklch(from ${palette.from} l c h / 0.34), transparent)`,
-        }}
-      />
-      <div className="relative flex flex-col gap-[clamp(2px,0.4vh,6px)] px-[var(--bp-gutter)]">
-        <span
-          className="text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em]"
-          style={{ color: palette.ink }}
-        >
-          {t("Genre")}
-        </span>
-        <h1 className="font-display text-[clamp(22px,3.6vh,50px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
-          {t(genre)}
-        </h1>
-      </div>
+      {studio ? (
+        <BpsPageHeader title={t(genre)} subtitle={t("Genre")} className="px-[var(--bp-gutter)]" />
+      ) : (
+        <>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-[38vh]"
+            style={{
+              background: `linear-gradient(to bottom, oklch(from ${palette.from} l c h / 0.34), transparent)`,
+            }}
+          />
+          <div className="relative flex flex-col gap-[clamp(2px,0.4vh,6px)] px-[var(--bp-gutter)]">
+            <span
+              className="text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em]"
+              style={{ color: palette.ink }}
+            >
+              {t("Genre")}
+            </span>
+            <h1 className="font-display text-[clamp(22px,3.6vh,50px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+              {t(genre)}
+            </h1>
+          </div>
+        </>
+      )}
       <div className="relative mt-[clamp(9px,1.3vh,20px)] flex min-h-0 flex-1 flex-col px-[var(--bp-gutter)]">
         <BpGridScroller>
           {status === "ready" && (
@@ -87,43 +96,123 @@ export function BpGenreGrid({
             </BpGrid>
           )}
           {status === "loading" && <BpCollectionSkeleton />}
-          {status === "no-key" && (
-            <BpEmptyState
-              message={t("Genre shelves are built from TMDB. Add a key in Setup to fill this one.")}
-              action={t("Open Setup")}
-              icon="setup"
-              onAction={() => pushBigPicture({ kind: "settings" })}
+          {studio ? (
+            <BpGenreStudioNotice
+              status={status}
+              genre={t(genre)}
+              onMore={onMore}
+              onRetry={onRetry}
             />
-          )}
-          {status === "failed" && (
-            <BpEmptyState
-              message={t("Couldn't reach TMDB for {genre} titles.", { genre: t(genre) })}
-              action={t("Try again")}
-              onAction={onRetry}
-            />
-          )}
-          {status === "filtered" && (
-            // The infinite-scroll sentinel is gated on there being tiles, so a
-            // first page the anime filter empties never asks for a second one
-            // and the shelf is stuck. This button is that request.
-            <BpEmptyState
-              message={t("Everything on this page of {genre} is hidden by your anime filter.", {
-                genre: t(genre),
-              })}
-              action={t("Show more")}
-              onAction={onMore}
-            />
-          )}
-          {status === "empty" && (
-            <BpEmptyState
-              message={t("Nothing in {genre} right now.", { genre: t(genre) })}
-              action={t("Try again")}
-              onAction={onRetry}
-            />
+          ) : (
+            <>
+              {status === "no-key" && (
+                <BpEmptyState
+                  message={t(
+                    "Genre shelves are built from TMDB. Add a key in Setup to fill this one.",
+                  )}
+                  action={t("Open Setup")}
+                  icon="setup"
+                  onAction={() => pushBigPicture({ kind: "settings" })}
+                />
+              )}
+              {status === "failed" && (
+                <BpEmptyState
+                  message={t("Couldn't reach TMDB for {genre} titles.", { genre: t(genre) })}
+                  action={t("Try again")}
+                  onAction={onRetry}
+                />
+              )}
+              {status === "filtered" && (
+                // The infinite-scroll sentinel is gated on there being tiles, so a
+                // first page the anime filter empties never asks for a second one
+                // and the shelf is stuck. This button is that request.
+                <BpEmptyState
+                  message={t("Everything on this page of {genre} is hidden by your anime filter.", {
+                    genre: t(genre),
+                  })}
+                  action={t("Show more")}
+                  onAction={onMore}
+                />
+              )}
+              {status === "empty" && (
+                <BpEmptyState
+                  message={t("Nothing in {genre} right now.", { genre: t(genre) })}
+                  action={t("Try again")}
+                  onAction={onRetry}
+                />
+              )}
+            </>
           )}
           <div ref={sentinelRef} className="h-px w-full" />
         </BpGridScroller>
       </div>
     </div>
   );
+}
+
+const GLYPH = { size: 26, strokeWidth: 1.75 } as const;
+
+function BpGenreStudioNotice({
+  status,
+  genre,
+  onMore,
+  onRetry,
+}: {
+  status: BpGenreStatus;
+  genre: string;
+  onMore: () => void;
+  onRetry: () => void;
+}) {
+  const t = useBpT();
+  const notice = (
+    icon: ReactNode,
+    title: string,
+    description: string | undefined,
+    action: string,
+    onAction: () => void,
+  ) => (
+    <BpsEmptyState
+      icon={icon}
+      title={title}
+      description={description}
+      action={
+        <BpsButton tone="primary" autofocus onSelect={onAction}>
+          {action}
+        </BpsButton>
+      }
+    />
+  );
+  if (status === "no-key")
+    return notice(
+      <KeyRound {...GLYPH} />,
+      t("This page needs a TMDB key"),
+      t("Genre shelves are built from TMDB. Add a key in Setup to fill this one."),
+      t("Open Setup"),
+      () => pushBigPicture({ kind: "settings" }),
+    );
+  if (status === "failed")
+    return notice(
+      <WifiOff {...GLYPH} />,
+      t("Couldn't reach TMDB for {genre} titles.", { genre }),
+      undefined,
+      t("Try again"),
+      onRetry,
+    );
+  if (status === "filtered")
+    return notice(
+      <EyeOff {...GLYPH} />,
+      t("Everything on this page of {genre} is hidden by your anime filter.", { genre }),
+      undefined,
+      t("Show more"),
+      onMore,
+    );
+  if (status === "empty")
+    return notice(
+      <Clapperboard {...GLYPH} />,
+      t("Nothing in {genre} right now.", { genre }),
+      undefined,
+      t("Try again"),
+      onRetry,
+    );
+  return null;
 }

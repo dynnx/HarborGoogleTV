@@ -42,7 +42,7 @@ export function BpStremioShowcase() {
           {WALL.map((path, i) => (
             <span
               key={path}
-              className="block shrink-0 overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)]"
+              className="block shrink-0 overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)] [[data-bp-studio]_&]:ring-0 [[data-bp-studio]_&]:!transform-none [[data-bp-studio]_&]:!opacity-100"
               style={{
                 width: "clamp(46px, 5.2vw, 88px)",
                 aspectRatio: "2 / 3",

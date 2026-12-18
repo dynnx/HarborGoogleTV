@@ -110,6 +110,8 @@ const plugins: Record<string, string> = {
   "Check repositories daily": "매일 저장소 확인",
   "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
     "하루에 한 번 새 버전을 찾아 여기에 업데이트 버튼을 표시합니다. Harbor는 절대 스스로 업데이트를 설치하지 않습니다.",
+  "Settings this plugin asked for. Stored only in this browser and on your Harbor server.":
+    "이 플러그인이 요청한 설정입니다. 이 브라우저와 내 Harbor 서버에만 저장됩니다.",
   "Settings this plugin asked for. Stored on this computer only.":
     "이 플러그인이 요청한 설정입니다. 이 컴퓨터에만 저장됩니다.",
   "This plugin's settings form failed to load: {error}":
@@ -120,6 +122,12 @@ const plugins: Record<string, string> = {
   "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
     "Harbor가 모르는 사이트에서 스트림, 만화, 책을 찾는 작은 스크립트로, 직접 선택한 저장소에서 설치합니다.",
   "Remove all": "모두 제거",
+  "{count} plugin": "플러그인 {count}개",
+  "{count} update available": "업데이트 {count}개 사용 가능",
+  "Added {repo} with {count} provider.": "{repo}을(를) 제공자 {count}개와 함께 추가했습니다.",
+  "Found {count} stream for {title} in {seconds}s": "{title}의 스트림 {count}개를 {seconds}초 만에 찾았습니다",
+  "Found {count} stream in {seconds}s.": "{seconds}초 만에 스트림 {count}개를 찾았습니다.",
+  "{requests} request": "요청 {requests}개",
 };
 
 export default plugins;

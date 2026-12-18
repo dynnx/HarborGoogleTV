@@ -25,7 +25,7 @@ import { useBpSportsWhoTeamView } from "./bp-sports-who-team";
 import { bpSportsWhoPlayerSubject } from "./bp-sports-who-subject";
 
 const STAGE =
-  "fixed inset-0 z-[72] flex bg-[color-mix(in_oklab,var(--bp-void)_94%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]";
+  "bp-sp-page fixed inset-0 z-[72] flex bg-[color-mix(in_oklab,var(--bp-void)_94%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]";
 
 const COPY =
   "relative z-[1] flex min-w-0 flex-1 flex-col gap-[clamp(9px,1.2vh,19px)] overflow-y-auto ps-[var(--bp-gutter)] pe-[clamp(18px,1.8vw,40px)] pt-[var(--bp-page-top)] pb-[clamp(26px,3.2vh,54px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]";
@@ -33,7 +33,7 @@ const COPY =
 const ART = "relative m-0 w-[clamp(232px,27vw,520px)] shrink-0 overflow-hidden";
 
 const ACTIONS =
-  "flex shrink-0 gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+  "bp-sp-strip flex shrink-0 gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 export function BpSportsWhoPanel({
   subject,

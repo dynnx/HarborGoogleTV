@@ -21,6 +21,7 @@ import { deleteProfileBgImage } from "./theme-storage";
 // whole sync layer in from the profile provider is how a cycle gets built by accident.
 import { configureRosterStore } from "./profile-sync/roster-store";
 import { noteProfileDeleted } from "./profile-sync/roster-section";
+import { noteCloudProfileDeleted } from "./cloud/roster-shelf";
 import { refuseProfileSelect } from "./profile-sync/profile-lock";
 import type { LocalProfileLike } from "./profile-sync/types";
 import type { NuvioProfile } from "./nuvio/nuvio-types";
@@ -130,6 +131,7 @@ const PROFILE_KEY_PREFIXES = [
   "harbor.simkl.session.v1.",
   "harbor.anilist.session.v1.",
   "harbor.mal.session.v1.",
+  "harbor.pin.v1.",
   "harbor.simkl.cache.v2.",
   "harbor.anilist.synced.v1.",
   "harbor.mal.synced.v1.",
@@ -1085,6 +1087,7 @@ export function ProfilesProvider({ children }: { children: ReactNode }) {
       // delete never reaches a third device: it still holds the profile, pushes it back
       // up, and it reappears on the two devices that deleted it.
       noteProfileDeleted(id);
+      noteCloudProfileDeleted(id);
       purgeProfileStorage(id);
       void deleteProfileBgImage(id);
       setState((s) => {

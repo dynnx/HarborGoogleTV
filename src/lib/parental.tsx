@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { anyTabLocked, fillHiddenTabs, type HiddenTabs, type LockableTab } from "./lockable-tabs";
-import { hashProfilePassword, verifyProfilePassword } from "./profile-password";
+import { hashProfilePassword, rememberProfilePin, verifyProfilePassword } from "./profile-password";
 import { verifyNuvioPin } from "./nuvio/nuvio-profiles";
 import { useProfiles } from "./profiles";
 
@@ -65,6 +65,7 @@ export function ParentalProvider({ children }: { children: ReactNode }) {
     async (pin: string) => {
       if (!activeProfile) return;
       const hash = await hashProfilePassword(pin);
+      if (!activeProfile.id.startsWith("nuvio-")) rememberProfilePin(activeProfile.id, pin);
       updateProfile(activeProfile.id, { passwordHash: hash });
       setSessionUnlockedFor(activeProfile.id);
     },
@@ -73,6 +74,7 @@ export function ParentalProvider({ children }: { children: ReactNode }) {
 
   const clearPin = useCallback(() => {
     if (!activeProfile) return;
+    rememberProfilePin(activeProfile.id, null);
     updateProfile(activeProfile.id, { passwordHash: null });
     setSessionUnlockedFor(activeProfile.id);
   }, [activeProfile, updateProfile]);

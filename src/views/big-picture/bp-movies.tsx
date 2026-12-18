@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Clapperboard } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { goBigPictureTab } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
@@ -14,6 +15,7 @@ import { useBpRail } from "./use-bp-rail";
 import { bpRailSignature, useBpLayoutReflow } from "./use-bp-row-layout";
 import { bpCatalogShape } from "./use-bp-shows";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, BpsEmptyState, useBpStudio } from "./studio";
 
 const VISIBLE_ROWS = 60;
 
@@ -113,6 +115,23 @@ function BpMoviesMessage({
   action: string;
   onAction: () => void;
 }) {
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <div className="flex h-full flex-col pt-[var(--bp-page-top)]">
+        <BpsEmptyState
+          icon={<Clapperboard size={26} strokeWidth={1.75} />}
+          title={title}
+          description={body}
+          action={
+            <BpsButton tone="primary" autofocus onSelect={onAction}>
+              {action}
+            </BpsButton>
+          }
+        />
+      </div>
+    );
+  }
   return (
     <div className="flex h-full flex-col items-center justify-center gap-[clamp(12px,1.8vh,22px)] px-[var(--bp-gutter)] text-center">
       <h2 className="font-display text-[clamp(20px,3vh,38px)] font-semibold text-ink">{title}</h2>

@@ -72,7 +72,15 @@ export function TopDock() {
         label,
         active,
         onSelect: () => navigate(item),
-        node: <TopDockNavButton item={item} active={active} label={label} navigate={navigate} />,
+        node: (
+          <TopDockNavButton
+            item={item}
+            active={active}
+            label={label}
+            navigate={navigate}
+            iconOnly={settings.sidebarCollapsed}
+          />
+        ),
       };
     });
 
@@ -228,11 +236,14 @@ function TopDockNavButton({
   active,
   label,
   navigate,
+  iconOnly = false,
 }: {
   item: NavItem;
   active: boolean;
   label: string;
   navigate: (item: NavItem) => void;
+  // Settings → Appearance → Collapse menu: icons only, the name stays in the tooltip.
+  iconOnly?: boolean;
 }) {
   const { open: openContextMenu } = useContextMenu();
   const editing = useNavEditMode();
@@ -256,9 +267,11 @@ function TopDockNavButton({
         onKeyDown={drag.onKeyDown}
         data-nav-drop-id={item.id}
         aria-label={label}
+        title={iconOnly ? label : undefined}
         data-harbor-nav={item.id}
         data-active={active ? "" : undefined}
-        className={`relative flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12.5px] font-medium transition-colors ${
+        data-topdock-icon-only={iconOnly ? "" : undefined}
+        className={`relative flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full ${iconOnly ? "w-9 justify-center" : "px-3"} text-[12.5px] font-medium transition-colors ${
           drag.over ? "ring-2 ring-accent" : ""
         } ${active ? "text-ink" : "text-ink-muted hover:text-ink"}`}
       >
@@ -268,10 +281,14 @@ function TopDockNavButton({
             className="absolute inset-0 -z-10 rounded-full bg-white/15 ring-1 ring-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_12px_-2px_rgba(0,0,0,0.3)] backdrop-blur-md"
           />
         )}
-        <span data-topdock-icon aria-hidden className="hidden">
+        <span
+          data-topdock-icon
+          aria-hidden
+          className={iconOnly ? "inline-flex [&_svg]:h-[18px] [&_svg]:w-[18px]" : "hidden"}
+        >
           {item.render(active)}
         </span>
-        <span data-topdock-label>{label}</span>
+        {!iconOnly && <span data-topdock-label>{label}</span>}
       </button>
     </NavEditableItem>
   );

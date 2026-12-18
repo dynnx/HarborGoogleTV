@@ -35,6 +35,7 @@ import { isNuvioProviderActive } from "@/lib/active-profile-id";
 import { nameEquals } from "@/lib/account/name-sync";
 import { setPrivate } from "@/lib/social/privacy";
 import { useSettings } from "@/lib/settings";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import { saveSettings } from "./profile-api";
 import { MyListsPicker } from "./my-lists-picker";
@@ -309,6 +310,7 @@ export function ProfileSettings({
   onArrange?: () => void;
 }) {
   const t = useT();
+  const features = useInstallFeatures();
   const { displayName, setDisplayName } = useTogether();
   const { activeProfile, updateProfile } = useProfiles();
   const { settings, update: updateSettings } = useSettings();
@@ -819,7 +821,11 @@ export function ProfileSettings({
 
                       <ShowcaseCard
                         title={t("Favourites")}
-                        desc={t("Show your favourite games, books and music on your profile")}
+                        desc={t(
+                          features.ebook || features.music
+                            ? "Show your favourite games, books and music on your profile"
+                            : "Show your favourite games on your profile",
+                        )}
                       >
                         <button
                           type="button"
@@ -828,20 +834,24 @@ export function ProfileSettings({
                         >
                           {t("Games")}
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setPickingFav("book")}
-                          className={cardBtn}
-                        >
-                          {t("Books")}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPickingFav("music")}
-                          className={cardBtn}
-                        >
-                          {t("Music")}
-                        </button>
+                        {features.ebook && (
+                          <button
+                            type="button"
+                            onClick={() => setPickingFav("book")}
+                            className={cardBtn}
+                          >
+                            {t("Books")}
+                          </button>
+                        )}
+                        {features.music && (
+                          <button
+                            type="button"
+                            onClick={() => setPickingFav("music")}
+                            className={cardBtn}
+                          >
+                            {t("Music")}
+                          </button>
+                        )}
                       </ShowcaseCard>
 
                       {canPickBadges && (

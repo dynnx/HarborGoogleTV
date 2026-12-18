@@ -1,3 +1,5 @@
+import type { AddonField } from "@/lib/addon-formats/shared/text";
+
 export type PluginManifest = {
   id: string;
   name: string;
@@ -6,6 +8,9 @@ export type PluginManifest = {
   nsfw: boolean;
   icon?: string;
   entry: string;
+  /** Every language it has, when `lang` is only "multi". */
+  langs?: string[];
+  format?: "aidoku";
 };
 
 export type ForeignRepoKind = "tachiyomi" | "mangayomi" | "paperback" | "unknown";
@@ -31,8 +36,11 @@ export type InstalledPlugin = {
   enabled: boolean;
   hasTags: boolean;
   config?: Record<string, unknown>;
-  /** Code written for Seanime, which runs through the bridge in ../seanime. */
-  format?: "seanime";
+  /** Code written for Seanime runs through ../seanime; Aidoku's modules through ./aidoku; LNReader's
+   * through lib/ebook/lnreader. */
+  format?: "seanime" | "aidoku" | "lnreader";
+  /** The settings an LNReader plugin said it has when it was added. */
+  fields?: AddonField[];
 };
 
 export type PluginMeta = { id: string; name: string; hasTags: boolean; methods?: string[] };

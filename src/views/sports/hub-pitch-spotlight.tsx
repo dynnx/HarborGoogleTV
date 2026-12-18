@@ -16,7 +16,6 @@ import { SoccerPreview } from "./soccer-preview";
 
 import { useMatchDetail } from "./use-match-detail";
 
-import { EventOdds } from "./event-odds";
 
 import { EventLogo } from "./hub-cards";
 
@@ -133,7 +132,6 @@ export function HubPitchSpotlight({
         </button>
       )}
 
-      <EventOdds game={score} />
     </section>
   );
 }

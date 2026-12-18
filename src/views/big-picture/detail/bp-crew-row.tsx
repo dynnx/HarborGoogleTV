@@ -3,23 +3,41 @@ import type { TmdbDetail } from "@/lib/providers/tmdb/tmdb-details";
 import { pushBigPicture } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "../bp-i18n";
-import { BP_DETAIL_HEADING } from "./bp-detail-chrome";
+import { useBpStudio } from "../studio";
+import { BP_DETAIL_HEADING, BPD_NAME, BPD_SUB } from "./bp-detail-chrome";
 
 type Credit = { label: string; person: PersonRef };
 
 const CELL =
   "flex shrink-0 flex-col justify-center gap-[clamp(3px,0.4vh,7px)] rounded-[var(--bp-r-sm)] px-[clamp(12px,1vw,20px)] py-[clamp(10px,1.2vh,18px)] text-start";
 
+const STUDIO_CELL =
+  "flex shrink-0 flex-col justify-center gap-[2px] rounded-[8px] bg-surface px-[clamp(14px,1.2vw,24px)] py-[clamp(10px,1.5vh,18px)] text-start";
+
 // No plate at rest. Crew is the one rail with no artwork to frame, so it reads
 // as typography on the canvas and the focus ring is the only chrome it earns.
 function BpCreditCell({ credit }: { credit: Credit }) {
   const { label, person } = credit;
+  const studio = useBpStudio();
+  const cell = studio ? STUDIO_CELL : CELL;
   const body = (
     <>
-      <span className="line-clamp-1 text-[clamp(9.5px,1.2vh,13.5px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+      <span
+        className={
+          studio
+            ? BPD_SUB
+            : "line-clamp-1 text-[clamp(9.5px,1.2vh,13.5px)] font-medium uppercase tracking-[0.18em] text-ink-subtle"
+        }
+      >
         {label}
       </span>
-      <span className="line-clamp-2 text-[clamp(13px,1.8vh,21px)] font-semibold leading-tight text-ink">
+      <span
+        className={
+          studio
+            ? BPD_NAME
+            : "line-clamp-2 text-[clamp(13px,1.8vh,21px)] font-medium leading-snug text-ink"
+        }
+      >
         {person.name}
       </span>
     </>
@@ -28,7 +46,7 @@ function BpCreditCell({ credit }: { credit: Credit }) {
 
   if (person.id <= 0) {
     return (
-      <span className={CELL} style={style}>
+      <span className={cell} style={style}>
         {body}
       </span>
     );
@@ -45,7 +63,7 @@ function BpCreditCell({ credit }: { credit: Credit }) {
         pushBigPicture({ kind: "person", personId: person.id, name: person.name });
       }}
       aria-label={`${label}, ${person.name}`}
-      className={CELL}
+      className={cell}
       style={style}
     >
       {body}

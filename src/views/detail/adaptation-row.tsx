@@ -1,3 +1,4 @@
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import { useView } from "@/lib/view";
 import { GUTENDEX_ID } from "@/lib/ebook/gutendex";
@@ -9,7 +10,8 @@ export function AdaptationRow({ family }: { family: AdaptationFamily }) {
   const { openMeta, openEBook } = useView();
   const { anchor, open, close } = useAnchor();
   const { source, siblings } = family;
-  const reachable = siblings.length > 0 || !!source.gutenbergId;
+  const readable = useInstallFeatures().ebook && !!source.gutenbergId;
+  const reachable = siblings.length > 0 || readable;
 
   const facts = [
     source.authors.filter((name) => !/^https?:\/\//i.test(name)).join(" & "),
@@ -55,7 +57,7 @@ export function AdaptationRow({ family }: { family: AdaptationFamily }) {
           anchor={anchor}
           onClose={close}
           action={
-            source.gutenbergId ? (
+            readable ? (
               <button
                 type="button"
                 onClick={() => {

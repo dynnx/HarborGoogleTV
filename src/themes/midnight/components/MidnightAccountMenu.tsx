@@ -9,6 +9,7 @@ import {
   Lock,
   LogIn,
   LogOut,
+  RefreshCw,
   Moon,
   Palette,
   PanelTop,
@@ -31,6 +32,7 @@ import { PRESENCE_META } from "@/lib/social/presence";
 import { ProfileAvatar, SubtitleText } from "@/chrome/account-menu/account-menu-parts";
 import { useAccountMenu } from "@/chrome/account-menu/use-account-menu";
 import { getUnreadCount, subscribeUnread } from "@/lib/social/unread-bridge";
+import { GitHubAccountDialog } from "@/views/account/github-account-dialog";
 import { HarborAccountDialog } from "@/views/account/harbor-account-dialog";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { loadNuvioState } from "@/lib/nuvio/nuvio-client";
@@ -222,8 +224,14 @@ export function MidnightAccountMenu({
 
       {/* Reused Auth and PIN modals */}
       {ctrl.authOpen && (
-        <HarborAccountDialog
+        <GitHubAccountDialog
           onClose={() => ctrl.setAuthOpen(false)}
+          returnFocus={ctrl.authReturnFocus.current}
+        />
+      )}
+      {ctrl.harborAuthOpen && (
+        <HarborAccountDialog
+          onClose={() => ctrl.setHarborAuthOpen(false)}
           returnFocus={ctrl.authReturnFocus.current}
         />
       )}
@@ -345,11 +353,11 @@ function MidnightAccountPanel({
     viewMyProfile,
     openNotifications,
     openHarborAuth,
-    signOutHarbor,
+    synced,
     manageOpen,
     setManageOpen,
     setMenuOpen,
-    setAuthOpen,
+    setHarborAuthOpen,
     activeKid,
   } = ctrl;
 
@@ -443,7 +451,7 @@ function MidnightAccountPanel({
             <div className="truncate text-[11.5px] text-ink-subtle">{nuvioEmail} (Nuvio)</div>
           ) : (
             <div className="truncate text-[11.5px] text-ink-subtle">
-              <SubtitleText author={author} />
+              <SubtitleText />
             </div>
           )}
         </div>
@@ -956,7 +964,7 @@ function MidnightAccountPanel({
               tabIndex={0}
               role="menuitem"
               onClick={() => {
-                setAuthOpen(true);
+                setHarborAuthOpen(true);
                 setMenuOpen(false);
               }}
               className={`${ITEM} border-t border-white/10`}
@@ -967,16 +975,16 @@ function MidnightAccountPanel({
           )}
 
           {!isNuvio &&
-            (author ? (
+            (synced ? (
               <button
                 type="button"
                 tabIndex={0}
                 role="menuitem"
-                onClick={signOutHarbor}
+                onClick={openHarborAuth}
                 className={`${ITEM} border-t border-white/10`}
               >
-                <LogOut size={14} strokeWidth={2.2} />
-                <span>{t("Sign out of Harbor")}</span>
+                <RefreshCw size={14} strokeWidth={2.2} />
+                <span>{t("Sync and account")}</span>
               </button>
             ) : (
               <button
@@ -987,7 +995,7 @@ function MidnightAccountPanel({
                 className={`${ITEM} border-t border-white/10`}
               >
                 <LogIn size={14} strokeWidth={2.2} />
-                <span>{t("Sign in to Harbor")}</span>
+                <span>{t("Sign in with GitHub")}</span>
               </button>
             ))}
         </div>

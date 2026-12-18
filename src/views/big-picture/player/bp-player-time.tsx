@@ -8,7 +8,9 @@ import {
 } from "@/views/player/hooks/use-sleep-timer";
 import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
-import { Chip, LABEL, MUTED, Row } from "./bp-subtitle-parts";
+import { useBpStudio } from "../studio";
+import { S_CARD, S_TITLE } from "./bp-player-studio";
+import { Chip, Row, useBpSubText } from "./bp-subtitle-parts";
 
 const CARD_GUTTER = { "--bp-gutter": "clamp(20px,2.2vw,44px)" } as CSSProperties;
 
@@ -23,6 +25,8 @@ export type BpPlayerTimeProps = {
 /** Speed and sleep timer, on the television. */
 export function BpPlayerTime({ rate, onRate, sleep, live, onClose }: BpPlayerTimeProps) {
   const t = useBpT();
+  const studio = useBpStudio();
+  const text = useBpSubText();
   const claim = useCallback(() => {
     onClose();
     return true;
@@ -42,22 +46,32 @@ export function BpPlayerTime({ rate, onRate, sleep, live, onClose }: BpPlayerTim
       role="dialog"
       aria-modal="true"
       aria-label={t("Speed and sleep timer")}
-      className="absolute inset-0 flex items-end justify-center bg-[var(--bp-void)]/50 p-[clamp(14px,2.4vh,40px)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+      className={`absolute inset-0 flex items-end justify-center ${studio ? "bg-black/40" : "bg-[var(--bp-void)]/50"} p-[clamp(14px,2.4vh,40px)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         style={CARD_GUTTER}
-        className="flex w-[min(94vw,1500px)] flex-col rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-void)] px-[var(--bp-gutter)] py-[clamp(18px,2.4vh,36px)]"
+        className={
+          studio
+            ? `${S_CARD} w-[min(94vw,1500px)] px-[var(--bp-gutter)] py-[clamp(18px,2.6vh,36px)]`
+            : "flex w-[min(94vw,1500px)] flex-col rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-void)] px-[var(--bp-gutter)] py-[clamp(18px,2.4vh,36px)]"
+        }
       >
-        <h2 className="mb-[clamp(8px,1vh,16px)] flex items-center gap-[clamp(8px,0.8vw,15px)] font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-          <Gauge size={26} strokeWidth={2} />
+        <h2
+          className={
+            studio
+              ? `${S_TITLE} mb-[clamp(4px,0.6vh,10px)]`
+              : "mb-[clamp(8px,1vh,16px)] flex items-center gap-[clamp(8px,0.8vw,15px)] font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink"
+          }
+        >
+          {!studio && <Gauge size={26} strokeWidth={2} />}
           {t("Speed and sleep timer")}
         </h2>
         {!live && (
           <Row>
-            <span className={LABEL}>{t("Speed")}</span>
+            <span className={text.label}>{t("Speed")}</span>
             {PLAYBACK_SPEEDS.map((speed) => (
               <Chip
                 key={speed}
@@ -70,7 +84,7 @@ export function BpPlayerTime({ rate, onRate, sleep, live, onClose }: BpPlayerTim
           </Row>
         )}
         <Row>
-          <span className={LABEL}>{t("Sleep timer")}</span>
+          <span className={text.label}>{t("Sleep timer")}</span>
           <Chip
             label={t("Off")}
             on={running.kind === "off"}
@@ -91,7 +105,7 @@ export function BpPlayerTime({ rate, onRate, sleep, live, onClose }: BpPlayerTim
             />
           ))}
         </Row>
-        {left != null && <p className={MUTED}>{t("Pauses in {n} min", { n: left })}</p>}
+        {left != null && <p className={text.muted}>{t("Pauses in {n} min", { n: left })}</p>}
       </div>
     </div>
   );

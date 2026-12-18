@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { getUpvotedIds } from "@/lib/feed/preferences";
 import { useSettings } from "@/lib/settings";
+import { useBpStudio } from "../studio";
 import { BpOnboardAside } from "./bp-onboard-aside";
 import { useBpTasteTitles } from "./use-bp-taste-titles";
 
@@ -16,6 +17,7 @@ const FALLBACK = [
 
 export function BpDoneFlourish() {
   const { settings } = useSettings();
+  const studio = useBpStudio();
   const items = useBpTasteTitles(settings.tmdbKey);
 
   // Their own five, not a stock fan. The last thing this flow says should be
@@ -26,6 +28,30 @@ export function BpDoneFlourish() {
     if (mine.length > 0) return mine.map((m) => m.poster as string);
     return FALLBACK.map((p) => `${IMG}${p}`);
   }, [items]);
+
+  if (studio) {
+    return (
+      <BpOnboardAside>
+        <div className="mt-auto flex gap-[clamp(8px,0.8vw,16px)] pb-[clamp(14px,1.9vh,30px)]">
+          {art.map((src, i) => (
+            <span
+              key={`${src}-${i}`}
+              className="block w-[clamp(58px,6.4vw,118px)] shrink-0 overflow-hidden rounded-[8px] bg-[var(--bp-panel-2)]"
+              style={{ aspectRatio: "2 / 3" }}
+            >
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </span>
+          ))}
+        </div>
+      </BpOnboardAside>
+    );
+  }
 
   return (
     <BpOnboardAside>

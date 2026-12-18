@@ -1,6 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
+import { CastHarbors } from "@/components/player/cast-harbors";
 import { CastMenu } from "@/components/player/cast-menu";
-import type { TrackInfo } from "@/lib/player/bridge";
+import { CastSystemPickers } from "@/components/player/cast-system";
+import { castMenuNote, castNetworkScan, harborsNote, type CastEnv } from "@/lib/cast/system-cast";
+import { isAndroid, isMacDesktop, isWeb } from "@/lib/platform";
+import { linkAvailable } from "@/lib/tv-link/port";
+import type { PlayerBridge, TrackInfo } from "@/lib/player/bridge";
 import { getPlaybackPosition } from "@/lib/player/playback-clock";
 import { useT } from "@/lib/i18n";
 import type { PlayerSrc } from "@/lib/view";
@@ -18,6 +23,8 @@ export function CastLayer({
   audioTracks,
   subtitleTracks,
   onPickAnother,
+  bridgeRef,
+  onSentToHarbor,
 }: {
   cast: PlayerCastController;
   chromeVisible: boolean;
@@ -27,12 +34,20 @@ export function CastLayer({
   audioTracks: TrackInfo[];
   subtitleTracks: TrackInfo[];
   onPickAnother: () => void;
+  bridgeRef: RefObject<PlayerBridge | null>;
+  /** The film plays on another Harbor now. */
+  onSentToHarbor: () => void;
 }) {
   const t = useT();
   useEffect(() => {
     if (!chromeVisible && cast.audioRouting && cast.castMenuOpen) cast.closeCastMenu();
   }, [chromeVisible, cast.audioRouting, cast.castMenuOpen, cast.closeCastMenu]);
   const videoCast = cast.castDevice && !cast.audioRouting ? cast.castDevice : null;
+  const env: CastEnv = { web: isWeb(), android: isAndroid(), macos: isMacDesktop() };
+  const mediaElement = () => bridgeRef.current?.mediaElement?.() ?? null;
+  const notes = cast.castMenuOpen
+    ? [castMenuNote(env, mediaElement() !== null), harborsNote(env, linkAvailable())]
+    : [];
   return (
     <>
       <CastMenu
@@ -40,6 +55,9 @@ export function CastLayer({
         anchor={cast.castMenuAnchor}
         onClose={cast.closeCastMenu}
         onPick={cast.onPickDevice}
+        networkScan={castNetworkScan(env)}
+        notes={notes}
+        system={<CastSystemPickers video={mediaElement} onPicked={cast.closeCastMenu} />}
         hasActiveSub={hasActiveSub}
         burnSubsOnTv={cast.burnSubsOnTv}
         setBurnSubsOnTv={cast.setBurnSubsOnTv}
@@ -51,6 +69,15 @@ export function CastLayer({
           cast.closeCastMenu();
           void cast.stopCast().catch(() => {});
         }}
+        harbors={
+          <CastHarbors
+            src={src}
+            position={() => (videoCast && cast.castPositionSec) || getPlaybackPosition()}
+            pause={() => bridgeRef.current?.pause()}
+            resume={() => void bridgeRef.current?.play()}
+            onSent={onSentToHarbor}
+          />
+        }
       />
       {chromeVisible &&
         cast.castMenuOpen &&

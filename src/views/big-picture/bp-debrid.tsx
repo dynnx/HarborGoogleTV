@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Circle, CircleCheck } from "lucide-react";
 import { buildDebridClients, type DebridKeys } from "@/lib/debrid/registry";
 import type { Account, DebridResult } from "@/lib/debrid/types";
 import { useSettings } from "@/lib/settings";
@@ -8,6 +8,7 @@ import { pushBpBack } from "./bp-back";
 import { BODY, TITLE } from "./bp-connect-parts";
 import { useBpT } from "./bp-i18n";
 import { BpOnboardField } from "./onboarding/bp-onboard-field";
+import { BpsButton, BpsButtonRow, BpsPageHeader, BpsSettingsRow, useBpStudio } from "./studio";
 import { setBpFocus } from "./use-bp-focus";
 
 type Service = { key: keyof DebridKeys; name: string; page: string };
@@ -21,6 +22,9 @@ const BP_DEBRID_SERVICES: readonly Service[] = [
 ];
 
 const NO_KEYS: DebridKeys = { rdKey: "", tbKey: "", adKey: "", pmKey: "", dlKey: "" };
+
+const STUDIO_BODY =
+  "-mt-[8px] max-w-[70ch] text-[clamp(14.5px,2.05vh,22px)] leading-[1.5] text-ink-muted";
 
 type Status =
   | { kind: "checking" }
@@ -53,6 +57,7 @@ async function checkKey(service: Service, key: string, signal: AbortSignal): Pro
  */
 export function BpDebrid({ onBack }: { onBack: () => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings, update } = useSettings();
   const [open, setOpen] = useState<Service | null>(null);
   const [status, setStatus] = useState<Partial<Record<keyof DebridKeys, Status>>>({});
@@ -109,6 +114,15 @@ export function BpDebrid({ onBack }: { onBack: () => void }) {
     return who ? `${who} · ${plan}` : plan;
   };
 
+  const intro = t(
+    "A debrid service downloads torrents on its own servers and hands Harbor a normal video link. Pick yours and add its key.",
+  );
+
+  const openService = (service: Service) => {
+    lastRef.current = service.key;
+    setOpen(service);
+  };
+
   return (
     <div ref={bodyRef} className="flex min-h-full flex-col gap-[clamp(14px,2.2vh,28px)]">
       {open ? (
@@ -122,15 +136,47 @@ export function BpDebrid({ onBack }: { onBack: () => void }) {
             setOpen(null);
           }}
         />
+      ) : studio ? (
+        <>
+          <BpsPageHeader title={t("Debrid services")} />
+          <p className={STUDIO_BODY}>{intro}</p>
+          {/* The rows stay next to each other: up and down steps through this parent. */}
+          <div className="flex flex-col">
+            <div data-bp-rail-row="0" className="mb-[clamp(14px,2.2vh,28px)] flex">
+              <BpsButton icon={<ChevronLeft size={20} className="dir-icon" />} onSelect={onBack}>
+                {t("Settings")}
+              </BpsButton>
+            </div>
+            {BP_DEBRID_SERVICES.map((service, i) => (
+              <div
+                key={service.key}
+                data-bp-rail-row={String(i + 1)}
+                className={`bg-[var(--bp-panel)] px-[6px] pb-[2px] ${i === 0 ? "rounded-t-[12px] pt-[6px]" : ""} ${
+                  i === BP_DEBRID_SERVICES.length - 1 ? "rounded-b-[12px] pb-[6px]" : ""
+                }`}
+              >
+                <BpsSettingsRow
+                  title={service.name}
+                  description={describe(service)}
+                  icon={
+                    settings[service.key].trim() ? (
+                      <CircleCheck size={22} strokeWidth={2.1} />
+                    ) : (
+                      <Circle size={22} strokeWidth={2} className="text-ink-muted" />
+                    )
+                  }
+                  restoreKey={`debrid:${service.key}`}
+                  onSelect={() => openService(service)}
+                />
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <>
           <div className="flex flex-col gap-[clamp(4px,0.7vh,9px)]">
             <h2 className={TITLE}>{t("Debrid services")}</h2>
-            <p className={`${BODY} max-w-[70ch] text-ink-subtle`}>
-              {t(
-                "A debrid service downloads torrents on its own servers and hands Harbor a normal video link. Pick yours and add its key.",
-              )}
-            </p>
+            <p className={`${BODY} max-w-[70ch] text-ink-subtle`}>{intro}</p>
           </div>
           <div className="flex flex-col gap-[clamp(8px,1.1vh,15px)]">
             <div data-bp-rail-row="0">
@@ -159,8 +205,7 @@ export function BpDebrid({ onBack }: { onBack: () => void }) {
                     data-bp-restore-key={`debrid:${service.key}`}
                     onClick={() => {
                       SFX.open();
-                      lastRef.current = service.key;
-                      setOpen(service);
+                      openService(service);
                     }}
                     className="group flex w-full items-center gap-[clamp(13px,1.2vw,22px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)] px-[clamp(16px,1.5vw,28px)] py-[clamp(12px,1.6vh,20px)] text-start data-[bp-focus=true]:bg-[var(--bp-focus-face)]"
                   >
@@ -199,6 +244,7 @@ function BpDebridKey({
   onSave: (key: string, status: Status) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const [draft, setDraft] = useState("");
   const [reveal, setReveal] = useState(false);
   const [check, setCheck] = useState<Status | null>(null);
@@ -210,7 +256,6 @@ function BpDebridKey({
 
   const save = async () => {
     if (!key || busy) return;
-    SFX.click();
     const stop = new AbortController();
     stopRef.current = stop;
     setCheck({ kind: "checking" });
@@ -228,51 +273,85 @@ function BpDebridKey({
         ? t("Could not reach {name}.", { name: service.name })
         : t("Press OK on the field to type, or use the Harbor remote on your phone.");
 
+  const howTo = t("On your phone or computer, sign in and copy the key from {page}", {
+    page: service.page,
+  });
+  const submit = () => {
+    if (!key || busy) return;
+    SFX.click();
+    void save();
+  };
+  const field = (
+    <BpOnboardField
+      label={t("API key")}
+      value={draft}
+      placeholder={saved ? t("Replace the saved key") : ""}
+      secret
+      revealed={reveal}
+      onReveal={() => setReveal((r) => !r)}
+      active={draft.length > 0}
+      onChange={(v) => {
+        stopRef.current?.abort();
+        setCheck(null);
+        setDraft(v);
+      }}
+      onSubmit={submit}
+    />
+  );
+  const remove = () => onSave("", { kind: "checking" });
+
+  if (studio) {
+    const failed = check?.kind === "rejected" || check?.kind === "unreachable";
+    return (
+      <>
+        <BpsPageHeader title={service.name} />
+        <p className={STUDIO_BODY}>{howTo}</p>
+        <div className="flex flex-col gap-[clamp(16px,2.6vh,32px)]">
+          <div data-bp-rail-row="0" className="max-w-[min(100%,860px)]">
+            {field}
+          </div>
+          <div data-bp-rail-row="1">
+            <BpsButtonRow>
+              <BpsButton tone="primary" disabled={!key || busy} onSelect={() => void save()}>
+                {t("Save key")}
+              </BpsButton>
+              <BpsButton onSelect={onBack}>{t("Cancel")}</BpsButton>
+              {saved && (
+                <BpsButton tone="danger" onSelect={remove}>
+                  {t("Remove key")}
+                </BpsButton>
+              )}
+            </BpsButtonRow>
+          </div>
+          <p
+            role="status"
+            className={`text-[clamp(14.5px,2.05vh,22px)] leading-[1.5] ${failed ? "text-danger" : "text-ink-muted"}`}
+          >
+            {note}
+          </p>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <div className="flex flex-col gap-[clamp(4px,0.7vh,9px)]">
         <h2 className={TITLE}>{service.name}</h2>
-        <p className={`${BODY} max-w-[70ch] text-ink-subtle`}>
-          {t("On your phone or computer, sign in and copy the key from {page}", {
-            page: service.page,
-          })}
-        </p>
+        <p className={`${BODY} max-w-[70ch] text-ink-subtle`}>{howTo}</p>
       </div>
       <div className="flex flex-col gap-[clamp(14px,2vh,24px)]">
         <div data-bp-rail-row="0" className="max-w-[min(100%,860px)]">
-          <BpOnboardField
-            label={t("API key")}
-            value={draft}
-            placeholder={saved ? t("Replace the saved key") : ""}
-            secret
-            revealed={reveal}
-            onReveal={() => setReveal((r) => !r)}
-            active={draft.length > 0}
-            onChange={(v) => {
-              stopRef.current?.abort();
-              setCheck(null);
-              setDraft(v);
-            }}
-            onSubmit={() => void save()}
-          />
+          {field}
         </div>
         <div
           data-bp-row
           data-bp-rail-row="1"
           className="flex items-center gap-[clamp(10px,1vw,18px)]"
         >
-          <BpDebridAction
-            label={t("Save key")}
-            disabled={!key || busy}
-            onPress={() => void save()}
-          />
+          <BpDebridAction label={t("Save key")} disabled={!key || busy} onPress={submit} />
           <BpDebridAction label={t("Cancel")} onPress={onBack} />
-          {saved && (
-            <BpDebridAction
-              label={t("Remove key")}
-              onPress={() => onSave("", { kind: "checking" })}
-            />
-          )}
+          {saved && <BpDebridAction label={t("Remove key")} onPress={remove} />}
         </div>
         <span role="status" className={`${BODY} text-ink-subtle`}>
           {note}

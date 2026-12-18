@@ -1,5 +1,5 @@
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
-use reqwest::header::{HeaderMap, HeaderValue, AUTHORIZATION};
+use reqwest::header::{HeaderMap, HeaderValue, AUTHORIZATION, ORIGIN, REFERER};
 use reqwest::{Client, Method, RequestBuilder, Response, Url};
 
 const MAX_REDIRECTS: usize = 10;
@@ -27,6 +27,38 @@ fn strip_cross_origin_headers(headers: &mut HeaderMap) {
         .collect();
     for name in remove {
         headers.remove(name);
+    }
+}
+
+/// The site a `Referer` or `Origin` names, without its path, query or sign-in. A header
+/// in any other shape names nothing.
+fn site_only(value: &HeaderValue) -> Option<(HeaderValue, bool)> {
+    let url = Url::parse(value.to_str().ok()?).ok()?;
+    if !matches!(url.scheme(), "http" | "https") {
+        return None;
+    }
+    let site = url.origin().ascii_serialization();
+    Some((HeaderValue::from_str(&site).ok()?, url.scheme() == "https"))
+}
+
+/// Leaves an origin. For playback the next host is still told which site the video belongs to,
+/// the way a browser tells it (`strict-origin-when-cross-origin`): many video hosts answer
+/// nobody else. Only the site is named, and an HTTPS site is never named over plain HTTP.
+fn leave_origin(headers: &mut HeaderMap, next: &Url, playback: bool) {
+    let site = |name| headers.get(name).and_then(site_only);
+    let (referer, origin) = (site(REFERER), site(ORIGIN));
+    strip_cross_origin_headers(headers);
+    if !playback {
+        return;
+    }
+    let allowed = |secure: bool| !secure || next.scheme() == "https";
+    if let Some((value, _)) = referer.filter(|(_, secure)| allowed(*secure)) {
+        if let Ok(value) = HeaderValue::from_str(&format!("{}/", value.to_str().unwrap_or(""))) {
+            headers.insert(REFERER, value);
+        }
+    }
+    if let Some((value, _)) = origin.filter(|(_, secure)| allowed(*secure)) {
+        headers.insert(ORIGIN, value);
     }
 }
 
@@ -137,7 +169,7 @@ pub(crate) async fn send_get_public(
 /// puts in its URL. The stricter [send_get] refuses both, which turns a link
 /// that Stremio, Nuvio and mpv open into an immediate `502` from the local
 /// proxy. Credential isolation at origin changes is unchanged: the add-on's
-/// headers still stop there.
+/// headers still stop there, apart from the bare name of the site (see [leave_origin]).
 pub(crate) async fn send_get_playback(
     client: &Client,
     builder: RequestBuilder,
@@ -161,7 +193,8 @@ async fn send_get_checked(
     validate_hop(&origin, request.url(), playback)?;
     validate_public(request.url(), public_only).await?;
     if !same_origin(&origin, request.url()) {
-        strip_cross_origin_headers(request.headers_mut());
+        let to = request.url().clone();
+        leave_origin(request.headers_mut(), &to, playback);
     }
     for redirects in 0..=MAX_REDIRECTS {
         let next_request = request.try_clone().ok_or("request cannot be replayed")?;
@@ -187,7 +220,7 @@ async fn send_get_checked(
         validate_public(&next, public_only).await?;
         request = next_request;
         if !same_origin(response.url(), &next) {
-            strip_cross_origin_headers(request.headers_mut());
+            leave_origin(request.headers_mut(), &next, playback);
         }
         // After the strip: these arrive with the redirect target itself, so they
         // are that host's credentials, not the previous origin's.
@@ -400,13 +433,34 @@ mod tests {
         .json()
         .await
         .unwrap();
-        for key in ["x-test-token", "authorization", "cookie", "referer"] {
+        for key in ["x-test-token", "authorization", "cookie", "referer", "origin"] {
             assert!(
                 !headers.contains_key(key),
                 "forwarded {key} across an origin"
             );
         }
         assert_eq!(headers["range"], "bytes=0-100");
+    }
+
+    #[test]
+    fn playback_names_only_the_site_to_the_next_host() {
+        let sent = |referer: &str, next: &str, playback: bool| {
+            let mut headers = HeaderMap::new();
+            headers.insert(REFERER, HeaderValue::from_str(referer).unwrap());
+            headers.insert(ORIGIN, HeaderValue::from_static("https://example.com"));
+            headers.insert("cookie", HeaderValue::from_static("a=b"));
+            leave_origin(&mut headers, &Url::parse(next).unwrap(), playback);
+            assert!(!headers.contains_key("cookie"));
+            let text = |name| headers.get(name).map(|v| v.to_str().unwrap().to_string());
+            (text(REFERER), text(ORIGIN))
+        };
+        let site = Some("https://example.com/".to_string());
+        let origin = Some("https://example.com".to_string());
+        let full = "https://me:secret@example.com/watch?token=1";
+        assert_eq!(sent(full, "https://cdn.test/v", true), (site, origin));
+        assert_eq!(sent(full, "http://cdn.test/v", true), (None, None));
+        assert_eq!(sent(full, "https://cdn.test/v", false), (None, None));
+        assert_eq!(sent("token", "https://cdn.test/v", true).0, None);
     }
 
     #[tokio::test]

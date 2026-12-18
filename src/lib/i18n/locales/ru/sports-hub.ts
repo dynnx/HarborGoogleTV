@@ -20,18 +20,8 @@ export default {
   "Basketball court": "Баскетбольная площадка",
   "American football field": "Поле для американского футбола",
   "Loading schedules…": "Загрузка расписаний…",
-  "Show market odds": "Показывать рыночные коэффициенты",
-  "Optional Polymarket prices on event details. Off by default.":
-    "Необязательные цены Polymarket в подробностях события. По умолчанию выключено.",
-  "Market odds": "Рыночные коэффициенты",
-  "Hide odds": "Скрыть коэффициенты",
-  "Loading market odds…": "Загрузка рыночных коэффициентов…",
   "No matching market is available.": "Подходящий рынок недоступен.",
   "Market data is unavailable right now.": "Рыночные данные сейчас недоступны.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "Вероятности, рассчитанные по рыночным ценам. Цены могут меняться; это не прогноз.",
-  "View market": "Открыть рынок",
-  "Fetched {time}": "Получено {time}",
   "Minimize player": "Свернуть плеер",
   "Restore video": "Вернуть видео",
   "Audio only": "Только звук",

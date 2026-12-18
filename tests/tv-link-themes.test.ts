@@ -18,7 +18,11 @@ import {
 const NOW = 1_800_000_000_000;
 const hex = (text: string) =>
   parseColor(text)
-    ?.map((part) => Math.round(part * 255).toString(16).padStart(2, "0"))
+    ?.map((part) =>
+      Math.round(part * 255)
+        .toString(16)
+        .padStart(2, "0"),
+    )
     .join("");
 
 test("CSS colors are worked out the way a browser paints them", () => {
@@ -147,7 +151,10 @@ test("a theme from a phone is listed here, readable, and can get its picture lat
   assert.notEqual(mac.book.items["theme.art|user:mint-2"]?.v, null);
 
   mac.ask({ "theme|user:flix-1": { at: NOW + 1, v: null } }, {}, NOW + 2);
-  assert.deepEqual(mac.themes().map(({ id }) => id), ["user:mint-2"]);
+  assert.deepEqual(
+    mac.themes().map(({ id }) => id),
+    ["user:mint-2"],
+  );
 });
 
 test("a newer look from the phone keeps what only this app knows about a theme", () => {
@@ -156,11 +163,10 @@ test("a newer look from the phone keeps what only this app knows about a theme",
   const next = fromPhone({ id: "user:flix-1", name: "Flix 2", background: { dim: 0.1 } });
   mac.ask({ "theme|user:flix-1": { at: NOW + 5, v: next as never } }, {}, NOW + 6);
   const [theme] = mac.themes();
-  assert.deepEqual([theme.name, theme.css, theme.background], [
-    "Flix 2",
-    ".secret-css{}",
-    { image: "https://pictures.example/a.png", dim: 0.1 },
-  ]);
+  assert.deepEqual(
+    [theme.name, theme.css, theme.background],
+    ["Flix 2", ".secret-css{}", { image: "https://pictures.example/a.png", dim: 0.1 }],
+  );
 });
 
 test("odd themes and pictures are turned away", () => {
@@ -199,6 +205,52 @@ test("the theme in use is followed only where that is turned on", () => {
   assert.equal(on.active(), "user:flix-1");
   on.ask(item("user:not-here", NOW + 3), {}, NOW + 9);
   assert.equal(on.active(), "user:flix-1", "an unknown theme changes nothing");
+});
+
+test("Studio grey travels as Studio with its look beside it", () => {
+  type Use = { id: string; look?: string };
+  const sent = (from: ReturnType<typeof screen>) => from.ask({}).items["theme.use"];
+  const item = (v: Use, at: number) => ({ "theme.use": { at, v } });
+  const grey = { id: "studio", look: "studio-grey" };
+
+  const tv = screen([mine], { follows: () => true });
+  tv.ask({});
+  tv.stores.use("studio-grey");
+  assert.deepEqual(sent(tv).v, grey);
+  tv.stores.use("studio");
+  assert.deepEqual(sent(tv).v, { id: "studio" }, "every other theme is sent as before");
+  tv.stores.use("studio-grey");
+
+  const other = screen([mine], { follows: () => true });
+  other.ask(item(grey, NOW + 1), {}, NOW + 9);
+  assert.equal(other.active(), "studio-grey");
+  other.ask(item({ id: "studio" }, NOW + 2), {}, NOW + 9);
+  assert.equal(other.active(), "studio");
+  other.ask(item({ id: "studio-grey" }, NOW + 3), {}, NOW + 9);
+  assert.equal(other.active(), "studio-grey", "the plain name is understood too");
+
+  // The line of an app from before Studio grey: it only looks at the id.
+  const old = screen([mine], { follows: () => true, known: (id) => id === "studio" });
+  old.ask(item(grey, NOW + 1), {}, NOW + 9);
+  assert.equal(old.active(), "studio");
+  assert.deepEqual(sent(old), { at: NOW + 1, v: grey }, "passed on whole");
+});
+
+test("what came in by sync is never sent back as a change", () => {
+  for (const v of [
+    { id: "studio", look: "studio-grey" },
+    { id: "studio", look: "studio-later" },
+    { id: "studio-grey" },
+    { id: "studio-later" },
+  ]) {
+    const tv = screen([mine], { follows: () => true });
+    tv.ask({});
+    const before = tv.active();
+    tv.ask({ "theme.use": { at: NOW + 1, v } }, {}, NOW + 9);
+    if (v.id === "studio-later") assert.equal(tv.active(), before, "unknown changes nothing");
+    assert.equal(look(tv.book, tv.lines, NOW + 20), false, JSON.stringify(v));
+    assert.deepEqual(tv.book.items["theme.use"], { at: NOW + 1, v });
+  }
 });
 
 test("a list of themes that is still loading doesn't look empty", () => {

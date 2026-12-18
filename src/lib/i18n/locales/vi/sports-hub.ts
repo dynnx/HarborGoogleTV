@@ -20,18 +20,8 @@ export default {
   "Basketball court": "Sân bóng rổ",
   "American football field": "Sân bóng bầu dục Mỹ",
   "Loading schedules…": "Đang tải lịch…",
-  "Show market odds": "Hiện tỷ lệ thị trường",
-  "Optional Polymarket prices on event details. Off by default.":
-    "Giá Polymarket tùy chọn trong chi tiết sự kiện. Mặc định tắt.",
-  "Market odds": "Tỷ lệ thị trường",
-  "Hide odds": "Ẩn tỷ lệ",
-  "Loading market odds…": "Đang tải tỷ lệ thị trường…",
   "No matching market is available.": "Không có thị trường phù hợp.",
   "Market data is unavailable right now.": "Hiện không có dữ liệu thị trường.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "Xác suất ngụ ý từ thị trường. Giá có thể thay đổi; đây không phải dự đoán.",
-  "View market": "Xem thị trường",
-  "Fetched {time}": "Đã lấy lúc {time}",
   "Minimize player": "Thu nhỏ trình phát",
   "Restore video": "Hiện lại video",
   "Audio only": "Chỉ âm thanh",

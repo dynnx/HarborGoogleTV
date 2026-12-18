@@ -9,7 +9,7 @@ export const BP_WHO_FLUSH: CSSProperties = { paddingInline: 0, marginInline: 0 }
 export const BP_WHO_LIFT = { "--bp-focus-lift": "1.022" } as CSSProperties;
 
 export const BP_WHO_EYEBROW =
-  "text-[calc(clamp(11.5px,1.5vh,17px)*var(--bp-up,1))] font-bold uppercase tracking-[0.17em] text-ink-subtle";
+  "bp-sp-label bp-sp-small text-[calc(clamp(11.5px,1.5vh,17px)*var(--bp-up,1))] font-bold uppercase tracking-[0.17em] text-ink-subtle";
 
 export const BP_WHO_NAME =
   "font-display text-[calc(clamp(30px,4.4vh,60px)*var(--bp-up,1))] font-semibold leading-[1.04] tracking-[-0.028em] text-ink";
@@ -21,10 +21,10 @@ export const BP_WHO_FIGURE =
   "font-display text-[calc(clamp(26px,3.5vh,48px)*var(--bp-up,1))] font-semibold leading-[0.98] tracking-[-0.03em] tabular-nums text-ink";
 
 export const BP_WHO_TAG =
-  "text-[calc(clamp(10.5px,1.4vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle";
+  "bp-sp-label bp-sp-small text-[calc(clamp(10.5px,1.4vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle";
 
 export const BP_WHO_LABEL =
-  "text-[calc(clamp(11px,1.5vh,16px)*var(--bp-up,1))] font-bold uppercase tracking-[0.15em] text-ink-subtle";
+  "bp-sp-label bp-sp-small text-[calc(clamp(11px,1.5vh,16px)*var(--bp-up,1))] font-bold uppercase tracking-[0.15em] text-ink-subtle";
 
 export const BP_WHO_VALUE =
   "text-[calc(clamp(14px,1.95vh,23px)*var(--bp-up,1))] font-semibold leading-snug text-ink";
@@ -39,9 +39,9 @@ export const BP_WHO_CELL_NAME =
   "text-[calc(clamp(12.5px,1.7vh,19px)*var(--bp-up,1))] font-semibold leading-tight text-ink";
 
 export const BP_WHO_CELL_SUB =
-  "text-[calc(clamp(10.5px,1.42vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.12em] tabular-nums text-ink-subtle";
+  "bp-sp-label bp-sp-small text-[calc(clamp(10.5px,1.42vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.12em] tabular-nums text-ink-subtle";
 
-export const BP_WHO_CHIP = `flex h-[clamp(48px,5.6vh,68px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-[var(--bp-r-xs)] border border-[var(--bp-edge-2)] px-[clamp(18px,1.5vw,30px)] text-[calc(clamp(13.5px,1.85vh,22px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
+export const BP_WHO_CHIP = `bp-sp-pill flex h-[clamp(48px,5.6vh,68px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-[var(--bp-r-xs)] border border-[var(--bp-edge-2)] px-[clamp(18px,1.5vw,30px)] text-[calc(clamp(13.5px,1.85vh,22px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
 
 export const BP_WHO_HEADING =
   "mb-[clamp(4px,0.6vh,9px)] text-[length:var(--bp-detail-heading)] font-bold tracking-[-0.01em] text-ink";

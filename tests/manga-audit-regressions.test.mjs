@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
+import * as digest from "../src/lib/digest.ts";
 
 function load(file, deps) {
   const source = readFileSync(new URL("../" + file, import.meta.url), "utf8");
@@ -129,7 +130,7 @@ test("chapter-scoped remote dispatch rejects stale and unscoped commands", async
 });
 
 test("offline validation rejects corrupt bytes and a valid but modified page", async () => {
-  const d = load("src/lib/manga/download-integrity.ts", {});
+  const d = load("src/lib/manga/download-integrity.ts", { "@/lib/digest": digest });
   const original = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3, 4]);
   const altered = new Uint8Array(original);
   altered[11] = 5;
@@ -158,6 +159,7 @@ test("offline validation rejects corrupt bytes and a valid but modified page", a
       "@/lib/manga/api": {},
       "@/lib/manga/sources/suwayomi/auth-registry": {},
       "./manga/plugins/adapter": {},
+      "./manga/plugins/page-work": { finishPage: async (_url, bytes) => bytes },
       "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/upscale/download-policy": {
         getDownloadUpscalePolicy: () => ({ enabled: false, quality: "fast", autoDownload: true }),
@@ -182,7 +184,7 @@ test("offline validation rejects corrupt bytes and a valid but modified page", a
 });
 
 test("repair keeps healthy matching pages and refetches both corrupt and revised pages", async () => {
-  const d = load("src/lib/manga/download-integrity.ts", {});
+  const d = load("src/lib/manga/download-integrity.ts", { "@/lib/digest": digest });
   const bytes = Uint8Array.from(
     Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jS1sAAAAASUVORK5CYII=",
@@ -231,8 +233,9 @@ test("repair keeps healthy matching pages and refetches both corrupt and revised
           return revised;
         },
       },
-      "@/lib/manga/sources/suwayomi/auth-registry": {},
+      "@/lib/manga/sources/suwayomi/auth-registry": { isSuwayomiServerUrl: () => false },
       "./manga/plugins/adapter": { pageHeadersFor: () => ({}) },
+      "./manga/plugins/page-work": { finishPage: async (_url, bytes) => bytes },
       "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/upscale/download-policy": {
         getDownloadUpscalePolicy: () => ({ enabled: false, quality: "fast", autoDownload: true }),
@@ -330,7 +333,7 @@ test("remote PC page downloads are chapter scoped, range checked and acknowledge
 });
 
 test("completed chapter queues optional offline pre-upscale without delaying or altering originals", async () => {
-  const d = load("src/lib/manga/download-integrity.ts", {});
+  const d = load("src/lib/manga/download-integrity.ts", { "@/lib/digest": digest });
   const png = Uint8Array.from(
     Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jS1sAAAAASUVORK5CYII=",
@@ -350,8 +353,9 @@ test("completed chapter queues optional offline pre-upscale without delaying or 
     const m = load("src/lib/manga-downloads.ts", {
       react: {},
       "@/lib/manga/api": { chapterPages: async () => ["https://fixture.invalid/page.png"] },
-      "@/lib/manga/sources/suwayomi/auth-registry": {},
+      "@/lib/manga/sources/suwayomi/auth-registry": { isSuwayomiServerUrl: () => false },
       "./manga/plugins/adapter": { pageHeadersFor: () => ({}) },
+      "./manga/plugins/page-work": { finishPage: async (_url, bytes) => bytes },
       "./manga/sources/mangadex": { reportMangaDexPage() {} },
       "./manga/download-integrity": d,
       "./manga/upscale/download-policy": { getDownloadUpscalePolicy: () => policy },

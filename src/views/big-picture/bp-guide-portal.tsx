@@ -8,6 +8,7 @@ import { useChannelHydration } from "@/views/live/hooks/use-channel-hydration";
 import { BpGuidePortalArt } from "./bp-guide-portal-art";
 import { useBpT } from "./bp-i18n";
 import { subscribeBpTick } from "./bp-live-tick";
+import { BpsBadge, useBpStudio } from "./studio";
 
 // The stream libraries behind it are 780 KB of script. Home draws this file, so a
 // plain import put them in front of the television's first screen.
@@ -40,6 +41,7 @@ function BpPortalProgress({
   endMs: number;
   nowMs: number;
 }) {
+  const studio = useBpStudio();
   const ref = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
@@ -63,7 +65,7 @@ function BpPortalProgress({
         className="block h-full rounded-full"
         style={{
           width: `${(ratioAt(startMs, endMs, nowMs) * 100).toFixed(2)}%`,
-          background: "var(--bp-live)",
+          background: studio ? "var(--color-ink)" : "var(--bp-live)",
         }}
       />
     </span>
@@ -86,6 +88,7 @@ export function BpGuidePortal({
   dimmed: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const reduced = useReducedMotion();
   const pageVisible = usePageVisible();
   const { stackKinds } = useView();
@@ -136,10 +139,11 @@ export function BpGuidePortal({
       style={{
         insetInlineEnd: "calc(var(--bp-safe-x, 0px) + clamp(18px, 1.7vw, 40px))",
         bottom: "calc(var(--bp-hint-h) + clamp(8px, 1vh, 16px))",
-        width: "clamp(300px, 23vw, 520px)",
+        // Studio has a title above the guide, so the card is smaller to clear the focused row.
+        width: studio ? "clamp(264px, 20.5vw, 470px)" : "clamp(300px, 23vw, 520px)",
         aspectRatio: "16 / 9",
         zIndex: 4,
-        borderRadius: "var(--bp-r-xs)",
+        borderRadius: studio ? "var(--bp-r-lg)" : "var(--bp-r-xs)",
         boxShadow: "inset 0 0 0 1px var(--bp-edge-2), 0 24px 60px -20px rgba(0, 0, 0, 0.85)",
       }}
     >
@@ -180,16 +184,20 @@ export function BpGuidePortal({
         className="absolute inset-x-0 bottom-0 flex flex-col gap-[2px]"
         style={{ padding: "clamp(10px, 0.9vw, 18px)" }}
       >
-        <span className="flex items-center gap-[6px]">
-          <span
-            aria-hidden
-            className="h-[6px] w-[6px] shrink-0 rounded-full"
-            style={{ background: "var(--bp-live)" }}
-          />
-          <span className="text-[clamp(9px,1.15vh,12.5px)] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-            {t("Live")}
+        {studio ? (
+          <BpsBadge className="mb-[4px] self-start">{t("Live")}</BpsBadge>
+        ) : (
+          <span className="flex items-center gap-[6px]">
+            <span
+              aria-hidden
+              className="h-[6px] w-[6px] shrink-0 rounded-full"
+              style={{ background: "var(--bp-live)" }}
+            />
+            <span className="text-[clamp(9px,1.15vh,12.5px)] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+              {t("Live")}
+            </span>
           </span>
-        </span>
+        )}
 
         <span
           dir="auto"
@@ -200,7 +208,11 @@ export function BpGuidePortal({
 
         <span
           dir="auto"
-          className="line-clamp-1 text-[clamp(10px,1.35vh,14.5px)] font-medium tabular-nums text-ink-subtle"
+          className={`line-clamp-1 font-medium tabular-nums ${
+            studio
+              ? "text-[clamp(12.5px,1.6vh,17px)] text-ink-muted"
+              : "text-[clamp(10px,1.35vh,14.5px)] text-ink-subtle"
+          }`}
         >
           {meta}
         </span>
@@ -210,7 +222,11 @@ export function BpGuidePortal({
         {program?.description && (
           <span
             dir="auto"
-            className="line-clamp-2 text-[clamp(11px,1.4vh,15px)] leading-[1.45] text-ink-subtle"
+            className={`leading-[1.45] ${
+              studio
+                ? "line-clamp-1 text-[clamp(12.5px,1.6vh,17px)] text-ink-muted"
+                : "line-clamp-2 text-[clamp(11px,1.4vh,15px)] text-ink-subtle"
+            }`}
           >
             {program.description}
           </span>

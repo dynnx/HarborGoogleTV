@@ -1,8 +1,8 @@
 import { AvatarImage } from "@/components/avatar-image";
+import { useCloudState } from "@/lib/cloud/use-github-account";
 import { useT } from "@/lib/i18n";
 import { type Profile } from "@/lib/profiles";
 import type { User } from "@/lib/stremio";
-import type { Author } from "@/lib/theme-auth";
 
 export function ProfileAvatar({
   profile,
@@ -43,7 +43,8 @@ export function ProfileAvatar({
   );
 }
 
-export function SubtitleText({ author }: { author: Author | null }) {
+export function SubtitleText() {
   const t = useT();
-  return <>{t(author ? "Signed in to Harbor" : "Signed out of Harbor")}</>;
+  const { user } = useCloudState();
+  return <>{user ? t("Synced as {name}", { name: user.login }) : t("Not synced")}</>;
 }

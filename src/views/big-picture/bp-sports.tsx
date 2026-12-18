@@ -24,7 +24,7 @@ import { BpSportsRow } from "./sports/bp-sports-row";
 import { BpSportsWatchLoader } from "./sports/bp-sports-watch";
 import { useBpSports } from "./sports/use-bp-sports";
 import { useBpRail } from "./use-bp-rail";
-import { recoverBpFocus } from "./use-bp-focus";
+import { recoverBpFocus, setBpFocus } from "./use-bp-focus";
 import { bpRailSignature, useBpLayoutReflow } from "./use-bp-row-layout";
 import { HUB_LEAGUES } from "@/lib/sports/hub-data";
 
@@ -65,6 +65,24 @@ function BpSportsPage() {
   }, [mode, group]);
 
   const publishWatch = useCallback((next: BpSportsWatchFn) => setWatch(() => next), []);
+
+  const { browse } = sports;
+  /** The tile that was pressed goes away, so its sport in the strip takes the ring. */
+  const pickSport = useCallback(
+    (key: string) => {
+      browse(key);
+      let tries = 0;
+      const land = () => {
+        const chip = document.querySelector<HTMLElement>(
+          `[data-bp-restore-key="${CSS.escape(`sports-group:${key}`)}"]`,
+        );
+        if (chip && setBpFocus(chip, { silent: true })) return;
+        if ((tries += 1) < 20) window.requestAnimationFrame(land);
+      };
+      window.requestAnimationFrame(land);
+    },
+    [browse],
+  );
 
   const closeTuning = useCallback(() => {
     setTuning(false);
@@ -204,7 +222,7 @@ function BpSportsPage() {
             </div>
 
             {mode === "explore" ? (
-              <BpSportsExplore onSport={sports.browse} onFocusGroup={setBrowsed} />
+              <BpSportsExplore onSport={pickSport} onFocusGroup={setBrowsed} />
             ) : (
               <BpRail
                 railRef={railRef}

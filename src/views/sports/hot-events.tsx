@@ -1,9 +1,9 @@
 import { useEventVenuePhoto } from "./use-event-venue-photo";
 import { SportsSelect } from "./sports-select";
 import { SportsHeroScenery } from "./sports-hero-scenery";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { ArrowRight, CalendarDays, ChevronDown, LoaderCircle } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, LoaderCircle, Star } from "lucide-react";
 import { Play } from "@/components/icons/play-filled";
 
 import { useT, useUiLanguage } from "@/lib/i18n";
@@ -12,20 +12,18 @@ import { useInViewport, usePageVisible } from "@/lib/visibility";
 
 import { getGroupLabel, getLeagueLabel, type SportsGame } from "@/lib/sports/espn";
 
-import { involvesTeam, type FavouriteTeam } from "@/lib/sports/favourites";
+import type { FavouriteTeam } from "@/lib/sports/favourites";
 
 import {
-  HOT_EVENT_LEAGUES,
   hotEventCalendarParts,
-  hotEvents,
   type HotEvent,
 } from "@/lib/sports/hot-events";
 
-import { dayStamp, HUB_GROUPS, HUB_LEAGUES, hubLeague } from "@/lib/sports/hub-data";
+import { dayStamp, HUB_GROUPS, hubLeague } from "@/lib/sports/hub-data";
 
-import { gameKey, mergeSlices } from "@/lib/sports/hub-cache";
+import { gameKey } from "@/lib/sports/hub-cache";
 
-import { useSportsHub } from "./use-hub";
+import { useYourEvents } from "./use-your-events";
 
 import { useSportsArtwork } from "./use-artwork";
 
@@ -306,7 +304,7 @@ function WeekLogos({ game }: { game: SportsGame }) {
 }
 
 export function HotEventsContent({
-  games,
+  ranked,
 
   loading,
 
@@ -314,13 +312,15 @@ export function HotEventsContent({
 
   now,
 
-  favourites,
+  hasTeams,
 
   onOpen,
 
   onExplore,
+
+  onPersonalize,
 }: {
-  games: SportsGame[];
+  ranked: HotEvent[];
 
   loading: boolean;
 
@@ -328,11 +328,13 @@ export function HotEventsContent({
 
   now: number;
 
-  favourites: FavouriteTeam[];
+  hasTeams: boolean;
 
   onOpen: (game: SportsGame) => void;
 
   onExplore: () => void;
+
+  onPersonalize: () => void;
 }) {
   const t = useT();
 
@@ -341,12 +343,6 @@ export function HotEventsContent({
   const [windowFilter, setWindowFilter] = useState("all");
 
   const [sport, setSport] = useState("all");
-
-  const ranked = useMemo(
-    () => hotEvents(games, now, (game) => favourites.some((team) => involvesTeam(game, team))),
-
-    [games, now, favourites],
-  );
 
   const items = ranked.filter(
     (item) =>
@@ -367,10 +363,19 @@ export function HotEventsContent({
     .sort((a, b) => a.game.startMs - b.game.startMs);
 
   return (
-    <section className="hot-events" aria-label={t("Hot Events")}>
+    <section className="hot-events" aria-label={t("Your events")}>
       <div className="hot-heading">
         <div>
-          <h2>{t("Hot events")}</h2>
+          <h2>{t("Your events")}</h2>
+          {!hasTeams && (
+            <p className="hot-invite">
+              {t("Follow your teams and their games come first.")}{" "}
+              <button className="sh-text-button" onClick={onPersonalize}>
+                <Star size={15} />
+                {t("Pick your teams")}
+              </button>
+            </p>
+          )}
         </div>
 
         <span className="hot-edition">
@@ -387,7 +392,7 @@ export function HotEventsContent({
       <div className="hot-filters">
         <div role="group" aria-label={t("Event window")}>
           {[
-            ["all", "All highlights"],
+            ["all", "Everything"],
 
             ["week", "Next 7 days"],
 
@@ -428,7 +433,7 @@ export function HotEventsContent({
 
           role="status"
 
-          aria-label={t("Loading highlights…")}
+          aria-label={t("Loading your events…")}
         >
           <div />
 
@@ -490,7 +495,7 @@ export function HotEventsContent({
                 );
               })}
 
-              {!week.length && <p>{t("No highlights scheduled this week.")}</p>}
+              {!week.length && <p>{t("Nothing scheduled this week.")}</p>}
             </aside>
           </div>
 
@@ -521,23 +526,26 @@ export function HotEventsContent({
           <h3>
             {t(
               windowFilter === "live"
-                ? "No live highlights right now."
-                : "No events match these filters.",
+                ? "None of your events are live right now."
+                : ranked.length
+                  ? "No events match these filters."
+                  : "Nothing scheduled for your teams and leagues yet.",
             )}
           </h3>
 
-          <p>{t("Try all highlights, or explore the full sports schedule.")}</p>
+          <p>{t("Follow more teams or leagues, or look through every sport.")}</p>
 
           <button
             className="sh-button"
 
             onClick={() => {
+              if (!ranked.length) return onPersonalize();
               setWindowFilter("all");
 
               setSport("all");
             }}
           >
-            {t("All highlights")}
+            {t(ranked.length ? "Show everything" : "Pick your teams")}
           </button>
 
           <button className="sh-text-button" onClick={onExplore}>
@@ -557,7 +565,7 @@ export function HotEventsContent({
 
         <p>
           {t(
-            "Selected from available schedules using championship stages, headline fight cards, major leagues, race weekends and your followed teams. These are editorial highlights, not measured audience rankings.",
+            "Only from the teams, leagues and games you picked. Your teams come first. In a league where you follow a team, other games only show up when a title is on the line.",
           )}
         </p>
 
@@ -578,9 +586,13 @@ export function HotEvents({
 
   favourites,
 
+  picked,
+
   onOpen,
 
   onExplore,
+
+  onPersonalize,
 }: {
   seed: SportsGame[];
 
@@ -592,7 +604,11 @@ export function HotEvents({
 
   onOpen: (game: SportsGame) => void;
 
+  picked: string[];
+
   onExplore: () => void;
+
+  onPersonalize: () => void;
 }) {
   const pageVisible = usePageVisible();
 
@@ -608,61 +624,26 @@ export function HotEvents({
     return () => clearInterval(timer);
   }, [active, pageVisible]);
 
-  const leagues = useMemo(
-    () =>
-      [
-        ...new Set([
-          ...HOT_EVENT_LEAGUES,
-
-          ...favourites.map((team) => team.leagueKey),
-        ]),
-      ]
-
-        .filter((key) => HUB_LEAGUES.some((league) => league.key === key))
-
-        .slice(0, 24),
-
-    [favourites],
-  );
-
-  const feed = useSportsHub(
-    leagues,
-
-    dayStamp(new Date(now)),
-
+  const yours = useYourEvents({
+    seed,
+    picked,
+    teams: favourites,
     active,
-
     refresh,
-
-    "upcoming",
-  );
-
-  const games = useMemo(
-    () =>
-      mergeSlices([
-        { at: 1, games: seed },
-
-        { at: 2, games: feed.games },
-      ]),
-
-    [seed, feed.games],
-  );
+    day: dayStamp(new Date(now)),
+    now,
+  });
 
   return (
     <HotEventsContent
-      games={games}
-
-      loading={feed.pending > 0}
-
-      stale={feed.stale || feed.failed > 0}
-
+      ranked={yours.events}
+      loading={yours.loading}
+      stale={yours.stale || yours.failed}
       now={now}
-
-      favourites={favourites}
-
+      hasTeams={yours.hasTeams}
       onOpen={onOpen}
-
       onExplore={onExplore}
+      onPersonalize={onPersonalize}
     />
   );
 }

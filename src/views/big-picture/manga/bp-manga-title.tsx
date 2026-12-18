@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { BookOpen, Check, CheckCheck, Heart, ListPlus, RotateCcw } from "lucide-react";
 import { useAnilist } from "@/lib/anilist/provider";
@@ -28,11 +28,14 @@ import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { SFX } from "@/lib/sfx";
 import { observe } from "@/lib/visibility";
 import { BP_ACTION_RING, BP_ACTION_SOLID } from "../bp-action-style";
+import { useBpNoTitle } from "../bp-focus-meta";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { BpLibraryFilters } from "../bp-library-filters";
 import { BP_ROW_TITLE } from "../bp-row-header";
+import { BpsButton, BpsButtonRow, BpsSkeleton, useBpStudio } from "../studio";
 import { setBpFocus } from "../use-bp-focus";
+import { bpShowTop } from "../extensions/bp-room";
 import { BpMangaChapterMenu } from "./bp-manga-chapter-menu";
 import { bpMangaFacts } from "./bp-manga-facts";
 import { bpChapterLabel } from "./bp-manga-label";
@@ -52,6 +55,37 @@ function sourceStatus(row: SourceRow, language: string, t: ReturnType<typeof use
     : t("{n} chapters", { n: count });
 }
 
+const CHAPTER_GRID = "grid gap-[clamp(8px,0.8vw,16px)]";
+const CHAPTER_COLUMNS = {
+  gridTemplateColumns: "repeat(auto-fill, minmax(clamp(230px, 21vw, 420px), 1fr))",
+};
+
+function Buttons({ children }: { children: ReactNode }) {
+  const studio = useBpStudio();
+  return studio ? (
+    <BpsButtonRow wrap>{children}</BpsButtonRow>
+  ) : (
+    <BpChipRow flush>{children}</BpChipRow>
+  );
+}
+
+function Choice({ label, icon, selected, restoreKey, onSelect }: Parameters<typeof BpChip>[0]) {
+  const studio = useBpStudio();
+  return studio ? (
+    <BpsButton icon={icon} restoreKey={restoreKey} onSelect={onSelect}>
+      {label}
+    </BpsButton>
+  ) : (
+    <BpChip
+      label={label}
+      icon={icon}
+      selected={selected}
+      restoreKey={restoreKey}
+      onSelect={onSelect}
+    />
+  );
+}
+
 export function BpMangaTitle({
   listing: given,
   resume,
@@ -59,7 +93,9 @@ export function BpMangaTitle({
   listing: MangaListing;
   resume?: boolean;
 }) {
+  useBpNoTitle();
   const t = useBpT();
+  const studio = useBpStudio();
   const [listing, setListing] = useState(given);
   const { activeId, activeProfile } = useProfiles();
   const pid = activeId ?? "default";
@@ -241,9 +277,14 @@ export function BpMangaTitle({
       )}
       <div
         data-bp-scroll-y
+        onFocusCapture={bpShowTop}
         className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-[var(--bp-gutter)] pb-[calc(var(--bp-hint-h)+24px)] pt-[var(--bp-page-top)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="flex flex-col gap-[clamp(16px,2.6vh,34px)]">
+        <div
+          className={`flex flex-col ${
+            studio ? "gap-[var(--bp-row-gap)]" : "gap-[clamp(16px,2.6vh,34px)]"
+          }`}
+        >
           <header data-bp-rail-row="0" className="flex gap-[clamp(18px,2.4vw,48px)]">
             <div
               className="relative h-[clamp(210px,46vh,540px)] shrink-0 overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)]"
@@ -262,20 +303,20 @@ export function BpMangaTitle({
                 {listing.title}
               </h1>
               {listing.altTitles[0] && (
-                <p className="truncate text-[clamp(12px,1.7vh,20px)] text-ink-subtle">
+                <p className="truncate text-[clamp(12px,1.7vh,20px)] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)]">
                   {listing.altTitles[0]}
                 </p>
               )}
-              <p className="text-[clamp(13px,1.8vh,21px)] font-semibold text-ink-muted">
+              <p className="text-[clamp(13px,1.8vh,21px)] font-semibold text-ink-muted [[data-bp-studio]_&]:text-[clamp(14px,2vh,22px)] [[data-bp-studio]_&]:font-medium">
                 {bpMangaFacts(listing, t)}
               </p>
               {listing.synopsis && (
-                <p className="line-clamp-5 text-[clamp(13px,1.8vh,21px)] leading-[1.5] text-ink-subtle">
+                <p className="line-clamp-5 text-[clamp(13px,1.8vh,21px)] leading-[1.5] text-ink-subtle [[data-bp-studio]_&]:line-clamp-4 [[data-bp-studio]_&]:text-[clamp(14.5px,2.05vh,22px)] [[data-bp-studio]_&]:text-ink-muted">
                   {listing.synopsis}
                 </p>
               )}
               <div className="mt-auto pt-[clamp(6px,1vh,14px)]">
-                <BpChipRow flush>
+                <Buttons>
                   <button
                     type="button"
                     data-bp-focusable
@@ -287,12 +328,12 @@ export function BpMangaTitle({
                       SFX.click();
                       primary.press();
                     }}
-                    className={`flex h-[clamp(48px,5.6vh,66px)] shrink-0 items-center gap-[clamp(7px,0.6vw,12px)] px-[clamp(20px,1.8vw,36px)] text-[clamp(14px,1.95vh,22px)] ${BP_ACTION_SOLID} ${BP_ACTION_RING}`}
+                    className={`flex h-[clamp(48px,5.6vh,66px)] shrink-0 items-center gap-[clamp(7px,0.6vw,12px)] px-[clamp(20px,1.8vw,36px)] text-[clamp(14px,1.95vh,22px)] [[data-bp-studio]_&]:h-[clamp(44px,6.4vh,68px)] [[data-bp-studio]_&]:text-[clamp(15px,2.1vh,23px)] ${BP_ACTION_SOLID} ${BP_ACTION_RING}`}
                   >
                     <BookOpen size={19} strokeWidth={2.2} />
                     {primary.label}
                   </button>
-                  <BpChip
+                  <Choice
                     label={followedEntry ? t("Following") : t("Follow")}
                     icon={followedEntry ? <Check size={18} /> : <Heart size={18} />}
                     selected={!!followedEntry}
@@ -300,7 +341,7 @@ export function BpMangaTitle({
                     onSelect={follow}
                   />
                   {anilist.isConnected && listing.id > 0 && (
-                    <BpChip
+                    <Choice
                       label={
                         statusLabel
                           ? t("AniList: {status}", { status: t(statusLabel) })
@@ -312,7 +353,7 @@ export function BpMangaTitle({
                     />
                   )}
                   {places.length > 0 && chosen && (
-                    <BpChip
+                    <Choice
                       label={t("Start over")}
                       icon={<RotateCcw size={18} />}
                       restoreKey="manga-title:restart"
@@ -322,7 +363,7 @@ export function BpMangaTitle({
                       }}
                     />
                   )}
-                </BpChipRow>
+                </Buttons>
               </div>
               {notice && (
                 <p role="status" className="text-[clamp(13px,1.8vh,21px)] text-ink-muted">
@@ -352,6 +393,13 @@ export function BpMangaTitle({
             </section>
           )}
 
+          {studio && !chosen && !state.settled && (state.any || !state.ready) && (
+            <div aria-hidden className={CHAPTER_GRID} style={CHAPTER_COLUMNS}>
+              {Array.from({ length: 9 }, (_, i) => (
+                <BpsSkeleton key={i} className="h-[clamp(52px,6.6vh,78px)] w-full" />
+              ))}
+            </div>
+          )}
           {chosen && (
             <section data-bp-rail-row="2" className="flex flex-col gap-[clamp(6px,0.9vh,13px)]">
               <h2 className={BP_ROW_TITLE}>{t("Chapters")}</h2>
@@ -387,13 +435,7 @@ export function BpMangaTitle({
                   {t("Every chapter here is read.")}
                 </p>
               )}
-              <div
-                data-bp-grid
-                className="grid gap-[clamp(8px,0.8vw,16px)]"
-                style={{
-                  gridTemplateColumns: "repeat(auto-fill, minmax(clamp(230px, 21vw, 420px), 1fr))",
-                }}
-              >
+              <div data-bp-grid className={CHAPTER_GRID} style={CHAPTER_COLUMNS}>
                 {chapters.slice(0, shown).map(({ chapter, index }) => {
                   const { number, title } = chapterName(chapter);
                   const done = chapter.serverRead === true || read.has(chapter.id);
@@ -423,7 +465,7 @@ export function BpMangaTitle({
                     >
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span
-                          className={`truncate text-[clamp(13px,1.85vh,21px)] font-semibold ${
+                          className={`truncate text-[clamp(13px,1.85vh,21px)] font-semibold [[data-bp-studio]_&]:text-[clamp(14px,2vh,22px)] [[data-bp-studio]_&]:font-medium ${
                             done && !here
                               ? "text-ink-subtle group-data-[bp-focus=true]:text-ink"
                               : "text-ink"
@@ -432,13 +474,13 @@ export function BpMangaTitle({
                           {bpChapterLabel(chapter, t)}
                         </span>
                         {number && title && (
-                          <span className="truncate text-[clamp(11px,1.5vh,17px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
+                          <span className="truncate text-[clamp(11px,1.5vh,17px)] [[data-bp-studio]_&]:text-[clamp(12.5px,1.75vh,19px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
                             {title}
                           </span>
                         )}
                       </span>
                       {here && places[0].page > 0 ? (
-                        <span className="shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold text-[var(--bp-touch)] group-data-[bp-focus=true]:text-ink">
+                        <span className="shrink-0 text-[clamp(11px,1.5vh,17px)] [[data-bp-studio]_&]:text-[clamp(12.5px,1.75vh,19px)] font-semibold text-[var(--bp-touch)] group-data-[bp-focus=true]:text-ink">
                           {t("Page {n}", { n: places[0].page })}
                         </span>
                       ) : (

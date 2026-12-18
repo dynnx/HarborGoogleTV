@@ -83,13 +83,23 @@ export function followsEsportsMatch(teams: FollowedEsportsTeam[], match: Esports
   );
 }
 
-export function toggleFollowedEsportsTeam(team: FollowedEsportsTeam): void {
-  const teams = readFollowedEsportsTeams();
-  const next = followsEsportsTeam(teams, team)
+/** The list with a team added, or taken out when it is already there. */
+export function withEsportsTeamToggled(
+  teams: FollowedEsportsTeam[],
+  team: FollowedEsportsTeam,
+): FollowedEsportsTeam[] {
+  return followsEsportsTeam(teams, team)
     ? teams.filter((item) => !sameEsportsTeam(item, team))
     : [...teams, team].slice(-MAX_TEAMS);
-  durableSetItem(KEY, JSON.stringify(next));
+}
+
+export function writeFollowedEsportsTeams(teams: FollowedEsportsTeam[]): void {
+  durableSetItem(KEY, JSON.stringify(teams.slice(-MAX_TEAMS)));
   subscribers.forEach((notify) => notify());
+}
+
+export function toggleFollowedEsportsTeam(team: FollowedEsportsTeam): void {
+  writeFollowedEsportsTeams(withEsportsTeamToggled(readFollowedEsportsTeams(), team));
 }
 
 export function subscribeFollowedEsportsTeams(notify: () => void): () => void {

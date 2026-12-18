@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 export type BpBandId =
   | "resume"
+  | "reading"
   | "live"
   | "catalog"
   | "services"
@@ -48,6 +49,20 @@ export const BP_BANDS: Record<BpBandId, BpBand> = {
     owns: "card",
     floor: "44%",
     tint: false,
+    still: false,
+    wash: false,
+    mosaic: false,
+  },
+  // Manga has no title page art of its own, so the row names the title and takes
+  // its colour from the cover. Nothing is stretched across the hero.
+  reading: {
+    id: "reading",
+    eyebrow: "Continue Reading",
+    title: "Continue Reading",
+    line: "Pick up exactly where you left off.",
+    owns: "band",
+    floor: "52%",
+    tint: true,
     still: false,
     wash: false,
     mosaic: false,

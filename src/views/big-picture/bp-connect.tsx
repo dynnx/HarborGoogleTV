@@ -219,7 +219,9 @@ function BpConnectAction({
       data-bp-focusable
       data-bp-chip
       data-bp-autofocus={autofocus ? "true" : undefined}
-      disabled={disabled}
+      data-bp-disabled={disabled ? "true" : undefined}
+      aria-disabled={disabled || undefined}
+      data-bp-tone={primary ? undefined : "secondary"}
       onClick={() => {
         if (disabled) return;
         SFX.click();
@@ -228,9 +230,9 @@ function BpConnectAction({
       // Never a resting fill. bp-tokens fills the FOCUSED chip with --bp-touch,
       // so a filled primary beside it is a second solid pill and the cursor
       // stops being the loudest thing on the row.
-      className={`flex h-[clamp(66px,8vh,72px)] shrink-0 items-center rounded-[var(--bp-r-md)] border px-[clamp(20px,2vw,38px)] text-[clamp(17px,2.3vh,22px)] font-semibold ${
+      className={`bp-solid bp-act flex h-[clamp(66px,8vh,72px)] shrink-0 items-center rounded-[var(--bp-r-md)] border px-[clamp(20px,2vw,38px)] text-[clamp(17px,2.3vh,22px)] font-semibold [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:h-[clamp(46px,6.4vh,68px)] [[data-bp-studio]_&]:text-[clamp(15px,2.1vh,23px)] ${
         disabled
-          ? "border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-ink-subtle"
+          ? "[[data-bp-studio]_&]:opacity-45 border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-ink-subtle"
           : primary
             ? "border-transparent bg-[var(--bp-on)] text-ink"
             : "border-[var(--bp-edge-2)] bg-[var(--bp-glass)] text-ink"

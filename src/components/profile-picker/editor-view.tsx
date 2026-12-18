@@ -52,7 +52,11 @@ import {
   type ImportSourceSummary,
 } from "@/lib/profile-import";
 import { useT } from "@/lib/i18n";
-import { hashProfilePassword, verifyProfilePassword } from "@/lib/profile-password";
+import {
+  rememberProfilePin,
+  hashProfilePassword,
+  verifyProfilePassword,
+} from "@/lib/profile-password";
 import { fetchTraktAvatar } from "@/lib/trakt/profile";
 import { useTrakt } from "@/lib/trakt/provider";
 import { fetchAnilistAvatar } from "@/lib/anilist/profile";
@@ -546,7 +550,10 @@ export function EditorView({
         const p = createProfile({ name: trimmed, avatar, color, kid: kidToSave });
         const patch: Parameters<typeof updateProfile>[1] = {};
         if (canShare && shareWith !== p.shareStremioWith) patch.shareStremioWith = shareWith;
-        if (draftPin) patch.passwordHash = await hashProfilePassword(draftPin);
+        if (draftPin) {
+          patch.passwordHash = await hashProfilePassword(draftPin);
+          rememberProfilePin(p.id, draftPin);
+        }
         if (anyTabLocked(draftLockedTabs)) patch.lockedTabs = draftLockedTabs;
         const importList =
           shareWith === null && primary
@@ -596,6 +603,7 @@ export function EditorView({
             updateProfile(editing.id, { passwordHash: hash });
           } else if (editing) {
             const hash = await hashProfilePassword(pin);
+            rememberProfilePin(editing.id, pin);
             updateProfile(editing.id, { passwordHash: hash });
           } else {
             setDraftPin(pin);
@@ -651,6 +659,7 @@ export function EditorView({
             await clearNuvioPin(nuvioSlot, currentPin);
             updateProfile(editing.id, { passwordHash: null });
           } else {
+            rememberProfilePin(editing.id, null);
             updateProfile(editing.id, { passwordHash: null });
           }
           setSubView({ kind: "security" });

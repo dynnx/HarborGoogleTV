@@ -1,3 +1,4 @@
+import { Search, WifiOff } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isAndroid } from "@/lib/platform";
 import { pushBigPicture } from "@/lib/big-picture";
@@ -8,6 +9,8 @@ import { useBpT } from "../bp-i18n";
 import { BpKeyboardSheet } from "../bp-keyboard-sheet";
 import { BpSearchField } from "../search/bp-search-input";
 import { markBpInteracted, setBpFocus } from "../use-bp-focus";
+import { BP_STUDIO_GAP, BpCoversLoading } from "../extensions/bp-room";
+import { BpsEmptyState, useBpStudio } from "../studio";
 import { BpMangaCard } from "./bp-manga-card";
 
 const TYPING_MS = 350;
@@ -17,6 +20,7 @@ const last: { query: string; items: MangaListing[] } = { query: "", items: [] };
 
 export function BpMangaSearch() {
   const t = useBpT();
+  const studio = useBpStudio();
   const [query, setQuery] = useState(last.query);
   const [items, setItems] = useState(last.items);
   const [state, setState] = useState<"idle" | "busy" | "done" | "failed">(
@@ -83,7 +87,7 @@ export function BpMangaSearch() {
       />
       <BpGridScroller>
         {items.length > 0 ? (
-          <BpGrid columns={BP_POSTER_COLUMNS}>
+          <BpGrid columns={BP_POSTER_COLUMNS} gap={studio ? BP_STUDIO_GAP : undefined}>
             {items.map((listing) => (
               <BpMangaCard
                 key={listing.key}
@@ -94,6 +98,19 @@ export function BpMangaSearch() {
               />
             ))}
           </BpGrid>
+        ) : studio && state === "busy" ? (
+          <BpCoversLoading columns={BP_POSTER_COLUMNS} />
+        ) : studio ? (
+          <BpsEmptyState
+            icon={
+              state === "failed" ? (
+                <WifiOff size={28} strokeWidth={1.8} />
+              ) : (
+                <Search size={28} strokeWidth={1.8} />
+              )
+            }
+            title={message}
+          />
         ) : (
           <p className="py-[12vh] text-center text-[clamp(13.5px,1.95vh,22px)] font-medium text-ink-subtle">
             {message}

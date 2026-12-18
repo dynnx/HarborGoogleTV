@@ -10,6 +10,7 @@ import { useSettings } from "@/lib/settings";
 import type { LibraryItem } from "@/lib/stremio";
 import { bpAwardShortLabel } from "./bp-card-marks";
 import { useBpT } from "./bp-i18n";
+import { BpsBadge, useBpStudio } from "./studio";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -79,6 +80,7 @@ export function BpAnimeHeroMeta({
   resume: LibraryItem | null;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const mal = useMalScore(hero ?? undefined);
   useAwardMasterVersion();
 
@@ -101,6 +103,21 @@ export function BpAnimeHeroMeta({
   const facts = shown.length > 0 || Boolean(format);
 
   if (!top && !facts) return null;
+
+  if (studio) {
+    const line = format ? [...shown, format] : shown;
+    return (
+      <div className="mt-[clamp(10px,1.6vh,18px)] flex items-center gap-[10px] whitespace-nowrap text-[clamp(14px,2vh,22px)] font-medium text-ink-muted">
+        {top && <BpsBadge tone="neutral">{top}</BpsBadge>}
+        {line.map((slot, i) => (
+          <span key={i} className="flex items-center gap-[10px]">
+            {i > 0 && <span aria-hidden>·</span>}
+            {slot}
+          </span>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="mt-[12px]">
@@ -134,8 +151,21 @@ export function BpAnimeHeroMeta({
 
 export function BpAnimeHeroAvailability({ hero, fade }: { hero: Meta | null; fade: string }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const dub = useBpHeroDub(hero?.id);
   if (!dub) return null;
+
+  if (studio) {
+    return (
+      <div
+        data-bp-xfade
+        className={`mt-[clamp(10px,1.5vh,16px)] flex items-center gap-[7px] text-[clamp(13px,1.85vh,20px)] font-medium text-ink-muted ${fade}`}
+      >
+        <Check size={16} className="shrink-0" strokeWidth={2} />
+        {t("Sub and Dub")}
+      </div>
+    );
+  }
 
   return (
     <div

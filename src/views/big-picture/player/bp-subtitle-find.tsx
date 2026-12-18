@@ -26,14 +26,13 @@ import { useBpT } from "../bp-i18n";
 import { BpKeyboard } from "../bp-keyboard";
 import {
   Chip,
-  LABEL,
-  NOTE,
   Row,
   SPIN,
   SubLine,
   Stepper,
   resultDetail,
   tagsOf,
+  useBpSubText,
 } from "./bp-subtitle-parts";
 
 const PAGE = 40;
@@ -62,6 +61,7 @@ export type BpSubtitleFindProps = {
 
 export function BpSubtitleFind(props: BpSubtitleFindProps) {
   const t = useBpT();
+  const text = useBpSubText();
   const { settings } = useSettings();
   const { authKey } = useAuth();
   const addedUrls = useAddedSubs();
@@ -225,7 +225,7 @@ export function BpSubtitleFind(props: BpSubtitleFindProps) {
   return (
     <>
       <Row>
-        <span className={LABEL}>{t("Search")}</span>
+        <span className={text.label}>{t("Search")}</span>
         <span className="line-clamp-1 flex-1 text-[clamp(15px,2.1vh,26px)] font-semibold text-ink">
           {query || t("Search any show or movie")}
         </span>
@@ -281,7 +281,7 @@ export function BpSubtitleFind(props: BpSubtitleFindProps) {
         <Chip label={t("Forced only")} on={forcedOnly} onPress={props.onToggleForcedOnly} />
       </Row>
       {(searching || pending > 0) && (
-        <p className={NOTE}>
+        <p className={text.note}>
           <Loader2 size={20} className={SPIN} strokeWidth={2.2} />
           {pending > 0
             ? t("Still searching {count} more…", { count: pending })
@@ -289,7 +289,7 @@ export function BpSubtitleFind(props: BpSubtitleFindProps) {
         </p>
       )}
       {results !== null && flat.length === 0 && !searching && pending === 0 && (
-        <p className={NOTE}>
+        <p className={text.note}>
           {isVeryNewRelease(props.metaReleaseDate)
             ? t("Too new. Subtitles haven't been published yet.")
             : t("No subtitles found. Try another title above, or adjust the season and episode.")}
@@ -300,7 +300,7 @@ export function BpSubtitleFind(props: BpSubtitleFindProps) {
         const translating = translatingUrls.has(r.url);
         return (
           <div key={`${r.source}:${r.id}:${r.url}`} className="contents">
-            {(i === 0 || flat[i - 1].lang !== lang) && <p className={LABEL}>{lang}</p>}
+            {(i === 0 || flat[i - 1].lang !== lang) && <p className={text.label}>{lang}</p>}
             <SubLine
               title={releaseOf(r) || r.title || lang}
               detail={resultDetail(r, t)}

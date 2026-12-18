@@ -10,7 +10,7 @@ export function useEsports(
   game: string,
   active: boolean,
   refresh: number,
-  options: { profiles?: boolean; teamLogos?: boolean; games?: readonly EsportsGameId[] } = {},
+  options: { profiles?: boolean; teamLogos?: boolean; games?: readonly EsportsGameId[]; onRequest?: boolean } = {},
 ) {
   const profiles = options.profiles !== false;
   const [feeds, setFeeds] = useState<Partial<Record<EsportsGameId, EsportsFeed>>>({});
@@ -24,7 +24,7 @@ export function useEsports(
   const [now, setNow] = useState(Date.now);
   const signature =
     game === "all"
-      ? FEEDS.filter((key) => options.games === undefined || options.games.includes(key)).join(",")
+      ? (options.onRequest ? [...FEEDS, ...ON_REQUEST] : FEEDS).filter((key) => options.games === undefined || options.games.includes(key)).join(",")
       : [...FEEDS, ...ON_REQUEST].includes(game as EsportsGameId)
         ? game
         : "";

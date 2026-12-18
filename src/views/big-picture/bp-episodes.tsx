@@ -15,6 +15,7 @@ import { bpRailRoute } from "./bp-focus-core";
 import { readBpRowPosition, rememberBpRowPosition } from "./bp-restore";
 import type { BpEpisodeStripState } from "./detail/use-bp-episode-strip";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 
 export { useBpEpisodeStrip } from "./detail/use-bp-episode-strip";
 export type { BpEp, BpEpisodeStripState } from "./detail/use-bp-episode-strip";
@@ -96,12 +97,20 @@ export function BpEpisodeSeasonChips({
   onOpen: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   if (state.seasons.length <= 1) return null;
 
   return (
     <section data-bp-row data-bp-row-key="episode-filters" className="relative">
-      <BpEpisodesHeading />
-      <div className="flex items-center px-[var(--bp-gutter)]">
+      {!studio && <BpEpisodesHeading />}
+      <div
+        className={`flex items-center px-[var(--bp-gutter)] ${studio ? "gap-[clamp(14px,1.3vw,26px)]" : ""}`}
+      >
+        {studio && (
+          <h2 className="bp-row-title text-[length:var(--bp-detail-heading)] tracking-tight text-ink">
+            {t("Episodes")}
+          </h2>
+        )}
         <button
           type="button"
           data-bp-focusable
@@ -113,13 +122,27 @@ export function BpEpisodeSeasonChips({
             SFX.open();
             onOpen();
           }}
-          className="flex h-[clamp(48px,5.6vh,66px)] min-w-[clamp(190px,17vw,300px)] shrink-0 items-center gap-[clamp(9px,0.9vw,16px)] rounded-full bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] text-[clamp(14px,1.95vh,23px)] font-bold text-ink transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)]"
+          className={`flex h-[clamp(48px,5.6vh,66px)] shrink-0 items-center rounded-full px-[clamp(16px,1.4vw,28px)] transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)] ${
+            studio
+              ? "gap-[clamp(8px,0.7vw,14px)] bg-raised text-[clamp(15px,2.1vh,23px)] font-medium text-ink"
+              : "min-w-[clamp(190px,17vw,300px)] gap-[clamp(9px,0.9vw,16px)] bg-[var(--bp-panel-2)] text-[clamp(14px,1.95vh,23px)] font-bold text-ink"
+          }`}
         >
           <span>{t("Season {n}", { n: state.active })}</span>
-          <span className="flex-1 text-start text-[clamp(12px,1.6vh,19px)] font-semibold tabular-nums text-ink-subtle">
+          <span
+            className={`flex-1 text-start tabular-nums text-ink-subtle ${
+              studio
+                ? "text-[clamp(13px,1.85vh,20px)] font-normal"
+                : "text-[clamp(12px,1.6vh,19px)] font-semibold"
+            }`}
+          >
             {t("{n} episodes", { n: state.seasonCounts.get(state.active) ?? 0 })}
           </span>
-          <ChevronDown size={20} strokeWidth={2.4} className="shrink-0 text-ink-subtle" />
+          <ChevronDown
+            size={20}
+            strokeWidth={studio ? 2 : 2.4}
+            className="shrink-0 text-ink-subtle"
+          />
         </button>
       </div>
     </section>

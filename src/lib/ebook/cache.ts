@@ -1,6 +1,7 @@
 export type CachedEBookChapterContent = {
   text?: string;
   images?: string[];
+  imageHeaders?: Record<string, string>;
   pdf?: {
     text: string;
     textLayer?: string;

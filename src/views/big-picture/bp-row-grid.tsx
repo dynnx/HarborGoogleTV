@@ -159,10 +159,10 @@ export function BpRowGrid({
       className="absolute inset-0 flex flex-col bg-[var(--bp-void)] pb-[var(--bp-safe-y,0px)] pt-[var(--bp-page-top)]"
     >
       <div className="flex shrink-0 flex-col gap-[clamp(2px,0.4vh,6px)] px-[var(--bp-gutter)]">
-        <span className="text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em] text-ink-subtle">
+        <span className="bp-eyebrow text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em] text-ink-subtle">
           {row.type === "series" ? t("Shows") : t("Movies")}
         </span>
-        <h1 className="font-display text-[clamp(22px,3.6vh,50px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+        <h1 className="bp-page-title font-display text-[clamp(22px,3.6vh,50px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
           {title}
         </h1>
       </div>

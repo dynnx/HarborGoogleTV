@@ -38,22 +38,24 @@ export function mangayomiSourcesSync(): MangayomiSourceRecord[] {
   return cache ?? [];
 }
 
+/** False until the sources have been read once. */
+export const mangayomiSourcesKnown = (): boolean => cache !== null;
+
 export async function loadMangayomiSources(): Promise<MangayomiSourceRecord[]> {
   try {
     const db = await openDb();
-    const list = await new Promise<MangayomiSourceRecord[]>((resolve) => {
+    const list = await new Promise<MangayomiSourceRecord[]>((resolve, reject) => {
       const tx = db.transaction(STORE, "readonly");
       const req = tx.objectStore(STORE).getAll();
       req.onsuccess = () =>
         resolve(Array.isArray(req.result) ? (req.result as MangayomiSourceRecord[]) : []);
-      req.onerror = () => resolve([]);
+      req.onerror = () => reject(req.error);
     });
     cache = list;
     notify();
     return list;
   } catch {
-    cache = [];
-    return [];
+    return mangayomiSourcesSync();
   }
 }
 

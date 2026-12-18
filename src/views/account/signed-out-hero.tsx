@@ -13,7 +13,10 @@ export function SignedOutHero({ onSignIn }: { onSignIn: (mode: "register" | "sig
   const { settings } = useSettings();
   const isNuvio = settings.accountProvider === "nuvio" || isNuvioProviderActive();
   return (
-    <Section title={t("Harbor account")}>
+    <Section
+      title={t("Harbor community")}
+      subtitle={t("The original Harbor's own sign-in, only for public profiles and shared themes.")}
+    >
       <div className="hset-account-welcome">
         <div className="flex min-w-0 flex-col items-start gap-6">
           <div className="flex flex-col gap-3">

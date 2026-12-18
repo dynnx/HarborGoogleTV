@@ -338,7 +338,7 @@ function sendBeacon(
   if (!body) return;
 
   const url = new URL(`${SIMKL_API_BASE}/scrobble/${action}`);
-  url.searchParams.set("client_id", SIMKL_CLIENT_ID);
+  url.searchParams.set("client_id", getSession()?.clientId || SIMKL_CLIENT_ID);
   url.searchParams.set("app-name", SIMKL_APP_NAME);
   url.searchParams.set("app-version", SIMKL_APP_VERSION);
 
@@ -348,7 +348,7 @@ function sendBeacon(
       keepalive: true,
       headers: {
         "Content-Type": "application/json",
-        "simkl-api-key": SIMKL_CLIENT_ID,
+        "simkl-api-key": getSession()?.clientId || SIMKL_CLIENT_ID,
         "User-Agent": SIMKL_USER_AGENT,
         Authorization: `Bearer ${session.accessToken}`,
       },

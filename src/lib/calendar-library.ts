@@ -197,7 +197,8 @@ async function tmdbSeries(
   tmdbKey: string,
 ): Promise<ResolvedSeries | null> {
   let tvId: number | null = null;
-  if (id.startsWith("tmdb:tv:")) tvId = Number(id.split(":")[2]);
+  const tmdb = /^tmdb:(?:tv:|series:)?(\d+)$/.exec(id);
+  if (tmdb) tvId = Number(tmdb[1]);
   else if (id.startsWith("tt")) tvId = (await tmdbFindByImdb(tmdbKey, id.split(":")[0])).tvId;
   if (tvId == null || !Number.isFinite(tvId)) return null;
   return tmdbTvUpcoming(tmdbKey, tvId, inWindow);
@@ -530,6 +531,68 @@ export async function fetchLibraryCalendar(
     onProgress: opts.onProgress,
     onCount: opts.onCount,
   });
+}
+
+/** One dated episode of a show somebody follows. */
+export type FollowedEpisode = {
+  seriesId: string;
+  seriesName: string;
+  poster: string | null;
+  still: string | null;
+  isAnime: boolean;
+  season: number;
+  episode: number;
+  title: string;
+  /** When it comes out. Local midnight when only the day is known. */
+  at: number;
+  /** True when `at` only says the day. */
+  dayOnly: boolean;
+};
+
+function localMidnight(date: string): number {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(y, (m ?? 1) - 1, d ?? 1).getTime();
+}
+
+/** The dated episodes of the first `limit` followed shows, from the same lookups as the calendar. */
+export async function fetchFollowedEpisodes(
+  stremio: LibraryItem[],
+  watching: SavedCandidate[],
+  opts: { tmdbKey: string; includeTrakt: boolean; limit?: number },
+): Promise<FollowedEpisode[]> {
+  const trakt = opts.includeTrakt ? await fetchTraktWatchlist().catch(() => []) : [];
+  const gathered = gatherCandidates(stremio, readLocalEntries(), trakt, [
+    ...locallyWatchedCandidates(),
+    ...watching,
+  ]);
+  const series = (await dropCatalogDuplicates(gathered.filter((c) => c.type === "series")))
+    .sort(curatedFirst)
+    .slice(0, opts.limit ?? 40);
+  const now = new Date();
+  const rows = await mapLimit(
+    series,
+    opts.tmdbKey ? TMDB_CONCURRENCY : TVMAZE_CONCURRENCY,
+    async (c) => ({
+      c,
+      r: await resolveSeriesCached(c, opts.tmdbKey, now.getFullYear(), now.getMonth()),
+    }),
+  );
+  return rows.flatMap(({ c, r }) =>
+    (r?.episodes ?? [])
+      .filter((ep) => ep.number > 0)
+      .map((ep) => ({
+        seriesId: c.id,
+        seriesName: r?.name || c.name,
+        poster: r?.poster ?? null,
+        still: ep.image ?? null,
+        isAnime: r?.isAnime ?? false,
+        season: ep.season,
+        episode: ep.number,
+        title: ep.name,
+        at: ep.releaseAtMs ?? localMidnight(ep.airDate),
+        dayOnly: ep.releaseAtMs == null,
+      })),
+  );
 }
 
 async function resolveSeriesCached(

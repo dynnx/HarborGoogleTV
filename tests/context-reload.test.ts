@@ -122,6 +122,7 @@ test("root Refresh and the original File menu reload the same window without nav
     "@/lib/build-info": { APP_VERSION: "fixture" },
     "@/lib/window": { close: empty, openUrl: empty },
     "@/lib/fullscreen-state": { toggleWindowFullscreen: empty },
+    "@/lib/features/install": { useInstallFeatures: () => ({ ebook: false }) },
     "@/lib/updater/use-update": { checkForUpdate: empty },
     "@/lib/config/endpoints": { HARBOR_BUGS_BASE: "https://fixture.invalid" },
   };

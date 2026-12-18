@@ -18,7 +18,12 @@ import { clearAllLocalCw } from "./local-cw";
 import { clearAllResumeForProfile } from "./resume";
 import { clearCwCache } from "./continue-watching";
 import { clearWatchlistCache } from "./watchlist";
-import { stremioSessionKey, writeStremioSession } from "./stremio-session";
+import {
+  STREMIO_SYNCED_EVENT,
+  stremioSessionKey,
+  writeStremioSession,
+  type StremioSynced,
+} from "./stremio-session";
 
 type Session = { authKey: string; user: User };
 type AuthValue = {
@@ -260,6 +265,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     [commitSession],
   );
+
+  // A sign-in another device passed on through GitHub, for the profile it was meant for.
+  useEffect(() => {
+    const take = (event: Event) => {
+      const synced = (event as CustomEvent<StremioSynced>).detail;
+      if (isNuvio || !activeProfile || activeProfile.shareStremioWith) return;
+      if (synced.profile !== activeProfile.id || session?.authKey === synced.authKey) return;
+      // Without the account's own id a sign-in would look like another account's and clear this one's history.
+      void getUser(synced.authKey)
+        .then((user) => {
+          if (user?._id) commitSession({ authKey: synced.authKey, user });
+        })
+        .catch(() => undefined);
+    };
+    window.addEventListener(STREMIO_SYNCED_EVENT, take);
+    return () => window.removeEventListener(STREMIO_SYNCED_EVENT, take);
+  }, [isNuvio, activeProfile, session, commitSession]);
 
   const signOut = useCallback(() => {
     if (isNuvioProviderActive()) {

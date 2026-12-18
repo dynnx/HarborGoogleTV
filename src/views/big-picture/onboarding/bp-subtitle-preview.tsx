@@ -11,7 +11,7 @@ export function BpSubtitlePreview({ languages }: { languages: string[] }) {
   return (
     <BpOnboardAside>
       <div
-        className="relative w-full overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)]"
+        className="relative w-full overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)] [[data-bp-studio]_&]:ring-0"
         style={{ aspectRatio: "16 / 9" }}
       >
         <img
@@ -22,12 +22,12 @@ export function BpSubtitlePreview({ languages }: { languages: string[] }) {
           className="h-full w-full object-cover opacity-70"
         />
         <span
-          className="absolute inset-0"
+          className="absolute inset-0 [[data-bp-studio]_&]:hidden"
           style={{ background: "linear-gradient(0deg, var(--bp-void) 4%, transparent 46%)" }}
         />
         <span className="absolute inset-x-0 bottom-[9%] flex justify-center px-[8%]">
           <span
-            className="text-center text-[clamp(10px,1.5vh,19px)] font-semibold leading-snug text-ink"
+            className="text-center text-[clamp(10px,1.5vh,19px)] [[data-bp-studio]_&]:text-[clamp(12px,1.9vh,23px)] font-semibold leading-snug text-ink"
             style={{ textShadow: "0 2px 6px rgba(0,0,0,0.9)" }}
           >
             {t("This is how a subtitle will look.")}
@@ -40,13 +40,13 @@ export function BpSubtitlePreview({ languages }: { languages: string[] }) {
           {marks.slice(0, 6).map((src, i) => (
             <span
               key={src}
-              className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-[var(--bp-edge)]"
+              className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-[var(--bp-edge)] [[data-bp-studio]_&]:ring-0"
               style={{ width: "clamp(24px, 2.7vw, 42px)", aspectRatio: "1" }}
             >
               <img src={src} alt="" className="h-full w-full object-cover" />
               {i === 0 && (
                 <span
-                  className="absolute inset-0 flex items-center justify-center text-[clamp(8px,1vh,12px)] font-bold text-ink"
+                  className="absolute inset-0 flex items-center justify-center text-[clamp(8px,1vh,12px)] [[data-bp-studio]_&]:text-[clamp(11px,1.5vh,17px)] font-bold text-ink"
                   style={{ background: "color-mix(in oklab, var(--bp-void) 62%, transparent)" }}
                 >
                   1

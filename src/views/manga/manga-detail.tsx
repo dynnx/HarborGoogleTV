@@ -31,6 +31,7 @@ import { useT } from "@/lib/i18n";
 import { setPrivateReading, usePrivateReading } from "@/lib/manga/private-reading";
 import { Poster } from "@/components/poster";
 import { mangaBackdrop } from "@/lib/manga/backdrop";
+import { ownServer } from "@/lib/own-servers/store";
 import { collectionsForTitle } from "@/lib/manga/collections";
 import {
   mangaFavoriteFailureMessage,
@@ -434,7 +435,11 @@ export function MangaDetail({
   }, [mangaId, retryTick, chapterRefreshTick]);
 
   useEffect(() => {
-    if (!detail?.title) return;
+    // The lookup takes the first title that looks alike, which is the wrong comic
+    // for files on a person's own server. Those keep their own cover.
+    // An id without a source in it belongs to the source being browsed.
+    const sourceId = favoriteSourceId ?? (isCatalogueId(mangaId) ? "" : activeMangaSourceId());
+    if (!detail?.title || ownServer(sourceId)) return;
     let cancelled = false;
     mangaBackdrop(detail.title).then((url) => {
       if (!cancelled) setBackdrop(url);
@@ -442,7 +447,7 @@ export function MangaDetail({
     return () => {
       cancelled = true;
     };
-  }, [detail?.title]);
+  }, [detail?.title, mangaId, favoriteSourceId]);
 
   useEffect(() => {
     if (privateReading || !detail?.title) return;

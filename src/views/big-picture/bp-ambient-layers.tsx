@@ -4,6 +4,7 @@ import { isAndroidTv } from "@/lib/platform";
 import { BpMosaic } from "./bp-mosaic";
 import { BpLiveSplit } from "./bp-live-split";
 import { useBpDecorMotion } from "./bp-decor-motion";
+import { useBpStudio } from "./studio";
 
 export const BP_TITLE_ART_FADE_MS = 440;
 
@@ -148,7 +149,9 @@ function BpAmbientLayersBody(v: BpAmbientView) {
   // wrappers. Same opacity and same timing in both modes, so switching between
   // them cannot step the brightness of the whole envelope.
   const artOn = v.stillOn || v.splitOn;
-  const rgb = v.tintOn ? v.tint[v.tint.front] : "";
+  // Studio keeps the pictures and drops the coloured washes.
+  const studio = useBpStudio();
+  const rgb = v.tintOn && !studio ? v.tint[v.tint.front] : "";
   const decor = useBpDecorMotion();
   const kenburns = decor && v.drift ? KENBURNS : "";
   const stillDrift = decor ? STILL_DRIFT : "";
@@ -195,7 +198,7 @@ function BpAmbientLayersBody(v: BpAmbientView) {
             data-bp-xfade
             className="absolute inset-0 transition-opacity duration-[520ms] ease-[var(--bp-ease)]"
             style={{
-              background: v.wash[slot] ? bandWash(v.wash[slot], v.rtl) : undefined,
+              background: v.wash[slot] && !studio ? bandWash(v.wash[slot], v.rtl) : undefined,
               opacity: v.washOn && v.wash.front === slot ? 1 : 0,
             }}
           />
@@ -325,7 +328,7 @@ function BpAmbientLayersBody(v: BpAmbientView) {
           data-bp-xfade
           className="absolute inset-0 transition-opacity duration-[620ms] ease-[var(--bp-ease)]"
           style={{
-            background: v.tint[slot] ? bandTint(v.tint[slot]) : undefined,
+            background: v.tint[slot] && !studio ? bandTint(v.tint[slot]) : undefined,
             opacity: v.tintOn && v.tint.front === slot ? 1 : 0,
           }}
         />

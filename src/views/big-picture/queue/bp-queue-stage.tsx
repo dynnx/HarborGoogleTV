@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { isRtl, useUiLanguage } from "@/lib/i18n";
+import { useBpStudio } from "../studio";
 import type { BpQueueArt } from "./use-bp-queue-art";
 
 export const BP_QUEUE_HINT_CLEAR = "var(--bp-hint-h)";
@@ -9,6 +10,7 @@ const SLIDE = 2.2;
 const FADE_MS = 560;
 const SLIDE_MS = 700;
 const PRUNE_MS = 900;
+const STUDIO_MS = 260;
 const EDGE = "clamp(52px,6.2vh,78px)";
 
 const FIELD = "radial-gradient(120% 90% at 28% 62%, var(--bp-panel-2) 0%, transparent 62%)";
@@ -39,7 +41,17 @@ function useReducedMotion(): boolean {
 // second declaration silently replaces the first: the same shear bp-ambient
 // paid for at bp-ambient-layers.tsx:124. The box is deliberately oversized so a
 // 2.2% slide can never expose a sliver of void at the screen edge.
-function BpQueueArtLayer({ layer, top, reduce }: { layer: Layer; top: boolean; reduce: boolean }) {
+function BpQueueArtLayer({
+  layer,
+  top,
+  reduce,
+  studio,
+}: {
+  layer: Layer;
+  top: boolean;
+  reduce: boolean;
+  studio: boolean;
+}) {
   const [armed, setArmed] = useState(false);
   const { art } = layer;
 
@@ -57,13 +69,19 @@ function BpQueueArtLayer({ layer, top, reduce }: { layer: Layer; top: boolean; r
     <div
       data-bp-xfade
       className="absolute inset-0 transition-opacity ease-[cubic-bezier(0.4,0,0.2,1)]"
-      style={{ opacity: lit ? 1 : 0, zIndex: top ? 0 : 1, transitionDuration: `${FADE_MS}ms` }}
+      style={{
+        opacity: lit ? 1 : 0,
+        zIndex: top ? 0 : 1,
+        transitionDuration: `${studio ? STUDIO_MS : FADE_MS}ms`,
+      }}
     >
       <div
         className="absolute inset-[-3.4%]"
         style={{
           translate: armed ? "0 0" : `${layer.slide}% 0`,
-          transition: reduce ? undefined : `translate ${SLIDE_MS}ms var(--bp-ease)`,
+          transition: reduce
+            ? undefined
+            : `translate ${studio ? STUDIO_MS : SLIDE_MS}ms var(--bp-ease)`,
         }}
       >
         {art.mode === "landscape" && art.src ? (
@@ -71,7 +89,7 @@ function BpQueueArtLayer({ layer, top, reduce }: { layer: Layer; top: boolean; r
             src={art.src}
             alt=""
             decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover ${KENBURNS}`}
+            className={`absolute inset-0 h-full w-full object-cover ${studio ? "" : KENBURNS}`}
           />
         ) : art.mode === "composite" && art.poster ? (
           <>
@@ -79,19 +97,25 @@ function BpQueueArtLayer({ layer, top, reduce }: { layer: Layer; top: boolean; r
                 it never takes Ken Burns: the keyframe starts at scale 1.005 and
                 would drop the overscale on frame one, baking a blurred border
                 around the whole screen. */}
+            {!studio && (
+              <img
+                src={art.poster}
+                alt=""
+                decoding="async"
+                className="absolute inset-0 h-full w-full scale-[1.12] object-cover opacity-45 blur-[26px]"
+              />
+            )}
             <img
               src={art.poster}
               alt=""
               decoding="async"
-              className="absolute inset-0 h-full w-full scale-[1.12] object-cover opacity-45 blur-[26px]"
-            />
-            <img
-              src={art.poster}
-              alt=""
-              decoding="async"
-              className="absolute end-[14%] top-1/2 h-[62%] w-auto -translate-y-1/2 rounded-[var(--bp-r-md)] object-contain shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]"
+              className={`absolute end-[14%] top-1/2 h-[62%] w-auto -translate-y-1/2 rounded-[var(--bp-r-md)] object-contain ${
+                studio ? "" : "shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]"
+              }`}
             />
           </>
+        ) : studio ? (
+          <div className="absolute inset-0 bg-surface" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-[var(--bp-panel-2)]">
             <span className="font-display text-[clamp(140px,26vh,360px)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-[var(--bp-edge-2)]">
@@ -111,6 +135,7 @@ function BpQueueEdge({
   refused,
   reduce,
   rtl,
+  studio,
 }: {
   side: "start" | "end";
   faded: boolean;
@@ -118,6 +143,7 @@ function BpQueueEdge({
   refused: number;
   reduce: boolean;
   rtl: boolean;
+  studio: boolean;
 }) {
   const Icon = side === "start" ? ChevronLeft : ChevronRight;
   const ref = useRef<HTMLDivElement | null>(null);
@@ -152,10 +178,16 @@ function BpQueueEdge({
     // affordance that takes the ring is a dead stop between the deck and the rail.
     <div
       ref={ref}
-      className={`absolute top-[46%] flex items-center justify-center rounded-full border border-[var(--bp-edge-2)] text-ink transition-opacity duration-[var(--bp-dur)] ease-[var(--bp-ease)] ${
+      className={`absolute flex items-center justify-center rounded-full ${
+        !studio
+          ? "top-[46%] border border-[var(--bp-edge-2)] text-ink"
+          : lit && !faded
+            ? "top-[30%] bg-ink text-canvas"
+            : "top-[30%] bg-black/60 text-white"
+      } transition-opacity duration-[var(--bp-dur)] ease-[var(--bp-ease)] ${
         side === "start" ? "start-[clamp(10px,1.2vw,26px)]" : "end-[clamp(10px,1.2vw,26px)]"
       }`}
-      style={{ width: EDGE, height: EDGE, opacity: faded ? 0.12 : lit ? 1 : 0.35 }}
+      style={{ width: EDGE, height: EDGE, opacity: faded ? 0.12 : lit ? 1 : studio ? 0.6 : 0.35 }}
     >
       <Icon size={34} className="rtl:rotate-180" />
     </div>
@@ -189,6 +221,7 @@ export function BpQueueStage({
   refused?: number;
 }) {
   const rtl = isRtl(useUiLanguage());
+  const studio = useBpStudio();
   const reduce = useReducedMotion();
   const [layers, setLayers] = useState<Layer[]>([]);
   const seq = useRef(0);
@@ -242,11 +275,11 @@ export function BpQueueStage({
           starts on the three settled states that hold no art by definition. */}
       <div
         className={`absolute inset-0 ${
-          loading && layers.length === 0
+          loading && layers.length === 0 && !studio
             ? "[animation:bp-drift_18s_var(--bp-ease)_infinite_alternate] motion-reduce:[animation:none]"
             : ""
         }`}
-        style={{ background: FIELD }}
+        style={{ background: studio ? undefined : FIELD }}
       />
 
       {/* The outgoing layer fades out above the incoming one, because a layer
@@ -254,7 +287,13 @@ export function BpQueueStage({
           Keying this list by the newest id is the same trap: it unmounts the
           outgoing image mid-crossfade and every step lands as a hard cut. */}
       {layers.map((l, i) => (
-        <BpQueueArtLayer key={l.id} layer={l} top={i === layers.length - 1} reduce={reduce} />
+        <BpQueueArtLayer
+          key={l.id}
+          layer={l}
+          top={i === layers.length - 1}
+          reduce={reduce}
+          studio={studio}
+        />
       ))}
 
       <div className="absolute inset-0" style={{ background: "var(--bp-scrim-side)" }} />
@@ -266,22 +305,28 @@ export function BpQueueStage({
         style={{ background: VEIL, opacity: dimmed ? 1 : 0 }}
       />
 
-      <BpQueueEdge
-        side="start"
-        faded={atStart}
-        lit={focused}
-        refused={refused}
-        reduce={reduce}
-        rtl={rtl}
-      />
-      <BpQueueEdge
-        side="end"
-        faded={atEnd}
-        lit={focused}
-        refused={refused}
-        reduce={reduce}
-        rtl={rtl}
-      />
+      {!(studio && loading) && (
+        <>
+          <BpQueueEdge
+            side="start"
+            faded={atStart}
+            lit={focused}
+            refused={refused}
+            reduce={reduce}
+            rtl={rtl}
+            studio={studio}
+          />
+          <BpQueueEdge
+            side="end"
+            faded={atEnd}
+            lit={focused}
+            refused={refused}
+            reduce={reduce}
+            rtl={rtl}
+            studio={studio}
+          />
+        </>
+      )}
     </div>
   );
 }
@@ -342,6 +387,7 @@ export function BpQueueThumb({ index, total }: { index: number; total: number })
   // an inline style, and an inline style cannot be beaten by a motion-reduce:
   // utility class, so the setting has to be answered in the value itself.
   const reduce = useReducedMotion();
+  const studio = useBpStudio();
   const at = total > 0 ? Math.min(Math.max(index, 0), total - 1) / total : 0;
   // Bare track while the run is still unknown. A full-width thumb over an empty
   // pool would claim the queue was finished.
@@ -354,7 +400,7 @@ export function BpQueueThumb({ index, total }: { index: number; total: number })
       style={{ bottom: BP_QUEUE_HINT_CLEAR, zIndex: 10 }}
     >
       <span
-        className="absolute inset-y-0 bg-ink opacity-55"
+        className={`absolute inset-y-0 bg-ink ${studio ? "" : "opacity-55"}`}
         style={{
           insetInlineStart: `${at * 100}%`,
           width: `${width}%`,

@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
+import { useInstallFeatures } from "@/lib/features/install";
 import { resolveAnimeSourceReading, type AnimeReadingSource } from "@/lib/manga/anime-adaptation";
 import { useView } from "@/lib/view";
 
 export function HeroMangaAdaptation({ meta }: { meta: Meta }) {
   const t = useT();
   const { openEBook, openManga } = useView();
+  const ebookEnabled = useInstallFeatures().ebook;
   const [source, setSource] = useState<AnimeReadingSource | null>(null);
 
   useEffect(() => {
@@ -24,6 +26,7 @@ export function HeroMangaAdaptation({ meta }: { meta: Meta }) {
 
   if (!source) return null;
   const { kind, node } = source;
+  if (kind === "ebook" && !ebookEnabled) return null;
 
   const open = async () => {
     if (kind === "ebook") {

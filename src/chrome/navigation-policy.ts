@@ -21,17 +21,20 @@ export type NavigationPolicy = {
   hiddenTabs: Record<string, boolean>;
 };
 
-export const PRIMARY_NAV_IDS = new Set([
+/** The menu's first block. Everything else follows after a gap, in NAV_ITEMS order. */
+export const PRIMARY_NAV_IDS: ReadonlySet<string> = new Set([
   "home",
-  "discover",
-  "catalogs",
+  "anime",
+  "manga",
   "movies",
   "shows",
   "kids",
-  "anime",
-  "live",
   "sports",
+  "live",
   "vod",
+  "games",
+  "subling",
+  "video-sites",
 ]);
 
 export function customizeNavigation<T extends NavigationItem>(

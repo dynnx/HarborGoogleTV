@@ -1,7 +1,11 @@
+import { sha256Hex } from "@/lib/digest";
 import { safeFetch } from "@/lib/safe-fetch";
 import { assertSafeUrl } from "@/lib/manga/plugins/host-http";
 import { PluginWorker } from "@/lib/manga/plugins/worker-host";
 import type { InstalledPlugin } from "@/lib/manga/plugins/types";
+import type { AddonField } from "@/lib/addon-formats/shared/text";
+import { harborEbookSource } from "./harbor-ebook";
+import { lnreaderManifests, proveLnreader } from "./lnreader";
 
 export type EBookPluginManifest = {
   id: string;
@@ -11,6 +15,9 @@ export type EBookPluginManifest = {
   nsfw: boolean;
   icon?: string;
   entry: string;
+  format?: "lnreader";
+  /** The website an LNReader plugin reads. */
+  site?: string;
 };
 
 export type EBookPluginRepo = { name: string; url: string; plugins: EBookPluginManifest[] };
@@ -23,6 +30,8 @@ const listeners = new Set<() => void>();
 let dbPromise: Promise<IDBDatabase> | null = null;
 let repos: string[] = [];
 let plugins: InstalledPlugin[] = [];
+let known = false;
+let unreadable = false;
 
 function openDb(): Promise<IDBDatabase> {
   return (dbPromise ??= new Promise((resolve, reject) => {
@@ -44,7 +53,10 @@ function all<T>(store: string): Promise<T[]> {
       new Promise((resolve) => {
         const request = db.transaction(store).objectStore(store).getAll();
         request.onsuccess = () => resolve((request.result ?? []) as T[]);
-        request.onerror = () => resolve([]);
+        request.onerror = () => {
+          unreadable = true;
+          resolve([]);
+        };
       }),
   );
 }
@@ -101,17 +113,14 @@ function notify(): void {
   for (const listener of listeners) listener();
 }
 
+const BOOK_TYPES = new Set(["ebook", "novel", "book", "books"]);
+const isBookType = (value: unknown) =>
+  typeof value === "string" && BOOK_TYPES.has(value.toLowerCase());
+
 function manifest(value: unknown, ebookRepo: boolean): EBookPluginManifest | null {
   if (!value || typeof value !== "object") return null;
   const row = value as Record<string, unknown>;
-  if (
-    !ebookRepo &&
-    row.type !== "ebook" &&
-    row.mediaType !== "ebook" &&
-    row.type !== "novel" &&
-    row.mediaType !== "novel"
-  )
-    return null;
+  if (!ebookRepo && !isBookType(row.type) && !isBookType(row.mediaType)) return null;
   if (typeof row.id !== "string" || typeof row.name !== "string" || typeof row.entry !== "string")
     return null;
   return {
@@ -122,6 +131,7 @@ function manifest(value: unknown, ebookRepo: boolean): EBookPluginManifest | nul
     lang: typeof row.lang === "string" ? row.lang : "en",
     nsfw: row.nsfw === true,
     icon: typeof row.icon === "string" ? row.icon : undefined,
+    site: typeof row.site === "string" ? row.site : undefined,
   };
 }
 
@@ -130,12 +140,14 @@ export async function browseEBookRepo(url: string): Promise<EBookPluginRepo> {
   const response = await safeFetch(target, { signal: AbortSignal.timeout(20_000) });
   if (!response.ok) throw new Error(`Repository HTTP ${response.status}`);
   const value = JSON.parse(await response.text()) as Record<string, unknown>;
-  const isEBook =
-    value.type === "ebook" ||
-    value.mediaType === "ebook" ||
-    value.type === "novel" ||
-    value.mediaType === "novel";
-  const rows = Array.isArray(value.plugins) ? value.plugins : [];
+  const lnreader = lnreaderManifests(value);
+  if (lnreader) return { name: "LNReader", url: target, plugins: lnreader };
+  const isEBook = isBookType(value.type) || isBookType(value.mediaType);
+  const rows = Array.isArray(value.plugins)
+    ? value.plugins
+    : Array.isArray(value.extensions)
+      ? value.extensions
+      : [];
   return {
     name: typeof value.name === "string" ? value.name : "Repository",
     url: target,
@@ -145,7 +157,11 @@ export async function browseEBookRepo(url: string): Promise<EBookPluginRepo> {
   };
 }
 
+/** False until the installed extensions have been read once, without an error. */
+export const ebookExtensionsKnown = (): boolean => known;
+
 export async function loadEBookExtensions(): Promise<void> {
+  unreadable = false;
   let [repoRows, pluginRows] = await Promise.all([
     all<{ url: string }>(REPOS),
     all<InstalledPlugin>(PLUGINS),
@@ -160,6 +176,7 @@ export async function loadEBookExtensions(): Promise<void> {
   }
   repos = repoRows.map((row) => row.url);
   plugins = pluginRows;
+  known = known || !unreadable;
   notify();
 }
 
@@ -200,20 +217,62 @@ export async function installEBookPlugin(
   if (!response.ok) throw new Error(`Extension HTTP ${response.status}`);
   const source = await response.text();
   if (source.length > 2 * 1024 * 1024) throw new Error("Extension is too large");
-  const hash = Array.from(
-    new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source))),
-  )
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
+  const hash = await sha256Hex(source);
+  const plugin =
+    item.format === "lnreader"
+      ? await lnreaderPlugin(item, repoUrl, source, hash)
+      : await harborPlugin(item, repoUrl, source, hash);
+  await put(PLUGINS, plugin);
+  plugins = [...plugins.filter((current) => current.id !== plugin.id), plugin];
+  notify();
+}
+
+async function lnreaderPlugin(
+  { site, ...item }: EBookPluginManifest,
+  repoUrl: string,
+  source: string,
+  hash: string,
+): Promise<InstalledPlugin> {
+  const held = plugins.find((current) => current.id === item.id);
   const plugin: InstalledPlugin = {
     ...item,
     repoUrl,
+    baseUrl: site,
     source,
     hash,
-    enabled: true,
+    enabled: held?.enabled ?? true,
     hasTags: false,
+    config: held?.config,
   };
-  const worker = new PluginWorker(plugin);
+  return { ...plugin, fields: await proveLnreader(plugin) };
+}
+
+async function harborPlugin(
+  { site, ...item }: EBookPluginManifest,
+  repoUrl: string,
+  source: string,
+  hash: string,
+): Promise<InstalledPlugin> {
+  // An update keeps whether it was on and what the person set.
+  const held = plugins.find((current) => current.id === item.id);
+  const plugin: InstalledPlugin = {
+    ...item,
+    format: undefined,
+    repoUrl,
+    baseUrl: site,
+    source,
+    hash,
+    enabled: held?.enabled ?? true,
+    hasTags: false,
+    config: held?.config,
+  };
+  return { ...plugin, fields: await proveMethods(plugin) };
+}
+
+/** Starts the extension once in Harbor's book runtime, which refuses one without the methods a
+ * book source needs, and reads the settings it declares. */
+async function proveMethods(plugin: InstalledPlugin): Promise<AddonField[]> {
+  const worker = new PluginWorker(plugin, { source: () => harborEbookSource(plugin) });
   try {
     const meta = await worker.meta();
     const methods = new Set(meta.methods ?? []);
@@ -222,18 +281,31 @@ export async function installEBookPlugin(
       (!methods.has("content") && !methods.has("pageUrls"))
     )
       throw new Error("Extension is missing required eBook methods");
+    const fields = await worker.call("settings", [], 10_000);
+    return Array.isArray(fields) ? (fields as AddonField[]) : [];
   } finally {
     worker.dispose();
   }
-  await put(PLUGINS, plugin);
-  plugins = [...plugins.filter((current) => current.id !== plugin.id), plugin];
-  notify();
 }
 
-export async function setEBookPluginEnabled(id: string, enabled: boolean): Promise<void> {
+export function setEBookPluginEnabled(id: string, enabled: boolean): Promise<void> {
+  return change(id, () => ({ enabled }));
+}
+
+export function saveEBookPluginSettings(
+  id: string,
+  values: Record<string, string | boolean>,
+): Promise<void> {
+  return change(id, (plugin) => ({ config: { ...plugin.config, ...values } }));
+}
+
+async function change(
+  id: string,
+  edit: (plugin: InstalledPlugin) => Partial<InstalledPlugin>,
+): Promise<void> {
   const plugin = plugins.find((item) => item.id === id);
   if (!plugin) return;
-  const next = { ...plugin, enabled };
+  const next = { ...plugin, ...edit(plugin) };
   await put(PLUGINS, next);
   plugins = plugins.map((item) => (item.id === id ? next : item));
   notify();

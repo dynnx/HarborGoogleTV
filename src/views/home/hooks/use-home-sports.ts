@@ -8,6 +8,7 @@ import {
 import { useSportsEnabled } from "@/lib/sports/enabled";
 import { useFavourites } from "@/lib/sports/favourites";
 import { homeSportsPicks, pickHomeGames } from "@/lib/sports/home-games";
+import { shownSportsLeagues } from "@/lib/sports/personalization";
 import { mergeSlices } from "@/lib/sports/hub-cache";
 import { dayStamp, HUB_LEAGUES } from "@/lib/sports/hub-data";
 import { useTabLocked } from "@/lib/parental";
@@ -38,18 +39,19 @@ export function useHomeSportsWanted(): boolean {
 export function useHomeSports(active: boolean) {
   const { settings } = useSettings();
   const fav = useFavourites();
+  const leagues = useMemo(
+    () =>
+      shownSportsLeagues([...fav.leagues, ...settings.sportsLeagues], settings.sportsMainSports),
+    [fav.leagues, settings.sportsLeagues, settings.sportsMainSports],
+  );
   const picks = useMemo(
-    () => homeSportsPicks(fav, settings.sportsLeagues, settings.sportsOnlyMyTeams),
-    [fav, settings.sportsLeagues, settings.sportsOnlyMyTeams],
+    () => homeSportsPicks(fav, leagues, settings.sportsOnlyMyTeams),
+    [fav, leagues, settings.sportsOnlyMyTeams],
   );
   const tags = useMemo(() => {
-    const own = new Set(
-      settings.sportsOnlyMyTeams && fav.teams.length > 0
-        ? []
-        : [...fav.leagues, ...settings.sportsLeagues],
-    );
+    const own = new Set(settings.sportsOnlyMyTeams && fav.teams.length > 0 ? [] : leagues);
     return new Set(HUB_LEAGUES.filter((league) => own.has(league.key)).map((league) => league.tag));
-  }, [fav, settings.sportsLeagues, settings.sportsOnlyMyTeams]);
+  }, [fav.teams, leagues, settings.sportsOnlyMyTeams]);
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     if (!active) return;

@@ -18,7 +18,8 @@ export function useSports(opts: { enabled: boolean; leagues: string[] }): Sports
         .catch(() => {});
     };
     tick();
-    const timer = window.setInterval(tick, 12_000);
+    // Each league is a request of its own, so a long list is read less often.
+    const timer = window.setInterval(tick, leagues.length > 10 ? 45_000 : 12_000);
     const onVis = () => {
       if (document.visibilityState === "visible") tick();
     };

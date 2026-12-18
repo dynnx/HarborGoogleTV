@@ -6,8 +6,10 @@ import { normalizeRepoUrl } from "@/lib/streams/plugins/manifest";
 import { PluginError } from "@/lib/streams/plugins/types";
 import {
   looksLikeAndroidExtensionRepo,
+  looksLikeForeignRepo,
   looksLikeStremioAddon,
 } from "@/lib/streams/plugins/manifest";
+import { parseLnreaderListing } from "@/lib/addon-formats/lnreader/listing";
 import { ebookKind } from "./kinds/ebook";
 import { mangaKind } from "./kinds/manga";
 import { streamKind } from "./kinds/stream";
@@ -134,6 +136,9 @@ export async function detectRepoKind(rawUrl: string): Promise<{ kind: PluginKind
   const json = (
     parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {}
   ) as Record<string, unknown>;
+  if (parseLnreaderListing(parsed).length) return { kind: "ebook", url };
+  // A list made for Seanime can mix manga with video, so one repository holds both.
+  if (looksLikeForeignRepo(parsed, url)) return { kind: "stream", url };
   if (looksLikeAndroidExtensionRepo(json, parsed)) return { kind: "stream", url };
   if (looksLikeStremioAddon(json)) throw new PluginError("stremio-addon");
   if (Array.isArray(json.scrapers)) return { kind: "stream", url };

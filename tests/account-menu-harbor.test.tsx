@@ -75,8 +75,25 @@ async function fixture(harborSignedIn = false, stremioSignedIn = false, kid = fa
   const navigation: unknown[][] = [];
   const picker: unknown[] = [];
   const accountRequests: string[] = [];
+  const watchers = new Set<() => void>();
+  let gitHubUser = harborSignedIn ? { login: "sam" } : null;
+  const gitHub = (login: string | null) =>
+    React.act(() => {
+      gitHubUser = login ? { login } : null;
+      for (const changed of watchers) changed();
+    });
   let dialogReturnFocus: HTMLElement | null | undefined;
   let signOuts = 0;
+  const dialog =
+    (label: string) =>
+    ({ onClose, returnFocus }: { onClose: () => void; returnFocus?: HTMLElement | null }) => {
+      dialogReturnFocus = returnFocus;
+      return React.createElement(
+        "div",
+        { role: "dialog", "aria-label": label },
+        React.createElement("button", { onClick: onClose }, "Close"),
+      );
+    };
   const dependencies: Record<string, any> = {
     react: React,
     "react/jsx-runtime": jsxRuntime,
@@ -98,7 +115,23 @@ async function fixture(harborSignedIn = false, stremioSignedIn = false, kid = fa
         throw new Error("Unexpected account request");
       },
     },
-    "@/lib/i18n": { useT: () => (key: string) => translations[key] ?? key },
+    "@/lib/i18n": {
+      useT:
+        () =>
+        (key: string, values: Record<string, string> = {}) =>
+          (translations[key] ?? key).replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all),
+    },
+    "@/lib/cloud/use-github-account": {
+      useCloudState: () => ({
+        user: React.useSyncExternalStore(
+          (changed) => {
+            watchers.add(changed);
+            return () => watchers.delete(changed);
+          },
+          () => gitHubUser,
+        ),
+      }),
+    },
     "@/lib/auth": {
       useAuth: () => ({
         user: stremioSignedIn
@@ -178,22 +211,8 @@ async function fixture(harborSignedIn = false, stremioSignedIn = false, kid = fa
     "@/components/auth-modal": {
       AuthModal: () => React.createElement("div", { role: "dialog" }, "Stremio sign in"),
     },
-    "@/views/account/harbor-account-dialog": {
-      HarborAccountDialog: ({
-        onClose,
-        returnFocus,
-      }: {
-        onClose: () => void;
-        returnFocus?: HTMLElement | null;
-      }) => {
-        dialogReturnFocus = returnFocus;
-        return React.createElement(
-          "div",
-          { role: "dialog", "aria-label": "Harbor account" },
-          React.createElement("button", { onClick: onClose }, "Close"),
-        );
-      },
-    },
+    "@/views/account/github-account-dialog": { GitHubAccountDialog: dialog("GitHub account") },
+    "@/views/account/harbor-account-dialog": { HarborAccountDialog: dialog("Harbor account") },
     "@/components/parental-pin-modal": { ParentalPinModal: () => null },
     "@/lib/profile-password": { verifyProfilePassword: async () => true },
     "@/chrome/sidebar/status-control": { StatusDot: () => null, StatusPicker: () => null },
@@ -273,6 +292,7 @@ async function fixture(harborSignedIn = false, stremioSignedIn = false, kid = fa
     navigation,
     picker,
     accountRequests,
+    gitHub,
     render,
     renderSidebar,
     button,
@@ -303,7 +323,7 @@ for (const harborSignedIn of [false, true]) {
     test(`Harbor status and account action are independent of Stremio (Harbor=${harborSignedIn}, Stremio=${stremioSignedIn})`, async () => {
       const f = await fixture(harborSignedIn, stremioSignedIn);
       try {
-        const status = harborSignedIn ? "Signed in to Harbor" : "Signed out of Harbor";
+        const status = harborSignedIn ? "Synced as sam" : "Not synced";
         assert.ok(
           document.querySelector("[data-harbor-sidebar-label]")!.textContent!.includes(status),
         );
@@ -316,7 +336,7 @@ for (const harborSignedIn of [false, true]) {
         );
         assert.ok(!panel.textContent!.includes("stremio@example.invalid"));
         assert.ok(!panel.textContent!.includes("Sign out of Stremio"));
-        await f.click(f.button(harborSignedIn ? "Sign out of Harbor" : "Sign in to Harbor"));
+        await f.click(f.button(harborSignedIn ? "Sync and account" : "Sign in with GitHub"));
         assert.deepEqual(f.navigation, []);
         assert.equal(
           document.querySelector(".harbor-profile-dropdown"),
@@ -324,17 +344,11 @@ for (const harborSignedIn of [false, true]) {
           "the account action closes the menu",
         );
         assert.equal(f.signOuts(), 0);
-        if (harborSignedIn) {
-          assert.equal(f.auth.currentAuthor(), null);
-          assert.equal(f.accountRequests.length, 1);
-          assert.equal(document.querySelector("[role='dialog']"), null);
-        } else {
-          assert.equal(
-            document.querySelector("[role='dialog']")!.getAttribute("aria-label"),
-            "Harbor account",
-          );
-          assert.equal(f.accountRequests.length, 0);
-        }
+        assert.equal(
+          document.querySelector("[role='dialog']")!.getAttribute("aria-label"),
+          "GitHub account",
+        );
+        assert.equal(f.accountRequests.length, 0);
       } finally {
         await f.close();
       }
@@ -342,29 +356,18 @@ for (const harborSignedIn of [false, true]) {
   }
 }
 
-test("Harbor sign-in, sign-out and local-profile switching update the mounted subtitle", async () => {
+test("signing in to GitHub updates the mounted subtitle and covers every local profile", async () => {
   const f = await fixture(false, true);
   const subtitle = () => document.querySelector("[data-harbor-sidebar-label]")!.textContent!;
   try {
-    assert.ok(subtitle().includes("Signed out of Harbor"));
-    await React.act(() =>
-      f.auth.applyAuthResult({
-        token: "signed-in",
-        user: { id: "first", username: "Account name" },
-      }),
-    );
-    assert.ok(subtitle().includes("Signed in to Harbor"));
+    assert.ok(subtitle().includes("Not synced"));
+    await f.gitHub("sam");
+    assert.ok(subtitle().includes("Synced as sam"));
     await f.switchProfile(1);
     assert.ok(subtitle().includes("Other local profile"));
-    assert.ok(subtitle().includes("Signed in to Harbor"));
-    await React.act(() => f.auth.logoutAuthor());
-    assert.ok(subtitle().includes("Signed out of Harbor"));
-    await f.switchProfile(0);
-    assert.ok(subtitle().includes("Local captain"));
-    assert.ok(
-      subtitle().includes("Signed in to Harbor"),
-      "each local profile retains its own Harbor session",
-    );
+    assert.ok(subtitle().includes("Synced as sam"));
+    await f.gitHub(null);
+    assert.ok(subtitle().includes("Not synced"));
   } finally {
     await f.close();
   }
@@ -393,7 +396,7 @@ test("Harbor account access preserves local profile identity, avatar and profile
 test("the signed-out subtitle opens Harbor authentication separately from the profile menu", async () => {
   const f = await fixture(false, true);
   try {
-    const signin = f.button("Sign in to Harbor");
+    const signin = f.button("Sign in with GitHub");
     const profileTrigger = document.querySelector<HTMLButtonElement>(
       "button[aria-haspopup='menu']",
     )!;
@@ -427,11 +430,11 @@ test("Settings sidebar follows Harbor authentication while preserving the local 
   try {
     await f.renderSidebar();
     const rail = document.querySelector(".hset-rail-me")!;
-    assert.equal(rail.querySelector(".hset-rail-me-sub")!.textContent, "Signed in to Harbor");
+    assert.equal(rail.querySelector(".hset-rail-me-sub")!.textContent, "Synced as sam");
     assert.equal(rail.querySelector(".hset-rail-me-name")!.textContent, "Local captain");
     assert.equal(rail.querySelector("img")!.getAttribute("src"), "/local-avatar.png");
-    await React.act(() => f.auth.logoutAuthor());
-    assert.equal(rail.querySelector(".hset-rail-me-sub")!.textContent, "Signed out of Harbor");
+    await f.gitHub(null);
+    assert.equal(rail.querySelector(".hset-rail-me-sub")!.textContent, "Not synced");
     assert.equal(rail.querySelector(".hset-rail-me-name")!.textContent, "Local captain");
     assert.equal(rail.querySelector("img")!.getAttribute("src"), "/local-avatar.png");
     assert.equal(f.signOuts(), 0);
@@ -443,7 +446,7 @@ test("Settings sidebar follows Harbor authentication while preserving the local 
 test("a Harbor popup closes on profile switch without changing either profile's session", async () => {
   const f = await fixture(false, true);
   try {
-    await f.click(f.button("Sign in to Harbor"));
+    await f.click(f.button("Sign in with GitHub"));
     assert.ok(document.querySelector("[role='dialog']"));
     await f.switchProfile(1);
     await f.render();
@@ -459,12 +462,12 @@ test("a Harbor popup closes on profile switch without changing either profile's 
 test("child profiles do not expose an account action through the subtitle or dropdown", async () => {
   const f = await fixture(false, true, true);
   try {
-    assert.equal(document.querySelector('[aria-label="Sign in to Harbor"]'), null);
+    assert.equal(document.querySelector('[aria-label="Sign in with GitHub"]'), null);
     await f.open();
     assert.ok(
       !document
         .querySelector(".harbor-profile-dropdown")!
-        .textContent!.includes("Sign in to Harbor"),
+        .textContent!.includes("Sign in with GitHub"),
     );
     assert.equal(document.querySelector("[role='dialog']"), null);
   } finally {
@@ -477,11 +480,11 @@ test("floating account menu opens Harbor authentication and closes itself", asyn
   try {
     await f.renderFloating();
     await f.openFloating();
-    await f.click(f.button("Sign in to Harbor"));
+    await f.click(f.button("Sign in with GitHub"));
     assert.equal(document.querySelector(".harbor-profile-dropdown"), null);
     assert.equal(
       document.querySelector("[role='dialog']")!.getAttribute("aria-label"),
-      "Harbor account",
+      "GitHub account",
     );
     assert.equal(f.signOuts(), 0);
     assert.deepEqual(f.navigation, []);
@@ -494,9 +497,9 @@ test("collapsed profile rows retain sign-in access through the dropdown", async 
   const f = await fixture(false, false);
   try {
     await f.render("row", true);
-    assert.equal(document.querySelector('[aria-label="Sign in to Harbor"]'), null);
+    assert.equal(document.querySelector('[aria-label="Sign in with GitHub"]'), null);
     await f.open();
-    await f.click(f.button("Sign in to Harbor"));
+    await f.click(f.button("Sign in with GitHub"));
     assert.ok(document.querySelector("[role='dialog']"));
   } finally {
     await f.close();
@@ -509,7 +512,7 @@ test("dropdown login supplies its permanent profile trigger as the dialog focus 
     await f.render("pill");
     const trigger = document.querySelector<HTMLButtonElement>("button[aria-haspopup='menu']")!;
     await f.open();
-    await f.click(f.button("Sign in to Harbor"));
+    await f.click(f.button("Sign in with GitHub"));
     assert.ok(
       f.dialogReturnFocus() === trigger,
       "the dialog receives the connected profile trigger",
@@ -528,7 +531,7 @@ test("floating login retains the original theme trigger after its menu item disa
     trigger.textContent = "Theme profile";
     document.body.append(trigger);
     await f.openFloating(trigger);
-    await f.click(f.button("Sign in to Harbor"));
+    await f.click(f.button("Sign in with GitHub"));
     assert.ok(f.dialogReturnFocus() === trigger, "the dialog receives the connected theme trigger");
     assert.equal(trigger.isConnected, true);
   } finally {
@@ -556,7 +559,7 @@ test("pressing a floating menu action does not dismiss it before the click", asy
   try {
     await f.renderFloating();
     await f.openFloating();
-    const signin = f.button("Sign in to Harbor");
+    const signin = f.button("Sign in with GitHub");
     await React.act(() =>
       signin.dispatchEvent(new window.MouseEvent("mousedown", { bubbles: true })),
     );

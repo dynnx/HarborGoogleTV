@@ -295,6 +295,7 @@ test("provider warning does not retain a previous account result during a switch
     "react/jsx-runtime": runtime,
     "@/lib/settings": { useSettings: () => ({ settings: { cinemetaEnabled: false } }) },
     "@/lib/auth": { useAuth: () => ({ authKey }) },
+    "@/lib/features/install": { useInstallFeatures: () => ({ ebook: false }) },
     "@/lib/i18n": { useT: () => (text) => text },
     "./provider-keys": { useProviderKeys: () => ({ keyRow: () => null }) },
     "@/lib/meta-resource": {

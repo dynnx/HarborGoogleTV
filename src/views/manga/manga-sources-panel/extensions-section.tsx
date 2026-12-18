@@ -12,6 +12,7 @@ import {
   mangayomiSourcesSync,
   subscribeMangayomiSources,
 } from "@/lib/manga/sources/mangayomi/store";
+import { confirmStranger } from "@/lib/plugins/trust";
 import { CARD, INPUT } from "./shared";
 import { ExtensionLink } from "./extension-link";
 import { RepoCard } from "./extensions/repo-card";
@@ -88,6 +89,7 @@ export function ExtensionsSection() {
       setError(t("Enter a valid http(s):// URL"));
       return;
     }
+    if (!repoUrlsSync().includes(value) && !(await confirmStranger(t, [value]))) return;
     setAdding(true);
     setError(null);
     try {

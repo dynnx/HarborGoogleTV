@@ -22,6 +22,8 @@ export function errorText(t: T, e: unknown): string {
       return t(
         "Plugins are disabled for this installation. Use Modify installation in Settings to enable them.",
       );
+    case "not-supported":
+      return t(detail);
     case "only-https":
       return t("Only https links are accepted.");
     case "no-answer":
@@ -57,6 +59,35 @@ export function errorText(t: T, e: unknown): string {
     default:
       return t("Failed: {error}", { error: detail });
   }
+}
+
+/** Said once about a list, so nobody looks for an extension that was left out of it. */
+export function skippedText(t: T, count: number): string {
+  return count === 1
+    ? t("1 more in that list is made in a way Harbor can't run.")
+    : t("{count} more in that list are made in a way Harbor can't run.", { count });
+}
+
+const FORMAT_LABELS: Record<string, string> = {
+  "provider-script": "Script",
+  "android-extension": "Android",
+  "seanime-stream": "Seanime",
+  "seanime-torrent": "Seanime",
+  sora: "Sora",
+  seanime: "Seanime",
+  lnreader: "LNReader",
+  aidoku: "Aidoku",
+};
+
+export function formatLabel(t: T, format: string): string | null {
+  return FORMAT_LABELS[format] ? t(FORMAT_LABELS[format]) : null;
+}
+
+/** What a row of a mixed Seanime list gives, as the list itself says only "Streams". */
+export function entryKindLabel(t: T, format: string): string | null {
+  if (format === "seanime-manga") return t("Manga");
+  if (format === "seanime-torrent") return t("Torrents");
+  return null;
 }
 
 export function kindLabel(t: T, kind: PluginKind): string {

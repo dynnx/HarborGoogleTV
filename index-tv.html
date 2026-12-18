@@ -114,6 +114,16 @@
       #boot[data-leaving="true"] {
         opacity: 0;
       }
+      /* Studio: the colours the app itself opens with. Set by the script below. */
+      #boot[data-studio] .arc {
+        stroke: #f3f3f3;
+      }
+      #boot[data-studio="own"] {
+        background: #0c0d10;
+      }
+      #boot[data-studio="grey"] {
+        background: #1a1a1a;
+      }
       #boot svg {
         display: block;
       }
@@ -223,6 +233,26 @@
         </svg>
       </span>
     </div>
+    <script>
+      /* Same answer as bpStudioOn: every theme but Harbor classic, never for kids.
+         A blob from before Studio became the default is moved to it on load. */
+      try {
+        var saved = JSON.parse(localStorage.getItem("harbor.settings") || "{}");
+        var preset = (saved.theme && saved.theme.preset) || "studio";
+        if (preset === "cool-grey" && saved._studioDefaultV1 !== true) preset = "studio";
+        var who = JSON.parse(localStorage.getItem("harbor.profiles.v1") || "{}");
+        var kid = (who.profiles || []).some(function (p) {
+          return p.id === who.activeId && p.kid;
+        });
+        if (preset !== "cool-grey" && !kid)
+          document
+            .getElementById("boot")
+            .setAttribute(
+              "data-studio",
+              { studio: "own", "studio-grey": "grey" }[preset] || "theme",
+            );
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script>
       try {

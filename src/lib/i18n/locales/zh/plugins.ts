@@ -109,6 +109,8 @@ const plugins: Record<string, string> = {
   "Check repositories daily": "每天检查仓库",
   "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
     "每天一次查找更新版本并在此显示更新按钮。Harbor 绝不会自行安装更新。",
+  "Settings this plugin asked for. Stored only in this browser and on your Harbor server.":
+    "此脚本插件请求的设置。仅保存在此浏览器和你的 Harbor 服务器上。",
   "Settings this plugin asked for. Stored on this computer only.":
     "此脚本插件请求的设置。仅保存在这台电脑上。",
   "This plugin's settings form failed to load: {error}": "无法加载此脚本插件的设置表单：{error}",
@@ -118,6 +120,12 @@ const plugins: Record<string, string> = {
   "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
     "在 Harbor 不了解的网站上查找播放源、漫画和书籍的小脚本，从你选择的仓库安装。",
   "Remove all": "全部移除",
+  "{count} plugin": "{count} 个脚本插件",
+  "{count} update available": "{count} 个可用更新",
+  "Added {repo} with {count} provider.": "已添加 {repo}，包含 {count} 个提供源。",
+  "Found {count} stream for {title} in {seconds}s": "在 {seconds} 秒内为 {title} 找到 {count} 个播放源",
+  "Found {count} stream in {seconds}s.": "在 {seconds} 秒内找到 {count} 个播放源。",
+  "{requests} request": "{requests} 次请求",
 };
 
 export default plugins;

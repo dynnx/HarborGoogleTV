@@ -166,3 +166,21 @@ test("streams wrapped in an object and long lists are handled", () => {
   assert.equal(parseSizeBytes(12345), 12345);
   assert.equal(parseSizeBytes("big"), undefined);
 });
+
+test("names taken from a web page are shown with their real characters, links stay as they are", () => {
+  const [stream] = toStreams(
+    [
+      {
+        name: "A &amp; B",
+        title: "Ocean&#39;s Eleven &#x27;01 &bogus; &quot;HD&quot;",
+        filename: "Ocean&#039;s.Eleven.2001.1080p.mkv",
+        url: "https://cdn.example.com/v.mp4?a=1&amp;b=2",
+      },
+    ],
+    ctx({ ...movie, title: "Ocean's Eleven", year: 2001 }),
+  );
+  assert.equal(stream.name, "A & B");
+  assert.equal(stream.title, "Ocean's Eleven '01 &bogus; \"HD\"");
+  assert.equal(stream.behaviorHints?.filename, "Ocean's.Eleven.2001.1080p.mkv");
+  assert.equal(stream.url, "https://cdn.example.com/v.mp4?a=1&amp;b=2");
+});

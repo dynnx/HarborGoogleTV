@@ -9,6 +9,7 @@ import {
   toggleNavHidden,
   type NavItem,
   type NavCustomization,
+  isNavItemInstalled,
 } from "@/chrome/nav-items";
 import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
@@ -27,14 +28,14 @@ export function NavEditor({
   onChange: (value: NavCustomization) => void;
 }) {
   const t = useT();
-  const gamesEnabled = useInstallFeatures().games;
+  const features = useInstallFeatures();
   const [dragId, setDragId] = useState<string | null>(null);
   const [drop, setDrop] = useState<{ id: string; pos: "before" | "after" } | null>(null);
 
   const byId = new Map<string, NavItem>(NAV_ITEMS.map((it) => [it.id, it]));
   const rows = effectiveNavOrder(cfg).flatMap((id) => {
     const item = byId.get(id);
-    return item && (item.id !== "games" || gamesEnabled) ? [item] : [];
+    return item && isNavItemInstalled(item.id, features) ? [item] : [];
   });
   const renamable = !ICON_ONLY.has(layout);
   const hasChanges =

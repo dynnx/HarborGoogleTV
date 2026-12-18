@@ -3,6 +3,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { FolderOpen, RotateCcw } from "../icons";
 import { useEffect, useState, type ReactNode } from "react";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { captureDir } from "@/lib/player/capture-path";
@@ -14,6 +15,7 @@ import { BADGE_BASE } from "./choice";
 export function DownloadsSection() {
   const { settings, update } = useSettings();
   const t = useT();
+  const ebookEnabled = useInstallFeatures().ebook;
   const [systemDefault, setSystemDefault] = useState<string>("");
   const [loadingDefault, setLoadingDefault] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -83,24 +85,26 @@ export function DownloadsSection() {
           onChange={(v) => update({ downloadCreateFolders: v })}
         />
       </DownloadLocation>
-      <DownloadLocation
-        title={t("eBooks")}
-        current={settings.ebookDownloadDir || settings.downloadDir || systemDefault}
-        loading={loadingDefault}
-        custom={!!settings.ebookDownloadDir}
-        onChoose={() => void pickFolder("ebook")}
-        onReset={() => update({ ebookDownloadDir: "" })}
-        onReveal={() =>
-          void revealCurrent(settings.ebookDownloadDir || settings.downloadDir || systemDefault)
-        }
-      >
-        <ToggleRow
-          label={t("Create folders for eBooks")}
-          sub={t("Each title gets its own folder holding its EPUB or PDF.")}
-          value={settings.ebookDownloadCreateFolders}
-          onChange={(value) => update({ ebookDownloadCreateFolders: value })}
-        />
-      </DownloadLocation>
+      {ebookEnabled && (
+        <DownloadLocation
+          title={t("eBooks")}
+          current={settings.ebookDownloadDir || settings.downloadDir || systemDefault}
+          loading={loadingDefault}
+          custom={!!settings.ebookDownloadDir}
+          onChoose={() => void pickFolder("ebook")}
+          onReset={() => update({ ebookDownloadDir: "" })}
+          onReveal={() =>
+            void revealCurrent(settings.ebookDownloadDir || settings.downloadDir || systemDefault)
+          }
+        >
+          <ToggleRow
+            label={t("Create folders for eBooks")}
+            sub={t("Each title gets its own folder holding its EPUB or PDF.")}
+            value={settings.ebookDownloadCreateFolders}
+            onChange={(value) => update({ ebookDownloadCreateFolders: value })}
+          />
+        </DownloadLocation>
+      )}
       <CaptureFolders onError={setError} />
       {error && (
         <p role="alert" className="text-[15px] text-danger">

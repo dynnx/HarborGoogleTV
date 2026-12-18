@@ -2,6 +2,7 @@ import { Gauge } from "lucide-react";
 import { ThreeLiquidGlassSurface } from "@/components/ThreeLiquidGlassSurface";
 import { useT } from "@/lib/i18n";
 import { PLAYBACK_RATE_MAX, PLAYBACK_RATE_MIN } from "@/lib/seek-step";
+import { useBpStudio } from "@/views/big-picture/studio/use-bp-studio";
 import { hudPositionClass, JAKARTA, type VolumeHudPosition } from "./volume-indicator";
 
 export type SpeedIndicatorState = {
@@ -23,7 +24,23 @@ export function SpeedIndicator({
   avoidTopLock?: boolean;
 }) {
   const t = useT();
+  const studio = useBpStudio();
   const normal = Math.abs(state.rate - 1) < 0.01;
+
+  if (studio) {
+    return (
+      <div
+        className={`pointer-events-none absolute z-30 flex w-64 items-center gap-3 rounded-full bg-elevated px-5 py-3 text-ink transition-opacity duration-200 motion-reduce:transition-none ${hudPositionClass(position, avoidTopLock)} ${state.visible ? "opacity-100" : "opacity-0"}`}
+      >
+        <Gauge size={20} strokeWidth={2} className="shrink-0" />
+        <span className="min-w-0 flex-1 text-[14px] text-ink-muted">{t("Speed")}</span>
+        <span className="shrink-0 text-[14px] font-medium tabular-nums">
+          {normal ? t("Normal") : `${Number(state.rate.toFixed(2))}×`}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`pointer-events-none absolute z-30 w-64 ${hudPositionClass(position, avoidTopLock)}`}

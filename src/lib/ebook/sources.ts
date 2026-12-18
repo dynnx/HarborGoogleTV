@@ -1,5 +1,14 @@
 import { setItemWithRecovery } from "@/lib/storage-recovery";
+import { releaseOwnServer, type OwnServer } from "@/lib/own-servers/store";
 import { GUTENDEX_BASE, GUTENDEX_NAME } from "./gutendex";
+import {
+  ARCHIVE_BASE,
+  ARCHIVE_NAME,
+  OPENLIBRARY_BASE,
+  OPENLIBRARY_NAME,
+  UNGLUE_BASE,
+  UNGLUE_NAME,
+} from "./open-catalogs";
 
 export type EBookHtmlSourceConfig = {
   name: string;
@@ -29,10 +38,22 @@ export type EBookHtmlSourceConfig = {
   headers?: Record<string, string>;
 };
 
+export type CatalogKind = "archive" | "openlibrary" | "unglue";
+export const CATALOGS: Record<CatalogKind, { name: string; base: string }> = {
+  archive: { name: ARCHIVE_NAME, base: ARCHIVE_BASE },
+  openlibrary: { name: OPENLIBRARY_NAME, base: OPENLIBRARY_BASE },
+  unglue: { name: UNGLUE_NAME, base: UNGLUE_BASE },
+};
+
+/** A person's own library server. Its address and login are kept in own-servers/store. */
+export type OwnServerSourceKind = "komga" | "kavita" | "opds";
+export const isOwnServerSource = (kind: unknown): kind is OwnServerSourceKind =>
+  kind === "komga" || kind === "kavita" || kind === "opds";
+
 export type EBookSource = {
   id: string;
   name: string;
-  kind: "local" | "html" | "gutendex";
+  kind: "local" | "html" | "gutendex" | CatalogKind | OwnServerSourceKind;
   location: string;
   iconUrl?: string;
   config?: EBookHtmlSourceConfig;
@@ -55,7 +76,13 @@ function read(): EBookSource[] {
             typeof source.id === "string" &&
             typeof source.name === "string" &&
             typeof source.location === "string" &&
-            (source.kind === "local" || source.kind === "html" || source.kind === "gutendex"),
+            (source.kind === "local" ||
+              source.kind === "html" ||
+              source.kind === "gutendex" ||
+              source.kind === "archive" ||
+              source.kind === "openlibrary" ||
+              source.kind === "unglue" ||
+              isOwnServerSource(source.kind)),
         )
       : [];
   } catch {
@@ -104,6 +131,35 @@ export function addEBookGutendex(): boolean {
   ]);
 }
 
+export function addEBookCatalog(kind: CatalogKind): boolean {
+  const catalog = CATALOGS[kind];
+  const sources = read();
+  const id = sourceId(kind, catalog.base);
+  if (sources.some((source) => source.id === id)) return true;
+  return write([...sources, { id, name: catalog.name, kind, location: catalog.base }]);
+}
+
+/** Puts a saved Komga, Kavita or OPDS server in the list, or updates it after an edit. */
+export function saveEBookOwnServer(server: OwnServer): boolean {
+  if (!isOwnServerSource(server.kind)) return false;
+  const next: EBookSource = {
+    id: server.id,
+    name: server.name,
+    kind: server.kind,
+    location: server.baseUrl,
+  };
+  const sources = read();
+  return write(
+    sources.some((source) => source.id === next.id)
+      ? sources.map((source) => (source.id === next.id ? next : source))
+      : [...sources, next],
+  );
+}
+
+export function hasEBookCatalog(kind: CatalogKind): boolean {
+  return read().some((source) => source.kind === kind);
+}
+
 export function hasEBookGutendex(): boolean {
   return read().some((source) => source.kind === "gutendex");
 }
@@ -145,5 +201,7 @@ export function addEBookHtmlSource(config: EBookHtmlSourceConfig): boolean {
 }
 
 export function removeEBookSource(id: string): void {
+  const removed = read().find((source) => source.id === id);
   write(read().filter((source) => source.id !== id));
+  if (isOwnServerSource(removed?.kind)) releaseOwnServer(id);
 }

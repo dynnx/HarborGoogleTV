@@ -100,6 +100,7 @@ export function BpTogetherRelay({
       </div>
       <ActionRow index={2}>
         <TogetherAction
+          primary
           label={checking && checking !== HARBOR_PUBLIC_RELAY ? t("Checking…") : t("Save and test")}
           disabled={checking !== null || !draft.trim()}
           restoreKey="together:save-relay"

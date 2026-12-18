@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 import { SFX } from "@/lib/sfx";
+import { useBpStudio } from "./studio";
 
 const SHELL =
   "group relative flex shrink-0 flex-col justify-between overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(14px,1.2vw,26px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)]";
+
+const STUDIO_SHELL =
+  "relative flex shrink-0 flex-col justify-between overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] p-[clamp(14px,1.2vw,26px)] text-start";
 
 // A band's way in, as a real cell rather than as decoration.
 //
@@ -38,6 +42,7 @@ export function BpLeadTile({
   ratio?: string;
   onSelect: () => void;
 }) {
+  const studio = useBpStudio();
   return (
     <button
       type="button"
@@ -50,10 +55,10 @@ export function BpLeadTile({
         onSelect();
       }}
       aria-label={`${label}, ${action}`}
-      className={SHELL}
+      className={studio ? STUDIO_SHELL : SHELL}
       style={{ width, aspectRatio: ratio }}
     >
-      {tint && (
+      {tint && !studio && (
         <span
           aria-hidden
           className="absolute inset-0 opacity-70"
@@ -64,10 +69,22 @@ export function BpLeadTile({
       )}
       <span className="relative flex min-h-0 flex-1 items-start">{mark}</span>
       <span className="relative flex flex-col gap-[clamp(2px,0.4vh,6px)]">
-        <span className="line-clamp-2 font-display text-[clamp(15px,2.2vh,29px)] font-semibold leading-tight tracking-[-0.01em] text-ink">
+        <span
+          className={`line-clamp-2 leading-tight text-ink ${
+            studio
+              ? "text-[clamp(15px,2.2vh,24px)] font-medium"
+              : "font-display text-[clamp(15px,2.2vh,29px)] font-semibold tracking-[-0.01em]"
+          }`}
+        >
           {label}
         </span>
-        <span className="truncate text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+        <span
+          className={`truncate ${
+            studio
+              ? "text-[clamp(13px,1.85vh,20px)] text-ink-muted"
+              : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
+          }`}
+        >
           {action}
         </span>
       </span>

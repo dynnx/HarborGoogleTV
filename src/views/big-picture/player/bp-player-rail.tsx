@@ -2,6 +2,7 @@ import { ArrowLeft, Captions, CaptionsOff, Volume2, VolumeX } from "lucide-react
 import { SFX } from "@/lib/sfx";
 import { runBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import type { BpPlayerSlotEntry } from "./bp-player-slots";
 import type { BpPlayback } from "./use-bp-playback";
 
@@ -10,6 +11,9 @@ import type { BpPlayback } from "./use-bp-playback";
 // GPU only stops paying for backdrop-filter once nothing on screen uses it.
 const CHIP =
   "flex h-[clamp(48px,5.6vh,68px)] shrink-0 items-center gap-[clamp(7px,0.7vw,13px)] rounded-full border border-[var(--bp-edge-2)] bg-[var(--bp-void)]/70 px-[clamp(16px,1.4vw,28px)] text-[clamp(14px,1.95vh,23px)] font-bold text-ink outline-none transition-colors duration-[var(--bp-dur-fast)]";
+// The chosen chip is white from aria-pressed, so it needs no class of its own.
+const S_CHIP =
+  "flex h-[clamp(46px,5.4vh,66px)] shrink-0 items-center gap-[clamp(7px,0.7vw,13px)] whitespace-nowrap rounded-full bg-[var(--bp-on)]/85 px-[clamp(16px,1.4vw,28px)] text-[clamp(14px,1.95vh,23px)] font-medium text-ink outline-none transition-colors duration-[var(--bp-dur-fast)]";
 
 function BpRailChip({
   label,
@@ -24,6 +28,7 @@ function BpRailChip({
   active?: boolean;
   onPress: () => void;
 }) {
+  const studio = useBpStudio();
   return (
     <button
       type="button"
@@ -35,7 +40,9 @@ function BpRailChip({
         SFX.click();
         onPress();
       }}
-      className={`${CHIP} ${active ? "border-transparent bg-[var(--bp-on)] text-ink" : ""}`}
+      className={
+        studio ? S_CHIP : `${CHIP} ${active ? "border-transparent bg-[var(--bp-on)] text-ink" : ""}`
+      }
     >
       {icon}
       {label}

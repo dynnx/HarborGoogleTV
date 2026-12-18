@@ -8,6 +8,7 @@ import type { Settings } from "@/lib/settings/types";
 import { isTop10, useTop10Version } from "@/lib/top10-set";
 import { useMetaWatched } from "@/lib/watched-flag";
 import { useInWatchlist } from "@/lib/watchlist";
+import { useBpCardLabels } from "./bp-card-labels";
 import { useBpT } from "./bp-i18n";
 import { BpScoreRow } from "./bp-score-chips";
 import type { BpCardBadge } from "./use-bp-card-badges";
@@ -72,7 +73,8 @@ export function useBpCardState(
   // Defaulting it here rather than in lib/settings/defaults.ts on purpose: that
   // file is shared, and flipping it there would turn the ribbon on for every
   // desktop user who has never asked for it.
-  const top10 = (isAndroidTv() || settings.top10Ribbon) && isTop10(meta.id, meta.name);
+  const labels = useBpCardLabels();
+  const top10 = labels && (isAndroidTv() || settings.top10Ribbon) && isTop10(meta.id, meta.name);
   return { inWatchlist, watched, inLocal, top10 };
 }
 

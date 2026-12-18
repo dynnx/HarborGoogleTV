@@ -192,6 +192,7 @@ test("Big Picture series cards mask artwork, title and synopsis with focus revea
       BpEpisodeStill: stub,
     },
     "./bp-detail-chrome": { bpShortDate: () => "" },
+    "../studio": { useBpStudio: () => false, BpsBadge: stub, BpsProgress: stub },
   });
   const props = {
     ep: {

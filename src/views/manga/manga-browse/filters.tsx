@@ -204,7 +204,7 @@ export function TagDropdown({
   }, []);
 
   const active = tags.find((t) => t.id === tagId);
-  const allLabel = "All Extensions";
+  const allLabel = tags.some((tag) => tag.group === "library") ? "All Libraries" : "All Extensions";
   const shown = useMemo(() => {
     const q = filter.trim().toLowerCase();
     return q ? tags.filter((t) => t.name.toLowerCase().includes(q)) : tags;

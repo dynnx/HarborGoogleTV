@@ -30,7 +30,10 @@ test("changing credentials at the same image URL fetches a replacement and relea
         return { ok: true, status: 200, body: "iVBORw0KGgo=", contentType: "image/png" };
       },
     },
-    "@/lib/manga/sources/suwayomi/auth-registry": { suwayomiAuthFor: () => auth },
+    "@/lib/manga/sources/suwayomi/auth-registry": {
+      suwayomiAuthFor: () => auth,
+      serverImageRequest: (url) => ({ url, headers: { authorization: auth } }),
+    },
     "@/lib/settings": { useSettings: () => ({ settings: { posterQuality: "max" } }) },
     "@/lib/idb-cache": {},
   };

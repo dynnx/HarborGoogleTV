@@ -51,7 +51,7 @@ export function BpStepSubtitles() {
                   data-bp-chip
                   aria-pressed={on}
                   onClick={() => toggle(lang)}
-                  className={`flex h-[clamp(54px,6.4vh,88px)] min-w-[44px] flex-1 items-center gap-[clamp(7px,0.7vw,13px)] rounded-[var(--bp-r-md)] border px-[clamp(11px,1vw,20px)] text-start transition-colors duration-[var(--bp-dur-fast)] ${
+                  className={`flex h-[clamp(54px,6.4vh,88px)] min-w-[44px] flex-1 items-center gap-[clamp(7px,0.7vw,13px)] rounded-[var(--bp-r-md)] border [[data-bp-studio]_&]:border-transparent px-[clamp(11px,1vw,20px)] text-start transition-colors duration-[var(--bp-dur-fast)] ${
                     on
                       ? "border-transparent bg-[var(--bp-glass)]"
                       : "border-[var(--bp-edge)] bg-[var(--bp-panel)]"
@@ -62,11 +62,11 @@ export function BpStepSubtitles() {
                   <span className="flex w-[clamp(24px,2.8vh,38px)] shrink-0 items-center justify-center">
                     <Flag language={lang} size="md" showLabel={false} />
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[clamp(12.5px,1.75vh,21px)] font-semibold text-ink">
+                  <span className="min-w-0 flex-1 truncate [[data-bp-studio]_&]:line-clamp-2 [[data-bp-studio]_&]:whitespace-normal [[data-bp-studio]_&]:leading-[1.2] text-[clamp(12.5px,1.75vh,21px)] font-semibold text-ink">
                     {lang}
                   </span>
                   {on && (
-                    <span className="flex h-[clamp(22px,2.7vh,36px)] w-[clamp(22px,2.7vh,36px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-void)] text-[clamp(11px,1.5vh,17px)] font-bold text-ink">
+                    <span className="flex h-[clamp(22px,2.7vh,36px)] w-[clamp(22px,2.7vh,36px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-void)] text-[clamp(11px,1.5vh,17px)] font-bold text-ink [[data-bp-studio]_&]:!text-[color:var(--color-ink)]">
                       {at + 1}
                     </span>
                   )}

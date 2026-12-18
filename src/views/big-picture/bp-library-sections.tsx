@@ -6,6 +6,13 @@ import { BpTile } from "./bp-tile";
 import { BpCwCard } from "./bp-cw-row";
 import { useBpT } from "./bp-i18n";
 import type { BpLibSection } from "./bp-library-types";
+import {
+  BpLibraryStudioPoster,
+  STUDIO_GRID_GAP,
+  STUDIO_POSTER_COLUMNS,
+  STUDIO_WIDE_COLUMNS,
+} from "./bp-library-studio";
+import { useBpStudio } from "./studio";
 
 // Height driven, NOT the width based BP_POSTER_COLUMNS a horizontal rail uses.
 // The library is a VERTICAL grid, so a poster whose height is 1.5x its own
@@ -35,6 +42,7 @@ export function BpLibrarySections({
   onSelect: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const nearRef = useRef(false);
   const autoRef = useRef(0);
@@ -84,14 +92,36 @@ export function BpLibrarySections({
       {sections.map((section) => (
         <section key={section.label || "all"} className="flex flex-col">
           {section.label && (
-            <h3 className="pt-[clamp(8px,1vh,16px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+            <h3
+              className={
+                studio
+                  ? "flex items-baseline gap-[10px] pt-[clamp(6px,1vh,14px)] text-[clamp(17px,2.4vh,27px)] font-semibold text-ink"
+                  : "pt-[clamp(8px,1vh,16px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
+              }
+            >
               {t(section.label)}
-              <span className="ms-2 opacity-60">{section.total}</span>
+              <span
+                className={
+                  studio
+                    ? "text-[0.82em] font-normal tabular-nums text-ink-muted"
+                    : "ms-2 opacity-60"
+                }
+              >
+                {section.total}
+              </span>
             </h3>
           )}
           <BpGrid
-            columns={episodes ? WIDE_COLUMNS : LIB_POSTER_COLUMNS}
-            gap={episodes ? "clamp(11px,1vw,20px)" : undefined}
+            columns={
+              studio
+                ? episodes
+                  ? STUDIO_WIDE_COLUMNS
+                  : STUDIO_POSTER_COLUMNS
+                : episodes
+                  ? WIDE_COLUMNS
+                  : LIB_POSTER_COLUMNS
+            }
+            gap={studio ? STUDIO_GRID_GAP : episodes ? "clamp(11px,1vw,20px)" : undefined}
           >
             {section.items.map((entry) => {
               const first = cell++ === 0;
@@ -102,6 +132,13 @@ export function BpLibrarySections({
                   onSelect={onSelect}
                   autofocus={first}
                   fluid
+                />
+              ) : studio && !episodes ? (
+                <BpLibraryStudioPoster
+                  key={entry.key}
+                  meta={entry.meta}
+                  onSelect={onSelect}
+                  autofocus={first}
                 />
               ) : (
                 <BpTile

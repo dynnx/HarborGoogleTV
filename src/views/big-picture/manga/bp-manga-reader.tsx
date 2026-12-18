@@ -506,7 +506,7 @@ export function BpMangaReader({
         {toast && !menu && (
           <p
             role="status"
-            className="absolute bottom-[7vh] left-1/2 -translate-x-1/2 rounded-full bg-black/85 px-[clamp(18px,1.6vw,32px)] py-[clamp(9px,1.2vh,16px)] text-[clamp(14px,2vh,24px)] font-semibold text-white"
+            className="absolute bottom-[7vh] left-1/2 -translate-x-1/2 rounded-full bg-black/85 px-[clamp(18px,1.6vw,32px)] py-[clamp(9px,1.2vh,16px)] text-[clamp(14px,2vh,24px)] font-semibold text-white [[data-bp-studio]_&]:font-medium"
           >
             {toast}
           </p>

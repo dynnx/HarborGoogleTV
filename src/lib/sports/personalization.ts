@@ -13,6 +13,41 @@ export function selectedSportsLeagues(
   );
 }
 
+/** The sports most people look for. Someone who only picked esports still sees these games. */
+export const MAIN_SPORTS = [
+  "NFL",
+  "NCAAF",
+  "NBA",
+  "NCAAB",
+  "WNBA",
+  "NHL",
+  "MLB",
+  "EPL",
+  "UCL",
+  "LALIGA",
+  "SERIEA",
+  "BUNDESLIGA",
+  "LIGUE1",
+  "MLS",
+  "UFC",
+  "BOXING",
+  "F1",
+  "NASCAR",
+  "TENNIS",
+  "TENNIS_WTA",
+  "PGA",
+];
+
+/**
+ * What the sports pages show: the picks first, then the main sports while that switch is on.
+ * The picks are shared with the phone and the TV, so they are only read here, never changed.
+ * Picking nothing at all stays nothing.
+ */
+export function shownSportsLeagues(picked: readonly string[], mainSports: boolean): string[] {
+  if (!mainSports || picked.length === 0) return [...picked];
+  return [...new Set([...picked, ...MAIN_SPORTS])];
+}
+
 /** Browsing a sport from Explore is temporary; saved preferences remain unchanged. */
 export function sportsSelectionScope(
   catalog: readonly LeagueDef[],

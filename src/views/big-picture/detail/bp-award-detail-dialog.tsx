@@ -5,6 +5,7 @@ import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "../bp-back";
 import { BpAwardMark } from "../bp-award-mark";
 import { useBpT } from "../bp-i18n";
+import { BpsButton, BpsDialog, useBpStudio } from "../studio";
 import { currentBpFocus, setBpFocus } from "../use-bp-focus";
 
 function byYear(a: AwardEntry, b: AwardEntry): number {
@@ -17,6 +18,22 @@ function byYear(a: AwardEntry, b: AwardEntry): number {
 // category past the first 80vh was unreachable with a remote. The lines do
 // nothing on Enter; they exist so Down can walk the list and carry the view.
 function BpAwardLine({ id, year, text }: { id: string; year?: number; text: string }) {
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <span
+        role="listitem"
+        tabIndex={-1}
+        data-bp-focusable
+        data-bps="row"
+        data-bp-restore-key={`bp-award-line:${id}`}
+        className="flex min-h-[clamp(44px,6.2vh,66px)] shrink-0 items-center gap-[clamp(12px,1.4vw,28px)] rounded-[8px] px-[clamp(14px,1.2vw,22px)] py-[8px] text-[clamp(15px,2.1vh,23px)] text-ink outline-none"
+      >
+        {year != null && <span className="shrink-0 tabular-nums text-ink-muted">{year}</span>}
+        <span className="line-clamp-2 min-w-0 flex-1 font-medium">{text}</span>
+      </span>
+    );
+  }
   return (
     <span
       role="listitem"
@@ -32,10 +49,17 @@ function BpAwardLine({ id, year, text }: { id: string; year?: number; text: stri
 }
 
 function BpAwardLines({ label, entries }: { label: string; entries: AwardEntry[] }) {
+  const studio = useBpStudio();
   if (entries.length === 0) return null;
   return (
     <div role="list" className="flex flex-col gap-[clamp(2px,0.3vh,5px)]">
-      <p className="pb-[clamp(3px,0.4vh,7px)] text-[clamp(10px,1.25vh,14px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+      <p
+        className={
+          studio
+            ? "px-[clamp(14px,1.2vw,22px)] pb-[2px] pt-[8px] text-[clamp(14px,1.95vh,21px)] font-medium text-ink-muted"
+            : "pb-[clamp(3px,0.4vh,7px)] text-[clamp(10px,1.25vh,14px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
+        }
+      >
         {label}
       </p>
       {entries.map((e, i) => (
@@ -50,15 +74,35 @@ function BpAwardLines({ label, entries }: { label: string; entries: AwardEntry[]
   );
 }
 
-export function BpAwardDetailDialog({
-  type,
-  entries,
-  onClose,
-}: {
-  type: AwardType;
-  entries: AwardEntry[];
-  onClose: () => void;
-}) {
+type AwardProps = { type: AwardType; entries: AwardEntry[]; onClose: () => void };
+
+export function BpAwardDetailDialog(props: AwardProps) {
+  return useBpStudio() ? <StudioAwardDialog {...props} /> : <ClassicAwardDialog {...props} />;
+}
+
+function StudioAwardDialog({ type, entries, onClose }: AwardProps) {
+  const t = useBpT();
+  const wins = entries.filter((e) => e.result === "won").sort(byYear);
+  const noms = entries.filter((e) => e.result === "nominated").sort(byYear);
+  return (
+    <BpsDialog
+      title={AWARD_CATALOG[type]?.title ?? t("Awards")}
+      description={
+        <span className="flex pt-[6px]">
+          <BpAwardMark type={type} size="clamp(54px, 7vh, 96px)" />
+        </span>
+      }
+      onClose={onClose}
+      width="720px"
+      actions={<BpsButton onSelect={onClose}>{t("Close")}</BpsButton>}
+    >
+      <BpAwardLines label={t("{n} wins", { n: wins.length })} entries={wins} />
+      <BpAwardLines label={t("{n} nominations", { n: noms.length })} entries={noms} />
+    </BpsDialog>
+  );
+}
+
+function ClassicAwardDialog({ type, entries, onClose }: AwardProps) {
   const t = useBpT();
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);

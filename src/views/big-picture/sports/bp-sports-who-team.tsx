@@ -22,7 +22,7 @@ const FIGURE_MAX = 14;
 const CELL = "clamp(118px, 9.6vw, 184px)";
 
 const TRACK =
-  "flex gap-[clamp(9px,0.9vw,18px)] overflow-x-auto pt-[clamp(10px,1.2vh,18px)] pb-[60px] -mb-[40px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+  "bp-sp-strip bp-sp-under flex gap-[clamp(9px,0.9vw,18px)] overflow-x-auto pt-[clamp(10px,1.2vh,18px)] pb-[60px] -mb-[40px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 const SHELL =
   "flex shrink-0 flex-col items-center gap-[clamp(7px,0.85vh,12px)] overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel)] p-[clamp(10px,1vh,16px)] text-center";

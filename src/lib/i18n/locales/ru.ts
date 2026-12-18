@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./ru/ebook-sources";
 import settingsRefinements from "./ru/settings-refinements";
+import bpSettingsLook from "./ru/bp-settings-look";
 import gap from "./ru/gap";
 import experimentalUpdates from "./ru/experimental-updates";
 import coverage from "./ru/coverage";
@@ -358,6 +359,7 @@ const ru: Record<string, string> = {
   ...surfaces5,
   ...experimentalUpdates,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -500,9 +502,21 @@ const ru: Record<string, string> = {
     "Refract не удалось подтвердить изменение списка просмотра. Повторите попытку.",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default ru;
 import videoCast from "./ru/video-cast";
 import castStudio from "./ru/cast-studio";
 import externalAudio from "./ru/external-audio";
+import foreignAddons from "./ru/foreign-addons";
+import ownServers from "./ru/own-servers";
+import videoSites from "./ru/video-sites";
+import readerPlugins from "./ru/reader-plugins";
+import menuPosition from "./ru/menu-position";
+import googleTvStudio from "./ru/google-tv-studio";

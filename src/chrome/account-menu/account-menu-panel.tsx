@@ -7,6 +7,7 @@ import {
   Lock,
   LogIn,
   LogOut,
+  RefreshCw,
   Pencil,
   Plus,
   Settings as SettingsIcon,
@@ -68,11 +69,11 @@ export function AccountMenuPanel({
     viewMyProfile,
     openNotifications,
     openHarborAuth,
-    signOutHarbor,
+    synced,
     manageOpen,
     setManageOpen,
     setMenuOpen,
-    setAuthOpen,
+    setHarborAuthOpen,
     activeKid,
   } = ctrl;
 
@@ -154,7 +155,7 @@ export function AccountMenuPanel({
               <div className="truncate text-[11.5px] text-ink-subtle">{nuvioEmail} (Nuvio)</div>
             ) : (
               <div className="truncate text-[11.5px] text-ink-subtle">
-                <SubtitleText author={author} />
+                <SubtitleText />
               </div>
             )}
           </div>
@@ -366,7 +367,7 @@ export function AccountMenuPanel({
             {canSignOutRoot && isNuvio && !nuvioState.session && (
               <button
                 onClick={() => {
-                  setAuthOpen(true);
+                  setHarborAuthOpen(true);
                   setMenuOpen(false);
                 }}
                 className={`${ITEM} border-t border-edge-soft`}
@@ -376,16 +377,16 @@ export function AccountMenuPanel({
               </button>
             )}
 
-            {/* HARBOR SIGN OUT / SIGN IN */}
-            {author ? (
-              <button onClick={signOutHarbor} className={`${ITEM} border-t border-edge-soft`}>
-                <LogOut size={14} strokeWidth={2.2} />
-                {t("Sign out of Harbor")}
+            {/* THE ACCOUNT THAT KEEPS ALL DEVICES ALIKE */}
+            {synced ? (
+              <button onClick={openHarborAuth} className={`${ITEM} border-t border-edge-soft`}>
+                <RefreshCw size={14} strokeWidth={2.2} />
+                {t("Sync and account")}
               </button>
             ) : !isNuvio ? (
               <button onClick={openHarborAuth} className={`${ITEM} border-t border-edge-soft`}>
                 <LogIn size={14} strokeWidth={2.2} />
-                {t("Sign in to Harbor")}
+                {t("Sign in with GitHub")}
               </button>
             ) : null}
           </div>

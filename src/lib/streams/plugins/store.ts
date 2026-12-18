@@ -5,6 +5,7 @@ const store = createPluginStore<InstalledStreamPlugin, StreamRepoRecord>("harbor
 
 export const subscribeStreamPluginStore = store.subscribe;
 export const installedStreamPluginsSync = store.pluginsSync;
+export const installedStreamPluginsKnown = store.known;
 export const loadInstalledStreamPlugins = store.loadPlugins;
 export const saveStreamPlugin = store.savePlugin;
 export const deleteStreamPlugin = store.deletePlugin;

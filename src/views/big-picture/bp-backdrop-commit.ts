@@ -53,7 +53,12 @@ export function useBpCopyGate<T>(value: T, key: string): { shown: T | null; on: 
       setOn(false);
       return;
     }
-    if (shownKey.current === key) return;
+    // Back on the same subject before the fade out finished (Home to Shows with
+    // the same first title): its copy is already here, so only bring it back.
+    if (shownKey.current === key) {
+      setOn(true);
+      return;
+    }
 
     let done = false;
     let outTimer = 0;

@@ -8,6 +8,8 @@ type WithUrl = { url: string };
 export type PluginStoreApi<P extends WithId, R extends WithUrl> = {
   subscribe: (cb: () => void) => () => void;
   pluginsSync: () => P[];
+  /** False until the installed plugins have been read once. */
+  known: () => boolean;
   loadPlugins: () => Promise<P[]>;
   savePlugin: (p: P) => Promise<void>;
   deletePlugin: (id: string) => Promise<void>;
@@ -122,6 +124,7 @@ export function createPluginStore<P extends WithId, R extends WithUrl = WithUrl>
       };
     },
     pluginsSync,
+    known: () => cache !== null,
     loadPlugins() {
       if (loading) return loading;
       const startedAt = generation;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { GitHubAccountDialog } from "@/views/account/github-account-dialog";
 import { HarborAccountDialog } from "@/views/account/harbor-account-dialog";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { verifyProfilePassword } from "@/lib/profile-password";
@@ -72,8 +73,14 @@ export function AccountMenuFloating() {
           document.body,
         )}
       {ctrl.authOpen && (
-        <HarborAccountDialog
+        <GitHubAccountDialog
           onClose={() => ctrl.setAuthOpen(false)}
+          returnFocus={authReturnFocus.current}
+        />
+      )}
+      {ctrl.harborAuthOpen && (
+        <HarborAccountDialog
+          onClose={() => ctrl.setHarborAuthOpen(false)}
           returnFocus={authReturnFocus.current}
         />
       )}

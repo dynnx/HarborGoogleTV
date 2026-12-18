@@ -70,6 +70,7 @@ export function SportsMarquee({
   leagues,
   selected,
   selectedLeagues,
+  shownLeagues,
   onLeague,
   onLeaguesChange,
   onSelect,
@@ -78,6 +79,7 @@ export function SportsMarquee({
   leagues: LeagueDef[];
   selected: string;
   selectedLeagues: string[];
+  shownLeagues: string[];
   onLeague: (key: string) => void;
   onLeaguesChange: (keys: string[]) => void;
   onSelect: (g: SportsGame) => void;
@@ -93,7 +95,7 @@ export function SportsMarquee({
   const [showTournaments, setShowTournaments] = useState(false);
   const showTennis =
     TENNIS_KEYS.includes(selected) ||
-    (selected === "all" && selectedLeagues.some((k) => TENNIS_KEYS.includes(k)));
+    (selected === "all" && shownLeagues.some((k) => TENNIS_KEYS.includes(k)));
 
   useEffect(() => {
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -153,7 +155,7 @@ export function SportsMarquee({
               label={t("All")}
             />
             {leagues
-              .filter((l) => selectedLeagues.includes(l.key))
+              .filter((l) => shownLeagues.includes(l.key))
               .map((l) => (
                 <LeagueChip
                   key={l.key}

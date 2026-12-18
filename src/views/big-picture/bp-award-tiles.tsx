@@ -12,12 +12,24 @@ import { useBpT } from "./bp-i18n";
 import { BpChipDivider } from "./bp-library-chips";
 import { BpLeadTile } from "./bp-lead-tile";
 import { useBundledAwardsVersion } from "@/lib/use-bundled-awards";
+import { useBpStudio } from "./studio";
 import { bpAwardSummaries, type BpAwardSummary } from "./use-bp-discover";
 
 const CELL = "clamp(178px, 15vw, 300px)";
 
 const SHELL =
   "group relative flex shrink-0 flex-col justify-end overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(14px,1.2vw,26px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)]";
+
+const STUDIO_SHELL =
+  "group relative flex shrink-0 flex-col justify-end overflow-hidden bg-[var(--bp-panel)] p-[clamp(12px,1vw,22px)] text-start";
+
+const TITLE =
+  "line-clamp-2 font-display font-semibold leading-tight tracking-[-0.01em] text-ink text-[clamp(14px,2vh,26px)]";
+const STUDIO_TITLE =
+  "line-clamp-2 text-[clamp(14.5px,2.1vh,23px)] font-medium leading-tight text-ink";
+const META =
+  "truncate text-[clamp(10px,1.32vh,15px)] font-bold uppercase tracking-[0.15em] text-ink-subtle";
+const STUDIO_META = "truncate text-[clamp(12.5px,1.75vh,19px)] text-ink-muted";
 
 export function BpAwardTile({
   summary,
@@ -29,6 +41,7 @@ export function BpAwardTile({
   onFocus?: (tint: string) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   return (
     <button
       type="button"
@@ -41,32 +54,35 @@ export function BpAwardTile({
         onOpen(summary.type);
       }}
       aria-label={summary.title}
-      className={SHELL}
+      className={studio ? STUDIO_SHELL : SHELL}
       style={{ width: CELL, aspectRatio: "5 / 4" }}
     >
+      {!studio && (
+        <span
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background: `linear-gradient(155deg, color-mix(in oklab, ${summary.tint} 24%, transparent) 0%, transparent 62%)`,
+          }}
+        />
+      )}
       <span
         aria-hidden
-        className="absolute inset-0"
-        style={{
-          background: `linear-gradient(155deg, color-mix(in oklab, ${summary.tint} 24%, transparent) 0%, transparent 62%)`,
-        }}
-      />
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-[6%] flex h-[52%] items-center justify-center"
+        className={`absolute inset-x-0 flex items-center justify-center ${studio ? "top-[5%] h-[46%]" : "top-[6%] h-[52%]"}`}
       >
-        <BpAwardMark type={summary.type} size="clamp(74px, 6.4vw, 128px)" />
+        <BpAwardMark
+          type={summary.type}
+          size={studio ? "clamp(64px, 5.4vw, 108px)" : "clamp(74px, 6.4vw, 128px)"}
+        />
       </span>
       <span className="relative flex flex-col gap-[clamp(2px,0.35vh,5px)]">
-        <span className="line-clamp-2 font-display text-[clamp(14px,2vh,26px)] font-semibold leading-tight tracking-[-0.01em] text-ink">
-          {t(summary.title)}
-        </span>
-        <span className="truncate text-[clamp(10px,1.32vh,15px)] font-bold uppercase tracking-[0.15em] text-ink-subtle">
+        <span className={studio ? STUDIO_TITLE : TITLE}>{t(summary.title)}</span>
+        <span className={studio ? STUDIO_META : META}>
           {t("{n} winners", { n: summary.wins })}
           {summary.span && (
             <>
-              <span aria-hidden className="mx-[0.5em] opacity-40">
-                •
+              <span aria-hidden className={studio ? "mx-[0.3em]" : "mx-[0.5em] opacity-40"}>
+                {studio ? "·" : "•"}
               </span>
               {summary.span}
             </>
@@ -85,6 +101,7 @@ export function BpAnimeAwardTile({
   onOpen: (source: AwardSourceId) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const meta = awardSourceMeta(source);
   const data = readAnimeAwardSource(source);
   const wins = data.categories.reduce((n, c) => n + c.winners.length, 0);
@@ -99,7 +116,7 @@ export function BpAnimeAwardTile({
         onOpen(source);
       }}
       aria-label={meta.name}
-      className={SHELL}
+      className={studio ? STUDIO_SHELL : SHELL}
       style={{ width: CELL, aspectRatio: "5 / 4" }}
     >
       <span
@@ -109,12 +126,8 @@ export function BpAnimeAwardTile({
         <BpAwardSourceIcon source={source} className="max-h-full w-auto max-w-full" />
       </span>
       <span className="relative flex flex-col gap-[clamp(2px,0.35vh,5px)]">
-        <span className="line-clamp-2 font-display text-[clamp(14px,2vh,26px)] font-semibold leading-tight tracking-[-0.01em] text-ink">
-          {meta.name}
-        </span>
-        <span className="truncate text-[clamp(10px,1.32vh,15px)] font-bold uppercase tracking-[0.15em] text-ink-subtle">
-          {t("{n} winners", { n: wins })}
-        </span>
+        <span className={studio ? STUDIO_TITLE : TITLE}>{meta.name}</span>
+        <span className={studio ? STUDIO_META : META}>{t("{n} winners", { n: wins })}</span>
       </span>
     </button>
   );

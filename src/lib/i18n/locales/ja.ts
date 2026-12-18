@@ -87,6 +87,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./ja/ebook-sources";
 import settingsRefinements from "./ja/settings-refinements";
+import bpSettingsLook from "./ja/bp-settings-look";
 import addons from "./ja/addons";
 import appFill from "./ja/app-fill";
 import awards from "./ja/awards";
@@ -346,6 +347,7 @@ const ja: Record<string, string> = {
   ...together,
   ...questions,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -488,9 +490,21 @@ const ja: Record<string, string> = {
     "Refract はウォッチリストの変更を確認できませんでした。再試行してください。",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default ja;
 import videoCast from "./ja/video-cast";
 import castStudio from "./ja/cast-studio";
 import externalAudio from "./ja/external-audio";
+import foreignAddons from "./ja/foreign-addons";
+import ownServers from "./ja/own-servers";
+import videoSites from "./ja/video-sites";
+import readerPlugins from "./ja/reader-plugins";
+import menuPosition from "./ja/menu-position";
+import googleTvStudio from "./ja/google-tv-studio";

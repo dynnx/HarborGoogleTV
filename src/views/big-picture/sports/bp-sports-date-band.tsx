@@ -9,10 +9,10 @@ const TRACK =
   "flex items-stretch gap-[clamp(7px,0.7vw,14px)] overflow-x-auto py-[22px] ps-[18px] -my-[22px] -ms-[18px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 const CELL =
-  "flex h-[clamp(58px,7.2vh,86px)] w-[clamp(62px,4.9vw,92px)] shrink-0 flex-col items-center justify-center gap-[3px] rounded-[var(--bp-r-sm)] transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none";
+  "bp-sp-day bp-sp-live flex h-[clamp(58px,7.2vh,86px)] w-[clamp(62px,4.9vw,92px)] shrink-0 flex-col items-center justify-center gap-[3px] rounded-[var(--bp-r-sm)] transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none";
 
 const WEEKDAY =
-  "text-[calc(clamp(11px,1.35vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.1em] leading-none";
+  "bp-sp-label text-[calc(clamp(11px,1.35vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.1em] leading-none";
 
 const NUMBER =
   "text-[calc(clamp(18px,2.4vh,27px)*var(--bp-up,1))] font-bold tabular-nums leading-none";

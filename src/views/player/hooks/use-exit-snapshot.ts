@@ -18,7 +18,7 @@ type Cached = { img: string; id: string };
 
 function snapshotId(src: PlayerSrc, resolved: string | null, verified: boolean): string | null {
   const id = src.meta.id ?? "";
-  if (!id || id.startsWith("iptv:")) return null;
+  if (!id || id.startsWith("iptv:") || src.ownServer) return null;
   return cloudWriteId(id, src.imdbId ?? resolved, verified) || id;
 }
 

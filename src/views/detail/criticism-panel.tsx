@@ -3,6 +3,7 @@ import { ExternalLink, Loader2, Pause, Play } from "lucide-react";
 import { AnchoredMenu } from "@/components/anchored-menu";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import { Poster } from "@/components/poster";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import { getMusicState, playMusic, subscribeMusic, toggleMusicPlayback } from "@/lib/music/player";
 import type { MusicPlaybackPhase, MusicTrack } from "@/lib/music/types";
@@ -51,6 +52,7 @@ export function CriticismPanel({
 }) {
   const t = useT();
   const now = useNowPlaying();
+  const musicEnabled = useInstallFeatures().music;
 
   return (
     <AnchoredMenu anchorRef={anchorRef} open={open} onClose={onClose} width={PANEL_WIDTH}>
@@ -70,8 +72,12 @@ export function CriticismPanel({
         <ul className="max-h-[300px] overflow-y-auto px-1.5 py-1.5 [scrollbar-width:thin]">
           {episodes.map((episode) => (
             <li key={episode.id} className="flex items-center gap-1">
-              <EpisodeRow episode={episode} phase={now.id === episode.id ? now.phase : null} />
-              {episode.pageUrl.length > 0 && (
+              <EpisodeRow
+                episode={episode}
+                phase={now.id === episode.id ? now.phase : null}
+                inApp={musicEnabled}
+              />
+              {musicEnabled && episode.pageUrl.length > 0 && (
                 <HoverTooltip
                   label={t("Open in Apple Podcasts")}
                   align="center"
@@ -98,15 +104,22 @@ export function CriticismPanel({
 function EpisodeRow({
   episode,
   phase,
+  inApp,
 }: {
   episode: CriticismEpisode;
   phase: MusicPlaybackPhase | null;
+  /** Plays in the Music dock; without Music the episode opens in the browser. */
+  inApp: boolean;
 }) {
   const t = useT();
   const busy = phase === "resolving";
   const playing = phase === "playing";
 
   const onClick = () => {
+    if (!inApp) {
+      openUrl(episode.pageUrl || episode.audioUrl);
+      return;
+    }
     if (phase === "playing" || phase === "paused") {
       toggleMusicPlayback();
       return;
@@ -143,7 +156,9 @@ function EpisodeRow({
         </span>
       </span>
       <span className="flex h-6 w-6 shrink-0 items-center justify-center text-ink-subtle transition-colors group-hover:text-ink">
-        {busy ? (
+        {!inApp ? (
+          <ExternalLink size={12} strokeWidth={2.2} />
+        ) : busy ? (
           <Loader2 size={13} className="animate-spin" />
         ) : playing ? (
           <Pause size={13} strokeWidth={2.2} />

@@ -9,7 +9,7 @@ import { Nested, ROW_ACTION_PRIMARY, SettingRow } from "../kit";
 import { RowControl, RowDesc, RowNote, RowText, RowTitle } from "../shared";
 import { SButton, SRow } from "../ui";
 import { BARE_ICON, Chip, Switch, languageNames } from "./bits";
-import { errorText, healthErrorText, stateCopy } from "./copy";
+import { errorText, formatLabel, healthErrorText, stateCopy } from "./copy";
 import { PluginSettingsModal } from "./plugin-settings-modal";
 
 type Busy = "toggle" | "update" | "revert" | "remove" | "check" | null;
@@ -83,11 +83,16 @@ export function PluginRow({
       ? t("Skipped: {reason}", { reason: health.lastSkip })
       : health?.lastCount != null && health.lastTitle
         ? health.lastCount > 0
-          ? t("Found {count} streams for {title} in {seconds}s", {
-              count: health.lastCount,
-              title: health.lastTitle,
-              seconds: ((health.lastMs ?? 0) / 1000).toFixed(1),
-            })
+          ? t(
+              health.lastCount === 1
+                ? "Found {count} stream for {title} in {seconds}s"
+                : "Found {count} streams for {title} in {seconds}s",
+              {
+                count: health.lastCount,
+                title: health.lastTitle,
+                seconds: ((health.lastMs ?? 0) / 1000).toFixed(1),
+              },
+            )
           : t("No streams for {title}", { title: health.lastTitle })
         : t("Nothing yet. Kept on this computer only.");
 
@@ -95,7 +100,7 @@ export function PluginRow({
     ? check.error
       ? t("Failed: {error}", { error: check.error })
       : check.count > 0
-        ? `${t("Found {count} streams in {seconds}s.", { count: check.count, seconds: (check.ms / 1000).toFixed(1) })} ${t("{requests} requests", { requests: check.requests })}`
+        ? `${t(check.count === 1 ? "Found {count} stream in {seconds}s." : "Found {count} streams in {seconds}s.", { count: check.count, seconds: (check.ms / 1000).toFixed(1) })} ${t(check.requests === 1 ? "{requests} request" : "{requests} requests", { requests: check.requests })}`
         : t("No streams came back.")
     : t("Runs this plugin on a real title and shows what came back.");
 
@@ -138,8 +143,7 @@ export function PluginRow({
           <RowTitle>
             <span className="min-w-0">{plugin.name}</span>
             {plugin.nsfw && <Chip>18+</Chip>}
-            {plugin.format === "provider-script" && <Chip>{t("Script")}</Chip>}
-            {plugin.format === "android-extension" && <Chip>{t("Android")}</Chip>}
+            {formatLabel(t, plugin.format) && <Chip>{formatLabel(t, plugin.format)}</Chip>}
             {plugin.verified && <Chip accent>{t("Verified")}</Chip>}
           </RowTitle>
           <RowDesc accent={!!copy.lock}>{copy.lock ?? sub}</RowDesc>

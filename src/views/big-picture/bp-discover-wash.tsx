@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useBpStudio } from "./studio";
 
 const BAND_ANGLE: Record<string, string> = {
   queue: "120deg",
@@ -14,9 +15,9 @@ const BASE =
 const LAYER =
   "pointer-events-none absolute inset-0 transition-opacity duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none";
 
-type Wash = { colour: string; angle: string };
+type WashTone = { colour: string; angle: string };
 
-function washOf({ colour, angle }: Wash): string {
+function washOf({ colour, angle }: WashTone): string {
   return `radial-gradient(120% 78% at 12% 0%, color-mix(in oklab, ${colour} 17%, transparent) 0%, transparent 58%), linear-gradient(${angle}, color-mix(in oklab, ${colour} 9%, transparent) 0%, transparent 46%)`;
 }
 
@@ -25,14 +26,20 @@ function washColour(tint: string | null): string {
   return /^\d/.test(tint) ? `rgb(${tint})` : tint;
 }
 
+export function BpDiscoverWash(props: { tint: string | null; bandId: string }) {
+  const studio = useBpStudio();
+  if (studio) return <span aria-hidden className="absolute inset-0 bg-canvas" />;
+  return <Wash {...props} />;
+}
+
 // Each band reads as its own portal while the page stays one surface: the wash
 // is the only thing that changes, and its colour comes from the focused cell.
 // Two layers, never one: a gradient whose stops and angle both change is not
 // interpolable, so the swap has to be an opacity crossfade between them.
-export function BpDiscoverWash({ tint, bandId }: { tint: string | null; bandId: string }) {
+function Wash({ tint, bandId }: { tint: string | null; bandId: string }) {
   const angle = BAND_ANGLE[bandId] ?? "180deg";
   const colour = washColour(tint);
-  const [pair, setPair] = useState<{ a: Wash; b: Wash; front: "a" | "b" }>(() => ({
+  const [pair, setPair] = useState<{ a: WashTone; b: WashTone; front: "a" | "b" }>(() => ({
     a: { colour, angle },
     b: { colour, angle },
     front: "a",

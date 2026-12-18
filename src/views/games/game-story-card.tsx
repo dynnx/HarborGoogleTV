@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { observeWithin } from "@/lib/visibility";
 import { ArrowUpRight, BookOpen, Film, Tv } from "lucide-react";
 import { ScoreStack } from "@/components/card-score-stack";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import { openUrl } from "@/lib/window";
@@ -116,7 +117,8 @@ export function GameStoryCard({
       if (entry.isIntersecting) setSeen(true);
     });
   }, []);
-  const target = gameMediaTarget(item),
+  const ebookEnabled = useInstallFeatures().ebook;
+  const target = item.kind === "book" && !ebookEnabled ? null : gameMediaTarget(item),
     internal = !!(target && open);
   const Icon = item.kind === "book" ? BookOpen : item.kind === "series" ? Tv : Film;
   const relationship =

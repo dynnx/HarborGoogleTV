@@ -1,5 +1,8 @@
+import { sha256Hex } from "@/lib/digest";
 import { safeFetch } from "@/lib/safe-fetch";
 import { assertSafeUrl } from "./host-http";
+import { aidokuManifests, buildAidoku } from "./aidoku";
+import { disposePlugin } from "./runtime";
 import { savePlugin } from "./store";
 import { PluginWorker } from "./worker-host";
 import type { ForeignRepoKind, PluginManifest, PluginRepo, InstalledPlugin } from "./types";
@@ -130,16 +133,15 @@ export async function fetchRepo(url: string): Promise<PluginRepo> {
   const plugins = Array.isArray(json.plugins)
     ? json.plugins.map(toManifest).filter((m): m is PluginManifest => m != null)
     : [];
+  const aidoku = plugins.length === 0 ? aidokuManifests(parsed, target) : null;
+  if (aidoku)
+    return {
+      name: typeof json.name === "string" ? json.name : "Aidoku",
+      url: target,
+      plugins: aidoku,
+    };
   const foreign = plugins.length === 0 ? (classifyForeign(parsed) ?? undefined) : undefined;
   return { name, url: target, plugins, foreign };
-}
-
-async function sha256Hex(text: string): Promise<string> {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
 }
 
 async function fetchPluginSource(
@@ -173,6 +175,12 @@ export async function installPlugin(
   manifest: PluginManifest,
   repoUrl: string,
 ): Promise<InstalledPlugin> {
+  if (manifest.format === "aidoku") {
+    const source = await buildAidoku(manifest, repoUrl);
+    disposePlugin(source.id);
+    await savePlugin(source);
+    return source;
+  }
   const plugin = await fetchPluginSource(manifest, repoUrl);
   const probe = new PluginWorker(plugin);
   try {
@@ -183,6 +191,7 @@ export async function installPlugin(
   } finally {
     probe.dispose();
   }
+  disposePlugin(plugin.id);
   await savePlugin(plugin);
   return plugin;
 }

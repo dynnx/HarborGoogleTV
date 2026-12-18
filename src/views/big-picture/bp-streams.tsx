@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Loader2, PackageX } from "lucide-react";
+import { CircleAlert, Info, Loader2, PackageX } from "lucide-react";
 import { isCurrentStream } from "@/components/player/stream-switcher/switcher-row";
 import type { Meta } from "@/lib/cinemeta";
 import { localPlayerSrc } from "@/lib/local-library/player-src";
@@ -30,6 +30,14 @@ import {
 import { BpHomeServerRow, BpLocalRow, BpStreamRow } from "./bp-stream-row";
 import { BpAutoStep } from "./bp-stream-steps";
 import { BpSubtitleStep } from "./bp-subtitle-step";
+import {
+  BpsButton,
+  BpsButtonRow,
+  BpsEmptyState,
+  BpsPageHeader,
+  BpsSkeleton,
+  useBpStudio,
+} from "./studio";
 import { bpSurfaceVisible } from "./bp-visible";
 import { bpFocusScope, recoverBpFocus } from "./use-bp-focus";
 import { useBpPageModal } from "./use-bp-page-modal";
@@ -54,6 +62,25 @@ export type BpStreamsProps = {
 };
 
 function BpStreamsBanner({ text, tone }: { text: string; tone: "error" | "info" }) {
+  const studio = useBpStudio();
+  if (studio) {
+    const Icon = tone === "error" ? CircleAlert : Info;
+    return (
+      <p
+        role="status"
+        className={`mx-[var(--bp-gutter)] mt-[8px] flex shrink-0 items-center gap-[12px] rounded-[8px] bg-[var(--bp-panel)] px-[clamp(14px,1.3vw,24px)] py-[clamp(10px,1.5vh,18px)] text-[clamp(14.5px,2.05vh,22px)] leading-[1.4] ${
+          tone === "error" ? "text-ink" : "text-ink-muted"
+        }`}
+      >
+        <Icon
+          size={20}
+          strokeWidth={2}
+          className={`shrink-0 ${tone === "error" ? "text-danger" : ""}`}
+        />
+        {text}
+      </p>
+    );
+  }
   return (
     <p
       className={`mx-[var(--bp-gutter)] rounded-[var(--bp-r-sm)] border px-[clamp(15px,1.4vw,26px)] py-[clamp(10px,1.2vh,18px)] text-[clamp(12.5px,1.7vh,19px)] font-semibold ${
@@ -85,12 +112,70 @@ function BpLadderButton({ label, onPress }: { label: string; onPress: () => void
 }
 
 function BpSourceCell({ children }: { children: React.ReactNode }) {
+  const studio = useBpStudio();
   // Scoped so Left/Right shake in place. Without it the rows sit in free
   // spatial mode and horizontal moves escape up into the filter chips.
   return (
-    <div data-bp-row data-bp-scroll-x style={{ containIntrinsicSize: "auto 96px" }}>
+    <div
+      data-bp-row
+      data-bp-scroll-x
+      // Without shrink-0 the row the ring just left measures 0 high for a moment,
+      // and the page then scrolls one row short.
+      className={studio ? "shrink-0" : undefined}
+      style={{ containIntrinsicSize: studio ? "auto 20vh" : "auto 96px" }}
+    >
       {children}
     </div>
+  );
+}
+
+function StudioNoSources({
+  loading,
+  title,
+  actions,
+}: {
+  loading: boolean;
+  title: string;
+  actions: { label: string; onPress: () => void }[];
+}) {
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-[clamp(8px,1.1vh,14px)]">
+        <p
+          role="status"
+          className="mb-[6px] flex items-center gap-[12px] text-[clamp(15px,2.15vh,24px)] text-ink-muted"
+        >
+          <Loader2
+            size={20}
+            strokeWidth={2.2}
+            className="animate-spin motion-reduce:[animation-duration:2.4s]"
+          />
+          {title}
+        </p>
+        {[1, 0.75, 0.5, 0.3].map((opacity) => (
+          <BpsSkeleton
+            key={opacity}
+            className="h-[clamp(84px,13vh,140px)] shrink-0"
+            style={{ opacity }}
+          />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <BpsEmptyState
+      icon={<PackageX size={26} strokeWidth={1.9} />}
+      title={title}
+      action={
+        <BpsButtonRow>
+          {actions.map((a) => (
+            <BpsButton key={a.label} onSelect={a.onPress}>
+              {a.label}
+            </BpsButton>
+          ))}
+        </BpsButtonRow>
+      }
+    />
   );
 }
 
@@ -113,6 +198,9 @@ const PAGE_SURFACE =
 const SWITCH_SURFACE =
   "flex h-[min(86vh,900px)] w-[min(92vw,1180px)] flex-col overflow-hidden rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-void)] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)] [animation:bp-rise_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]";
 
+const STUDIO_SWITCH_SURFACE =
+  "flex h-[min(86vh,900px)] w-[min(92vw,1180px)] flex-col overflow-hidden rounded-[16px] bg-canvas shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] [animation:bp-rise_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]";
+
 const SWITCH_GUTTER = { "--bp-gutter": "clamp(20px,2.2vw,44px)" } as CSSProperties;
 
 export function BpStreams({
@@ -131,6 +219,7 @@ export function BpStreams({
   currentFileIdx,
 }: BpStreamsProps) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings } = useSettings();
   // The switcher is a card over a running film and must never hide what is
   // behind it. Every other mode here is an opaque full-page surface.
@@ -363,38 +452,64 @@ export function BpStreams({
     );
   }
 
+  const pageTitle = download ? t("Download") : switching ? t("Switch source") : t("Sources");
+  const status = [
+    heading,
+    s.loading
+      ? t("Searching")
+      : t("{shown} of {total} sources", {
+          shown:
+            (showOnline ? list.length : 0) +
+            (showLocal ? localFiles.length : 0) +
+            (showHomeServers ? homeServerCopies.length : 0),
+          total:
+            (showOnline ? s.total : 0) +
+            (showLocal ? localFiles.length : 0) +
+            (showHomeServers ? homeServerCopies.length : 0),
+        }),
+    s.pendingAddonCount > 0 ? t("{n} addons loading", { n: s.pendingAddonCount }) : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const emptyTitle = s.loading
+    ? t("Looking for sources")
+    : s.total > 0
+      ? t("No sources match these filters")
+      : t("No sources found");
+  const ladder =
+    !s.loading && s.total === 0 && s.canLoosen
+      ? [
+          ...(s.strictMode ? [{ label: t("Search wider"), onPress: s.searchWider }] : []),
+          ...(s.forceShowAll ? [] : [{ label: t("Show everything"), onPress: s.showEverything }]),
+        ]
+      : [];
+
   const panel = (
     <div
       ref={modalRef}
       role="dialog"
       aria-modal="true"
-      aria-label={download ? t("Download") : switching ? t("Switch source") : t("Sources")}
+      aria-label={pageTitle}
       data-bp-dialog
       style={switching ? SWITCH_GUTTER : undefined}
-      className={switching ? SWITCH_SURFACE : PAGE_SURFACE}
+      className={switching ? (studio ? STUDIO_SWITCH_SURFACE : SWITCH_SURFACE) : PAGE_SURFACE}
     >
-      <header className="flex flex-col gap-[clamp(3px,0.4vh,7px)] px-[var(--bp-gutter)] pt-[calc(clamp(26px,3.4vh,52px)_+_var(--bp-safe-y,0px))]">
-        <h2 className="font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-          {download ? t("Download") : switching ? t("Switch source") : t("Sources")}
-        </h2>
-        <p className="line-clamp-1 text-[clamp(13px,1.75vh,20px)] font-medium text-ink-subtle">
-          {heading}
-          {" · "}
-          {s.loading
-            ? t("Searching")
-            : t("{shown} of {total} sources", {
-                shown:
-                  (showOnline ? list.length : 0) +
-                  (showLocal ? localFiles.length : 0) +
-                  (showHomeServers ? homeServerCopies.length : 0),
-                total:
-                  (showOnline ? s.total : 0) +
-                  (showLocal ? localFiles.length : 0) +
-                  (showHomeServers ? homeServerCopies.length : 0),
-              })}
-          {s.pendingAddonCount > 0 && ` · ${t("{n} addons loading", { n: s.pendingAddonCount })}`}
-        </p>
-      </header>
+      {studio ? (
+        <BpsPageHeader
+          title={pageTitle}
+          subtitle={status}
+          className="px-[var(--bp-gutter)] pt-[calc(clamp(24px,4vh,48px)_+_var(--bp-safe-y,0px))]"
+        />
+      ) : (
+        <header className="flex flex-col gap-[clamp(3px,0.4vh,7px)] px-[var(--bp-gutter)] pt-[calc(clamp(26px,3.4vh,52px)_+_var(--bp-safe-y,0px))]">
+          <h2 className="font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+            {pageTitle}
+          </h2>
+          <p className="line-clamp-1 text-[clamp(13px,1.75vh,20px)] font-medium text-ink-subtle">
+            {status}
+          </p>
+        </header>
+      )}
 
       <BpStreamChips s={s} sourceKind={sourceKind} onSourceKind={setSourceKind} onClose={onClose} />
 
@@ -487,7 +602,20 @@ export function BpStreams({
         <div ref={moreRef} aria-hidden className="h-px w-full shrink-0" />
         {(!showOnline || list.length === 0) &&
           (!showLocal || localFiles.length === 0) &&
-          (!showHomeServers || homeServerCopies.length === 0) && (
+          (!showHomeServers || homeServerCopies.length === 0) &&
+          (studio ? (
+            <StudioNoSources
+              loading={s.loading}
+              title={emptyTitle}
+              actions={
+                ladder.length > 0
+                  ? ladder
+                  : s.filtered
+                    ? [{ label: t("Clear filters"), onPress: s.clearFilters }]
+                    : [{ label: t("Refresh"), onPress: s.refresh }]
+              }
+            />
+          ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-[clamp(10px,1.2vh,18px)] text-ink-subtle">
               {s.loading ? (
                 <Loader2
@@ -498,34 +626,31 @@ export function BpStreams({
               ) : (
                 <PackageX size={34} strokeWidth={1.8} />
               )}
-              <p className="text-[clamp(14px,1.95vh,22px)] font-semibold">
-                {s.loading
-                  ? t("Looking for sources")
-                  : s.total > 0
-                    ? t("No sources match these filters")
-                    : t("No sources found")}
-              </p>
-              {!s.loading && s.total === 0 && s.canLoosen && (
+              <p className="text-[clamp(14px,1.95vh,22px)] font-semibold">{emptyTitle}</p>
+              {ladder.length > 0 && (
                 <div
                   data-bp-row
                   data-bp-scroll-x
                   style={{ paddingInline: 0, marginInline: 0, containIntrinsicSize: "auto 100px" }}
                   className="flex gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
-                  {s.strictMode && (
-                    <BpLadderButton label={t("Search wider")} onPress={s.searchWider} />
-                  )}
-                  {!s.forceShowAll && (
-                    <BpLadderButton label={t("Show everything")} onPress={s.showEverything} />
-                  )}
+                  {ladder.map((step) => (
+                    <BpLadderButton key={step.label} {...step} />
+                  ))}
                 </div>
               )}
             </div>
-          )}
+          ))}
       </div>
 
       {switching && (
-        <p className="shrink-0 border-t border-[var(--bp-edge)] px-[var(--bp-gutter)] py-[clamp(11px,1.4vh,20px)] text-[clamp(12.5px,1.7vh,19px)] font-semibold text-ink-subtle">
+        <p
+          className={`shrink-0 border-t border-[var(--bp-edge)] px-[var(--bp-gutter)] ${
+            studio
+              ? "py-[clamp(12px,1.8vh,22px)] text-[clamp(14px,2vh,22px)] text-ink-muted"
+              : "py-[clamp(11px,1.4vh,20px)] text-[clamp(12.5px,1.7vh,19px)] font-semibold text-ink-subtle"
+          }`}
+        >
           {t("Pick a source to swap in place. Playback keeps running.")}
         </p>
       )}

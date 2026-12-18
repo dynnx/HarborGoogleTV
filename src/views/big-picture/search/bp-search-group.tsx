@@ -6,6 +6,9 @@ import { SFX } from "@/lib/sfx";
 import { BP_TILE_BOX, bpBoxCss } from "../bp-art";
 import { BP_DETAIL_TRACK_TIGHT } from "../detail/bp-detail-chrome";
 import { useBpT } from "../bp-i18n";
+import { BP_ROW_TITLE } from "../bp-row-header";
+import { BpsBadge, useBpStudio } from "../studio";
+import { BpStudioRetry, BpStudioSkeleton } from "./bp-search-studio";
 
 // The engine's own vocabulary, from AddonQueryState. Keeping "empty" distinct from
 // "failed" is the whole reason AddonQuery exists, so renaming or collapsing either
@@ -33,6 +36,10 @@ export type BpSearchGroupProps = {
 };
 
 const TRACK = BP_DETAIL_TRACK_TIGHT;
+
+// Studio: the tile gap every other row uses, and room for the ring.
+const STUDIO_TRACK =
+  "flex gap-[var(--bp-track-gap)] overflow-x-auto px-[var(--bp-gutter)] pb-[16px] pt-[14px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 const HEAD =
   "mb-[clamp(9px,1.1vh,16px)] flex items-center gap-[clamp(8px,0.7vw,14px)] px-[var(--bp-gutter)]";
@@ -102,11 +109,14 @@ export function BpSearchGroup({
   onRetry,
 }: BpSearchGroupProps) {
   const t = useBpT();
+  const studio = useBpStudio();
   const shown = uniqueCells(cells);
   if (!bpGroupRenders(state, shown.length)) return null;
 
   const pending = state === "pending" && shown.length === 0;
   const failed = state === "failed" && shown.length === 0;
+  const Skeleton = studio ? BpStudioSkeleton : BpGroupSkeleton;
+  const Retry = studio ? BpStudioRetry : BpGroupRetry;
 
   return (
     <section
@@ -117,15 +127,17 @@ export function BpSearchGroup({
     >
       <BpGroupHead
         title={title}
-        count={pending || failed ? undefined : (count ?? shown.length)}
+        count={
+          pending || failed || (studio && shape === "hero") ? undefined : (count ?? shown.length)
+        }
         source={source}
         portrait={portrait}
         failed={failed}
       />
-      <div data-bp-scroll-x className={TRACK}>
-        {pending && <BpGroupSkeleton shape={shape} />}
+      <div data-bp-scroll-x className={studio ? STUDIO_TRACK : TRACK}>
+        {pending && <Skeleton shape={shape} />}
         {failed && onRetry && (
-          <BpGroupRetry rowKey={rowKey} shape={shape} label={t("Try again")} onRetry={onRetry} />
+          <Retry rowKey={rowKey} shape={shape} label={t("Try again")} onRetry={onRetry} />
         )}
         {shown.map((c) => (
           <Fragment key={c.key}>{c.node}</Fragment>
@@ -149,13 +161,29 @@ function BpGroupHead({
   failed: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
+  const mark = source ? (
+    <BpAddonMark source={source} />
+  ) : portrait ? (
+    <BpPortraitMark src={portrait} />
+  ) : null;
+  if (studio) {
+    return (
+      <div className="flex items-center gap-[clamp(10px,0.8vw,16px)] px-[var(--bp-gutter)]">
+        {mark}
+        <h2 className={BP_ROW_TITLE}>{title}</h2>
+        {typeof count === "number" && (
+          <span className="shrink-0 text-[clamp(14px,2vh,22px)] tabular-nums text-ink-muted">
+            {count}
+          </span>
+        )}
+        {failed && <BpsBadge tone="neutral">{t("Didn't answer")}</BpsBadge>}
+      </div>
+    );
+  }
   return (
     <div className={HEAD}>
-      {source ? (
-        <BpAddonMark source={source} />
-      ) : portrait ? (
-        <BpPortraitMark src={portrait} />
-      ) : null}
+      {mark}
       <h2 className="min-w-0 truncate text-[clamp(14px,2.05vh,26px)] font-bold tracking-[-0.01em] text-ink">
         {title}
       </h2>

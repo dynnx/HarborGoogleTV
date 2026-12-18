@@ -2,6 +2,7 @@ import { Check, Copy, LogOut, MousePointer2, Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { Meta } from "@/lib/cinemeta";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useKnobAnim } from "@/lib/knob-anim";
 import { useTogether } from "@/lib/together/provider";
@@ -148,6 +149,7 @@ export function TogetherPopover({
   );
 
   const listen = useListenTogether();
+  const musicEnabled = useInstallFeatures().music;
   const roomMedia = snapshot.syncState;
   const canReturn = inSession && !!roomMedia?.mediaId && topKind !== "player";
   const surfaceShape = modal
@@ -244,7 +246,7 @@ export function TogetherPopover({
             onClose={() => setView("default")}
           />
         )}
-        {view === "default" && listen.relayReady && !listen.watchingBlocks && (
+        {musicEnabled && view === "default" && listen.relayReady && !listen.watchingBlocks && (
           <ListenTogetherCta
             room={listen.room}
             listeners={listen.listeners}
@@ -258,7 +260,7 @@ export function TogetherPopover({
             onGuestQueueChange={listen.setGuestQueueAllowed}
           />
         )}
-        {view === "default" && listen.isHost && listen.suggestions.length > 0 && (
+        {musicEnabled && view === "default" && listen.isHost && listen.suggestions.length > 0 && (
           <section className="space-y-2 rounded-lg bg-canvas/50 p-3">
             <h3 className="text-sm font-semibold">{t("Song suggestions")}</h3>
             <ul className="max-h-48 space-y-2 overflow-auto">

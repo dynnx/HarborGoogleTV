@@ -28,6 +28,7 @@ function loadIndicator() {
         React.createElement("div", { className }, children),
     },
     "./volume-indicator": { JAKARTA: "sans-serif" },
+    "@/views/big-picture/studio/use-bp-studio": { useBpStudio: () => false },
   };
   const exports = {} as typeof import("../src/components/player/action-indicator");
   new Function("require", "exports", compiled)((name: string) => {

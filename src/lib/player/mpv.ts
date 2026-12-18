@@ -1136,7 +1136,9 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
     } else if (raw.event === "end-file") {
       const reason = (raw as { reason?: string }).reason?.toLowerCase();
       if (reason === "stop" || reason === "quit" || reason === "redirect") return;
-      if (Date.now() < suppressEndFileUntil) return;
+      // The file that was stopped never ends in "error", so a fast one is the new file refused.
+      // Dropping it left the player connecting for good.
+      if (reason !== "error" && Date.now() < suppressEndFileUntil) return;
       clearAudioDeviceReload();
       if (reason && reason !== "eof") {
         snap.status = "error";

@@ -5,6 +5,7 @@ import { APP_VERSION } from "@/lib/build-info";
 import { close, openUrl } from "@/lib/window";
 import { toggleWindowFullscreen } from "@/lib/fullscreen-state";
 import { checkForUpdate } from "@/lib/updater/use-update";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { useT } from "@/lib/i18n";
@@ -22,6 +23,7 @@ export function HybridMenuBar() {
   const t = useT();
   const { setView } = useView();
   const { settings, update } = useSettings();
+  const ebookEnabled = useInstallFeatures().ebook;
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -81,7 +83,9 @@ export function HybridMenuBar() {
         { kind: "action", label: t("Anime"), onClick: () => setView("anime") },
         { kind: "action", label: t("Live TV"), onClick: () => setView("live") },
         { kind: "action", label: t("Manga"), onClick: () => setView("manga") },
-        { kind: "action", label: t("eBook"), onClick: () => setView("ebook") },
+        ...(ebookEnabled
+          ? [{ kind: "action" as const, label: t("eBook"), onClick: () => setView("ebook") }]
+          : []),
         { kind: "action", label: t("Subling"), onClick: () => setView("subling") },
         { kind: "action", label: t("Library"), onClick: () => setView("library") },
       ],

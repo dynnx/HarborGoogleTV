@@ -16,6 +16,7 @@ import { useBpTop10Base } from "./bp-top10-feed";
 import { useAuth } from "@/lib/auth";
 import { useSettings } from "@/lib/settings";
 import { useHideAnimeRows } from "@/lib/anime-hide";
+import { safeHomeRows } from "./bp-home-rows";
 
 export type BpCatalog = { rows: HomeRow[]; hero: Meta[]; loading: boolean; failed: boolean };
 
@@ -79,7 +80,8 @@ export function useBpCatalog(): BpCatalog {
 
         const merged = { rows: mergeRows(base.rows, []), hero: base.hero };
         live = true;
-        cache = { key, built: merged };
+        // An empty build is a failure, and a kept one would never be tried again.
+        if (merged.rows.length > 0) cache = { key, built: merged };
         setBuilt(merged);
         setFailed(merged.rows.length === 0);
         setLoading(false);
@@ -116,7 +118,7 @@ export function useBpCatalog(): BpCatalog {
       seen.add(row.key);
       all.push(row);
     }
-    return applyHomeRowCustomization(all, settings.homeRows, false);
+    return applyHomeRowCustomization(all, safeHomeRows(settings.homeRows), false);
   }, [extra.before, extra.after, built.rows, settings.homeRows]);
 
   const rows = useHideAnimeRows(ordered);

@@ -60,6 +60,14 @@ export function seedBpMeta(m: Meta | null, cwItem?: LibraryItem | null): void {
   emit(m);
 }
 
+/** A card that found its picture after it took the ring hands it to the page behind it. */
+export function refreshBpMeta(m: Meta): void {
+  if (locked || current?.id !== m.id || current.background || !m.background) return;
+  note("refresh", m);
+  current = m;
+  emit(m);
+}
+
 // A detail page owns its backdrop. Without this, focusing a recommendation
 // card republishes that meta and the hero swaps to the wrong title.
 export function lockBpMeta(m: Meta | null): void {
@@ -81,6 +89,14 @@ export function unpinBpMeta(): void {
   note("unpin", null);
   locked = false;
   pinned = false;
+}
+
+/** For pages whose items are not titles: the quick panel must not offer the last one seen. */
+export function useBpNoTitle(): void {
+  useEffect(() => {
+    unpinBpMeta();
+    forceBpMeta(null);
+  }, []);
 }
 
 export function readBpMeta(): Meta | null {

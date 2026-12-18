@@ -26,7 +26,6 @@ import {
   BpSportsPanelRow,
   useBpSportsFixture,
 } from "./bp-sports-extra-kit";
-import { useBpSportsOddsRow } from "./bp-sports-extra-odds";
 import { bpSportsPlayerStatCells } from "./bp-sports-extra-players";
 import { BpSportsPitchCell, bpSportsHasPitch } from "./bp-sports-extra-pitch";
 import { BpSportsVenueCell, useBpSportsVenue } from "./bp-sports-extra-venue";
@@ -36,7 +35,7 @@ import { BpSportsLiveSituationCell, bpSportsSituationKind } from "./bp-sports-li
 export { BpSportsFactsRow, BpSportsStandingsRow } from "./bp-sports-extra-tables";
 
 const WHERE =
-  "flex min-h-[44px] w-[clamp(250px,22vw,420px)] shrink-0 items-center gap-[clamp(11px,0.9vw,18px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(13px,1.1vw,22px)] py-[clamp(11px,1.2vh,19px)] text-start";
+  "bp-sp-card flex min-h-[44px] w-[clamp(250px,22vw,420px)] shrink-0 items-center gap-[clamp(11px,0.9vw,18px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(13px,1.1vw,22px)] py-[clamp(11px,1.2vh,19px)] text-start";
 
 const SIDE_W = "clamp(320px,30vw,600px)";
 
@@ -116,7 +115,10 @@ function BpTeamStatsCell({ lines, caption }: { lines: StatLine[]; caption: strin
               </span>
               {stat.bar && (
                 <span className="flex h-[clamp(5px,0.7vh,10px)] w-full overflow-hidden rounded-full bg-[var(--bp-void)]/60">
-                  <span className="h-full bg-[var(--bp-on)]" style={{ width: `${share}%` }} />
+                  <span
+                    className="bp-sp-fill h-full bg-[var(--bp-on)]"
+                    style={{ width: `${share}%` }}
+                  />
                   <span className="h-full flex-1 bg-[var(--bp-edge-2)]" />
                 </span>
               )}
@@ -133,13 +135,12 @@ type StatsRow = { game?: SportsGame; detail: SportsMatchDetail | null };
 export function BpSportsStatsRow({ game, detail }: StatsRow) {
   const t = useBpT();
   const fixture = useBpSportsFixture(game ?? detail);
-  const odds = useBpSportsOddsRow(fixture);
   const lines = statLines(detail, t);
   const stats = lines.length > 0;
   const kind = bpSportsSituationKind(fixture, detail);
   const plays = bpSportsHasPlays(detail);
   const live = kind !== "" || plays;
-  if (!stats && odds.count === 0 && !live) return null;
+  if (!stats && !live) return null;
   const surface =
     kind === "diamond"
       ? t("On the diamond")
@@ -148,39 +149,24 @@ export function BpSportsStatsRow({ game, detail }: StatsRow) {
         : t("On the court");
   const playsLabel = t("Play by play");
   const statsLabel = t("Key statistics");
-  const oddsLabel = t("Market odds");
   const title =
     live && fixture?.state === "in"
       ? t("Live now")
-      : stats && odds.count > 0
-        ? t("Odds and statistics")
-        : stats
-          ? statsLabel
-          : odds.count > 0
-            ? oddsLabel
-            : plays
-              ? playsLabel
-              : surface;
+      : stats
+        ? statsLabel
+        : plays
+          ? playsLabel
+          : surface;
   const quiet = (label: string) => (label === title ? "" : label);
 
   return (
-    <BpSportsPanelRow
-      rowKey="sports-stats"
-      reserve={live ? "680px" : "420px"}
-      title={title}
-      foot={
-        odds.note ? (
-          <p className={`${NOTE} max-w-[min(76vw,1280px)] px-[var(--bp-gutter)]`}>{odds.note}</p>
-        ) : undefined
-      }
-    >
+    <BpSportsPanelRow rowKey="sports-stats" reserve={live ? "680px" : "420px"} title={title}>
       {kind !== "" && detail ? (
         <BpSportsLiveSituationCell kind={kind} detail={detail} caption={quiet(surface)} />
       ) : null}
       {plays && detail ? (
         <BpSportsLivePlaysCell detail={detail} caption={quiet(playsLabel)} />
       ) : null}
-      {odds.cells(quiet(oddsLabel))}
       {stats ? <BpTeamStatsCell lines={lines} caption={quiet(statsLabel)} /> : null}
     </BpSportsPanelRow>
   );

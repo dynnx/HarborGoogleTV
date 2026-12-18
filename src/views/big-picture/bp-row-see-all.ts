@@ -58,7 +58,11 @@ export function bpSeeAllEnter(from: HTMLElement, dir: BpDir, rtl = false): HTMLE
 export function bpSeeAllExit(link: HTMLElement, dir: BpDir, rtl = false): HTMLElement | null {
   const exitDir = rtl ? "right" : "left";
   if (dir !== exitDir) return null;
-  const track = link.closest<HTMLElement>(ROW)?.querySelector<HTMLElement>(TRACK);
+  const row = link.closest<HTMLElement>(ROW);
+  // The Streaming row holds its tabs in a track of their own, ahead of the cards'.
+  const track = [...(row?.querySelectorAll<HTMLElement>(TRACK) ?? [])].find(
+    (el) => el.closest(ROW) === row,
+  );
   if (!track) return null;
   const cells = measureFocusables(track).map((m) => m.el);
   cells.reverse();

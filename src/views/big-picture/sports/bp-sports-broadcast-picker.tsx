@@ -23,9 +23,9 @@ const LIFT = { "--bp-focus-lift-wide": "1.012" } as CSSProperties;
 const FLUSH = { paddingInline: 0, marginInline: 0, containIntrinsicSize: "auto 100px" } as const;
 
 const CELL =
-  "flex min-h-[clamp(62px,7vh,88px)] shrink-0 items-center gap-[clamp(12px,1.1vw,22px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] py-[clamp(10px,1.1vh,16px)] text-start data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)]";
+  "bp-sp-cell flex min-h-[clamp(62px,7vh,88px)] shrink-0 items-center gap-[clamp(12px,1.1vw,22px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] py-[clamp(10px,1.1vh,16px)] text-start data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)]";
 
-const CHIP = `h-[clamp(52px,6vh,74px)] flex-1 rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.3vw,26px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
+const CHIP = `bp-sp-pill h-[clamp(52px,6vh,74px)] flex-1 rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.3vw,26px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
 
 const PLATFORMS: Record<EsportsStream["platform"], string> = {
   twitch: "Twitch",
@@ -125,9 +125,9 @@ export function BpSportsWatchPicker({
         role="dialog"
         aria-label={t("Choose a channel")}
         data-bp-dialog
-        className="absolute inset-0 z-[70] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_80%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+        className="bp-dialog-scrim absolute inset-0 z-[70] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_80%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
       >
-        <div className="flex max-h-[86vh] w-[min(84vw,820px)] flex-col gap-[clamp(14px,2vh,28px)] rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(28px,3vw,52px)]">
+        <div className="bp-dialog-panel flex max-h-[86vh] w-[min(84vw,820px)] flex-col gap-[clamp(14px,2vh,28px)] rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(28px,3vw,52px)]">
           <h2 className="font-display text-[calc(clamp(24px,3.4vh,42px)*var(--bp-up,1))] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
             {shows.length > 0
               ? t("Where to watch")
@@ -235,7 +235,7 @@ export function BpSportsWatchPicker({
             data-bp-row
             data-bp-scroll-x
             style={FLUSH}
-            className="flex shrink-0 gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="bp-sp-strip flex shrink-0 gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {canSearch && (
               <button

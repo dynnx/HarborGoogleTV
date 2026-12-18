@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Tv } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import type { EpgProgram, IptvChannel } from "@/lib/iptv/types";
+import { useBpStudio } from "./studio";
 
 export function BpGuidePortalArt({
   channel,
@@ -12,6 +13,7 @@ export function BpGuidePortalArt({
   program: EpgProgram | null;
   hydrated: Meta | null;
 }) {
+  const studio = useBpStudio();
   const [artErr, setArtErr] = useState(false);
   const [logoErr, setLogoErr] = useState(false);
 
@@ -28,6 +30,20 @@ export function BpGuidePortalArt({
         onError={() => setArtErr(true)}
         className="absolute inset-0 h-full w-full object-cover"
       />
+    );
+  }
+
+  if (logo && studio) {
+    return (
+      <div className="absolute inset-0 bg-elevated">
+        <img
+          src={logo}
+          alt=""
+          draggable={false}
+          onError={() => setLogoErr(true)}
+          className="absolute left-1/2 top-[34%] max-h-[40%] w-[42%] -translate-x-1/2 -translate-y-1/2 object-contain"
+        />
+      </div>
     );
   }
 

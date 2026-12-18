@@ -1,6 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
-import { isSuwayomiServerUrl } from "@/lib/manga/sources/suwayomi/auth-registry";
+import {
+  isSuwayomiServerUrl,
+  serverImageRequest,
+} from "@/lib/manga/sources/suwayomi/auth-registry";
 import { reportMangaDexPage } from "@/lib/manga/sources/mangadex";
+import { finishPage, hasPageWork } from "@/lib/manga/plugins/page-work";
 import { readImageResponse } from "@/lib/context-image-policy";
 import {
   createChapterImageCache,
@@ -13,6 +17,7 @@ type NativeImage = {
   ok: boolean;
   status: number;
   body: string;
+  bytes?: Uint8Array;
   contentType?: string | null;
   headers?: Record<string, string>;
 };
@@ -55,18 +60,21 @@ const cache = createChapterImageCache(
     let response: NativeImage;
     const started = Date.now();
     try {
-      response = await invoke<NativeImage>("harbor_fetch", {
-        args: {
-          url,
-          method: "GET",
-          headers,
-          responseType: "base64",
-          timeoutMs,
-          maxResponseBytes: 32 * 1024 * 1024,
-          allowLocalNetwork: isSuwayomiServerUrl(url),
-          allowImageChallenge: true,
-        },
-      });
+      const images = globalThis.__HARBOR_SERVER__?.images;
+      response = images
+        ? { ...(await images.fetch(url, timeoutMs, 32 * 1024 * 1024, headers)), body: "" }
+        : await invoke<NativeImage>("harbor_fetch", {
+            args: {
+              url: isSuwayomiServerUrl(url) ? serverImageRequest(url).url : url,
+              method: "GET",
+              headers,
+              responseType: "base64",
+              timeoutMs,
+              maxResponseBytes: 32 * 1024 * 1024,
+              allowLocalNetwork: isSuwayomiServerUrl(url),
+              allowImageChallenge: true,
+            },
+          });
     } catch (error) {
       reportMangaDexPage(url, false);
       const timedOut =
@@ -87,12 +95,17 @@ const cache = createChapterImageCache(
       }
       throw new ReaderImageError("http", response.status, retryAfter(response.headers));
     }
-    const type = response.headers?.["content-type"] || response.contentType || "";
+    // Sites often call a JPEG a PNG. The app can still show such a page as a plain <img>; the server
+    // version can't, so there only what is really in the file counts.
+    const type = globalThis.__HARBOR_SERVER__
+      ? ""
+      : response.headers?.["content-type"] || response.contentType || "";
     try {
+      const bytes = response.bytes ?? decodeBase64(response.body);
       const image = await readImageResponse(
-        new Response(decodeBase64(response.body), {
+        new Response((await finishPage(url, bytes)) as Uint8Array<ArrayBuffer>, {
           status: response.status,
-          headers: type ? { "content-type": type } : {},
+          headers: type && !hasPageWork(url) ? { "content-type": type } : {},
         }),
       );
       return image.blob;

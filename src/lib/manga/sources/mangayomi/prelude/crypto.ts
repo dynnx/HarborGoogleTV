@@ -96,6 +96,9 @@ function decryptAESCryptoJS(encrypted, passphrase) {
   var salt = Array.prototype.slice.call(data.slice(8, 16));
   var body = data.slice(16);
   var kdf = __hyEvpKdf(passphrase, salt, 32, 16);
+  if (!crypto.subtle) return new Promise(function (done) {
+    done(__hyBytesToUtf8(__hyAesCrypt(false, body, kdf.key, kdf.iv, "CBC", "Pkcs7")));
+  });
   return crypto.subtle.importKey("raw", __hyU8(kdf.key), { name: "AES-CBC" }, false, ["decrypt"]).then(function (key) {
     return crypto.subtle.decrypt({ name: "AES-CBC", iv: __hyU8(kdf.iv) }, key, body).then(function (buf) {
       return new TextDecoder().decode(buf);
@@ -106,11 +109,16 @@ function decryptAESCryptoJS(encrypted, passphrase) {
 function encryptAESCryptoJS(plainText, passphrase) {
   var salt = crypto.getRandomValues(new Uint8Array(8));
   var kdf = __hyEvpKdf(passphrase, Array.prototype.slice.call(salt), 32, 16);
+  function pack(body) {
+    var head = [83, 97, 108, 116, 101, 100, 95, 95];
+    return __hyBytesToB64(head.concat(Array.prototype.slice.call(salt)).concat(Array.prototype.slice.call(body)));
+  }
+  if (!crypto.subtle) return new Promise(function (done) {
+    done(pack(__hyAesCrypt(true, __hyUtf8Bytes(String(plainText)), kdf.key, kdf.iv, "CBC", "Pkcs7")));
+  });
   return crypto.subtle.importKey("raw", __hyU8(kdf.key), { name: "AES-CBC" }, false, ["encrypt"]).then(function (key) {
     return crypto.subtle.encrypt({ name: "AES-CBC", iv: __hyU8(kdf.iv) }, key, new TextEncoder().encode(String(plainText))).then(function (buf) {
-      var body = new Uint8Array(buf), head = [83, 97, 108, 116, 101, 100, 95, 95];
-      var full = head.concat(Array.prototype.slice.call(salt)).concat(Array.prototype.slice.call(body));
-      return __hyBytesToB64(full);
+      return pack(new Uint8Array(buf));
     });
   });
 }

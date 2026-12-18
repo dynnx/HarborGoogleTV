@@ -6,17 +6,10 @@ import { SFX } from "@/lib/sfx";
 import { BP_TILE_BOX, bpBoxCss } from "../bp-art";
 import { BpArt } from "../bp-art-img";
 import { BP_ROW_TITLE } from "../bp-row-header";
+import { BpsPosterCard, useBpStudio } from "../studio";
 import { focusBpManga } from "./use-bp-manga";
 
-export const BpMangaCard = memo(function BpMangaCard({
-  listing,
-  row,
-  caption,
-  progress,
-  fluid,
-  autofocus,
-  onOpen,
-}: {
+type MangaCardProps = {
   listing: MangaListing;
   /** Names the row in the restore key: one title can sit in several. */
   row: string;
@@ -26,7 +19,36 @@ export const BpMangaCard = memo(function BpMangaCard({
   fluid?: boolean;
   autofocus?: boolean;
   onOpen: (listing: MangaListing) => void;
-}) {
+};
+
+export const BpMangaCard = memo(function BpMangaCard(props: MangaCardProps) {
+  const studio = useBpStudio();
+  if (!studio) return <ClassicCard {...props} />;
+  const { listing, row, caption, progress, fluid, autofocus, onOpen } = props;
+  return (
+    <BpsPosterCard
+      title={listing.title}
+      subtitle={caption}
+      image={listing.cover}
+      progress={progress == null ? undefined : Math.max(0.03, progress)}
+      fluid={fluid}
+      autofocus={autofocus}
+      restoreKey={`${row}:${listing.key}`}
+      onFocus={() => focusBpManga(listing)}
+      onSelect={() => onOpen(listing)}
+    />
+  );
+});
+
+function ClassicCard({
+  listing,
+  row,
+  caption,
+  progress,
+  fluid,
+  autofocus,
+  onOpen,
+}: MangaCardProps) {
   const src = useProxiedImageSrc(listing.cover);
   const [loaded, setLoaded] = useState(false);
   return (
@@ -91,7 +113,7 @@ export const BpMangaCard = memo(function BpMangaCard({
       )}
     </button>
   );
-});
+}
 
 export function BpMangaRow({
   index,
@@ -116,7 +138,7 @@ export function BpMangaRow({
       <h2 className={`mb-[clamp(4px,0.5vh,10px)] ${BP_ROW_TITLE}`}>{title}</h2>
       <div
         data-bp-scroll-x
-        className="-mx-[var(--bp-gutter)] -mb-[38px] flex gap-[var(--bp-track-gap)] overflow-x-auto px-[var(--bp-gutter)] pb-[60px] pt-[clamp(12px,1.5vh,24px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-[var(--bp-gutter)] -mb-[38px] flex gap-[var(--bp-track-gap)] overflow-x-auto px-[var(--bp-gutter)] pb-[60px] [[data-bp-studio]_&]:mb-0 [[data-bp-studio]_&]:pb-[12px] pt-[clamp(12px,1.5vh,24px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </div>

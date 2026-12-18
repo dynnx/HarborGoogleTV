@@ -3,12 +3,12 @@ import { Check } from "lucide-react";
 import { SFX } from "@/lib/sfx";
 
 const TILE =
-  "group relative flex aspect-[5/4] flex-col items-center justify-center gap-[clamp(6px,0.9vh,14px)] overflow-hidden rounded-[var(--bp-r-md)] border px-[clamp(7px,0.7vw,14px)] text-center transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none data-[bp-focus=true]:border-transparent data-[bp-focus=true]:bg-[var(--bp-focus-face)]";
+  "bp-sp-card group relative flex aspect-[5/4] flex-col items-center justify-center gap-[clamp(6px,0.9vh,14px)] overflow-hidden rounded-[var(--bp-r-md)] border px-[clamp(7px,0.7vw,14px)] text-center transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none data-[bp-focus=true]:border-transparent data-[bp-focus=true]:bg-[var(--bp-focus-face)]";
 const TILE_LABEL =
   "line-clamp-2 text-[calc(clamp(11.5px,1.6vh,19px)*var(--bp-up,1))] font-bold leading-[1.2] text-ink-muted transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none group-data-[bp-focus=true]:text-ink";
 
 const BADGE =
-  "absolute end-[clamp(6px,0.6vw,11px)] top-[clamp(6px,0.6vw,11px)] flex h-[clamp(22px,2.6vh,32px)] w-[clamp(22px,2.6vh,32px)] items-center justify-center rounded-full bg-[var(--bp-void)] text-ink";
+  "bp-sp-check absolute end-[clamp(6px,0.6vw,11px)] top-[clamp(6px,0.6vw,11px)] flex h-[clamp(22px,2.6vh,32px)] w-[clamp(22px,2.6vh,32px)] items-center justify-center rounded-full bg-[var(--bp-void)] text-ink";
 
 export function BpPickTile({
   label,

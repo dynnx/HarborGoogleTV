@@ -15,7 +15,16 @@ import type { Meta } from "@/lib/cinemeta";
 import { SFX } from "@/lib/sfx";
 import { useSettings } from "@/lib/settings";
 import { BpChip, BpChipRow } from "./bp-library-chips";
+import { BP_ROW_TITLE } from "./bp-row-header";
 import { useBpT } from "./bp-i18n";
+import {
+  BpsBadge,
+  BpsButton,
+  BpsEmptyState,
+  BpsPageHeader,
+  BpsUnderlineTabs,
+  useBpStudio,
+} from "./studio";
 
 const COLUMNS = "repeat(auto-fill, minmax(clamp(230px, 21vw, 400px), 1fr))";
 
@@ -40,6 +49,7 @@ export function BpAnimeAward({
   onSelect?: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { custom } = useAwardPacks();
   const [source, setSource] = useState<AwardSourceId>(sourceId ?? "crunchyroll");
   const [year, setYear] = useState<number | null>(null);
@@ -79,6 +89,95 @@ export function BpAnimeAward({
   }, [data.categories]);
 
   const icon = awardSourceIcon(source, custom);
+
+  if (studio) {
+    const facts = [
+      t("{n} recorded winners", { n: totalWins }),
+      data.categories.length === 1
+        ? t("{n} category", { n: data.categories.length })
+        : t("{n} categories", { n: data.categories.length }),
+      yearSpan,
+    ].filter(Boolean);
+    return (
+      <div className="flex h-full flex-col pt-[var(--bp-page-top)] pb-[var(--bp-safe-y,0px)]">
+        <div className="flex flex-col gap-[clamp(10px,1.6vh,18px)] px-[var(--bp-gutter)]">
+          <BpsPageHeader
+            title={data.meta.name}
+            subtitle={facts.join(" · ")}
+            action={
+              <img
+                src={icon.src}
+                alt=""
+                className={`h-[clamp(36px,5.6vh,60px)] w-auto max-w-[clamp(110px,13vw,220px)] object-contain ${
+                  icon.invert ? "brightness-0 invert" : ""
+                }`}
+              />
+            }
+          />
+          <BpsUnderlineTabs
+            label={t("Anime award")}
+            tabs={sources.map((id) => ({ id, label: awardSourceMeta(id).name }))}
+            value={source}
+            onChange={setSource}
+            restoreKey="anime-award-source"
+          />
+          {data.years.length > 0 && (
+            <BpChipRow>
+              <BpChip
+                label={t("All years")}
+                count={totalWins}
+                selected={year === null}
+                onSelect={() => setYear(null)}
+              />
+              {data.years.map((y) => (
+                <BpChip
+                  key={y}
+                  label={String(y)}
+                  count={perYear.get(y)}
+                  ariaLabel={`${y}, ${t("{n} winners", { n: perYear.get(y) ?? 0 })}`}
+                  selected={year === y}
+                  onSelect={() => setYear(year === y ? null : y)}
+                />
+              ))}
+            </BpChipRow>
+          )}
+        </div>
+
+        <div
+          data-bp-scroll-y
+          className="mt-[clamp(14px,2.2vh,28px)] flex min-h-0 flex-1 flex-col overflow-y-auto px-[var(--bp-gutter)] pt-[10px] pb-[var(--bp-hint-h)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {categories.length === 0 ? (
+            <BpsEmptyState
+              icon={<Trophy size={26} strokeWidth={1.75} />}
+              title={
+                data.categories.length === 0
+                  ? t("No data shipped for this award yet.")
+                  : t("No winners match these filters.")
+              }
+              action={
+                data.categories.length > 0 && (
+                  <BpsButton onSelect={() => setYear(null)}>{t("All years")}</BpsButton>
+                )
+              }
+            />
+          ) : (
+            <div className="flex flex-col gap-[clamp(26px,4.4vh,48px)]">
+              {categories.map((c) => (
+                <BpAwardCategory
+                  key={c.key}
+                  category={c}
+                  showLatest={year === null}
+                  studio
+                  onSelect={onSelect}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-full flex-col pt-[var(--bp-page-top)] pb-[var(--bp-safe-y,0px)]">
@@ -183,30 +282,44 @@ export function BpAnimeAward({
 function BpAwardCategory({
   category,
   showLatest,
+  studio,
   onSelect,
 }: {
   category: AnimeAwardCategory;
   showLatest: boolean;
+  studio?: boolean;
   onSelect?: (m: Meta) => void;
 }) {
   const t = useBpT();
   return (
     <section className="flex flex-col gap-[clamp(7px,1vh,15px)]">
-      <div className="flex items-baseline justify-between gap-[clamp(9px,1vw,18px)] border-b border-[var(--bp-edge)] pb-[clamp(5px,0.7vh,11px)]">
-        <h2 className="flex items-center gap-[clamp(6px,0.6vw,12px)] text-[clamp(22px,3vh,28px)] font-bold tracking-[-0.01em] text-ink">
-          {category.isAOTY && (
-            <span className="rounded-full bg-[var(--bp-glass)] px-[clamp(7px,0.7vw,13px)] py-[2px] text-[clamp(14px,1.9vh,18px)] font-bold uppercase tracking-[0.18em] text-ink-muted">
-              {t("Grand")}
-            </span>
-          )}
-          {category.name}
-        </h2>
-        <span className="shrink-0 text-[clamp(14px,1.9vh,18px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
-          {category.winners.length === 1
-            ? t("{n} winner", { n: category.winners.length })
-            : t("{n} winners", { n: category.winners.length })}
-        </span>
-      </div>
+      {studio ? (
+        <div className="flex items-center gap-[12px]">
+          <h2 className={BP_ROW_TITLE}>{category.name}</h2>
+          {category.isAOTY && <BpsBadge tone="neutral">{t("Grand")}</BpsBadge>}
+          <span className="shrink-0 text-[clamp(13.5px,1.95vh,21px)] tabular-nums text-ink-muted">
+            {category.winners.length === 1
+              ? t("{n} winner", { n: category.winners.length })
+              : t("{n} winners", { n: category.winners.length })}
+          </span>
+        </div>
+      ) : (
+        <div className="flex items-baseline justify-between gap-[clamp(9px,1vw,18px)] border-b border-[var(--bp-edge)] pb-[clamp(5px,0.7vh,11px)]">
+          <h2 className="flex items-center gap-[clamp(6px,0.6vw,12px)] text-[clamp(22px,3vh,28px)] font-bold tracking-[-0.01em] text-ink">
+            {category.isAOTY && (
+              <span className="rounded-full bg-[var(--bp-glass)] px-[clamp(7px,0.7vw,13px)] py-[2px] text-[clamp(14px,1.9vh,18px)] font-bold uppercase tracking-[0.18em] text-ink-muted">
+                {t("Grand")}
+              </span>
+            )}
+            {category.name}
+          </h2>
+          <span className="shrink-0 text-[clamp(14px,1.9vh,18px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+            {category.winners.length === 1
+              ? t("{n} winner", { n: category.winners.length })
+              : t("{n} winners", { n: category.winners.length })}
+          </span>
+        </div>
+      )}
       <div
         data-bp-grid
         className="grid"
@@ -218,6 +331,7 @@ function BpAwardCategory({
             year={w.year}
             title={w.title}
             latest={showLatest && i === 0}
+            studio={studio}
             onSelect={onSelect}
           />
         ))}
@@ -230,11 +344,13 @@ function BpAwardWinner({
   year,
   title,
   latest,
+  studio,
   onSelect,
 }: {
   year: number;
   title: string;
   latest: boolean;
+  studio?: boolean;
   onSelect?: (m: Meta) => void;
 }) {
   const { settings } = useSettings();
@@ -274,6 +390,13 @@ function BpAwardWinner({
   // at once, and a grid the ring cannot enter is a dead end, not a disabled cell.
   const inert = !mappedId && !settings.tmdbKey;
   const dim = inert || busy;
+  const fill = studio
+    ? latest
+      ? "bg-elevated"
+      : "bg-surface"
+    : latest
+      ? "bg-[color-mix(in_oklab,var(--bp-panel)_55%,var(--bp-void))]"
+      : "bg-[var(--bp-panel)]";
 
   return (
     <button
@@ -287,20 +410,28 @@ function BpAwardWinner({
       aria-label={`${title}, ${year}`}
       className={`flex min-h-[clamp(44px,5vh,58px)] items-center gap-[clamp(9px,0.9vw,16px)] rounded-[var(--bp-r-sm)] px-[clamp(9px,0.85vw,15px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)] ${
         dim ? "opacity-55" : ""
-      } ${
-        latest
-          ? "bg-[color-mix(in_oklab,var(--bp-panel)_55%,var(--bp-void))]"
-          : "bg-[var(--bp-panel)]"
-      }`}
+      } ${fill}`}
     >
       <span
-        className={`w-[3.4em] shrink-0 text-[clamp(18px,2.5vh,24px)] font-bold tabular-nums ${
-          latest ? "text-ink" : "text-ink-subtle"
-        }`}
+        className={
+          studio
+            ? `w-[3em] shrink-0 text-[clamp(14px,2vh,22px)] font-medium tabular-nums ${
+                latest ? "text-ink" : "text-ink-muted"
+              }`
+            : `w-[3.4em] shrink-0 text-[clamp(18px,2.5vh,24px)] font-bold tabular-nums ${
+                latest ? "text-ink" : "text-ink-subtle"
+              }`
+        }
       >
         {year}
       </span>
-      <span className="line-clamp-2 text-[clamp(20px,2.8vh,26px)] font-semibold text-ink">
+      <span
+        className={
+          studio
+            ? "line-clamp-2 py-[8px] text-[clamp(14.5px,2.1vh,23px)] font-medium leading-[1.35] text-ink"
+            : "line-clamp-2 text-[clamp(20px,2.8vh,26px)] font-semibold text-ink"
+        }
+      >
         {title}
       </span>
     </button>

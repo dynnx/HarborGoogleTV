@@ -6,6 +6,7 @@ const HIDEABLE: Record<Exclude<Tab, "library">, true> = {
   history: true,
   local: true,
   "media-servers": true,
+  audiobooks: true,
   torbox: true,
   lists: true,
   groups: true,

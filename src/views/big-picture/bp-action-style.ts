@@ -4,7 +4,8 @@
 // app reads as two apps. Solid and achromatic on purpose: on a near black
 // canvas a white plate outranks a coloured one, and an outlined pill is the
 // cheap-looking option the owner called out.
-export const BP_ACTION_SOLID = "rounded-[var(--bp-r-xs)] bg-[var(--bp-on)] font-semibold text-ink";
+export const BP_ACTION_SOLID =
+  "bp-solid rounded-[var(--bp-r-xs)] bg-[var(--bp-on)] font-semibold text-ink";
 
 // These stay CLASS STRINGS in TypeScript. Do not move them into bp-tokens.ts:
 // as sheet rules the [data-bp-tile] selectors there would win on specificity and
@@ -22,4 +23,4 @@ export const BP_ACTION_SOLID = "rounded-[var(--bp-r-xs)] bg-[var(--bp-on)] font-
 // the tile's: on a D-pad the ring is the cursor, and a cross-dissolving ring
 // leaves two half-strength rings on screen at once.
 export const BP_ACTION_RING =
-  "transition-[transform,background-color,border-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)] data-[bp-focus=true]:border-transparent data-[bp-focus=true]:[transform:scale(1.03)] motion-reduce:data-[bp-focus=true]:[transform:none]";
+  "bp-act transition-[transform,background-color,border-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)] data-[bp-focus=true]:border-transparent data-[bp-focus=true]:[transform:scale(1.03)] motion-reduce:data-[bp-focus=true]:[transform:none]";

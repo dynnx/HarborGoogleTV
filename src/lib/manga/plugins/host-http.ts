@@ -12,6 +12,8 @@ export type PluginHttpPolicy = {
 };
 
 const MAX_BYTES = 8 * 1024 * 1024;
+// The most a policy can ask for.
+const MAX_POLICY_BYTES = 16 * 1024 * 1024;
 const DEFAULT_TIMEOUT = 20_000;
 const MAX_TIMEOUT = 120_000;
 // A Cloudflare solve is user-interactive. Text calls must outlive the solver window
@@ -189,10 +191,10 @@ function pickHeaders(h: Headers): Record<string, string> {
   return out;
 }
 
-async function readCapped(res: Response): Promise<Uint8Array> {
+async function readCapped(res: Response, limit = MAX_BYTES): Promise<Uint8Array> {
   const buf = await res.arrayBuffer();
   const arr = new Uint8Array(buf);
-  return arr.byteLength > MAX_BYTES ? arr.subarray(0, MAX_BYTES) : arr;
+  return arr.byteLength > limit ? arr.subarray(0, limit) : arr;
 }
 
 function toBase64(bytes: Uint8Array): string {
@@ -252,6 +254,7 @@ export async function runPluginHttp(
   policy?: PluginHttpPolicy,
 ): Promise<PluginHttpResult> {
   const target = assertSafeUrl(url);
+  const limit = Math.min(policy?.maxBytes ?? MAX_BYTES, MAX_POLICY_BYTES);
   const method = (opts.method || "GET").toUpperCase();
   const requested = Math.min(Math.max(opts.timeoutMs || DEFAULT_TIMEOUT, 1_000), MAX_TIMEOUT);
   const timeout =
@@ -283,7 +286,7 @@ export async function runPluginHttp(
       target,
       { ...init, headers: { ...headers, [SUBTITLE_PUBLIC_NETWORK_HEADER]: "1" } },
       timeout,
-      Math.min(policy.maxBytes ?? MAX_BYTES, MAX_BYTES),
+      limit,
     );
     if (raw) {
       const r = await raw;
@@ -301,12 +304,12 @@ export async function runPluginHttp(
         target,
         { ...init, headers: { ...headers, [SUBTITLE_PUBLIC_NETWORK_HEADER]: "1" } },
         timeout,
-        Math.min(policy.maxBytes ?? MAX_BYTES, MAX_BYTES),
+        limit,
       )
     : policy?.background
-      ? await safeFetchBytes(target, init, timeout, MAX_BYTES)
+      ? await safeFetchBytes(target, init, timeout, limit)
       : await safeFetch(target, init);
-  const bytes = await readCapped(res);
+  const bytes = await readCapped(res, limit);
   const body = opts.responseType === "base64" ? toBase64(bytes) : new TextDecoder().decode(bytes);
   const finalUrl = res.headers.get(FINAL_URL_HEADER) ?? undefined;
   return { status: res.status, ok: res.ok, headers: pickHeaders(res.headers), body, url: finalUrl };

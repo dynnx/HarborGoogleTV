@@ -1,3 +1,4 @@
+import { PRIMARY_NAV_IDS } from "./navigation-policy";
 import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { Lock } from "lucide-react";
 import { useState } from "react";
@@ -14,18 +15,6 @@ import { useT } from "@/lib/i18n";
 import { useParental } from "@/lib/parental";
 import { useSettings } from "@/lib/settings";
 import { useView, type View } from "@/lib/view";
-
-const PRIMARY_IDS = new Set([
-  "home",
-  "discover",
-  "movies",
-  "shows",
-  "kids",
-  "anime",
-  "live",
-  "sports",
-  "vod",
-]);
 
 export function DraculaSidebar() {
   const editing = useNavEditMode();
@@ -45,8 +34,8 @@ export function DraculaSidebar() {
     useAvailableNavItems(),
     usePreviewNavCustomization(settings.navCustomization),
   );
-  const primary = items.filter((i) => PRIMARY_IDS.has(i.id));
-  const collections = items.filter((i) => !PRIMARY_IDS.has(i.id));
+  const primary = items.filter((i) => PRIMARY_NAV_IDS.has(i.id));
+  const collections = items.filter((i) => !PRIMARY_NAV_IDS.has(i.id));
 
   const isVisible = (item: NavItem) => {
     if (item.id === "kids") return false;

@@ -45,11 +45,9 @@ const bpSports: Record<string, string> = {
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "Tidak ada saluran Anda yang cocok dengan pertandingan ini. Cari saluran Anda lalu sematkan saluran yang menayangkannya.",
   "Numbered UFC event": "UFC bernomor",
-  "Odds and statistics": "Odds dan statistik",
   "On the pitch": "Di lapangan",
   "Open it in a browser to watch, then come back here.":
     "Buka di peramban untuk menonton, lalu kembali ke sini.",
-  "Open on Polymarket": "Buka di Polymarket",
   "Open venue page": "Buka halaman lokasi",
   "Pinned channels are tried first for {league}.":
     "Saluran yang disematkan dicoba lebih dulu untuk {league}.",

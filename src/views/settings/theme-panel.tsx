@@ -3,7 +3,9 @@ import { useEffect, useState, type ReactNode, useRef } from "react";
 import { getCustomThemes, subscribeCustomThemes } from "@/lib/custom-themes";
 import { useSettings } from "@/lib/settings";
 import {
+  DEFAULT_THEME,
   FEATURED_CUSTOM_THEMES,
+  fontPairForTheme,
   getThemeById,
   THEME_PRESETS,
   type ThemeSettings,
@@ -133,6 +135,7 @@ function ThemeTab() {
           onSelect={(id) =>
             setTheme({
               preset: id,
+              fontPair: fontPairForTheme(id, theme.fontPair),
               backgroundImage: nextBackgroundImage(
                 theme.backgroundImage,
                 getThemeById(theme.preset),
@@ -144,7 +147,7 @@ function ThemeTab() {
           onClearCustom={() =>
             setTheme({
               customColors: null,
-              preset: theme.preset === "custom" ? "cool-grey" : theme.preset,
+              preset: theme.preset === "custom" ? DEFAULT_THEME.preset : theme.preset,
             })
           }
         />

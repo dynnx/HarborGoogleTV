@@ -294,6 +294,8 @@ export const PlayerOverlayLayers = memo(function PlayerOverlayLayers(p: PlayerOv
         audioTracks={p.snap.audioTracks}
         subtitleTracks={p.snap.subtitleTracks}
         onPickAnother={p.pickAnother}
+        bridgeRef={p.bridgeRef}
+        onSentToHarbor={() => void p.closePlayer()}
       />
       <DragClickStage
         drawMode={p.drawMode}

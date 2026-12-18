@@ -20,6 +20,8 @@ type BpArtSource = {
   override?: string;
   poster?: string;
   background?: string;
+  /** Shown once the lookup has come back without a picture, so it never flashes first. */
+  fallback?: string;
   /** CSS px the art is actually drawn at. Omitted keeps the caller-free default. */
   targetWidth?: number;
 };
@@ -100,6 +102,7 @@ export function useBpArt({
   override,
   poster,
   background,
+  fallback,
   targetWidth,
 }: BpArtSource): BpArt {
   const { settings } = useSettings();
@@ -119,6 +122,7 @@ export function useBpArt({
     ? withOverride
     : live(pickArt(shape, targetWidth, poster, background, pinned));
   const missing = !stored.url;
+  const hasFallback = !!fallback;
 
   useEffect(() => {
     if (!missing || found) return;
@@ -141,17 +145,22 @@ export function useBpArt({
       pending
         .then((full) => {
           if (alive && full) setFound({ poster: full.poster, background: full.background });
+          else if (alive && hasFallback) setFound({});
         })
-        .catch(() => {});
+        .catch(() => {
+          if (alive && hasFallback) setFound({});
+        });
     });
     return () => {
       alive = false;
       stop();
     };
-  }, [ref, id, type, tmdbKey, missing, found]);
+  }, [ref, id, type, tmdbKey, missing, found, hasFallback]);
 
   const hydrated = found ? live(pickArt(shape, targetWidth, found.poster, found.background)) : NONE;
-  const chosen = missing ? hydrated : stored;
+  const last =
+    found && fallback && !hydrated.url ? live(pickArt(shape, targetWidth, fallback)) : hydrated;
+  const chosen = missing ? last : stored;
   const failing = chosen.url;
 
   return {

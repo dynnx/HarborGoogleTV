@@ -10,6 +10,7 @@ import {
   type BpOnboardStepId,
 } from "./onboarding/bp-onboard-steps";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 
 // bp-onboarding.tsx imports this and every step surface imports the contract
 // below, so a step may never import the machine back or that becomes a require
@@ -171,7 +172,7 @@ function BpOnboardProgress({ at, total }: { at: number; total: number }) {
 // --bp-touch; a primary that also rests filled leaves two solid pills whose only
 // difference is hue, which at ten feet is not a cursor.
 const ACTION =
-  "h-[clamp(56px,6.6vh,72px)] shrink-0 rounded-[var(--bp-r-xs)] border px-[clamp(22px,2vw,44px)] text-[clamp(17px,2.2vh,22px)] font-bold";
+  "bp-solid bp-act [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:h-[clamp(46px,6.4vh,68px)] [[data-bp-studio]_&]:text-[clamp(15px,2.1vh,23px)] h-[clamp(56px,6.6vh,72px)] shrink-0 rounded-[var(--bp-r-xs)] border px-[clamp(22px,2vw,44px)] text-[clamp(17px,2.2vh,22px)] font-bold";
 
 export function BpOnboardFrame({
   step,
@@ -193,6 +194,7 @@ export function BpOnboardFrame({
   children?: ReactNode;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const headingId = useId();
   useBpOnboardFocus(hostRef, step.id, step.focus, satisfied);
@@ -215,13 +217,15 @@ export function BpOnboardFrame({
       >
         <HarborMark className="h-[clamp(32px,3.9vh,52px)] w-[clamp(32px,3.9vh,52px)] shrink-0 text-ink" />
         <span
-          className="whitespace-nowrap text-[clamp(28px,3.5vh,48px)] font-medium leading-none tracking-tight text-ink"
-          style={{ fontFamily: '"Fraunces", "Iowan Old Style", "Georgia", serif' }}
+          className="whitespace-nowrap text-[clamp(28px,3.5vh,48px)] font-medium leading-none tracking-tight text-ink [[data-bp-studio]_&]:text-[clamp(22px,3vh,38px)] [[data-bp-studio]_&]:font-semibold"
+          style={
+            studio ? undefined : { fontFamily: '"Fraunces", "Iowan Old Style", "Georgia", serif' }
+          }
         >
           Harb
           <span
             className="inline-block"
-            style={{ transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
+            style={studio ? undefined : { transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
           >
             o
           </span>
@@ -232,7 +236,7 @@ export function BpOnboardFrame({
         <BpOnboardProgress at={at} total={BP_ONBOARD_STEPS.length} />
         <span
           key={step.id}
-          className="text-[clamp(10.5px,1.4vh,16px)] font-semibold uppercase tracking-[0.2em] text-ink-muted [animation:bp-step-in_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+          className="bp-eyebrow text-[clamp(10.5px,1.4vh,16px)] font-semibold uppercase tracking-[0.2em] text-ink-muted [animation:bp-step-in_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
         >
           {t(step.eyebrow)}
         </span>
@@ -246,13 +250,13 @@ export function BpOnboardFrame({
           <div className="flex flex-wrap items-center gap-x-[clamp(12px,1.3vw,26px)] gap-y-[clamp(6px,0.9vh,14px)]">
             <h1
               id={headingId}
-              className="font-display text-[clamp(26px,4.6vh,62px)] font-semibold leading-[1.04] tracking-[-0.022em] text-ink"
+              className="bp-page-title font-display text-[clamp(26px,4.6vh,62px)] font-semibold leading-[1.04] tracking-[-0.022em] text-ink"
               style={{ maxWidth: "18ch" }}
             >
               {t(step.headline)}
             </h1>
             {step.mark && (
-              <span className="flex h-[clamp(30px,4.1vh,58px)] w-[clamp(30px,4.1vh,58px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge-2)]">
+              <span className="flex h-[clamp(30px,4.1vh,58px)] w-[clamp(30px,4.1vh,58px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge-2)] [[data-bp-studio]_&]:ring-0">
                 <img src={step.mark} alt="" className="h-[56%] w-[56%] object-contain opacity-90" />
               </span>
             )}
@@ -298,6 +302,7 @@ export function BpOnboardFrame({
               data-bp-focusable
               data-bp-chip
               data-bp-onboard-skip
+              data-bp-tone="secondary"
               onClick={() => {
                 SFX.click();
                 onSkip();

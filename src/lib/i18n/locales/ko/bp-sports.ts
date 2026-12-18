@@ -45,11 +45,9 @@ const bpSports: Record<string, string> = {
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "이 경기와 일치하는 채널이 없습니다. 채널을 검색해 이 경기를 중계하는 채널을 고정하세요.",
   "Numbered UFC event": "UFC 넘버링 대회",
-  "Odds and statistics": "배당률과 기록",
   "On the pitch": "그라운드 위에서",
   "Open it in a browser to watch, then come back here.":
     "브라우저에서 열어 시청한 뒤 다시 여기로 돌아오세요.",
-  "Open on Polymarket": "Polymarket에서 열기",
   "Open venue page": "경기장 페이지 열기",
   "Pinned channels are tried first for {league}.":
     "{league} 경기에서는 고정한 채널을 먼저 시도합니다.",

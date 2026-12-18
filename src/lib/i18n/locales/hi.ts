@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./hi/ebook-sources";
 import settingsRefinements from "./hi/settings-refinements";
+import bpSettingsLook from "./hi/bp-settings-look";
 import catalogSymbols from "./hi/catalog-symbols";
 import catalogAC from "./hi/catalog-a-c";
 import catalogDF from "./hi/catalog-d-f";
@@ -293,6 +294,7 @@ const hi: Record<string, string> = {
   ...coverage,
   ...subtitles,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -431,9 +433,21 @@ const hi: Record<string, string> = {
     "Refract वॉचलिस्ट में बदलाव की पुष्टि नहीं कर सका। फिर कोशिश करें।",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default hi;
 import videoCast from "./hi/video-cast";
 import castStudio from "./hi/cast-studio";
 import externalAudio from "./hi/external-audio";
+import foreignAddons from "./hi/foreign-addons";
+import ownServers from "./hi/own-servers";
+import videoSites from "./hi/video-sites";
+import readerPlugins from "./hi/reader-plugins";
+import menuPosition from "./hi/menu-position";
+import googleTvStudio from "./hi/google-tv-studio";

@@ -45,11 +45,9 @@ const bpSports: Record<string, string> = {
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "Ninguno de tus canales coincide con este partido. Busca en tus canales y fija el que lo transmite.",
   "Numbered UFC event": "Cartelera numerada de UFC",
-  "Odds and statistics": "Cuotas y estadísticas",
   "On the pitch": "En el campo de juego",
   "Open it in a browser to watch, then come back here.":
     "Ábrela en un navegador para verla y luego vuelve aquí.",
-  "Open on Polymarket": "Abrir en Polymarket",
   "Open venue page": "Abrir la página del recinto",
   "Pinned channels are tried first for {league}.":
     "Los canales fijados se prueban primero para {league}.",

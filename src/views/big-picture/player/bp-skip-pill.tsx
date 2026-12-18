@@ -7,6 +7,7 @@ import type { SkipSegment } from "@/lib/skip-intro";
 import type { SpoilerMask } from "@/lib/spoilers";
 import type { PlayEpisode } from "@/lib/view";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import { useBpPlayerOptional } from "./bp-player-context";
 import {
   BP_STAGE_BOTTOM,
@@ -19,6 +20,9 @@ import {
 
 const EXIT_MS = 240;
 const PILL_H = "clamp(56px,6.4vh,86px)";
+const S_PILL_H = "clamp(48px,6vh,72px)";
+const S_SKIP =
+  "group relative flex shrink-0 items-center gap-[clamp(9px,0.9vw,16px)] overflow-hidden whitespace-nowrap rounded-full bg-elevated px-[clamp(20px,1.8vw,36px)] text-[clamp(15px,2.05vh,24px)] font-semibold text-ink";
 
 // Why this pill is a soft target and never takes the ring on arrival.
 //
@@ -73,6 +77,7 @@ export function BpSkipPill({
   onDismissUndo?: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const pads = useGamepads();
   const shell = useBpPlayerOptional();
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -147,6 +152,7 @@ export function BpSkipPill({
       <div
         ref={rootRef}
         data-bp-player-surface="true"
+        data-bp-studio={studio ? "" : undefined}
         style={bpSurfaceVars()}
         className="pointer-events-none absolute inset-0 z-30"
       >
@@ -163,8 +169,12 @@ export function BpSkipPill({
             data-bp-chip
             onKeyDown={blockSpaceActivate}
             onClick={() => fireRef.current()}
-            className="group flex shrink-0 items-center gap-[clamp(9px,0.9vw,16px)] rounded-[var(--bp-r-md)] border-2 border-[var(--bp-touch)] bg-[var(--bp-panel-2)] px-[clamp(18px,1.7vw,34px)] text-[clamp(15px,2.05vh,25px)] font-bold text-ink shadow-[0_26px_60px_-22px_rgba(0,0,0,0.9)]"
-            style={{ height: PILL_H }}
+            className={
+              studio
+                ? S_SKIP
+                : "group flex shrink-0 items-center gap-[clamp(9px,0.9vw,16px)] rounded-[var(--bp-r-md)] border-2 border-[var(--bp-touch)] bg-[var(--bp-panel-2)] px-[clamp(18px,1.7vw,34px)] text-[clamp(15px,2.05vh,25px)] font-bold text-ink shadow-[0_26px_60px_-22px_rgba(0,0,0,0.9)]"
+            }
+            style={{ height: studio ? S_PILL_H : PILL_H }}
           >
             <Undo2 size={24} strokeWidth={2.3} />
             {t("Undo skip")}
@@ -181,8 +191,14 @@ export function BpSkipPill({
               }}
               aria-label={t("Hide Undo skip")}
               title={t("Hide Undo skip")}
-              className="flex shrink-0 items-center justify-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] bg-[var(--bp-panel-2)] text-ink-subtle"
-              style={{ width: PILL_H, height: PILL_H }}
+              className={
+                studio
+                  ? "flex shrink-0 items-center justify-center rounded-full bg-elevated text-ink"
+                  : "flex shrink-0 items-center justify-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] bg-[var(--bp-panel-2)] text-ink-subtle"
+              }
+              style={
+                studio ? { width: S_PILL_H, height: S_PILL_H } : { width: PILL_H, height: PILL_H }
+              }
             >
               <X size={24} strokeWidth={2.6} />
             </button>
@@ -224,6 +240,7 @@ export function BpSkipPill({
     <div
       ref={rootRef}
       data-bp-player-surface="true"
+      data-bp-studio={studio ? "" : undefined}
       style={bpSurfaceVars()}
       className="pointer-events-none absolute inset-0 z-30"
     >
@@ -246,8 +263,12 @@ export function BpSkipPill({
           data-bp-chip
           onKeyDown={blockSpaceActivate}
           onClick={() => fireRef.current()}
-          className="group relative flex shrink-0 items-center gap-[clamp(9px,0.9vw,16px)] overflow-hidden rounded-[var(--bp-r-md)] border-2 border-[var(--bp-touch)] bg-[var(--bp-panel-2)] px-[clamp(18px,1.7vw,34px)] text-[clamp(15px,2.05vh,25px)] font-bold text-ink shadow-[0_26px_60px_-22px_rgba(0,0,0,0.9)]"
-          style={{ height: PILL_H }}
+          className={
+            studio
+              ? S_SKIP
+              : "group relative flex shrink-0 items-center gap-[clamp(9px,0.9vw,16px)] overflow-hidden rounded-[var(--bp-r-md)] border-2 border-[var(--bp-touch)] bg-[var(--bp-panel-2)] px-[clamp(18px,1.7vw,34px)] text-[clamp(15px,2.05vh,25px)] font-bold text-ink shadow-[0_26px_60px_-22px_rgba(0,0,0,0.9)]"
+          }
+          style={{ height: studio ? S_PILL_H : PILL_H }}
         >
           {isAd ? (
             <AdSkipIcon className="h-[clamp(21px,2.5vh,30px)] w-[clamp(21px,2.5vh,30px)]" />
@@ -267,10 +288,16 @@ export function BpSkipPill({
           <span
             dir="ltr"
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(3px,0.38vh,5px)] bg-[var(--bp-edge-2)]"
+            className={
+              studio
+                ? "pointer-events-none absolute inset-0 opacity-15"
+                : "pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(3px,0.38vh,5px)] bg-[var(--bp-edge-2)]"
+            }
           >
             <span
-              className="block h-full w-full origin-left bg-[var(--bp-touch)] transition-transform duration-200 ease-linear motion-reduce:transition-none"
+              className={`block h-full w-full origin-left transition-transform duration-200 ease-linear motion-reduce:transition-none ${
+                studio ? "bg-current" : "bg-[var(--bp-touch)]"
+              }`}
               style={{ transform: `scaleX(${barProgress})` }}
             />
           </span>

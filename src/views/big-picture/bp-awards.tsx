@@ -6,8 +6,10 @@ import { useBundledAwardsVersion } from "@/lib/use-bundled-awards";
 import { parseAwardYear } from "@/lib/anime-awards";
 import type { Meta } from "@/lib/cinemeta";
 import { awardSummary, useAwards } from "@/lib/providers/wikidata";
+import { BpsBadge, useBpStudio } from "./studio";
 
 export function BpAwards({ meta, imdbId }: { meta: Meta; imdbId?: string | null }) {
+  const studio = useBpStudio();
   const isAnime = meta.id.startsWith("kitsu:") || meta.id.startsWith("mal:");
   const live = useAwards(isAnime ? undefined : (imdbId ?? undefined), meta.type === "series");
 
@@ -30,6 +32,13 @@ export function BpAwards({ meta, imdbId }: { meta: Meta; imdbId?: string | null 
           c.wins > 0
             ? `${c.wins} ${short}${c.wins > 1 ? "s" : ""}`
             : `${c.nominations} ${short} nom${c.nominations > 1 ? "s" : ""}`;
+        if (studio) {
+          return (
+            <BpsBadge key={c.type} tone="neutral" icon={<AwardLogo type={c.type} size={15} />}>
+              {label}
+            </BpsBadge>
+          );
+        }
         return (
           <span
             key={c.type}

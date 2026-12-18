@@ -1,5 +1,13 @@
 import { autoPlaysEpisode } from "@/lib/season-lock";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { type PlayEpisode } from "@/lib/view";
 import { useHeroLogos } from "@/components/anime-hero/use-hero-logos";
@@ -50,13 +58,26 @@ import { bpResumeMark } from "./detail/bp-resume-mark";
 import { useBpGroundFade } from "./detail/use-bp-ground-fade";
 import { BpVideosRow } from "./detail/bp-videos-row";
 import { BpWatchOnRow } from "./detail/bp-watch-on-row";
+import { BpStudioDetailEmpty, BpStudioDetailLoading } from "./detail/bp-studio-detail-states";
+import { useBpStudio } from "./studio";
+
+// The rows read their heading size from this, so one line gives them the Studio size.
+// The rows sit on the page colour, so names under the pictures stay readable over the art.
+const STUDIO_ROWS = {
+  background:
+    "linear-gradient(to bottom, transparent, var(--color-canvas) clamp(90px, 16vh, 200px))",
+} as CSSProperties;
+const STUDIO_PAGE = { "--bp-detail-heading": "var(--bp-row-title)" } as CSSProperties;
 
 export function BpDetail({
   metaId,
+  episode,
   onSelect,
   onSources,
 }: {
   metaId: string;
+  /** The episode to open the strip at, over the one last watched. */
+  episode?: { season: number; episode: number };
   onSelect: (m: Meta) => void;
   onSources: (
     meta: Meta,
@@ -87,6 +108,7 @@ export function BpDetail({
   const detail = anime.detail ?? tmdbDetail;
   const cwEntry = useBpLibraryItem(meta?.id ?? "", detail?.imdbId ?? null);
   const { settings } = useSettings();
+  const studio = useBpStudio();
   const slides = useMemo(() => (meta ? [meta] : []), [meta?.id]);
   const logos = useHeroLogos(slides, settings);
   const [trailer, setTrailer] = useState<string | null>(null);
@@ -131,6 +153,7 @@ export function BpDetail({
     tvId: tmdbDetail?.kind === "tv" ? tmdbDetail.id : null,
     imdbId,
     cwEntry,
+    target: episode,
     enabled: isSeries && !anime.owns,
   });
   const inLibrary = useInLocalLibrary(meta?.id, [imdbId]);
@@ -257,6 +280,14 @@ export function BpDetail({
     return unlockBpMeta;
   }, [meta?.id, meta?.background]);
 
+  if (!meta && studio) {
+    return loading ? (
+      <BpStudioDetailLoading onBack={() => runBpBack()} />
+    ) : (
+      <BpStudioDetailEmpty onBack={() => runBpBack()} />
+    );
+  }
+
   if (!meta) {
     return (
       <BpPageMessage
@@ -348,6 +379,7 @@ export function BpDetail({
       <div
         ref={scrollRef}
         data-bp-scroll-y
+        style={studio ? STUDIO_PAGE : undefined}
         className="relative h-full overflow-y-auto pb-[var(--bp-hint-h)] pt-[var(--bp-page-top)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div ref={groundRef} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />
@@ -365,7 +397,10 @@ export function BpDetail({
           onPlay={() => play()}
         />
 
-        <div className="mt-[clamp(44px,5.5vh,88px)] flex flex-col gap-[var(--bp-row-gap)]">
+        <div
+          className={`${studio ? "mt-[clamp(20px,3.4vh,44px)]" : "mt-[clamp(44px,5.5vh,88px)]"} flex flex-col gap-[var(--bp-row-gap)]`}
+          style={studio ? STUDIO_ROWS : undefined}
+        >
           {/* empty:hidden, not omission: a row that resolves to nothing keeps its
               index and is stepped over, but an empty flex item still eats a
               --bp-row-gap, which is up to 52px of dead band per silent row. A

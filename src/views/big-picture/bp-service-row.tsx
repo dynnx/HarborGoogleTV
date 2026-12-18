@@ -8,6 +8,7 @@ import { useBpT } from "./bp-i18n";
 import { BpRowHeader, type BpRowLead } from "./bp-row-header";
 import { useBpServicePosters } from "./use-bp-service-posters";
 import { publishBpBandArt, type BpBandArt } from "./use-bp-sections";
+import { useBpStudio } from "./studio";
 
 const CARD_WIDTH = "clamp(150px, 12.4vw, 244px)";
 
@@ -16,6 +17,8 @@ const FILL =
 
 const SHEEN =
   "linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 12%, transparent) 0%, transparent 46%, color-mix(in oklab, var(--bp-void) 55%, transparent) 100%)";
+
+const STUDIO_TILE: CSSProperties = { width: "clamp(168px, 14vw, 272px)", aspectRatio: "16 / 9" };
 
 function rgbOf(hex: string): string {
   const raw = hex.replace("#", "");
@@ -47,6 +50,7 @@ function BpServiceRowBody({
   lead?: BpRowLead;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const [focused, setFocused] = useState<StreamingService | null>(null);
   const posters = useBpServicePosters(focused);
 
@@ -91,7 +95,11 @@ function BpServiceRowBody({
           const cell = (e.target as HTMLElement).closest<HTMLElement>("[data-bp-service]");
           setFocused((cell?.dataset.bpService as StreamingService | undefined) ?? services[0]);
         }}
-        className="flex gap-[clamp(11px,1vw,20px)] overflow-x-auto px-[var(--bp-gutter)] pt-[clamp(22px,2.6vh,40px)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={`flex overflow-x-auto px-[var(--bp-gutter)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          studio
+            ? "gap-[var(--bp-track-gap)] pt-[clamp(12px,1.5vh,24px)]"
+            : "gap-[clamp(11px,1vw,20px)] pt-[clamp(22px,2.6vh,40px)]"
+        }`}
       >
         {services.map((s) => (
           <button
@@ -106,14 +114,20 @@ function BpServiceRowBody({
               onOpen(s);
             }}
             aria-label={SERVICES[s].name}
-            className={`group relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] transition-[background-color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] ${FILL}`}
-            style={tileStyle(s)}
+            className={
+              studio
+                ? "relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] data-[bp-focus=true]:bg-raised"
+                : `group relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] transition-[background-color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] ${FILL}`
+            }
+            style={studio ? STUDIO_TILE : tileStyle(s)}
           >
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{ backgroundImage: SHEEN }}
-            />
+            {!studio && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{ backgroundImage: SHEEN }}
+              />
+            )}
             <span className="relative flex h-[40%] w-[72%] items-center justify-center text-center text-ink [&>img]:max-h-full [&>img]:max-w-full [&>img]:object-contain">
               <ServiceLogo service={s} height={80} onBrand />
             </span>

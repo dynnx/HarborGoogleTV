@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 
 // Two letters max: a longer monogram stops reading as a mark at ten feet. A
 // source with no logo of its own gets these initials on its plate instead.
@@ -21,6 +22,31 @@ export function BpLiveSourceButton({
   onOpen: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <button
+        type="button"
+        data-bp-focusable
+        data-bps="pill"
+        data-bp-restore-key="bp-live-source-trigger"
+        onClick={() => {
+          SFX.open();
+          onOpen();
+        }}
+        aria-label={t("Change source, current source {name}", { name })}
+        className="flex h-[clamp(44px,6.4vh,68px)] max-w-[min(46vw,560px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-full bg-elevated pe-[clamp(14px,1.2vw,24px)] ps-[clamp(18px,1.6vw,32px)] text-start text-[clamp(15px,2.1vh,23px)] font-medium text-ink"
+      >
+        <span className="truncate">{name}</span>
+        <span className="shrink-0 text-[0.88em] tabular-nums text-ink-muted">
+          {channelCount > 0
+            ? t("{n} channels", { n: channelCount.toLocaleString() })
+            : t("Live TV source")}
+        </span>
+        <ChevronDown size={20} strokeWidth={2} className="shrink-0 text-ink-muted" />
+      </button>
+    );
+  }
   return (
     <button
       type="button"

@@ -4,7 +4,6 @@ import { useUiLanguage } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import { getGroupLabel, type SportsGame } from "@/lib/sports/espn";
 import { involvesTeam, useFavourites } from "@/lib/sports/favourites";
-import { HOT_EVENT_LEAGUES, hotEvents } from "@/lib/sports/hot-events";
 import { eventCards, mergeSlices } from "@/lib/sports/hub-cache";
 import { HUB_DEFAULTS, HUB_GROUPS, HUB_LEAGUES, dayStamp, hubLeague } from "@/lib/sports/hub-data";
 import { featuredEvents } from "@/lib/sports/hub-discovery";
@@ -12,17 +11,18 @@ import { currentLiveGames, liveDateRange, liveScoreboardKeys } from "@/lib/sport
 import {
   gamesInSportsSelection,
   selectedSportsLeagues,
+  shownSportsLeagues,
   sportsSelectionScope,
 } from "@/lib/sports/personalization";
 import { syncSportsReminders } from "@/lib/sports/reminders";
 import { useSportsHub } from "@/views/sports/use-hub";
+import { useYourEvents } from "@/views/sports/use-your-events";
 import { useBpT } from "../bp-i18n";
 import { useBpPersistedState } from "../bp-view-state";
 import { bpSportsForYouRows, bpSportsHotRows, bpSportsLeagueRows } from "./bp-sports-rows";
 import type { BpSportsMode, BpSportsRowModel, BpSportsSelect } from "./bp-sports-types";
 
 const LIVE_SCOREBOARDS = liveScoreboardKeys(HUB_LEAGUES);
-const HOT_LEAGUE_LIMIT = 24;
 const UPCOMING_BROWSE_LIMIT = 16;
 const TODAY_MS = 60_000;
 
@@ -75,6 +75,14 @@ export function useBpSports(active: boolean): BpSportsState {
     return () => clearInterval(timer);
   }, [active]);
 
+  const [hotNow, setHotNow] = useState(Date.now);
+  useEffect(() => {
+    if (!active || mode !== "hot") return;
+    setHotNow(Date.now());
+    const timer = setInterval(() => setHotNow(Date.now()), TODAY_MS);
+    return () => clearInterval(timer);
+  }, [active, mode]);
+
   const stamped = useRef(today);
   useEffect(() => {
     if (stamped.current === today) return;
@@ -88,9 +96,13 @@ export function useBpSports(active: boolean): BpSportsState {
       selectedSportsLeagues(HUB_LEAGUES, settings.sportsLeagues, !!fav.personalized, HUB_DEFAULTS),
     [settings.sportsLeagues, fav.personalized],
   );
+  const shown = useMemo(
+    () => shownSportsLeagues(selected, settings.sportsMainSports),
+    [selected, settings.sportsMainSports],
+  );
   const scope = useMemo(
-    () => sportsSelectionScope(HUB_LEAGUES, selected, requestedGroup, browsing, ""),
-    [selected, requestedGroup, browsing],
+    () => sportsSelectionScope(HUB_LEAGUES, shown, requestedGroup, browsing, ""),
+    [shown, requestedGroup, browsing],
   );
   const { group, leagues } = scope;
   const groups = useMemo(
@@ -156,21 +168,17 @@ export function useBpSports(active: boolean): BpSportsState {
   );
   useEffect(() => syncSportsReminders(all), [all]);
 
-  const hotLeagues = useMemo(
-    () => [...new Set([...HOT_EVENT_LEAGUES, ...fav.leagues])].slice(0, HOT_LEAGUE_LIMIT),
-    [fav.leagues],
-  );
-  const hotFeed = useSportsHub(hotLeagues, today, active && mode === "hot", refresh, "upcoming");
-  const hot = useMemo(() => {
-    if (mode !== "hot") return [];
-    const pool = mergeSlices([
-      { at: 1, games: all },
-      { at: 2, games: hotFeed.games },
-    ]);
-    return hotEvents(pool, Date.now(), (game) =>
-      fav.teams.some((team) => involvesTeam(game, team)),
-    );
-  }, [mode, all, hotFeed.games, fav.teams]);
+  const hotOn = active && mode === "hot";
+  const hotFeed = useYourEvents({
+    seed: all,
+    picked: selected,
+    teams: fav.teams,
+    active: hotOn,
+    refresh,
+    day: today,
+    now: hotNow,
+  });
+  const hot = hotFeed.events;
 
   const live = useMemo(() => boardGames.filter((game) => game.state === "in"), [boardGames]);
   const liveDays = useMemo(
@@ -189,10 +197,10 @@ export function useBpSports(active: boolean): BpSportsState {
     () =>
       next.filter((game) =>
         group === "all"
-          ? selected.some((key) => HUB_LEAGUES.find((def) => def.key === key)?.tag === game.league)
+          ? shown.some((key) => HUB_LEAGUES.find((def) => def.key === key)?.tag === game.league)
           : hubLeague(game.league)?.group === group,
       ),
-    [next, group, selected],
+    [next, group, shown],
   );
   const heroes = useMemo(
     () => (mode === "for-you" ? featuredEvents(live, group === "all" ? next : coming) : []),
@@ -256,12 +264,12 @@ export function useBpSports(active: boolean): BpSportsState {
 
   const busy =
     mode === "hot"
-      ? hotFeed.pending > 0
+      ? hotFeed.loading
       : mode !== "explore" &&
         (boardFeed.pending > 0 || (mode !== "live" && upcomingFeed.pending > 0));
   const failed =
     mode === "hot"
-      ? hotFeed.failed > 0
+      ? hotFeed.failed
       : boardFeed.failed + (mode === "live" ? 0 : upcomingFeed.failed) > 0;
   const failedKeys =
     mode === "hot"

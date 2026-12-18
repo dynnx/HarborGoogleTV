@@ -530,6 +530,7 @@ test("existing chapter downloader keeps provider headers, rejects unsupported pa
     "./manga/download-integrity": downloadIntegrity,
     "@/lib/manga/sources/suwayomi/auth-registry": { isSuwayomiServerUrl: () => false },
     "./manga/sources/mangadex": { reportMangaDexPage() {} },
+    "./manga/plugins/page-work": { finishPage: async (_url: string, bytes: Uint8Array) => bytes },
     "./manga/plugins/adapter": {
       pageHeadersFor: () => ({ Referer: "https://provider.invalid/reader" }),
     },

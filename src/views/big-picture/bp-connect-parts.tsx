@@ -12,7 +12,7 @@ import type { HandoffQr } from "@/lib/tv-handoff/handoff-qr";
  * to desktop body copy.
  */
 export const TITLE =
-  "font-display text-[clamp(34px,4.6vh,46px)] font-semibold leading-tight tracking-[-0.01em] text-ink";
+  "bp-page-title font-display text-[clamp(34px,4.6vh,46px)] font-semibold leading-tight tracking-[-0.01em] text-ink";
 export const BODY = "text-[clamp(16px,2.2vh,21px)] font-medium leading-snug";
 const CARD = "rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(16px,2.2vh,28px)]";
 
@@ -81,7 +81,7 @@ export function BpConnectQr({
 
       <div className="flex min-w-0 flex-col gap-[clamp(8px,1.2vh,16px)]">
         {codeDisplay ? (
-          <span className="font-display text-[clamp(34px,4.4vh,48px)] font-semibold leading-none tracking-[0.09em] text-ink">
+          <span className="font-display text-[clamp(34px,4.4vh,48px)] font-semibold leading-none tracking-[0.09em] text-ink [[data-bp-studio]_&]:tracking-[0.05em]">
             {codeDisplay}
           </span>
         ) : (
@@ -106,17 +106,19 @@ export function BpConnectStatus({
   return (
     <div className="flex items-center gap-[clamp(13px,1.2vw,22px)]">
       <span
-        className="flex shrink-0 items-center justify-center rounded-full"
-        style={{
-          width: side,
-          height: side,
-          background: on
-            ? "color-mix(in oklab, var(--bp-live) 24%, var(--bp-void))"
-            : "var(--bp-panel-2)",
-        }}
+        className={`flex shrink-0 items-center justify-center rounded-full ${
+          on
+            ? "bg-[color-mix(in_oklab,var(--bp-live)_24%,var(--bp-void))] [[data-bp-studio]_&]:bg-[var(--bp-on)]"
+            : "bg-[var(--bp-panel-2)]"
+        }`}
+        style={{ width: side, height: side }}
       >
         {on ? (
-          <Check size={22} strokeWidth={3} style={{ color: "var(--bp-live)" }} />
+          <Check
+            size={22}
+            strokeWidth={3}
+            className="text-[color:var(--bp-live)] [[data-bp-studio]_&]:text-ink"
+          />
         ) : (
           <span
             className="rounded-full bg-[var(--bp-edge-2)]"
@@ -125,10 +127,10 @@ export function BpConnectStatus({
         )}
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-[clamp(22px,2.9vh,28px)] font-semibold leading-tight text-ink">
+        <span className="text-[clamp(22px,2.9vh,28px)] font-semibold leading-tight text-ink [[data-bp-studio]_&]:text-[clamp(17px,2.45vh,27px)]">
           {label}
         </span>
-        <span className="truncate text-[clamp(16px,2.2vh,20px)] font-medium text-ink-subtle">
+        <span className="truncate text-[clamp(16px,2.2vh,20px)] [[data-bp-studio]_&]:text-[clamp(14px,1.9vh,21px)] font-medium text-ink-subtle">
           {value}
         </span>
       </span>

@@ -79,12 +79,6 @@ export function SeasonalEventsSection() {
               onChange={(festiveSnow) => update({ festiveSnow })}
             />
             <ToggleRow
-              label={t("Santa's sleigh")}
-              sub={t("Flies past now and then.")}
-              value={settings.festiveSleigh}
-              onChange={(festiveSleigh) => update({ festiveSleigh })}
-            />
-            <ToggleRow
               label={t("Days until Christmas")}
               sub={t("A countdown on Home.")}
               value={settings.festiveCountdown}

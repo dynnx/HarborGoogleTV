@@ -11,9 +11,9 @@ export const BP_ADDON_FLUSH = {
 } as const;
 
 export const BP_ADDON_CELL =
-  "flex min-h-[clamp(62px,7vh,88px)] shrink-0 items-center gap-[clamp(12px,1.1vw,22px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] py-[clamp(10px,1.1vh,16px)] text-start data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)]";
+  "bp-sp-cell flex min-h-[clamp(62px,7vh,88px)] shrink-0 items-center gap-[clamp(12px,1.1vw,22px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] py-[clamp(10px,1.1vh,16px)] text-start data-[bp-focus=true]:bg-[var(--color-ink)] data-[bp-focus=true]:text-[var(--color-canvas)]";
 
-export const BP_ADDON_CHIP = `h-[clamp(52px,6vh,74px)] shrink-0 rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)] px-[clamp(18px,1.5vw,30px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
+export const BP_ADDON_CHIP = `bp-sp-pill h-[clamp(52px,6vh,74px)] shrink-0 rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)] px-[clamp(18px,1.5vw,30px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
 
 export const BP_ADDON_TITLE =
   "truncate text-[calc(clamp(15px,2.05vh,25px)*var(--bp-up,1))] font-bold";

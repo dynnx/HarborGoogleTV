@@ -21,6 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { ThreeLiquidGlassSurface } from "@/components/ThreeLiquidGlassSurface";
+import { useBpStudio } from "@/views/big-picture/studio/use-bp-studio";
 import { JAKARTA, type VolumeHudPosition } from "./volume-indicator";
 
 export type ActionIcon =
@@ -95,6 +96,20 @@ export function ActionIndicator({
 }) {
   const feedback = state.feedback;
   const Icon = feedback ? ICONS[feedback.icon] : Play;
+  const studio = useBpStudio();
+
+  if (studio) {
+    return (
+      <div
+        className={`pointer-events-none absolute z-30 flex w-max min-w-64 max-w-[min(30rem,calc(100%-3rem))] items-center gap-3 rounded-full bg-elevated px-5 py-3 text-ink transition-opacity duration-200 motion-reduce:transition-none ${positionClass(position, avoidTopLock)} ${state.visible && feedback ? "opacity-100" : "opacity-0"}`}
+      >
+        <Icon size={20} strokeWidth={2} className="shrink-0" />
+        <span className="min-w-0 flex-1 text-[14px] text-ink-muted">{feedback?.title}</span>
+        <span className="shrink-0 text-[14px] font-medium tabular-nums">{feedback?.value}</span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`pointer-events-none absolute z-30 w-max min-w-64 max-w-[min(30rem,calc(100%-3rem))] ${positionClass(position, avoidTopLock)}`}

@@ -22,7 +22,6 @@ import { FightCard } from "./fight-card";
 import { EsportsMap } from "./esports-map";
 import { VenuePreview } from "./venue-preview";
 import { EventMetadata } from "./event-metadata";
-import { EventOdds } from "./event-odds";
 import { BoxingEventDetails } from "./boxing-event-details";
 import { LeagueLogo } from "./league-logo";
 import { getLeagueLabel } from "@/lib/sports/espn";
@@ -183,7 +182,6 @@ function StandardHubEventPage({
             <ExternalLink size={16} />
           </button>
         )}
-        <EventOdds game={game} />
       </div>
       <BackToTop
         scrollRef={scrollRef}

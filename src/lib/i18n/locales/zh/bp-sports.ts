@@ -42,10 +42,8 @@ const bpSports: Record<string, string> = {
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "你的频道中没有与这场比赛匹配的。请搜索你的频道，并固定转播这场比赛的频道。",
   "Numbered UFC event": "UFC 编号赛事",
-  "Odds and statistics": "赔率与统计",
   "On the pitch": "球场之上",
   "Open it in a browser to watch, then come back here.": "请在浏览器中打开观看，然后返回这里。",
-  "Open on Polymarket": "在 Polymarket 中打开",
   "Open venue page": "打开场馆页面",
   "Pinned channels are tried first for {league}.": "在 {league} 中会优先尝试已固定的频道。",
   "Play by play": "比赛进程",

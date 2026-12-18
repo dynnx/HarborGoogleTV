@@ -1,7 +1,8 @@
+import { isMacDesktop, isWindowsDesktop } from "@/lib/platform";
 import type { ReactNode } from "react";
 import { useSportsEnabled } from "@/lib/sports/enabled";
 import { usePluginCataloguesAvailable } from "@/lib/streams/plugins/available";
-import { useInstallFeatures } from "@/lib/features/install";
+import { useInstallFeatures, type InstallFeatures } from "@/lib/features/install";
 import { SportsNavIcon } from "@/components/icons/sports-nav-icon";
 import { BookA, Popcorn, Puzzle } from "lucide-react";
 import { NavGlyph } from "@/components/icons/nav-glyph";
@@ -95,6 +96,7 @@ export type NavCustomization = {
   renamed: Record<string, string>;
 };
 
+// The user's own order. The menus split it at "calendar"; see PRIMARY_NAV_IDS.
 const NAV_ITEMS_ALL: NavItem[] = [
   {
     id: "home",
@@ -105,28 +107,26 @@ const NAV_ITEMS_ALL: NavItem[] = [
     view: "home",
   },
   {
-    id: "discover",
-    label: "nav.discover",
-    render: (active) => <DiscoverIcon active={active} />,
-    view: "discover",
-    parentalKey: "discover",
-  },
-  {
-    id: "catalogs",
-    label: "nav.catalogs",
+    id: "anime",
+    label: "nav.anime",
     render: (active, hovered) => (
-      <NavLottie data={lotCatalogs} hovered={hovered} fallback={<CatalogsIcon active={active} />} />
+      <NavLottie data={lotAnime} hovered={hovered} fallback={<AnimeIcon active={active} />} />
     ),
-    view: "catalogs",
-    parentalKey: "discover",
+    view: "anime",
+    parentalKey: "anime",
   },
   {
-    id: "plugins",
-    label: "nav.plugins",
-    render: (active) => (
-      <Puzzle size={26} strokeWidth={2.2} className={active ? "" : "opacity-70"} />
+    id: "manga",
+    label: "nav.manga",
+    render: (_active, hovered) => (
+      <NavLottie
+        data={lotManga}
+        hovered={hovered}
+        fallback={<NavGlyph name="manga" className="h-[26px] w-[26px] p-[2px]" />}
+      />
     ),
-    view: "plugins",
+    view: "manga",
+    parentalKey: "manga",
   },
   {
     id: "movies",
@@ -155,63 +155,12 @@ const NAV_ITEMS_ALL: NavItem[] = [
     view: "kids",
   },
   {
-    id: "anime",
-    label: "nav.anime",
-    render: (active, hovered) => (
-      <NavLottie data={lotAnime} hovered={hovered} fallback={<AnimeIcon active={active} />} />
-    ),
-    view: "anime",
-    parentalKey: "anime",
-  },
-  {
-    id: "manga",
-    label: "nav.manga",
-    render: (_active, hovered) => (
-      <NavLottie
-        data={lotManga}
-        hovered={hovered}
-        fallback={<NavGlyph name="manga" className="h-[26px] w-[26px] p-[2px]" />}
-      />
-    ),
-    view: "manga",
-    parentalKey: "manga",
-  },
-  {
-    id: "ebook",
-    label: "nav.ebook",
-    render: (_active, hovered) => (
-      <NavLottie
-        data={lotEbook}
-        hovered={hovered}
-        fallback={<NavGlyph name="ebook" className="h-[26px] w-[26px] p-[2px]" />}
-      />
-    ),
-    view: "ebook",
-    parentalKey: "anime",
-  },
-  {
-    id: "subling",
-    label: "nav.subling",
-    render: () => <BookA className="h-[26px] w-[26px] p-[2px]" strokeWidth={1.9} />,
-    view: "subling",
-  },
-  {
-    id: "music",
-    label: "nav.music",
-    render: (_active, hovered) => (
-      <NavLottie
-        data={lotMusic}
-        hovered={hovered}
-        fallback={<NavGlyph name="music" className="h-[26px] w-[26px] p-[2px]" />}
-      />
-    ),
-    view: "music",
-  },
-  {
-    id: "games",
-    label: "nav.games",
-    render: (_active, hovered) => <GamesNavIcon hovered={hovered} />,
-    view: "games",
+    id: "sports",
+    label: "nav.sports",
+    render: (active, hovered) => <SportsNavIcon active={active} hovered={hovered} />,
+    view: "sports",
+    hideKey: "sports",
+    parentalKey: "sports",
   },
   {
     id: "live",
@@ -228,14 +177,6 @@ const NAV_ITEMS_ALL: NavItem[] = [
     parentalKey: "liveTv",
   },
   {
-    id: "sports",
-    label: "nav.sports",
-    render: (active, hovered) => <SportsNavIcon active={active} hovered={hovered} />,
-    view: "sports",
-    hideKey: "sports",
-    parentalKey: "sports",
-  },
-  {
     id: "vod",
     label: "nav.playlists",
     render: (active, hovered) => (
@@ -246,6 +187,18 @@ const NAV_ITEMS_ALL: NavItem[] = [
       />
     ),
     view: "vod",
+  },
+  {
+    id: "games",
+    label: "nav.games",
+    render: (_active, hovered) => <GamesNavIcon hovered={hovered} />,
+    view: "games",
+  },
+  {
+    id: "subling",
+    label: "nav.subling",
+    render: () => <BookA className="h-[26px] w-[26px] p-[2px]" strokeWidth={1.9} />,
+    view: "subling",
   },
   {
     id: "calendar",
@@ -259,6 +212,55 @@ const NAV_ITEMS_ALL: NavItem[] = [
     ),
     view: "calendar",
     parentalKey: "calendar",
+  },
+  {
+    id: "catalogs",
+    label: "nav.catalogs",
+    render: (active, hovered) => (
+      <NavLottie data={lotCatalogs} hovered={hovered} fallback={<CatalogsIcon active={active} />} />
+    ),
+    view: "catalogs",
+    parentalKey: "discover",
+  },
+  {
+    id: "discover",
+    label: "nav.discover",
+    render: (active) => <DiscoverIcon active={active} />,
+    view: "discover",
+    parentalKey: "discover",
+  },
+  {
+    id: "plugins",
+    label: "nav.plugins",
+    render: (active) => (
+      <Puzzle size={26} strokeWidth={2.2} className={active ? "" : "opacity-70"} />
+    ),
+    view: "plugins",
+  },
+  {
+    id: "ebook",
+    label: "nav.ebook",
+    render: (_active, hovered) => (
+      <NavLottie
+        data={lotEbook}
+        hovered={hovered}
+        fallback={<NavGlyph name="ebook" className="h-[26px] w-[26px] p-[2px]" />}
+      />
+    ),
+    view: "ebook",
+    parentalKey: "anime",
+  },
+  {
+    id: "music",
+    label: "nav.music",
+    render: (_active, hovered) => (
+      <NavLottie
+        data={lotMusic}
+        hovered={hovered}
+        fallback={<NavGlyph name="music" className="h-[26px] w-[26px] p-[2px]" />}
+      />
+    ),
+    view: "music",
   },
   {
     id: "library",
@@ -316,6 +318,22 @@ const NAV_ITEMS_ALL: NavItem[] = [
 export const NAV_ITEMS: NavItem[] = NAV_ITEMS_ALL;
 export const GAMES_IN_NAV = true;
 
+/** Games launch and manage installed PC games, so they show only in the Mac and Windows app:
+ * not on Linux, Android or Google TV, nor in a browser (Harbor Server, web previews). */
+export function gamesRunHere(): boolean {
+  return isMacDesktop() || isWindowsDesktop();
+}
+
+/** False for sections this app was built or installed without. */
+export function isNavItemInstalled(id: NavItemId, features: InstallFeatures): boolean {
+  return (
+    (id !== "games" || (features.games && gamesRunHere())) &&
+    (id !== "music" || features.music) &&
+    (id !== "ebook" || features.ebook) &&
+    (id !== "manga" || features.manga)
+  );
+}
+
 export function useAvailableNavItems(): NavItem[] {
   const sportsEnabled = useSportsEnabled();
   const pluginCatalogs = usePluginCataloguesAvailable();
@@ -324,10 +342,8 @@ export function useAvailableNavItems(): NavItem[] {
     (item) =>
       (item.id !== "sports" || sportsEnabled) &&
       (item.id !== "plugins" || (pluginCatalogs && features.plugins)) &&
-      (item.id !== "games" || (GAMES_IN_NAV && features.games)) &&
-      (item.id !== "music" || features.music) &&
-      (item.id !== "ebook" || features.ebook) &&
-      (item.id !== "manga" || features.manga),
+      (item.id !== "games" || GAMES_IN_NAV) &&
+      isNavItemInstalled(item.id, features),
   );
 }
 

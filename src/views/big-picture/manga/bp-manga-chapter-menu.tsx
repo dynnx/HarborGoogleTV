@@ -1,19 +1,12 @@
 import { useEffect, useRef } from "react";
+import { BookOpen, Check, CheckCheck, Undo2 } from "lucide-react";
 import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
+import { BpsButton, BpsDialog, BpsMenuItem, useBpStudio } from "../studio";
 import { bpFocusables, currentBpFocus, setBpFocus } from "../use-bp-focus";
 
-/** What can be done with one chapter besides going on reading. */
-export function BpMangaChapterMenu({
-  title,
-  read,
-  canUnmark,
-  earlierUnread,
-  onStart,
-  onMark,
-  onClose,
-}: {
+type Props = {
   title: string;
   read: boolean;
   canUnmark: boolean;
@@ -21,7 +14,51 @@ export function BpMangaChapterMenu({
   onStart: () => void;
   onMark: (how: "read" | "unread" | "through") => void;
   onClose: () => void;
-}) {
+};
+
+/** What can be done with one chapter besides going on reading. */
+export function BpMangaChapterMenu(props: Props) {
+  const t = useBpT();
+  const studio = useBpStudio();
+  if (!studio) return <ClassicMenu {...props} />;
+  const { title, read, canUnmark, earlierUnread, onStart, onMark, onClose } = props;
+  return (
+    <BpsDialog
+      title={title}
+      onClose={onClose}
+      actions={<BpsButton onSelect={onClose}>{t("Close")}</BpsButton>}
+    >
+      {!read && (
+        <BpsMenuItem
+          icon={<Check size={20} />}
+          label={t("Mark as read")}
+          onSelect={() => onMark("read")}
+        />
+      )}
+      {canUnmark && (
+        <BpsMenuItem
+          icon={<Undo2 size={20} />}
+          label={t("Mark as unread")}
+          onSelect={() => onMark("unread")}
+        />
+      )}
+      {earlierUnread && (
+        <BpsMenuItem
+          icon={<CheckCheck size={20} />}
+          label={t("Mark this and earlier as read")}
+          onSelect={() => onMark("through")}
+        />
+      )}
+      <BpsMenuItem
+        icon={<BookOpen size={20} />}
+        label={t("Read from the first page")}
+        onSelect={onStart}
+      />
+    </BpsDialog>
+  );
+}
+
+function ClassicMenu({ title, read, canUnmark, earlierUnread, onStart, onMark, onClose }: Props) {
   const t = useBpT();
   const panel = useRef<HTMLDivElement | null>(null);
   const close = useRef(onClose);

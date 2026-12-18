@@ -59,7 +59,7 @@ function clearResume(): void {
 // Same rule as the frame's rail: border on both, fill on neither, so the one
 // filled pill on screen is always the one the ring is on.
 const LEAVE_ACTION =
-  "h-[clamp(56px,6.6vh,70px)] rounded-[var(--bp-r-xs)] border px-[clamp(18px,1.8vw,34px)] text-[clamp(17px,2.2vh,22px)] font-bold";
+  "bp-solid bp-act [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:h-[clamp(46px,6.4vh,68px)] [[data-bp-studio]_&]:text-[clamp(15px,2.1vh,23px)] h-[clamp(56px,6.6vh,70px)] rounded-[var(--bp-r-xs)] border px-[clamp(18px,1.8vw,34px)] text-[clamp(17px,2.2vh,22px)] font-bold";
 
 function motionReduced(): boolean {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
@@ -100,11 +100,11 @@ function BpOnboardLeave({
       data-bp-dialog
       // animation stays inline: a class loses to the [dir=rtl] [role=dialog]
       // rule in bp-tokens, which slides this in sideways.
-      className="absolute inset-0 z-[10] grid place-items-center bg-[color-mix(in_oklab,var(--bp-void)_84%,transparent)] px-[var(--bp-gutter)]"
+      className="bp-dialog-scrim absolute inset-0 z-[10] grid place-items-center bg-[color-mix(in_oklab,var(--bp-void)_84%,transparent)] px-[var(--bp-gutter)]"
       style={{ animation: reduce ? undefined : "bp-fade var(--bp-dur) var(--bp-ease) both" }}
     >
       <div
-        className="flex flex-col gap-[clamp(18px,2.4vh,34px)] rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] p-[clamp(26px,3vw,50px)]"
+        className="bp-dialog-panel flex flex-col gap-[clamp(18px,2.4vh,34px)] rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] p-[clamp(26px,3vw,50px)]"
         style={{ width: "min(88vw, 720px)" }}
       >
         <div className="flex flex-col gap-[clamp(6px,0.9vh,13px)]">
@@ -144,6 +144,7 @@ function BpOnboardLeave({
             type="button"
             data-bp-focusable
             data-bp-chip
+            data-bp-tone="secondary"
             onClick={() => {
               SFX.close();
               onLater();
@@ -170,7 +171,7 @@ function BpOnboardLeave({
               SFX.close();
               onNever();
             }}
-            className="h-[clamp(48px,5.4vh,60px)] rounded-[var(--bp-r-xs)] px-[clamp(16px,1.6vw,30px)] text-[clamp(15px,2vh,19px)] font-semibold text-ink-muted"
+            className="bp-act [[data-bp-studio]_&]:rounded-full h-[clamp(48px,5.4vh,60px)] rounded-[var(--bp-r-xs)] px-[clamp(16px,1.6vw,30px)] text-[clamp(15px,2vh,19px)] font-semibold text-ink-muted"
           >
             {t("Do not show this again")}
           </button>

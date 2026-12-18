@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./it/ebook-sources";
 import settingsRefinements from "./it/settings-refinements";
+import bpSettingsLook from "./it/bp-settings-look";
 import catalog01 from "./it/catalog-01";
 import catalog02 from "./it/catalog-02";
 import catalog03 from "./it/catalog-03";
@@ -303,6 +304,7 @@ const it: Record<string, string> = {
   ...coverage,
   ...subtitles,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -445,9 +447,21 @@ const it: Record<string, string> = {
     "Refract non ha potuto confermare la modifica della lista. Riprova.",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default it;
 import videoCast from "./it/video-cast";
 import castStudio from "./it/cast-studio";
 import externalAudio from "./it/external-audio";
+import foreignAddons from "./it/foreign-addons";
+import ownServers from "./it/own-servers";
+import videoSites from "./it/video-sites";
+import readerPlugins from "./it/reader-plugins";
+import menuPosition from "./it/menu-position";
+import googleTvStudio from "./it/google-tv-studio";

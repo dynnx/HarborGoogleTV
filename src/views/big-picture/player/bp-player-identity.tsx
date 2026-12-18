@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import type { BpPlayback } from "./use-bp-playback";
 
 function episodeLine(playback: BpPlayback): string | null {
@@ -23,6 +24,7 @@ function sourceLine(playback: BpPlayback): string | null {
  */
 export function BpPlayerIdentity({ playback }: { playback: BpPlayback }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const [logoFailed, setLogoFailed] = useState(false);
   const logo = logoFailed ? null : playback.logoUrl;
   const episode = episodeLine(playback);
@@ -39,17 +41,35 @@ export function BpPlayerIdentity({ playback }: { playback: BpPlayback }) {
           className="max-h-[clamp(44px,7.4vh,104px)] w-auto max-w-full self-start object-contain object-left drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]"
         />
       ) : (
-        <h2 className="line-clamp-2 font-display text-[clamp(22px,3.4vh,46px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+        <h2
+          className={
+            studio
+              ? "line-clamp-2 text-[clamp(22px,3.4vh,40px)] font-semibold leading-[1.15] tracking-[-0.015em] text-ink"
+              : "line-clamp-2 font-display text-[clamp(22px,3.4vh,46px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink"
+          }
+        >
           {playback.title || t("Now playing")}
         </h2>
       )}
-      {quiet.length > 0 && (
+      {studio && episode && (
+        <p className="line-clamp-1 text-[clamp(14px,2vh,22px)] font-medium text-ink">{episode}</p>
+      )}
+      {studio && source && (
+        <p className="line-clamp-1 text-[clamp(13px,1.75vh,19px)] text-ink-muted">{source}</p>
+      )}
+      {!studio && quiet.length > 0 && (
         <p className="line-clamp-1 text-[clamp(12px,1.6vh,18px)] font-medium text-ink-subtle">
           {quiet.join("  ·  ")}
         </p>
       )}
       {playback.casting && (
-        <p className="text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-muted">
+        <p
+          className={
+            studio
+              ? "text-[clamp(13px,1.75vh,19px)] font-medium text-ink-muted"
+              : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-muted"
+          }
+        >
           {t("Casting")}
         </p>
       )}

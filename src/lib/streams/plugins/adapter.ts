@@ -38,6 +38,35 @@ function clean(v: unknown, max = MAX_TEXT): string | undefined {
   return s.slice(0, max);
 }
 
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  quot: '"',
+  apos: "'",
+  lt: "<",
+  gt: ">",
+  nbsp: " ",
+  ndash: "\u2013",
+  mdash: "\u2014",
+  lsquo: "\u2018",
+  rsquo: "\u2019",
+  ldquo: "\u201c",
+  rdquo: "\u201d",
+  hellip: "\u2026",
+};
+
+/** Words taken from a web page, where an apostrophe may still be written `&#39;`. Never for links. */
+function readable(v: unknown, max = MAX_TEXT): string | undefined {
+  const s = clean(v, 4000);
+  return clean(
+    s?.replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|([a-z]{2,6}));/gi, (whole, dec, hex, name) => {
+      if (name) return ENTITIES[name.toLowerCase()] ?? whole;
+      const code = dec ? Number(dec) : parseInt(hex, 16);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    }),
+    max,
+  );
+}
+
 function safeHttp(url: unknown): string | undefined {
   const s = clean(url, 4000);
   if (!s || !/^https?:\/\//i.test(s)) return undefined;
@@ -203,11 +232,11 @@ function oneStream(item: unknown, ctx: AdapterContext): Stream | null {
 
   const quality = qualityToken(o.quality);
   const language = languageTokens(o.language);
-  const provider = clean(o.provider, 80);
-  const name = clean(o.name, 120) ?? provider ?? ctx.pluginName;
-  const title = clean(o.title, MAX_TEXT) ?? clean(o.filename, MAX_TEXT) ?? name;
-  const description = clean(o.description, MAX_TEXT);
-  const filename = clean(o.filename, 300);
+  const provider = readable(o.provider, 80);
+  const name = readable(o.name, 120) ?? provider ?? ctx.pluginName;
+  const title = readable(o.title) ?? readable(o.filename) ?? name;
+  const description = readable(o.description);
+  const filename = readable(o.filename, 300);
   const size = parseSizeBytes(o.size);
   const seeders =
     typeof o.seeders === "number" && Number.isFinite(o.seeders)

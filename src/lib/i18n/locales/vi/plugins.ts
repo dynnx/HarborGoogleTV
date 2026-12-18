@@ -110,6 +110,8 @@ const plugins: Record<string, string> = {
   "Check repositories daily": "Kiểm tra kho lưu trữ hằng ngày",
   "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
     "Mỗi ngày một lần, tìm phiên bản mới hơn và hiện nút Cập nhật ở đây. Harbor không bao giờ tự cài bản cập nhật.",
+  "Settings this plugin asked for. Stored only in this browser and on your Harbor server.":
+    "Cài đặt mà plugin này yêu cầu. Chỉ lưu trong trình duyệt này và trên máy chủ Harbor của bạn.",
   "Settings this plugin asked for. Stored on this computer only.":
     "Cài đặt mà plugin này yêu cầu. Chỉ lưu trên máy tính này.",
   "This plugin's settings form failed to load: {error}":
@@ -120,6 +122,13 @@ const plugins: Record<string, string> = {
   "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
     "Những tập lệnh nhỏ tìm luồng phát, manga và sách trên các trang mà Harbor không biết, cài từ các kho lưu trữ bạn chọn.",
   "Remove all": "Gỡ tất cả",
+  "{count} plugin": "{count} plugin",
+  "{count} update available": "{count} bản cập nhật",
+  "Added {repo} with {count} provider.": "Đã thêm {repo} với {count} nhà cung cấp.",
+  "Found {count} stream for {title} in {seconds}s":
+    "Tìm thấy {count} luồng phát cho {title} trong {seconds} giây",
+  "Found {count} stream in {seconds}s.": "Tìm thấy {count} luồng phát trong {seconds} giây.",
+  "{requests} request": "{requests} yêu cầu",
 };
 
 export default plugins;

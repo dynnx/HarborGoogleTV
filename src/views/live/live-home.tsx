@@ -9,6 +9,7 @@ import { flagUrl } from "@/lib/iptv/country-detect";
 import { clearCountries, toggleCountry, useCountryPrefs } from "@/lib/iptv/country-prefs";
 import { useFavorites } from "@/lib/iptv/favorites";
 import { DEFAULT_SPORTS_LEAGUES, LEAGUES } from "@/lib/sports/espn";
+import { shownSportsLeagues } from "@/lib/sports/personalization";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { useChannelHydration } from "./hooks/use-channel-hydration";
@@ -62,6 +63,10 @@ export function LiveHome({
   const userSportsLeagues = settings.sportsLeagues?.length
     ? settings.sportsLeagues
     : DEFAULT_SPORTS_LEAGUES;
+  const shownLeagues = useMemo(
+    () => shownSportsLeagues(userSportsLeagues, settings.sportsMainSports),
+    [userSportsLeagues, settings.sportsMainSports],
+  );
 
   const saveSportsLeagues = (keys: string[]) => {
     update({ sportsLeagues: keys });
@@ -81,8 +86,8 @@ export function LiveHome({
     } catch {}
   };
   const sportsLeagues = useMemo(
-    () => (sportsLeague === "all" ? userSportsLeagues : [sportsLeague]),
-    [sportsLeague, userSportsLeagues],
+    () => (sportsLeague === "all" ? shownLeagues : [sportsLeague]),
+    [sportsLeague, shownLeagues],
   );
   const sports = useSports({ enabled: true, leagues: sportsLeagues });
 
@@ -120,6 +125,7 @@ export function LiveHome({
           leagues={LEAGUES}
           selected={sportsLeague}
           selectedLeagues={userSportsLeagues}
+          shownLeagues={shownLeagues}
           onLeague={pickLeague}
           onLeaguesChange={saveSportsLeagues}
           onSelect={openMatchDetail}

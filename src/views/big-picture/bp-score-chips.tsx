@@ -9,15 +9,21 @@ import simklLogo from "@/assets/simkl.png";
 import traktLogo from "@/assets/trakt.svg";
 import type { BpCardBadge } from "./use-bp-card-badges";
 import type { BpTileShape } from "./bp-tile";
+import { useBpStudio } from "./studio";
 
 // A score is neither actionable nor live, so it never takes --bp-touch or
 // --bp-live. It earns attention from the darkened surface, the real provider
 // mark and where it sits. Every mark sizes in em: a mark pinned to 11px like
 // desktop's vanishes the moment the type scales up on a 4K panel.
+// One plate for every score, desktop's ScoreStack (components/card-score-stack.tsx):
+// canvas at 95 percent, small radius, the marks separated by a faint dot.
 const CHIP =
-  "inline-flex shrink-0 items-center gap-[0.42em] rounded-md bg-[var(--bp-void)]/92 px-[0.62em] py-[0.28em] text-[clamp(9px,1.16vh,14px)] font-bold leading-none tabular-nums text-ink ring-1 ring-[var(--bp-edge-2)]";
+  "inline-flex max-w-full items-center gap-[0.42em] whitespace-nowrap rounded-md bg-[var(--color-canvas)]/95 px-[0.55em] py-[0.3em] text-[clamp(10px,1.3vh,15px)] font-semibold leading-none tabular-nums text-ink";
 
-const MARK = "h-[1.35em] w-auto max-w-[2.4em] shrink-0 object-contain";
+const STUDIO_CHIP =
+  "inline-flex h-[clamp(20px,3vh,32px)] max-w-full items-center gap-[0.42em] whitespace-nowrap rounded-full bg-black/70 px-[clamp(8px,0.7vw,14px)] text-[clamp(12px,1.65vh,18px)] font-medium leading-none tabular-nums text-white";
+
+const MARK = "h-[1.1em] w-auto max-w-[2.4em] shrink-0 object-contain";
 
 // Desktop's cardBadgeLimit of 3 was chosen for a 12px chip. A poster tile here
 // is clamp(132px, 10.6vw, 210px) wide and these chips are roughly three times
@@ -75,15 +81,29 @@ function badgeKey(badge: BpCardBadge): string {
  * Hero and detail form: no plate, because a hero already sits on a scrim.
  * Renders bare spans so the caller can interleave them with its own fact run.
  */
-export function BpScoreChips({ badges }: { badges: readonly BpCardBadge[] }) {
+export function BpScoreChips({
+  badges,
+  pill,
+}: {
+  badges: readonly BpCardBadge[];
+  /** Studio title page: every score on its own dark pill. */
+  pill?: boolean;
+}) {
   return (
     <>
       {badges.map((b) => (
         <span
           key={badgeKey(b)}
-          className="flex items-center gap-[clamp(6px,0.5vw,10px)] tabular-nums text-ink"
+          className={`flex items-center gap-[clamp(6px,0.5vw,10px)] tabular-nums text-ink ${
+            pill ? "h-[2.2em] rounded-full bg-surface px-[0.9em] leading-none" : ""
+          }`}
         >
-          {markFor(b, "h-[1.6em] w-auto max-w-[2.8em] shrink-0 object-contain")}
+          {markFor(
+            b,
+            pill
+              ? "h-[1.15em] w-auto max-w-[2.6em] shrink-0 object-contain"
+              : "h-[1.6em] w-auto max-w-[2.8em] shrink-0 object-contain",
+          )}
           {valueFor(b)}
         </span>
       ))}
@@ -92,17 +112,19 @@ export function BpScoreChips({ badges }: { badges: readonly BpCardBadge[] }) {
 }
 
 /**
- * Tile form, unanchored. Laid out row-reverse so the highest-priority chip sits
- * outermost against the end edge in both writing directions. The caller owns
- * the anchor, because the same corner also holds state marks.
+ * Tile form, unanchored: one plate, highest-priority score first, as desktop
+ * reads it. The caller owns the anchor, because the same corner also holds
+ * state marks.
  */
 export function BpScoreRow({ badges, limit }: { badges: readonly BpCardBadge[]; limit: number }) {
+  const studio = useBpStudio();
   const shown = badges.slice(0, limit);
   if (shown.length === 0) return null;
   return (
-    <span className="flex max-w-full flex-row-reverse items-center gap-[0.34em]">
-      {shown.map((b) => (
-        <span key={badgeKey(b)} className={CHIP}>
+    <span className={studio ? STUDIO_CHIP : CHIP}>
+      {shown.map((b, i) => (
+        <span key={badgeKey(b)} className="flex items-center gap-[0.36em]">
+          {i > 0 && <span className="opacity-30">·</span>}
           {markFor(b, MARK)}
           {valueFor(b)}
         </span>

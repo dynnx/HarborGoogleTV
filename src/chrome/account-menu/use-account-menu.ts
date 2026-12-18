@@ -3,13 +3,14 @@ import { useAuth } from "@/lib/auth";
 import { useProfiles, useActiveKid, type Profile } from "@/lib/profiles";
 import type { NuvioProfile } from "@/lib/nuvio/nuvio-types";
 import { setActiveNuvioProfile } from "@/lib/nuvio/nuvio-profiles";
-import { currentAuthor, logoutAuthor, subscribeAuthor, type Author } from "@/lib/theme-auth";
+import { currentAuthor, subscribeAuthor, type Author } from "@/lib/theme-auth";
 import {
   currentStatus,
   setStatus,
   subscribeStatus,
   type PresenceStatus,
 } from "@/lib/social/presence";
+import { useCloudState } from "@/lib/cloud/use-github-account";
 import { openMyProfile } from "@/lib/social/open-my-profile";
 import { openNotificationCenter } from "@/lib/social/notification-open";
 
@@ -19,6 +20,7 @@ export function useAccountMenu() {
   const activeKid = useActiveKid();
   const [author, setAuthor] = useState<Author | null>(currentAuthor);
   useEffect(() => subscribeAuthor(() => setAuthor(currentAuthor())), []);
+  const synced = useCloudState().user !== null;
   const [status, setStatusState] = useState<PresenceStatus>(currentStatus);
   useEffect(() => subscribeStatus(() => setStatusState(currentStatus())), []);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,7 +34,10 @@ export function useAccountMenu() {
   const ref = useRef<HTMLDivElement>(null);
   const authReturnFocus = useRef<HTMLElement | null>(null);
 
-  useEffect(() => setAuthOpen(false), [activeProfile?.id]);
+  useEffect(() => {
+    setAuthOpen(false);
+    setHarborAuthOpen(false);
+  }, [activeProfile?.id]);
 
   useEffect(() => {
     if (!menuOpen) setManageOpen(false);
@@ -87,7 +92,8 @@ export function useAccountMenu() {
 
   const viewMyProfile = async () => {
     setMenuOpen(false);
-    if (!(await openMyProfile(author?.handle))) openHarborAuth();
+    // Public profiles belong to Harbor's community, which has sign-ins of its own.
+    if (!(await openMyProfile(author?.handle))) openSignIn(setHarborAuthOpen);
   };
 
   const toggleStatus = () => {
@@ -105,7 +111,7 @@ export function useAccountMenu() {
     openNotificationCenter();
   };
 
-  const openHarborAuth = () => {
+  const openSignIn = (open: (value: boolean) => void) => {
     if (activeProfile?.kid) return;
     const focused = document.activeElement;
     const trigger = ref.current?.querySelector<HTMLButtonElement>("button[aria-haspopup='menu']");
@@ -120,14 +126,9 @@ export function useAccountMenu() {
     }
     setMenuOpen(false);
     setStatusOpen(false);
-    setAuthOpen(true);
+    open(true);
   };
-
-  const signOutHarbor = () => {
-    setMenuOpen(false);
-    setStatusOpen(false);
-    void logoutAuthor();
-  };
+  const openHarborAuth = () => openSignIn(setAuthOpen);
 
   return {
     ref,
@@ -137,6 +138,7 @@ export function useAccountMenu() {
     activeProfile,
     openPicker,
     author,
+    synced,
     status,
     menuOpen,
     setMenuOpen,
@@ -163,7 +165,6 @@ export function useAccountMenu() {
     pickStatus,
     openNotifications,
     openHarborAuth,
-    signOutHarbor,
   };
 }
 

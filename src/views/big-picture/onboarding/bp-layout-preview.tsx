@@ -58,7 +58,7 @@ export function BpLayoutPreview({ mode }: { mode: "harbor" | "classic" }) {
               className="h-full w-full object-cover"
             />
             <span
-              className="absolute inset-0"
+              className="absolute inset-0 [[data-bp-studio]_&]:hidden"
               style={{ background: "linear-gradient(0deg, var(--bp-void) 6%, transparent 62%)" }}
             />
             <span className="absolute bottom-[9%] start-[7%] h-[13%] w-[38%] rounded-[2px] bg-ink/85" />

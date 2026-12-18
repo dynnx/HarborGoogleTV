@@ -1,3 +1,4 @@
+import { sha256Hex } from "@/lib/digest";
 import { safeFetch } from "@/lib/safe-fetch";
 import { assertSafeUrl } from "@/lib/manga/plugins/host-http";
 import { PluginWorker } from "@/lib/manga/plugins/worker-host";
@@ -126,13 +127,6 @@ export async function fetchMangayomiIndex(url: string): Promise<MangayomiIndexEn
   const res = await safeFetch(target, { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
   if (!res.ok) throw new Error("index fetch failed: " + res.status);
   return parseMangayomiIndex(JSON.parse(await res.text()));
-}
-
-async function sha256Hex(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
 }
 
 function fold32(s: string): string {

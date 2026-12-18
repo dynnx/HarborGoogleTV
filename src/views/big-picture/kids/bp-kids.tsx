@@ -11,6 +11,7 @@ import { BpRow } from "../bp-row";
 import { BpRowGrid, useBpRowGrid } from "../bp-row-grid";
 import { BpSpotlight } from "../bp-spotlight";
 import { useBpRail } from "../use-bp-rail";
+import { useBpStudio } from "../studio";
 import { bpRailSignature, useBpLayoutReflow } from "../use-bp-row-layout";
 import { BP_KIDS_WORLDS_KEY, BpKidsWorlds } from "./bp-kids-worlds";
 import { useBpKids } from "./use-bp-kids";
@@ -19,12 +20,16 @@ const WORLDS_AFTER = 2;
 
 export function BpKids({ onSelect }: { onSelect: (meta: Meta) => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { age, setAge } = useKidsAge();
   const { rows, state, tmdbKey, retry } = useBpKids(age);
   const grid = useBpRowGrid();
   const pageRef = useRef<HTMLDivElement | null>(null);
   const phase = useBpPagePhase(pageRef);
 
+  const note = tmdbKey
+    ? t("Movies rated {rating} and under", { rating: kidsCap(age).movie })
+    : t("Family and animated picks only. A TMDB key in Settings adds shows and age ratings.");
   const entries: BpRailEntry[] = rows.map((row, i) => ({
     key: row.key,
     node: (
@@ -59,14 +64,17 @@ export function BpKids({ onSelect }: { onSelect: (meta: Meta) => void }) {
                 onSelect={() => setAge(one)}
               />
             ))}
-          <span className="shrink-0 self-center ps-2 text-[clamp(12px,1.6vh,18px)] text-ink-subtle">
-            {tmdbKey
-              ? t("Movies rated {rating} and under", { rating: kidsCap(age).movie })
-              : t(
-                  "Family and animated picks only. A TMDB key in Settings adds shows and age ratings.",
-                )}
-          </span>
+          {!studio && (
+            <span className="shrink-0 self-center ps-2 text-[clamp(12px,1.6vh,18px)] text-ink-subtle">
+              {note}
+            </span>
+          )}
         </BpChipRow>
+        {studio && (
+          <p className="max-w-[60ch] text-[clamp(14.5px,2vh,22px)] leading-[1.45] text-ink-muted">
+            {note}
+          </p>
+        )}
       </div>
     ),
   });

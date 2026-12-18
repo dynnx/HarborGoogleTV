@@ -5,7 +5,9 @@ import type { Settings } from "@/lib/settings/types";
 import { STALL_WAIT_OPTIONS, stallWaitSec } from "@/lib/player/stall-wait";
 import { ALL_LANGUAGE_NAMES } from "@/lib/subtitles/language";
 import { mediaServerConnections } from "@/lib/media-server/connections";
+import { CLASSIC_THEME_ID, getThemeById } from "@/lib/theme";
 import { bpTvShell } from "./bp-logic";
+import { bpMenuCollapsed, bpMenuIsLeft } from "./bp-menu-side";
 
 export type BpCatId =
   | "picture"
@@ -13,11 +15,12 @@ export type BpCatId =
   | "subtitles"
   | "playback"
   | "home"
+  | "appearance"
   | "services"
   | "setup"
   | "interface";
 
-export type BpPane = "connect" | "debrid" | "live";
+export type BpPane = "connect" | "debrid" | "live" | "updates";
 
 export type BpT = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -48,6 +51,7 @@ export const BP_CAT_IDS: readonly BpCatId[] = [
   "subtitles",
   "playback",
   "home",
+  "appearance",
   "services",
   "setup",
   "interface",
@@ -130,6 +134,14 @@ export function bpServiceItems(s: Settings): BpMultiItem[] {
   }));
 }
 
+/** Studio in its two colours and Harbor classic, plus the theme in use when it is another one. */
+export function bpThemeOptions(s: Settings, t: BpT): BpOption[] {
+  const now = s.theme.preset;
+  const ids: string[] = ["studio", "studio-grey", CLASSIC_THEME_ID];
+  if (!ids.includes(now)) ids.push(now);
+  return ids.map((id) => ({ value: id, label: getThemeById(id)?.name ?? t("Custom") }));
+}
+
 export function bpConnectedNames(facts: {
   tmdbKey: string;
   stremioName: string | null;
@@ -148,6 +160,7 @@ export function bpSettingsControls(
   t: BpT,
   overscan: number,
   sportsShown: boolean,
+  studio: boolean,
 ): BpControl[] {
   if (id === "picture") {
     return [
@@ -362,6 +375,62 @@ export function bpSettingsControls(
     ];
   }
 
+  // Theme, then the same two settings as the desktop app's Appearance → Interface → Menu:
+  // theme.menuPosition (Left unless Top is picked) and the collapse (bp-menu-side.ts).
+  if (id === "appearance") {
+    return [
+      {
+        kind: "options",
+        id: "theme",
+        label: t("Theme"),
+        value: s.theme.preset,
+        options: bpThemeOptions(s, t),
+      },
+      {
+        kind: "options",
+        id: "menuPosition",
+        label: t("Menu position"),
+        value: s.theme.menuPosition === "top" ? "top" : "left",
+        options: [
+          { value: "left", label: t("Left") },
+          { value: "top", label: t("Top") },
+        ],
+      },
+      ...(studio && bpMenuIsLeft(s.theme.menuPosition)
+        ? [
+            {
+              kind: "options" as const,
+              id: "menuStyle",
+              label: t("Menu style"),
+              value: s.studioMenuStyle === "floating" ? "floating" : "classic",
+              options: [
+                { value: "classic", label: t("Classic") },
+                { value: "floating", label: t("Floating") },
+              ],
+            },
+          ]
+        : []),
+      {
+        kind: "options",
+        id: "menuCollapse",
+        label: t("Collapse menu"),
+        value: boolValue(bpMenuCollapsed(s, studio)),
+        options: onOff(t),
+      },
+      ...(studio
+        ? [
+            {
+              kind: "options" as const,
+              id: "cardLabels",
+              label: t("New and dub labels on cards"),
+              value: boolValue(s.studioCardLabels),
+              options: onOff(t),
+            },
+          ]
+        : []),
+    ];
+  }
+
   if (id === "services") {
     return [
       {
@@ -423,9 +492,19 @@ export function bpSettingsControls(
       value: boolValue(s.tvNavigation),
       options: onOff(t),
     },
-    // A television runs nothing but Big Picture.
-    ...(bpTvShell() ? [] : leaving(s, t)),
+    // A television runs nothing but Big Picture, and updates itself (src/lib/tv-update).
+    ...(bpTvShell() ? [updatesRow(t)] : leaving(s, t)),
   ];
+}
+
+function updatesRow(t: BpT): BpControl {
+  return {
+    kind: "push",
+    id: "updates",
+    label: t("Updates"),
+    detail: t("Public or Beta, and check for a new version"),
+    pane: "updates",
+  };
 }
 
 function leaving(s: Settings, t: BpT): BpControl[] {
@@ -446,6 +525,7 @@ export function bpSettingsCategories(
   t: BpT,
   overscan: number,
   connected: string[],
+  studio: boolean,
 ): BpCategory[] {
   const subLang = s.preferredSubLangs[0];
   const services = bpServiceItems(s).filter((i) => i.on).length;
@@ -456,6 +536,7 @@ export function bpSettingsCategories(
     subtitles: t("Subtitles"),
     playback: t("Playback"),
     home: t("Home"),
+    appearance: t("Appearance"),
     services: t("Your services"),
     setup: t("Setup"),
     interface: t("Interface"),
@@ -468,6 +549,9 @@ export function bpSettingsCategories(
     subtitles: subLang ? `${subLang} / ${s.subFontSize}px` : t("Off"),
     playback: `${s.playerEngine === "auto" ? t("Auto") : s.playerEngine === "mpv" ? "mpv" : "HTML5"}`,
     home: s.homeMode === "harbor" ? t("Harbor") : t("Classic"),
+    appearance: `${s.theme.menuPosition === "top" ? t("Top") : t("Left")}${
+      bpMenuCollapsed(s, studio) ? ` / ${t("Collapse menu")}` : ""
+    }`,
     services: t("{n} on", { n: services }),
     setup: connected.length > 0 ? connected.join(", ") : t("None"),
     interface: bpSoundLabel(t, s.bigPictureSound),

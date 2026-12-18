@@ -25,6 +25,8 @@ function escapeGeneratedHtml(value: string): string {
 }
 
 export type ThemePresetId =
+  | "studio"
+  | "studio-grey"
   | "cool-grey"
   | "nord"
   | "stremio"
@@ -59,6 +61,7 @@ export type FontPairId =
   | "cabinet-switzer"
   | "plex"
   | "plus-jakarta"
+  | "inter"
   | "system";
 
 export type ThemeBackground = {
@@ -132,11 +135,76 @@ export type FontPair = {
   sans: string;
 };
 
+/** Harbor's original look. Every other theme uses the Studio layout in its own colours. */
+export const CLASSIC_THEME_ID = "cool-grey";
+
+/** Studio in either of its own colours. */
+export const isStudioTheme = (id: string): boolean => id === "studio" || id === "studio-grey";
+
+/** The default look brings its own typeface; a typeface the person picked is kept. */
+export function fontPairForTheme(next: string, held: FontPairId): FontPairId {
+  if (next === CLASSIC_THEME_ID && held === "inter") return "sentient-switzer";
+  if (isStudioTheme(next) && held === "sentient-switzer") return "inter";
+  return held;
+}
+
 export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
+  studio: {
+    id: "studio",
+    get name() {
+      return t("Studio");
+    },
+    get blurb() {
+      return t("Near black and quiet. Harbor's default look.");
+    },
+    swatch: ["#0c0d10", "#1d1f25", "#f5f6f8"],
+    tokens: {
+      "--color-canvas": "#0c0d10",
+      "--color-surface": "#14161a",
+      "--color-elevated": "#1d1f25",
+      "--color-raised": "#282b32",
+      "--color-ink": "#f5f6f8",
+      "--color-ink-muted": "#abafb9",
+      "--color-ink-subtle": "#9094a0",
+      "--color-edge": "rgba(255, 255, 255, 0.1)",
+      "--color-edge-soft": "rgba(255, 255, 255, 0.06)",
+      "--color-accent": "#ffffff",
+      "--color-accent-soft": "rgba(255, 255, 255, 0.14)",
+      "--color-danger": "#e5484d",
+    },
+    cardStyle: "flat",
+    buttonStyle: "flat",
+  },
+  "studio-grey": {
+    id: "studio-grey",
+    get name() {
+      return t("Studio grey");
+    },
+    get blurb() {
+      return t("The softer grey Studio had at first.");
+    },
+    swatch: ["#1a1a1a", "#2b2b2b", "#f2f2f2"],
+    tokens: {
+      "--color-canvas": "#1a1a1a",
+      "--color-surface": "#212121",
+      "--color-elevated": "#2b2b2b",
+      "--color-raised": "#353535",
+      "--color-ink": "#f2f2f2",
+      "--color-ink-muted": "#b0b0b0",
+      "--color-ink-subtle": "#838383",
+      "--color-edge": "rgba(255, 255, 255, 0.1)",
+      "--color-edge-soft": "rgba(255, 255, 255, 0.06)",
+      "--color-accent": "#f2f2f2",
+      "--color-accent-soft": "rgba(255, 255, 255, 0.12)",
+      "--color-danger": "#e5484d",
+    },
+    cardStyle: "flat",
+    buttonStyle: "flat",
+  },
   "cool-grey": {
     id: "cool-grey",
-    name: "Harbor default",
-    blurb: "What ships out of the box.",
+    name: "Harbor classic",
+    blurb: "Harbor's original look.",
     previewImage: harborPreview,
     swatch: ["#2c2e36", "#3a3d47", "#dcdde4"],
     tokens: {
@@ -1925,6 +1993,13 @@ export const TEMPLATE_THEMES: ThemePreset[] = [
 ];
 
 export const FONT_PAIRS: Record<FontPairId, FontPair> = {
+  inter: {
+    id: "inter",
+    name: "Inter",
+    blurb: "Studio's typeface. One quiet sans everywhere.",
+    display: '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
+    sans: '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
+  },
   "sentient-switzer": {
     id: "sentient-switzer",
     name: "Sentient + Switzer",
@@ -1996,7 +2071,40 @@ export type ThemeSettings = {
   fontPair: FontPairId;
   customFontId?: string | null;
   customColors: CustomColors | null;
+  /** Settings → Appearance → Menu. Unset follows the theme's own menu (the left sidebar for the default theme). */
+  menuPosition?: MenuPosition;
 };
+
+export type MenuPosition = "left" | "top";
+
+// Theme layouts whose main menu already sits down the left side, or across the top.
+const LEFT_MENU_LAYOUTS: ReadonlySet<ThemeLayout> = new Set([
+  "sidebar",
+  "dracula",
+  "nord",
+  "forest",
+  "stremio",
+  "rail",
+  "custom",
+]);
+const TOP_MENU_LAYOUTS: ReadonlySet<ThemeLayout> = new Set([
+  "topdock",
+  "royal",
+  "cinematic",
+  "midnight",
+]);
+
+/** The layout to draw once the owner's Left/Top menu choice is applied over the theme's own layout. */
+export function withMenuPosition(layout: ThemeLayout, menu: MenuPosition | undefined): ThemeLayout {
+  if (menu === "top" && !TOP_MENU_LAYOUTS.has(layout)) return "topdock";
+  if (menu === "left" && !LEFT_MENU_LAYOUTS.has(layout)) return "sidebar";
+  return layout;
+}
+
+/** Where the menu of a layout sits, for showing the current choice in Settings. */
+export function menuPositionOf(layout: ThemeLayout): MenuPosition {
+  return TOP_MENU_LAYOUTS.has(layout) ? "top" : "left";
+}
 
 export const DEFAULT_CUSTOM_COLORS: CustomColors = {
   canvas: "#1f2128",
@@ -2012,10 +2120,10 @@ export const DEFAULT_CUSTOM_COLORS: CustomColors = {
 };
 
 export const DEFAULT_THEME: ThemeSettings = {
-  preset: "cool-grey",
+  preset: "studio",
   backgroundImage: null,
   backgroundDim: 0.65,
-  fontPair: "sentient-switzer",
+  fontPair: "inter",
   customColors: null,
 };
 
@@ -2085,7 +2193,7 @@ export function resolveTokens(theme: ThemeSettings): Record<string, string> {
     const found = getThemeById(theme.preset);
     if (found) return found.tokens;
   }
-  return THEME_PRESETS["cool-grey"].tokens;
+  return THEME_PRESETS.studio.tokens;
 }
 
 export function isLightColor(value: string | undefined): boolean {
@@ -2113,7 +2221,31 @@ export function isLightColor(value: string | undefined): boolean {
 }
 
 /** `colors` stand in for the theme's own for a while; its layout, fonts and the rest stay. */
-export function applyTheme(theme: ThemeSettings, colors?: Record<string, string>): void {
+let kidLook = false;
+let lastApplied: [ThemeSettings, Record<string, string> | undefined] | null = null;
+
+// Studio is never for kids: their profile keeps the classic colours and font, and the saved theme stays as it is.
+export function setKidLook(on: boolean): void {
+  if (kidLook === on) return;
+  kidLook = on;
+  if (lastApplied) applyTheme(...lastApplied);
+}
+
+export function themeForLook(theme: ThemeSettings, kid: boolean): ThemeSettings {
+  // Nothing known by that name shows as Studio, so it counts as Studio here too.
+  const studio =
+    isStudioTheme(theme.preset) || (theme.preset !== "custom" && !isKnownPreset(theme.preset));
+  if (!kid || !studio) return theme;
+  return {
+    ...theme,
+    preset: CLASSIC_THEME_ID,
+    fontPair: fontPairForTheme(CLASSIC_THEME_ID, theme.fontPair),
+  };
+}
+
+export function applyTheme(saved: ThemeSettings, colors?: Record<string, string>): void {
+  lastApplied = [saved, colors];
+  const theme = themeForLook(saved, kidLook);
   const root = document.documentElement;
   const tokens = { ...resolveTokens(theme), ...colors };
   for (const [k, v] of Object.entries(tokens)) {
@@ -2134,9 +2266,10 @@ export function applyTheme(theme: ThemeSettings, colors?: Record<string, string>
     root.style.setProperty("--font-display", pair.display);
     root.style.setProperty("--font-sans", pair.sans);
   }
-  const layout: ThemeLayout = preset?.layout ?? "sidebar";
+  const layout: ThemeLayout = withMenuPosition(preset?.layout ?? "sidebar", theme.menuPosition);
   const cardStyle: ThemeCardStyle = preset?.cardStyle ?? "flat";
   const buttonStyle: ThemeButtonStyle = preset?.buttonStyle ?? "flat";
+  root.dataset.themePreset = theme.preset;
   root.dataset.themeLayout = layout;
   root.dataset.themeCard = cardStyle;
   root.dataset.themeButton = buttonStyle;
@@ -2145,7 +2278,7 @@ export function applyTheme(theme: ThemeSettings, colors?: Record<string, string>
 
 export function activeLayout(theme: ThemeSettings): ThemeLayout {
   const preset = theme.preset !== "custom" ? getThemeById(theme.preset) : null;
-  return preset?.layout ?? "sidebar";
+  return withMenuPosition(preset?.layout ?? "sidebar", theme.menuPosition);
 }
 
 export function resolveChromeTheme(

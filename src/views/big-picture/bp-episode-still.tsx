@@ -5,6 +5,7 @@ import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
 import { BpArt } from "./bp-art-img";
 import { BP_METRIC_CHIP, BP_DETAIL_TRACK_TIGHT } from "./detail/bp-detail-chrome";
+import { BpsBadge, BpsSkeleton, useBpStudio } from "./studio";
 
 // One record for the drawn width and the requested one, the rule bp-art states.
 export const BP_EPISODE_BOX: BpArtBox = { min: 212, vw: 17.5, max: 340 };
@@ -27,15 +28,24 @@ export const BP_SPOILER_TEXT =
 // its place from contrast against the darkened chip. Marks size in em, because a
 // mark pinned to 11px disappears once the type scales up on a 4K panel.
 export function BpEpisodeRating({ value, isImdb }: { value: number; isImdb: boolean }) {
+  const studio = useBpStudio();
+  const mark = isImdb ? (
+    <ImdbIcon className="h-[1.35em] w-auto shrink-0" />
+  ) : (
+    <Star className="h-[1.1em] w-[1.1em] shrink-0" fill="currentColor" strokeWidth={0} />
+  );
+  if (studio) {
+    return (
+      <BpsBadge icon={mark} className="absolute bottom-[10px] start-[8px]">
+        {value.toFixed(1)}
+      </BpsBadge>
+    );
+  }
   return (
     <span
       className={`absolute start-[7px] bottom-[10px] text-[clamp(10px,1.28vh,15px)] ${BP_METRIC_CHIP}`}
     >
-      {isImdb ? (
-        <ImdbIcon className="h-[1.35em] w-auto shrink-0" />
-      ) : (
-        <Star className="h-[1.1em] w-[1.1em] shrink-0" fill="currentColor" strokeWidth={0} />
-      )}
+      {mark}
       {value.toFixed(1)}
     </span>
   );
@@ -136,6 +146,20 @@ export function BpEpisodeStill({
 // Plates, the trade bp-page-skeleton.tsx:6-15 records. The host carries the
 // strip's own gap so the plates do not move when the real cards land.
 export function BpEpisodeStripSkeleton() {
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <span className="flex shrink-0 gap-[var(--bp-detail-gap-tight)]">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span key={i} className="block shrink-0" style={{ width: BP_EPISODE_CARD_W }}>
+            <BpsSkeleton className="w-full" style={{ aspectRatio: "16 / 9" }} />
+            <BpsSkeleton className="mt-[clamp(9px,1.3vh,14px)] h-[clamp(13px,1.8vh,20px)] w-3/4" />
+            <BpsSkeleton className="mt-[6px] h-[clamp(11px,1.5vh,16px)] w-1/3" />
+          </span>
+        ))}
+      </span>
+    );
+  }
   return (
     <span className="flex shrink-0 gap-[clamp(9px,0.85vw,17px)]">
       {[0, 1, 2, 3, 4].map((i) => (

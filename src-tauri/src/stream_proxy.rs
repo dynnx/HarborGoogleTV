@@ -6,7 +6,9 @@ use axum::http::{HeaderMap, HeaderName, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Redirect, Response};
 use axum::routing::get;
 use axum::Router;
-use futures_util::StreamExt;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
+use base64::Engine as _;
+use futures_util::{StreamExt, TryStreamExt};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::net::SocketAddr;
@@ -1139,9 +1141,62 @@ async fn handle_stream(
         return response;
     }
 
-    let response = forward_upstream(&state, &session, &session.url, &headers, false).await;
+    let response = forward_upstream(&state, &session, &id, &session.url, &headers, false).await;
     let response = manifest_route(&state, &session, &id, response).await;
     hold_while_streaming(&session, response)
+}
+
+/** Marks a path that carries the whole address of something a manifest names. */
+const NAMED_TARGET: &str = "~";
+
+/** The address inside a `~/<address>/<name>` path, the form [route_references] writes. */
+fn named_target(rest: &str) -> Option<String> {
+    let coded = rest.strip_prefix(NAMED_TARGET)?.strip_prefix('/')?;
+    let bytes = URL_SAFE_NO_PAD.decode(coded.split('/').next()?).ok()?;
+    let url = reqwest::Url::parse(std::str::from_utf8(&bytes).ok()?).ok()?;
+    matches!(url.scheme(), "http" | "https").then(|| url.to_string())
+}
+
+/** Sends everything a manifest names through this session.
+ *
+ * A full address would otherwise be opened by the player itself, without the headers the source
+ * asked for, and one that starts at the site's root would be looked for on this proxy. The last
+ * part of the name is kept, since players judge a segment by its extension. */
+fn route_references(body: &str, id: &str, manifest: &reqwest::Url) -> String {
+    let routed = |reference: &str| -> Option<String> {
+        let url = manifest.join(reference.trim()).ok()?;
+        if !matches!(url.scheme(), "http" | "https") {
+            return None;
+        }
+        let name = url.path().rsplit('/').next().filter(|n| !n.is_empty());
+        Some(format!(
+            "/p/{id}/{NAMED_TARGET}/{}/{}",
+            URL_SAFE_NO_PAD.encode(url.as_str()),
+            name.unwrap_or("media")
+        ))
+    };
+    let mut out = String::with_capacity(body.len() * 2);
+    for line in body.split_inclusive('\n') {
+        let text = line.trim_end();
+        if text.is_empty() {
+            out.push_str(line);
+        } else if !text.starts_with('#') {
+            out.push_str(&routed(text).unwrap_or_else(|| text.to_string()));
+            out.push_str(&line[text.len()..]);
+        } else {
+            let start = text.find("URI=\"").map(|i| i + 5);
+            let end = start.and_then(|i| text[i..].find('"').map(|n| n + i));
+            match start.zip(end).and_then(|(a, b)| Some((a, b, routed(&text[a..b])?))) {
+                Some((a, b, url)) => {
+                    out.push_str(&line[..a]);
+                    out.push_str(&url);
+                    out.push_str(&line[b..]);
+                }
+                None => out.push_str(line),
+            }
+        }
+    }
+    out
 }
 
 async fn handle_playlist(
@@ -1166,15 +1221,85 @@ async fn handle_playlist(
         Some(b) => b,
         None => return (StatusCode::NOT_FOUND, "not a playlist session").into_response(),
     };
+    if let Some(target) = named_target(&rest) {
+        return forward_upstream(&state, &session, &id, &target, &headers, false).await;
+    }
     let qs = uri.query().map(|q| format!("?{}", q)).unwrap_or_default();
     let upstream_url = format!("{}/{}{}", base, rest, qs);
     let is_manifest = names_the_manifest(&session.url, &rest);
-    forward_upstream(&state, &session, &upstream_url, &headers, is_manifest).await
+    forward_upstream(&state, &session, &id, &upstream_url, &headers, is_manifest).await
+}
+
+/// Some sites refuse a request that doesn't say where it ends, which is how mpv always asks. For
+/// those the stream is fetched in pieces of this size and sent on as one.
+const PIECE_BYTES: u64 = 8 * 1024 * 1024;
+
+/// Where an open-ended request starts, or None for one that names its end.
+fn open_ended_start(headers: &HeaderMap) -> Option<u64> {
+    let Some(range) = headers.get("range") else {
+        return Some(0);
+    };
+    range.to_str().ok()?.trim().strip_prefix("bytes=")?.strip_suffix('-')?.parse().ok()
+}
+
+fn piece_range(start: u64) -> String {
+    format!("bytes={}-{}", start, start.saturating_add(PIECE_BYTES - 1))
+}
+
+/// The first piece from `start` on and the whole stream's size, when the site gives pieces.
+async fn first_piece(
+    client: &reqwest::Client,
+    request: reqwest::RequestBuilder,
+    url: &str,
+    start: u64,
+) -> Option<(reqwest::Response, u64)> {
+    let request = request.header("range", piece_range(start));
+    let piece = crate::http_redirect::send_get_playback(client, request, url).await.ok()?;
+    if piece.status() != StatusCode::PARTIAL_CONTENT {
+        return None;
+    }
+    let range = piece.headers().get("content-range")?.to_str().ok()?;
+    let total = range.rsplit('/').next()?.trim().parse::<u64>().ok()?;
+    (range.trim().starts_with(&format!("bytes {start}-")) && total > start).then_some((piece, total))
+}
+
+/// `first`, then the pieces after it, each asked for only once the one before has been read.
+fn joined_pieces(
+    client: reqwest::Client,
+    request: reqwest::RequestBuilder,
+    url: String,
+    first: reqwest::Response,
+    start: u64,
+    total: u64,
+) -> Body {
+    let starts = (1..)
+        .map(move |n: u64| start + n * PIECE_BYTES)
+        .take_while(move |at| *at < total);
+    let rest = futures_util::stream::iter(starts)
+        .then(move |at| {
+            let client = client.clone();
+            let request = request.try_clone();
+            let url = url.clone();
+            async move {
+                let request = request.ok_or_else(|| std::io::Error::other("request"))?;
+                let request = request.header("range", piece_range(at));
+                let piece = crate::http_redirect::send_get_playback(&client, request, &url)
+                    .await
+                    .map_err(std::io::Error::other)?;
+                if piece.status() != StatusCode::PARTIAL_CONTENT {
+                    return Err(std::io::Error::other("piece refused"));
+                }
+                Ok(piece.bytes_stream().map_err(std::io::Error::other))
+            }
+        })
+        .try_flatten();
+    Body::from_stream(first.bytes_stream().map_err(std::io::Error::other).chain(rest))
 }
 
 async fn forward_upstream(
     state: &ProxyState,
     session: &Session,
+    id: &str,
     upstream_url: &str,
     headers: &HeaderMap,
     is_manifest: bool,
@@ -1195,7 +1320,8 @@ async fn forward_upstream(
         "if-none-match",
         "if-modified-since",
     ] {
-        if session_keys.contains(forward) {
+        // The range is added below, so that the same request can be sent again with another.
+        if forward == "range" || session_keys.contains(forward) {
             continue;
         }
         if let Some(val) = headers.get(forward) {
@@ -1208,17 +1334,39 @@ async fn forward_upstream(
         }
         req = req.header(k, v);
     }
+    let own_range = session_keys.contains("range");
+    let for_pieces = (!is_manifest && !own_range).then(|| req.try_clone()).flatten();
+    if let Some(range) = headers.get("range").filter(|_| !own_range) {
+        req = req.header("range", range);
+    }
 
-    let upstream =
+    let mut upstream =
         match crate::http_redirect::send_get_playback(&state.client, req, &session.url).await {
             Ok(r) => r,
             Err(e) => {
                 return (StatusCode::BAD_GATEWAY, format!("upstream error: {}", e)).into_response();
             }
         };
+    let mut pieces = None;
+    if upstream.status() == StatusCode::FORBIDDEN {
+        if let (Some(request), Some(start)) = (for_pieces, open_ended_start(headers)) {
+            let first = request.try_clone();
+            if let Some(first) = first {
+                if let Some((piece, total)) =
+                    first_piece(&state.client, first, &session.url, start).await
+                {
+                    upstream = piece;
+                    pieces = Some((request, start, total));
+                }
+            }
+        }
+    }
 
-    let status =
-        StatusCode::from_u16(upstream.status().as_u16()).unwrap_or(StatusCode::BAD_GATEWAY);
+    let status = if pieces.is_some() && headers.get("range").is_none() {
+        StatusCode::OK
+    } else {
+        StatusCode::from_u16(upstream.status().as_u16()).unwrap_or(StatusCode::BAD_GATEWAY)
+    };
     let upstream_ct = upstream
         .headers()
         .get("content-type")
@@ -1317,13 +1465,17 @@ async fn forward_upstream(
             HeaderName::from_static("content-type"),
             HeaderValue::from_static("application/x-mpegURL"),
         );
+        let manifest = upstream.url().clone();
         let original = match upstream.bytes().await {
             Ok(b) => b,
             Err(e) => {
                 return (StatusCode::BAD_GATEWAY, format!("body read: {}", e)).into_response();
             }
         };
-        let rewritten = inject_hls_codecs(std::str::from_utf8(&original).unwrap_or(""));
+        let mut rewritten = inject_hls_codecs(std::str::from_utf8(&original).unwrap_or(""));
+        if !session.headers.is_empty() {
+            rewritten = route_references(&rewritten, id, &manifest);
+        }
         let bytes = rewritten.into_bytes();
         response_headers.remove("content-length");
         response_headers.insert(
@@ -1339,8 +1491,24 @@ async fn forward_upstream(
         });
     }
 
-    let stream = upstream.bytes_stream();
-    let body = Body::from_stream(stream);
+    let body = match pieces {
+        Some((request, start, total)) => {
+            response_headers.insert(
+                HeaderName::from_static("content-length"),
+                HeaderValue::from(total - start),
+            );
+            response_headers.remove("content-range");
+            if status == StatusCode::PARTIAL_CONTENT {
+                if let Ok(range) =
+                    HeaderValue::from_str(&format!("bytes {start}-{}/{total}", total - 1))
+                {
+                    response_headers.insert(HeaderName::from_static("content-range"), range);
+                }
+            }
+            joined_pieces(state.client.clone(), request, session.url.clone(), upstream, start, total)
+        }
+        None => Body::from_stream(upstream.bytes_stream()),
+    };
     let mut resp = Response::builder().status(status);
     if let Some(h) = resp.headers_mut() {
         h.extend(response_headers);
@@ -1715,6 +1883,85 @@ mod tests {
         assert_eq!(requested_prefix_len(&headers, 1024, 4096), None);
         headers.insert("range", HeaderValue::from_static("bytes=20-40"));
         assert_eq!(requested_prefix_len(&headers, 1024, 4096), None);
+    }
+
+    #[test]
+    fn everything_a_manifest_names_comes_back_through_the_session() {
+        let manifest = reqwest::Url::parse("https://site.test/a/list.m3u8?t=1").unwrap();
+        let body = "#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"/key?k=1\",IV=0x1\n\
+                    #EXT-X-KEY:METHOD=SAMPLE-AES,URI=\"skd://one\"\n#EXTINF:4,\nseg-1.ts\r\n\
+                    #EXTINF:4,\nhttps://cdn.test/b/seg-2.ts?x=1\n";
+        let out = route_references(body, "id", &manifest);
+        let targets: Vec<_> = out
+            .split(['\n', '"'])
+            .filter_map(|part| part.trim().strip_prefix("/p/id/"))
+            .map(|rest| (named_target(rest).unwrap(), rest.rsplit('/').next().unwrap()))
+            .collect();
+        assert_eq!(
+            targets,
+            [
+                ("https://site.test/key?k=1".to_string(), "key"),
+                ("https://site.test/a/seg-1.ts".to_string(), "seg-1.ts"),
+                ("https://cdn.test/b/seg-2.ts?x=1".to_string(), "seg-2.ts"),
+            ]
+        );
+        assert!(out.contains("URI=\"skd://one\"") && out.contains("\",IV=0x1\n"));
+        assert_eq!(out.lines().count(), body.lines().count());
+        assert_eq!(named_target("seg-1.ts"), None);
+        assert_eq!(named_target("~/ZmlsZTovLy9ldGM/x"), None);
+    }
+
+    /// A site that only answers requests naming their end, as BiliBili's servers do.
+    async fn piecewise(headers: HeaderMap) -> Response {
+        let data: Vec<u8> = (0..PIECE_BYTES + 5000).map(|n| (n % 251) as u8).collect();
+        let range = headers.get("range").and_then(|v| v.to_str().ok()).unwrap_or("");
+        let ends = range.strip_prefix("bytes=").and_then(|r| r.split_once('-'));
+        let Some((from, to)) = ends.and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?))) else {
+            return StatusCode::FORBIDDEN.into_response();
+        };
+        if headers.get("x-key").is_none() {
+            return StatusCode::UNAUTHORIZED.into_response();
+        }
+        let (from, to): (usize, usize) = (from, to);
+        let to = to.min(data.len() - 1);
+        (
+            StatusCode::PARTIAL_CONTENT,
+            [("content-range", format!("bytes {from}-{to}/{}", data.len()))],
+            data[from..=to].to_vec(),
+        )
+            .into_response()
+    }
+
+    #[tokio::test]
+    async fn a_site_that_refuses_open_ended_requests_is_read_in_pieces() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let site = format!("http://{}/video", listener.local_addr().unwrap());
+        tokio::spawn(async move {
+            axum::serve(listener, Router::new().route("/video", get(piecewise))).await.unwrap();
+        });
+        let state = ProxyState::placeholder();
+        let mut session = session_at(Instant::now(), None);
+        session.url = site.clone();
+        session.headers = HashMap::from([("X-Key".to_string(), "k".to_string())]);
+        let total = PIECE_BYTES + 5000;
+        for (range, start, status) in [
+            (None, 0, StatusCode::OK),
+            (Some("bytes=0-"), 0, StatusCode::PARTIAL_CONTENT),
+            (Some("bytes=777-"), 777, StatusCode::PARTIAL_CONTENT),
+        ] {
+            let mut asked = HeaderMap::new();
+            if let Some(range) = range {
+                asked.insert("range", HeaderValue::from_static(range));
+            }
+            let response = forward_upstream(&state, &session, "id", &site, &asked, false).await;
+            assert_eq!(response.status(), status, "{range:?}");
+            assert_eq!(response.headers()["content-length"], (total - start).to_string().as_str());
+            let named = response.headers().get("content-range").map(|v| v.to_str().unwrap().to_string());
+            assert_eq!(named, range.map(|_| format!("bytes {start}-{}/{total}", total - 1)));
+            let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+            assert_eq!(body.len() as u64, total - start);
+            assert!(body.iter().zip(start..).all(|(byte, at)| *byte == (at % 251) as u8));
+        }
     }
 
     #[test]

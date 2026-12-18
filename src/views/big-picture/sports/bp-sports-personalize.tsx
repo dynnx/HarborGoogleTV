@@ -12,22 +12,32 @@ import {
   type FavouriteTeam,
   type SportsTeam,
 } from "@/lib/sports/favourites";
+import { esportsGame } from "@/lib/sports/esports-catalog";
+import {
+  followsEsportsTeam,
+  readFollowedEsportsTeams,
+  withEsportsTeamToggled,
+  writeFollowedEsportsTeams,
+  type FollowedEsportsTeam,
+} from "@/lib/sports/esports-followed-teams";
+import type { EsportsGameId } from "@/lib/sports/esports-feeds";
+import { esportsPickGames } from "@/lib/sports/esports-team-picks";
 import { selectedSportsLeagues } from "@/lib/sports/personalization";
+import { useEsportsTeamChoices } from "@/views/sports/use-esports-team-choices";
 import { pushBpBack } from "../bp-back";
 import { BpGrid } from "../bp-grid";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
-import {
-  BP_ROW_FLUSH,
-  BpDecisionAction,
-  BpDecisionNote,
-  BpDecisionRow,
-} from "../onboarding/bp-step-parts";
+import { BP_ROW_FLUSH, BpDecisionNote, BpDecisionRow } from "../onboarding/bp-step-parts";
+import { BpsSkeleton, useBpStudio } from "../studio";
 import { setBpFocus } from "../use-bp-focus";
+import { BpSportsAction } from "./bp-sports-action";
 import { BP_PICK_MARK_SIZE, BpPickMark, bpPickLeagueMark } from "./bp-sports-pick-mark";
 import { BpPickTile } from "./bp-sports-pick-tile";
 
 const EVENT_GROUPS = ["combat", "boxing", "esports", "motorsport", "golf", "tennis"];
+/** Esports games sit in the same chip row as the leagues, under their own prefix. */
+const ESPORTS_OPTION = "esports:";
 const TITLES = ["Choose your sports", "Pick your leagues", "Follow your teams"];
 const NOTES = [
   "Keep the sports you follow, or start with popular leagues.",
@@ -37,11 +47,11 @@ const NOTES = [
 const PAGE =
   "flex h-full flex-col gap-[clamp(10px,1.4vh,22px)] px-[var(--bp-gutter)] pt-[var(--bp-page-top)] pb-[var(--bp-hint-h)]";
 const SCROLL =
-  "relative -mx-[14px] min-h-0 flex-1 overflow-y-auto overscroll-contain px-[14px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+  "bp-sp-room relative -mx-[14px] min-h-0 flex-1 overflow-y-auto overscroll-contain px-[14px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 const EYEBROW =
-  "text-[calc(clamp(10px,1.3vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.2em] text-ink-subtle";
+  "bp-eyebrow text-[calc(clamp(10px,1.3vh,15px)*var(--bp-up,1))] font-bold uppercase tracking-[0.2em] text-ink-subtle";
 const TITLE =
-  "font-display text-[calc(clamp(24px,3.9vh,48px)*var(--bp-up,1))] font-semibold leading-[1.05] tracking-[-0.02em] text-ink";
+  "bp-page-title font-display text-[calc(clamp(24px,3.9vh,48px)*var(--bp-up,1))] font-semibold leading-[1.05] tracking-[-0.02em] text-ink";
 const LEAD = "text-[calc(clamp(13px,1.8vh,21px)*var(--bp-up,1))] leading-[1.5] text-ink-muted";
 const ROW = { ...BP_ROW_FLUSH, containIntrinsicSize: "auto 80px" } as const;
 const SPORT_COLUMNS = "repeat(auto-fill, minmax(clamp(132px, 10.5vw, 206px), 1fr))";
@@ -60,6 +70,7 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
   const [leagues, setLeagues] = useState<string[]>(saved);
   const [chosenGroups, setChosenGroups] = useState<string[]>([]);
   const [teams, setTeams] = useState<FavouriteTeam[]>(fav.teams);
+  const [esportsTeams, setEsportsTeams] = useState<FollowedEsportsTeam[]>(readFollowedEsportsTeams);
   const [league, setLeague] = useState(saved[0] || "NFL");
   const [available, setAvailable] = useState<SportsTeam[]>([]);
   const [loading, setLoading] = useState(false);
@@ -76,6 +87,10 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
     () => HUB_LEAGUES.filter((l) => chosenGroups.includes(l.group)),
     [chosenGroups],
   );
+
+  const esportsGames = useMemo(() => esportsPickGames(leagues), [leagues]);
+  const pickedGame = esportsGames.find((game) => league === `${ESPORTS_OPTION}${game}`);
+  const hasTeamStep = teamLeagues.length > 0 || esportsGames.length > 0;
 
   useEffect(() => {
     const el = bodyRef.current?.querySelector<HTMLElement>("[data-bp-focusable]");
@@ -145,7 +160,10 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
         ...new Set(HUB_LEAGUES.filter((l) => leagues.includes(l.key)).map((l) => l.group)),
       ]);
     }
-    if (step === 1) setLeague(teamLeagues[0]?.key || "");
+    if (step === 1)
+      setLeague(
+        teamLeagues[0]?.key ?? (esportsGames[0] ? `${ESPORTS_OPTION}${esportsGames[0]}` : ""),
+      );
     setStep(step + 1);
   };
 
@@ -163,6 +181,7 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
       setSaveError(true);
       return;
     }
+    if (esportsTeams !== readFollowedEsportsTeams()) writeFollowedEsportsTeams(esportsTeams);
     update({ sportsLeagues: leagues });
     onClose();
   };
@@ -181,7 +200,7 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
         {step === 0 && (
           <>
             <div data-bp-row style={ROW} className="shrink-0 pt-[14px]">
-              <BpDecisionAction
+              <BpSportsAction
                 label={t("Use popular leagues")}
                 tone="quiet"
                 onSelect={() => setLeagues([...HUB_DEFAULTS])}
@@ -217,15 +236,17 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
           </BpGrid>
         )}
 
-        {step === 2 && teamLeagues.length === 0 && (
+        {step === 2 && !hasTeamStep && (
           <p className={`${LEAD} pt-[14px]`}>
             {t("Your selected sports are organized by events. You are ready to go.")}
           </p>
         )}
 
-        {step === 2 && teamLeagues.length > 0 && (
+        {step === 2 && hasTeamStep && (
           <>
-            <span className={`${EYEBROW} block pt-[14px]`}>{t("League")}</span>
+            <span className={`${EYEBROW} block pt-[14px] [[data-bp-studio]_&]:pb-[12px]`}>
+              {t("League")}
+            </span>
             <BpChipRow flush>
               {teamLeagues.map((l) => (
                 <BpChip
@@ -239,9 +260,26 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
                   }}
                 />
               ))}
+              {esportsGames.map((game) => (
+                <BpChip
+                  key={game}
+                  label={esportsGame(game)?.name ?? game}
+                  selected={game === pickedGame}
+                  icon={<BpPickMark sport="esports" size="clamp(22px, 2.6vh, 30px)" />}
+                  onSelect={() => setLeague(`${ESPORTS_OPTION}${game}`)}
+                />
+              ))}
             </BpChipRow>
-            {loading && <p className={`${LEAD} pt-[14px]`}>{t("Loading teams…")}</p>}
-            {!loading && error && (
+            {pickedGame && (
+              <EsportsTeamGrid
+                key={pickedGame}
+                game={pickedGame}
+                teams={esportsTeams}
+                onTeams={setEsportsTeams}
+              />
+            )}
+            {!pickedGame && loading && <TeamsLoading />}
+            {!pickedGame && !loading && error && (
               <div className="flex flex-col items-start gap-[clamp(9px,1.2vh,18px)] pt-[14px]">
                 <p className={LEAD}>
                   {t(
@@ -251,7 +289,7 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
                   )}
                 </p>
                 <BpDecisionRow>
-                  <BpDecisionAction
+                  <BpSportsAction
                     label={t("Retry")}
                     tone="quiet"
                     onSelect={() => setRetry((n) => n + 1)}
@@ -259,12 +297,12 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
                 </BpDecisionRow>
               </div>
             )}
-            {!loading && !error && teamCatalogIsPartial(league) && (
+            {!pickedGame && !loading && !error && teamCatalogIsPartial(league) && (
               <p className={`${LEAD} pt-[clamp(4px,0.6vh,9px)]`}>
                 {t("This source provides a partial team list.")}
               </p>
             )}
-            {!loading && !error && (
+            {!pickedGame && !loading && !error && (
               <BpGrid columns={LIST_COLUMNS}>
                 {available.map((team) => (
                   <BpPickTile
@@ -289,12 +327,12 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
       </div>
 
       <BpDecisionRow>
-        <BpDecisionAction
+        <BpSportsAction
           label={step > 0 ? t("Back") : t("Cancel")}
           tone="quiet"
           onSelect={() => (step > 0 ? setStep(step - 1) : onClose())}
         />
-        <BpDecisionAction
+        <BpSportsAction
           label={last ? t("Save preferences") : t("Continue")}
           onSelect={last ? save : advance}
         />
@@ -306,11 +344,63 @@ export function BpSportsPersonalize({ onClose }: { onClose: () => void }) {
             ? t("Preferences could not be saved. Please try again.")
             : t("{leagues} leagues selected, {teams} teams followed", {
                 leagues: leagues.length,
-                teams: teams.length,
+                teams: teams.length + esportsTeams.length,
               })
         }
         alert={saveError}
       />
     </div>
+  );
+}
+
+function TeamsLoading() {
+  const t = useBpT();
+  const studio = useBpStudio();
+  if (!studio) return <p className={`${LEAD} pt-[14px]`}>{t("Loading teams…")}</p>;
+  return (
+    <div role="status" aria-label={t("Loading teams…")}>
+      <BpGrid columns={LIST_COLUMNS}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <BpsSkeleton key={i} className="aspect-[5/4]" />
+        ))}
+      </BpGrid>
+    </div>
+  );
+}
+
+function EsportsTeamGrid({
+  game,
+  teams,
+  onTeams,
+}: {
+  game: EsportsGameId;
+  teams: FollowedEsportsTeam[];
+  onTeams: (teams: FollowedEsportsTeam[]) => void;
+}) {
+  const { teams: choices, loading } = useEsportsTeamChoices(game);
+  const listed = [
+    ...teams.filter((team) => team.game === game && !followsEsportsTeam(choices, team)),
+    ...choices,
+  ];
+  if (loading && !listed.length) return <TeamsLoading />;
+  return (
+    <BpGrid columns={LIST_COLUMNS}>
+      {listed.slice(0, 120).map((team) => (
+        <BpPickTile
+          key={team.name}
+          restoreKey={`sports-pick-team:${game}:${team.name}`}
+          label={team.name}
+          mark={
+            <BpPickMark
+              logo={team.logo}
+              text={team.name.replace(/^team\s+/i, "").slice(0, 3)}
+              size={BP_PICK_MARK_SIZE}
+            />
+          }
+          on={followsEsportsTeam(teams, team)}
+          onSelect={() => onTeams(withEsportsTeamToggled(teams, team))}
+        />
+      ))}
+    </BpGrid>
   );
 }

@@ -8,6 +8,8 @@ import type { GuideMetrics } from "./bp-guide-geometry";
 import { laneHasProgram, type BpGuideCell } from "./bp-guide-lane";
 import { bpChannelLabel, bpGroupLabel, type BpChannelLabel } from "./bp-guide-title";
 import { useBpT } from "./bp-i18n";
+import { bpSourceInitials } from "./bp-live-source-button";
+import { useBpStudio } from "./studio";
 import type { BpGuideRow as BpGuideRowData } from "./use-bp-guide-data";
 import { bpVisibleCells, type BpGuideCursor } from "./use-bp-guide-layout";
 
@@ -38,6 +40,7 @@ function BpGuideChannelCell({
   focused: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const favorites = useFavorites();
   const [broken, setBroken] = useState(false);
   const logo = channel.logo && !broken ? channel.logo : null;
@@ -49,19 +52,29 @@ function BpGuideChannelCell({
       style={{
         width,
         flex: `0 0 ${width}px`,
-        background: "var(--bp-panel)",
+        background: studio ? "var(--color-canvas)" : "var(--bp-panel)",
         borderInlineEnd: "1px solid var(--bp-edge)",
-        borderBottom: "1px solid var(--bp-edge-2)",
+        borderBottom: studio ? "1px solid var(--bp-edge)" : "1px solid var(--bp-edge-2)",
       }}
       className="flex h-full items-center gap-[clamp(6px,0.5vw,11px)] overflow-hidden ps-[calc(var(--bp-safe-x,0px)_+_clamp(9px,0.8vw,17px))] pe-[clamp(6px,0.5vw,10px)]"
     >
-      <span className="shrink-0 text-[clamp(12.5px,1.45vh,17px)] font-bold tabular-nums text-ink-subtle">
-        {chno}
-      </span>
+      {!studio && (
+        <span className="shrink-0 text-[clamp(12.5px,1.45vh,17px)] font-bold tabular-nums text-ink-subtle">
+          {chno}
+        </span>
+      )}
 
       <span
         className="flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)]"
-        style={{ width: "clamp(44px, 3.4vw, 66px)", height: "clamp(28px, 2.2vw, 42px)" }}
+        style={
+          studio
+            ? {
+                width: "clamp(46px, 3.6vw, 70px)",
+                height: "clamp(38px, 3vw, 58px)",
+                background: "var(--color-raised)",
+              }
+            : { width: "clamp(44px, 3.4vw, 66px)", height: "clamp(28px, 2.2vw, 42px)" }
+        }
       >
         {logo ? (
           <img
@@ -72,6 +85,10 @@ function BpGuideChannelCell({
             onError={() => setBroken(true)}
             className="max-h-[78%] max-w-[82%] object-contain"
           />
+        ) : studio ? (
+          <span className="text-[clamp(13px,1.7vh,20px)] font-semibold text-ink-muted">
+            {bpSourceInitials(label.name)}
+          </span>
         ) : (
           <Tv size={17} strokeWidth={1.8} className="text-ink-subtle" />
         )}
@@ -81,7 +98,11 @@ function BpGuideChannelCell({
         <span className="flex min-w-0 items-center gap-[clamp(4px,0.35vw,8px)]">
           <span
             dir="auto"
-            className="truncate text-[clamp(16px,1.9vh,23px)] font-semibold text-ink"
+            className={`text-[clamp(16px,1.9vh,23px)] text-ink ${
+              studio
+                ? "line-clamp-2 break-words font-medium leading-[1.2]"
+                : "truncate font-semibold"
+            }`}
           >
             {label.name}
           </span>
@@ -91,13 +112,19 @@ function BpGuideChannelCell({
             </span>
           )}
         </span>
-        {group && (
-          <span
-            dir="auto"
-            className="truncate text-[clamp(12.5px,1.4vh,16px)] font-medium text-ink-subtle"
-          >
-            {group}
+        {studio ? (
+          <span className="truncate text-[clamp(12.5px,1.5vh,17px)] tabular-nums text-ink-subtle">
+            {group ? `${chno} · ${group}` : chno}
           </span>
+        ) : (
+          group && (
+            <span
+              dir="auto"
+              className="truncate text-[clamp(12.5px,1.4vh,16px)] font-medium text-ink-subtle"
+            >
+              {group}
+            </span>
+          )
         )}
       </span>
 
@@ -106,6 +133,7 @@ function BpGuideChannelCell({
         data-bp-focusable
         data-bp-guide-row={index}
         data-bp-guide-cell="channel"
+        data-bps={studio ? "cell" : undefined}
         data-bp-autofocus={focused ? "true" : undefined}
         data-bp-restore-key={`iptv:${sourceId}:${channel.id}`}
         onClick={() => favorites.toggle(channel)}
@@ -116,9 +144,11 @@ function BpGuideChannelCell({
             : t("Favorite {channel}", { channel: label.name })
         }
         style={{ width: "clamp(44px, 2.4vw, 48px)", height: "clamp(44px, 4.4vh, 60px)" }}
-        className={`${RING} flex shrink-0 items-center justify-center rounded-[var(--bp-r-xs)] transition-[background-color,box-shadow,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] ${
-          isFav ? "text-[var(--bp-touch)]" : "text-ink-subtle"
-        }`}
+        className={`flex shrink-0 items-center justify-center rounded-[var(--bp-r-xs)] ${
+          studio
+            ? ""
+            : `${RING} transition-[background-color,box-shadow,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)]`
+        } ${isFav ? "text-[var(--bp-touch)]" : "text-ink-subtle"}`}
       >
         <Star
           className="h-[clamp(20px,2.2vh,28px)] w-[clamp(20px,2.2vh,28px)]"
@@ -154,6 +184,7 @@ export function BpGuideRow({
   onPlay: (channel: IptvChannel, program: EpgProgram | null) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const onCursorRow = cursor.row === index;
   const held = onCursorRow && cursor.kind === "program" ? cursor.cellStart : null;
   const mounted = bpVisibleCells(cells, viewStartMs, metrics.visibleMs, held);
@@ -180,6 +211,12 @@ export function BpGuideRow({
         className="relative h-full min-w-0 flex-1 overflow-hidden"
         style={{ borderBottom: "1px solid var(--bp-edge)" }}
       >
+        {studio && !populated && (
+          <span
+            aria-hidden
+            className="absolute inset-x-[2px] inset-y-[10px] rounded-[var(--bp-r-xs)] bg-surface"
+          />
+        )}
         <div
           className="absolute inset-0 transition-transform duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)]"
           style={{ transform: `translate3d(${-offsetPx}px, 0, 0)` }}

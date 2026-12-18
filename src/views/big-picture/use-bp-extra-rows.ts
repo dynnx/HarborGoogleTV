@@ -17,6 +17,7 @@ import { useLocalWatchlist } from "@/lib/local-watchlist";
 import { usePinnedRows } from "@/views/home/hooks/use-pinned-rows";
 import { useSettings } from "@/lib/settings";
 import { useUiLanguage } from "@/lib/i18n";
+import { safeHomeRows } from "./bp-home-rows";
 
 function listRow(key: string, name: string, metas: Meta[]): HomeRow {
   return { key, type: "movie", name, metas, page: 1, hasMore: false, noDedup: true };
@@ -135,7 +136,7 @@ export function useBpExtraRows(): BpExtraRows {
 
   const customLists = useCustomLists();
   const listHomeRows = useMemo<HomeRow[]>(() => {
-    const ids = settings.homeRows.listRows ?? [];
+    const ids = safeHomeRows(settings.homeRows).listRows ?? [];
     if (ids.length === 0) return [];
     const byId = new Map(customLists.map((l) => [l.id, l]));
     const out: HomeRow[] = [];
@@ -151,7 +152,7 @@ export function useBpExtraRows(): BpExtraRows {
       );
     }
     return out;
-  }, [customLists, settings.homeRows.listRows]);
+  }, [customLists, settings.homeRows]);
 
   const homeCollections = useCollectionRowsForPage("home");
   const collectionHomeRows = useMemo<HomeRow[]>(

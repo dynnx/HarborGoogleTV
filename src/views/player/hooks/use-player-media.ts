@@ -16,6 +16,8 @@ import { isAnimePlayback, watchedThreshold } from "@/lib/watched-threshold";
 import { useSimklScrobble } from "@/lib/simkl/scrobble-hook";
 import { useTraktScrobble } from "@/lib/trakt/scrobble-hook";
 import { usePublicMetaDbScrobble } from "@/lib/publicmetadb/scrobble-hook";
+import { useFreshSignIn } from "@/lib/own-servers/use-fresh-sign-in";
+import { useListeningProgress } from "@/lib/own-servers/use-listening-progress";
 import { useMediaServerProgress } from "@/lib/media-server/progress-sync";
 import { useNuvioScrobble } from "@/lib/nuvio/nuvio-scrobble-hook";
 import {
@@ -378,6 +380,8 @@ export function usePlayerMedia(params: {
   useSimklScrobble({ src: trackerSrc, snap, liveScrobble });
   usePublicMetaDbScrobble({ src: trackerSrc, snap, liveScrobble });
   useMediaServerProgress({ src, snap });
+  useListeningProgress({ src, snap });
+  useFreshSignIn({ bridgeRef, src, snap });
   useNuvioScrobble({ src, snap, season, episode });
   const download = useVideoDownload({
     url: src.url,
@@ -471,9 +475,10 @@ export function usePlayerMedia(params: {
     if (!mediaTitle) return;
     bridgeRef.current?.setMediaInfo?.({
       title: mediaTitle,
-      artwork: src.meta.poster ?? undefined,
+      // The system asks for this picture without the sign-in an own server needs.
+      artwork: src.ownServer ? undefined : (src.meta.poster ?? undefined),
     });
-  }, [engine, src.url, src.meta.name, src.meta.poster, src.episode, snap.durationSec]);
+  }, [engine, src.url, src.meta.name, src.meta.poster, src.episode, src.ownServer, snap.durationSec]);
 
   return {
     resolvedImdbId,

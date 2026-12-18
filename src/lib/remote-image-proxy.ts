@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createObjectUrlCache } from "./object-url-cache";
 import { createRequestScheduler } from "./request-scheduler";
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
-import { suwayomiAuthFor } from "@/lib/manga/sources/suwayomi/auth-registry";
+import { serverImageRequest, suwayomiAuthFor } from "@/lib/manga/sources/suwayomi/auth-registry";
 import { useSettings } from "@/lib/settings";
 import { idbCacheGet, idbCacheDelete, idbCacheKeys } from "@/lib/idb-cache";
 
@@ -12,6 +12,7 @@ type HarborFetchResponse = {
   status: number;
   ok: boolean;
   body: string;
+  bytes?: Uint8Array<ArrayBuffer>;
   assetPath?: string;
   contentType?: string | null;
   headers?: Record<string, string>;
@@ -28,10 +29,15 @@ function base64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
   return out;
 }
 
+// What a source said to send with its own pictures.
+const givenHeaders = new Map<string, Record<string, string>>();
+
 // Some manga image hosts deny cross-site embeds unless the original site is
 // provided as the Referer, or refuse a WebView altogether. These exact hosts must use native HTTP rather than
 // WebView <img>, which sends Harbor\'s origin instead.
 function sourceImageHeaders(url: string): Record<string, string> | undefined {
+  const given = givenHeaders.get(url);
+  if (given) return given;
   try {
     const target = new URL(url);
     if (
@@ -56,7 +62,10 @@ function sourceImageHeaders(url: string): Record<string, string> | undefined {
 // is refused (https is fine). Route those through the Rust side and hand back a
 // same-origin blob URL. Covers e.g. a Suwayomi server hosted on a VPS over HTTP.
 export function needsImageProxy(url: string): boolean {
-  if (!isTauri) return false;
+  if (!isTauri) {
+    const images = globalThis.__HARBOR_SERVER__?.images;
+    return !!images && (images.wants(url) || !!sourceImageHeaders(url));
+  }
   // An <img> tag cannot send an Authorization header, so any server behind
   // basic auth must be fetched through Rust regardless of scheme.
   if (suwayomiAuthFor(url)) return true;
@@ -191,16 +200,26 @@ function proxyImage(
           void idbCacheDelete(diskKey).catch(() => {});
         }
       }
-      const requestCover = (useCache: boolean, acceptImage: boolean) =>
-        invoke<HarborFetchResponse>("harbor_fetch", {
+      const signed = auth ? serverImageRequest(url) : null;
+      const requestCover = (
+        useCache: boolean,
+        acceptImage: boolean,
+      ): Promise<HarborFetchResponse> => {
+        const images = isTauri ? undefined : globalThis.__HARBOR_SERVER__?.images;
+        if (images)
+          return images.fetch(url, 30_000, 32 * 1024 * 1024, siteHeaders).then((image) => ({
+            ...image,
+            body: "",
+          }));
+        return invoke<HarborFetchResponse>("harbor_fetch", {
           args: {
-            url,
+            url: signed?.url ?? url,
             method: "GET",
             responseType: "base64",
             returnImageAsset: useCache,
             timeoutMs: 30000,
-            headers: auth
-              ? { authorization: auth }
+            headers: signed
+              ? signed.headers
               : siteHeaders || acceptImage
                 ? {
                     ...siteHeaders,
@@ -213,6 +232,7 @@ function proxyImage(
             maxResponseBytes: 32 * 1024 * 1024,
           },
         });
+      };
       const fetchCover = (useCache: boolean, acceptImage = false) => {
         if (!persist) return requestCover(useCache, acceptImage);
         return posterDownloads.schedule(`${generation}:${key}`, () =>
@@ -248,7 +268,7 @@ function proxyImage(
       if (type && !type.startsWith("image/")) throw new Error(`type ${type}`);
       if (resp.assetPath) return convertFileSrc(resp.assetPath);
       phase = "base64-decode";
-      const bytes = base64ToBytes(resp.body);
+      const bytes = resp.bytes ?? base64ToBytes(resp.body);
       phase = "blob";
       const blob = new Blob([bytes], { type });
       const control = resp.headers?.["cache-control"] ?? "";
@@ -313,12 +333,16 @@ export function useProxiedImageSrc(
     enabled?: boolean;
     originalSize?: boolean;
     thumbWidthPx?: number;
+    headers?: Record<string, string>;
   },
 ): string | undefined {
+  if (url && opts?.headers && givenHeaders.get(url) !== opts.headers) {
+    givenHeaders.set(url, opts.headers);
+    if (givenHeaders.size > 4_000) givenHeaders.delete(givenHeaders.keys().next().value!);
+  }
   const need =
-    isTauri &&
     !!url &&
-    (opts?.forceProxy
+    (opts?.forceProxy && isTauri
       ? url.startsWith("http://") || url.startsWith("https://")
       : needsImageProxy(url));
   const { settings } = useSettings();

@@ -64,6 +64,7 @@ export type View =
   | "manga"
   | "ebook"
   | "subling"
+  | "video-sites"
   | "people";
 
 export type PlayEpisode = {
@@ -143,6 +144,15 @@ export type PlayerSrc = {
     versionId: string;
     quality: import("./media-server/types").MediaServerQuality;
     playbackSessionId?: string;
+  };
+  /** An audiobook or podcast episode from the person's own Audiobookshelf. */
+  ownServer?: {
+    serverId: string;
+    itemId: string;
+    episodeId?: string;
+    sessionId?: string;
+    durationSec?: number;
+    chapters?: { title: string; startSec: number }[];
   };
   startPositionMs?: number;
   startPaused?: boolean;
@@ -229,6 +239,7 @@ export type Frame =
   | { kind: "manga"; mangaId?: string }
   | { kind: "ebook"; ebookId?: string }
   | { kind: "subling" }
+  | { kind: "video-sites" }
   | { kind: "people"; source?: RankSource; dept?: PeopleDept; focusSource?: boolean; nonce: number }
   | { kind: "service"; service: StreamingService }
   | {
@@ -529,6 +540,8 @@ function frameKey(f: Frame): string {
       return f.ebookId ? `ebook:${f.ebookId}` : "ebook";
     case "subling":
       return "subling";
+    case "video-sites":
+      return "video-sites";
     case "people":
       return "people";
     case "service":
@@ -700,6 +713,7 @@ export function ViewProvider({ children }: { children: ReactNode }) {
       if (f.kind === "manga") return "manga";
       if (f.kind === "ebook") return "ebook";
       if (f.kind === "subling") return "subling";
+      if (f.kind === "video-sites") return "video-sites";
       if (f.kind === "people") return "people";
       if (f.kind === "home") return "home";
     }
@@ -1032,6 +1046,11 @@ export function ViewProvider({ children }: { children: ReactNode }) {
           scrollMem.current.clear();
           rowScrollMem.current.clear();
           return [{ kind: "subling" }];
+        }
+        if (v === "video-sites") {
+          scrollMem.current.clear();
+          rowScrollMem.current.clear();
+          return [{ kind: "video-sites" }];
         }
         if (v === "people") {
           scrollMem.current.clear();

@@ -29,11 +29,30 @@ import {
 } from "./sources/mangayomi/store";
 import { credentialFreeBase, normalizeSuwayomiBase } from "./sources/suwayomi/base-url";
 import { reconcileSuwayomiServers } from "./sources/suwayomi/server-link";
-import { setSuwayomiBaseResolver } from "./sources/suwayomi/progress-bridge";
+import { setOwnServerProgressSink, setSuwayomiBaseResolver } from "./sources/suwayomi/progress-bridge";
 import { makeServer } from "./sources/suwayomi/model";
 import { subscribeSuwayomiSourcesChanged } from "./sources/suwayomi/source-events";
+import { makeKomgaProvider } from "./sources/komga";
+import { makeKavitaProvider } from "./sources/kavita";
+import { makeOpdsProvider } from "./sources/opds";
+import { queueReadingProgress } from "@/lib/own-servers/progress";
+import { ownServer, releaseOwnServer, type OwnServer } from "@/lib/own-servers/store";
 
-export type MangaSourceKind = "suwayomi" | "local" | "plugin" | "html" | "mangayomi" | "mangadex";
+export type MangaSourceKind =
+  | "suwayomi"
+  | "local"
+  | "plugin"
+  | "html"
+  | "mangayomi"
+  | "mangadex"
+  | "komga"
+  | "kavita"
+  | "opds";
+
+/** The kinds that are a person's own library server, kept in own-servers/store. */
+export function isOwnServerKind(kind?: MangaSourceKind): kind is "komga" | "kavita" | "opds" {
+  return kind === "komga" || kind === "kavita" || kind === "opds";
+}
 
 export type MangaSourcesState = "loading" | "ready" | "error";
 
@@ -113,7 +132,9 @@ function readCustom(): MangaSource[] {
     if (!Array.isArray(arr)) return [];
     return arr
       .filter((s) => s && typeof s.id === "string" && typeof s.baseUrl === "string")
-      .filter((s) => ["suwayomi", "local", "html", "mangadex"].includes(s.kind))
+      .filter(
+        (s) => ["suwayomi", "local", "html", "mangadex"].includes(s.kind) || isOwnServerKind(s.kind),
+      )
       .map((s) => {
         const config = s.kind === "html" ? (s.config as HtmlSourceConfig) : undefined;
         return {
@@ -271,6 +292,8 @@ setSuwayomiBaseResolver((sourceId) => {
 
 warmSuwayomiAuth();
 
+setOwnServerProgressSink(queueReadingProgress);
+
 export function isSourceConfigured(id: string): boolean {
   return configuredIds().includes(id);
 }
@@ -308,6 +331,12 @@ function providerForSource(src: MangaSource, background = false): MangaProvider 
   if (src.kind === "mangayomi") {
     const record = mangayomiSourcesSync().find((s) => s.id === src.id);
     return record ? makeMangayomiProvider(record, background) : EMPTY_PROVIDER;
+  }
+  if (isOwnServerKind(src.kind)) {
+    const server = ownServer(src.id);
+    if (!server) return EMPTY_PROVIDER;
+    const make = { komga: makeKomgaProvider, kavita: makeKavitaProvider, opds: makeOpdsProvider };
+    return { ...make[src.kind](server), id: src.id };
   }
   return EMPTY_PROVIDER;
 }
@@ -424,6 +453,25 @@ export function addMangaDexSource(): MangaSource | null {
   return src;
 }
 
+/** Puts a saved Komga, Kavita or OPDS server in the list, or updates it after an edit. */
+export function saveOwnMangaSource(server: OwnServer): MangaSource | null {
+  if (!isOwnServerKind(server.kind as MangaSourceKind)) return null;
+  const src: MangaSource = {
+    id: server.id,
+    name: server.name,
+    baseUrl: server.baseUrl,
+    builtin: false,
+    kind: server.kind as MangaSourceKind,
+  };
+  const list = readCustom();
+  const next = list.some((s) => s.id === src.id)
+    ? list.map((s) => (s.id === src.id ? src : s))
+    : [...list, src];
+  if (!writeCustom(next)) return null;
+  notify();
+  return src;
+}
+
 export function addHtmlSource(config: HtmlSourceConfig): MangaSource | null {
   const clean = config.baseUrl.replace(/\/+$/, "");
   if (!/^https?:\/\/.+/i.test(clean)) return null;
@@ -461,6 +509,7 @@ export function removeMangaSource(id: string): void | Promise<void> {
     return;
   }
   writeCustom(readCustom().filter((s) => s.id !== id));
+  if (isOwnServerKind(src?.kind)) releaseOwnServer(id);
   if (activeMangaSourceId() === id) setActiveMangaSource(listMangaSources()[0]?.id ?? "");
   else notify();
 }

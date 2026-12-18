@@ -9,6 +9,7 @@ import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { useT } from "@/lib/i18n";
 import { NativeTrailerPlayer } from "./native-trailer-player";
+import { attachSponsorBlockToVideo } from "@/lib/sponsorblock";
 import { Tooltip } from "./tooltip";
 
 export function TrailerOverlay({
@@ -55,6 +56,7 @@ export function TrailerOverlay({
         const info = await fetchTrailer(videoId, quality, true);
         if (cancelled) return;
         if (info) {
+          playingIdRef.current = videoId;
           setStreamUrl(trailerSrc(info));
           return;
         }
@@ -65,6 +67,14 @@ export function TrailerOverlay({
       cancelled = true;
     };
   }, [id, candidateIds, settings.trailerQuality]);
+
+  const playingIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    const videoId = playingIdRef.current;
+    if (!streamUrl || !video || !videoId) return;
+    return attachSponsorBlockToVideo(video, videoId);
+  }, [streamUrl]);
 
   const dismiss = useCallback(() => {
     if (closingRef.current) return;

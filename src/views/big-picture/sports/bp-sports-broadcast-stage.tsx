@@ -21,7 +21,7 @@ const BAR_SCOPE = {
   containIntrinsicSize: "auto 100px",
 } as const;
 
-const BAR_BUTTON = `flex h-[clamp(52px,6vh,74px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-[var(--bp-r-xs)] border border-[var(--bp-edge-2)] bg-[color-mix(in_oklab,var(--bp-void)_62%,transparent)] px-[clamp(18px,1.5vw,30px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
+const BAR_BUTTON = `bp-sp-pill flex h-[clamp(52px,6vh,74px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-[var(--bp-r-xs)] border border-[var(--bp-edge-2)] bg-[color-mix(in_oklab,var(--bp-void)_62%,transparent)] px-[clamp(18px,1.5vw,30px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`;
 
 function autoplaying(embed: string, platform: EsportsStream["platform"]): string {
   return embed.replace(
@@ -108,12 +108,12 @@ export function BpSportsBroadcastStage({
         )}
       </div>
 
-      <div className="shrink-0 bg-[linear-gradient(to_top,var(--bp-void),color-mix(in_oklab,var(--bp-void)_86%,transparent))] px-[var(--bp-gutter)] pb-[clamp(18px,2.4vh,40px)] pt-[clamp(14px,1.8vh,30px)]">
+      <div className="bp-sp-bar shrink-0 bg-[linear-gradient(to_top,var(--bp-void),color-mix(in_oklab,var(--bp-void)_86%,transparent))] px-[var(--bp-gutter)] pb-[clamp(18px,2.4vh,40px)] pt-[clamp(14px,1.8vh,30px)]">
         <div className="flex items-baseline gap-[clamp(10px,0.9vw,18px)] pb-[clamp(10px,1.2vh,20px)]">
           <span className="truncate font-display text-[calc(clamp(20px,2.8vh,34px)*var(--bp-up,1))] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
             {stream.title}
           </span>
-          <span className="shrink-0 text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+          <span className="bp-sp-label shrink-0 text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.16em] text-ink-subtle">
             {t("Official broadcast")}
           </span>
         </div>
@@ -126,7 +126,7 @@ export function BpSportsBroadcastStage({
         <div data-bp-row style={BAR_SCOPE}>
           <div
             data-bp-scroll-x
-            className="flex gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="bp-sp-strip flex gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <button
               ref={seedRef}

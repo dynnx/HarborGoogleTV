@@ -4,6 +4,7 @@ import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "./bp-back";
 import type { BpTracker } from "./use-bp-trackers";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, BpsDialog, BpsMenuItem, useBpStudio } from "./studio";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 const CHOICE_SCOPE = {
@@ -12,7 +13,64 @@ const CHOICE_SCOPE = {
   containIntrinsicSize: "auto 78px",
 } as const;
 
-export function BpStatusDialog({ tracker, onClose }: { tracker: BpTracker; onClose: () => void }) {
+type StatusProps = { tracker: BpTracker; onClose: () => void };
+
+export function BpStatusDialog(props: StatusProps) {
+  return useBpStudio() ? <StudioStatusDialog {...props} /> : <ClassicStatusDialog {...props} />;
+}
+
+function StudioStatusDialog({ tracker, onClose }: StatusProps) {
+  const t = useBpT();
+  const selectedAt = Math.max(
+    0,
+    tracker.choices.findIndex((c) => c.id === tracker.status),
+  );
+  return (
+    <BpsDialog
+      title={tracker.name}
+      description={
+        <img
+          src={tracker.logo}
+          alt=""
+          className="mt-[4px] h-[clamp(28px,4.2vh,46px)] w-[clamp(28px,4.2vh,46px)] rounded-[8px] object-contain"
+        />
+      }
+      onClose={onClose}
+      actions={
+        <>
+          <BpsButton onSelect={onClose}>{t("Close")}</BpsButton>
+          {tracker.remove && (
+            <BpsButton
+              tone="danger"
+              icon={<Trash2 size={19} strokeWidth={2} />}
+              onSelect={() => {
+                tracker.remove?.();
+                onClose();
+              }}
+            >
+              {t("Remove from list")}
+            </BpsButton>
+          )}
+        </>
+      }
+    >
+      {tracker.choices.map((c, i) => (
+        <BpsMenuItem
+          key={c.id}
+          label={t(c.label)}
+          picked={c.id === tracker.status}
+          autofocus={i === selectedAt}
+          onSelect={() => {
+            tracker.set(c.id);
+            onClose();
+          }}
+        />
+      ))}
+    </BpsDialog>
+  );
+}
+
+function ClassicStatusDialog({ tracker, onClose }: StatusProps) {
   const t = useBpT();
   const seedRef = useRef<HTMLButtonElement | null>(null);
 

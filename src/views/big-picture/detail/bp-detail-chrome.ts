@@ -17,8 +17,9 @@ export const BP_DETAIL_TRACK_GAP = "var(--bp-detail-gap-tight)";
 export const BP_DETAIL_TRACK_TIGHT =
   "flex gap-[var(--bp-detail-gap-tight)] overflow-x-auto px-[var(--bp-gutter)] pt-[clamp(22px,2.6vh,40px)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
+// Same weight as desktop components/row.tsx titles (and BP_ROW_TITLE).
 export const BP_DETAIL_HEADING =
-  "mb-[clamp(6px,0.8vh,12px)] px-[var(--bp-gutter)] text-[length:var(--bp-detail-heading)] font-bold tracking-[-0.01em] text-ink";
+  "bp-row-title mb-[clamp(6px,0.8vh,12px)] px-[var(--bp-gutter)] text-[length:var(--bp-detail-heading)] font-medium tracking-tight text-ink";
 
 // One darkened surface, one hairline, no second plate. --bp-void sits under the
 // canvas so the fill reads as depth over a dark poster while the 15% it lets
@@ -31,6 +32,15 @@ export const BP_DETAIL_HEADING =
 // void there is almost nothing left under it for a blur to soften anyway.
 export const BP_METRIC_CHIP =
   "inline-flex items-center gap-[0.42em] rounded-[10px] bg-[var(--bp-void)]/85 ring-1 ring-[var(--bp-edge-2)] px-[0.62em] py-[0.28em] font-bold leading-none tabular-nums text-ink";
+
+// Studio cards: the picture is the button, the words sit under it on the page.
+export const BPD_PICTURE =
+  "group relative block w-full shrink-0 overflow-hidden bg-[var(--bp-panel-2)] text-start";
+export const BPD_CAPTION = "mt-[clamp(9px,1.3vh,14px)] flex w-full min-w-0 flex-col text-start";
+export const BPD_NAME =
+  "line-clamp-1 text-[clamp(13.5px,1.95vh,21px)] font-medium leading-[1.35] text-ink";
+export const BPD_SUB =
+  "line-clamp-1 text-[clamp(12.5px,1.75vh,19px)] leading-[1.4] tabular-nums text-ink-muted";
 
 export function bpShortDate(iso: string | undefined): string {
   if (!iso) return "";

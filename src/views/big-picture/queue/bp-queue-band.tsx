@@ -3,6 +3,8 @@ import { SFX } from "@/lib/sfx";
 import { bpCardArt, bpHeroArt } from "../bp-art";
 import { useArtGlow } from "../bp-art-color";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
+import { BpQueueStudioBand } from "./bp-queue-studio";
 import { useBpQueuePeek } from "./use-bp-queue";
 
 const PEEK = 4;
@@ -47,6 +49,7 @@ export function BpQueueBand({
   onTint: (colour: string) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const peek = useBpQueuePeek(PEEK);
   // The painted url, never a boolean: the pool can resolve after a settings
   // change and a flag would leave the new bed at full opacity mid-decode.
@@ -64,7 +67,7 @@ export function BpQueueBand({
   // http source the WebView refuses, and the one autofocused cell on Discover
   // lies that it is still loading.
   const bed = raw && raw !== dead ? raw : undefined;
-  const glow = useArtGlow(bed);
+  const glow = useArtGlow(studio ? undefined : bed);
 
   const tintRef = useRef(onTint);
   tintRef.current = onTint;
@@ -89,6 +92,35 @@ export function BpQueueBand({
       : peek.status === "empty"
         ? t("Nothing left in today's picks")
         : t("No picks loaded. TMDB might be unreachable.");
+
+  if (studio) {
+    return (
+      <section
+        data-bp-row
+        data-bp-row-key="queue"
+        aria-label={t("Discovery Queue")}
+        className="relative"
+      >
+        <div className="px-[var(--bp-gutter)] pt-[clamp(22px,2.6vh,40px)]">
+          <BpQueueStudioBand
+            bed={peek.backdrop ? bed : undefined}
+            onBedDead={setDead}
+            posters={posters}
+            height={TILE_H}
+            loading={loading}
+            line={line}
+            count={ready ? count : null}
+            label={
+              ready
+                ? `${t("Discovery Queue")}, ${line}, ${count}`
+                : `${t("Discovery Queue")}, ${line}`
+            }
+            onOpen={onOpen}
+          />
+        </div>
+      </section>
+    );
+  }
 
   const bedOpacity = bedIsPoster ? "opacity-45" : "opacity-80";
 

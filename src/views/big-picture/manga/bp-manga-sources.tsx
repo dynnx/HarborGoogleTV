@@ -1,34 +1,66 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getUiLanguage } from "@/lib/i18n";
+import { pushBigPicture } from "@/lib/big-picture";
 import { languageName } from "@/lib/manga/model";
 import { SAVE_AHEAD, saveAheadLabel } from "@/lib/manga/reading-prefs";
 import { isAndroidTv } from "@/lib/platform";
 import { loadInstalledPlugins, installedPluginsSync } from "@/lib/manga/plugins";
-import { addMangaSource, removeMangaSource, type MangaSource } from "@/lib/manga/sources";
+import {
+  addMangaSource,
+  isOwnServerKind,
+  removeMangaSource,
+  saveOwnMangaSource,
+  type MangaSource,
+} from "@/lib/manga/sources";
+import {
+  ownServer,
+  shownAddress,
+  type OwnServer,
+  type OwnServerKind,
+} from "@/lib/own-servers/store";
 import { RECOMMENDED_EXTENSIONS } from "@/lib/manga/seanime/recommended";
 import type { SeanimeManifest } from "@/lib/manga/seanime/manifest";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
-import { BODY, TITLE } from "../bp-connect-parts";
+import { BpAddonActions } from "../addons/bp-addon-dialogs";
 import { BpActionRow } from "../bp-action-row";
 import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
+import { BpRoomHead, BpSetRow, GROUP, HEADING } from "../extensions/bp-room";
+import { BpServerForm } from "../extensions/bp-server-form";
 import { BpOnboardField } from "../onboarding/bp-onboard-field";
+import { BpsButton, BpsButtonRow, useBpStudio } from "../studio";
 import { setBpMangaPrefs, useBpMangaPrefs } from "./bp-manga-prefs";
 import { useBpMangaSourceList } from "./use-bp-manga";
 
 const installer = () => import("@/lib/manga/seanime/install");
 
-// A new group of rows. They stay siblings, so Up and Down can count them.
-const GROUP = "mt-[clamp(10px,1.8vh,24px)]";
-const HEADING =
-  "mt-[clamp(10px,1.8vh,24px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle";
 const LANGUAGES = ["en", "es", "pt-br", "fr", "de", "it", "id", "vi", "tr", "ar", "ru", "ja", "ko"];
+const OWN: { kind: OwnServerKind; name: string; note: string }[] = [
+  { kind: "komga", name: "Komga", note: "Comics and manga from your own Komga server." },
+  { kind: "kavita", name: "Kavita", note: "Comics and manga from your own Kavita server." },
+  { kind: "opds", name: "OPDS feed", note: "Comics from any server with an OPDS address." },
+];
 
 function reason(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function OneButton({ label, disabled, restoreKey, onSelect }: Parameters<typeof BpChip>[0]) {
+  const studio = useBpStudio();
+  return studio ? (
+    <BpsButtonRow>
+      <BpsButton disabled={disabled} restoreKey={restoreKey} onSelect={onSelect}>
+        {label}
+      </BpsButton>
+    </BpsButtonRow>
+  ) : (
+    <BpChipRow>
+      <BpChip label={label} disabled={disabled} restoreKey={restoreKey} onSelect={onSelect} />
+    </BpChipRow>
+  );
 }
 
 export function BpMangaSources() {
@@ -44,6 +76,8 @@ export function BpMangaSources() {
   const [found, setFound] = useState<SeanimeManifest[]>([]);
   const [updates, setUpdates] = useState<Map<string, SeanimeManifest>>(new Map());
   const [removing, setRemoving] = useState<MangaSource | null>(null);
+  const [form, setForm] = useState<{ kind: OwnServerKind; edit?: OwnServer } | null>(null);
+  const [acting, setActing] = useState<MangaSource | null>(null);
   const alive = useRef(true);
 
   useEffect(() => {
@@ -137,32 +171,30 @@ export function BpMangaSources() {
       return t("Version {version} is out.", { version: updates.get(source.id)!.version });
     const plugin = plugins.get(source.id);
     if (plugin) return t("Extension · version {version}", { version: plugin.version });
-    if (source.kind === "suwayomi")
-      return t("Your own server · {address}", { address: source.baseUrl });
+    if (source.kind === "suwayomi" || isOwnServerKind(source.kind))
+      return t("Your own server · {address}", { address: shownAddress(source.baseUrl) });
     return source.baseUrl;
   };
 
-  return (
-    <div className="relative flex h-full flex-col pt-[var(--bp-page-top)]">
+  const page = (
+    <div
+      inert={!!form || undefined}
+      className={`flex flex-col pt-[var(--bp-page-top)] ${
+        form ? "invisible absolute inset-0" : "relative h-full"
+      }`}
+    >
       <div
         data-bp-scroll-y
         className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-[var(--bp-gutter)] pb-[calc(var(--bp-hint-h)+24px)] pt-[14px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div className="flex flex-col gap-[clamp(8px,1.1vh,15px)]">
-          <div className="flex flex-col gap-[6px]">
-            <h1 className={TITLE}>{t("Manga sources")}</h1>
-            <p className={`${BODY} max-w-[72ch] text-ink-subtle`}>
-              {t(
-                "Harbor lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Harbor.",
-              )}
-            </p>
-            <p
-              role="status"
-              className="min-h-[1.5em] text-[clamp(13px,1.8vh,21px)] font-semibold text-ink"
-            >
-              {busy ? t("Working on it…") : message}
-            </p>
-          </div>
+          <BpRoomHead
+            title={t("Manga sources")}
+            note={t(
+              "Harbor lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Harbor.",
+            )}
+            status={busy ? t("Working on it…") : message}
+          />
 
           {offered.length > 0 && (
             <>
@@ -194,11 +226,13 @@ export function BpMangaSources() {
                     restoreKey={`manga-source:${source.id}`}
                     name={source.name}
                     note={describe(source)}
-                    action={update ? t("Update") : t("Remove")}
+                    action={update ? t("Update") : ownServer(source.id) ? t("Manage") : t("Remove")}
                     busy={busy !== null}
-                    onPress={() =>
-                      update ? void run(source.id, () => install(update)) : setRemoving(source)
-                    }
+                    onPress={() => {
+                      if (update) void run(source.id, () => install(update));
+                      else if (ownServer(source.id)) setActing(source);
+                      else setRemoving(source);
+                    }}
                   />
                 );
               })}
@@ -216,14 +250,12 @@ export function BpMangaSources() {
               />
             </div>
             <div data-bp-rail-row={row()}>
-              <BpChipRow>
-                <BpChip
-                  label={busy === "link" ? t("Looking…") : t("Add extension")}
-                  disabled={busy !== null || !link.trim()}
-                  restoreKey="manga-link:add"
-                  onSelect={() => void addLink()}
-                />
-              </BpChipRow>
+              <OneButton
+                label={busy === "link" ? t("Looking…") : t("Add extension")}
+                disabled={busy !== null || !link.trim()}
+                restoreKey="manga-link:add"
+                onSelect={() => void addLink()}
+              />
             </div>
             {found.map((manifest) => (
               <BpActionRow
@@ -243,9 +275,29 @@ export function BpMangaSources() {
                 onPress={() => void run(manifest.id, () => install(manifest))}
               />
             ))}
+            <BpActionRow
+              index={row()}
+              restoreKey="manga-extensions"
+              name={t("More kinds of extensions")}
+              note={t("Add lists made for Aidoku, Mangayomi and others.")}
+              action={t("Open")}
+              onPress={() => pushBigPicture({ kind: "more-extensions" })}
+            />
           </>
 
           <>
+            <h2 className={HEADING}>{t("Your own servers")}</h2>
+            {OWN.map((own) => (
+              <BpActionRow
+                index={row()}
+                key={own.kind}
+                restoreKey={`manga-own:${own.kind}`}
+                name={t(own.name)}
+                note={t(own.note)}
+                action={t("Connect")}
+                onPress={() => setForm({ kind: own.kind })}
+              />
+            ))}
             <div data-bp-rail-row={row()} className={GROUP}>
               <BpOnboardField
                 label={t("Your own Suwayomi server")}
@@ -256,14 +308,12 @@ export function BpMangaSources() {
               />
             </div>
             <div data-bp-rail-row={row()}>
-              <BpChipRow>
-                <BpChip
-                  label={t("Add server")}
-                  disabled={busy !== null || !server.trim()}
-                  restoreKey="manga-server:add"
-                  onSelect={() => void addServer()}
-                />
-              </BpChipRow>
+              <OneButton
+                label={t("Add server")}
+                disabled={busy !== null || !server.trim()}
+                restoreKey="manga-server:add"
+                onSelect={() => void addServer()}
+              />
             </div>
           </>
 
@@ -291,24 +341,24 @@ export function BpMangaSources() {
               </BpChipRow>
             </div>
             <h2 className={HEADING}>{t("Reading")}</h2>
-            <BpActionRow
+            <BpSetRow
               index={row()}
               restoreKey="manga-data-saver"
               name={t("Data saver")}
               note={t("Smaller pages from MangaDex. They load faster and look a little softer.")}
-              action={prefs.dataSaver ? t("On") : t("Off")}
+              on={prefs.dataSaver}
               onPress={() => setBpMangaPrefs({ dataSaver: !prefs.dataSaver })}
             />
             {!isAndroidTv() && (
               <>
-                <BpActionRow
+                <BpSetRow
                   index={row()}
                   restoreKey="manga-save-ahead"
                   name={t("Save ahead")}
                   note={t(
                     "Downloads the next chapters of what you are reading each time you finish one.",
                   )}
-                  action={saveAheadLabel(prefs.saveAhead, t)}
+                  value={saveAheadLabel(prefs.saveAhead, t)}
                   onPress={() =>
                     setBpMangaPrefs({
                       saveAhead:
@@ -316,12 +366,12 @@ export function BpMangaSources() {
                     })
                   }
                 />
-                <BpActionRow
+                <BpSetRow
                   index={row()}
                   restoreKey="manga-delete-read"
                   name={t("Delete once read")}
                   note={t("Removes a downloaded chapter after you finish it and close the reader.")}
-                  action={prefs.deleteRead ? t("On") : t("Off")}
+                  on={prefs.deleteRead}
                   onPress={() => setBpMangaPrefs({ deleteRead: !prefs.deleteRead })}
                 />
               </>
@@ -350,5 +400,46 @@ export function BpMangaSources() {
           root,
         )}
     </div>
+  );
+
+  return (
+    <>
+      {page}
+      {form && (
+        <BpServerForm
+          kind={form.kind}
+          edit={form.edit}
+          returnKey={form.edit ? `manga-source:${form.edit.id}` : `manga-own:${form.kind}`}
+          onSaved={(saved) => {
+            if (!saveOwnMangaSource(saved)) return false;
+            enableSearch();
+            setMessage(t("{name} is ready.", { name: saved.name }));
+            return true;
+          }}
+          onBack={() => setForm(null)}
+        />
+      )}
+      {acting &&
+        root &&
+        createPortal(
+          <BpAddonActions
+            title={acting.name}
+            note={shownAddress(acting.baseUrl)}
+            actions={[
+              {
+                key: "edit",
+                label: t("Edit"),
+                run: () => {
+                  const edit = ownServer(acting.id);
+                  if (edit) setForm({ kind: edit.kind, edit });
+                },
+              },
+              { key: "remove", label: t("Remove"), run: () => setRemoving(acting) },
+            ]}
+            onClose={() => setActing(null)}
+          />,
+          root,
+        )}
+    </>
   );
 }

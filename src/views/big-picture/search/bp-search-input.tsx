@@ -4,6 +4,8 @@ import { Search } from "@/components/icons/search-icon";
 import { isAndroid } from "@/lib/platform";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "../bp-i18n";
+import { bpsFocus, useBpStudio } from "../studio";
+import { BpStudioRecent } from "./bp-search-studio";
 
 // The field holds three focusables. Without a track, Left/Right off any of them
 // falls into free spatial mode and leaks down into the results. The page already
@@ -13,6 +15,9 @@ const FIELD_SCOPE = {
   marginInline: 0,
   containIntrinsicSize: "auto 76px",
 } as const;
+
+// The field is always on screen, and skipping it would also clip its ring.
+const STUDIO_FIELD_SCOPE = { ...FIELD_SCOPE, contentVisibility: "visible" } as const;
 
 // Same reason as the field: a chip strip that inherits the 340px row default
 // reserves five times its own height before it has rendered once.
@@ -27,6 +32,9 @@ const CHIP =
 // display-agnostic because text-overflow never reaches an anonymous flex item,
 // and the recent-query chip has to be able to clip.
 const ICON_CHIP = `${CHIP} flex items-center gap-[clamp(5px,0.5vw,9px)]`;
+
+const STUDIO_PILL =
+  "flex h-[clamp(44px,6.4vh,68px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-full px-[clamp(18px,1.6vw,32px)] text-[clamp(15px,2.1vh,23px)] font-medium";
 
 const SCROLL_X =
   "flex items-center gap-[clamp(6px,0.6vw,12px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
@@ -53,6 +61,7 @@ export function BpSearchField({
   phone?: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   // The ring has to be painted here, not by the token sheet. data-bp-tile is on
   // this panel and data-bp-focusable is on the input inside it, and applyBpFocus
   // stamps data-bp-focus on the focusable element, so
@@ -69,36 +78,93 @@ export function BpSearchField({
     lit ? "border-[var(--bp-focus-stroke)]" : "border-[var(--bp-edge-2)]"
   }`;
 
+  const openPhone = () => {
+    SFX.open();
+    window.dispatchEvent(new CustomEvent("bp:phone-typing"));
+  };
+
+  const input = (
+    <input
+      ref={inputRef}
+      data-bp-focusable
+      data-bp-autofocus="true"
+      data-bp-restore-key="bp-search-field"
+      data-tv-text-auto
+      data-controller-keyboard-managed
+      value={query}
+      onChange={(e) => onQuery(e.target.value)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      onClick={onStartTyping}
+      onKeyDown={(e) => {
+        if (e.key !== "Enter") return;
+        e.stopPropagation();
+        onStartTyping();
+        if (isAndroid()) {
+          e.currentTarget.focus();
+          return;
+        }
+        e.preventDefault();
+      }}
+      placeholder={t(placeholder)}
+      aria-label={t(placeholder)}
+      className={`min-w-0 flex-1 bg-transparent text-[clamp(16px,2.4vh,30px)] text-ink outline-none ${
+        studio
+          ? "font-medium !outline-none placeholder:text-ink-muted"
+          : "font-semibold placeholder:text-ink-subtle"
+      }`}
+    />
+  );
+
+  if (studio) {
+    return (
+      <div data-bp-row style={STUDIO_FIELD_SCOPE}>
+        <div data-bp-scroll-x className="flex items-center gap-[clamp(10px,0.9vw,18px)]">
+          <div
+            className="flex h-[clamp(50px,7.2vh,76px)] min-w-0 max-w-[clamp(560px,62vw,1080px)] flex-1 items-center gap-[clamp(12px,1vw,20px)] rounded-full bg-[var(--bp-panel-2)] px-[clamp(20px,1.7vw,34px)]"
+            style={{
+              boxShadow: focused
+                ? "var(--bps-ring)"
+                : typing
+                  ? "inset 0 0 0 2px var(--color-ink-muted)"
+                  : undefined,
+            }}
+          >
+            <Search size={22} className="shrink-0 text-ink-muted" strokeWidth={2} />
+            {input}
+          </div>
+          <button
+            {...bpsFocus({ onSelect: onStartTyping })}
+            onClick={onStartTyping}
+            data-bps="pill"
+            aria-label={t("On-screen keyboard")}
+            className={`${STUDIO_PILL} ${typing ? "bg-ink text-canvas" : "bg-[var(--bp-on)] text-ink"}`}
+          >
+            <Keyboard size={20} strokeWidth={2} />
+            {t("Type")}
+          </button>
+          {phone && (
+            <button
+              {...bpsFocus({ onSelect: openPhone })}
+              onClick={openPhone}
+              data-bps="pill"
+              aria-label={t("Type on your phone")}
+              className={`${STUDIO_PILL} bg-[var(--bp-on)] text-ink`}
+            >
+              <Smartphone size={20} strokeWidth={2} />
+              {t("Phone")}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div data-bp-row style={FIELD_SCOPE}>
       <div data-bp-tile data-bp-scroll-x className={panel}>
         <Search size={19} className="shrink-0 text-ink-subtle" strokeWidth={2.2} />
-        <input
-          ref={inputRef}
-          data-bp-focusable
-          data-bp-autofocus="true"
-          data-bp-restore-key="bp-search-field"
-          data-tv-text-auto
-          data-controller-keyboard-managed
-          value={query}
-          onChange={(e) => onQuery(e.target.value)}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          onClick={onStartTyping}
-          onKeyDown={(e) => {
-            if (e.key !== "Enter") return;
-            e.stopPropagation();
-            onStartTyping();
-            if (isAndroid()) {
-              e.currentTarget.focus();
-              return;
-            }
-            e.preventDefault();
-          }}
-          placeholder={t(placeholder)}
-          aria-label={t(placeholder)}
-          className="min-w-0 flex-1 bg-transparent text-[clamp(16px,2.4vh,30px)] font-semibold text-ink outline-none placeholder:text-ink-subtle"
-        />
+        {input}
         <button
           type="button"
           data-bp-focusable
@@ -115,10 +181,7 @@ export function BpSearchField({
             type="button"
             data-bp-focusable
             data-bp-chip
-            onClick={() => {
-              SFX.open();
-              window.dispatchEvent(new CustomEvent("bp:phone-typing"));
-            }}
+            onClick={openPhone}
             aria-label={t("Type on your phone")}
             className={`${ICON_CHIP} border border-[var(--bp-edge)] text-ink-subtle`}
           >
@@ -141,7 +204,9 @@ export function BpRecentRow({
   onClear: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   if (recent.length === 0) return null;
+  if (studio) return <BpStudioRecent recent={recent} onPick={onPick} onClear={onClear} />;
 
   return (
     <div

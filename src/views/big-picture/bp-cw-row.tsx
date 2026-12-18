@@ -1,4 +1,4 @@
-import { memo, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { pushBigPicture } from "@/lib/big-picture";
 import { readSnapshot, useSnapshotVersion } from "@/lib/snapshots";
@@ -10,7 +10,7 @@ import {
   type LibraryItem,
 } from "@/lib/stremio";
 import { sameBpRowProps } from "./bp-row-same";
-import { forceBpMeta, publishBpMeta, registerBpTarget } from "./bp-focus-meta";
+import { forceBpMeta, publishBpMeta, refreshBpMeta, registerBpTarget } from "./bp-focus-meta";
 import { requestBpPlay } from "./bp-play-request";
 import { useBpT } from "./bp-i18n";
 import { BP_FLUID_BOX, bpBoxCss, bpBoxPx, bpHeroArt, type BpArtBox } from "./bp-art";
@@ -19,15 +19,21 @@ import { useBpArt } from "./use-bp-art";
 import {
   BpCwCardBadges,
   BpCwCardPill,
+  BpCwStudioMarks,
+  BpCwStudioTracker,
   BpCwWatcher,
   bpCwCardLabel,
   useBpCwCardMeta,
 } from "./bp-cw-card-meta";
+import { BP_CARD_LINES, BP_CARD_QUIET, BP_WIDE_BOX, BpCardFace } from "./bp-mix-cards";
 import { BpRowHeader, type BpRowLead } from "./bp-row-header";
+import { useBpCardLogo } from "./use-bp-card-logo";
+import { BpsSkeleton, useBpStudio } from "./studio";
 
 const CW_CARD_BOX: BpArtBox = { min: 268, vw: 23, max: 452 };
 const CW_CARD_WIDTH = bpBoxCss(CW_CARD_BOX);
 const CW_CARD_HEIGHT = `calc(${CW_CARD_WIDTH} * 0.5625)`;
+const STUDIO_CARD_WIDTH = bpBoxCss(BP_WIDE_BOX);
 
 // Snapshots are capped at ~30KB each, so they stay behind the real backdrop for
 // the full-bleed hero even though the card itself leads with them.
@@ -43,30 +49,44 @@ export function cwMeta(item: LibraryItem, resolved?: string): Meta {
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
-function episodeLabel(
+/** The episode a card stands on. Without a season for anime, which counts straight through. */
+function episodeAt(
   i: LibraryItem,
-  t: T,
   mapped: { season: number; episode: number } | null,
-): string {
-  if (i.type === "movie") return "";
+): { season?: number; episode: number } | null {
+  if (i.type === "movie") return null;
   const s = i.state?.season ?? 0;
   const e = i.state?.episode ?? 0;
   const parsed = e > 0 ? { season: s, episode: e } : episodeFromVideoId(i.state?.video_id ?? "");
-  if (!parsed || !parsed.episode) return "";
-  if (!isAnimeCwItem(i)) return t("S{s} E{e}", { s: parsed.season, e: parsed.episode });
+  if (!parsed || !parsed.episode) return null;
+  if (!isAnimeCwItem(i)) return parsed;
   if (mapped && (mapped.season !== parsed.season || mapped.episode !== parsed.episode))
-    return t("S{s} E{e}", { s: mapped.season, e: mapped.episode });
-  return t("Episode {n}", { n: parsed.episode });
+    return mapped;
+  return { episode: parsed.episode };
 }
 
-function remainingLabel(i: LibraryItem, t: T): string {
+function episodeLabel(at: ReturnType<typeof episodeAt>, t: T): string {
+  if (!at) return "";
+  return at.season === undefined
+    ? t("Episode {n}", { n: at.episode })
+    : t("S{s} E{e}", { s: at.season, e: at.episode });
+}
+
+function episodeWords(at: ReturnType<typeof episodeAt>, t: T): string {
+  if (!at) return "";
+  return at.season
+    ? t("Season {season}, Episode {episode}", { season: at.season, episode: at.episode })
+    : t("Episode {n}", { n: at.episode });
+}
+
+function remainingLabel(i: LibraryItem, t: T, minutes = "{n}m left"): string {
   const dur = i.state?.duration ?? 0;
   const off = i.state?.timeOffset ?? 0;
   const isExternal = !!i.external && i.external !== "nuvio";
   if (dur <= 0 || isExternal) return "";
   const mins = Math.max(0, Math.round((dur - off) / 60000));
   if (mins < 1) return t("Almost done");
-  if (mins < 60) return t("{n}m left", { n: mins });
+  if (mins < 60) return t(minutes, { n: mins });
   return t("{h}h {m}m left", { h: Math.floor(mins / 60), m: mins % 60 });
 }
 
@@ -95,21 +115,27 @@ function bpCwResume(item: LibraryItem, progress: number): BpCwResume | null {
   return { resumeAt: { season: at.season, episode: at.episode } };
 }
 
+const LATER = 99;
+
 export function BpCwCard({
   item,
   onSelect,
   autofocus,
   fluid,
+  index = LATER,
 }: {
   item: LibraryItem;
   onSelect: (m: Meta) => void;
   autofocus?: boolean;
   fluid?: boolean;
+  /** The card's place in its row, so the first ones can look their logos up early. */
+  index?: number;
 }) {
   const dur = item.state?.duration ?? 0;
   const off = item.state?.timeOffset ?? 0;
   const progress = dur > 0 ? Math.min(1, Math.max(0, off / dur)) : 0;
   const boxRef = useRef<HTMLButtonElement | null>(null);
+  const studio = useBpStudio();
   const snapshots = useSnapshotVersion();
   const pinned = useMemo(
     () => (item.background ? undefined : (readSnapshot(item._id) ?? undefined)),
@@ -125,15 +151,18 @@ export function BpCwCard({
     background: item.background,
     // Fluid cells come from WIDE_COLUMNS and run wider than this card, so the
     // two name their own boxes rather than sharing one request.
-    targetWidth: bpBoxPx(fluid ? BP_FLUID_BOX.wide : CW_CARD_BOX),
+    targetWidth: bpBoxPx(fluid ? BP_FLUID_BOX.wide : studio ? BP_WIDE_BOX : CW_CARD_BOX),
   });
   const src = useProxiedImageSrc(art.url);
   const meta = useMemo(() => cwMeta(item, art.url), [item, art.url]);
+  useEffect(() => refreshBpMeta(meta), [meta]);
   const [loaded, setLoaded] = useState(false);
   const t = useBpT();
   const card = useBpCwCardMeta(item, boxRef);
-  const ep = episodeLabel(item, t, card.mappedEpisode);
+  const at = episodeAt(item, card.mappedEpisode);
+  const ep = episodeLabel(at, t);
   const left = remainingLabel(item, t);
+  const face = useBpCardLogo(studio ? meta : null, boxRef, index);
   const [badLogo, setBadLogo] = useState<string | null>(null);
   // The clear logo takes the title line inside the scrim rather than floating
   // over the middle of the art: the scrim is the only part of the card with
@@ -154,20 +183,69 @@ export function BpCwCard({
     pushBigPicture({ kind: "detail", metaId });
   };
 
+  // One set of props for both looks, so focus, resume and the hero never differ between them.
+  const cell = {
+    type: "button" as const,
+    "data-bp-focusable": true,
+    "data-bp-tile": "wide",
+    "data-bp-autofocus": autofocus ? "true" : undefined,
+    "data-bp-restore-key": item._id,
+    ref: (el: HTMLButtonElement | null) => {
+      boxRef.current = el;
+      registerBpTarget(el, { meta, cwItem: item });
+    },
+    onFocus: () => publishBpMeta(meta, item),
+    onClick: onPress,
+    "aria-label": bpCwCardLabel(item, ep, left, card, t),
+  };
+
+  if (studio) {
+    const line = [
+      episodeWords(at, t) || remainingLabel(item, t, "{n} min left"),
+      card.waitingForAir ? card.countdown : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    return (
+      <div
+        className={`flex min-w-0 flex-col ${fluid ? "w-full" : "shrink-0"}`}
+        style={fluid ? undefined : { width: STUDIO_CARD_WIDTH }}
+      >
+        <button
+          {...cell}
+          className="relative w-full overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel)] text-start"
+          style={{ aspectRatio: "16 / 9" }}
+        >
+          <BpArt
+            src={src}
+            onLoad={() => setLoaded(true)}
+            onError={art.onError}
+            className={`object-cover transition-opacity duration-[var(--bp-dur-slow)] ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+          <BpCardFace name={item.name} logo={face.logo} onLogoError={face.onError} />
+          <BpCwStudioMarks meta={card} />
+          {progress > 0 && (
+            <span aria-hidden className="absolute inset-x-0 bottom-0 h-[4px] bg-white/[0.28]">
+              <span
+                className="block h-full bg-white"
+                style={{ width: `${Math.max(2, progress * 100)}%` }}
+              />
+            </span>
+          )}
+        </button>
+        <div aria-hidden className={`flex items-center gap-[6px] ${BP_CARD_LINES}`}>
+          <BpCwStudioTracker external={item.external} />
+          <span className={`min-h-[1.4em] ${BP_CARD_QUIET}`}>{line}</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <button
-      type="button"
-      data-bp-focusable
-      data-bp-tile="wide"
-      data-bp-autofocus={autofocus ? "true" : undefined}
-      data-bp-restore-key={item._id}
-      ref={(el) => {
-        boxRef.current = el;
-        registerBpTarget(el, { meta, cwItem: item });
-      }}
-      onFocus={() => publishBpMeta(meta, item)}
-      onClick={onPress}
-      aria-label={bpCwCardLabel(item, ep, left, card, t)}
+      {...cell}
       className={`group relative overflow-hidden rounded-[var(--bp-r-xs)] bg-[var(--bp-panel)] text-start ${
         fluid ? "w-full" : "shrink-0"
       }`}
@@ -243,6 +321,7 @@ function BpCwRowBody({
 }) {
   useSnapshotVersion();
   const t = useBpT();
+  const studio = useBpStudio();
   // Holding the row's height while the library resolves is what stops home
   // reflowing under the ring. Empty and settled still collapses, so the rail
   // wrapper hides it and the index is skipped rather than missing.
@@ -275,6 +354,7 @@ function BpCwRowBody({
           <BpCwCard
             key={item._id}
             item={item}
+            index={i}
             onSelect={onSelect}
             autofocus={autofocusFirst && i === 0}
           />
@@ -290,13 +370,20 @@ function BpCwRowBody({
           // index holding no focusable, which bpRailStep steps over, which is
           // the documented behaviour of this branch and not a regression.
           <div aria-hidden className="relative flex shrink-0 gap-[var(--bp-track-gap)]">
-            {Array.from({ length: CW_PLACEHOLDERS }).map((_, i) => (
-              <div
-                key={i}
-                style={{ height: CW_CARD_HEIGHT, width: CW_CARD_WIDTH }}
-                className="shrink-0 rounded-[var(--bp-r-xs)] bg-[var(--bp-panel)]"
-              />
-            ))}
+            {Array.from({ length: CW_PLACEHOLDERS }).map((_, i) =>
+              studio ? (
+                <div key={i} className="shrink-0" style={{ width: STUDIO_CARD_WIDTH }}>
+                  <BpsSkeleton style={{ height: `calc(${STUDIO_CARD_WIDTH} * 0.5625)` }} />
+                  <BpsSkeleton className="mt-[clamp(12px,1.9vh,20px)] h-[clamp(11px,1.6vh,16px)] w-3/5" />
+                </div>
+              ) : (
+                <div
+                  key={i}
+                  style={{ height: CW_CARD_HEIGHT, width: CW_CARD_WIDTH }}
+                  className="shrink-0 rounded-[var(--bp-r-xs)] bg-[var(--bp-panel)]"
+                />
+              ),
+            )}
           </div>
         )}
       </div>

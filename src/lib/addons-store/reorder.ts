@@ -180,6 +180,7 @@ export function pushBackup(items: Addon[]): void {
 }
 
 export function saveDisplayOrder(urls: string[]): void {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("harbor:addon-list-saved"));
   try {
     durableSetItem(ORDER_KEY, JSON.stringify(urls));
   } catch (e) {

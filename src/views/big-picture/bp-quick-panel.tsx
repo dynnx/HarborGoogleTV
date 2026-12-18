@@ -28,6 +28,10 @@ import { useBpT } from "./bp-i18n";
 import { bpTvShell } from "./bp-logic";
 import { bpSoundLabel } from "./bp-settings-catalog";
 import { setBpFocus } from "./use-bp-focus";
+import { BpsMenuItem, BpsSwitch, useBpStudio } from "./studio";
+
+const TITLE_STUDIO =
+  "line-clamp-2 shrink-0 px-[clamp(14px,1.2vw,22px)] pb-[clamp(8px,1.2vh,14px)] text-[clamp(18px,2.7vh,30px)] font-semibold leading-[1.3] tracking-[-0.01em] text-ink";
 
 type Binding = { id: string; pad: string; key: string; label: string };
 
@@ -53,15 +57,30 @@ function BpQuickAction({
   icon,
   label,
   detail,
+  on,
   onPress,
   autofocus,
 }: {
   icon: React.ReactNode;
   label: string;
   detail?: string;
+  /** Drawn as a switch in Studio. */
+  on?: boolean;
   onPress: () => void;
   autofocus?: boolean;
 }) {
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <BpsMenuItem
+        icon={icon}
+        label={label}
+        hint={on === undefined ? detail : <BpsSwitch on={on} />}
+        autofocus={autofocus}
+        onSelect={onPress}
+      />
+    );
+  }
   return (
     <button
       type="button"
@@ -93,6 +112,7 @@ function BpQuickAction({
 
 export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const bindings = useBindings();
   const { settings, update } = useSettings();
   const pads = useGamepads();
@@ -139,7 +159,7 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
     >
       <div
         aria-hidden
-        className="absolute inset-0 bg-[var(--bp-void)]/55 [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+        className={`absolute inset-0 ${studio ? "bg-black/70" : "bg-[var(--bp-void)]/55"} [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]`}
       />
       <div
         ref={ref}
@@ -147,11 +167,21 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
         data-bp-dialog
         data-bp-scroll-y
         aria-label={t("Quick panel")}
-        className="relative flex h-full w-[clamp(320px,29vw,470px)] flex-col gap-[clamp(9px,1.1vh,17px)] overflow-y-auto border-s border-[var(--bp-edge)] bg-[var(--bp-panel)] ps-[clamp(16px,1.5vw,28px)] pe-[calc(clamp(16px,1.5vw,28px)_+_var(--bp-safe-x,0px))] pt-[calc(clamp(20px,2.6vh,40px)_+_var(--bp-safe-y,0px))] pb-[calc(clamp(20px,2.6vh,40px)_+_var(--bp-safe-y,0px))] shadow-[-30px_0_80px_-30px_rgba(0,0,0,0.9)] [animation:bp-slide-in_var(--bp-dur)_var(--bp-ease)_both] [-ms-overflow-style:none] [scrollbar-width:none] motion-reduce:[animation:none] [&::-webkit-scrollbar]:hidden"
+        className={`relative flex h-full flex-col overflow-y-auto ${
+          studio
+            ? "w-[clamp(360px,33vw,530px)] gap-[2px] bg-surface"
+            : "w-[clamp(320px,29vw,470px)] gap-[clamp(9px,1.1vh,17px)] border-s border-[var(--bp-edge)] bg-[var(--bp-panel)]"
+        } ps-[clamp(16px,1.5vw,28px)] pe-[calc(clamp(16px,1.5vw,28px)_+_var(--bp-safe-x,0px))] pt-[calc(clamp(20px,2.6vh,40px)_+_var(--bp-safe-y,0px))] pb-[calc(clamp(20px,2.6vh,40px)_+_var(--bp-safe-y,0px))] shadow-[-30px_0_80px_-30px_rgba(0,0,0,0.9)] [animation:bp-slide-in_var(--bp-dur)_var(--bp-ease)_both] [-ms-overflow-style:none] [scrollbar-width:none] motion-reduce:[animation:none] [&::-webkit-scrollbar]:hidden`}
       >
         {focused ? (
           <>
-            <h2 className="line-clamp-2 text-[clamp(15px,2.2vh,26px)] font-bold leading-tight text-ink">
+            <h2
+              className={
+                studio
+                  ? TITLE_STUDIO
+                  : "line-clamp-2 text-[clamp(15px,2.2vh,26px)] font-bold leading-tight text-ink"
+              }
+            >
               {focused.name}
             </h2>
             <BpQuickAction
@@ -203,7 +233,13 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
             <div className="my-[clamp(4px,0.6vh,9px)] h-px w-full bg-[var(--bp-edge)]" />
           </>
         ) : (
-          <h2 className="text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+          <h2
+            className={
+              studio
+                ? TITLE_STUDIO
+                : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
+            }
+          >
             {t("Quick panel")}
           </h2>
         )}
@@ -233,6 +269,7 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
               ? t("Sound pack: {name}", { name: bpSoundLabel(t, settings.bigPictureSound) })
               : t("Off")
           }
+          on={soundOn}
           onPress={() => {
             const next = soundOn ? "none" : "glass";
             update({ bigPictureSound: next });
@@ -243,6 +280,7 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
           icon={<Images size={17} strokeWidth={2.2} />}
           label={t("Animated backdrop")}
           detail={settings.bigPictureMosaic ? t("On") : t("Off")}
+          on={settings.bigPictureMosaic}
           onPress={() => update({ bigPictureMosaic: !settings.bigPictureMosaic })}
         />
         {bpTvShell() ? (
@@ -267,8 +305,20 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
           />
         )}
 
-        <div className="mt-auto flex flex-col gap-[clamp(6px,0.8vh,11px)] pt-[clamp(14px,1.8vh,28px)]">
-          <h3 className="text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+        <div
+          className={`mt-auto flex flex-col gap-[clamp(6px,0.8vh,11px)] pt-[clamp(14px,1.8vh,28px)] ${
+            studio
+              ? "px-[clamp(14px,1.2vw,22px)] [@media(max-height:620px)]:flex-row [@media(max-height:620px)]:flex-wrap [@media(max-height:620px)]:gap-x-[18px] [@media(max-height:620px)]:pt-[8px]"
+              : ""
+          }`}
+        >
+          <h3
+            className={
+              studio
+                ? "text-[clamp(12.5px,1.75vh,19px)] font-medium text-ink-subtle [@media(max-height:620px)]:hidden"
+                : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
+            }
+          >
             {t("Controls")}
           </h3>
           {bindings.map((b) => (
@@ -285,7 +335,13 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
                   />
                 </span>
               ) : (
-                <span className="shrink-0 rounded-full border border-[var(--bp-edge-2)] px-2.5 py-1 text-[clamp(10px,1.3vh,14.5px)] font-bold text-ink">
+                <span
+                  className={`shrink-0 text-ink ${
+                    studio
+                      ? "rounded-[6px] bg-raised px-[10px] py-[4px] [@media(max-height:620px)]:px-[7px] [@media(max-height:620px)]:py-[1px] text-[clamp(11.5px,1.6vh,17px)] font-medium"
+                      : "rounded-full border border-[var(--bp-edge-2)] px-2.5 py-1 text-[clamp(10px,1.3vh,14.5px)] font-bold"
+                  }`}
+                >
                   {usingPad ? b.pad : b.key}
                 </span>
               )}

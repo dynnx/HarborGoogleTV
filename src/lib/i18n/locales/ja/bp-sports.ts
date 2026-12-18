@@ -45,11 +45,9 @@ const bpSports: Record<string, string> = {
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "この試合に一致するチャンネルはありません。チャンネルを検索して、放送するチャンネルをピン留めしてください。",
   "Numbered UFC event": "UFCナンバーシリーズ",
-  "Odds and statistics": "オッズと統計",
   "On the pitch": "ピッチの上で",
   "Open it in a browser to watch, then come back here.":
     "視聴するにはブラウザーで開き、そのあとこちらにお戻りください。",
-  "Open on Polymarket": "Polymarketで開く",
   "Open venue page": "会場ページを開く",
   "Pinned channels are tried first for {league}.":
     "{league}ではピン留めしたチャンネルから順に試します。",

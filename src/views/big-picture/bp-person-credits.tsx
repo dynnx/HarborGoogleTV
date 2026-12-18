@@ -7,10 +7,11 @@ import { creditToMeta, type PersonCredit } from "@/lib/providers/tmdb/tmdb-peopl
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
-import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
+import { BP_TILE_BOX, bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
 import { BpArt } from "./bp-art-img";
 import { publishBpMeta, registerBpTarget } from "./bp-focus-meta";
 import { BP_DETAIL_HEADING, BP_DETAIL_TRACK } from "./detail/bp-detail-chrome";
+import { BpsBadge, BpsPosterCard, BpsRowSkeleton, BpsSkeleton, useBpStudio } from "./studio";
 
 // One record for the drawn width and the requested one, the rule bp-art states.
 // tmdb-people hands posters over at w342 and backdrops at w780, and this box
@@ -56,17 +57,59 @@ function BpCreditRating({ credit, imdb }: { credit: PersonCredit; imdb?: string 
   );
 }
 
-function BpCreditCard({
-  credit,
-  onSelect,
-  autofocus,
-  ratings,
-}: {
+type CreditCardProps = {
   credit: PersonCredit;
   onSelect: (m: Meta) => void;
   autofocus?: boolean;
   ratings?: Map<string, string>;
-}) {
+};
+
+function StudioCreditBadge({ credit, imdb }: { credit: PersonCredit; imdb?: string }) {
+  const { settings } = useSettings();
+  if (imdb && settings.showImdbBadge) {
+    return <BpsBadge icon={<ImdbIcon className="h-[1.1em] w-auto shrink-0" />}>{imdb}</BpsBadge>;
+  }
+  if (!settings.showTmdbBadge || credit.voteAverage <= 0) return null;
+  return (
+    <BpsBadge
+      icon={
+        <img
+          src={tmdbLogo}
+          alt=""
+          className="h-[1.1em] w-auto max-w-[2.2em] shrink-0 object-contain"
+        />
+      }
+    >
+      {credit.voteAverage.toFixed(1)}
+    </BpsBadge>
+  );
+}
+
+function StudioCreditCard({ credit, onSelect, autofocus, ratings }: CreditCardProps) {
+  const meta = useMemo(() => creditToMeta(credit), [credit]);
+  const role = credit.character?.trim() || credit.job?.trim() || "";
+  return (
+    <div
+      className="flex shrink-0"
+      ref={(el) =>
+        registerBpTarget(el?.querySelector<HTMLElement>("[data-bp-focusable]") ?? null, { meta })
+      }
+    >
+      <BpsPosterCard
+        title={meta.name}
+        subtitle={[role, credit.releaseInfo].filter(Boolean).join(" · ")}
+        image={bpCardArt(meta.poster ?? meta.background ?? undefined, bpBoxPx(BP_TILE_BOX.poster))}
+        topRight={<StudioCreditBadge credit={credit} imdb={ratings?.get(meta.id)} />}
+        autofocus={autofocus}
+        restoreKey={meta.id}
+        onFocus={() => publishBpMeta(meta)}
+        onSelect={() => onSelect(meta)}
+      />
+    </div>
+  );
+}
+
+function BpCreditCard({ credit, onSelect, autofocus, ratings }: CreditCardProps) {
   const meta = useMemo(() => creditToMeta(credit), [credit]);
   // No useBpPosterChain here, deliberately. Every credit id is tmdb:movie:N or
   // tmdb:tv:N, and needsImdbForPoster is true for exactly that shape, so an
@@ -144,6 +187,7 @@ export function BpCreditRow({
   autofocusFirst?: boolean;
   ratings?: Map<string, string>;
 }) {
+  const Card = useBpStudio() ? StudioCreditCard : BpCreditCard;
   if (credits.length === 0) return null;
 
   return (
@@ -153,7 +197,7 @@ export function BpCreditRow({
       <h2 className={BP_DETAIL_HEADING}>{title}</h2>
       <div data-bp-scroll-x className={BP_DETAIL_TRACK}>
         {credits.map((c, i) => (
-          <BpCreditCard
+          <Card
             key={`${c.mediaType}-${c.id}-${c.job ?? ""}-${i}`}
             credit={c}
             onSelect={onSelect}
@@ -171,6 +215,14 @@ export function BpCreditRow({
 // and 1, so nine live offscreen passes against a cliff that saturates at eight,
 // and they ran for as long as the person page was loading.
 export function BpCreditRowSkeleton() {
+  if (useBpStudio()) {
+    return (
+      <section className="px-[var(--bp-gutter)]">
+        <BpsSkeleton className="mb-[clamp(6px,0.8vh,12px)] h-[clamp(18px,2.7vh,30px)] w-[clamp(140px,14vw,260px)]" />
+        <BpsRowSkeleton />
+      </section>
+    );
+  }
   return (
     <section>
       <div
@@ -209,6 +261,10 @@ export function BpFilterRow({
   trailing?: string;
   caption?: string;
 }) {
+  const studio = useBpStudio();
+  const note = studio
+    ? "text-[clamp(13px,1.85vh,20px)] font-medium text-ink-muted"
+    : "text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle";
   return (
     // A one-line row would otherwise reserve the 340px row placeholder that the
     // Big Picture tokens give every off-screen [data-bp-row].
@@ -218,12 +274,10 @@ export function BpFilterRow({
       style={{ containIntrinsicSize: caption ? "auto 112px" : "auto 76px" }}
     >
       <div className="flex items-center gap-[clamp(8px,0.8vw,16px)] px-[var(--bp-gutter)]">
-        <span className="shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
-          {label}
-        </span>
+        <span className={`shrink-0 ${note}`}>{label}</span>
         <div
           data-bp-scroll-x
-          className="flex items-center gap-[clamp(6px,0.6vw,12px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={`flex items-center gap-[clamp(6px,0.6vw,12px)] overflow-x-auto py-[26px] -my-[26px] ${studio ? "-mx-[8px] px-[8px]" : ""} [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
         >
           {options.map((o) => (
             <button
@@ -238,7 +292,7 @@ export function BpFilterRow({
                 SFX.click();
                 onChange(o.value);
               }}
-              className={`h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
+              className={`bp-chip h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
                 o.value === value
                   ? "bg-[var(--bp-on)] text-ink"
                   : "border border-[var(--bp-edge)] text-ink-subtle"
@@ -248,14 +302,16 @@ export function BpFilterRow({
             </button>
           ))}
         </div>
-        {trailing && (
-          <span className="ms-auto shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] tabular-nums text-ink-subtle">
-            {trailing}
-          </span>
-        )}
+        {trailing && <span className={`ms-auto shrink-0 tabular-nums ${note}`}>{trailing}</span>}
       </div>
       {caption && (
-        <p className="px-[var(--bp-gutter)] pt-[clamp(3px,0.5vh,8px)] text-[clamp(10.5px,1.4vh,15px)] font-medium leading-tight tabular-nums text-ink-subtle">
+        <p
+          className={`px-[var(--bp-gutter)] font-medium leading-tight tabular-nums ${
+            studio
+              ? "pt-[clamp(8px,1.2vh,14px)] text-[clamp(12.5px,1.75vh,19px)] text-ink-muted"
+              : "pt-[clamp(3px,0.5vh,8px)] text-[clamp(10.5px,1.4vh,15px)] text-ink-subtle"
+          }`}
+        >
           {caption}
         </p>
       )}

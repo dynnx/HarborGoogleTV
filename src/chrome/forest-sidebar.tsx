@@ -1,3 +1,4 @@
+import { PRIMARY_NAV_IDS } from "./navigation-policy";
 import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { Lock } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -18,18 +19,6 @@ import { useView, type View } from "@/lib/view";
 const SUN = "oklch(0.9 0.12 100)";
 const LEAF = "oklch(0.8 0.15 145)";
 const MIST = "oklch(0.72 0.05 150)";
-
-const PRIMARY_IDS = new Set<string>([
-  "home",
-  "discover",
-  "movies",
-  "shows",
-  "kids",
-  "anime",
-  "live",
-  "sports",
-  "vod",
-]);
 
 export function ForestSidebar() {
   const editing = useNavEditMode();
@@ -65,8 +54,8 @@ export function ForestSidebar() {
     useAvailableNavItems(),
     usePreviewNavCustomization(settings.navCustomization),
   );
-  const primary = items.filter((i) => PRIMARY_IDS.has(i.id) && isVisible(i));
-  const collections = items.filter((i) => !PRIMARY_IDS.has(i.id) && isVisible(i));
+  const primary = items.filter((i) => PRIMARY_NAV_IDS.has(i.id) && isVisible(i));
+  const collections = items.filter((i) => !PRIMARY_NAV_IDS.has(i.id) && isVisible(i));
 
   return (
     <>

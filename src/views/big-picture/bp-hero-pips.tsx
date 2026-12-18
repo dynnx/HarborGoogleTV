@@ -1,3 +1,5 @@
+import { useBpStudio } from "./studio";
+
 const REST = "w-[5.3px] bg-[var(--bp-edge-2)]";
 const LIVE = "w-[10.7px] bg-ink";
 
@@ -12,15 +14,25 @@ const LIVE = "w-[10.7px] bg-ink";
 // while the ring was down in the rows with nobody looking at it. Position only.
 // Do not put the countdown back.
 export function BpHeroPips({ total, active }: { total: number; active: number }) {
+  const studio = useBpStudio();
   if (total < 2) return null;
 
   return (
-    <div aria-hidden className="flex items-center justify-center gap-[12.5px]">
+    <div
+      aria-hidden
+      className={`flex items-center justify-center ${studio ? "gap-[8px]" : "gap-[12.5px]"}`}
+    >
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-[5.3px] shrink-0 rounded-full transition-[width,background-color] duration-[var(--bp-dur)] ease-[var(--bp-ease)] motion-reduce:transition-none ${
-            i === active ? LIVE : REST
+          className={`shrink-0 rounded-full ${studio ? "h-[6px]" : "h-[5.3px]"} transition-[width,background-color] duration-[var(--bp-dur)] ease-[var(--bp-ease)] motion-reduce:transition-none ${
+            i === active
+              ? studio
+                ? "w-[20px] bg-ink"
+                : LIVE
+              : studio
+                ? "w-[6px] bg-[var(--bp-edge-2)]"
+                : REST
           }`}
         />
       ))}

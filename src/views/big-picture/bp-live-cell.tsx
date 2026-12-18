@@ -9,6 +9,7 @@ import { bpLiveBandArt, type BpT } from "./bp-live-band-art";
 import { bpCleanChannelName, bpCleanGroup, bpSameText } from "./bp-live-cell-text";
 import { subscribeBpTick } from "./bp-live-tick";
 import { publishBpBandArt } from "./use-bp-sections";
+import { BpsBadge, BpsSkeleton, useBpStudio } from "./studio";
 import type { NowItem } from "./use-bp-live";
 
 export const BP_LIVE_TRACK =
@@ -22,6 +23,11 @@ const ART_SCRIM =
 
 const SHELL =
   "group relative flex shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] text-start";
+
+// Studio: a flat card. The veil is even, so a picture never turns into a gradient.
+const STUDIO_SHELL =
+  "group relative flex shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-md)] bg-elevated text-start";
+const STUDIO_SCRIM = "color-mix(in oklab, var(--color-canvas) 78%, transparent)";
 
 const MARK = "shrink-0 text-[clamp(10px,1.32vh,14.5px)] font-bold uppercase tracking-[0.18em]";
 
@@ -43,6 +49,7 @@ const PLATE_SIZE = { width: "clamp(52px, 4.2vw, 78px)", height: "clamp(32px, 2.6
 // The bar is written straight to the node. Ticking it through state would
 // re-render every cell in the grid four hundred times an hour for two pixels.
 function BpLiveProgress({ startMs, endMs }: { startMs: number; endMs: number }) {
+  const studio = useBpStudio();
   const ref = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
@@ -63,7 +70,10 @@ function BpLiveProgress({ startMs, endMs }: { startMs: number; endMs: number }) 
       aria-hidden
       className="block h-[4px] w-full overflow-hidden rounded-full bg-[var(--bp-edge-2)]"
     >
-      <span ref={ref} className="block h-full rounded-full bg-[var(--bp-live)]" />
+      <span
+        ref={ref}
+        className={`block h-full rounded-full ${studio ? "bg-ink" : "bg-[var(--bp-live)]"}`}
+      />
     </span>
   );
 }
@@ -111,6 +121,7 @@ export function BpGuideCell({
   fluid?: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { channel, current, next } = item;
 
   // Both of these hold the url that failed rather than a boolean, so hydration
@@ -157,7 +168,7 @@ export function BpGuideCell({
       onBlur={() => onHot?.(null)}
       onClick={() => onPlay(item)}
       aria-label={current ? `${channel.name}, ${current.title}` : name}
-      className={`${SHELL} ${fluid ? "w-full" : ""}`}
+      className={`${studio ? STUDIO_SHELL : SHELL} ${fluid ? "w-full" : ""}`}
       style={{ width: fluid ? undefined : BP_LIVE_CELL_WIDTH, minHeight: CELL_MIN_HEIGHT }}
     >
       {showArt && (
@@ -170,12 +181,20 @@ export function BpGuideCell({
           className="absolute inset-0 h-full w-full object-cover opacity-55"
         />
       )}
-      <span aria-hidden className="absolute inset-0" style={{ background: ART_SCRIM }} />
+      {(!studio || showArt) && (
+        <span
+          aria-hidden
+          className="absolute inset-0"
+          style={{ background: studio ? STUDIO_SCRIM : ART_SCRIM }}
+        />
+      )}
 
       <span className="relative flex h-full min-h-0 flex-1 flex-col gap-[clamp(6px,0.7vh,11px)] p-[clamp(13px,1.2vw,22px)]">
         <span className="flex items-center gap-[clamp(7px,0.6vw,12px)]">
           <span
-            className="flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)]"
+            className={`flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-sm)] ${
+              studio ? "bg-raised" : "bg-[var(--bp-panel-2)]"
+            }`}
             style={PLATE_SIZE}
           >
             {showLogo ? (
@@ -207,7 +226,8 @@ export function BpGuideCell({
               )
             )}
           </span>
-          {current && (
+          {current && studio && <BpsBadge>{t("Live")}</BpsBadge>}
+          {current && !studio && (
             <span
               className={`${MARK} flex items-center gap-[5px]`}
               style={{ color: "var(--bp-live)" }}
@@ -274,6 +294,15 @@ export function BpGuideCell({
 // instead of one per cell is the rule bp-tokens records beside [data-bp-shimmer].
 // Both callers supply one, so do not re-add a pulse here.
 export function BpGuideCellSkeleton({ fluid }: { fluid?: boolean }) {
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <BpsSkeleton
+        className={`shrink-0 ${fluid ? "w-full" : ""}`}
+        style={{ width: fluid ? undefined : BP_LIVE_CELL_WIDTH, minHeight: CELL_MIN_HEIGHT }}
+      />
+    );
+  }
   return (
     <div
       className={`shrink-0 rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] ${

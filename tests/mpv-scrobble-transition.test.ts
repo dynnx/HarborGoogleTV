@@ -56,3 +56,17 @@ test("same-path reload rejects previous clock and accepts new resume after file-
   );
   await h.bridge.destroy();
 });
+
+test("a new file refused at once is an error, not an endless connecting screen", async () => {
+  const h = mpvBridgeHarness();
+  await h.bridge.load({ url: "refused.mp4" });
+  h.emitEvent({ event: "end-file", reason: "error" });
+  assert.equal(h.snapshot().status, "error");
+  await h.bridge.load({ url: "refused.mp4" });
+  assert.equal(h.snapshot().status, "loading");
+  h.emitEvent({ event: "end-file", reason: "eof" });
+  assert.equal(h.snapshot().status, "loading", "the stopped file's late end is still ignored");
+  h.emitEvent({ event: "end-file", reason: "error" });
+  assert.equal(h.snapshot().status, "error");
+  await h.bridge.destroy();
+});

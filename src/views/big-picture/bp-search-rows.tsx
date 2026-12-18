@@ -9,6 +9,7 @@ import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { addonLogoSrc, resolveAddonLogo } from "@/components/addon-logo";
 import { SFX } from "@/lib/sfx";
 import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
+import { useBpStudio } from "./studio";
 import { useBpLivePlay } from "./use-bp-live";
 
 const HEADSHOT = "https://image.tmdb.org/t/p/h632";
@@ -18,6 +19,8 @@ const MANGA_BOX: BpArtBox = { min: 132, vw: 10.6, max: 210 };
 const MANGA_CELL = bpBoxCss(MANGA_BOX);
 const COLLECTION_BOX: BpArtBox = { min: 230, vw: 19, max: 340 };
 const COLLECTION_CELL = bpBoxCss(COLLECTION_BOX);
+
+const STUDIO_SUB = "text-[clamp(12.5px,1.75vh,19px)]";
 
 const COLLECTION_SCRIM =
   "linear-gradient(to top, color-mix(in oklab, var(--bp-void) 92%, transparent) 0%, color-mix(in oklab, var(--bp-void) 45%, transparent) 52%, transparent 100%)";
@@ -88,6 +91,7 @@ export function BpChannelCell({ hit, onCommit }: { hit: LiveTvHit; onCommit: () 
   // home Guide row is seeded from play stats, so search plays through the same
   // helper as every other channel rather than rebuilding openPlayer here.
   const playChannel = useBpLivePlay();
+  const studio = useBpStudio();
   const play = () => {
     SFX.click();
     onCommit();
@@ -112,11 +116,15 @@ export function BpChannelCell({ hit, onCommit }: { hit: LiveTvHit; onCommit: () 
       data-bp-restore-key={`iptv:${hit.playlistId}:${hit.channelId}`}
       onClick={play}
       aria-label={hit.name}
-      className="flex shrink-0 items-center gap-[clamp(9px,0.8vw,15px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(9px,0.8vw,15px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)]"
+      className={`flex shrink-0 items-center gap-[clamp(9px,0.8vw,15px)] rounded-[var(--bp-r-md)] border p-[clamp(9px,0.8vw,15px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)] ${
+        studio
+          ? "border-transparent bg-[var(--bp-panel-2)]"
+          : "border-[var(--bp-edge)] bg-[var(--bp-panel)]"
+      }`}
       style={{ width: "clamp(230px, 19vw, 340px)" }}
     >
       <span
-        className="flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)]"
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-sm)] ${studio ? "bg-[var(--bp-on)]" : "bg-[var(--bp-panel-2)]"}`}
         style={{ width: "clamp(44px, 3.4vw, 62px)", aspectRatio: "1 / 1" }}
       >
         {hit.logo ? (
@@ -132,10 +140,14 @@ export function BpChannelCell({ hit, onCommit }: { hit: LiveTvHit; onCommit: () 
         )}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="line-clamp-1 text-[clamp(12.5px,1.7vh,19px)] font-semibold leading-tight text-ink">
+        <span
+          className={`line-clamp-1 leading-tight text-ink ${studio ? "text-[clamp(14px,2vh,21px)] font-medium" : "text-[clamp(12.5px,1.7vh,19px)] font-semibold"}`}
+        >
           {hit.name}
         </span>
-        <span className="line-clamp-1 text-[clamp(10.5px,1.4vh,15px)] font-medium leading-tight text-ink-subtle">
+        <span
+          className={`line-clamp-1 font-medium leading-tight text-ink-subtle ${studio ? STUDIO_SUB : "text-[clamp(10.5px,1.4vh,15px)]"}`}
+        >
           {hit.group ? `${hit.group} · ` : ""}
           {hit.playlistName}
         </span>
@@ -229,6 +241,7 @@ export function BpMangaCell({ manga, onOpen }: { manga: MangaSummary; onOpen: ()
 }
 
 export function BpAddonHitCell({ hit, onOpen }: { hit: AddonHit; onOpen: () => void }) {
+  const studio = useBpStudio();
   const bundled = addonLogoSrc(hit.id, hit.name);
   const chosen = resolveAddonLogo(hit.logo, hit.transportUrl ?? null) ?? bundled;
   const src = useProxiedImageSrc(chosen ?? undefined) ?? chosen;
@@ -243,11 +256,15 @@ export function BpAddonHitCell({ hit, onOpen }: { hit: AddonHit; onOpen: () => v
         onOpen();
       }}
       aria-label={hit.name}
-      className="flex shrink-0 items-center gap-[clamp(9px,0.8vw,15px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(9px,0.8vw,15px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)]"
+      className={`flex shrink-0 items-center gap-[clamp(9px,0.8vw,15px)] rounded-[var(--bp-r-md)] border p-[clamp(9px,0.8vw,15px)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)] ${
+        studio
+          ? "border-transparent bg-[var(--bp-panel-2)]"
+          : "border-[var(--bp-edge)] bg-[var(--bp-panel)]"
+      }`}
       style={{ width: "clamp(230px, 19vw, 340px)" }}
     >
       <span
-        className="flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)]"
+        className={`flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-sm)] ${studio ? "bg-[var(--bp-on)]" : "bg-[var(--bp-panel-2)]"}`}
         style={{ width: "clamp(44px, 3.4vw, 62px)", aspectRatio: "1 / 1" }}
       >
         {src ? (
@@ -263,10 +280,14 @@ export function BpAddonHitCell({ hit, onOpen }: { hit: AddonHit; onOpen: () => v
         )}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="line-clamp-1 text-[clamp(12.5px,1.7vh,19px)] font-semibold leading-tight text-ink">
+        <span
+          className={`line-clamp-1 leading-tight text-ink ${studio ? "text-[clamp(14px,2vh,21px)] font-medium" : "text-[clamp(12.5px,1.7vh,19px)] font-semibold"}`}
+        >
           {hit.name}
         </span>
-        <span className="flex min-w-0 items-center gap-1 text-[clamp(10.5px,1.4vh,15px)] font-medium leading-tight text-ink-subtle">
+        <span
+          className={`flex min-w-0 items-center gap-1 font-medium leading-tight text-ink-subtle ${studio ? STUDIO_SUB : "text-[clamp(10.5px,1.4vh,15px)]"}`}
+        >
           {hit.installed && <Check size={13} strokeWidth={2.6} className="shrink-0" />}
           <span className="line-clamp-1">{hit.blurb ?? ""}</span>
         </span>

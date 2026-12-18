@@ -4,7 +4,11 @@ import { useSettings, type StreamingService } from "@/lib/settings";
 import { declineSportsConsent, resetSportsConsent } from "@/lib/sports/consent";
 import type { Settings } from "@/lib/settings/types";
 import { SFX } from "@/lib/sfx";
+import { type ActiveThemeId, fontPairForTheme, getThemeById } from "@/lib/theme";
+import { nextBackgroundImage } from "@/lib/theme-background";
+import { bpMenuCollapsePatch } from "./bp-menu-side";
 import { bpOverscan, setBpOverscan } from "./bp-safe-area";
+import { useBpStudio } from "./studio";
 
 type Commit = (controlId: string, value: string) => void;
 
@@ -19,6 +23,7 @@ export type BpSettingsWriter = {
 
 export function useBpSettingsWriter(): BpSettingsWriter {
   const { settings, update, toggleStreaming } = useSettings();
+  const studio = useBpStudio();
   const [overscan, setOverscanState] = useState(() => bpOverscan());
 
   const commit = useCallback<Commit>(
@@ -117,6 +122,46 @@ export function useBpSettingsWriter(): BpSettingsWriter {
         update({ homeMode: value as Settings["homeMode"] });
         return;
       }
+      if (id === "theme") {
+        const preset = value as ActiveThemeId;
+        const { theme } = settings;
+        if (preset === theme.preset) return;
+        update({
+          theme: {
+            ...theme,
+            preset,
+            fontPair: fontPairForTheme(preset, theme.fontPair),
+            backgroundImage: nextBackgroundImage(
+              theme.backgroundImage,
+              getThemeById(theme.preset),
+              getThemeById(preset),
+            ),
+          },
+        });
+        return;
+      }
+      if (id === "menuPosition") {
+        update({
+          theme: { ...settings.theme, menuPosition: value === "top" ? "top" : "left" },
+        });
+        return;
+      }
+      if (id === "menuStyle") {
+        update({ studioMenuStyle: value === "floating" ? "floating" : "classic" });
+        return;
+      }
+      if (id === "menuCollapse") {
+        update(bpMenuCollapsePatch(settings, studio, on));
+        return;
+      }
+      if (id === "cardLabels") {
+        update(
+          on
+            ? { studioCardLabels: true, showCardBadges: true, showDubBadge: true }
+            : { studioCardLabels: false },
+        );
+        return;
+      }
       if (id === "hideWatched") {
         update({ hideWatchedInCatalogs: on });
         return;
@@ -142,7 +187,7 @@ export function useBpSettingsWriter(): BpSettingsWriter {
       }
       if (id === "autoStart") update({ bigPictureAutoStart: on });
     },
-    [settings.preferredSubLangs, toggleStreaming, update],
+    [settings, studio, toggleStreaming, update],
   );
 
   const auditionSound = useCallback((value: string) => {

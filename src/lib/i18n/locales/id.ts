@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./id/ebook-sources";
 import settingsRefinements from "./id/settings-refinements";
+import bpSettingsLook from "./id/bp-settings-look";
 import coverage from "./id/coverage";
 import subtitles from "./id/subtitles";
 import catalog01 from "./id/catalog-01";
@@ -309,6 +310,7 @@ const id: Record<string, string> = {
   ...audit,
   ...identityAudit,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -450,9 +452,21 @@ const id: Record<string, string> = {
     "Refract tidak dapat mengonfirmasi perubahan daftar tontonan. Coba lagi.",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default id;
 import videoCast from "./id/video-cast";
 import castStudio from "./id/cast-studio";
 import externalAudio from "./id/external-audio";
+import foreignAddons from "./id/foreign-addons";
+import ownServers from "./id/own-servers";
+import videoSites from "./id/video-sites";
+import readerPlugins from "./id/reader-plugins";
+import menuPosition from "./id/menu-position";
+import googleTvStudio from "./id/google-tv-studio";

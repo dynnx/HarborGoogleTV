@@ -37,7 +37,8 @@ export function bpServiceRowKey(service: StreamingService, categoryId: string): 
   return `svc:${service}:${categoryId}`;
 }
 
-function mix(movies: Meta[], series: Meta[]): Meta[] {
+/** Movies and shows in turn, each title once. */
+export function bpMixTitles(movies: Meta[], series: Meta[]): Meta[] {
   const out: Meta[] = [];
   const reach = Math.max(movies.length, series.length);
   for (let i = 0; i < reach; i++) {
@@ -89,7 +90,7 @@ export function useBpServiceRows(service: StreamingService): BpServiceRows {
       if (cancelled) return;
       const page = (n: number) =>
         fetchCategoryBatch(tmdbKey, ids, region, cat, n - 1, ROW_PAGES).then((b) =>
-          mix(b.movies, b.series),
+          bpMixTitles(b.movies, b.series),
         );
       const metas = await withTimeout(page(1), CATALOG_REQUEST_TIMEOUT_MS);
       if (cancelled || metas.length === 0) return;

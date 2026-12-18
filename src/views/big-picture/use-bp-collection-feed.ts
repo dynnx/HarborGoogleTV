@@ -221,7 +221,14 @@ export function useBpCollectionFeed(
     ioRef.current = io;
   });
 
-  useEffect(() => () => ioRef.current?.disconnect(), []);
+  // Forgets the element too, so a remount of the same one arms again.
+  useEffect(
+    () => () => {
+      ioRef.current?.disconnect();
+      armedRef.current = null;
+    },
+    [],
+  );
 
   const catActive =
     Boolean(key) && source === "tmdb" && category !== BP_COLLECTIONS_ALL && chainDone;

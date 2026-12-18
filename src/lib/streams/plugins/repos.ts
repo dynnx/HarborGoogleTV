@@ -1,5 +1,6 @@
-import { safeFetch } from "@/lib/safe-fetch";
 import { assertSafeUrl } from "@/lib/manga/plugins/host-http";
+import { fetchRepoJson } from "./fetch-json";
+import { currentForeignEntry, foreignEntries, foreignListing, isForeignFormat } from "./foreign";
 import {
   normalizeRepoUrl,
   parseAndroidExtensionList,
@@ -17,8 +18,6 @@ import {
   saveStreamRepoRecord,
 } from "./store";
 import { PluginError, type StreamRepoEntry, type StreamRepoRecord } from "./types";
-
-const FETCH_TIMEOUT = 20_000;
 
 let repos: StreamRepoRecord[] = [];
 const listeners = new Set<() => void>();
@@ -48,22 +47,6 @@ export async function loadStreamRepos(): Promise<StreamRepoRecord[]> {
   return repos;
 }
 
-async function fetchRepoJson(url: string): Promise<unknown> {
-  const target = assertSafeUrl(url);
-  let res: Response;
-  try {
-    res = await safeFetch(target, { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
-  } catch {
-    throw new PluginError("no-answer");
-  }
-  if (!res.ok) throw new PluginError("no-answer", `HTTP ${res.status}`);
-  try {
-    return JSON.parse(await res.text());
-  } catch {
-    throw new PluginError("not-a-repo");
-  }
-}
-
 async function resolveLists(repo: ParsedStreamRepo): Promise<ParsedStreamRepo> {
   const entries: StreamRepoEntry[] = [...repo.entries];
   const seen = new Set(entries.map((e) => e.id));
@@ -83,11 +66,54 @@ async function resolveLists(repo: ParsedStreamRepo): Promise<ParsedStreamRepo> {
   return { ...repo, entries };
 }
 
+async function resolveManifests(repo: ParsedStreamRepo, url: string): Promise<ParsedStreamRepo> {
+  const read = await Promise.all(
+    (repo.manifests ?? []).map(async (link) => {
+      try {
+        return foreignListing(await fetchRepoJson(link), link) ?? [];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  const found = read.flat();
+  if (!found.length) throw new PluginError("no-answer");
+  const seen = new Set<string>();
+  const listed = foreignEntries(found, url);
+  return {
+    ...repo,
+    ...listed,
+    entries: listed.entries.filter((e) => !seen.has(e.id) && seen.add(e.id)),
+  };
+}
+
 export async function fetchStreamRepoManifest(url: string): Promise<ParsedStreamRepo> {
   const target = assertSafeUrl(url);
   const parsed = await fetchRepoJson(target);
   const repo = parseStreamRepoManifest(parsed, target);
+  if (repo.manifests?.length) return resolveManifests(repo, target);
   return repo.lists?.length ? resolveLists(repo) : repo;
+}
+
+/** A list of add-ons made for other apps leaves the versions out, so an update to an installed one
+ * only shows in its own manifest. */
+async function withInstalledVersions(
+  url: string,
+  entries: StreamRepoEntry[],
+): Promise<StreamRepoEntry[]> {
+  const held = new Set(
+    installedStreamPluginsSync()
+      .filter((p) => p.repoUrl === url && isForeignFormat(p.format))
+      .map((p) => p.id),
+  );
+  if (!held.size) return entries;
+  return Promise.all(
+    entries.map(async (entry) => {
+      if (entry.version || !held.has(pluginIdFor(url, entry.id))) return entry;
+      const current = await currentForeignEntry(entry, fetchRepoJson).catch(() => null);
+      return current ? { ...entry, version: current.entry.version } : entry;
+    }),
+  );
 }
 
 async function syncInstalled(record: StreamRepoRecord): Promise<void> {
@@ -100,7 +126,7 @@ async function syncInstalled(record: StreamRepoRecord): Promise<void> {
       repoName: record.name,
       listed: !!entry,
       repoDisabled: entry ? !entry.enabled : plugin.repoDisabled,
-      updateVersion: entry && entry.version !== plugin.version ? entry.version : null,
+      updateVersion: entry?.version && entry.version !== plugin.version ? entry.version : null,
     };
     if (
       next.listed !== plugin.listed ||
@@ -119,7 +145,8 @@ async function upsert(url: string, parsed: ParsedStreamRepo): Promise<StreamRepo
     name: parsed.name,
     homepage: parsed.homepage,
     format: parsed.format,
-    entries: parsed.entries,
+    entries: await withInstalledVersions(url, parsed.entries),
+    skipped: parsed.skipped || undefined,
     checkedAt: Date.now(),
     error: null,
   };

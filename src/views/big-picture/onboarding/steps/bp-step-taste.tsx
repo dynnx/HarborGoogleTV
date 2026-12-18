@@ -98,7 +98,7 @@ export function BpStepTaste({ setSatisfied }: BpOnboardStepProps) {
               <div
                 key={i}
                 data-bp-plate
-                className="aspect-[2/3] flex-1 rounded-sm bg-[var(--bp-panel)]"
+                className="aspect-[2/3] flex-1 rounded-sm bg-[var(--bp-panel)] [[data-bp-studio]_&]:rounded-[8px] [[data-bp-studio]_&]:bg-[var(--bp-panel-2)]"
               />
             ))}
           </div>
@@ -144,7 +144,11 @@ export function BpStepTaste({ setSatisfied }: BpOnboardStepProps) {
                   className="pointer-events-none absolute inset-0 flex items-center justify-center"
                   style={{ background: "color-mix(in oklab, var(--bp-void) 62%, transparent)" }}
                 >
-                  <ThumbsUp size={28} strokeWidth={2.2} style={{ color: "var(--bp-live)" }} />
+                  <ThumbsUp
+                    size={28}
+                    strokeWidth={2.2}
+                    className="text-[color:var(--bp-live)] [[data-bp-studio]_&]:text-ink"
+                  />
                 </span>
               )}
             </button>

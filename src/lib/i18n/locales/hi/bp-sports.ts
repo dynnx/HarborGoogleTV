@@ -43,11 +43,9 @@ const bpSports: Record<string, string> = {
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "आपका कोई भी चैनल इस मैच से मेल नहीं खाता। अपने चैनल खोजें और जो इसे दिखाता हो उसे पिन करें।",
   "Numbered UFC event": "नंबर वाला UFC इवेंट",
-  "Odds and statistics": "ऑड्स और आँकड़े",
   "On the pitch": "मैदान पर",
   "Open it in a browser to watch, then come back here.":
     "देखने के लिए इसे ब्राउज़र में खोलें, फिर यहाँ वापस आएँ।",
-  "Open on Polymarket": "Polymarket पर खोलें",
   "Open venue page": "मैदान का पेज खोलें",
   "Pinned channels are tried first for {league}.": "{league} के लिए पहले पिन किए गए चैनल आज़माए जाते हैं।",
   "Play by play": "पल-पल का हाल",

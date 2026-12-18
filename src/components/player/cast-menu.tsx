@@ -1,5 +1,5 @@
 import { Cast, ChevronDown, Loader2, Square, Subtitles, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { discoverCastDevices, type CastDeviceInfo } from "@/lib/cast";
 import { updateCastPreferences, useCastPreferences } from "@/lib/cast/cast-preferences";
 import { isRtl, useT, useUiLanguage } from "@/lib/i18n";
@@ -14,13 +14,17 @@ export function CastMenu({
   anchor,
   onClose,
   onPick,
-  hasActiveSub,
+  hasActiveSub: subShowing,
   burnSubsOnTv,
   setBurnSubsOnTv,
-  panel,
+  panel: settingsPanel,
   openWithSettings = false,
   activeDevice,
   onStop,
+  harbors,
+  system,
+  networkScan = true,
+  notes = [],
 }: {
   open: boolean;
   anchor: { right: number; bottom: number } | null;
@@ -36,6 +40,14 @@ export function CastMenu({
   /** The receiver currently playing this film, if any. */
   activeDevice?: CastDeviceInfo | null;
   onStop?: () => void;
+  /** Other Harbors on the Wi-Fi, listed first. */
+  harbors?: ReactNode;
+  /** AirPlay and Google Cast through the system's own picker, above everything else. */
+  system?: ReactNode;
+  /** Harbor's own scan for Chromecast, DLNA, Roku and AirPlay 1; off where its backend is missing. */
+  networkScan?: boolean;
+  /** What the menu cannot reach from here, and what to use instead (translation keys). */
+  notes?: (string | null)[];
 }) {
   const t = useT();
   const dir = isRtl(useUiLanguage()) ? "rtl" : "ltr";
@@ -44,6 +56,9 @@ export function CastMenu({
   const [loading, setLoading] = useState(false);
   const [scanCount, setScanCount] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
+  // The settings and burn-in only shape what Harbor's own casting sends.
+  const panel = networkScan ? settingsPanel : undefined;
+  const hasActiveSub = networkScan && subShowing;
   const expanded = Boolean(panel) && prefs.panelOpen;
 
   // The menu opens on the device list and the settings unfold only when asked for, either here or
@@ -53,7 +68,7 @@ export function CastMenu({
   }, [open, openWithSettings]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !networkScan) return;
     let cancelled = false;
     setLoading(true);
     setDevices([]);
@@ -68,7 +83,7 @@ export function CastMenu({
     return () => {
       cancelled = true;
     };
-  }, [open, scanCount]);
+  }, [open, scanCount, networkScan]);
 
   useEffect(() => {
     if (!open) return;
@@ -114,6 +129,8 @@ export function CastMenu({
 
   useEffect(() => {
     if (!open || loading || !devices.length) return;
+    // Someone is already typing the code of another Harbor.
+    if (wrapRef.current?.querySelector("input:focus")) return;
     wrapRef.current?.querySelector<HTMLButtonElement>("[data-cast-device]")?.focus();
   }, [open, loading, devices]);
 
@@ -262,7 +279,9 @@ export function CastMenu({
           </>
         )
       )}
-      {loading ? (
+      {system}
+      {harbors}
+      {!networkScan ? null : loading ? (
         <div role="status" className="flex flex-col gap-1">
           <div className="flex items-center gap-2 px-1 pb-1 pt-0.5 text-[12px] text-ink-muted">
             <Loader2 size={12} strokeWidth={2.2} className="animate-spin" />
@@ -350,6 +369,18 @@ export function CastMenu({
             {t("Rescan")}
           </button>
         </div>
+      )}
+      {notes.map(
+        (note) =>
+          note && (
+            <p
+              key={note}
+              role="note"
+              className="px-1 pt-1 text-[11.5px] leading-snug text-ink-subtle"
+            >
+              {t(note)}
+            </p>
+          ),
       )}
       {panel && (
         <div className="mt-2 border-t border-edge-soft pt-2">

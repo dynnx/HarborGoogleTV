@@ -1,6 +1,8 @@
+import { CalendarDays } from "lucide-react";
 import { SFX } from "@/lib/sfx";
 import { BP_ACTION_RING, BP_ACTION_SOLID } from "../bp-action-style";
 import { useBpT } from "../bp-i18n";
+import { BpsButton, BpsEmptyState, useBpStudio } from "../studio";
 import type { BpSportsMode } from "./bp-sports-types";
 
 const ACTION =
@@ -27,6 +29,7 @@ export function BpSportsEmpty({
   onToday?: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const pitch = !busy && !personalized;
   const title = busy
     ? mode === "live"
@@ -39,7 +42,7 @@ export function BpSportsEmpty({
         : mode === "schedule"
           ? t("No events on this day")
           : mode === "hot"
-            ? t("No highlights right now")
+            ? t("Nothing scheduled for your teams and leagues yet.")
             : t("No events available for this selection");
   const body = busy
     ? mode === "live"
@@ -56,6 +59,54 @@ export function BpSportsEmpty({
             : t(
                 "Try another sport or date. Saved schedules will appear here when a feed is unavailable.",
               );
+  if (studio) {
+    const explore = (
+      <BpsButton
+        key="explore"
+        tone={pitch ? "secondary" : "primary"}
+        autofocus={autofocus && !pitch}
+        restoreKey="sports-empty:explore"
+        onSelect={onExplore}
+      >
+        {t("Explore sports")}
+      </BpsButton>
+    );
+    const personalize = (
+      <BpsButton
+        key="personalize"
+        tone={pitch ? "primary" : "secondary"}
+        autofocus={autofocus && pitch}
+        restoreKey="sports-empty:personalize"
+        onSelect={onPersonalize}
+      >
+        {t("Make it yours")}
+      </BpsButton>
+    );
+    return (
+      <section
+        data-bp-row
+        data-bp-row-key="sports-empty"
+        aria-label={t("Sports")}
+        className="relative flex flex-col"
+      >
+        <BpsEmptyState
+          icon={<CalendarDays size={28} strokeWidth={1.8} />}
+          title={title}
+          description={body}
+          action={
+            <>
+              {mode === "schedule" && onToday && (
+                <BpsButton restoreKey="sports-empty:today" onSelect={onToday}>
+                  {t("Today")}
+                </BpsButton>
+              )}
+              {pitch ? [personalize, explore] : [explore, personalize]}
+            </>
+          }
+        />
+      </section>
+    );
+  }
   return (
     <section
       data-bp-row

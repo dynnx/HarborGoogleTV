@@ -22,8 +22,11 @@ export function useBpGroundFade(
     if (!el) return;
     let raf = 0;
     let painted = -1;
+    const root = el.closest("[data-bp-root]");
     const paint = () => {
       raf = 0;
+      // Studio's clock floats over the page: the text scrolling under it wins.
+      root?.toggleAttribute("data-bp-past-top", el.scrollTop > 24);
       const span = Math.max(1, el.clientHeight * 0.45);
       const next = Math.round(Math.min(1, el.scrollTop / span) * 100);
       if (next === painted) return;
@@ -42,6 +45,7 @@ export function useBpGroundFade(
     return () => {
       el.removeEventListener("scroll", onScroll);
       if (raf) window.cancelAnimationFrame(raf);
+      root?.removeAttribute("data-bp-past-top");
     };
   }, [scrollRef, metaId]);
 

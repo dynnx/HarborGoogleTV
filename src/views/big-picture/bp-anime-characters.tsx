@@ -8,6 +8,8 @@ import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
 import { BpArt } from "./bp-art-img";
 import { BP_DETAIL_HEADING, BP_DETAIL_TRACK } from "./detail/bp-detail-chrome";
 import { useBpT } from "./bp-i18n";
+import { BP_ROW_TITLE } from "./bp-row-header";
+import { useBpStudio } from "./studio";
 import type { BpAnimeDetail } from "./use-bp-anime-detail";
 
 const BOX: BpArtBox = { min: 124, vw: 10, max: 196 };
@@ -27,10 +29,12 @@ function formatCount(n: number): string {
 function BpCharacterCell({
   character,
   favorite,
+  studio,
   onToggle,
 }: {
   character: AnimeCharacter;
   favorite: boolean;
+  studio: boolean;
   onToggle: () => void;
 }) {
   const src = useProxiedImageSrc(bpCardArt(character.image, bpBoxPx(BOX)));
@@ -43,6 +47,54 @@ function BpCharacterCell({
   const sub = [role, character.favourites ? formatCount(character.favourites) : ""]
     .filter(Boolean)
     .join(" · ");
+
+  if (studio) {
+    return (
+      <div className="flex shrink-0 flex-col" style={{ width: CELL_W }}>
+        <button
+          type="button"
+          data-bp-focusable
+          data-bp-tile
+          data-bp-restore-key={`bp-character:${character.id}`}
+          aria-pressed={favorite}
+          aria-label={role ? `${character.name}, ${role}` : character.name}
+          onClick={() => {
+            SFX.click();
+            onToggle();
+          }}
+          className="group relative flex w-full items-center justify-center overflow-hidden bg-[var(--bp-panel-2)]"
+          style={{ aspectRatio: "2 / 3" }}
+        >
+          {src ? (
+            <BpArt src={src} className="object-cover" />
+          ) : (
+            <User size={28} className="text-ink-muted" strokeWidth={1.75} />
+          )}
+          <span
+            className={`absolute end-[8px] top-[8px] grid h-[34px] w-[34px] place-items-center rounded-full ${
+              favorite
+                ? "bg-ink text-canvas"
+                : "bg-black/70 text-white opacity-0 transition-opacity duration-[var(--bp-dur-fast)] group-data-[bp-focus=true]:opacity-100 motion-reduce:transition-none"
+            }`}
+          >
+            <Heart
+              size={17}
+              fill={favorite ? "currentColor" : "none"}
+              strokeWidth={favorite ? 0 : 1.75}
+            />
+          </span>
+        </button>
+        <span className="mt-[clamp(9px,1.3vh,14px)] truncate text-[clamp(13.5px,1.95vh,21px)] font-medium leading-[1.35] text-ink">
+          {character.name}
+        </span>
+        {sub && (
+          <span className="truncate text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
+            {sub}
+          </span>
+        )}
+      </div>
+    );
+  }
 
   return (
     <button
@@ -114,18 +166,22 @@ export function BpAnimeCharactersRow({ anime }: { anime: BpAnimeDetail }) {
   const t = useBpT();
   const characters = useAnimeCharacters(anime.canonicalId, anime.isAnime);
   const { has, toggle } = useCharacterFavorites();
+  const studio = useBpStudio();
 
   if (characters.length === 0) return null;
 
   return (
     <section data-bp-row data-bp-row-key="characters" className="relative">
-      <h2 className={BP_DETAIL_HEADING}>{t("Characters")}</h2>
+      <h2 className={studio ? `${BP_ROW_TITLE} px-[var(--bp-gutter)]` : BP_DETAIL_HEADING}>
+        {t("Characters")}
+      </h2>
       <div data-bp-scroll-x className={BP_DETAIL_TRACK}>
         {characters.map((c) => (
           <BpCharacterCell
             key={c.id}
             character={c}
             favorite={has(String(c.id))}
+            studio={studio}
             onToggle={() => toggle({ id: String(c.id), name: c.name, image: c.image })}
           />
         ))}

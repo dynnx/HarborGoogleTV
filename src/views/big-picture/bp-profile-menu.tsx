@@ -89,7 +89,7 @@ export function BpProfileMenu({ onHint }: { onHint: HintFn }) {
             identity ring needs its own layer above it. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-full"
+          className="pointer-events-none absolute inset-0 rounded-full [[data-bp-studio]_&]:hidden"
           style={{
             boxShadow: `inset 0 0 0 2px ${color || "var(--bp-edge-2)"}`,
           }}

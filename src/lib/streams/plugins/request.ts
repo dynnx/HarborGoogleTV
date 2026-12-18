@@ -1,7 +1,9 @@
 import { meta as cinemetaMeta } from "@/lib/cinemeta";
 import { tmdbIdFromImdb } from "@/lib/providers/tmdb/tmdb-imdb-resolve";
 import type { StreamRequest } from "../addons";
+import { animeFor } from "./anime";
 import { parseCapstanId } from "./extension/detail";
+import { isForeignFormat } from "./foreign";
 import { settingsValuesFor } from "./source";
 import type { InstalledStreamPlugin, StreamPluginRequest } from "./types";
 
@@ -148,6 +150,7 @@ export async function buildPluginRequest(
   // that page rather than to find one by name.
   const listedAt = parseCapstanId(pickedId);
   const fromId = episodeFromId(pickedId);
+  const anime = isForeignFormat(plugin.format) ? await animeFor(req) : undefined;
   let tmdb = tmdbFromIds(req.ids, kind);
   if (!tmdb && imdbId) tmdb = await resolveTmdb(imdbId, type, tmdbKey);
   let title = ctx?.title?.trim() ?? "";
@@ -173,5 +176,6 @@ export async function buildPluginRequest(
     url: listedAt?.url,
     providerId: listedAt?.providerId,
     settings: settingsValuesFor(plugin),
+    ...(anime !== undefined && { anime }),
   };
 }

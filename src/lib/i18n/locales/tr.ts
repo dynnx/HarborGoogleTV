@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./tr/ebook-sources";
 import settingsRefinements from "./tr/settings-refinements";
+import bpSettingsLook from "./tr/bp-settings-look";
 import miscA from "./tr/misc-a";
 import miscB from "./tr/misc-b";
 import miscC from "./tr/misc-c";
@@ -307,6 +308,7 @@ const tr: Record<string, string> = {
   ...coverage,
   ...subtitles,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -448,9 +450,21 @@ const tr: Record<string, string> = {
     "Refract izleme listesi değişikliğini doğrulayamadı. Tekrar dene.",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default tr;
 import videoCast from "./tr/video-cast";
 import castStudio from "./tr/cast-studio";
 import externalAudio from "./tr/external-audio";
+import foreignAddons from "./tr/foreign-addons";
+import ownServers from "./tr/own-servers";
+import videoSites from "./tr/video-sites";
+import readerPlugins from "./tr/reader-plugins";
+import menuPosition from "./tr/menu-position";
+import googleTvStudio from "./tr/google-tv-studio";

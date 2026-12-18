@@ -73,6 +73,7 @@ export const DURABLE_PREFIXES = [
   "harbor.music.listening-profiles.v1",
   // Home-server connections (tokens stay in secrets.json), auto-download series and kids' quiz stars.
   "harbor.media-server.connections.v1",
+  "harbor.own-servers.v1",
   "harbor.auto-download.v1",
   "harbor.kids.learn.v1",
   // How manga is read: layouts and languages picked per title, and the reader's own choices.

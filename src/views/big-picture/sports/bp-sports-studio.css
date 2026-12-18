@@ -1,0 +1,129 @@
+/* Studio look for Sports and Video sites. Every rule needs data-bp-studio, so
+   Harbor classic never matches one. The bp-sp- classes do nothing without it. */
+[data-bp-root][data-bp-studio] .bp-sp-label {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink-muted);
+}
+[data-bp-root][data-bp-studio] .bp-sp-small {
+  font-size: clamp(12.5px, 1.75vh, 19px);
+}
+[data-bp-root][data-bp-studio] .bp-sp-gone {
+  display: none;
+}
+[data-bp-root][data-bp-studio] .bp-sp-flat {
+  filter: none;
+}
+
+/* Cards and panels: one flat step up from the page, no outline. */
+[data-bp-root][data-bp-studio] .bp-sp-card {
+  border-color: transparent;
+  background-color: var(--color-elevated);
+}
+[data-bp-root][data-bp-studio] .bp-sp-card.bp-sp-round {
+  border-radius: var(--bp-r-lg);
+}
+[data-bp-root][data-bp-studio] .bp-sp-card[data-bp-tile][data-bp-focus="true"]:not(.bp-sp-still) {
+  background-color: var(--color-raised);
+}
+[data-bp-root][data-bp-studio] .bp-sp-card[aria-pressed="true"] {
+  background-color: var(--color-raised);
+}
+[data-bp-root][data-bp-studio] .bp-sp-card[aria-pressed="true"] .text-ink-muted {
+  color: var(--color-ink);
+}
+[data-bp-root][data-bp-studio] .bp-sp-check {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+/* A row inside a dialog, which is already one step up. */
+[data-bp-root][data-bp-studio] .bp-sp-cell:not([data-bp-focus="true"]) {
+  border-color: transparent;
+  background-color: var(--color-raised);
+}
+[data-bp-root][data-bp-studio] .bp-sp-cell[data-bp-focus="true"] :is(.text-ink, .text-ink-subtle) {
+  color: inherit;
+}
+[data-bp-root][data-bp-studio] .bp-sp-cell[data-bp-focus="true"] .text-ink-subtle {
+  color: var(--bps-on-ink-muted);
+}
+[data-bp-root][data-bp-studio] .bp-sp-plate {
+  background-color: var(--color-elevated);
+}
+
+[data-bp-root][data-bp-studio] .bp-sp-pill {
+  border-color: transparent;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+[data-bp-root][data-bp-studio] .bp-sp-pill:not([data-bp-focus="true"]):not([aria-pressed="true"]) {
+  background-color: var(--color-raised);
+  color: var(--color-ink);
+}
+[data-bp-root][data-bp-studio] .bp-sp-pill[aria-pressed="true"]:not([data-bp-focus="true"]) {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+[data-bp-root][data-bp-studio] .bp-sp-field {
+  border-color: transparent;
+  border-radius: 9999px;
+  background-color: var(--color-raised);
+}
+[data-bp-root][data-bp-studio] .bp-sp-field[data-lit="true"] {
+  box-shadow: var(--bps-ring);
+}
+[data-bp-root][data-bp-studio] .bp-sp-bar {
+  background: var(--color-canvas);
+}
+
+/* Days */
+[data-bp-root][data-bp-studio] .bp-sp-day {
+  border-color: transparent;
+}
+[data-bp-root][data-bp-studio] .bp-sp-day:not([aria-pressed="true"]):not([data-bp-focus="true"]) {
+  background-color: var(--color-elevated);
+  color: var(--color-ink-muted);
+}
+[data-bp-root][data-bp-studio] .bp-sp-day .bp-sp-label {
+  color: inherit;
+}
+[data-bp-root][data-bp-studio] .bp-sp-live {
+  --bp-live: var(--color-danger);
+}
+
+/* Numbers drawn as shapes: the first side is white, the other one grey. */
+[data-bp-root][data-bp-studio] .bp-sp-fill {
+  background-color: var(--color-ink);
+}
+[data-bp-root][data-bp-studio] .bp-sp-home {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+/* Room for the ring of the first button inside the scroller. */
+[data-bp-root][data-bp-studio] .bp-sp-room {
+  margin-block: -8px 8px;
+  padding-block: 8px;
+}
+/* Room for the ring at the ends of a strip. Beats the row's own inline spacing. */
+[data-bp-root][data-bp-studio] .bp-sp-strip {
+  margin: -14px !important;
+  padding: 14px !important;
+}
+[data-bp-root][data-bp-studio] .bp-sp-strip.bp-sp-under {
+  margin-top: -4px !important;
+}
+[data-bp-root][data-bp-studio] .bp-sp-cell[data-bp-tile][data-bp-focus="true"] {
+  transform: scale(1.008);
+}
+[data-bp-root][data-bp-studio] .bp-sp-field input {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Covers the page behind it, so no text shows through. */
+[data-bp-root][data-bp-studio] .bp-sp-page {
+  background: var(--color-canvas);
+}

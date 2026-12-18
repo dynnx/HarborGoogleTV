@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Library, Puzzle, Search, Shuffle, SlidersHorizontal } from "lucide-react";
+import { BookOpen, Library, Puzzle, Search, Shuffle, SlidersHorizontal } from "lucide-react";
 import { pushBigPicture } from "@/lib/big-picture";
 import {
   filterCount,
@@ -22,10 +22,13 @@ import { CONTINUE_READING_LIMIT, useMangaProgressList } from "@/lib/manga-progre
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { observe } from "@/lib/visibility";
 import { BP_POSTER_COLUMNS, BpGrid } from "../bp-grid";
+import { useBpNoTitle } from "../bp-focus-meta";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipDivider, BpChipRow } from "../bp-library-chips";
 import { BpLibraryFilters, type BpFilterGroup } from "../bp-library-filters";
 import { BP_ROW_TITLE } from "../bp-row-header";
+import { BP_STUDIO_GAP, BpCoversLoading } from "../extensions/bp-room";
+import { BpsButton, BpsButtonRow, BpsEmptyState, useBpStudio } from "../studio";
 import { BpMangaCard, BpMangaRow } from "./bp-manga-card";
 import { bpMangaFacts } from "./bp-manga-facts";
 import {
@@ -41,10 +44,12 @@ const ICON = { size: 18, strokeWidth: 2.2 } as const;
 
 function BpMangaHeader() {
   const t = useBpT();
+  const studio = useBpStudio();
   const listing = useFocusedBpManga();
   const art = useProxiedImageSrc(listing?.banner ?? listing?.cover);
   return (
     <header className="relative h-[clamp(128px,25vh,300px)] shrink-0 px-[var(--bp-gutter)]">
+      {studio && !listing && <h1 className="bp-page-title">{t("Manga")}</h1>}
       {listing && (
         <div
           key={listing.key}
@@ -66,11 +71,11 @@ function BpMangaHeader() {
             <h1 className="line-clamp-2 font-display text-[clamp(22px,4vh,54px)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
               {listing.title}
             </h1>
-            <p className="truncate text-[clamp(12px,1.7vh,20px)] font-semibold text-ink-muted">
+            <p className="truncate text-[clamp(12px,1.7vh,20px)] font-semibold text-ink-muted [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:font-medium">
               {bpMangaFacts(listing, t)}
             </p>
             {listing.synopsis && (
-              <p className="line-clamp-3 text-[clamp(12px,1.7vh,20px)] leading-[1.45] text-ink-subtle">
+              <p className="line-clamp-3 text-[clamp(12px,1.7vh,20px)] leading-[1.45] text-ink-subtle [[data-bp-studio]_&]:line-clamp-2 [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:text-ink-muted">
                 {listing.synopsis}
               </p>
             )}
@@ -141,7 +146,9 @@ function BpMangaFilters({
 }
 
 export function BpManga() {
+  useBpNoTitle();
   const t = useBpT();
+  const studio = useBpStudio();
   const browse = useBpMangaBrowse();
   const { any, ready } = useBpMangaSourceList();
   const progress = useMangaProgressList();
@@ -246,7 +253,11 @@ export function BpManga() {
       >
         {/* Numbered rows: Up and Down step from one to the next, however far apart
             their cards sit sideways. */}
-        <div className="flex flex-col gap-[clamp(12px,2vh,28px)]">
+        <div
+          className={`flex flex-col ${
+            studio ? "gap-[var(--bp-row-gap)]" : "gap-[clamp(12px,2vh,28px)]"
+          }`}
+        >
           <div data-bp-rail-row={row()}>
             <BpChipRow>
               <BpChip
@@ -285,7 +296,7 @@ export function BpManga() {
                     <span className="text-[clamp(15px,2.2vh,26px)] font-semibold text-ink">
                       {t("Add a source to start reading")}
                     </span>
-                    <span className="text-[clamp(12px,1.7vh,20px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
+                    <span className="text-[clamp(12px,1.7vh,20px)] text-ink-subtle group-data-[bp-focus=true]:text-ink [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)]">
                       {t(
                         "Harbor lists the titles. Extensions such as {names} bring the chapters.",
                         {
@@ -368,14 +379,50 @@ export function BpManga() {
           </div>
         </div>
         {browse.items.length > 0 && (
-          <BpGrid columns={BP_POSTER_COLUMNS}>
+          <BpGrid columns={BP_POSTER_COLUMNS} gap={studio ? BP_STUDIO_GAP : undefined}>
             {browse.items.map((listing) => (
               <BpMangaCard key={listing.key} listing={listing} row="all" fluid onOpen={open} />
             ))}
           </BpGrid>
         )}
         <div ref={sentinel} className="h-px w-full" />
-        {browse.failed ? (
+        {studio && browse.items.length === 0 ? (
+          browse.failed ? (
+            <BpsEmptyState
+              icon={<BookOpen size={28} strokeWidth={1.8} />}
+              title={t("AniList isn't answering right now.")}
+              action={
+                <BpsButton tone="primary" restoreKey="manga:retry" onSelect={browse.retry}>
+                  {t("Try again")}
+                </BpsButton>
+              }
+            />
+          ) : browse.loading || browse.hasMore ? (
+            <BpCoversLoading columns={BP_POSTER_COLUMNS} />
+          ) : (
+            <BpsEmptyState
+              icon={<Search size={28} strokeWidth={1.8} />}
+              title={t("Nothing matches.")}
+              action={
+                <BpsButton
+                  restoreKey="manga:empty-filters"
+                  onSelect={() => setDraft(browse.filter)}
+                >
+                  {t("Filters")}
+                </BpsButton>
+              }
+            />
+          )
+        ) : studio && browse.failed ? (
+          <BpsButtonRow className="pb-[clamp(14px,2.4vh,28px)]">
+            <p className="text-[clamp(14.5px,2.05vh,22px)] text-ink-muted">
+              {t("AniList isn't answering right now.")}
+            </p>
+            <BpsButton restoreKey="manga:retry" onSelect={browse.retry}>
+              {t("Try again")}
+            </BpsButton>
+          </BpsButtonRow>
+        ) : browse.failed ? (
           <BpChipRow>
             <p className="text-[clamp(13px,1.8vh,21px)] text-ink-subtle">
               {t("AniList isn't answering right now.")}

@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { User } from "lucide-react";
+import { useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
+import { Film, User } from "lucide-react";
 import { AWARD_CATALOG } from "@/lib/awards-catalog";
 import { pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
@@ -21,11 +21,14 @@ import { BpCreditRow, BpCreditRowSkeleton, BpFilterRow } from "./bp-person-credi
 import { useBpPerson, type BpFilmSectionId, type BpPersonAward } from "./use-bp-person";
 import { useBpT } from "./bp-i18n";
 import { BP_DETAIL_HEADING } from "./detail/bp-detail-chrome";
+import { BpsBadge, BpsButton, BpsButtonRow, BpsEmptyState, useBpStudio } from "./studio";
 
 // One record for the drawn width and the requested one, the rule bp-art states.
 // h632 is 421 wide and this box floors at 132 on a television, so the page's
 // largest single image was decoding roughly four times the pixels it paints.
 const PORTRAIT: BpArtBox = { min: 132, vw: 11, max: 226 };
+const STUDIO_PORTRAIT: BpArtBox = { min: 132, vw: 12.8, max: 260 };
+const STUDIO_PAGE = { "--bp-detail-heading": "var(--bp-row-title)" } as CSSProperties;
 
 const SORTS: Array<{ value: FilmographySort; label: string }> = [
   { value: "popularity", label: "Popularity" },
@@ -65,6 +68,7 @@ function useBioClipped(text: string, expanded: boolean) {
 
 function BpPersonAwards({ awards }: { awards: BpPersonAward[] }) {
   const t = useBpT();
+  const studio = useBpStudio();
   if (awards.length === 0) return null;
 
   return (
@@ -81,14 +85,24 @@ function BpPersonAwards({ awards }: { awards: BpPersonAward[] }) {
         return (
           <span
             key={a.type}
-            className="flex shrink-0 items-center gap-[clamp(6px,0.6vw,12px)] rounded-full bg-[var(--bp-void)]/85 py-[clamp(3px,0.35vh,6px)] pe-[clamp(12px,1.05vw,21px)] ps-[clamp(5px,0.45vw,9px)] ring-1 ring-[var(--bp-edge-2)]"
+            className={`flex shrink-0 items-center gap-[clamp(6px,0.6vw,12px)] rounded-full py-[clamp(3px,0.35vh,6px)] pe-[clamp(12px,1.05vw,21px)] ps-[clamp(5px,0.45vw,9px)] ${
+              studio ? "bg-elevated" : "bg-[var(--bp-void)]/85 ring-1 ring-[var(--bp-edge-2)]"
+            }`}
           >
             <BpAwardMark type={a.type} size="clamp(38px, 4.4vh, 64px)" />
             <span className="flex flex-col leading-tight">
-              <span className="text-[clamp(11.5px,1.6vh,18px)] font-bold tabular-nums text-ink">
+              <span
+                className={`tabular-nums text-ink ${
+                  studio
+                    ? "text-[clamp(13px,1.85vh,20px)] font-semibold"
+                    : "text-[clamp(11.5px,1.6vh,18px)] font-bold"
+                }`}
+              >
                 {headline}
                 {won && a.nominations > 0 && (
-                  <span className="ms-[0.45em] font-semibold text-ink-subtle">
+                  <span
+                    className={`ms-[0.45em] text-ink-subtle ${studio ? "font-medium" : "font-semibold"}`}
+                  >
                     {a.nominations === 1
                       ? t("{n} nom", { n: a.nominations })
                       : t("{n} noms", { n: a.nominations })}
@@ -100,7 +114,13 @@ function BpPersonAwards({ awards }: { awards: BpPersonAward[] }) {
                   shorthands exist as catalog keys, so t() here produced a
                   translated headline stacked over an untranslated body name on
                   the three commonest awards in the set. */}
-              <span className="text-[clamp(9px,1.2vh,13px)] font-semibold uppercase tracking-[0.15em] text-ink-subtle">
+              <span
+                className={
+                  studio
+                    ? "text-[clamp(12px,1.65vh,18px)] text-ink-muted"
+                    : "text-[clamp(9px,1.2vh,13px)] font-semibold uppercase tracking-[0.15em] text-ink-subtle"
+                }
+              >
                 {AWARD_CATALOG[a.type]?.shorthand ?? t("Award")}
               </span>
             </span>
@@ -121,6 +141,7 @@ export function BpPerson({
   onSelect: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const {
     person,
     loading,
@@ -271,131 +292,224 @@ export function BpPerson({
     // which is not a place this shell has.
     rows.push({
       key: "empty",
-      node:
-        total > 0 ? (
-          <BpEmptyState
-            message={t("No titles clear that rating.")}
-            action={t("Any rating")}
-            onAction={() => setMinRating(0)}
-          />
-        ) : hasKey ? (
-          <BpEmptyState message={t("No filmography on record.")} />
-        ) : (
-          <BpEmptyState
-            message={t("Filmographies come from TMDB. Add a key in Setup to fill this page.")}
-            action={t("Open Setup")}
-            icon="setup"
-            onAction={() => pushBigPicture({ kind: "settings" })}
-          />
-        ),
+      node: studio ? (
+        <BpsEmptyState
+          icon={<Film size={26} strokeWidth={1.75} />}
+          title={total > 0 ? t("No titles clear that rating.") : t("No filmography on record.")}
+          description={
+            total === 0 && !hasKey
+              ? t("Filmographies come from TMDB. Add a key in Setup to fill this page.")
+              : undefined
+          }
+          action={
+            total > 0 ? (
+              <BpsButton onSelect={() => setMinRating(0)}>{t("Any rating")}</BpsButton>
+            ) : hasKey ? undefined : (
+              <BpsButton
+                tone="primary"
+                autofocus
+                onSelect={() => pushBigPicture({ kind: "settings" })}
+              >
+                {t("Open Setup")}
+              </BpsButton>
+            )
+          }
+        />
+      ) : total > 0 ? (
+        <BpEmptyState
+          message={t("No titles clear that rating.")}
+          action={t("Any rating")}
+          onAction={() => setMinRating(0)}
+        />
+      ) : hasKey ? (
+        <BpEmptyState message={t("No filmography on record.")} />
+      ) : (
+        <BpEmptyState
+          message={t("Filmographies come from TMDB. Add a key in Setup to fill this page.")}
+          action={t("Open Setup")}
+          icon="setup"
+          onAction={() => pushBigPicture({ kind: "settings" })}
+        />
+      ),
     });
   }
 
   return (
     <div
       data-bp-scroll-y
-      className="h-full overflow-y-auto pb-[var(--bp-hint-h)] pt-[var(--bp-page-top)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      style={studio ? STUDIO_PAGE : undefined}
+      className={`h-full overflow-y-auto pb-[var(--bp-hint-h)] pt-[var(--bp-page-top)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        studio ? "bg-canvas" : ""
+      }`}
     >
-      <div className="flex flex-col gap-[clamp(9px,1.15vh,18px)] px-[var(--bp-gutter)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]">
-        <div className="flex items-end gap-[clamp(16px,1.8vw,34px)]">
+      {studio ? (
+        <div className="flex items-center gap-[clamp(24px,3vw,60px)] px-[var(--bp-gutter)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]">
           <span
-            className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-lg)] bg-[var(--bp-panel-2)] shadow-[0_24px_60px_-22px_rgba(0,0,0,0.85)]"
-            style={{ width: bpBoxCss(PORTRAIT), aspectRatio: "2 / 3" }}
+            className="relative flex shrink-0 items-center justify-center self-start overflow-hidden rounded-[var(--bp-r-lg)] bg-elevated"
+            style={{ width: bpBoxCss(STUDIO_PORTRAIT), aspectRatio: "2 / 3" }}
           >
-            {person?.profilePath ? (
+            <User size={34} className="text-ink-muted" strokeWidth={1.75} />
+            {person?.profilePath && (
               <img
-                src={bpCardArt(`${IMG}/h632${person.profilePath}`, bpBoxPx(PORTRAIT))}
+                key={person.profilePath}
+                src={bpCardArt(`${IMG}/h632${person.profilePath}`, bpBoxPx(STUDIO_PORTRAIT))}
                 alt=""
                 decoding="async"
-                className="h-full w-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.style.visibility = "hidden";
+                }}
+                className="absolute inset-0 h-full w-full object-cover"
               />
-            ) : (
-              <User size={34} className="text-ink-subtle" strokeWidth={1.7} />
             )}
           </span>
-
-          <div className="flex min-w-0 flex-col gap-[clamp(4px,0.6vh,10px)] pb-[clamp(4px,0.8vh,14px)]">
-            {(person?.knownForDepartment || deptRank != null) && (
-              <div className="flex flex-wrap items-center gap-[clamp(7px,0.7vw,14px)]">
-                {person?.knownForDepartment && (
-                  <span
-                    data-bp-eyebrow
-                    className="text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle"
-                  >
-                    {departmentLabel}
-                  </span>
-                )}
-                {/* A rank is neither actionable nor live, so it stays unsaturated
-                    and there is no Top 100 route on this shell to open. It reads
-                    from contrast and placement, not colour, and never focuses. */}
+          <div className="flex min-w-0 flex-1 flex-col gap-[clamp(6px,1vh,14px)]">
+            {(departmentLabel || deptRank != null) && (
+              <div className="flex flex-wrap items-center gap-[clamp(8px,0.8vw,16px)] text-[clamp(14px,2vh,22px)] font-medium text-ink-muted">
+                {departmentLabel}
                 {deptRank != null && (
-                  <span className="rounded-full bg-[var(--bp-void)]/85 px-[clamp(9px,0.85vw,16px)] py-[clamp(2px,0.3vh,5px)] text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.14em] tabular-nums text-ink ring-1 ring-[var(--bp-edge-2)]">
-                    {t("Top {n}", { n: deptRank })}
-                  </span>
+                  <BpsBadge tone="neutral">{t("Top {n}", { n: deptRank })}</BpsBadge>
                 )}
               </div>
             )}
             <h1
               data-bp-person-name
-              className="font-display text-[clamp(26px,4.6vh,64px)] font-semibold leading-[1.04] tracking-[-0.025em] text-ink"
+              className="font-display text-[clamp(32px,5.6vh,64px)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink"
             >
               {person?.name ?? name}
             </h1>
             {facts.length > 0 && (
-              <div
+              <p
                 data-bp-person-facts
-                className="flex flex-wrap items-center gap-x-[clamp(9px,1vw,18px)] gap-y-1 text-[clamp(12px,1.7vh,20px)] font-semibold text-ink-muted"
+                className="text-[clamp(14px,2vh,22px)] leading-[1.4] text-ink-muted"
               >
-                {facts.map((f, i) => (
-                  <span key={f} className="flex items-center gap-[clamp(9px,1vw,18px)]">
-                    {i > 0 && (
-                      <span aria-hidden className="opacity-35">
-                        •
-                      </span>
-                    )}
-                    {f}
-                  </span>
-                ))}
-              </div>
+                {facts.join("  ·  ")}
+              </p>
             )}
             <BpPersonAwards awards={awards} />
-          </div>
-        </div>
-
-        {bio && (
-          <p
-            ref={bioRef}
-            data-bp-person-bio
-            className={`max-w-[min(72vw,1180px)] text-[clamp(13px,1.85vh,22px)] leading-[1.62] text-ink-subtle ${
-              expanded ? "" : "line-clamp-4"
-            }`}
-          >
-            {bio}
-          </p>
-        )}
-      </div>
-
-      {clipped && (
-        <div data-bp-row data-bp-row-key="bio" style={{ containIntrinsicSize: "auto 76px" }}>
-          <div className="flex px-[var(--bp-gutter)] pt-[clamp(7px,0.9vh,14px)]">
-            <div data-bp-scroll-x className="flex">
-              <button
-                type="button"
-                data-bp-focusable
-                data-bp-chip
-                data-bp-filter-chip
-                data-bp-restore-key="person-bio"
-                onClick={() => {
-                  SFX.click();
-                  setExpanded((v) => !v);
-                }}
-                className="h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full border border-[var(--bp-edge)] px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold text-ink-subtle transition-colors duration-[var(--bp-dur-fast)]"
+            {bio && (
+              <p
+                ref={bioRef}
+                data-bp-person-bio
+                className={`max-w-[min(62vw,1080px)] text-[clamp(14.5px,2.05vh,22px)] leading-[1.5] text-ink-muted ${
+                  expanded ? "" : "line-clamp-3"
+                }`}
               >
-                {expanded ? t("Show less") : t("Read more")}
-              </button>
-            </div>
+                {bio}
+              </p>
+            )}
+            {clipped && (
+              <BpsButtonRow className="mt-[clamp(4px,0.6vh,10px)]">
+                <BpsButton restoreKey="person-bio" onSelect={() => setExpanded((v) => !v)}>
+                  {expanded ? t("Show less") : t("Read more")}
+                </BpsButton>
+              </BpsButtonRow>
+            )}
           </div>
         </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-[clamp(9px,1.15vh,18px)] px-[var(--bp-gutter)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]">
+            <div className="flex items-end gap-[clamp(16px,1.8vw,34px)]">
+              <span
+                className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-lg)] bg-[var(--bp-panel-2)] shadow-[0_24px_60px_-22px_rgba(0,0,0,0.85)]"
+                style={{ width: bpBoxCss(PORTRAIT), aspectRatio: "2 / 3" }}
+              >
+                {person?.profilePath ? (
+                  <img
+                    src={bpCardArt(`${IMG}/h632${person.profilePath}`, bpBoxPx(PORTRAIT))}
+                    alt=""
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <User size={34} className="text-ink-subtle" strokeWidth={1.7} />
+                )}
+              </span>
+
+              <div className="flex min-w-0 flex-col gap-[clamp(4px,0.6vh,10px)] pb-[clamp(4px,0.8vh,14px)]">
+                {(person?.knownForDepartment || deptRank != null) && (
+                  <div className="flex flex-wrap items-center gap-[clamp(7px,0.7vw,14px)]">
+                    {person?.knownForDepartment && (
+                      <span
+                        data-bp-eyebrow
+                        className="text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle"
+                      >
+                        {departmentLabel}
+                      </span>
+                    )}
+                    {/* A rank is neither actionable nor live, so it stays unsaturated
+                    and there is no Top 100 route on this shell to open. It reads
+                    from contrast and placement, not colour, and never focuses. */}
+                    {deptRank != null && (
+                      <span className="rounded-full bg-[var(--bp-void)]/85 px-[clamp(9px,0.85vw,16px)] py-[clamp(2px,0.3vh,5px)] text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.14em] tabular-nums text-ink ring-1 ring-[var(--bp-edge-2)]">
+                        {t("Top {n}", { n: deptRank })}
+                      </span>
+                    )}
+                  </div>
+                )}
+                <h1
+                  data-bp-person-name
+                  className="font-display text-[clamp(26px,4.6vh,64px)] font-semibold leading-[1.04] tracking-[-0.025em] text-ink"
+                >
+                  {person?.name ?? name}
+                </h1>
+                {facts.length > 0 && (
+                  <div
+                    data-bp-person-facts
+                    className="flex flex-wrap items-center gap-x-[clamp(9px,1vw,18px)] gap-y-1 text-[clamp(12px,1.7vh,20px)] font-semibold text-ink-muted"
+                  >
+                    {facts.map((f, i) => (
+                      <span key={f} className="flex items-center gap-[clamp(9px,1vw,18px)]">
+                        {i > 0 && (
+                          <span aria-hidden className="opacity-35">
+                            •
+                          </span>
+                        )}
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <BpPersonAwards awards={awards} />
+              </div>
+            </div>
+
+            {bio && (
+              <p
+                ref={bioRef}
+                data-bp-person-bio
+                className={`max-w-[min(72vw,1180px)] text-[clamp(13px,1.85vh,22px)] leading-[1.62] text-ink-subtle ${
+                  expanded ? "" : "line-clamp-4"
+                }`}
+              >
+                {bio}
+              </p>
+            )}
+          </div>
+
+          {clipped && (
+            <div data-bp-row data-bp-row-key="bio" style={{ containIntrinsicSize: "auto 76px" }}>
+              <div className="flex px-[var(--bp-gutter)] pt-[clamp(7px,0.9vh,14px)]">
+                <div data-bp-scroll-x className="flex">
+                  <button
+                    type="button"
+                    data-bp-focusable
+                    data-bp-chip
+                    data-bp-filter-chip
+                    data-bp-restore-key="person-bio"
+                    onClick={() => {
+                      SFX.click();
+                      setExpanded((v) => !v);
+                    }}
+                    className="h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full border border-[var(--bp-edge)] px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold text-ink-subtle transition-colors duration-[var(--bp-dur-fast)]"
+                  >
+                    {expanded ? t("Show less") : t("Read more")}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       <div className="mt-[clamp(22px,3.2vh,50px)] flex flex-col gap-[var(--bp-row-gap)]">

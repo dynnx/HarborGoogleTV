@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { useView } from "@/lib/view";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useSectionBack } from "@/lib/section-back";
 import { openExternalUrlStrict } from "@/lib/window";
@@ -59,7 +60,10 @@ function SpooktoberContent({ active, onBack, playlistRequest, entryToken }: Spoo
   const host = useRef<HTMLDivElement>(null);
   const playlistReturnFocus = useRef<HTMLElement | null>(null);
   const runtime = useRef<Runtime | null>(null);
-  const [playlist, setPlaylist] = useState<string | null>(playlistRequest?.id ?? null);
+  const musicEnabled = useInstallFeatures().music;
+  const [playlist, setPlaylist] = useState<string | null>(
+    musicEnabled ? (playlistRequest?.id ?? null) : null,
+  );
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [linkFailed, setLinkFailed] = useState(false);
@@ -68,8 +72,8 @@ function SpooktoberContent({ active, onBack, playlistRequest, entryToken }: Spoo
   const visibility = useRef(isVisible);
   visibility.current = isVisible;
   useEffect(() => {
-    if (playlistRequest) setPlaylist(playlistRequest.id);
-  }, [playlistRequest]);
+    if (musicEnabled && playlistRequest) setPlaylist(playlistRequest.id);
+  }, [musicEnabled, playlistRequest]);
   const back = useCallback(() => {
     if (playlist) {
       const origin = playlistReturnFocus.current;
@@ -93,6 +97,7 @@ function SpooktoberContent({ active, onBack, playlistRequest, entryToken }: Spoo
       return;
     }
     if (message.intent === "playlist" && message.id && SPOOKTOBER_PLAYLISTS.has(message.id)) {
+      if (!musicEnabled) return;
       const focused = host.current?.shadowRoot?.activeElement;
       playlistReturnFocus.current = focused instanceof HTMLElement ? focused : null;
       setPlaylist(message.id);
@@ -195,10 +200,11 @@ function SpooktoberContent({ active, onBack, playlistRequest, entryToken }: Spoo
     if (!ready || !root) return;
     const style = document.createElement("style");
     style.dataset.harborTheme = "";
-    style.textContent = playingMarkStyles + nativeTheme;
+    style.textContent =
+      playingMarkStyles + nativeTheme + (musicEnabled ? "" : ".playlist-world{display:none}");
     root.append(style);
     return () => style.remove();
-  }, [ready, nativeTheme, playingMarkStyles]);
+  }, [ready, nativeTheme, playingMarkStyles, musicEnabled]);
 
   return (
     <div className="spooktober-native-view">

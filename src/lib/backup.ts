@@ -290,6 +290,14 @@ function isPortable(key: string): boolean {
   // Proves this device, and only this one, to the iPhones it was paired with.
   if (key === "harbor.tvlink.identity.v1" || key.startsWith("harbor.tvlink.vault.v1."))
     return false;
+  // The same the other way round: what lets this device play on other Harbors.
+  if (key === "harbor.tvlink.harbors.v1") return false;
+  // Who this device is on the network, and who may control it. Two devices with one id hide from each other.
+  if (key === "harbor.tvlink.id" || key === "harbor.tvlink.devices.v1") return false;
+  // This device's own sign-in to GitHub, and which of its profiles is which there.
+  if (key.startsWith("harbor.github.")) return false;
+  // A PIN as it was typed, kept only so that it can go sealed to this person's other devices.
+  if (key.startsWith("harbor.pin.v1.")) return false;
   // A link back to a watch party on this device, not something to restore elsewhere.
   if (key === "harbor.together.lastRoom") return false;
   return true;

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CalendarClock, ChevronLeft, KeyRound, Tv } from "lucide-react";
+import { CalendarClock, Check, ChevronLeft, KeyRound, Tv } from "lucide-react";
 import {
   EMPTY_PLAYLIST_FORM,
   materializePlaylistEntry,
@@ -12,7 +12,14 @@ import { usePlaylists, writePlaylists } from "@/lib/iptv/playlists-store";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
 import { BpLiveSuggestions, useBpLiveSuggestions } from "./bp-live-suggestions";
+import { BpsButton, bpsFocus, useBpStudio } from "./studio";
 import { BpOnboardField } from "./onboarding/bp-onboard-field";
+
+const HEADING = "font-display text-[clamp(30px,3.9vh,40px)] font-semibold leading-tight text-ink";
+const INTRO = "max-w-[70ch] text-[clamp(17px,2.3vh,22px)] font-medium leading-snug text-ink-subtle";
+const STUDIO_HEADING =
+  "text-[clamp(20px,2.9vh,32px)] font-semibold leading-[1.25] tracking-[-0.01em] text-ink";
+const STUDIO_INTRO = "max-w-[70ch] text-[clamp(14.5px,2.05vh,22px)] leading-[1.5] text-ink-muted";
 
 type Field = { key: string; label: string; placeholder: string; secret?: boolean };
 
@@ -100,6 +107,7 @@ export function BpLiveSetup({
   backLabel?: string;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings, update } = useSettings();
   const playlists = usePlaylists();
   const [form, setForm] = useState<PlaylistFormValue>(EMPTY_PLAYLIST_FORM);
@@ -117,11 +125,16 @@ export function BpLiveSetup({
     ...fields.map((f) => f.key),
     "save",
   ];
+  const seedKind = !onBack && suggestions.length === 0;
   const rowAt = (key: string) => String(order.indexOf(key));
 
   const save = () => {
     if (!ready) return;
     SFX.click();
+    commit();
+  };
+
+  const commit = () => {
     const name = form.name.trim() || t("My playlist");
     const id = newPlaylistId();
     const entry = materializePlaylistEntry(id, { ...form, name });
@@ -143,14 +156,19 @@ export function BpLiveSetup({
           <button
             type="button"
             data-bp-focusable
-            data-bp-chip
+            data-bp-chip={studio ? undefined : true}
+            data-bps={studio ? "pill" : undefined}
             data-bp-autofocus="true"
             data-bp-restore-key="bp-live-setup-back"
             onClick={() => {
               SFX.close();
               onBack();
             }}
-            className="flex h-[clamp(48px,7vh,68px)] items-center gap-[clamp(7px,0.7vw,12px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(16px,1.5vw,28px)] text-[clamp(17px,2.2vh,22px)] font-bold text-ink"
+            className={
+              studio
+                ? "flex h-[clamp(44px,6.4vh,68px)] items-center gap-[8px] rounded-full bg-raised pe-[clamp(20px,1.8vw,36px)] ps-[clamp(14px,1.2vw,26px)] text-[clamp(15px,2.1vh,23px)] font-semibold text-ink"
+                : "flex h-[clamp(48px,7vh,68px)] items-center gap-[clamp(7px,0.7vw,12px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(16px,1.5vw,28px)] text-[clamp(17px,2.2vh,22px)] font-bold text-ink"
+            }
           >
             <ChevronLeft size={20} strokeWidth={2.4} />
             {backLabel ?? t("Settings")}
@@ -161,10 +179,8 @@ export function BpLiveSetup({
       {suggestions.length > 0 && (
         <>
           <div className="flex flex-col gap-[clamp(4px,0.6vh,9px)]">
-            <h2 className="font-display text-[clamp(30px,3.9vh,40px)] font-semibold leading-tight text-ink">
-              {t("Want free channels?")}
-            </h2>
-            <p className="max-w-[70ch] text-[clamp(17px,2.3vh,22px)] font-medium leading-snug text-ink-subtle">
+            <h2 className={studio ? STUDIO_HEADING : HEADING}>{t("Want free channels?")}</h2>
+            <p className={studio ? STUDIO_INTRO : INTRO}>
               {t(
                 "Pick a list to start watching. They are made by other people, and nothing is added until you say so.",
               )}
@@ -173,6 +189,7 @@ export function BpLiveSetup({
           <BpLiveSuggestions
             suggestions={suggestions}
             firstRow={order.indexOf(suggestions[0].id)}
+            seed={!onBack}
             onAdded={(id) => {
               onSaved?.(id);
               onDone?.();
@@ -182,10 +199,10 @@ export function BpLiveSetup({
       )}
 
       <div className="flex flex-col gap-[clamp(4px,0.6vh,9px)]">
-        <h2 className="font-display text-[clamp(30px,3.9vh,40px)] font-semibold leading-tight text-ink">
+        <h2 className={studio ? STUDIO_HEADING : HEADING}>
           {suggestions.length > 0 ? t("Or bring your own") : t("Set up Live TV")}
         </h2>
-        <p className="max-w-[70ch] text-[clamp(17px,2.3vh,22px)] font-medium leading-snug text-ink-subtle">
+        <p className={studio ? STUDIO_INTRO : INTRO}>
           {t("Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.")}
         </p>
       </div>
@@ -197,12 +214,41 @@ export function BpLiveSetup({
       >
         {KINDS.map((k) => {
           const on = k.id === form.kind;
+          if (studio) {
+            return (
+              <button
+                key={k.id}
+                {...bpsFocus({
+                  restoreKey: `live-setup-kind:${k.id}`,
+                  onSelect: () => setForm((f) => ({ ...f, kind: k.id })),
+                })}
+                data-bps="row"
+                data-bp-autofocus={seedKind && on ? "true" : undefined}
+                aria-pressed={on}
+                className={`group flex min-w-0 flex-1 flex-col items-start gap-[clamp(5px,0.7vh,11px)] rounded-[var(--bp-r-md)] bg-[var(--bp-glass)] p-[clamp(14px,1.4vw,26px)] text-start ${
+                  on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : ""
+                }`}
+              >
+                <span className="flex w-full items-start justify-between text-ink">
+                  {k.icon}
+                  {on && <Check aria-hidden size={22} strokeWidth={2.5} />}
+                </span>
+                <span className="mt-[4px] text-[clamp(16px,2.3vh,25px)] font-semibold text-ink">
+                  {t(k.label)}
+                </span>
+                <span className="text-[clamp(13.5px,1.9vh,20px)] leading-snug text-ink-muted">
+                  {t(k.sub)}
+                </span>
+              </button>
+            );
+          }
           return (
             <button
               key={k.id}
               type="button"
               data-bp-focusable
               data-bp-tile="wide"
+              data-bp-autofocus={seedKind && on ? "true" : undefined}
               data-bp-restore-key={`live-setup-kind:${k.id}`}
               onClick={() => {
                 SFX.click();
@@ -249,23 +295,29 @@ export function BpLiveSetup({
         data-bp-rail-row={rowAt("save")}
         className="flex items-center gap-[clamp(9px,0.9vw,16px)]"
       >
-        <button
-          type="button"
-          data-bp-focusable
-          data-bp-chip
-          disabled={!ready}
-          onClick={save}
-          // Never a resting --bp-touch fill: bp-tokens gives the FOCUSED chip
-          // exactly that fill, so a ready button and the D-pad cursor became the
-          // same object.
-          className={`flex h-[clamp(48px,6.8vh,80px)] items-center rounded-[var(--bp-r-md)] border px-[clamp(22px,2vw,40px)] text-[clamp(17px,2.2vh,24px)] font-semibold ${
-            ready
-              ? "border-transparent bg-[var(--bp-on)] text-ink"
-              : "border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-ink-subtle"
-          }`}
-        >
-          {t("Add playlist")}
-        </button>
+        {studio ? (
+          <BpsButton tone="primary" disabled={!ready} onSelect={commit}>
+            {t("Add playlist")}
+          </BpsButton>
+        ) : (
+          <button
+            type="button"
+            data-bp-focusable
+            data-bp-chip
+            disabled={!ready}
+            onClick={save}
+            // Never a resting --bp-touch fill: bp-tokens gives the FOCUSED chip
+            // exactly that fill, so a ready button and the D-pad cursor became the
+            // same object.
+            className={`flex h-[clamp(48px,6.8vh,80px)] items-center rounded-[var(--bp-r-md)] border px-[clamp(22px,2vw,40px)] text-[clamp(17px,2.2vh,24px)] font-semibold ${
+              ready
+                ? "border-transparent bg-[var(--bp-on)] text-ink"
+                : "border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-ink-subtle"
+            }`}
+          >
+            {t("Add playlist")}
+          </button>
+        )}
         <span className="text-[clamp(15px,1.9vh,18px)] font-medium text-ink-subtle">
           {t("Press OK on a field to type, or use the Harbor remote on your phone.")}
         </span>

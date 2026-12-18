@@ -10,6 +10,9 @@ import { prefetchBpHeroArt, prefetchBpRowNeighbours } from "./bp-art-prefetch";
 import { onBpCardVisible } from "./bp-card-visible";
 import { sameBpRowProps } from "./bp-row-same";
 import { bpRingMoving } from "./bp-ring-motion";
+import { useBpAnimeDates } from "./bp-anime-dates";
+import type { BpRowMix } from "./bp-home-mix";
+import { BpAnimeDayCard, BpAnimeEpisodeCard, BpLogoCard } from "./bp-mix-cards";
 
 const CHUNK = 10;
 const NEAR_END_PX = 900;
@@ -62,10 +65,13 @@ export function useBpNumerals(): ReadonlySet<string> {
   return useMemo(() => new Set(Array.isArray(raw) ? raw : []), [raw]);
 }
 
-// Desktop's gate, views/home/customizable-rows.tsx: numbered plus a full ten
-// titles. A short row falls back to plain posters rather than numbering to nine.
+// Desktop's gate, views/home/customizable-rows.tsx and isRowRanked: a row that
+// ships ranked (row.rank, such as Top 10) is numbered unless the user switched
+// it off, any other row only when switched on, and either way only with a full
+// ten titles. A short row falls back to plain posters rather than numbering to nine.
 export function bpRowShape(row: HomeRow, numerals: ReadonlySet<string>): BpTileShape {
-  return numerals.has(row.key) && row.metas.length >= RANK_MAX ? "rank" : "poster";
+  const ranked = numerals.has(row.key) !== !!row.rank;
+  return ranked && row.metas.length >= RANK_MAX ? "rank" : "poster";
 }
 
 function dedupe(existing: Meta[], incoming: Meta[]): Meta[] {
@@ -88,6 +94,7 @@ function BpRowBody({
   cornerOf,
   row,
   lead,
+  mix = "posters",
 }: {
   title: string;
   metas: Meta[];
@@ -97,6 +104,8 @@ function BpRowBody({
   cornerOf?: (meta: Meta) => ReactNode;
   row?: HomeRow;
   lead?: BpRowLead;
+  /** Which cards Studio's Home draws the row with. A ranked row keeps its numbered posters. */
+  mix?: BpRowMix;
 }) {
   const { settings } = useSettings();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -218,7 +227,30 @@ function BpRowBody({
     };
   }, [all, settings.tmdbKey, settings.heroFullQuality]);
 
+  const cards = ranked ? "posters" : mix;
+  const dates = useBpAnimeDates(all, shown, cards);
+
   if (all.length === 0) return null;
+
+  const card = (m: Meta, i: number) => {
+    const key = `${m.id}-${i}`;
+    const shared = {
+      meta: m,
+      onSelect,
+      autofocus: autofocusFirst && i === 0,
+      corner: cornerOf?.(m),
+    };
+    if (cards === "big" && i === 0)
+      return <BpLogoCard key={key} {...shared} index={i} size="big" />;
+    if (cards === "big") return <BpTile key={key} {...shared} bare />;
+    if (cards === "episodes" || cards === "days") {
+      const Card = cards === "days" ? BpAnimeDayCard : BpAnimeEpisodeCard;
+      return (
+        <Card key={key} {...shared} index={i} date={dates.dateOf(m)} settled={dates.settled(i)} />
+      );
+    }
+    return <BpTile key={key} {...shared} shape={shape} rank={ranked ? i + 1 : undefined} caption />;
+  };
 
   // The header is a SIBLING of the track, never a child of it, and the paging
   // above leans on that. Right at the last cell moves the ring onto the header's
@@ -241,17 +273,7 @@ function BpRowBody({
         data-bp-scroll-x
         className="flex gap-[var(--bp-track-gap)] overflow-x-auto px-[var(--bp-gutter)] pt-[clamp(12px,1.5vh,24px)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {all.slice(0, shown).map((m, i) => (
-          <BpTile
-            key={`${m.id}-${i}`}
-            meta={m}
-            shape={shape}
-            rank={ranked ? i + 1 : undefined}
-            onSelect={onSelect}
-            autofocus={autofocusFirst && i === 0}
-            corner={cornerOf?.(m)}
-          />
-        ))}
+        {all.slice(0, shown).map(card)}
       </div>
     </section>
   );

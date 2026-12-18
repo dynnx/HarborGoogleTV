@@ -69,7 +69,7 @@ test("Quick library remains available while game-only search and navigation stay
     "src/views/settings/theme-panel/theme-studio/nav-editor.tsx",
   ]) {
     const source = read(path);
-    assert.match(source, /const gamesEnabled = useInstallFeatures\(\)\.games;/);
-    assert.match(source, /\.id !== "games" \|\| gamesEnabled/);
+    assert.match(source, /const features = useInstallFeatures\(\);/);
+    assert.match(source, /isNavItemInstalled\(\w+\.id, features\)/);
   }
 });

@@ -17,20 +17,28 @@ import {
 } from "@/lib/sports/favourites";
 import { SportIcon } from "./sport-icon";
 import { LeagueLogo } from "./league-logo";
-import { SportsSelect } from "./sports-select";
 import { useSettings } from "@/lib/settings";
-import { PolymarketLogo } from "./polymarket-logo";
-import { useFollowedEsportsTeams } from "./esports-follow-button";
+import {
+  readFollowedEsportsTeams,
+  writeFollowedEsportsTeams,
+  type FollowedEsportsTeam,
+} from "@/lib/sports/esports-followed-teams";
+import { esportsGame } from "@/lib/sports/esports-catalog";
+import { esportsPickGames } from "@/lib/sports/esports-team-picks";
+import { PersonalizeEsportsTeams } from "./personalize-esports-teams";
 import { ensureDesktopNotifyPermission } from "@/lib/calendar";
 import { PersonalizeRows, SetupSwitch } from "./personalize-rows";
 import { matchesTeamSearch, normalizeSportsSearch } from "@/lib/sports/search-text";
+
+const ESPORTS_OPTION = "esports:";
 
 export function HubPersonalize({ selected, onClose }: { selected: string[]; onClose: () => void }) {
   const t = useT();
   const { settings, update } = useSettings();
   const fav = useFavourites();
-  const esportsTeams = useFollowedEsportsTeams();
-  const [showOdds, setShowOdds] = useState(settings.sportsShowOdds);
+  const [esportsTeams, setEsportsTeams] =
+    useState<FollowedEsportsTeam[]>(readFollowedEsportsTeams);
+  const [mainSports, setMainSports] = useState(settings.sportsMainSports);
   const [hiddenRows, setHiddenRows] = useState(settings.sportsHiddenRows);
   const [onlyMine, setOnlyMine] = useState(settings.sportsOnlyMyTeams);
   const [hideScores, setHideScores] = useState(settings.sportsHideScores);
@@ -59,6 +67,21 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
       !calendarDiscipline(l) &&
       !["combat", "boxing", "esports", "motorsport", "golf", "tennis"].includes(l.group),
   );
+  // Esports games sit next to the leagues, under their own prefix.
+  const esportsGames = esportsPickGames(leagues);
+  const pickedGame = esportsGames.find((game) => league === `${ESPORTS_OPTION}${game}`);
+  const teamOptions = [
+    ...teamLeagues.map((l) => ({
+      value: l.key,
+      label: getLeagueLabel(l),
+      icon: <LeagueLogo league={l} size={20} />,
+    })),
+    ...esportsGames.map((game) => ({
+      value: `${ESPORTS_OPTION}${game}`,
+      label: esportsGame(game)?.name ?? game,
+      icon: <SportIcon name="esports" size={20} />,
+    })),
+  ];
   useEffect(() => {
     if (step !== 2 || !teamLeagues.some((l) => l.key === league)) return;
     let alive = true;
@@ -111,9 +134,10 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
       setSaveError(true);
       return;
     }
+    if (esportsTeams !== readFollowedEsportsTeams()) writeFollowedEsportsTeams(esportsTeams);
     update({
       sportsLeagues: leagues,
-      sportsShowOdds: showOdds,
+      sportsMainSports: mainSports,
       sportsHiddenRows: hiddenRows,
       sportsOnlyMyTeams: onlyMine,
       sportsTeamReminders: teamReminders,
@@ -126,7 +150,7 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
       setChosenGroups([
         ...new Set(HUB_LEAGUES.filter((l) => leagues.includes(l.key)).map((l) => l.group)),
       ]);
-    if (step === 1) setLeague(teamLeagues[0]?.key || "");
+    if (step === 1) setLeague(teamOptions[0]?.value ?? "");
     setStep(step + 1);
     setQuery("");
     setError(false);
@@ -158,20 +182,14 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
       <div className="sh-setup-body">
         {saveError && <p role="alert">{t("Preferences could not be saved. Please try again.")}</p>}
         {step === 0 && (
-          <label className="sh-odds-option">
-            <span>
-              <strong className="sh-odds-option-heading">
-                {t("Show market odds")}
-                <PolymarketLogo decorative />
-              </strong>
-              <small>{t("Optional Polymarket prices on event details. Off by default.")}</small>
-            </span>
-            <input
-              type="checkbox"
-              checked={showOdds}
-              onChange={(event) => setShowOdds(event.target.checked)}
-            />
-          </label>
+          <SetupSwitch
+            title={t("Always show the main sports")}
+            description={t(
+              "Football, basketball, hockey, baseball, soccer and more, next to your own picks.",
+            )}
+            checked={mainSports}
+            onChange={setMainSports}
+          />
         )}
         {step === 0 && (
           <SetupSwitch
@@ -266,92 +284,108 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
                 }}
               />
             )}
-            {teamLeagues.length > 0 ? (
+            {teamOptions.length > 0 ? (
               <>
-                <div className="sh-select-label">
-                  <span>{t("League")}</span>
-                  <SportsSelect
-                    ariaLabel={t("League")}
-                    value={league}
-                    options={teamLeagues.map((l) => ({
-                      value: l.key,
-                      label: getLeagueLabel(l),
-                      left: <LeagueLogo league={l} size={20} />,
-                    }))}
-                    onChange={(value) => {
-                      setLeague(value);
-                      setQuery("");
-                      setRetry(0);
-                    }}
-                  />
-                </div>
-                <label className="sh-search">
-                  <Search size={18} />
-                  <input
-                    placeholder={t("Search teams")}
-                    aria-label={t("Search teams")}
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </label>
-                {!loading && !error && available.length > 0 && teamCatalogIsPartial(league) && (
-                  <p className="my-3 text-xs text-ink-muted" role="status">
-                    {t("This source provides a partial team list.")}
-                  </p>
-                )}
-                {loading ? (
-                  <p role="status">{t("Loading teams…")}</p>
-                ) : error ? (
-                  <div className="sh-empty">
-                    <p>
-                      {t(
-                        teamCatalogStatus(league) === "not-published"
-                          ? "Teams will appear when this competition announces its participants."
-                          : "Teams are unavailable right now. You can finish setup and try again later.",
-                      )}
-                    </p>
-                    <button className="sh-button" onClick={() => setRetry((n) => n + 1)}>
-                      {t("Retry")}
+                <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t("League")}>
+                  {teamOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={option.value === league}
+                      className={`flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium transition-colors ${
+                        option.value === league
+                          ? "bg-ink text-canvas"
+                          : "bg-raised text-ink-muted hover:text-ink"
+                      }`}
+                      onClick={() => {
+                        setLeague(option.value);
+                        setQuery("");
+                        setRetry(0);
+                      }}
+                    >
+                      {option.icon}
+                      {option.label}
                     </button>
-                  </div>
+                  ))}
+                </div>
+                {pickedGame ? (
+                  <PersonalizeEsportsTeams
+                    key={pickedGame}
+                    game={pickedGame}
+                    teams={esportsTeams}
+                    onTeams={setEsportsTeams}
+                  />
                 ) : (
-                  <div className="sh-team-grid">
-                    {!available.some((team) => matchesTeamSearch(team, query)) && (
-                      <p role="status">{t("No teams match that search.")}</p>
+                  <>
+                    <label className="sh-search">
+                      <Search size={18} />
+                      <input
+                        placeholder={t("Search teams")}
+                        aria-label={t("Search teams")}
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                      />
+                    </label>
+                    {!loading && !error && available.length > 0 && teamCatalogIsPartial(league) && (
+                      <p className="my-3 text-xs text-ink-muted" role="status">
+                        {t("This source provides a partial team list.")}
+                      </p>
                     )}
-                    {available
-                      .filter((team) => matchesTeamSearch(team, query))
-                      .map((team) => {
-                        const on = teams.some(
-                          (x) => x.id === team.id && x.leagueKey === team.leagueKey,
-                        );
-                        return (
-                          <button
-                            key={`${team.leagueKey}:${team.id}`}
-                            aria-pressed={on}
-                            onClick={() =>
-                              setTeams((prev) =>
-                                on
-                                  ? prev.filter(
-                                      (x) => x.id !== team.id || x.leagueKey !== team.leagueKey,
-                                    )
-                                  : [...prev, team],
-                              )
-                            }
-                          >
-                            <TeamBadge team={team} />
-                            <span>{team.name}</span>
-                            <span className="sh-check">{on && <Check size={16} />}</span>
-                          </button>
-                        );
-                      })}
-                  </div>
+                    {loading ? (
+                      <p role="status">{t("Loading teams…")}</p>
+                    ) : error ? (
+                      <div className="sh-empty">
+                        <p>
+                          {t(
+                            teamCatalogStatus(league) === "not-published"
+                              ? "Teams will appear when this competition announces its participants."
+                              : "Teams are unavailable right now. You can finish setup and try again later.",
+                          )}
+                        </p>
+                        <button className="sh-button" onClick={() => setRetry((n) => n + 1)}>
+                          {t("Retry")}
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="sh-team-grid">
+                        {!available.some((team) => matchesTeamSearch(team, query)) && (
+                          <p role="status">{t("No teams match that search.")}</p>
+                        )}
+                        {available
+                          .filter((team) => matchesTeamSearch(team, query))
+                          .map((team) => {
+                            const on = teams.some(
+                              (x) => x.id === team.id && x.leagueKey === team.leagueKey,
+                            );
+                            return (
+                              <button
+                                key={`${team.leagueKey}:${team.id}`}
+                                aria-pressed={on}
+                                onClick={() =>
+                                  setTeams((prev) =>
+                                    on
+                                      ? prev.filter(
+                                          (x) => x.id !== team.id || x.leagueKey !== team.leagueKey,
+                                        )
+                                      : [...prev, team],
+                                  )
+                                }
+                              >
+                                <TeamBadge team={team} />
+                                <span>{team.name}</span>
+                                <span className="sh-check">{on && <Check size={16} />}</span>
+                              </button>
+                            );
+                          })}
+                      </div>
+                    )}
+                  </>
                 )}
               </>
             ) : (
               <p>{t("Your selected sports are organized by events. You are ready to go.")}</p>
             )}
-            {teams.length > 0 && (
+            {(teams.length > 0 || esportsTeams.length > 0) && (
               <div className="sh-following">
                 <span>{t("Following")}</span>
                 {teams.map((team) => (
@@ -360,6 +394,15 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
                     onClick={() => setTeams((prev) => prev.filter((x) => x !== team))}
                   >
                     {team.name}
+                    <X size={12} />
+                  </button>
+                ))}
+                {esportsTeams.map((team) => (
+                  <button
+                    key={`${team.game}:${team.name}`}
+                    onClick={() => setEsportsTeams((prev) => prev.filter((x) => x !== team))}
+                  >
+                    {team.name} · {esportsGame(team.game)?.name}
                     <X size={12} />
                   </button>
                 ))}

@@ -75,6 +75,7 @@ import { translateEBookChapter } from "@/lib/ebook/translation";
 import { BookFlip, type BookApi } from "@/views/manga/manga-reader/book-view";
 import { useCustomFonts } from "@/lib/custom-fonts";
 import { Flag } from "@/components/flag";
+import { ChapterPicture } from "./chapter-picture";
 import {
   cancelNarration,
   clearNarrationCache,
@@ -2399,12 +2400,7 @@ export function HarborReader({
             )}
             {!pdfPage &&
               (content.images ?? []).map((src, index) => (
-                <img
-                  key={src + index}
-                  src={src}
-                  className="mx-auto my-10 max-h-[80vh] max-w-full rounded"
-                  alt=""
-                />
+                <ChapterPicture key={src + index} src={src} headers={content.imageHeaders} />
               ))}
           </article>
         </div>

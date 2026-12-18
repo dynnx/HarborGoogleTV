@@ -12,10 +12,10 @@ import { BpSportsAddonStreams } from "./bp-sports-addon-streams";
 import type { BpSportsAddonSources } from "./bp-sports-addon-sources";
 
 const SCRIM =
-  "absolute inset-0 z-[72] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_84%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]";
+  "bp-dialog-scrim absolute inset-0 z-[72] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_84%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]";
 
 const CARD =
-  "flex max-h-[92vh] w-[min(88vw,1040px)] flex-col gap-[clamp(12px,1.6vh,24px)] rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(24px,2.6vw,44px)]";
+  "bp-dialog-panel flex max-h-[92vh] w-[min(88vw,1040px)] flex-col gap-[clamp(12px,1.6vh,24px)] rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(24px,2.6vw,44px)]";
 
 export function BpSportsAddonPanel({
   sources,

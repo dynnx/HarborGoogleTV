@@ -12,6 +12,10 @@ const SESSION_KEY_PREFIX = "harbor.auth.";
 // Set by the legacy single-session migration in profiles.tsx; a marker, never a session.
 const MIGRATED_MARKER_KEY = "harbor.auth.migrated.v1";
 
+/** Asks AuthProvider, which keeps the Stremio sign-in in React state, to take one from another device. */
+export const STREMIO_SYNCED_EVENT = "harbor:stremio-session-synced";
+export type StremioSynced = { profile: string; authKey: string; email: string | null };
+
 export function stremioSessionKey(profileId: string): string {
   return SESSION_KEY_PREFIX + profileId;
 }

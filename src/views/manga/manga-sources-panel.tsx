@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LocalFolderTutorial } from "./manga-sources-panel/local-tutorial";
 import {
   addMangaSource,
+  isOwnServerKind,
   listMangaSources,
   removeMangaSource,
   sourceIconUrl,
@@ -33,10 +34,12 @@ import { ExtensionsSection } from "./manga-sources-panel/extensions-section";
 import { PluginGuide } from "./manga-sources-panel/plugin-guide";
 import { SetupGuide } from "./manga-sources-panel/setup-guide";
 import { CustomSource } from "./manga-sources-panel/custom-source";
+import { OwnServerCards } from "./manga-sources-panel/own-server-form";
 import { SourceEditor } from "./manga-sources-panel/source-editor";
 import { SuwayomiWorkspace } from "./manga-sources-panel/suwayomi/suwayomi-workspace";
 import { listServers, subscribeServers } from "./manga-sources-panel/suwayomi/servers-store";
 import { sourceMatchesServer } from "@/lib/manga/sources/suwayomi/server-link";
+import { shownAddress } from "@/lib/own-servers/store";
 import { useT } from "@/lib/i18n";
 
 const KIND_LABEL: Record<string, string> = {
@@ -46,6 +49,9 @@ const KIND_LABEL: Record<string, string> = {
   html: "Site",
   mangayomi: "Extension",
   mangadex: "Site",
+  komga: "Komga",
+  kavita: "Kavita",
+  opds: "OPDS",
 };
 
 function SectionLabel({ children }: { children: ReactNode }) {
@@ -101,8 +107,8 @@ function CustomRow({
   };
   const extension = useSeanimeUpdate(source.id);
   const plugin = installedPluginsSync().find((p) => p.id === source.id);
-  const editable = source.kind === "html" || source.kind === "suwayomi" || source.kind === "local";
-  const Icon = source.kind === "local" ? FolderOpen : source.kind === "suwayomi" ? Server : Plug;
+  const editable = ["html", "suwayomi", "local"].includes(source.kind ?? "") || isOwnServerKind(source.kind);
+  const Icon = source.kind === "local" ? FolderOpen : source.kind === "suwayomi" || isOwnServerKind(source.kind) ? Server : Plug;
   return (
     <div
       className={`overflow-hidden transition-all duration-300 ${
@@ -136,7 +142,7 @@ function CustomRow({
                   ? t("Version {version} is out.", { version: extension.update.version })
                   : plugin
                     ? t("Version {version}", { version: plugin.version })
-                    : source.baseUrl}
+                    : shownAddress(source.baseUrl)}
             </span>
           </span>
           {extension.update && (
@@ -405,6 +411,12 @@ export function MangaSourcesView({
         {BYOS.map((o) => (
           <ByosOption key={o.kind} {...o} />
         ))}
+        <OwnServerCards
+          cardClass={CARD}
+          rowClass="flex w-full items-center gap-4 px-5 py-4 text-start active:scale-[0.99] motion-reduce:active:scale-100"
+          iconClass="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-canvas text-ink-muted ring-1 ring-edge-soft"
+          plusClass="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-raised text-ink-muted ring-1 ring-edge-soft"
+        />
         <CustomSource />
       </div>
 

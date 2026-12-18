@@ -3,6 +3,7 @@ import type { LeagueDef, SportsSide } from "@/lib/sports/espn-types";
 import { LEAGUE_LOGO_BACKGROUNDS, LEAGUE_LOGO_FALLBACKS } from "@/lib/sports/league-branding";
 import { LEAGUE_KEY_LOGO_BACKGROUNDS, leagueLogoSource } from "@/lib/sports/league-logo-source";
 import { SportIcon } from "@/views/sports/sport-icon";
+import "./bp-sports-studio.css";
 
 export type BpSportsMarkTone = "plate" | "bare";
 

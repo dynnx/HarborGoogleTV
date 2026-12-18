@@ -5,7 +5,9 @@ import { useGroupPrefs } from "@/lib/iptv/group-order";
 import { usePinnedOrder } from "@/lib/iptv/pins";
 import type { IptvChannel } from "@/lib/iptv/types";
 import { useSettings } from "@/lib/settings";
+import { Star, TriangleAlert, Tv } from "lucide-react";
 import { SFX } from "@/lib/sfx";
+import { useBpNoTitle } from "./bp-focus-meta";
 import { BpGrid, BpGridScroller } from "./bp-grid";
 import { BpGuide } from "./bp-guide";
 import { bpGuideOrder } from "./bp-guide-order";
@@ -17,6 +19,8 @@ import { BpLiveSetup } from "./bp-live-setup";
 import { BpLiveSourceButton } from "./bp-live-source-button";
 import { BpLiveSources } from "./bp-live-sources";
 import { useBpPersistedState } from "./bp-view-state";
+import { bpShowTop } from "./extensions/bp-room";
+import { BpsButton, BpsEmptyState, BpsPageHeader, BpsSkeleton, useBpStudio } from "./studio";
 import { useBpGuideData } from "./use-bp-guide-data";
 import { useBpLive } from "./use-bp-live";
 
@@ -42,7 +46,9 @@ type BpLiveCategory = {
 };
 
 export function BpLive() {
+  useBpNoTitle();
   const t = useBpT();
+  const studio = useBpStudio();
   const live = useBpLive();
   const favorites = useFavorites();
   const pinnedOrder = usePinnedOrder();
@@ -142,6 +148,29 @@ export function BpLive() {
     setSourcesOpen(true);
   };
 
+  const sourceButton = activeSource && (
+    <BpLiveSourceButton
+      name={activeSource.name}
+      channelCount={live.channels.length}
+      onOpen={() => openSources(false)}
+    />
+  );
+
+  const filters = (
+    <BpLiveFilters
+      items={categories.map((c) => ({
+        key: c.key,
+        label: c.label,
+        translateLabel: c.translateLabel,
+        count: c.channels.length,
+        star: c.star,
+        flagCode: c.flagCode,
+      }))}
+      activeKey={catKey}
+      onSelect={setKey}
+    />
+  );
+
   return (
     <div className="flex h-full flex-col">
       {!showSetup && activeSource && (
@@ -157,23 +186,21 @@ export function BpLive() {
             WebkitMaskImage: EDGE_MASK,
           }}
         >
-          <BpLiveSourceButton
-            name={activeSource.name}
-            channelCount={live.channels.length}
-            onOpen={() => openSources(false)}
-          />
-          <BpLiveFilters
-            items={categories.map((c) => ({
-              key: c.key,
-              label: c.label,
-              translateLabel: c.translateLabel,
-              count: c.channels.length,
-              star: c.star,
-              flagCode: c.flagCode,
-            }))}
-            activeKey={catKey}
-            onSelect={setKey}
-          />
+          {studio ? (
+            // Numbered like the rows of a rail: the source button sits at the far
+            // end, so Up from a chip would otherwise miss it and land in the menu.
+            <>
+              <div data-bp-rail-row="0" className="mb-[clamp(5px,0.8vh,12px)]">
+                <BpsPageHeader title={t("Live TV")} subtitle={todayLabel()} action={sourceButton} />
+              </div>
+              <div data-bp-rail-row="1">{filters}</div>
+            </>
+          ) : (
+            <>
+              {sourceButton}
+              {filters}
+            </>
+          )}
         </div>
       )}
 
@@ -183,8 +210,10 @@ export function BpLive() {
         // under the nav.
         <div
           data-bp-scroll-y
+          onFocusCapture={bpShowTop}
           className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[var(--bp-gutter)] pt-[var(--bp-page-top)] pb-[var(--bp-hint-h)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
+          {studio && <BpsPageHeader title={t("Live TV")} className="mb-[clamp(14px,2.2vh,28px)]" />}
           <BpLiveSetup />
         </div>
       )}
@@ -202,7 +231,9 @@ export function BpLive() {
 
       {!showSetup && empty && (
         <div className="flex min-h-0 flex-1 flex-col px-[var(--bp-gutter)] pb-[var(--bp-hint-h)]">
-          {live.loading ? (
+          {live.loading && studio ? (
+            <BpLiveGuideSkeleton />
+          ) : live.loading ? (
             <BpGridScroller>
               <div aria-hidden>
                 <BpGrid columns={GRID_COLUMNS} gap="clamp(11px,1vw,20px)">
@@ -221,6 +252,7 @@ export function BpLive() {
               title={emptyCopy.title}
               body={emptyCopy.body}
               action={emptyCopy.action}
+              kind={emptyCopy.kind}
               onAction={() => {
                 if (emptyCopy.kind === "retry") live.refresh();
                 else if (emptyCopy.kind === "all") setKey(ALL_KEY);
@@ -276,17 +308,65 @@ function bpLiveEmptyCopy(args: {
   };
 }
 
+const EMPTY_ICON = { retry: TriangleAlert, all: Star, add: Tv };
+
+function todayLabel(): string {
+  return new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(new Date());
+}
+
+/** The shape of the guide while the playlist loads. */
+function BpLiveGuideSkeleton() {
+  return (
+    <div
+      aria-hidden
+      className="flex min-h-0 flex-1 flex-col gap-[clamp(14px,2vh,24px)] overflow-hidden pt-[clamp(16px,2.4vh,32px)]"
+    >
+      {Array.from({ length: 7 }).map((_, i) => (
+        <div key={i} className="flex h-[clamp(64px,9vh,104px)] shrink-0 items-center gap-[10px]">
+          <BpsSkeleton className="h-[60%] w-[clamp(44px,3.4vw,66px)] shrink-0" />
+          <BpsSkeleton className="me-[clamp(16px,2vw,40px)] h-[22%] w-[clamp(90px,8vw,160px)] shrink-0" />
+          <BpsSkeleton className="h-full" style={{ flex: i % 2 ? 2 : 1 }} />
+          <BpsSkeleton className="h-full" style={{ flex: i % 3 ? 1 : 2 }} />
+          <BpsSkeleton className="h-full" style={{ flex: 1 }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function BpLiveEmpty({
   title,
   body,
   action,
+  kind,
   onAction,
 }: {
   title: string;
   body: string;
   action: string;
+  kind: "retry" | "all" | "add";
   onAction: () => void;
 }) {
+  const studio = useBpStudio();
+  if (studio) {
+    const Icon = EMPTY_ICON[kind];
+    return (
+      <BpsEmptyState
+        icon={<Icon size={28} strokeWidth={1.8} />}
+        title={title}
+        description={body}
+        action={
+          <BpsButton tone="primary" autofocus onSelect={onAction}>
+            {action}
+          </BpsButton>
+        }
+      />
+    );
+  }
   return (
     <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(6px,0.8vh,12px)] text-center">
       <h2 className="font-display text-[clamp(28px,3.8vh,38px)] font-semibold text-ink">{title}</h2>

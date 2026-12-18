@@ -13,7 +13,7 @@ import { NOTE, PROBLEM } from "./bp-together-parts";
 
 const COLUMNS = 8;
 const KEY =
-  "flex h-[clamp(50px,7.6vh,82px)] items-center justify-center rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel-2)] text-[clamp(20px,3vh,36px)] font-semibold text-ink";
+  "flex h-[clamp(50px,7.6vh,82px)] items-center justify-center rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel-2)] [[data-bp-studio]_&]:border-transparent text-[clamp(20px,3vh,36px)] font-semibold text-ink";
 
 function Key({
   label,
@@ -116,8 +116,10 @@ export function BpTogetherCode({ onInvite }: { onInvite: (invite: ParsedInvite) 
           {Array.from({ length: ROOM_CODE_LENGTH }, (_, i) => (
             <span
               key={i}
-              className={`grid h-[clamp(70px,12vh,132px)] min-w-0 flex-1 place-items-center rounded-[var(--bp-r-md)] border-2 bg-[var(--bp-panel)] font-mono text-[clamp(38px,6.6vh,74px)] font-bold leading-none text-ink ${
-                i === code.length ? "border-[var(--bp-focus-stroke)]" : "border-[var(--bp-edge-2)]"
+              className={`grid h-[clamp(70px,12vh,132px)] min-w-0 flex-1 place-items-center rounded-[var(--bp-r-md)] border-2 bg-[var(--bp-panel)] font-mono text-[clamp(38px,6.6vh,74px)] font-bold leading-none text-ink [[data-bp-studio]_&]:bg-[var(--bp-panel-2)] [[data-bp-studio]_&]:text-[clamp(32px,5.4vh,60px)] [[data-bp-studio]_&]:font-semibold ${
+                i === code.length
+                  ? "border-[var(--bp-focus-stroke)]"
+                  : "border-[var(--bp-edge-2)] [[data-bp-studio]_&]:border-transparent"
               }`}
             >
               {code[i] ?? ""}

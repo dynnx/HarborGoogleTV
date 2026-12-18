@@ -63,8 +63,9 @@ export function PluginRow({
     setError(null);
     try {
       await installPlugin(manifest, repoUrl);
-    } catch {
-      setError(t("Install failed"));
+    } catch (cause) {
+      // The foreign installers say why in plain words.
+      setError(manifest.format && cause instanceof Error ? t(cause.message) : t("Install failed"));
     } finally {
       setBusy(false);
     }
@@ -93,7 +94,7 @@ export function PluginRow({
             </span>
           )}
         </div>
-        <span className="truncate text-[12.5px] text-ink-muted">
+        <span className={`text-[12.5px] text-ink-muted ${error ? "" : "truncate"}`}>
           {languageName(manifest.lang)}
           {outdated && (
             <span className="text-accent">

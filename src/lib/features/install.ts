@@ -4,22 +4,23 @@ import { useSyncExternalStore } from "react";
 export type InstallFeatureKey = "plugins" | "games" | "music" | "ebook" | "manga";
 export type InstallFeatures = Record<InstallFeatureKey, boolean>;
 
-const ALL_ON: InstallFeatures = {
+/** The TV app has no Music and no book reader. Both wait for the app to say otherwise. */
+const DEFAULTS: InstallFeatures = {
   plugins: true,
   games: true,
-  music: true,
-  ebook: true,
+  music: false,
+  ebook: false,
   manga: true,
 };
 
-let snapshot: InstallFeatures = ALL_ON;
+let snapshot: InstallFeatures = DEFAULTS;
 let loading: Promise<void> | null = null;
 let ready = false;
 const listeners = new Set<() => void>();
 
 export async function readInstallFeatures(): Promise<InstallFeatures> {
   const value = await invoke<Partial<InstallFeatures>>("install_features");
-  return { ...ALL_ON, ...value };
+  return { ...DEFAULTS, ...value };
 }
 
 export function getInstallFeatures(): InstallFeatures {
@@ -34,14 +35,14 @@ function publish(next: InstallFeatures) {
 }
 
 /** One read per session. Native availability combines compiled components and the install
- * marker; older builds and web previews retain their existing all-enabled fallback. */
+ * marker; older builds and web previews use the defaults above. */
 export function loadInstallFeatures(): Promise<void> {
   if (loading) return loading;
   loading = readInstallFeatures()
     .then(publish)
     .catch(() => {
       loading = null; // web preview or an older build: let the next mount try again
-      if (!ready) publish(ALL_ON);
+      if (!ready) publish(DEFAULTS);
     });
   return loading;
 }
@@ -58,7 +59,7 @@ export function useInstallFeatures(): InstallFeatures {
   return useSyncExternalStore(
     subscribe,
     () => snapshot,
-    () => ALL_ON,
+    () => DEFAULTS,
   );
 }
 

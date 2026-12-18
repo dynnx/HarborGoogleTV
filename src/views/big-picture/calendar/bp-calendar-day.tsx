@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { CalendarDays } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { useUiLanguage } from "@/lib/i18n";
 import { animeKitsuMeta } from "@/lib/providers/anime-kitsu-addon";
@@ -12,6 +13,7 @@ import { BpArt } from "../bp-art-img";
 import { BpPageMessage } from "../bp-page-message";
 import { useBpT } from "../bp-i18n";
 import { readBpPosition } from "../bp-restore";
+import { BpsButton, BpsEmptyState, BpsPageHeader, useBpStudio } from "../studio";
 import { useBpArt } from "../use-bp-art";
 import { setBpFocus } from "../use-bp-focus";
 import type { BpCalendarEntry, BpCalendarSource } from "./bp-calendar-days";
@@ -68,6 +70,7 @@ function BpDayRow({
   onSelect: (meta: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const lang = useUiLanguage();
   const ref = useRef<HTMLButtonElement | null>(null);
   const meta = calendarToMeta(entry);
@@ -80,9 +83,10 @@ function BpDayRow({
     targetWidth: POSTER_WIDTH,
   });
   const summary = useSummary(entry, meta);
+  const time = airTime(entry, lang);
   const facts = [
     entry.type === "movie" ? t("Movie") : entry.isAnime ? t("Anime") : t("Series"),
-    airTime(entry, lang),
+    !studio && time,
     isAhead(entry, today, Date.now()) && t("Upcoming"),
     t(SOURCE_NAME[entry.source]),
   ].filter(Boolean);
@@ -109,7 +113,11 @@ function BpDayRow({
             {meta.name}
           </span>
           {entry.type !== "movie" && (
-            <span className="truncate text-[clamp(14px,2vh,23px)] font-semibold text-[var(--bp-touch)] group-data-[bp-focus=true]:text-ink">
+            <span
+              className={`truncate text-[clamp(14px,2vh,23px)] group-data-[bp-focus=true]:text-ink ${
+                studio ? "font-medium text-ink-muted" : "font-semibold text-[var(--bp-touch)]"
+              }`}
+            >
               {episodeLine(entry, t)}
             </span>
           )}
@@ -124,6 +132,11 @@ function BpDayRow({
             </span>
           )}
         </span>
+        {studio && time && (
+          <span className="shrink-0 self-start px-[6px] pt-[2px] text-[clamp(15px,2.1vh,23px)] font-medium tabular-nums text-ink">
+            {time}
+          </span>
+        )}
       </button>
     </div>
   );
@@ -145,9 +158,13 @@ export function BpCalendarDay({
   onClose: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const lang = useUiLanguage();
   const page = useRef<HTMLDivElement | null>(null);
   const empty = entries.length === 0;
+  const emptyBody = filtered
+    ? t("Nothing in the chosen list comes out on this day. Try another day, or show All.")
+    : t("Nothing comes out on this day. Try another day.");
 
   // This page replaces the grid in place, so the ring has to be brought along.
   useLayoutEffect(() => {
@@ -160,25 +177,40 @@ export function BpCalendarDay({
 
   return (
     <div ref={page} className="relative flex h-full flex-col pt-[var(--bp-page-top)]">
-      <header className="flex shrink-0 flex-col gap-[2px] px-[var(--bp-gutter)]">
-        <h1 className="font-display text-[clamp(26px,4.2vh,50px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
-          {longDay(day, lang)}
-        </h1>
-        <p className="text-[clamp(14px,1.9vh,22px)] font-medium text-ink-subtle">
-          {dayTotal(entries, t)}
-        </p>
-      </header>
-      {empty ? (
+      {studio ? (
+        <BpsPageHeader
+          className="px-[var(--bp-gutter)]"
+          title={longDay(day, lang)}
+          subtitle={dayTotal(entries, t)}
+        />
+      ) : (
+        <header className="flex shrink-0 flex-col gap-[2px] px-[var(--bp-gutter)]">
+          <h1 className="font-display text-[clamp(26px,4.2vh,50px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+            {longDay(day, lang)}
+          </h1>
+          <p className="text-[clamp(14px,1.9vh,22px)] font-medium text-ink-subtle">
+            {dayTotal(entries, t)}
+          </p>
+        </header>
+      )}
+      {empty && studio ? (
+        <div className="grid min-h-0 flex-1 place-items-center pb-[var(--bp-hint-h)]">
+          <BpsEmptyState
+            icon={<CalendarDays size={28} strokeWidth={1.8} aria-hidden />}
+            title={t("Nothing on this day")}
+            description={emptyBody}
+            action={
+              <BpsButton autofocus onSelect={onClose}>
+                {t("Back to the calendar")}
+              </BpsButton>
+            }
+          />
+        </div>
+      ) : empty ? (
         <div className="min-h-0 flex-1 pb-[var(--bp-hint-h)]">
           <BpPageMessage
             title={t("Nothing on this day")}
-            body={
-              filtered
-                ? t(
-                    "Nothing in the chosen list comes out on this day. Try another day, or show All.",
-                  )
-                : t("Nothing comes out on this day. Try another day.")
-            }
+            body={emptyBody}
             action={t("Back to the calendar")}
             onAction={onClose}
           />

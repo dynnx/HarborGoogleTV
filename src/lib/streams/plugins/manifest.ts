@@ -1,3 +1,5 @@
+import { soraLinkTarget } from "@/lib/addon-formats/sora";
+import { foreignEntries, foreignListing, seanimeRepoUrls } from "./foreign";
 import { PluginError, type StreamPluginFormat, type StreamRepoEntry } from "./types";
 
 export type ParsedStreamRepo = {
@@ -6,6 +8,9 @@ export type ParsedStreamRepo = {
   format: StreamPluginFormat;
   entries: StreamRepoEntry[];
   lists?: string[];
+  /** Manifests still to be read, from a list that only names them. */
+  manifests?: string[];
+  skipped?: number;
 };
 
 export function splitRepoLinks(text: string): string[] {
@@ -37,6 +42,7 @@ export function normalizeRepoUrl(raw: string): string {
   let text = raw.trim();
   if (!text) throw new PluginError("only-https");
   if (/^cloudstreamrepo:\/\//i.test(text)) throw new PluginError("android-extensions");
+  text = soraLinkTarget(text) ?? text;
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) text = "https://" + text;
   let u: URL;
   try {
@@ -340,10 +346,41 @@ function looksLikeMangaRepo(json: Record<string, unknown>, parsed: unknown): boo
   );
 }
 
+/** Extensions made for Seanime or Sora: one manifest, a list of them, or a list of their links. */
+export function looksLikeForeignRepo(parsed: unknown, manifestUrl: string): boolean {
+  return seanimeRepoUrls(parsed).length > 0 || foreignListing(parsed, manifestUrl) !== null;
+}
+
+function foreignRepo(
+  json: Record<string, unknown>,
+  parsed: unknown,
+  manifestUrl: string,
+): ParsedStreamRepo | null {
+  const manifests = seanimeRepoUrls(parsed);
+  const title = str(json.name) || str(json.repo);
+  if (manifests.length)
+    return {
+      name: repoTitle(title, manifestUrl),
+      format: "seanime-stream",
+      entries: [],
+      manifests,
+    };
+  const found = foreignListing(parsed, manifestUrl);
+  if (!found) return null;
+  const single = !Array.isArray(parsed) && !Array.isArray(json.modules) && found.length === 1;
+  return {
+    name: single ? found[0].name : repoTitle(title, manifestUrl),
+    homepage: str(json.homepage) || undefined,
+    ...foreignEntries(found, manifestUrl),
+  };
+}
+
 export function parseStreamRepoManifest(parsed: unknown, manifestUrl: string): ParsedStreamRepo {
   const json = (
     parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {}
   ) as Record<string, unknown>;
+  const foreign = foreignRepo(json, parsed, manifestUrl);
+  if (foreign) return foreign;
   const scrapers = Array.isArray(json.scrapers)
     ? json.scrapers
     : Array.isArray(parsed) && parsed.some((e) => e && typeof e === "object" && "filename" in e)

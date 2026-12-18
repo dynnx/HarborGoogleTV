@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type FocusEvent } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { useUiLanguage } from "@/lib/i18n";
 import { SFX } from "@/lib/sfx";
@@ -7,12 +7,14 @@ import { bpBoxCss, bpBoxPx, type BpArtBox } from "../bp-art";
 import { BpArt } from "../bp-art-img";
 import { useBpT } from "../bp-i18n";
 import { BP_ROW_TITLE } from "../bp-row-header";
+import { BpsBadge, useBpStudio } from "../studio";
 import { useBpArt } from "../use-bp-art";
 import type { BpCalendarEntry } from "./bp-calendar-days";
 import { episodeLine, shortDay } from "./bp-calendar-text";
 
 const CARD: BpArtBox = { min: 104, vw: 8.6, max: 168 };
 const CAPTION = "truncate text-[clamp(12px,1.6vh,18px)] leading-[1.3]";
+const STUDIO_CAPTION = "truncate text-[clamp(13.5px,1.85vh,20px)] leading-[1.35]";
 
 function BpWeekCard({
   entry,
@@ -26,11 +28,13 @@ function BpWeekCard({
   onSelect: (meta: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const lang = useUiLanguage();
   const ref = useRef<HTMLButtonElement | null>(null);
   const meta = calendarToMeta(entry);
   const day = shortDay(entry.releaseDate, today, lang, t);
   const line = episodeLine(entry, t);
+  const caption = studio ? STUDIO_CAPTION : CAPTION;
   const art = useBpArt({
     ref,
     id: meta.id,
@@ -59,13 +63,23 @@ function BpWeekCard({
         className="relative w-full overflow-hidden rounded-[var(--bp-r-xs)] bg-[var(--bp-panel)] [aspect-ratio:2/3]"
       >
         <BpArt src={art.url} onError={art.onError} className="object-cover" />
-        <span className="absolute bottom-[6px] start-[6px] rounded-full bg-[var(--bp-void)] px-[9px] py-[3px] text-[clamp(11px,1.45vh,16px)] font-bold text-ink">
-          {day}
-        </span>
+        {studio ? (
+          <BpsBadge className="absolute start-[8px] top-[8px]">{day}</BpsBadge>
+        ) : (
+          <span className="absolute bottom-[6px] start-[6px] rounded-full bg-[var(--bp-void)] px-[9px] py-[3px] text-[clamp(11px,1.45vh,16px)] font-bold text-ink">
+            {day}
+          </span>
+        )}
       </button>
       <span className="flex flex-col">
-        <span className={`${CAPTION} font-semibold text-ink-muted`}>{meta.name}</span>
-        <span className={`${CAPTION} text-ink-subtle`}>{line}</span>
+        <span
+          className={`${caption} ${studio ? "font-medium text-ink" : "font-semibold text-ink-muted"}`}
+        >
+          {meta.name}
+        </span>
+        <span className={`${caption} ${studio ? "text-ink-muted" : "text-ink-subtle"}`}>
+          {line}
+        </span>
       </span>
     </div>
   );
@@ -85,8 +99,18 @@ export function BpCalendarWeek({
   onSelect: (meta: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
+  // The page title sits above this row, so the first row brings it back into view.
+  const toTop = (e: FocusEvent<HTMLElement>) => {
+    e.currentTarget.closest("[data-bp-scroll-y]")?.scrollTo({ top: 0 });
+  };
   return (
-    <section data-bp-row data-bp-rail-row={index} data-bp-row-key="calendar-week">
+    <section
+      data-bp-row
+      data-bp-rail-row={index}
+      data-bp-row-key="calendar-week"
+      onFocus={studio ? toTop : undefined}
+    >
       <h2 className={BP_ROW_TITLE}>{t("Upcoming this week")}</h2>
       {entries.length > 0 ? (
         <div

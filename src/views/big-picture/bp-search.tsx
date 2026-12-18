@@ -27,6 +27,12 @@ import {
 import { BpSearchResults, bpSearchSlotsEmpty, type BpSearchSlot } from "./search/bp-search-results";
 import { BpEmptyState } from "./bp-empty";
 import { bpSearchEmptyMessage } from "./search/bp-search-empty";
+import { useBpStudio } from "./studio";
+import {
+  BpStudioFilters,
+  BpStudioSearchEmpty,
+  BpStudioSuggestions,
+} from "./search/bp-search-studio";
 
 const CHIPS_SCOPE = { containIntrinsicSize: "auto 76px" } as const;
 
@@ -86,6 +92,7 @@ function bpSlotState(s: BpSearchSection): BpGroupState {
 export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
   const { settings } = useSettings();
   const t = useBpT();
+  const studio = useBpStudio();
   const { query, recent, recordRecent, clearRecent } = useSearch();
 
   // The filter is chosen against one query and is meaningless against the next,
@@ -175,35 +182,46 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
         title: s.label,
         state: bpSlotState(s),
         shape: SHAPE_OF[s.kind],
-        cells: bpSearchCells(s, handlers),
+        cells: bpSearchCells(s, handlers, studio),
         source: bpAddonSource(s),
         portrait: s.portrait,
         // Only an addon row can be retried into existence. Everything else that
         // came back empty came back empty on purpose.
         onRetry: s.addonState === "failed" ? retry : undefined,
       })),
-    [slots, handlers, retry],
+    [slots, handlers, retry, studio],
   );
 
   const anyShown = railSlots.some((s) => bpGroupRenders(s.state, s.cells.length));
   const showEmpty = idle ? suggestions.length === 0 : settled && bpSearchSlotsEmpty(railSlots);
 
+  const idleMessage = t("Start typing to search movies, series and everything your addons carry.");
+  const Empty = studio ? BpStudioSearchEmpty : BpEmptyState;
+  const status = busy ? t("Searching") : settled && total > 0 ? t("{n} results", { n: total }) : "";
+  const pickFilter = (id: BpSearchFilter) => setChosen({ q: query, id });
+
   return (
     <div className="relative flex h-full flex-col">
       <div className="pointer-events-none absolute inset-0 bg-[var(--bp-page)]" />
-      {settings.bigPictureMosaic !== false && <BpMosaic metas={mosaicPool} variant="stage" />}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{ background: IDLE_WASH }}
-      />
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none ${
-          idle ? "opacity-0" : "opacity-100"
-        }`}
-        style={{ background: RESULTS_WASH }}
-      />
+      {!studio && settings.bigPictureMosaic !== false && (
+        <BpMosaic metas={mosaicPool} variant="stage" />
+      )}
+      {!studio && (
+        <>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{ background: IDLE_WASH }}
+          />
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 transition-opacity duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none ${
+              idle ? "opacity-0" : "opacity-100"
+            }`}
+            style={{ background: RESULTS_WASH }}
+          />
+        </>
+      )}
 
       <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-[clamp(11px,1.4vh,22px)] px-[var(--bp-gutter)] pt-[var(--bp-page-top)]">
         <BpSearchField
@@ -217,7 +235,10 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
         {/* Held for the whole query, not gated on chips arriving. Counts land one
             source at a time, and a strip that appears mid-search shoves the rail
             down under a ring that is already in it. */}
-        {!idle && (
+        {!idle && studio && (
+          <BpStudioFilters chips={chips} active={active} status={status} onPick={pickFilter} />
+        )}
+        {!idle && !studio && (
           <div
             data-bp-row
             style={CHIPS_SCOPE}
@@ -236,7 +257,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
                   aria-pressed={active === c.id}
                   onClick={() => {
                     SFX.click();
-                    setChosen({ q: query, id: c.id });
+                    pickFilter(c.id);
                   }}
                   className={`flex h-[clamp(44px,4.8vh,56px)] shrink-0 items-center gap-[clamp(6px,0.5vw,10px)] rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
                     active === c.id
@@ -261,13 +282,19 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
                 answering and then growing more rows underneath it reads as the
                 app finishing and then glitching. */}
             <span className="ms-auto shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
-              {busy ? t("Searching") : settled && total > 0 ? t("{n} results", { n: total }) : ""}
+              {status}
             </span>
           </div>
         )}
 
         {!idle && tmdbUnavailable && anyShown && (
-          <p className="rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] bg-[var(--bp-panel)] px-[clamp(14px,1.2vw,24px)] py-[clamp(10px,1.2vh,18px)] text-[clamp(12px,1.65vh,19px)] font-medium text-ink-muted">
+          <p
+            className={`rounded-[var(--bp-r-md)] border px-[clamp(14px,1.2vw,24px)] py-[clamp(10px,1.2vh,18px)] font-medium text-ink-muted ${
+              studio
+                ? "border-transparent bg-[var(--bp-panel-2)] text-[clamp(14px,2vh,22px)]"
+                : "border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-[clamp(12px,1.65vh,19px)]"
+            }`}
+          >
             {t("TMDB is temporarily unavailable, so these results may be incomplete.")}
           </p>
         )}
@@ -288,7 +315,10 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
                 clearRecent();
               }}
             />
-            {suggestions.length > 0 && (
+            {studio && suggestions.length > 0 && (
+              <BpStudioSuggestions metas={suggestions} onSelect={pick} />
+            )}
+            {!studio && suggestions.length > 0 && (
               <>
                 <h2 className="mb-[clamp(9px,1.1vh,16px)] text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
                   {t("Suggested")}
@@ -308,15 +338,11 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
               </>
             )}
             {showEmpty && (
-              <BpEmptyState
-                message={t(
-                  "Start typing to search movies, series and everything your addons carry.",
-                )}
-              />
+              <Empty message={idleMessage} {...(studio ? { title: t("Search Harbor") } : null)} />
             )}
           </div>
         ) : showEmpty ? (
-          <BpEmptyState
+          <Empty
             message={bpSearchEmptyMessage({
               t,
               trimmed: query.trim(),

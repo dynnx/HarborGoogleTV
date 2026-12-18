@@ -4,8 +4,9 @@
 // runtime bundle fills and the provider's code is scoped to, so the worker's real
 // global object stays frozen and stripped.
 //
-// Written as ES5-style source text because it runs in the worker, not here.
-const HOST = String.raw`
+// Written as ES5-style source text because it runs in the worker, not here. The pieces that are
+// exported also carry the stream providers in `lib/addon-formats`.
+export const SEANIME_ENV = String.raw`
 var env = Object.create(null);
 ("Object Function Array Number Boolean String Symbol BigInt Date Promise RegExp Error AggregateError " +
  "EvalError RangeError ReferenceError SyntaxError TypeError URIError JSON Math Intl Reflect Proxy Map Set " +
@@ -63,15 +64,23 @@ env.__harborFetch = function (id, json) {
   })();
 };
 
-Function("__env", "with (__env) { (function () {\n" + runtime + "\n}).call(__env); }")(env);
+`;
+
+/** Starts the runtime, then the provider's own code, both scoped to the stand-in global object. */
+export const SEANIME_LOAD = String.raw`Function("__env", "with (__env) { (function () {\n" + runtime + "\n}).call(__env); }")(env);
 Function("__env", "with (__env) {\n" + code + "\n;__env.__harborProvider = function () { return new Provider(); };\n}")(env);
 
-var built = env.__harborProvider();
+`;
+
+const MANGA_CHECK = String.raw`var built = env.__harborProvider();
 ["search", "findChapters", "findChapterPages"].forEach(function (method) {
   if (typeof built[method] !== "function") throw new Error("This isn't a manga provider: it has no " + method + "().");
 });
 
-var calls = Object.create(null), seq = 0, seen = Object.create(null);
+`;
+
+/** `ask(method, args)` calls one provider method, on a provider made for that call. */
+export const SEANIME_CALLS = String.raw`var calls = Object.create(null), seq = 0, seen = Object.create(null);
 env.__harborDone = function (id, error, json) {
   var call = calls[id];
   if (!call) return;
@@ -87,7 +96,9 @@ function ask(method, args) {
   });
 }
 
-// Providers are loosely typed: numbers may arrive as text and the reverse.
+`;
+
+const MANGA_HOST = String.raw`// Providers are loosely typed: numbers may arrive as text and the reverse.
 function text(v) {
   if (typeof v === "number" && isFinite(v)) return String(v);
   return typeof v === "string" && v.trim() ? v.trim() : undefined;
@@ -156,6 +167,8 @@ harbor.register({
   }
 });
 `;
+
+const HOST = SEANIME_ENV + SEANIME_LOAD + MANGA_CHECK + SEANIME_CALLS + MANGA_HOST;
 
 /** Settings go into the code's `{{name}}` placeholders, which sit inside strings there. */
 export function fillPreferences(code: string, preferences: Record<string, string>): string {

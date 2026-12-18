@@ -4,6 +4,7 @@ import { BpCollectionCard, BpCollectionCardSkeleton } from "./bp-collection-card
 import { useBpT } from "./bp-i18n";
 import { BpLeadTile } from "./bp-lead-tile";
 import { useBpCuratedRow } from "./use-bp-collection-feed";
+import { useBpStudio } from "./studio";
 
 const CELL = "clamp(230px, 19vw, 340px)";
 const PLACEHOLDERS = 6;
@@ -12,6 +13,8 @@ const PLACEHOLDERS = 6;
 // leading label tile as the first cell inside it.
 export function BpCollectionsBand({ limit = 30 }: { limit?: number }) {
   const t = useBpT();
+  const studio = useBpStudio();
+  const gap = studio ? "gap-[var(--bp-track-gap)]" : "gap-[clamp(11px,1vw,20px)]";
   const { settings } = useSettings();
   const { entries, settled, rowRef } = useBpCuratedRow(limit);
   if (!settings.tmdbKey) return null;
@@ -27,7 +30,9 @@ export function BpCollectionsBand({ limit = 30 }: { limit?: number }) {
     >
       <div
         data-bp-scroll-x
-        className="flex items-stretch gap-[clamp(11px,1vw,20px)] overflow-x-auto px-[var(--bp-gutter)] pt-[clamp(22px,2.6vh,40px)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={`flex items-stretch overflow-x-auto px-[var(--bp-gutter)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${gap} ${
+          studio ? "pt-[clamp(12px,1.5vh,24px)]" : "pt-[clamp(22px,2.6vh,40px)]"
+        }`}
       >
         {entries.map((entry) => (
           <BpCollectionCard
@@ -47,7 +52,7 @@ export function BpCollectionsBand({ limit = 30 }: { limit?: number }) {
           />
         ))}
         {!settled && entries.length === 0 && (
-          <div aria-hidden className="flex shrink-0 gap-[clamp(11px,1vw,20px)]">
+          <div aria-hidden className={`flex shrink-0 ${gap}`}>
             {Array.from({ length: PLACEHOLDERS }).map((_, i) => (
               <div key={i} className="shrink-0" style={{ width: CELL }}>
                 <BpCollectionCardSkeleton />

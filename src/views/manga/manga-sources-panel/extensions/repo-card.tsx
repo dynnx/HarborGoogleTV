@@ -7,7 +7,7 @@ import {
   ServerCog,
   Trash2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   browseRepo,
   installPlugin,
@@ -15,6 +15,7 @@ import {
   type PluginRepo,
 } from "@/lib/manga/plugins";
 import type { ForeignRepoKind } from "@/lib/manga/plugins/types";
+import { usePluginListFilter } from "@/components/plugin-list-filter";
 import { CARD } from "../shared";
 import { PluginRow } from "./plugin-row";
 import { MangayomiImport } from "./mangayomi-import";
@@ -83,6 +84,12 @@ export function RepoCard({ url, onRemove }: { url: string; onRemove: () => void 
       cancelled = true;
     };
   }, [url, attempt]);
+
+  const listed = useMemo(
+    () => (repo?.plugins ?? []).map((m) => ({ ...m, lang: m.langs ?? m.lang, manifest: m })),
+    [repo],
+  );
+  const list = usePluginListFilter(listed);
 
   const installed = installedPluginsSync();
   void tick;
@@ -192,10 +199,14 @@ export function RepoCard({ url, onRemove }: { url: string; onRemove: () => void 
 
       {state === "ready" &&
         (repo && repo.plugins.length > 0 ? (
-          <div className="max-h-[min(65vh,800px)] divide-y divide-edge-soft overflow-y-auto overscroll-contain border-t border-edge-soft">
-            {repo.plugins.map((m) => (
-              <PluginRow key={m.id} manifest={m} repoUrl={url} installed={byId.get(m.id)} />
-            ))}
+          <div className="border-t border-edge-soft">
+            {list.bar}
+            <div className="max-h-[min(65vh,800px)] divide-y divide-edge-soft overflow-y-auto overscroll-contain">
+              {list.shown.map(({ manifest: m }) => (
+                <PluginRow key={m.id} manifest={m} repoUrl={url} installed={byId.get(m.id)} />
+              ))}
+              {list.more}
+            </div>
           </div>
         ) : repo?.foreign ? (
           repo.foreign.kind === "mangayomi" ? (

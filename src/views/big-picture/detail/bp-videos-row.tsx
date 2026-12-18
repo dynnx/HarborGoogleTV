@@ -2,7 +2,8 @@ import { Play } from "@/components/icons/play-filled";
 import type { TmdbDetail } from "@/lib/providers/tmdb/tmdb-details";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "../bp-i18n";
-import { BP_DETAIL_HEADING } from "./bp-detail-chrome";
+import { BpsWideCard, useBpStudio } from "../studio";
+import { BP_DETAIL_HEADING, BP_DETAIL_TRACK } from "./bp-detail-chrome";
 
 const THUMB = (ytId: string) => `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`;
 
@@ -30,6 +31,7 @@ export function BpVideosRow({
   onPlay: (ytId: string) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const kindLabel = (kind: string): string => {
     const key = KIND_KEY[kind];
     return key ? t(key) : kind;
@@ -54,6 +56,26 @@ export function BpVideosRow({
     clips.push({ ytId: v.ytId, name: v.name || kindLabel(v.type), kind: v.type });
   }
   if (clips.length === 0) return null;
+
+  if (studio) {
+    return (
+      <section data-bp-row data-bp-row-key="videos" className="relative">
+        <h2 className={BP_DETAIL_HEADING}>{t("Videos")}</h2>
+        <div data-bp-scroll-x className={BP_DETAIL_TRACK}>
+          {clips.slice(0, 14).map((c) => (
+            <BpsWideCard
+              key={c.ytId}
+              title={c.name}
+              subtitle={kindLabel(c.kind)}
+              image={THUMB(c.ytId)}
+              restoreKey={`bp-video:${c.ytId}`}
+              onSelect={() => onPlay(c.ytId)}
+            />
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section data-bp-row data-bp-row-key="videos" className="relative">

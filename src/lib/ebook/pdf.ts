@@ -80,7 +80,15 @@ export function pdfError(error: unknown, signal?: AbortSignal): PdfDocumentError
   return new PdfDocumentError("This PDF could not be opened. The file may be damaged.", "corrupt");
 }
 
+const downloads = new Map<string, () => Promise<Uint8Array>>();
+
+/** A PDF that is on a server and not on this computer. `path` only has to be a name of its own. */
+export function registerPdfDownload(path: string, load: () => Promise<Uint8Array>): void {
+  downloads.set(path, load);
+}
+
 async function statFile(path: string): Promise<string> {
+  if (downloads.has(path)) return "download";
   const { stat } = await import("@tauri-apps/plugin-fs");
   const info = await stat(path);
   return `${info.size}:${info.mtime?.getTime() ?? 0}`;
@@ -88,9 +96,11 @@ async function statFile(path: string): Promise<string> {
 
 async function loadFile(path: string, signal: AbortSignal): Promise<PdfLoadTask<PDFDocumentProxy>> {
   throwIfAborted(signal);
-  const [module, { readFile }] = await Promise.all([pdfjs(), import("@tauri-apps/plugin-fs")]);
-  throwIfAborted(signal);
-  const bytes = await readFile(path);
+  const download = downloads.get(path);
+  const [module, bytes] = await Promise.all([
+    pdfjs(),
+    download ? download() : import("@tauri-apps/plugin-fs").then((fs) => fs.readFile(path)),
+  ]);
   throwIfAborted(signal);
   const task = module.getDocument({
     data: bytes,

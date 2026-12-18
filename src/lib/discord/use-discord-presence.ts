@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useView, type MetaFilter } from "@/lib/view";
 import { useTogether } from "@/lib/together/provider";
@@ -121,7 +122,8 @@ export function useDiscordPresence(): void {
     settings.discordHideMusicWhenPaused,
   ]);
 
-  useEffect(() => startMusicPresence(), []);
+  const musicEnabled = useInstallFeatures().music;
+  useEffect(() => (musicEnabled ? startMusicPresence() : undefined), [musicEnabled]);
 
   useEffect(() => {
     setReadingPresence(manga);

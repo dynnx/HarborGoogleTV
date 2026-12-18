@@ -11,6 +11,9 @@ const GAME_IDS: Record<string, EsportsGameId> = {
   LPL: "lol",
   VALORANT: "valorant",
   RLCS: "rocketleague",
+  R6: "r6",
+  OWCS: "overwatch",
+  CDL: "cod",
 };
 export function legacyEsportsMatch(game: SportsGame): EsportsMatch | null {
   const id = GAME_IDS[game.league.toUpperCase()];

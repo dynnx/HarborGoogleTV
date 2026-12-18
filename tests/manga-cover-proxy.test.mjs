@@ -14,6 +14,7 @@ async function withCoverProxy(
   auth = undefined,
   coverUrl = "https://cdn.atsu.moe/example.jpg",
   forceProxy = true,
+  headers = undefined,
 ) {
   const dom = new JSDOM("<div id='app'></div>", { url: "http://localhost/" });
   const previousWindow = globalThis.window;
@@ -42,7 +43,10 @@ async function withCoverProxy(
           : { ok: true, status: 200, body: png, contentType: "image/png" };
       },
     },
-    "@/lib/manga/sources/suwayomi/auth-registry": { suwayomiAuthFor: () => auth },
+    "@/lib/manga/sources/suwayomi/auth-registry": {
+      suwayomiAuthFor: () => auth,
+      serverImageRequest: (url) => ({ url, headers: { authorization: auth } }),
+    },
     "@/lib/settings": { useSettings: () => ({ settings: { posterQuality: "max" } }) },
     "@/lib/idb-cache": { idbCacheKeys: async () => [], idbCacheGet: async () => null },
   };
@@ -61,6 +65,7 @@ async function withCoverProxy(
       forceProxy,
       persistent: true,
       originalSize: true,
+      headers,
     });
     return null;
   }
@@ -154,4 +159,21 @@ test("MangaDex covers are asked for natively, under the app's own name", async (
     "https://uploads.mangadex.org/covers/a/b.jpg.512.jpg",
     false,
   );
+});
+
+test("a picture is fetched natively with the headers its source gave", async () => {
+  const headers = { referer: "https://novel.example/" };
+  const url = "https://cdn.novel.example/page.jpg";
+  await withCoverProxy(
+    ["image"],
+    ({ calls, resolved }) => {
+      assert.equal(calls[0].headers.referer, headers.referer);
+      assert.match(resolved, /^blob:/);
+    },
+    undefined,
+    url,
+    false,
+    headers,
+  );
+  await withCoverProxy([], ({ calls }) => assert.equal(calls.length, 0), undefined, url, false);
 });

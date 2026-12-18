@@ -2,8 +2,10 @@ import { Component, useLayoutEffect, useRef, type CSSProperties, type ReactNode 
 import { exitBigPicture, resetBigPictureToHome } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
+import { bpTvShell } from "./bp-logic";
 import { bpOverscan } from "./bp-safe-area";
 import { ensureBigPictureTokens } from "./bp-tokens";
+import { useBpStudio } from "./studio";
 
 type Props = { children: ReactNode };
 type State = { crashed: boolean };
@@ -14,6 +16,9 @@ const ACTION =
 const PRIMARY = `${ACTION} border-transparent bg-[var(--bp-on)] text-ink focus:bg-[var(--color-ink)] focus:text-[var(--color-canvas)]`;
 
 const GHOST = `${ACTION} border-[var(--bp-edge-2)] text-ink focus:border-transparent focus:bg-[var(--color-ink)] focus:text-[var(--color-canvas)]`;
+
+const STUDIO_PILL =
+  "flex h-[clamp(44px,6.4vh,68px)] shrink-0 items-center rounded-full bg-raised px-[clamp(20px,1.8vw,36px)] text-[clamp(15px,2.1vh,23px)] font-semibold text-ink outline-none focus:bg-ink focus:text-canvas focus:[box-shadow:0_0_0_3px_var(--bp-void),0_0_0_6px_var(--color-ink)]";
 
 /**
  * The crash screen, and it is a screen rather than a return of null.
@@ -30,6 +35,7 @@ const GHOST = `${ACTION} border-[var(--bp-edge-2)] text-ink focus:border-transpa
  */
 function BpCrashSurface({ onRetry }: { onRetry: () => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const retryRef = useRef<HTMLButtonElement | null>(null);
   const leaveRef = useRef<HTMLButtonElement | null>(null);
 
@@ -61,16 +67,27 @@ function BpCrashSurface({ onRetry }: { onRetry: () => void }) {
   return (
     <div
       data-bp-root
+      data-bp-studio={studio ? "" : undefined}
       role="alertdialog"
       aria-label={t("Something went wrong.")}
       onKeyDown={onKeyDown}
       style={style}
       className="fixed inset-0 z-[900] flex flex-col items-center justify-center gap-[clamp(16px,2.2vh,32px)] bg-[var(--bp-void)] px-[var(--bp-gutter)] py-[var(--bp-safe-y,0px)] text-center text-ink [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
     >
-      <h1 className="font-display text-[clamp(32px,4.4vh,58px)] font-semibold leading-[1.06] tracking-[-0.02em]">
+      <h1
+        className={`font-display font-semibold leading-[1.06] tracking-[-0.02em] ${
+          studio ? "text-[clamp(26px,3.9vh,44px)]" : "text-[clamp(32px,4.4vh,58px)]"
+        }`}
+      >
         {t("Something went wrong.")}
       </h1>
-      <p className="max-w-[44ch] text-[clamp(17px,2.3vh,26px)] font-medium leading-snug text-ink-subtle">
+      <p
+        className={`leading-snug ${
+          studio
+            ? "max-w-[64ch] text-[clamp(15px,2.1vh,23px)] text-ink-muted"
+            : "max-w-[44ch] text-[clamp(17px,2.3vh,26px)] font-medium text-ink-subtle"
+        }`}
+      >
         {t("This screen stopped. Going back to Home usually clears it.")}
       </p>
       <div className="mt-[clamp(6px,1vh,16px)] flex items-center gap-[clamp(12px,1.2vw,22px)]">
@@ -83,22 +100,25 @@ function BpCrashSurface({ onRetry }: { onRetry: () => void }) {
             SFX.click();
             onRetry();
           }}
-          className={PRIMARY}
+          className={studio ? STUDIO_PILL : PRIMARY}
         >
           {t("Home")}
         </button>
-        <button
-          ref={leaveRef}
-          type="button"
-          data-bp-focusable
-          onClick={() => {
-            SFX.close();
-            exitBigPicture();
-          }}
-          className={GHOST}
-        >
-          {t("Leave Big Picture")}
-        </button>
+        {/* The TV entry is Big Picture and nothing else, so there is nowhere to leave to. */}
+        {!bpTvShell() && (
+          <button
+            ref={leaveRef}
+            type="button"
+            data-bp-focusable
+            onClick={() => {
+              SFX.close();
+              exitBigPicture();
+            }}
+            className={studio ? STUDIO_PILL : GHOST}
+          >
+            {t("Leave Big Picture")}
+          </button>
+        )}
       </div>
     </div>
   );

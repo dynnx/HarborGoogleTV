@@ -75,6 +75,18 @@ export const BP_WHO_CSS = `
   filter: blur(2px);
 }
 
+[data-bp-studio] [data-bp-who-face] {
+  box-shadow: none;
+}
+
+[data-bp-studio] [data-bp-who-tile][data-bp-focus="true"] [data-bp-who-face] {
+  box-shadow: var(--bps-ring);
+}
+
+[data-bp-studio] [data-bp-who-tile][data-bp-who-state="dimmed"] {
+  filter: none;
+}
+
 @keyframes bp-who-shake {
   0%, 100% { translate: 0 0; }
   18% { translate: -11px 0; }

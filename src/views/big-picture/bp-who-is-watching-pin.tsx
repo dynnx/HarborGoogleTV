@@ -47,7 +47,7 @@ function noteWrongPin(profileId: string): number {
 }
 
 const KEY_CLASS =
-  "grid place-items-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] font-semibold text-ink outline-none";
+  "grid place-items-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:bg-[var(--bp-panel-2)] font-semibold text-ink outline-none";
 
 export function BpWhoPin({
   profile,
@@ -151,7 +151,7 @@ export function BpWhoPin({
       className="flex flex-col items-center gap-[clamp(16px,2.2vh,34px)]"
     >
       <span
-        className="grid place-items-center overflow-hidden rounded-full"
+        className="grid place-items-center overflow-hidden rounded-full [[data-bp-studio]_&]:!shadow-none"
         style={{
           height: "clamp(74px, 8vh, 124px)",
           width: "clamp(74px, 8vh, 124px)",

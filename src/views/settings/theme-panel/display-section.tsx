@@ -11,6 +11,8 @@ import {
   MousePointer2,
   Moon,
   Palette,
+  PanelLeft,
+  PanelTop,
   Sailboat,
   Play,
   Sparkles,
@@ -27,7 +29,8 @@ import { useSettings } from "@/lib/settings";
 import { useInstallFeatures } from "@/lib/features/install";
 import { quickLibraryAvailable } from "@/lib/features/quick-library";
 import { useT } from "@/lib/i18n";
-import { Section, ToggleRow } from "../shared";
+import { Section, Segmented, ToggleRow } from "../shared";
+import { activeLayout, menuPositionOf, type MenuPosition } from "@/lib/theme";
 import { ROW_ACTION, SettingGroup, SettingRow, Nested } from "../kit";
 import { previewScreensaver } from "@/lib/screensaver/media";
 import { PosterCardSection } from "./display/poster-card-section";
@@ -201,6 +204,7 @@ export function DisplaySection() {
     : 25;
   return (
     <>
+      <MenuSection />
       <SeasonalEventsSection />
       {libraryAvailable && (
         <Section title={t("music.library")}>
@@ -421,6 +425,51 @@ export function DisplaySection() {
 }
 
 export { Nested } from "../kit";
+
+// Left or Top menu, and the collapsed (icons only) menu. Unset follows the theme's own menu,
+// which is the left sidebar for the default theme.
+function MenuSection() {
+  const t = useT();
+  const { settings, update } = useSettings();
+  const position = menuPositionOf(activeLayout(settings.theme));
+  return (
+    <Section
+      title={t("Menu")}
+      subtitle={t("Where the main menu sits, and whether it is folded down to icons.")}
+    >
+      <SettingGroup>
+        <SettingRow
+          wide
+          icon={
+            position === "top" ? (
+              <PanelTop size={18} strokeWidth={2} />
+            ) : (
+              <PanelLeft size={18} strokeWidth={2} />
+            )
+          }
+          label={t("Menu position")}
+          desc={t("Put the menu down the left side, or across the top of the window.")}
+        >
+          <Segmented<MenuPosition>
+            value={position}
+            options={[
+              { value: "left", label: t("Left") },
+              { value: "top", label: t("Top") },
+            ]}
+            onChange={(menuPosition) => update({ theme: { ...settings.theme, menuPosition } })}
+          />
+        </SettingRow>
+        <ToggleRow
+          label={t("Collapse menu")}
+          sub={t("Fold the menu down to icons only. Point at an icon to see its name.")}
+          value={settings.sidebarCollapsed}
+          onChange={(sidebarCollapsed) => update({ sidebarCollapsed })}
+          leading={<PanelLeft size={18} strokeWidth={2} />}
+        />
+      </SettingGroup>
+    </Section>
+  );
+}
 
 export function Picker<T extends string>({
   value,

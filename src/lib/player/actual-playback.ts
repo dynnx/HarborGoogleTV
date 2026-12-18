@@ -26,6 +26,7 @@ export function actualPlaybackSnapshot(
 ): ActualPlayback | null {
   if (
     isLivePlaybackSrc(src) ||
+    !!src.ownServer ||
     !snapshot.firstFrameReady ||
     !["playing", "paused", "ended"].includes(snapshot.status) ||
     !Number.isFinite(positionSec) ||

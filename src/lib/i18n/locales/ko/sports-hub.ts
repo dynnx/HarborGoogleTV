@@ -20,18 +20,8 @@ export default {
   "Basketball court": "농구 코트",
   "American football field": "미식축구 경기장",
   "Loading schedules…": "일정 로드 중…",
-  "Show market odds": "시장 배당률 표시",
-  "Optional Polymarket prices on event details. Off by default.":
-    "이벤트 정보에 Polymarket 가격을 표시하는 선택 기능입니다. 기본적으로 꺼져 있습니다.",
-  "Market odds": "시장 배당률",
-  "Hide odds": "배당률 숨기기",
-  "Loading market odds…": "시장 배당률 로드 중…",
   "No matching market is available.": "일치하는 시장이 없습니다.",
   "Market data is unavailable right now.": "현재 시장 데이터를 사용할 수 없습니다.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "시장에 반영된 확률입니다. 가격은 바뀔 수 있으며, 예측이 아닙니다.",
-  "View market": "시장 보기",
-  "Fetched {time}": "조회 시각: {time}",
   "Minimize player": "플레이어 최소화",
   "Restore video": "영상 다시 표시",
   "Audio only": "오디오만",

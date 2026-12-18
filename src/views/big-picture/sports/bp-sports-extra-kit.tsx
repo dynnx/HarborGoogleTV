@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { keepBpInView } from "../bp-focus-core";
 import { SFX } from "@/lib/sfx";
 import type { SportsGame } from "@/lib/sports/espn-types";
 import { BP_DETAIL_HEADING, BP_DETAIL_TRACK } from "../detail/bp-detail-chrome";
@@ -7,7 +8,7 @@ import { useBpWatchFixture } from "./bp-sports-broadcast-play";
 export const BP_SPORTS_LIFT = { "--bp-focus-lift-wide": "1.012" } as CSSProperties;
 
 export const BP_SPORTS_PANEL =
-  "flex w-full shrink-0 flex-col gap-[clamp(7px,0.9vh,14px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(18px,1.7vw,34px)] text-start";
+  "bp-sp-card bp-sp-round bp-sp-still flex w-full shrink-0 flex-col gap-[clamp(7px,0.9vh,14px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(18px,1.7vw,34px)] text-start";
 
 export const BP_SPORTS_PAIRS =
   "grid w-full gap-x-[clamp(22px,2.4vw,56px)] gap-y-[clamp(9px,1.05vh,17px)] [grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(340px,34vw,700px)),1fr))]";
@@ -16,7 +17,7 @@ export const BP_SPORTS_FOOT =
   "pt-[clamp(4px,0.6vh,10px)] text-[calc(clamp(12.5px,1.7vh,19px)*var(--bp-up,1))] font-semibold text-ink-muted";
 
 export const BP_SPORTS_LABEL =
-  "text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.15em] text-ink-subtle";
+  "bp-sp-label text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.15em] text-ink-subtle";
 
 export const BP_SPORTS_VALUE =
   "text-[calc(clamp(15px,2.06vh,25px)*var(--bp-up,1))] font-semibold leading-snug text-ink";
@@ -40,7 +41,7 @@ export const BP_SPORTS_ROWCOL = "w-[clamp(30px,2.8vw,50px)] shrink-0";
 export const BP_SPORTS_STATCOL = "min-w-[clamp(38px,4vw,70px)] flex-1 text-end";
 
 export const BP_SPORTS_TIP =
-  "text-[calc(clamp(11px,1.45vh,16px)*var(--bp-up,1))] font-semibold uppercase tracking-[0.13em] text-ink-subtle";
+  "bp-sp-label bp-sp-small text-[calc(clamp(11px,1.45vh,16px)*var(--bp-up,1))] font-semibold uppercase tracking-[0.13em] text-ink-subtle";
 
 export type BpSportsPanelRowProps = {
   rowKey: string;
@@ -98,7 +99,7 @@ export function BpSportsPanelCell({
 }: BpSportsPanelCellProps) {
   const shell = padded
     ? BP_SPORTS_PANEL
-    : "flex w-full shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] text-start";
+    : "bp-sp-card bp-sp-round bp-sp-still flex w-full shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] text-start";
   const size: CSSProperties = {};
   if (width) size.width = width;
   if (grow) {
@@ -117,10 +118,13 @@ export function BpSportsPanelCell({
       data-bp-restore-key={restoreKey}
       aria-expanded={expanded}
       style={{ ...BP_SPORTS_LIFT, ...size }}
-      onClick={() => {
+      onClick={(e) => {
         if (!onPress) return;
+        const el = e.currentTarget;
         SFX.click();
         onPress();
+        // Opened, the list can grow past the bottom of the screen.
+        if (expanded === false) requestAnimationFrame(() => el.isConnected && keepBpInView(el));
       }}
       className={shell}
     >

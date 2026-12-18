@@ -31,7 +31,6 @@ export function BpAddonRow({
         data-bp-focusable
         data-bp-tile="wide"
         data-bp-restore-key={restoreKey}
-        data-bp-disabled={busy ? "true" : undefined}
         aria-disabled={busy || undefined}
         onClick={() => {
           if (busy) return;

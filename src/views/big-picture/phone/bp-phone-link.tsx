@@ -51,7 +51,9 @@ import { createLinkRouter, type LinkGate, type LinkOpen } from "@/lib/tv-link/ro
 import { linkIdentity } from "@/lib/tv-link/vault";
 import { useView } from "@/lib/view";
 import { useBpT } from "../bp-i18n";
-import { useLinkSync } from "./use-link-sync";
+import { useBpStudio } from "../studio";
+import { useSharedLinkSync } from "./sync-host";
+import type { LinkSync } from "./use-link-sync";
 import { BP_NOTHING_TO_PLAY } from "../bp-stream-dialogs";
 
 const REMOVALS_KEY = "harbor.tvlink.removals.v1.";
@@ -155,11 +157,13 @@ function useMangaShelf() {
  */
 export function PhoneLink() {
   const enabled = useSyncExternalStore(subscribeLinkDevices, linkEnabled, linkEnabled);
-  return linkAvailable() && enabled ? <BpPhoneLinkHost /> : null;
+  const sync = useSharedLinkSync();
+  return linkAvailable() && enabled && sync ? <BpPhoneLinkHost sync={sync} /> : null;
 }
 
-function BpPhoneLinkHost() {
+function BpPhoneLinkHost({ sync }: { sync: LinkSync }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { activeId, activeProfile, pickerOpen } = useProfiles();
   const { exitPlayer, openManga: showManga } = useView();
   const { settings, update } = useSettings();
@@ -170,7 +174,6 @@ function BpPhoneLinkHost() {
   const gate: LinkGate =
     activeId == null || pickerOpen ? "profile" : activeProfile?.kid ? "kids" : "open";
   const live = useRef({ gate, exitPlayer, showManga, activeId, settings, update, t });
-  const sync = useLinkSync(gate === "open");
   live.current = { gate, exitPlayer, showManga, activeId, settings, update, t };
 
   useEffect(() => {
@@ -362,7 +365,11 @@ function BpPhoneLinkHost() {
   return createPortal(
     <div
       role="status"
-      className="pointer-events-none fixed end-[5vw] top-[6vh] z-[1500] flex items-center gap-[clamp(14px,1.4vw,26px)] rounded-[clamp(14px,1.6vh,22px)] bg-elevated px-[clamp(20px,2vw,38px)] py-[clamp(14px,2vh,28px)] text-ink shadow-[0_24px_70px_-20px_rgba(0,0,0,0.9)]"
+      className={`pointer-events-none fixed end-[5vw] top-[6vh] z-[1500] flex items-center gap-[clamp(14px,1.4vw,26px)] bg-elevated px-[clamp(20px,2vw,38px)] py-[clamp(14px,2vh,28px)] text-ink ${
+        studio
+          ? "rounded-[16px]"
+          : "rounded-[clamp(14px,1.6vh,22px)] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.9)]"
+      }`}
     >
       <Smartphone
         className="h-[clamp(28px,4vh,46px)] w-[clamp(28px,4vh,46px)] shrink-0"
@@ -373,7 +380,13 @@ function BpPhoneLinkHost() {
           <span className="text-[clamp(14px,1.9vh,22px)] font-semibold text-ink-muted">
             {t("Type this code on {name}", { name: code.device })}
           </span>
-          <span className="font-mono text-[clamp(38px,6.4vh,76px)] font-bold leading-none tracking-[0.18em] tabular-nums">
+          <span
+            className={`leading-none tabular-nums ${
+              studio
+                ? "text-[clamp(34px,5.6vh,64px)] font-semibold tracking-[0.08em]"
+                : "font-mono text-[clamp(38px,6.4vh,76px)] font-bold tracking-[0.18em]"
+            }`}
+          >
             {code.code}
           </span>
         </span>

@@ -11,6 +11,7 @@ import { StartupDefaults } from "./account/startup-defaults";
 import { SettingsScopeCard } from "./account/settings-scope-card";
 import { StremioCard } from "./account/stremio-card";
 import { SyncedAddonsCard } from "./account/synced-addons-card";
+import { GitHubAccount } from "@/views/account/github-account";
 import { HarborAccountPanel } from "@/views/account/harbor-account-panel";
 
 import { NuvioCard } from "./account/nuvio-card";
@@ -177,7 +178,14 @@ export function AccountStub() {
         {tab === "provider" && <AccountProviderPanel />}
         {tab === "you" && <IdentityTab />}
         {tab === "profiles" && <ProfilesTab />}
-        {tab === "harbor" && <HarborAccountPanel />}
+        {tab === "harbor" && (
+          <>
+            <Section title={t("Your Harbor account")}>
+              <GitHubAccount />
+            </Section>
+            <HarborAccountPanel />
+          </>
+        )}
         {tab === "stremio" && <StremioTab />}
         {tab === "nuvio" && <NuvioTab />}
       </div>

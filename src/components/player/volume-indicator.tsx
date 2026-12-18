@@ -2,6 +2,7 @@ import { Volume1, Volume2, VolumeX } from "lucide-react";
 import { ThreeLiquidGlassSurface } from "@/components/ThreeLiquidGlassSurface";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
+import { useBpStudio } from "@/views/big-picture/studio/use-bp-studio";
 import {
   NORMAL_FRACTION,
   VOL_MAX,
@@ -44,6 +45,7 @@ export function VolumeIndicator({
 }) {
   const t = useT();
   const { settings } = useSettings();
+  const studio = useBpStudio();
   const boostMax = Math.max(1, Math.min(VOL_MAX, settings.volumeBoostMax || 2));
   const max = allowBoost ? boostMax : 1;
   const volume = Math.max(0, Math.min(max, state.volume));
@@ -53,6 +55,22 @@ export function VolumeIndicator({
   const boosting = allowBoost && !muted && volume > 1.001;
   const color = boostColor(volume, boostMax);
   const Icon = muted ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
+
+  if (studio) {
+    return (
+      <div
+        className={`pointer-events-none absolute z-30 flex w-64 items-center gap-3 rounded-full bg-elevated px-5 py-3 text-ink transition-opacity duration-200 motion-reduce:transition-none ${hudPositionClass(position, avoidTopLock)} ${state.visible ? "opacity-100" : "opacity-0"}`}
+      >
+        <Icon size={20} strokeWidth={2} className="shrink-0" />
+        <span className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-raised">
+          <span className="block h-full rounded-full bg-ink" style={{ width: `${fillPct}%` }} />
+        </span>
+        <span className="shrink-0 text-[14px] font-medium tabular-nums">
+          {muted ? t("Muted") : `${pct}%`}
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div

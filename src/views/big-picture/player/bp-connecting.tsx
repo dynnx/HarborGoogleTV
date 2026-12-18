@@ -10,6 +10,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, RotateCcw, X } from "lucide-react";
+import { CoverImg } from "@/components/cover-img";
 import { useHeroLogos } from "@/components/anime-hero/use-hero-logos";
 import { useMedia } from "@/components/hover-preview/scene";
 import type { PlayerSnapshot } from "@/lib/player/bridge";
@@ -25,8 +26,10 @@ import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
 import { bpOverscan } from "../bp-safe-area";
 import { ensureBigPictureTokens } from "../bp-tokens";
+import { useBpStudio } from "../studio";
 import { currentBpFocus, setBpFocus, type BpDir } from "../use-bp-focus";
 import { BpP2pReadout, bpStageLabel, formatBpBytes, useBpP2pStatus } from "./bp-p2p-status";
+import { S_PILL_MAIN, S_PILL_QUIET } from "./bp-player-studio";
 
 const FADE_MS = 320;
 const STILL_LOOKING_MS = 22_000;
@@ -39,10 +42,17 @@ const ACTION_QUIET = `${ACTION} border border-[var(--bp-edge-2)] text-ink`;
 const ACTION_LOUD = `${ACTION} bg-[var(--bp-on)] text-ink`;
 
 function BpConnectMark({ logo, title }: { logo: string | null; title: string }) {
+  const studio = useBpStudio();
   const [failed, setFailed] = useState(false);
   if (!logo || failed) {
     return (
-      <h1 className="font-display text-[clamp(30px,5.4vh,78px)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink [text-wrap:balance]">
+      <h1
+        className={
+          studio
+            ? "text-[clamp(28px,5vh,60px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink [text-wrap:balance]"
+            : "font-display text-[clamp(30px,5.4vh,78px)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink [text-wrap:balance]"
+        }
+      >
         {title}
       </h1>
     );
@@ -53,7 +63,11 @@ function BpConnectMark({ logo, title }: { logo: string | null; title: string }) 
       alt={title}
       draggable={false}
       onError={() => setFailed(true)}
-      className="max-h-[clamp(78px,17vh,238px)] w-auto max-w-[min(100%,720px)] object-contain drop-shadow-[0_24px_60px_rgba(0,0,0,0.62)]"
+      className={
+        studio
+          ? "max-h-[clamp(78px,17vh,220px)] w-auto max-w-[min(100%,640px)] object-contain"
+          : "max-h-[clamp(78px,17vh,238px)] w-auto max-w-[min(100%,720px)] object-contain drop-shadow-[0_24px_60px_rgba(0,0,0,0.62)]"
+      }
     />
   );
 }
@@ -89,6 +103,7 @@ export function BpConnecting({
   onShowingChange?: (showing: boolean) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const { settings } = useSettings();
@@ -276,6 +291,7 @@ export function BpConnecting({
     src.episode?.still || src.meta.background || src.meta.poster || undefined,
     BLURRED_ART_W,
   );
+  const Art = src.ownServer ? CoverImg : "img";
   const title = src.meta.name ?? src.title;
   const episode = episodeLine(src);
   const quality = src.streamRef?.resolution || src.streamRef?.quality || null;
@@ -335,6 +351,7 @@ export function BpConnecting({
     <div
       ref={rootRef}
       data-bp-root
+      data-bp-studio={studio ? "" : undefined}
       data-bp-connect
       data-bp-overlay={showing ? "true" : undefined}
       role="dialog"
@@ -350,7 +367,7 @@ export function BpConnecting({
           blurred edges and let them walk into frame. */}
       {art && (
         <div className="absolute inset-0 scale-[1.07]">
-          <img
+          <Art
             src={art}
             alt=""
             aria-hidden
@@ -364,15 +381,39 @@ export function BpConnecting({
           />
         </div>
       )}
-      <div className="absolute inset-0" style={{ background: "var(--bp-scrim-side)" }} />
-      <div className="absolute inset-0" style={{ background: "var(--bp-scrim-up)" }} />
+      {studio ? (
+        <div className="absolute inset-0 bg-black/60" />
+      ) : (
+        <>
+          <div className="absolute inset-0" style={{ background: "var(--bp-scrim-side)" }} />
+          <div className="absolute inset-0" style={{ background: "var(--bp-scrim-up)" }} />
+        </>
+      )}
 
-      <div className="absolute inset-0 flex flex-col justify-end px-[var(--bp-gutter)] pb-[calc(clamp(38px,6vh,96px)_+_var(--bp-safe-y,0px))]">
-        <div className="flex w-[min(100%,clamp(440px,54vw,1080px))] flex-col gap-[clamp(13px,1.8vh,30px)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_120ms_backwards] motion-reduce:[animation:none]">
+      <div
+        className={`absolute inset-0 flex flex-col px-[var(--bp-gutter)] ${
+          studio
+            ? "items-center justify-center py-[calc(clamp(24px,4vh,64px)_+_var(--bp-safe-y,0px))]"
+            : "justify-end pb-[calc(clamp(38px,6vh,96px)_+_var(--bp-safe-y,0px))]"
+        }`}
+      >
+        <div
+          className={
+            studio
+              ? "flex w-[min(100%,clamp(440px,60vw,1080px))] flex-col items-center gap-[clamp(14px,2.2vh,32px)] text-center [animation:bp-fade_var(--bp-dur-slow)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+              : "flex w-[min(100%,clamp(440px,54vw,1080px))] flex-col gap-[clamp(13px,1.8vh,30px)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_120ms_backwards] motion-reduce:[animation:none]"
+          }
+        >
           <BpConnectMark logo={logo} title={title} />
 
           {(episode || source) && (
-            <p className="line-clamp-1 text-[clamp(13px,1.75vh,20px)] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
+            <p
+              className={
+                studio
+                  ? "line-clamp-1 text-[clamp(14.5px,2vh,22px)] text-ink-muted"
+                  : "line-clamp-1 text-[clamp(13px,1.75vh,20px)] font-semibold uppercase tracking-[0.2em] text-ink-subtle"
+              }
+            >
               {[episode, source].filter(Boolean).join("  ·  ")}
             </p>
           )}
@@ -395,20 +436,38 @@ export function BpConnecting({
           )}
 
           {heavyNote && (
-            <p className="max-w-[46ch] text-[clamp(13px,1.75vh,20px)] font-medium leading-snug text-ink-subtle opacity-80">
+            <p
+              className={
+                studio
+                  ? "max-w-[56ch] text-[clamp(14px,1.9vh,21px)] leading-[1.45] text-ink-muted"
+                  : "max-w-[46ch] text-[clamp(13px,1.75vh,20px)] font-medium leading-snug text-ink-subtle opacity-80"
+              }
+            >
               {heavyNote}
             </p>
           )}
 
           {terminal && (
-            <div className="flex flex-col gap-[clamp(7px,0.9vh,14px)]">
+            <div
+              className={`flex flex-col gap-[clamp(7px,0.9vh,14px)] ${studio ? "items-center" : ""}`}
+            >
               <p
                 role="status"
-                className="text-[clamp(12.5px,1.65vh,19px)] font-bold uppercase tracking-[0.17em] text-ink"
+                className={
+                  studio
+                    ? "text-[clamp(17px,2.5vh,28px)] font-semibold text-ink"
+                    : "text-[clamp(12.5px,1.65vh,19px)] font-bold uppercase tracking-[0.17em] text-ink"
+                }
               >
                 {label}
               </p>
-              <p className="max-w-[46ch] text-[clamp(14px,1.95vh,23px)] font-medium leading-snug text-ink-subtle">
+              <p
+                className={
+                  studio
+                    ? "max-w-[56ch] text-[clamp(14.5px,2vh,22px)] leading-[1.45] text-ink-muted"
+                    : "max-w-[46ch] text-[clamp(14px,1.95vh,23px)] font-medium leading-snug text-ink-subtle"
+                }
+              >
                 {note}
               </p>
             </div>
@@ -417,7 +476,11 @@ export function BpConnecting({
           {/* Resting fill stays in classes. The chip focus rule in bp-tokens sets
               background without !important, so an inline fill here would outrank
               it and the D-pad cursor would never light the button. */}
-          <div className="flex flex-wrap items-center gap-[clamp(10px,1vw,20px)] pt-[clamp(3px,0.5vh,9px)]">
+          <div
+            className={`flex flex-wrap items-center gap-[clamp(10px,1vw,20px)] pt-[clamp(3px,0.5vh,9px)] ${
+              studio ? "justify-center" : ""
+            }`}
+          >
             {actions.map((a, at) => (
               <button
                 key={a.key}
@@ -426,7 +489,15 @@ export function BpConnecting({
                 data-bp-chip
                 data-bp-autofocus={at === 0 ? "true" : undefined}
                 onClick={a.run}
-                className={a.loud ? ACTION_LOUD : ACTION_QUIET}
+                className={
+                  studio
+                    ? a.loud
+                      ? S_PILL_MAIN
+                      : S_PILL_QUIET
+                    : a.loud
+                      ? ACTION_LOUD
+                      : ACTION_QUIET
+                }
               >
                 {a.icon}
                 {a.label}

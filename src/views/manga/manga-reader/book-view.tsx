@@ -318,12 +318,10 @@ export function BookFlip({
     const origFetch = window.fetch;
     const origOnPopState = window.onpopstate;
     const hosts = new Set<string>();
-    if (isTauri) {
-      for (const p of pages) {
-        if (p.includes(".localhost")) continue;
-        const h = hostOf(p);
-        if (h) hosts.add(h);
-      }
+    for (const p of pages) {
+      if (isTauri ? p.includes(".localhost") : !globalThis.__HARBOR_SERVER__?.images?.wants(p)) continue;
+      const h = hostOf(p);
+      if (h) hosts.add(h);
     }
     const useNativeImages = hosts.size > 0;
     const chapterUrls = new Set(pages);

@@ -4,23 +4,50 @@ import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
 import { bpFirstVisible } from "./bp-visible";
+import { BpsButton, BpsDialog, BpsMenuItem, useBpStudio } from "./studio";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 const LIFT = { "--bp-focus-lift-wide": "1.012" } as CSSProperties;
 
-export function BpSeasonMenu({
-  seasons,
-  counts,
-  value,
-  onPick,
-  onClose,
-}: {
+type SeasonMenuProps = {
   seasons: number[];
   counts: ReadonlyMap<number, number>;
   value: number;
   onPick: (season: number) => void;
   onClose: () => void;
-}) {
+};
+
+export function BpSeasonMenu(props: SeasonMenuProps) {
+  return useBpStudio() ? <StudioSeasonMenu {...props} /> : <ClassicSeasonMenu {...props} />;
+}
+
+function StudioSeasonMenu({ seasons, counts, value, onPick, onClose }: SeasonMenuProps) {
+  const t = useBpT();
+  const selectedAt = Math.max(0, seasons.indexOf(value));
+  return (
+    <BpsDialog
+      title={t("Seasons")}
+      onClose={onClose}
+      actions={<BpsButton onSelect={onClose}>{t("Close")}</BpsButton>}
+    >
+      {seasons.map((s, i) => (
+        <BpsMenuItem
+          key={s}
+          label={t("Season {n}", { n: s })}
+          hint={t("{n} episodes", { n: counts.get(s) ?? 0 })}
+          picked={s === value}
+          autofocus={i === selectedAt}
+          onSelect={() => {
+            onPick(s);
+            onClose();
+          }}
+        />
+      ))}
+    </BpsDialog>
+  );
+}
+
+function ClassicSeasonMenu({ seasons, counts, value, onPick, onClose }: SeasonMenuProps) {
   const t = useBpT();
   const seedRef = useRef<HTMLButtonElement | null>(null);
   const selectedAt = Math.max(0, seasons.indexOf(value));

@@ -4,7 +4,7 @@ import { runExtensionPlugin } from "./extension/run";
 import { acquire, release } from "./gate";
 import { requireAndroidExtensions } from "./native";
 import { PRELUDE_VERSION } from "./provider-compat/prelude";
-import { settingsFingerprint, workerPluginFor } from "./source";
+import { lateSource, settingsFingerprint, workerPluginFor } from "./source";
 import { saveStreamPlugin, streamPluginById } from "./store";
 import type {
   InstalledStreamPlugin,
@@ -94,6 +94,7 @@ function workerKey(plugin: InstalledStreamPlugin): string {
 
 function spawn(plugin: InstalledStreamPlugin): Slot {
   const worker = new PluginWorker(workerPluginFor(plugin), {
+    source: lateSource(plugin),
     onLog: (level, args) => pushLog(plugin.id, level, args.map((a) => String(a)).join(" ")),
     onHttpRequest: (url) => {
       learnHost(plugin.id, url);
@@ -359,6 +360,7 @@ export async function streamPluginSettingsFields(
   plugin: InstalledStreamPlugin,
 ): Promise<StreamPluginSettingsField[]> {
   const worker = new PluginWorker(workerPluginFor(plugin), {
+    source: lateSource(plugin),
     readyTimeoutMs: READY_TIMEOUT,
     denyHttp: true,
     onLog: (level, args) => pushLog(plugin.id, level, args.map((a) => String(a)).join(" ")),

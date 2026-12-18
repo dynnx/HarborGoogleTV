@@ -87,9 +87,11 @@ async function measureKnownAspect(src: string, valid?: () => boolean): Promise<n
   if (cached) aspect = await aspectOfBlob(cached);
   // Suwayomi and authenticated sources use the same compressed-byte request
   // as the visible page. Avoid a second unauthenticated browser request.
-  const native = isTauri && (isSuwayomiServerUrl(src) || isBatcaveImageUrl(src) || !!supplied);
+  const native =
+    globalThis.__HARBOR_SERVER__?.images?.wants(src) ||
+    (isTauri && (isSuwayomiServerUrl(src) || isBatcaveImageUrl(src) || !!supplied));
   if (!aspect && !native) aspect = await aspectOf(src);
-  if (!aspect && isTauri) {
+  if (!aspect && (isTauri || native)) {
     try {
       const blob = await chapterImageBlob(src, headers, {
         priority: "near",

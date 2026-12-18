@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AwardSourceId } from "@/lib/anime-awards";
 import type { Meta } from "@/lib/cinemeta";
 import type { AwardType } from "@/lib/providers/wikidata";
@@ -18,6 +18,7 @@ import { BpRail, type BpRailEntry } from "./bp-rail";
 import { BpRow } from "./bp-row";
 import { BpQueue } from "./queue/bp-queue";
 import { BpQueueBand } from "./queue/bp-queue-band";
+import { BpsPageHeader, BpsRowTitle, useBpStudio } from "./studio";
 import { useBpRail } from "./use-bp-rail";
 import { bpRailSignature, useBpLayoutReflow } from "./use-bp-row-layout";
 import { bpFocusables, currentBpFocus, markBpInteracted, setBpFocus } from "./use-bp-focus";
@@ -52,6 +53,7 @@ type BpDiscoverEntry = BpRailEntry & { eyebrow: string; title: string; blurb: st
 
 export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings } = useSettings();
   const [overlay, setOverlay] = useState<BpDiscoverOverlay | null>(null);
   // Keyed by the band that supplied it: a colour picked up in Genres must not
@@ -170,6 +172,9 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
   // Indices come from position in this list, never from arithmetic, and every
   // band's headline copy sits beside the node it describes.
   const entries: BpDiscoverEntry[] = [];
+  // Studio names every band above its own cards; the classic header names the active one.
+  const named = (title: string, node: ReactNode, filled = true) =>
+    studio && filled ? <BpDiscoverBand title={title}>{node}</BpDiscoverBand> : node;
 
   entries.push({
     key: "queue",
@@ -199,13 +204,15 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
             span: awards.span,
           })
         : t("Every winner Harbor ships, browsable offline by year and category."),
-    node: (
+    node: named(
+      t("Awards"),
       <BpAwardsBand
         onTint={(colour) => setTint({ band: "awards", colour })}
         onOpenAward={(type) => open({ kind: "award", awardType: type }, `bp-award:${type}`)}
         onOpenAnime={(source) => open({ kind: "anime-award", source }, `bp-anime-award:${source}`)}
         onOpenAll={() => open({ kind: "award", awardType: "oscar" }, "bp-lead:awards")}
-      />
+      />,
+      awards.bodies > 0,
     ),
   });
 
@@ -218,7 +225,8 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
       eyebrow: t("Discover"),
       title: t("Genres"),
       blurb: t("{n} shelves, one press into any of them", { n: BP_GENRES.length }),
-      node: (
+      node: named(
+        t("Genres"),
         <BpGenresBand
           active={activeRow === at}
           onTint={(colour) => setTint({ band: "genres", colour })}
@@ -227,7 +235,7 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
             const pick = BP_GENRES[Math.floor(Math.random() * BP_GENRES.length)];
             open({ kind: "genre", genre: pick }, "bp-lead:genres");
           }}
-        />
+        />,
       ),
     });
   }
@@ -237,7 +245,7 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
     eyebrow: t("Discover"),
     title: t("Collections"),
     blurb: t("Sagas and series, gathered in the order they were meant to be watched."),
-    node: showCollections ? <BpCollectionsBand /> : null,
+    node: showCollections ? named(t("Collections"), <BpCollectionsBand />) : null,
   });
 
   entries.push({
@@ -245,7 +253,7 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
     eyebrow: t("Discover"),
     title: t("Top People"),
     blurb: t("Top {n}, ranked by the work they left behind", { n: people.length }),
-    node: showPeople ? <BpPeopleBand people={people} /> : null,
+    node: showPeople ? named(t("Top People"), <BpPeopleBand people={people} />) : null,
   });
 
   for (const rail of rails) {
@@ -280,24 +288,44 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
         tint={tint && tint.band === band?.key ? tint.colour : null}
         bandId={band?.key ?? "awards"}
       />
-      <div className="relative z-20 shrink-0 px-[var(--bp-gutter)] pb-[clamp(10px,1.6vh,24px)] pt-[var(--bp-page-top)]">
-        <div
-          key={band?.key}
-          className="flex flex-col gap-[clamp(3px,0.5vh,8px)] [animation:bp-rise_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
-        >
-          <span className="text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em] text-ink-subtle">
-            {band?.eyebrow ?? t("Discover")}
-          </span>
-          <h1 className="font-display text-[clamp(24px,4.2vh,58px)] font-semibold leading-[1.03] tracking-[-0.02em] text-ink">
-            {band?.title}
-          </h1>
-          <p className="line-clamp-2 max-w-[min(52vw,860px)] text-[clamp(12.5px,1.75vh,21px)] text-ink-muted">
-            {band?.blurb}
-          </p>
+      {studio ? (
+        <BpsPageHeader
+          title={t("Discover")}
+          subtitle={band?.blurb}
+          className="relative z-20 px-[var(--bp-gutter)] pb-[clamp(10px,1.6vh,24px)] pt-[var(--bp-page-top)]"
+        />
+      ) : (
+        <div className="relative z-20 shrink-0 px-[var(--bp-gutter)] pb-[clamp(10px,1.6vh,24px)] pt-[var(--bp-page-top)]">
+          <div
+            key={band?.key}
+            className="flex flex-col gap-[clamp(3px,0.5vh,8px)] [animation:bp-rise_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+          >
+            <span className="text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em] text-ink-subtle">
+              {band?.eyebrow ?? t("Discover")}
+            </span>
+            <h1 className="font-display text-[clamp(24px,4.2vh,58px)] font-semibold leading-[1.03] tracking-[-0.02em] text-ink">
+              {band?.title}
+            </h1>
+            <p className="line-clamp-2 max-w-[min(52vw,860px)] text-[clamp(12.5px,1.75vh,21px)] text-ink-muted">
+              {band?.blurb}
+            </p>
+          </div>
         </div>
-      </div>
+      )}
       <BpRail railRef={railRef} entries={entries} activeRow={activeRow} railShift={railShift} />
     </div>
+  );
+}
+
+/** The title stays away with its cards: a band that has nothing yet draws nothing. */
+function BpDiscoverBand({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <>
+      <div className="px-[var(--bp-gutter)] only:hidden">
+        <BpsRowTitle title={title} />
+      </div>
+      {children}
+    </>
   );
 }
 

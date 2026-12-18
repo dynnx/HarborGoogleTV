@@ -9,9 +9,41 @@ import {
 } from "@/lib/custom-lists";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, BpsDialog, BpsMenuItem, useBpStudio } from "./studio";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
-export function BpListDialog({ item, onClose }: { item: ListItemInput; onClose: () => void }) {
+type ListProps = { item: ListItemInput; onClose: () => void };
+
+export function BpListDialog(props: ListProps) {
+  return useBpStudio() ? <StudioListDialog {...props} /> : <ClassicListDialog {...props} />;
+}
+
+function StudioListDialog({ item, onClose }: ListProps) {
+  const t = useBpT();
+  const lists = useCustomLists();
+  const containing = useListsContaining(item.id);
+  return (
+    <BpsDialog
+      title={t("Add to list")}
+      description={lists.length === 0 ? t("No lists yet") : item.name}
+      onClose={onClose}
+      actions={<BpsButton onSelect={onClose}>{t("Close")}</BpsButton>}
+    >
+      {lists.length > 0 &&
+        lists.map((l) => (
+          <BpsMenuItem
+            key={l.id}
+            label={l.name}
+            hint={l.items.length}
+            picked={containing.has(l.id)}
+            onSelect={() => toggleInList(l.id, item)}
+          />
+        ))}
+    </BpsDialog>
+  );
+}
+
+function ClassicListDialog({ item, onClose }: ListProps) {
   const t = useBpT();
   const lists = useCustomLists();
   const containing = useListsContaining(item.id);

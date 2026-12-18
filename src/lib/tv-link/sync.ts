@@ -203,6 +203,11 @@ export function look(book: SyncBook, lines: readonly SyncLine[], now: number): b
         continue;
       // Passed on until now by a version that had no place for it.
       if (first && item) continue;
+      // Placed a while after it came, like an addon that had to be installed first.
+      if (known === undefined && item && !line.load && canonical(item.v) === canonical(value)) {
+        book.marks[key] = mark;
+        continue;
+      }
       book.marks[key] = mark;
       // What was there before the first sync is older than anything anyone changed since.
       const old = first ? Math.max(1, Math.min(now, line.when?.(key) ?? 1)) : 0;

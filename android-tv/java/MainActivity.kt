@@ -18,6 +18,7 @@ class MainActivity : TauriActivity() {
   private var web: WebView? = null
   private var player: HarborPlayer? = null
   private var link: HarborLink? = null
+  private var update: HarborUpdate? = null
 
   override fun onCreate(savedInstanceState: Bundle?) {
     WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -46,6 +47,7 @@ class MainActivity : TauriActivity() {
     webView.setBackgroundColor(Color.BLACK)
     player = HarborPlayer(this, webView)
     link = HarborLink(this, webView)
+    update = HarborUpdate(this, webView)
   }
 
   // Back reaches the page as Escape, which is what Harbor's TV screens listen
@@ -101,6 +103,8 @@ class MainActivity : TauriActivity() {
     player = null
     link?.stop()
     link = null
+    update?.stop()
+    update = null
     super.onDestroy()
   }
 }

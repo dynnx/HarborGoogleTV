@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./vi/ebook-sources";
 import settingsRefinements from "./vi/settings-refinements";
+import bpSettingsLook from "./vi/bp-settings-look";
 import coverage from "./vi/coverage";
 import subtitles from "./vi/subtitles";
 import gap from "./vi/gap";
@@ -346,6 +347,7 @@ const vi: Record<string, string> = {
   ...bpSources,
   ...ageGate,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -488,9 +490,21 @@ const vi: Record<string, string> = {
     "Refract không thể xác nhận thay đổi danh sách muốn xem. Hãy thử lại.",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default vi;
 import videoCast from "./vi/video-cast";
 import castStudio from "./vi/cast-studio";
 import externalAudio from "./vi/external-audio";
+import foreignAddons from "./vi/foreign-addons";
+import ownServers from "./vi/own-servers";
+import videoSites from "./vi/video-sites";
+import readerPlugins from "./vi/reader-plugins";
+import menuPosition from "./vi/menu-position";
+import googleTvStudio from "./vi/google-tv-studio";

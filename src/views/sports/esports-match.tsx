@@ -13,7 +13,6 @@ import { EsportsMap } from "./esports-map";
 import { SportsAddonSources } from "./addon-source-panel";
 import { StreamPlatform } from "./esports-broadcast";
 import { SportsReminderButton } from "./reminder-button";
-import { EventOdds } from "./event-odds";
 import { EsportsPlayerProfile } from "./esports-profile";
 import type { EsportsTeamSelection } from "./esports-team-dialog";
 const TeamDialog = lazy(() =>
@@ -241,7 +240,6 @@ export function EsportsMatchView({
           sourceUrl={match.sourceUrl}
           onPlayer={(id) => setAccountId(Number(id))}
         />
-        <EventOdds game={game} />
         <footer className="ea-detail-source">
           {source && (
             <button className="ea-source-link" onClick={() => openUrl(source)}>

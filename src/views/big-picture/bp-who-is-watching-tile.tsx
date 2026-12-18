@@ -63,7 +63,7 @@ export function BpWhoTile({
           animationDelay: `${delayMs}ms`,
         } as CSSProperties
       }
-      className="relative flex shrink-0 flex-col items-center gap-[clamp(10px,1.4vh,20px)] outline-none [animation:bp-stagger_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+      className="relative flex shrink-0 flex-col items-center gap-[clamp(10px,1.4vh,20px)] outline-none [[data-bp-studio]_&]:!outline-none [animation:bp-stagger_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]"
     >
       <span className="relative block">
         <span
@@ -96,7 +96,7 @@ export function BpWhoTile({
         {locked && (
           <span
             aria-hidden
-            className="pointer-events-none absolute -bottom-[2%] -end-[2%] grid place-items-center rounded-full border border-[var(--bp-edge-2)] bg-[var(--bp-panel-2)] text-ink"
+            className="pointer-events-none absolute -bottom-[2%] -end-[2%] grid place-items-center rounded-full border border-[var(--bp-edge-2)] bg-[var(--bp-panel-2)] text-ink [[data-bp-studio]_&]:border-0"
             style={{
               height: "calc(var(--bp-who-face) * 0.28)",
               width: "calc(var(--bp-who-face) * 0.28)",

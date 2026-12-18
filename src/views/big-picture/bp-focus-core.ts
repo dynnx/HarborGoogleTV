@@ -1,4 +1,5 @@
 import { SFX } from "@/lib/sfx";
+import { bpMenuLeft, bpMenuOpening, bpMenuPanel } from "./bp-menu-side";
 import { bpSafeAreaPx } from "./bp-safe-area";
 import { publishBpTarget } from "./bp-focus-meta";
 import { markBpRingMoved } from "./bp-ring-motion";
@@ -26,6 +27,7 @@ const MARK = "[data-bp-focus='true']";
 const ROW = "[data-bp-row]";
 const ROW_ATTR = "data-bp-row-focus";
 const ROW_MARK = "[data-bp-row-focus]";
+const SCROLL_Y = "[data-bp-scroll-y]";
 const CHROME = "[data-bp-top-bar]";
 const HINT = "[data-bp-hint-bar]";
 const CV = "content-visibility";
@@ -221,6 +223,8 @@ export function bpChromeOrder(cells: HTMLElement[], prefer?: string): HTMLElemen
 function chromeInset(): number {
   const bar = bpChromeBar();
   if (!bar) return 0;
+  // A left-hand menu covers nothing above the page, only the side main already clears.
+  if (bpMenuLeft()) return 16;
   // The rect is a forced layout, so it is remembered alongside the element for
   // the same one move rather than measured again per caller.
   if (chromeBarInset === 0) chromeBarInset = bar.getBoundingClientRect().height + 16;
@@ -255,6 +259,27 @@ function hintBarTop(): number {
 
 function bottomInset(pageBottom: number): number {
   return Math.max(bpSafeAreaPx().y, pageBottom - hintBarTop());
+}
+
+/** Puts the ring back on screen after the page grew above it. */
+export function keepBpInView(el: HTMLElement): void {
+  const r = el.getBoundingClientRect();
+  if (r.height < 2 || r.top < 0) return;
+  if (r.bottom > window.innerHeight - bpSafeAreaPx().y) centerScroll(el);
+}
+
+/** The bottom of a card together with the name under it, when its wrapper holds both. */
+function cellBottom(el: HTMLElement, page: HTMLElement): number {
+  const own = el.getBoundingClientRect();
+  let bottom = own.bottom;
+  let cell = el.parentElement;
+  for (let i = 0; i < 3 && cell && cell !== page; i += 1) {
+    const box = cell.getBoundingClientRect();
+    if (box.width > own.width + 16 || box.bottom > own.bottom + 96) break;
+    bottom = Math.max(bottom, box.bottom);
+    cell = cell.parentElement;
+  }
+  return bottom;
 }
 
 function centerScroll(el: HTMLElement): void {
@@ -329,9 +354,21 @@ function centerScroll(el: HTMLElement): void {
   // are mutually exclusive, and the guards must keep their order (the comment
   // above records why data-bp-center has to be tested first).
   const p = page.getBoundingClientRect();
-  const above = e.top - (p.top + chromeInset());
-  const below = e.bottom - (p.bottom - bottomInset(p.bottom));
-  const delta = above < 0 ? above - 24 : below > 0 ? below + 24 : 0;
+  // In Studio the heading over a row and the words under a card come into view with the card.
+  const studio = el.closest("[data-bp-studio]") !== null;
+  const heading = studio ? Math.min(32, p.height * 0.06) : 0;
+  const above = e.top - (p.top + chromeInset() + heading);
+  const below = (studio ? cellBottom(el, page) : e.bottom) - (p.bottom - bottomInset(p.bottom));
+  let delta = above < 0 ? above - 24 : below > 0 ? below + 24 : 0;
+  // A page that is still opening can leave its list shorter than one card. Scrolling the bottom of
+  // the card into view then pushes it off the top once the list has its real height.
+  if (delta > 0 && e.height > p.height) delta = above > p.height ? above : 0;
+  // Nothing above the first row can take the ring, so landing there brings the page's title back.
+  const rest = page.scrollTop;
+  if (studio && rest > 0 && below + rest <= 0) {
+    const first = page.querySelector<HTMLElement>(SEL);
+    if (first && first.getBoundingClientRect().bottom > e.top) delta = -rest;
+  }
   if (delta !== 0) page.scrollTo({ top: page.scrollTop + delta, behavior });
 }
 
@@ -424,10 +461,12 @@ export function applyBpFocus(el: HTMLElement, opts?: { silent?: boolean; dir?: B
     });
     return false;
   }
-  clearMarks(el);
   markBpRingMoved();
   publishBpTarget(el);
+  // Scrolled before the old row gives up its mark: without it that row counts as 340px tall
+  // until the next frame, and the page would scroll that much too far.
   centerScroll(el);
+  clearMarks(el);
   if (!opts?.silent) SFX.navigate(opts?.dir ?? "right", "movie");
   return true;
 }
@@ -495,7 +534,11 @@ export function recoverBpFocus(root?: HTMLElement | null): boolean {
     const pool = bpFocusables(scope);
     const seed = scope.querySelector<HTMLElement>("[data-bp-autofocus='true']");
     const order: HTMLElement[] = [];
-    for (const el of [marked, seed, ...pool]) {
+    // The menu comes first in the page's markup. What was lost stood on the page,
+    // so the page gets the ring back and the menu only when there is nothing else.
+    // Studio's panel would slide open over the page, so it never gets it this way.
+    const page = pool.filter((el) => !bpInChrome(el));
+    for (const el of [marked, seed, ...page, ...(bpMenuPanel() ? [] : pool)]) {
       if (el && !order.includes(el)) order.push(el);
     }
     return focusFirstOf(order, { silent: true }) !== null;
@@ -521,6 +564,7 @@ export function focusBpTopBar(root: HTMLElement | null, prefer?: string): boolea
   if (bpFocusScope(base) !== base) return false;
   const bar = base.querySelector<HTMLElement>("[data-bp-top-bar]");
   if (!bar) return false;
+  bpMenuOpening();
   const cells = bpFocusables(bar);
   if (cells.length === 0) return false;
   resetBpAnchor();
@@ -538,6 +582,59 @@ export function bpTrackScope(from: HTMLElement, dir: BpDir): HTMLElement | null 
   const mode = navigationMode({ inGrid, inRail: rail !== null, dir: dir as LogicDir });
   if (mode !== "rail" || !rail) return null;
   return from.closest<HTMLElement>("[data-bp-scroll-x]") ?? rail;
+}
+
+/**
+ * Ranks past a pinned header. The header sits outside the list it stands over, so a list that is
+ * scrolled has rows lying "above" the header, and its own rows hidden there are further off than it.
+ * From the header those rows do not count; from the list they come before the header.
+ */
+function rankPastPinned(from: HTMLElement, pool: Measured[], dir: BpDir): HTMLElement[] {
+  if (dir === "left" || dir === "right") return rankMeasured(from, pool, dir);
+  const own = from.closest<HTMLElement>(SCROLL_Y);
+  const origin = from.getBoundingClientRect();
+  const boxes = new Map<HTMLElement, DOMRect>();
+  const boxOf = (el: HTMLElement): DOMRect => {
+    const known = boxes.get(el);
+    if (known) return known;
+    const box = el.getBoundingClientRect();
+    boxes.set(el, box);
+    return box;
+  };
+  const up = dir === "up";
+  const ranked = rankMeasured(
+    from,
+    pool.filter((m) => {
+      const list = m.el.closest<HTMLElement>(SCROLL_Y);
+      if (!list || list === own || list.contains(from)) return true;
+      const box = boxOf(list);
+      return up ? box.top < origin.top : box.bottom > origin.bottom;
+    }),
+    dir,
+  );
+  if (!own || ranked.length === 0 || own.contains(ranked[0])) return ranked;
+  const edge = boxOf(own);
+  const hidden = ranked.find((el) => {
+    if (!own.contains(el)) return false;
+    const box = el.getBoundingClientRect();
+    return up
+      ? box.top < edge.top && box.bottom <= origin.top + 8
+      : box.bottom > edge.bottom && box.top >= origin.bottom - 8;
+  });
+  return hidden ? [hidden, ...ranked.filter((el) => el !== hidden)] : ranked;
+}
+
+// A settings row with buttons beside it marks itself data-bp-line. Left and Right walk its own
+// cells, then go only to what stands clear of the whole line. From anywhere else a line's buttons
+// are not "to the right", however near they are.
+function onLine(from: HTMLElement, pool: Measured[], dir: BpDir): Measured[] {
+  const others = pool.filter((m) => m.el.closest("[data-bp-line]") === null);
+  const line = from.closest<HTMLElement>("[data-bp-line]");
+  if (!line) return others;
+  const own = pool.filter((m) => line.contains(m.el));
+  if (rankMeasured(from, own, dir).length > 0) return own;
+  const box = line.getBoundingClientRect();
+  return others.filter(({ rect }) => rect.x >= box.right - 1 || rect.x + rect.w <= box.left + 1);
 }
 
 export function candidatesFor(from: HTMLElement, pool: Measured[], dir: BpDir): HTMLElement[] {
@@ -560,13 +657,18 @@ export function candidatesFor(from: HTMLElement, pool: Measured[], dir: BpDir): 
     const outside = pool.filter((m) => !grid.contains(m.el));
     // rankMeasured measures `from` itself when the pool does not hold it, so
     // ranking an empty remainder buys nothing and costs a forced layout.
-    return outside.length > 0 ? rankMeasured(from, outside, dir) : [];
+    return outside.length > 0 ? rankPastPinned(from, outside, dir) : [];
   }
 
   // Horizontal stays inside the track it started in. Without this, Left/Right
   // in a chip strip leaks into whatever happens to sit below it.
   const track = bpTrackScope(from, dir);
-  if (!track) return rankMeasured(from, pool, dir);
+  if (!track)
+    return rankPastPinned(
+      from,
+      dir === "left" || dir === "right" ? onLine(from, pool, dir) : pool,
+      dir,
+    );
   return rankMeasured(
     from,
     pool.filter((m) => track.contains(m.el)),
@@ -606,6 +708,54 @@ export function bpInSelfRail(el: HTMLElement): boolean {
   return rail === el.closest<HTMLElement>("[data-bp-scroll-y]");
 }
 
+const HEAD_TABS = "[data-bp-head-tabs]";
+
+/** The card Up or Down lands on: the one the row remembers, else the nearest on Studio's Home. */
+function bpRailCell(
+  cells: readonly Measured[],
+  rowKey: string,
+  from: HTMLElement,
+): Measured | undefined {
+  const wantKey = rowKey ? readBpRowPosition(railRouteKey, rowKey) : null;
+  const kept = wantKey && cells.find((c) => c.el.dataset.bpRestoreKey === wantKey);
+  if (kept) return kept;
+  // Landing on a lead tile every time would mean repeated Down never reaches
+  // content, so the first-card fallback steps over it. Both namespaces, from
+  // one predicate: this used to test the "label:" prefix alone, so Discover's
+  // five "bp-lead:" tiles were never skipped and every Down into a band parked
+  // on "Genres, Surprise me" rather than on a genre. Do NOT add a second
+  // string literal here when a third prefix appears; the two drifted once.
+  const own = cells.filter((c) => !isBpLeadKey(c.el.dataset.bpRestoreKey));
+  // Home mixes wide cards and posters, so the first card of the next row can be a long way
+  // from the one the ring is on.
+  if (own.length > 1 && railRouteKey === "home" && from.closest("[data-bp-studio]")) {
+    const r = from.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    return own.reduce((near, c) =>
+      Math.abs(c.rect.cx - x) < Math.abs(near.rect.cx - x) ? c : near,
+    );
+  }
+  return own[0] ?? cells[0];
+}
+
+/** Up and Down inside a row whose heading carries tabs: from a card to the chosen tab, and back. */
+function bpHeadStep(row: HTMLElement, from: HTMLElement, dir: BpDir): HTMLElement | null {
+  const tabs = row.querySelector<HTMLElement>(HEAD_TABS);
+  if (!tabs) return null;
+  if (!tabs.contains(from)) {
+    if (dir !== "up" || !from.closest("[data-bp-scroll-x]")) return null;
+    return tabs.querySelector<HTMLElement>('[aria-selected="true"]');
+  }
+  if (dir !== "down") return null;
+  const cards = measureFocusables(row).filter(
+    (c) => !tabs.contains(c.el) && !isBpLeadKey(c.el.dataset.bpRestoreKey),
+  );
+  const section = tabs.parentElement?.parentElement?.closest<HTMLElement>(ROW);
+  const card = bpRailCell(cards, section?.dataset.bpRowKey ?? "", from);
+  // The cards are still on their way: the ring waits for them on its tab.
+  return card?.el ?? (row.querySelector("[data-bp-head-wait]") ? from : null);
+}
+
 export function bpRailStep(from: HTMLElement, dir: BpDir): BpRailPick | null {
   const row = from.closest<HTMLElement>("[data-bp-rail-row]");
   const rail = row?.parentElement;
@@ -615,28 +765,25 @@ export function bpRailStep(from: HTMLElement, dir: BpDir): BpRailPick | null {
   if (at < 0) return null;
   const step = dir === "down" ? 1 : -1;
 
+  const head = bpHeadStep(row, from, dir);
+  if (head) return { el: head, revert: NO_REVERT };
+
   for (let i = at + step; i >= 0; i += step) {
     const target = rail.querySelector<HTMLElement>(`[data-bp-rail-row="${i}"]`);
     if (!target) return null;
     const revert = revealBpRows(target);
-    const cells = measureFocusables(target);
-    if (cells.length === 0) {
+    const all = measureFocusables(target);
+    if (all.length === 0) {
       revert();
       continue;
     }
+    // The tabs in a heading are reached from the row's own cards, or while it has none.
+    const cards = all.filter((c) => !c.el.closest(HEAD_TABS));
+    const chosen = all.filter((c) => c.el.getAttribute("aria-selected") === "true");
+    const cells = cards.length > 0 ? cards : chosen.length > 0 ? chosen : all;
     const section = target.matches(ROW) ? target : target.querySelector<HTMLElement>(ROW);
     const rowKey = section?.dataset.bpRowKey ?? "";
-    const wantKey = rowKey ? readBpRowPosition(railRouteKey, rowKey) : null;
-
-    let best: Measured | undefined;
-    if (wantKey) best = cells.find((c) => c.el.dataset.bpRestoreKey === wantKey);
-    // Landing on a lead tile every time would mean repeated Down never reaches
-    // content, so the first-card fallback steps over it. Both namespaces, from
-    // one predicate: this used to test the "label:" prefix alone, so Discover's
-    // five "bp-lead:" tiles were never skipped and every Down into a band parked
-    // on "Genres, Surprise me" rather than on a genre. Do NOT add a second
-    // string literal here when a third prefix appears; the two drifted once.
-    if (!best) best = cells.find((c) => !isBpLeadKey(c.el.dataset.bpRestoreKey)) ?? cells[0];
+    const best = bpRailCell(cells, rowKey, from) ?? cells[0];
     anchorX = best.rect.cx;
     return { el: best.el, revert };
   }

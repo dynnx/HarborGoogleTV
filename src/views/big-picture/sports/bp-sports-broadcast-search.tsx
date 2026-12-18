@@ -23,13 +23,13 @@ const RESULT_SCOPE = {
 } as const;
 
 const ROW =
-  "flex min-h-[clamp(58px,6.6vh,82px)] min-w-0 flex-1 items-center gap-[clamp(12px,1.1vw,22px)] rounded-[var(--bp-r-sm)] border border-transparent bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] text-start";
+  "bp-sp-cell flex min-h-[clamp(58px,6.6vh,82px)] min-w-0 flex-1 items-center gap-[clamp(12px,1.1vw,22px)] rounded-[var(--bp-r-sm)] border border-transparent bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] text-start";
 
 const SQUARE =
-  "flex h-[clamp(58px,6.6vh,82px)] w-[clamp(58px,6.6vh,82px)] shrink-0 items-center justify-center rounded-[var(--bp-r-sm)] border";
+  "bp-sp-pill flex h-[clamp(58px,6.6vh,82px)] w-[clamp(58px,6.6vh,82px)] shrink-0 items-center justify-center rounded-[var(--bp-r-sm)] border";
 
 const searchField = (lit: boolean) =>
-  `flex h-[clamp(48px,6vh,70px)] min-w-0 flex-1 items-center gap-[clamp(9px,0.8vw,16px)] rounded-[var(--bp-r-md)] border bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] ${lit ? "border-[var(--bp-focus-stroke)]" : "border-[var(--bp-edge-2)]"}`;
+  `bp-sp-field flex h-[clamp(48px,6vh,70px)] min-w-0 flex-1 items-center gap-[clamp(9px,0.8vw,16px)] rounded-[var(--bp-r-md)] border bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] ${lit ? "border-[var(--bp-focus-stroke)]" : "border-[var(--bp-edge-2)]"}`;
 
 export function BpSportsBroadcastSearch({
   index,
@@ -78,15 +78,15 @@ export function BpSportsBroadcastSearch({
       role="dialog"
       aria-label={t("Search your channels")}
       data-bp-dialog
-      className="absolute inset-0 z-[75] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_86%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+      className="bp-dialog-scrim absolute inset-0 z-[75] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_86%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
     >
-      <div className="flex max-h-[92vh] w-[min(88vw,1040px)] flex-col gap-[clamp(12px,1.6vh,24px)] rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(24px,2.6vw,44px)]">
+      <div className="bp-dialog-panel flex max-h-[92vh] w-[min(88vw,1040px)] flex-col gap-[clamp(12px,1.6vh,24px)] rounded-[var(--bp-r-lg)] bg-[var(--bp-panel)] p-[clamp(24px,2.6vw,44px)]">
         <div className="flex items-baseline justify-between gap-[clamp(12px,1.2vw,24px)]">
           <h2 className="font-display text-[calc(clamp(22px,3.1vh,38px)*var(--bp-up,1))] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
             {t("Search your channels")}
           </h2>
           {league !== "" && (
-            <span className="shrink-0 truncate text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+            <span className="shrink-0 truncate text-[calc(clamp(12px,1.6vh,19px)*var(--bp-up,1))] font-bold uppercase tracking-[0.16em] text-ink-subtle bp-sp-label">
               {t("Always use for {league}", { league: leagueLabel })}
             </span>
           )}
@@ -94,7 +94,7 @@ export function BpSportsBroadcastSearch({
 
         <div data-bp-row style={QUERY_SCOPE}>
           <div data-bp-scroll-x className="flex items-center gap-[clamp(9px,0.9vw,16px)]">
-            <span className={searchField(lit)}>
+            <span data-lit={lit} className={searchField(lit)}>
               <Search size={20} strokeWidth={2.2} className="shrink-0 text-ink-subtle" />
               <input
                 ref={fieldRef}
@@ -124,7 +124,7 @@ export function BpSportsBroadcastSearch({
                 SFX.close();
                 onClose();
               }}
-              className={`h-[clamp(52px,6vh,74px)] shrink-0 rounded-full bg-[var(--bp-on)] px-[clamp(24px,2.1vw,42px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`}
+              className={`bp-sp-pill h-[clamp(52px,6vh,74px)] shrink-0 rounded-full bg-[var(--bp-on)] px-[clamp(24px,2.1vw,42px)] text-[calc(clamp(15px,2vh,24px)*var(--bp-up,1))] font-bold text-ink ${BP_ACTION_RING}`}
             >
               {t("Done")}
             </button>

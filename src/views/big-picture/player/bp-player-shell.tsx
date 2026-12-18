@@ -16,6 +16,7 @@ import { BpHintBar, type BpAction } from "../bp-hint-bar";
 import { useBpT } from "../bp-i18n";
 import { bpOverscan } from "../bp-safe-area";
 import { ensureBigPictureTokens } from "../bp-tokens";
+import { useBpStudio } from "../studio";
 import { useBpFocusRoot } from "../use-bp-focus";
 import { BpPlayerProvider, type BpPlayerShellApi } from "./bp-player-context";
 import { BpPlayerControls } from "./bp-player-controls";
@@ -23,7 +24,11 @@ import { BpPlayerIdentity } from "./bp-player-identity";
 import { bpPlayerHandledKey } from "./bp-player-key";
 import { BpPlayerRail } from "./bp-player-rail";
 import { BpPlayerScrub } from "./bp-player-scrub";
-import { bpPanelSlot, bpSlotsIn, collectBpPlayerSlots } from "./bp-player-slots";
+import {
+  bpPanelSlot,
+  bpSlotsIn,
+  collectBpPlayerSlots,
+} from "./bp-player-slots";
 import { useBpPlayback } from "./use-bp-playback";
 import { useBpPlayerChrome } from "./use-bp-player-chrome";
 import { useBpPlayerIdleKeys } from "./use-bp-player-keys";
@@ -92,6 +97,7 @@ export function BpPlayerShell({
   children?: ReactNode;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { exitPlayback } = useView();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const chromeRef = useRef<HTMLDivElement | null>(null);
@@ -110,10 +116,11 @@ export function BpPlayerShell({
   const activePanel = useMemo(() => bpPanelSlot(slots, panel), [slots, panel]);
 
   const playback = useBpPlayback(src, tick);
-  const { phase, mounted, wakeChrome, peekChrome, hideChrome, holdChrome } = useBpPlayerChrome({
-    playing: playback.playing,
-    pinned: panel !== null,
-  });
+  const { phase, mounted, wakeChrome, peekChrome, hideChrome, holdChrome } =
+    useBpPlayerChrome({
+      playing: playback.playing,
+      pinned: panel !== null,
+    });
 
   const up = phase === "up";
   useReportPlayerControlsInset(chromeRef, mounted && phase !== "down");
@@ -143,7 +150,8 @@ export function BpPlayerShell({
       setDock(0);
       return;
     }
-    const measure = () => setDock(Math.round(el.getBoundingClientRect().height) + DOCK_GAP);
+    const measure = () =>
+      setDock(Math.round(el.getBoundingClientRect().height) + DOCK_GAP);
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -155,7 +163,8 @@ export function BpPlayerShell({
   useEffect(() => {
     if (phase === "up") return;
     const active = document.activeElement;
-    if (active instanceof HTMLElement && active !== document.body) active.blur();
+    if (active instanceof HTMLElement && active !== document.body)
+      active.blur();
   }, [phase]);
 
   const closePanel = useCallback(() => {
@@ -276,6 +285,7 @@ export function BpPlayerShell({
       <div
         ref={rootRef}
         data-bp-root
+        data-bp-studio={studio ? "" : undefined}
         data-bp-player-surface
         role="application"
         aria-label={t("Player controls")}
@@ -333,15 +343,18 @@ export function BpPlayerShell({
                       data-bp-scroll-x
                       className="flex items-center gap-[clamp(10px,1vw,20px)] overflow-x-auto px-[var(--bp-gutter)] py-[clamp(6px,0.8vh,12px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     >
-                      {transport.length > 0 ? (
-                        transport.map((s) => (
-                          <div key={s.key} className="contents">
-                            {s.node}
-                          </div>
-                        ))
-                      ) : (
-                        <BpPlayerControls playback={playback} />
-                      )}
+                      {/* Auto margins keep play in the middle, and still let a full row scroll. */}
+                      <div className="mx-auto flex shrink-0 items-center gap-[inherit]">
+                        {transport.length > 0 ? (
+                          transport.map((s) => (
+                            <div key={s.key} className="contents">
+                              {s.node}
+                            </div>
+                          ))
+                        ) : (
+                          <BpPlayerControls playback={playback} />
+                        )}
+                      </div>
                     </div>
                   </BpRailRow>
                 )}
@@ -385,7 +398,9 @@ export function BpPlayerShell({
             subtitle picker is the kind of thing nobody notices until a tester
             reports that the panel "flickers". */}
         {activePanel && (
-          <div className="pointer-events-auto absolute inset-0 z-[60]">{activePanel.node}</div>
+          <div className="pointer-events-auto absolute inset-0 z-[60]">
+            {activePanel.node}
+          </div>
         )}
       </div>
     </BpPlayerProvider>,

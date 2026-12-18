@@ -86,6 +86,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./ko/ebook-sources";
 import settingsRefinements from "./ko/settings-refinements";
+import bpSettingsLook from "./ko/bp-settings-look";
 import coverage from "./ko/coverage";
 import subtitles from "./ko/subtitles";
 import catalog01 from "./ko/catalog-01";
@@ -305,6 +306,7 @@ const ko: Record<string, string> = {
   ...catalog13,
   ...currentTail,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -447,9 +449,21 @@ const ko: Record<string, string> = {
     "Refract가 시청 목록 변경을 확인하지 못했습니다. 다시 시도하세요.",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default ko;
 import videoCast from "./ko/video-cast";
 import castStudio from "./ko/cast-studio";
 import externalAudio from "./ko/external-audio";
+import foreignAddons from "./ko/foreign-addons";
+import ownServers from "./ko/own-servers";
+import videoSites from "./ko/video-sites";
+import readerPlugins from "./ko/reader-plugins";
+import menuPosition from "./ko/menu-position";
+import googleTvStudio from "./ko/google-tv-studio";

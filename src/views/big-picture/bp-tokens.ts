@@ -1,3 +1,5 @@
+import { BP_SIDE_RAIL_TOKENS } from "./bp-menu-side";
+import { BP_STUDIO_TOKENS } from "./studio/bp-studio-tokens";
 export const BP_TOKENS = `
 [data-bp-root] {
   --bp-void: color-mix(in oklab, var(--color-canvas) 78%, #000 22%);
@@ -152,9 +154,10 @@ export const BP_TOKENS = `
    first row is behind you it is a title line, so the row with the ring is complete
    and the next one shows under it, the way Harbor's Apple TV home scrolls.
    Both heights are measured against the row, not the window: raise one and the
-   posters go back under the hints. */
+   posters go back under the hints. The row includes the title line under each
+   poster, as on desktop. */
 [data-bp-root][data-bp-tv] [data-bp-hero-mode] [data-bp-hero-box] {
-  height: 186px;
+  height: 160px;
   transition: height 240ms var(--bp-ease);
 }
 [data-bp-root][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-box] {
@@ -198,7 +201,7 @@ export const BP_TOKENS = `
 /* A stick whose WebView keeps its own 960 by 540 has 100px less to share out. */
 @media (max-height: 580px) {
   [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-box] {
-    height: 116px;
+    height: 92px;
   }
   [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-desc],
   [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-awards] {
@@ -216,7 +219,7 @@ export const BP_TOKENS = `
     --bp-row-title: 21px;
   }
   [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-box] {
-    height: 272px;
+    height: 222px;
   }
   [data-bp-root][data-bp-tv] [data-bp-hero-mode="top"] [data-bp-hero-logo] {
     max-height: 110px;
@@ -521,11 +524,11 @@ export const BP_TOKENS = `
   [data-bp-root]:not([data-bp-tv]) [data-bp-clock] {
     font-size: calc(clamp(14px, 1.9vh, 22px) * var(--bp-up));
   }
-  [data-bp-root]:not([data-bp-tv]) [data-bp-top-bar] [data-bp-chip] {
+  [data-bp-root]:not([data-bp-tv]) [data-bp-top-bar]:not([data-bp-side-rail]) [data-bp-chip] {
     height: calc(clamp(44px, 5vh, 58px) * var(--bp-up));
     font-size: calc(clamp(15px, 1.6vh, 17px) * var(--bp-up));
   }
-  [data-bp-root]:not([data-bp-tv]) [data-bp-tab-icon] {
+  [data-bp-root]:not([data-bp-tv]) [data-bp-top-bar]:not([data-bp-side-rail]) [data-bp-tab-icon] {
     height: calc(26px * var(--bp-up));
     width: calc(26px * var(--bp-up));
   }
@@ -608,16 +611,23 @@ export const BP_TOKENS = `
      tiles was already measured as a large win; this is the same argument for
      the one tile that kept it. */
   transition-delay: var(--bp-focus-dwell), 0ms;
-  /* A drawn stroke around the card was the cheap tell. The reference tier reads
-     focus as the card coming FORWARD, not as a box painted round it: lift,
-     a deeper contact shadow, and a brighter face. The 6px of ring also inflated
-     the raster bounds of the one promoted layer on screen, so losing it is not
-     only a look. */
+  /* Desktop's keyboard focus on a card (index.css, [data-focused-card]): a deep
+     drop shadow and a faint accent halo outside, an accent ring inside (the
+     ::after below, since an inset shadow paints under the poster art). */
   box-shadow:
-    0 0 0 2px var(--bp-void),
-    0 0 0 4px var(--bp-focus-stroke),
-    0 24px 56px -22px rgba(0, 0, 0, 0.92);
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent),
+    0 24px 48px -14px rgb(0 0 0 / 0.65);
   z-index: 5;
+}
+
+[data-bp-root] [data-bp-tile][data-bp-focus="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 max(2px, 0.3vh) var(--color-accent);
+  pointer-events: none;
 }
 
 /* Identical specificity to the rule above, so it only wins by coming after it. */
@@ -634,9 +644,8 @@ export const BP_TOKENS = `
   transition-duration: var(--bp-focus-dur), var(--bp-dur-fast), var(--bp-dur);
   transition-delay: var(--bp-focus-dwell), 0ms, 0ms;
   box-shadow:
-    0 0 0 2px var(--bp-void),
-    0 0 0 4px var(--bp-focus-stroke),
-    0 24px 56px -22px rgba(0, 0, 0, 0.92),
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent),
+    0 24px 48px -14px rgb(0 0 0 / 0.65),
     0 12px 20px -6px rgba(var(--bp-art-glow) / 0.62),
     0 24px 38px -16px rgba(var(--bp-art-glow) / 0.5);
 }
@@ -920,7 +929,7 @@ export const BP_TOKENS = `
     transition-duration: 320ms !important;
   }
 }
-`;
+${BP_STUDIO_TOKENS}`;
 
 export const BP_STYLE_ID = "harbor-big-picture-tokens";
 
@@ -928,11 +937,12 @@ export function ensureBigPictureTokens(): void {
   if (typeof document === "undefined") return;
   const existing = document.getElementById(BP_STYLE_ID);
   if (existing) {
-    if (existing.textContent !== BP_TOKENS) existing.textContent = BP_TOKENS;
+    const sheet = BP_TOKENS + BP_SIDE_RAIL_TOKENS;
+    if (existing.textContent !== sheet) existing.textContent = sheet;
     return;
   }
   const el = document.createElement("style");
   el.id = BP_STYLE_ID;
-  el.textContent = BP_TOKENS;
+  el.textContent = BP_TOKENS + BP_SIDE_RAIL_TOKENS;
   document.head.appendChild(el);
 }

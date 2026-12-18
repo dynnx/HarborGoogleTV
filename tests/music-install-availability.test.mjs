@@ -57,7 +57,7 @@ test("Music availability stays pending until the native installation is read", a
   unsubscribe();
 });
 
-test("web previews retain compatibility when native installation lookup is unavailable", async () => {
+test("Music and eBooks stay off when native installation lookup is unavailable", async () => {
   const { api, subscriptions } = store(async () => {
     throw new Error("no native host");
   });
@@ -65,6 +65,17 @@ test("web previews retain compatibility when native installation lookup is unava
   const unsubscribe = subscriptions[0](() => {});
   await flush();
   assert.equal(api.useInstallFeaturesReady(), true);
-  assert.equal(api.useInstallFeatures().music, true);
+  assert.equal(api.useInstallFeatures().music, false);
+  assert.equal(api.useInstallFeatures().ebook, false);
+  assert.equal(api.useInstallFeatures().games, true);
+  assert.equal(api.useInstallFeatures().manga, true);
   unsubscribe();
+});
+
+test("Harbor Plus is built without Music and eBooks", () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  assert.match(read("src-tauri/Cargo.toml"), /^default = \["games", "plugins"\]$/m);
+  const native = read("src-tauri/src/install_features.rs");
+  assert.match(native, /music: cfg!\(feature = "music"\) && on\("music"\)/);
+  assert.match(native, /ebook: cfg!\(feature = "ebook"\) && on\("ebook"\)/);
 });

@@ -14,9 +14,14 @@ import {
   BpEpisodeRating,
   BpEpisodeStill,
 } from "../bp-episode-still";
-import { bpShortDate } from "./bp-detail-chrome";
+import { BpsBadge, BpsProgress, useBpStudio } from "../studio";
+import { BPD_CAPTION, BPD_NAME, BPD_PICTURE, BPD_SUB, bpShortDate } from "./bp-detail-chrome";
 import type { BpEpisodeFact } from "./use-bp-episode-facts";
 import type { BpEp } from "./use-bp-episode-strip";
+
+// The words sit beside the picture button, so the mask lifts off a sibling's focus.
+const UNMASK =
+  "blur-[6px] select-none transition-[filter] duration-[var(--bp-dur)] [[data-bp-tile][data-bp-focus=true]~*_&]:blur-[0px] motion-reduce:transition-none";
 
 export function BpEpisodeCard({
   ep,
@@ -43,6 +48,7 @@ export function BpEpisodeCard({
 }) {
   const t = useBpT();
   const { settings } = useSettings();
+  const studio = useBpStudio();
   const epLabel = t("Episode {n}", { n: ep.label });
   // Only worth the extra glyphs where the mapping actually renumbered the
   // episode, which is the anime case the flat kitsu number reads wrong for.
@@ -60,6 +66,64 @@ export function BpEpisodeCard({
     aired,
     runtime ? t("{n} min", { n: runtime }) : "",
   ].filter(Boolean);
+  const label = name && !spoiler.title ? `${epLabel}, ${name}` : epLabel;
+  const press = () => {
+    SFX.click();
+    onPlay(stills[0] ? { ...ep, still: stills[0] } : ep);
+  };
+
+  if (studio) {
+    return (
+      <div className="flex shrink-0 flex-col" style={{ width: BP_EPISODE_CARD_W }}>
+        <button
+          type="button"
+          data-bp-focusable
+          data-bp-tile="wide"
+          data-bp-restore-key={`bp-ep:${ep.key}`}
+          onFocus={onFocus}
+          onClick={press}
+          aria-label={label}
+          className={BPD_PICTURE}
+          style={{ aspectRatio: "16 / 9" }}
+        >
+          <span className={`absolute inset-0 block ${spoiler.thumb ? BP_SPOILER_THUMB : ""}`}>
+            <BpEpisodeStill chain={stills} label={ep.label} backdrop={backdrop} />
+          </span>
+          {watched && (
+            <BpsBadge className="absolute end-[8px] top-[8px]">
+              <Check size={15} strokeWidth={2.6} aria-label={t("Watched")} />
+            </BpsBadge>
+          )}
+          {rating != null && settings.showEpisodeRating !== false && (
+            <BpEpisodeRating value={rating} isImdb={!!fact?.ratingIsImdb} />
+          )}
+          {progress > 0.01 && progress < 0.97 && (
+            <BpsProgress value={progress} className="absolute inset-x-0 bottom-0" />
+          )}
+        </button>
+        <div className={BPD_CAPTION}>
+          <span className={BPD_NAME}>
+            <span className="tabular-nums text-ink-muted">
+              {renumbered ? `${tag} · ` : `${ep.label}. `}
+            </span>
+            <span className={spoiler.title ? UNMASK : ""}>{name || epLabel}</span>
+          </span>
+          {facts.length > 0 && <span className={BPD_SUB}>{facts.join(" · ")}</span>}
+          {overview && settings.showEpisodeDescription !== false && (
+            <span
+              className={`mt-[4px] line-clamp-2 text-[clamp(12.5px,1.75vh,19px)] leading-[1.4] text-ink-subtle ${spoiler.desc ? UNMASK : ""}`}
+            >
+              {overview}
+            </span>
+          )}
+          <EpisodeReleaseCountdown
+            date={ep.airDate ?? fact?.airDate}
+            className="mt-[4px] text-[clamp(12.5px,1.75vh,19px)] text-ink-muted"
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <button
@@ -68,11 +132,8 @@ export function BpEpisodeCard({
       data-bp-tile
       data-bp-restore-key={`bp-ep:${ep.key}`}
       onFocus={onFocus}
-      onClick={() => {
-        SFX.click();
-        onPlay(stills[0] ? { ...ep, still: stills[0] } : ep);
-      }}
-      aria-label={name && !spoiler.title ? `${epLabel}, ${name}` : epLabel}
+      onClick={press}
+      aria-label={label}
       className="group relative flex shrink-0 flex-col overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel)] text-start transition-[transform,box-shadow] duration-[var(--bp-dur)] ease-[var(--bp-ease)]"
       style={{ width: BP_EPISODE_CARD_W }}
     >

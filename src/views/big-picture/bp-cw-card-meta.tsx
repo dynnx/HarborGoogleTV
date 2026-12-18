@@ -25,7 +25,9 @@ import { fetchWatchedKeySet } from "@/lib/trakt/history";
 import { isLibraryItemWatched } from "@/lib/trakt/library-key";
 import { useTrakt } from "@/lib/trakt/provider";
 import { useWatchedBy } from "@/lib/watched-by";
+import { useBpCardLabels } from "./bp-card-labels";
 import { useBpT } from "./bp-i18n";
+import { BpsBadge } from "./studio";
 
 const ANIME_ID = /^(kitsu|mal|anilist|anidb):/;
 const TRAKT_TTL = 10 * 60 * 1000;
@@ -416,6 +418,51 @@ export function BpCwWatcher({ watcher }: { watcher: Profile }) {
     <span
       aria-hidden
       className="flex h-[clamp(34px,4vh,50px)] w-[clamp(34px,4vh,50px)] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--bp-panel-2)] text-[clamp(13px,1.7vh,20px)] font-bold leading-none text-ink shadow-[0_0_0_2px_var(--bp-edge-2),0_4px_14px_rgba(0,0,0,0.55)]"
+    >
+      {src ? (
+        <img src={src} alt="" draggable={false} className="h-full w-full object-cover" />
+      ) : (
+        (watcher.name.trim()[0]?.toUpperCase() ?? "?")
+      )}
+    </span>
+  );
+}
+
+/** Studio: what sits on the picture beside the logo. The episode and the time go under it. */
+export function BpCwStudioMarks({ meta }: { meta: BpCwCardMeta }) {
+  const fresh = useBpCardLabels() && meta.newEpisode > 0;
+  return (
+    <>
+      {(meta.watched || fresh) && (
+        <span aria-hidden className="absolute start-[8px] top-[8px] flex items-center gap-[6px]">
+          {meta.watched && (
+            <BpsBadge className="w-[clamp(20px,3vh,32px)] justify-center !px-0">
+              <Check className="h-[0.95em] w-auto" strokeWidth={3} />
+            </BpsBadge>
+          )}
+          {fresh && <BpsBadge>+{meta.newEpisode}</BpsBadge>}
+        </span>
+      )}
+      {meta.watcher && <BpCwStudioWatcher watcher={meta.watcher} />}
+    </>
+  );
+}
+
+/** The mark of the service a card's progress came from, in the line under it. */
+export function BpCwStudioTracker({ external }: { external?: ExternalCwSource }) {
+  if (!external || external === "nuvio") return null;
+  const logo =
+    external === "trakt" ? traktLogo : external === "publicmetadb" ? publicmetadbLogo : simklLogo;
+  return <img src={logo} alt="" className="h-[15px] w-[15px] shrink-0 rounded-[3px]" />;
+}
+
+function BpCwStudioWatcher({ watcher }: { watcher: Profile }) {
+  const src = useProxiedImageSrc(watcher.avatar ?? undefined);
+  return (
+    <span
+      aria-hidden
+      className="absolute end-[10px] top-[10px] grid h-[clamp(24px,3.6vh,38px)] w-[clamp(24px,3.6vh,38px)] place-items-center overflow-hidden rounded-full bg-elevated text-[clamp(12px,1.6vh,17px)] font-semibold leading-none text-ink"
+      style={{ boxShadow: `0 0 0 2px ${watcher.color}` }}
     >
       {src ? (
         <img src={src} alt="" draggable={false} className="h-full w-full object-cover" />

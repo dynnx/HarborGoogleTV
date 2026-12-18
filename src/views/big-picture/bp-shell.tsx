@@ -12,6 +12,7 @@ import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
 import { isAnimeRow } from "@/views/anime";
 import type { HomeRow } from "@/views/home/home-types";
+import { hasOneSource } from "@/lib/player/one-source";
 import { SFX } from "@/lib/sfx";
 import { useView, type PlayEpisode } from "@/lib/view";
 import { useActiveKid } from "@/lib/profiles";
@@ -32,6 +33,14 @@ import { BpLocked } from "./bp-locked";
 import { BpExitConfirm } from "./bp-exit-confirm";
 import { BpPhoneTyping } from "./bp-phone-typing";
 import { BpTopBar, bpTabKinds, useBpTabGate } from "./bp-top-bar";
+import { BpSideRail } from "./bp-side-rail";
+import { bpMenuCollapsed, bpMenuFloats, bpMenuIsLeft, syncBpMenu } from "./bp-menu-side";
+import { openBpNav, useBpNavGroups, useBpStudioMenu } from "./bp-studio-nav";
+import { bpNavActive } from "./bp-studio-places";
+import { BpStudioBar } from "./bp-studio-bar";
+import { BpStudioRail } from "./bp-studio-rail";
+import { useBpStudio } from "./studio/use-bp-studio";
+import { useSettings } from "@/lib/settings";
 import { BpHintBar, type BpAction } from "./bp-hint-bar";
 import { BpHome } from "./bp-home";
 import {
@@ -53,6 +62,11 @@ import {
   BpCalendar,
   BpTogether,
   BpAddonManager,
+  BpGitHub,
+  BpExtensions,
+  BpSites,
+  BpAudiobooks,
+  BpBooks,
   BpPhone,
   BpMovies,
   BpPerson,
@@ -127,9 +141,16 @@ const HINTS: Record<string, BpAction[]> = {
   "more-together": ["select", "back"],
   "more-addons": ["select", "back"],
   "more-phone": ["select", "back"],
+  "more-account": ["select", "back"],
+  "more-extensions": ["select", "back"],
+  "more-sites": ["select", "back"],
+  "more-audiobooks": ["select", "back"],
+  "more-books": ["select", "back"],
   settings: ["select", "back", "tabs"],
 };
 
+// Back on the Studio Home goes to the menu, not out of Harbor.
+const STUDIO_HOME_HINTS: BpAction[] = ["select", "back", "quick", "tabs"];
 const SOURCES_HINTS: BpAction[] = ["select", "back"];
 // Last, because the bar is right aligned and this hint sits physically under
 // the action rail it names. The bar advertised neither of the two buttons that
@@ -157,6 +178,14 @@ const AUTO_SOURCE_LIMIT = 5;
 
 export function BigPictureShell() {
   const t = useT();
+  // Settings → Appearance → Menu and Collapse menu (bp-menu-side.ts). Written
+  // for the focus engine before anything below renders or handles a key.
+  const { settings: menuSettings } = useSettings();
+  const menuLeft = bpMenuIsLeft(menuSettings.theme.menuPosition);
+  const studio = useBpStudio();
+  const menuMini = bpMenuCollapsed(menuSettings, studio);
+  const menuFloats = bpMenuFloats(menuSettings, studio);
+  syncBpMenu(menuLeft, studio);
   const { active, stack } = useBigPicture();
   const { picker, player, exitPlayback } = useView();
   const route = stack[stack.length - 1] ?? { kind: "home" as const };
@@ -176,6 +205,20 @@ export function BigPictureShell() {
   const who = useBpWhoLayer();
   const tabGate = useBpTabGate();
   const tabOrder = useMemo(() => bpTabKinds(tabGate), [tabGate]);
+  const navGroups = useBpNavGroups(tabGate);
+  const navMenu = useBpStudioMenu(tabGate);
+  const navKinds = useMemo(
+    () => (menuLeft ? navMenu.kinds : navGroups.flatMap((g) => g.entries.map((e) => e.kind))),
+    [menuLeft, navMenu, navGroups],
+  );
+  const navActive = useMemo(
+    () =>
+      bpNavActive(
+        stack.map((r) => r.kind),
+        navKinds,
+      ),
+    [stack, navKinds],
+  );
   const { rows, loading } = useBpCatalog();
   const mosaicPool = useMemo(() => rows.flatMap((r) => r.metas).slice(0, 90), [rows]);
   // Pass 2 for the addons row, done here because the shell already holds rows.
@@ -280,6 +323,7 @@ export function BigPictureShell() {
   // keyboard but never from the remote: MainActivity read false off every plain
   // route and called leave(). Measured on the stick, one Back on the search page
   // and pidof app.harbor came back empty.
+  const toMenuRef = useRef<() => boolean>(() => false);
   const fallback = useCallback((): boolean => {
     // First, above every other layer. canClose is false while no profile is active,
     // which swallows Back and makes the chooser genuinely modal in the one case where
@@ -304,6 +348,18 @@ export function BigPictureShell() {
       setSources(null);
       return true;
     }
+    // Studio: Back from a room the menu opened goes to the menu first. The panel
+    // answers the next Back itself (leaveMenu); from the top bar it goes on below.
+    if (
+      studio &&
+      !playing &&
+      !onboardingOpenRef.current &&
+      stack.length <= 2 &&
+      route.kind === navActive &&
+      toMenuRef.current()
+    ) {
+      return true;
+    }
     if (popBigPicture()) return true;
     // At the true root the two platforms want opposite things. On a television
     // Big Picture IS the app and Back at the root belongs to the launcher, so
@@ -312,7 +368,18 @@ export function BigPictureShell() {
     if (isAndroidTv()) return false;
     setConfirmExit(true);
     return true;
-  }, [quickOpen, confirmExit, phoneOpen, sources, who]);
+  }, [
+    quickOpen,
+    confirmExit,
+    phoneOpen,
+    sources,
+    who,
+    studio,
+    playing,
+    stack,
+    route.kind,
+    navActive,
+  ]);
 
   // Registered once, read through a ref. Re-registering on every dep change
   // would move this to the end of the handler list, and runBpBack walks from the
@@ -355,8 +422,11 @@ export function BigPictureShell() {
   );
 
   const onTab = useCallback(
-    (delta: number) => goBigPictureTab(cycleTab(tabOrder, activeTab, delta)),
-    [activeTab, tabOrder],
+    (delta: number) => {
+      if (studio) openBpNav(cycleTab(navKinds, navActive, delta));
+      else goBigPictureTab(cycleTab(tabOrder, activeTab, delta));
+    },
+    [activeTab, tabOrder, studio, navKinds, navActive],
   );
 
   // ":who" first, and the suffix is load-bearing rather than cosmetic: routeKey feeds
@@ -377,7 +447,7 @@ export function BigPictureShell() {
               ? ":onboard"
               : "";
 
-  useBpFocusRoot({
+  const { toMenu, leaveMenu } = useBpFocusRoot({
     rootRef,
     onBack,
     onOptions,
@@ -386,6 +456,7 @@ export function BigPictureShell() {
     enabled: chrome.navigationEnabled && !introUp,
     routeKey: `${routeKey(route)}${layer}`,
   });
+  toMenuRef.current = toMenu;
 
   const openDetail = useCallback((m: Meta) => {
     forceBpMeta(m);
@@ -422,6 +493,8 @@ export function BigPictureShell() {
     if (!picker || !bpTvShell()) return;
     const attempt = picker.attempt ?? 0;
     exitPlayback();
+    // Audiobooks and site videos have one source only, so there is no list to offer.
+    if (hasOneSource(picker.meta.id)) return;
     setSources({
       meta: picker.meta,
       episode: picker.episode,
@@ -457,6 +530,12 @@ export function BigPictureShell() {
              (bp-decor-motion, bp-ambient-layers) and only that WebView was
              measured. */
           data-bp-tv={isAndroidTv() ? "" : undefined}
+          // Changes only when Settings → Appearance → Menu is picked, never per
+          // key press, so the one subtree invalidation lands on that pick
+          // (bp-menu-side.ts).
+          data-bp-menu={menuLeft ? "left" : undefined}
+          data-bp-menu-floats={menuFloats ? "" : undefined}
+          data-bp-menu-mini={menuLeft && menuMini ? "" : undefined}
           role="application"
           aria-label={t("Big Picture")}
           aria-hidden={playing || undefined}
@@ -474,7 +553,23 @@ export function BigPictureShell() {
             (route.kind === "more-kids" || !route.kind.startsWith("more")) && (
               <BpAmbient pool={mosaicPool} still={route.kind === "anime"} />
             )}
-          <BpTopBar active={activeTab} />
+          {studio ? (
+            menuLeft ? (
+              <BpStudioRail
+                menu={navMenu}
+                active={navActive}
+                floats={menuFloats}
+                hides={menuMini}
+                onBack={() => leaveMenu(stack.length <= 1)}
+              />
+            ) : (
+              <BpStudioBar groups={navGroups} active={navActive} icons={menuMini} />
+            )
+          ) : menuLeft ? (
+            <BpSideRail active={activeTab} mini={menuMini} />
+          ) : (
+            <BpTopBar active={activeTab} compact={menuMini} />
+          )}
           <main
             key={routeId}
             // bp-enter, not bp-fade. main is keyed, so the outgoing page is gone
@@ -491,7 +586,7 @@ export function BigPictureShell() {
             // HasCurrentOpacityAnimation set and held the surface promoted for
             // the rest of the session. bp-enter's `to` is transform: none, which
             // satisfies that; a keyframe ending anywhere else reintroduces it.
-            className="absolute inset-0 [animation:bp-enter_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+            className={`absolute ${menuLeft ? "inset-y-0 end-0 start-[var(--bp-rail-w)]" : "inset-0"} [animation:bp-enter_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]`}
           >
             <Suspense fallback={<BpRouteFallback />}>
               {route.kind === "home" &&
@@ -506,7 +601,12 @@ export function BigPictureShell() {
               {route.kind === "search" && <BpSearch onSelect={openDetail} />}
               {route.kind === "library" && <BpLibrary onSelect={openDetail} />}
               {route.kind === "detail" && (
-                <BpDetail metaId={route.metaId} onSelect={openDetail} onSources={openSources} />
+                <BpDetail
+                  metaId={route.metaId}
+                  episode={route.episode}
+                  onSelect={openDetail}
+                  onSources={openSources}
+                />
               )}
               {route.kind === "person" && (
                 <BpPerson personId={route.personId} name={route.name} onSelect={openDetail} />
@@ -566,6 +666,11 @@ export function BigPictureShell() {
               {route.kind === "more-together" && <BpTogether />}
               {route.kind === "more-addons" && <BpAddonManager />}
               {route.kind === "more-phone" && <BpPhone />}
+              {route.kind === "more-account" && <BpGitHub />}
+              {route.kind === "more-extensions" && <BpExtensions />}
+              {route.kind === "more-sites" && <BpSites />}
+              {route.kind === "more-audiobooks" && <BpAudiobooks />}
+              {route.kind === "more-books" && <BpBooks />}
               {route.kind === "settings" && (
                 <BpLocked tab="settings">
                   <BpSettings />
@@ -617,7 +722,9 @@ export function BigPictureShell() {
                   : ONBOARD_HINTS
                 : sources
                   ? SOURCES_HINTS
-                  : (HINTS[route.kind] ?? HINTS.home)
+                  : studio && route.kind === "home"
+                    ? STUDIO_HOME_HINTS
+                    : (HINTS[route.kind] ?? HINTS.home)
             }
             // Setup is a z-60 page like the source list, so the bar has to be
             // lifted over it or the only Back affordance is painted out.

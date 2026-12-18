@@ -3,6 +3,8 @@ import { Search } from "lucide-react";
 import { SFX } from "@/lib/sfx";
 import { BpKeyboard } from "./bp-keyboard";
 import { useBpT } from "./bp-i18n";
+import { BpOnboardField } from "./onboarding/bp-onboard-field";
+import { BpsButton, BpsDialog, useBpStudio } from "./studio";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 // [data-bp-row] carries the page gutter as padding plus a matching negative
@@ -13,15 +15,56 @@ const QUERY_SCOPE = {
   containIntrinsicSize: "auto 76px",
 } as const;
 
-export function BpLibrarySearch({
-  query,
-  onChange,
-  onClose,
-}: {
+const MAX_QUERY = 60;
+
+type BpLibrarySearchProps = {
   query: string;
   onChange: (next: string) => void;
   onClose: () => void;
-}) {
+};
+
+export function BpLibrarySearch(props: BpLibrarySearchProps) {
+  return useBpStudio() ? <StudioSearch {...props} /> : <ClassicSearch {...props} />;
+}
+
+// BpKeyboard draws nothing on Android, where the field opens the TV's own keyboard on OK.
+function StudioSearch({ query, onChange, onClose }: BpLibrarySearchProps) {
+  const t = useBpT();
+  return (
+    <BpsDialog
+      title={t("Search your library")}
+      onClose={onClose}
+      width="900px"
+      actions={
+        <>
+          <BpsButton tone="primary" onSelect={onClose}>
+            {t("Done")}
+          </BpsButton>
+          <BpsButton disabled={!query} onSelect={() => onChange("")}>
+            {t("Clear")}
+          </BpsButton>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-[clamp(12px,2vh,24px)] px-[clamp(10px,1vw,16px)] py-[4px]">
+        <BpOnboardField
+          label={t("Title")}
+          value={query}
+          placeholder={t("Search title")}
+          onChange={(next) => onChange(next.slice(0, MAX_QUERY))}
+          onSubmit={onClose}
+        />
+        <BpKeyboard
+          onChar={(c) => onChange((query + c).slice(0, MAX_QUERY))}
+          onBackspace={() => onChange(query.slice(0, -1))}
+          onClear={() => onChange("")}
+        />
+      </div>
+    </BpsDialog>
+  );
+}
+
+function ClassicSearch({ query, onChange, onClose }: BpLibrarySearchProps) {
   const t = useBpT();
   const doneRef = useRef<HTMLButtonElement | null>(null);
 

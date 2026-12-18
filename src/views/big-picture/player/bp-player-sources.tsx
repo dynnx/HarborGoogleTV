@@ -10,6 +10,17 @@ import type { PlayEpisode } from "@/lib/view";
 import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
 import { BpStreams } from "../bp-streams";
+import { useBpStudio } from "../studio";
+import {
+  S_CARD,
+  S_LABEL,
+  S_PILL_QUIET,
+  S_ROW,
+  S_ROW_ICON,
+  S_SCRIM,
+  S_TEXT,
+  S_TITLE,
+} from "./bp-player-studio";
 
 // Both surfaces here render IN PLACE inside BpPlayerShell's panel area and are
 // declared with shellNav, so the shell's own focus engine drives them.
@@ -68,6 +79,7 @@ export type BpPlayerAudioProps = {
 
 export function BpPlayerAudio(props: BpPlayerAudioProps) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { tracks, selectedId, engine, title, onSelect, onClose } = props;
   const claim = useCallback(() => {
     onClose();
@@ -81,19 +93,28 @@ export function BpPlayerAudio(props: BpPlayerAudioProps) {
       role="dialog"
       aria-modal="true"
       aria-label={t("Audio")}
-      className={SCRIM}
+      className={studio ? S_SCRIM : SCRIM}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div style={CARD_GUTTER} className={CARD}>
+      <div
+        style={CARD_GUTTER}
+        className={studio ? `${S_CARD} max-h-[min(86vh,900px)] w-[min(92vw,1180px)]` : CARD}
+      >
         <header className="flex shrink-0 flex-col gap-[clamp(3px,0.4vh,7px)] px-[var(--bp-gutter)] pt-[clamp(24px,3vh,44px)]">
-          <h2 className="flex items-center gap-[clamp(8px,0.8vw,15px)] font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-            <Languages size={26} strokeWidth={2} />
+          <h2
+            className={
+              studio
+                ? S_TITLE
+                : "flex items-center gap-[clamp(8px,0.8vw,15px)] font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink"
+            }
+          >
+            {!studio && <Languages size={26} strokeWidth={2} />}
             {t("Audio")}
           </h2>
           <p
-            className={MUTED}
+            className={studio ? `line-clamp-1 ${S_TEXT}` : MUTED}
           >{`${title ? `${title} · ` : ""}${t("{n} tracks", { n: tracks.length })}`}</p>
         </header>
 
@@ -102,7 +123,13 @@ export function BpPlayerAudio(props: BpPlayerAudioProps) {
           className={`flex min-h-0 flex-1 flex-col gap-[clamp(8px,0.9vh,14px)] overflow-y-auto px-[var(--bp-gutter)] pb-[clamp(14px,1.8vh,26px)] pt-[clamp(14px,1.8vh,26px)] ${SCROLL}`}
         >
           {tracks.length === 0 && (
-            <p className="text-[clamp(13.5px,1.85vh,21px)] font-medium leading-relaxed text-ink-subtle">
+            <p
+              className={
+                studio
+                  ? S_TEXT
+                  : "text-[clamp(13.5px,1.85vh,21px)] font-medium leading-relaxed text-ink-subtle"
+              }
+            >
               {engine === "mpv"
                 ? t("This file has one audio track.")
                 : t(
@@ -141,7 +168,9 @@ export function BpPlayerAudio(props: BpPlayerAudioProps) {
 // disabled and the engine steps straight over them to whatever is still live.
 function BpAudioLane({ delaySec, engine, onDelay, onClose }: BpPlayerAudioProps) {
   const t = useBpT();
+  const studio = useBpStudio();
   const locked = engine === "html5";
+  const btn = studio ? `${S_PILL_QUIET} tabular-nums disabled:opacity-40` : BTN;
   const dim = locked ? "opacity-45" : "";
   const round = (v: number) => Math.round(v * 100) / 100;
   const cells = DELAY_STEPS.map((step) => ({
@@ -152,7 +181,11 @@ function BpAudioLane({ delaySec, engine, onDelay, onClose }: BpPlayerAudioProps)
   if (delaySec !== 0) cells.push({ key: "reset", body: t("Reset"), to: 0 });
 
   return (
-    <div data-bp-row style={LANE_ROW} className="shrink-0 border-t border-[var(--bp-edge)]">
+    <div
+      data-bp-row
+      style={LANE_ROW}
+      className={studio ? "shrink-0" : "shrink-0 border-t border-[var(--bp-edge)]"}
+    >
       <div data-bp-scroll-x className={LANE}>
         <button
           type="button"
@@ -162,12 +195,16 @@ function BpAudioLane({ delaySec, engine, onDelay, onClose }: BpPlayerAudioProps)
             SFX.close();
             onClose();
           }}
-          className={BTN}
+          className={btn}
         >
           {t("Back")}
         </button>
         <span
-          className={`ms-[clamp(6px,0.6vw,12px)] shrink-0 text-[clamp(12.5px,1.7vh,19px)] font-bold uppercase tracking-[0.12em] text-ink-subtle ${dim}`}
+          className={`ms-[clamp(6px,0.6vw,12px)] ${
+            studio
+              ? S_LABEL
+              : "shrink-0 text-[clamp(12.5px,1.7vh,19px)] font-bold uppercase tracking-[0.12em] text-ink-subtle"
+          } ${dim}`}
         >
           {t("Sync Offset")}
         </span>
@@ -188,7 +225,7 @@ function BpAudioLane({ delaySec, engine, onDelay, onClose }: BpPlayerAudioProps)
               SFX.click();
               onDelay(cell.to);
             }}
-            className={BTN}
+            className={btn}
           >
             {cell.key === "reset" && <RotateCcw size={18} strokeWidth={2.4} />}
             {cell.body}
@@ -210,6 +247,7 @@ type RowProps = { track: TrackInfo; selected: boolean; autofocus: boolean; onPic
 
 function BpAudioRow({ track, selected, autofocus, onPick }: RowProps) {
   const t = useBpT();
+  const studio = useBpStudio();
   const [label, detail] = trackLines(track, t);
 
   return (
@@ -223,9 +261,19 @@ function BpAudioRow({ track, selected, autofocus, onPick }: RowProps) {
         SFX.click();
         onPick();
       }}
-      className={`group flex w-full items-center gap-[clamp(13px,1.3vw,24px)] rounded-[var(--bp-r-md)] border px-[clamp(15px,1.4vw,26px)] py-[clamp(12px,1.5vh,20px)] text-start text-ink transition-colors duration-[var(--bp-dur-fast)] ${selected ? "border-transparent bg-[var(--bp-glass)]" : "border-[var(--bp-edge)] bg-[var(--bp-panel)]"}`}
+      className={
+        studio
+          ? `${S_ROW} w-full`
+          : `group flex w-full items-center gap-[clamp(13px,1.3vw,24px)] rounded-[var(--bp-r-md)] border px-[clamp(15px,1.4vw,26px)] py-[clamp(12px,1.5vh,20px)] text-start text-ink transition-colors duration-[var(--bp-dur-fast)] ${selected ? "border-transparent bg-[var(--bp-glass)]" : "border-[var(--bp-edge)] bg-[var(--bp-panel)]"}`
+      }
     >
-      <span className="flex h-[clamp(44px,5vh,60px)] w-[clamp(44px,5vh,60px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-panel-2)] group-data-[bp-focus=true]:bg-[var(--bp-void)]/25">
+      <span
+        className={
+          studio
+            ? S_ROW_ICON
+            : "flex h-[clamp(44px,5vh,60px)] w-[clamp(44px,5vh,60px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-panel-2)] group-data-[bp-focus=true]:bg-[var(--bp-void)]/25"
+        }
+      >
         {selected ? (
           <Check size={22} strokeWidth={3} />
         ) : track.lang ? (

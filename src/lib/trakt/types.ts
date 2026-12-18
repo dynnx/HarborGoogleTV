@@ -4,6 +4,11 @@ export type TraktSession = {
   createdAt: number;
   expiresIn: number;
   username: string | null;
+  /**
+   * Set when the sign-in came from somebody's own Trakt app on another device. Calls go out
+   * under that app's id; refreshing needs its secret, which never leaves that device.
+   */
+  clientId?: string;
 };
 
 export type DeviceCode = {

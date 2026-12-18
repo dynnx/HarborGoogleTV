@@ -1,5 +1,6 @@
 import { memo } from "react";
 import { useBpDecorMotion } from "../bp-decor-motion";
+import { useBpStudio } from "../studio";
 
 const IMG = "https://image.tmdb.org/t/p/w342";
 
@@ -63,4 +64,6 @@ function BpOnboardBackdropBody() {
   );
 }
 
-export const BpOnboardBackdrop = memo(BpOnboardBackdropBody);
+export const BpOnboardBackdrop = memo(function BpOnboardBackdrop() {
+  return useBpStudio() ? null : <BpOnboardBackdropBody />;
+});

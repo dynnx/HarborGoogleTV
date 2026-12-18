@@ -45,11 +45,9 @@ const bpSports: Record<string, string> = {
   "None of your channels match this fixture. Search your channels and pin the one that carries it.":
     "Không có kênh nào của bạn khớp với trận đấu này. Hãy tìm trong các kênh và ghim kênh có phát trận này.",
   "Numbered UFC event": "Sự kiện UFC đánh số",
-  "Odds and statistics": "Tỷ lệ và thống kê",
   "On the pitch": "Trên sân cỏ",
   "Open it in a browser to watch, then come back here.":
     "Hãy mở bằng trình duyệt để xem, rồi quay lại đây.",
-  "Open on Polymarket": "Mở trên Polymarket",
   "Open venue page": "Mở trang địa điểm",
   "Pinned channels are tried first for {league}.":
     "Các kênh đã ghim sẽ được thử trước cho {league}.",

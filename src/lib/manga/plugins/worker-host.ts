@@ -13,6 +13,7 @@ import type {
   FromWorker,
   ToWorker,
   PluginHttpOpts,
+  PluginHttpResult,
 } from "./types";
 
 type Pending = {
@@ -33,6 +34,8 @@ export type PluginWorkerOptions = {
   callTimeoutMs?: number;
   /** Builds the code to run when the stored source is not a Harbor plugin by itself. */
   source?: () => Promise<string>;
+  /** Answers the plugin's requests instead of the shared client, for formats with their own rules. */
+  http?: (url: string, opts: PluginHttpOpts) => Promise<PluginHttpResult>;
 };
 
 export const INTERACTIVE_PLUGIN_TIMEOUT_MS = TEXT_CHALLENGE_TIMEOUT + 5_000;
@@ -240,7 +243,9 @@ export class PluginWorker {
     await this.acquireHttp();
     try {
       const trustedOpts: PluginHttpOpts = { ...opts, ...this.headerGate(url) };
-      const value = await runPluginHttp(url, trustedOpts, this.opts.httpPolicy);
+      const value = this.opts.http
+        ? await this.opts.http(url, opts)
+        : await runPluginHttp(url, trustedOpts, this.opts.httpPolicy);
       this.send({ type: "bridgeResult", id, ok: true, value });
     } catch (e) {
       this.send({ type: "bridgeResult", id, ok: false, error: errText(e) });
@@ -255,6 +260,10 @@ export class PluginWorker {
     requestBase64: string,
     opts: PluginGrpcOpts,
   ): Promise<void> {
+    if (this.opts.http) {
+      this.send({ type: "bridgeResult", id, ok: false, error: "gRPC is not available here" });
+      return;
+    }
     await this.acquireHttp();
     try {
       const value = await runPluginGrpc(url, requestBase64, { ...opts, ...this.headerGate(url) });

@@ -6,6 +6,7 @@ import {
   Eye,
   EyeOff,
   HardDrive,
+  Headphones,
   Library,
   Server,
   SlidersHorizontal,
@@ -55,6 +56,7 @@ import { TraktTab } from "./library/trakt-tab";
 import { WatchlistTab } from "./library/watchlist-tab";
 import { LetterboxdTab } from "./library/letterboxd-tab";
 import { MediaServersTab } from "./library/media-servers-tab";
+import { AudiobooksTab, useAudiobookServers } from "./library/audiobooks-tab";
 import { TorboxTab } from "./library/torbox-tab";
 import torboxLogo from "@/assets/addon-logos/torbox.png";
 import { pushActivityHint } from "@/lib/discord/activity-hint";
@@ -81,6 +83,7 @@ function readSavedTab(): Tab {
       v === "history" ||
       v === "local" ||
       v === "media-servers" ||
+      v === "audiobooks" ||
       v === "torbox" ||
       v === "lists" ||
       v === "groups" ||
@@ -106,6 +109,7 @@ export function LibraryView({ active }: { active: boolean }) {
   const { isConnected: simklConnected } = useSimkl();
   const { isConnected: pmdbConnected } = usePublicMetaDb();
   const lb = useLetterboxd();
+  const hasAudiobooks = useAudiobookServers().length > 0;
   const scrollRef = useRef<HTMLElement>(null);
   useScrollMemory("library", scrollRef, active);
   const contentDrag = useContentDrag();
@@ -124,6 +128,10 @@ export function LibraryView({ active }: { active: boolean }) {
   useEffect(() => {
     if (tab === "trakt" && !traktConnected) setTab("library");
   }, [tab, traktConnected]);
+
+  useEffect(() => {
+    if (tab === "audiobooks" && !hasAudiobooks) setTab("library");
+  }, [tab, hasAudiobooks]);
 
   useEffect(() => {
     if (tab === "anilist" && !anilistConnected) setTab("library");
@@ -185,6 +193,7 @@ export function LibraryView({ active }: { active: boolean }) {
             simklConnected={simklConnected}
             pmdbConnected={pmdbConnected}
             lbConnected={lb.isActive}
+            hasAudiobooks={hasAudiobooks}
           />
           {tab === "library" && (
             <Profiled id="library.collection">
@@ -203,6 +212,7 @@ export function LibraryView({ active }: { active: boolean }) {
           )}
           {tab === "local" && <LocalTab scrollRef={scrollRef} />}
           {tab === "media-servers" && <MediaServersTab scrollRef={scrollRef} />}
+          {tab === "audiobooks" && hasAudiobooks && <AudiobooksTab scrollRef={scrollRef} />}
           {tab === "torbox" && <TorboxTab />}
           {tab === "lists" && <MyListsTab />}
           {tab === "groups" && <MyGroupsTab />}
@@ -244,6 +254,7 @@ function Header({
   simklConnected,
   pmdbConnected,
   lbConnected,
+  hasAudiobooks,
 }: {
   active: boolean;
   tab: Tab;
@@ -254,6 +265,7 @@ function Header({
   simklConnected: boolean;
   pmdbConnected: boolean;
   lbConnected: boolean;
+  hasAudiobooks: boolean;
 }) {
   const t = useT();
   const { setView } = useView();
@@ -329,6 +341,12 @@ function Header({
     { id: "groups", label: t("My Groups"), icon: <UiIcon name="list" className="h-3.5 w-3.5" /> },
     { id: "favorites", label: t("Favorites"), icon: <Star size={14} strokeWidth={2.2} /> },
   ];
+  if (hasAudiobooks)
+    tabs.splice(5, 0, {
+      id: "audiobooks",
+      label: t("Audiobooks"),
+      icon: <Headphones size={14} strokeWidth={2.2} />,
+    });
   if (traktConnected)
     tabs.push({
       id: "trakt",

@@ -14,7 +14,8 @@ export type BigPictureRoute =
   | { kind: "discover" }
   | { kind: "search" }
   | { kind: "library" }
-  | { kind: "detail"; metaId: string }
+  // episode opens a show at that episode instead of where it was left.
+  | { kind: "detail"; metaId: string; episode?: { season: number; episode: number } }
   | { kind: "person"; personId: number; name: string }
   | { kind: "collection"; collectionId: number; name: string; image: string | null }
   | { kind: "collections" }
@@ -35,6 +36,11 @@ export type BigPictureRoute =
   | { kind: "more-together" }
   | { kind: "more-addons" }
   | { kind: "more-phone" }
+  | { kind: "more-account" }
+  | { kind: "more-extensions" }
+  | { kind: "more-sites" }
+  | { kind: "more-audiobooks" }
+  | { kind: "more-books" }
   | { kind: "settings" };
 
 type State = {

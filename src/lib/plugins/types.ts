@@ -49,6 +49,8 @@ export type RepoView = {
   error: string | null;
   loading: boolean;
   foreign: "tachiyomi" | "paperback" | "unknown" | null;
+  /** How many entries its list has that Harbor can't run. */
+  skipped?: number;
 };
 
 export type PluginView = {

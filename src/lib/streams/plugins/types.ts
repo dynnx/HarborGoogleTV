@@ -1,6 +1,23 @@
 import type { MetaType } from "@/lib/cinemeta";
+import type { AddonField } from "@/lib/addon-formats/shared/text";
 
-export type StreamPluginFormat = "harbor" | "provider-script" | "android-extension";
+export type ForeignFormat = "seanime-stream" | "seanime-torrent" | "sora";
+export type StreamPluginFormat =
+  | "harbor"
+  | "provider-script"
+  | "android-extension"
+  | ForeignFormat;
+/** A repository may also list manga extensions, which install into the manga sources. */
+export type StreamEntryFormat = StreamPluginFormat | "seanime-manga";
+
+/** What an add-on made for another app needs kept beside its code. */
+export type ForeignAddon = {
+  manifestUrl: string;
+  animeOnly: boolean;
+  requiresConfig?: boolean;
+  fields: AddonField[];
+  module?: Record<string, unknown>;
+};
 
 /** One browsable row a plugin offers of its own, named the way the plugin names it. */
 export type PluginCatalogue = {
@@ -39,8 +56,9 @@ export type StreamRepoEntry = {
   platforms?: string[];
   minHarbor?: string;
   timeoutMs?: number;
-  format: StreamPluginFormat;
+  format: StreamEntryFormat;
   note?: string;
+  foreign?: ForeignAddon;
 };
 
 export type StreamRepoRecord = {
@@ -49,6 +67,8 @@ export type StreamRepoRecord = {
   homepage?: string;
   format: StreamPluginFormat;
   entries: StreamRepoEntry[];
+  /** How many it lists that Harbor can't run. */
+  skipped?: number;
   checkedAt: number;
   error?: string | null;
 };
@@ -58,6 +78,7 @@ export type PluginPrevious = {
   code: string;
   hash: string;
   etag?: string;
+  foreign?: ForeignAddon;
 };
 
 export type InstalledStreamPlugin = {
@@ -98,6 +119,7 @@ export type InstalledStreamPlugin = {
   listed: boolean;
   filesChanged: boolean;
   updateVersion: string | null;
+  foreign?: ForeignAddon;
 };
 
 export type StreamPluginSettingsField =
@@ -131,6 +153,26 @@ export type StreamRequestContext = {
   absoluteEpisode: number | null;
 };
 
+/** The AniList entry a request is about, as anime add-ons number it: each season is its own. */
+export type AnimeIdentity = {
+  anilistId: number;
+  malId: number;
+  kitsuId: number;
+  anidbId: number;
+  titles: { english: string; romaji: string; native: string };
+  synonyms: string[];
+  format: string;
+  status: string;
+  episodeCount: number;
+  /** Episodes that aired before this entry, when the show also counts them in one run. */
+  absoluteOffset: number;
+  startDate: { year: number; month: number; day: number } | null;
+  isAdult: boolean;
+  /** The episode's number inside this entry. */
+  episode: number;
+  anidbEpisodeId: number;
+};
+
 export type StreamPluginRequest = {
   type: "movie" | "series";
   id: string;
@@ -148,6 +190,10 @@ export type StreamPluginRequest = {
   /** The provider that listed the item, which is the only one that can open [url]. */
   providerId?: string;
   settings: Record<string, string | boolean>;
+  /** Only for add-ons made for other apps, and only when the title is known to be anime. */
+  anime?: AnimeIdentity | null;
+  /** How long those add-ons have, so a slow one can still hand over what it found. */
+  budgetMs?: number;
 };
 
 export type PluginStream = {

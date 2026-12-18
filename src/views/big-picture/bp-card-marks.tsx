@@ -12,11 +12,14 @@ import { useSettings } from "@/lib/settings";
 import { useInWatchlist } from "@/lib/watchlist";
 import { bpClassicAwardLabel } from "./bp-award-mark";
 import { BpWatchlistMark } from "./bp-card-state-marks";
+import { useBpCardLabels } from "./bp-card-labels";
 import { useBpT } from "./bp-i18n";
 import { BP_ANIME_ID } from "./use-bp-card-badges";
 
+// Desktop's StatusBadge (components/card-status-badges.tsx): a dark plate with a
+// soft edge, not a white tag.
 export const BP_MARK_CHIP =
-  "max-w-full shrink-0 truncate rounded-sm bg-[var(--color-ink)] px-[0.68em] py-[0.3em] text-[clamp(9.8px,1.22vh,14px)] font-bold uppercase leading-none tracking-[0.04em] text-[var(--color-canvas)]";
+  "max-w-full shrink-0 truncate rounded-md border border-[var(--bp-edge)] bg-[var(--color-canvas)]/95 px-[0.6em] py-[0.32em] text-[clamp(9px,1.15vh,13px)] font-extrabold uppercase leading-none tracking-[0.12em] text-ink";
 
 export function bpAwardShortLabel(win: AwardWin, t: (k: string) => string): string {
   const known = CR_CATEGORY_SHORT[win.categoryKey];
@@ -39,9 +42,9 @@ function isRerun(meta: Meta): boolean {
   return (Date.now() - released) / (1000 * 60 * 60 * 24 * 30.44) > 9;
 }
 
-function useDub(metaId: string, isAnime: boolean): boolean {
+function useDub(metaId: string, wanted: boolean): boolean {
   const { settings } = useSettings();
-  return useAnimeDub(metaId, settings.showDubBadge && isAnime);
+  return useAnimeDub(metaId, settings.showDubBadge && wanted);
 }
 
 // Bundled awards only. useClassicAwardWin runs two Wikidata SPARQL queries per
@@ -76,7 +79,8 @@ export function BpCardMarks({ meta }: { meta: Meta }) {
   const t = useBpT();
   useAwardMasterVersion();
   const isAnime = BP_ANIME_ID.test(meta.id);
-  const hasDub = useDub(meta.id, isAnime);
+  const labels = useBpCardLabels();
+  const hasDub = useDub(meta.id, labels && isAnime);
   // Same alternate-id match the other four positions get from useBpCardState. A
   // watchlist entry is often stored under the imdb id while the tile carries a
   // tmdb one. useTmdbImdbId is a cache read and a subscription, never a fetch.
@@ -85,7 +89,7 @@ export function BpCardMarks({ meta }: { meta: Meta }) {
   const altIds = useMemo(() => [altImdb], [altImdb]);
   const bookmark = useInWatchlist(wantBookmark ? meta.id : undefined, altIds);
 
-  const marks = settings.showCardBadges;
+  const marks = labels && settings.showCardBadges;
   const cinema = isInCinema(meta);
   const rerun = marks && cinema && isRerun(meta);
   const showCinema = marks && cinema && !rerun;
@@ -104,21 +108,30 @@ export function BpCardMarks({ meta }: { meta: Meta }) {
         : isNew
           ? t("New")
           : rerun
-            ? `${t("Rerun")}${meta.releaseInfo ? ` · ${meta.releaseInfo}` : ""}`
+            ? t("Rerun")
             : showCinema
               ? t("In Cinema")
               : "";
 
   if (!badge && !bookmark) return null;
+  const rerunYear = rerun && badge === t("Rerun") ? meta.releaseInfo : undefined;
 
   return (
-    <span className="pointer-events-none absolute start-[7px] top-[7px] flex max-w-[calc(100%-56px)] flex-col items-start gap-[5px]">
+    <span className="pointer-events-none absolute start-[7px] top-[7px] flex max-w-[calc(100%-56px)] flex-col items-start gap-[5px] [[data-bp-studio]_&]:max-[1100px]:max-w-[calc(100%-34px)]">
       {/* Same plate as every other mark in this column, and it carries the count.
           A bare gold statuette with no plate was the one element on the tile
           relying only on its own drop shadow, which is exactly what disappears
           over bright key art, and an unlabelled mark made a three-Oscar film and
           a one-win indie identical where desktop distinguishes them. */}
-      {badge && <span className={BP_MARK_CHIP}>{badge}</span>}
+      {badge && (
+        <span className={BP_MARK_CHIP}>
+          {badge}
+          {/* A small television has no room for the year, and half a word says less. */}
+          {rerunYear && (
+            <span className="[[data-bp-studio]_&]:max-[1100px]:hidden">{` · ${rerunYear}`}</span>
+          )}
+        </span>
+      )}
       {bookmark && <BpWatchlistMark />}
     </span>
   );

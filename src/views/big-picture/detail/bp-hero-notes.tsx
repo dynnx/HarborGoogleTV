@@ -4,9 +4,12 @@ import { HoverTooltip } from "@/components/hover-tooltip";
 import { MediaServerBrand, mediaServerProviderName } from "@/components/media-server-brand";
 import type { MediaServerConnection } from "@/lib/media-server/types";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import { BP_METRIC_CHIP } from "./bp-detail-chrome";
 
-const MARK = `${BP_METRIC_CHIP} text-[0.86em]`;
+const CLASSIC_MARK = `${BP_METRIC_CHIP} text-[0.86em]`;
+const STUDIO_MARK =
+  "inline-flex h-[2.2em] items-center gap-[0.45em] rounded-full bg-surface px-[0.9em] font-medium leading-none text-ink";
 
 // The provenance of a title is invisible on this page today: something served
 // by the user's own addon looks identical to a Cinemeta record. The addon ships
@@ -21,6 +24,7 @@ export function BpHeroMarks({
   homeServers: readonly MediaServerConnection[];
 }) {
   const t = useBpT();
+  const MARK = useBpStudio() ? STUDIO_MARK : CLASSIC_MARK;
   const origin = meta.addonOrigin;
 
   return (
@@ -70,8 +74,15 @@ export function BpHeroMarks({
 
 export function BpTmdbKeyNote() {
   const t = useBpT();
+  const studio = useBpStudio();
   return (
-    <p className="mt-[clamp(14px,1.7vh,26px)] max-w-[min(46vw,820px)] text-[clamp(12px,1.62vh,19px)] font-medium leading-[1.55] text-ink-subtle">
+    <p
+      className={
+        studio
+          ? "mt-[clamp(8px,1.2vh,16px)] max-w-[min(58vw,900px)] text-[clamp(13.5px,1.85vh,20px)] leading-[1.5] text-ink-muted"
+          : "mt-[clamp(14px,1.7vh,26px)] max-w-[min(46vw,820px)] text-[clamp(12px,1.62vh,19px)] font-medium leading-[1.55] text-ink-subtle"
+      }
+    >
       {t("Add a TMDB key in Settings to see the cast, crew, and details.")}
     </p>
   );

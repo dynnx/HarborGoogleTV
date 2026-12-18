@@ -1,3 +1,4 @@
+import { PRIMARY_NAV_IDS } from "./navigation-policy";
 import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { useContextMenu } from "@/lib/context-menu";
 import { Lock } from "lucide-react";
@@ -17,18 +18,6 @@ import { useView, type View } from "@/lib/view";
 
 const FROST = "#88c0d0";
 const RAIL = "linear-gradient(180deg, #8fbcbb59, #88c0d033 44%, #b48ead2b 78%, #81a1c14d)";
-const PRIMARY_IDS = new Set([
-  "home",
-  "discover",
-  "movies",
-  "shows",
-  "kids",
-  "anime",
-  "live",
-  "sports",
-  "vod",
-]);
-
 export function NordSidebar() {
   const editing = useNavEditMode();
   const { view, setView, chromeHidden } = useView();
@@ -55,8 +44,8 @@ export function NordSidebar() {
     useAvailableNavItems(),
     usePreviewNavCustomization(settings.navCustomization),
   ).filter(isVisible);
-  const primary = items.filter((item) => PRIMARY_IDS.has(item.id));
-  const collections = items.filter((item) => !PRIMARY_IDS.has(item.id));
+  const primary = items.filter((item) => PRIMARY_NAV_IDS.has(item.id));
+  const collections = items.filter((item) => !PRIMARY_NAV_IDS.has(item.id));
 
   const go = (item: NavItem) => {
     if (item.pinGated && locked) {

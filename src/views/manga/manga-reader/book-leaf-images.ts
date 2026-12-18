@@ -2,6 +2,8 @@ import type { BookLeaf } from "@/lib/manga/book-spread-layout";
 import { cropPixels, pageBorderCrop } from "@/lib/manga/border-crop";
 import { chapterImageBlob } from "./chapter-image-cache";
 
+const asksHere = (url: string) => "__TAURI_INTERNALS__" in window || !!globalThis.__HARBOR_SERVER__?.images?.wants(url);
+
 const loaders = new Map<string, () => Promise<ImageBitmap>>();
 let nextId = 0;
 export const bookLeafLoader = (url: string) => loaders.get(url);
@@ -17,7 +19,7 @@ export function registerBookLeafImages(
 
   const urls = leaves.map((_, i) => new URL(`/__harbor_book_leaf/${id}/${i}`, location.href).href);
   const originalBlob = async (url: string) => {
-    if ("__TAURI_INTERNALS__" in window) return chapterImageBlob(url, headers?.[url]);
+    if (asksHere(url)) return chapterImageBlob(url, headers?.[url]);
     const response = await fetch(url);
     if (!response.ok) throw new Error("Book page unavailable");
     return response.blob();
@@ -35,7 +37,7 @@ export function registerBookLeafImages(
     if (leaf.page !== null) {
       const url = override ?? pages[leaf.page];
       let blob: Blob;
-      if (!override && "__TAURI_INTERNALS__" in window) {
+      if (!override && asksHere(url)) {
         blob = await chapterImageBlob(url, headers?.[url]);
       } else {
         const r = await fetch(url);

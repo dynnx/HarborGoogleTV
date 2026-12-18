@@ -135,6 +135,7 @@ export function BpDecisionAction({
       type="button"
       data-bp-focusable
       data-bp-chip
+      data-bp-tone="secondary"
       data-bp-onboard-pager={pager ? "true" : undefined}
       // Never the native disabled attribute. The pool selector only honours
       // data-bp-disabled, so a natively disabled button stays a candidate the
@@ -150,7 +151,7 @@ export function BpDecisionAction({
       // Border on both tones, fill on neither. bp-tokens fills the FOCUSED chip
       // with --bp-touch, so a solid resting tone puts a second filled pill on
       // the row and the D-pad cursor stops being unambiguous at ten feet.
-      className={`h-[clamp(56px,6.6vh,70px)] shrink-0 rounded-[var(--bp-r-xs)] border px-[clamp(18px,1.8vw,34px)] text-[clamp(17px,2.2vh,21px)] font-bold transition-colors duration-[var(--bp-dur-fast)] ${
+      className={`bp-solid bp-act [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:h-[clamp(46px,6.4vh,68px)] [[data-bp-studio]_&]:text-[clamp(15px,2.1vh,23px)] h-[clamp(56px,6.6vh,70px)] shrink-0 rounded-[var(--bp-r-xs)] border px-[clamp(18px,1.8vw,34px)] text-[clamp(17px,2.2vh,21px)] font-bold transition-colors duration-[var(--bp-dur-fast)] ${
         off ? "opacity-45" : ""
       } ${
         tone === "solid"
@@ -179,7 +180,7 @@ export function BpDecisionRow({ children }: { children: ReactNode }) {
 /** The face a satisfied step wears. States the identity, never the secret. */
 export function BpStepConfirmed({ title, detail }: { title: string; detail?: string }) {
   return (
-    <div className="flex items-center gap-[clamp(14px,1.5vw,28px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(18px,1.7vw,34px)] py-[clamp(16px,2vh,30px)]">
+    <div className="flex items-center gap-[clamp(14px,1.5vw,28px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] [[data-bp-studio]_&]:border-transparent px-[clamp(18px,1.7vw,34px)] py-[clamp(16px,2vh,30px)]">
       <BpTick on />
       <span className="flex min-w-0 flex-1 flex-col gap-[clamp(2px,0.35vh,6px)]">
         <span className="truncate text-[clamp(15px,2.2vh,27px)] font-semibold text-ink">
@@ -199,18 +200,17 @@ export function BpTick({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className="flex h-[clamp(30px,3.6vh,50px)] w-[clamp(30px,3.6vh,50px)] shrink-0 items-center justify-center rounded-full"
-      style={{
-        background: on
-          ? "color-mix(in oklab, var(--bp-live) 22%, transparent)"
-          : "var(--bp-panel-2)",
-      }}
+      className={`flex h-[clamp(30px,3.6vh,50px)] w-[clamp(30px,3.6vh,50px)] shrink-0 items-center justify-center rounded-full ${
+        on
+          ? "bg-[color-mix(in_oklab,var(--bp-live)_22%,transparent)] text-[color:var(--bp-live)] [[data-bp-studio]_&]:bg-[var(--bp-on)] [[data-bp-studio]_&]:text-ink"
+          : "bg-[var(--bp-panel-2)]"
+      }`}
     >
       {on && (
         <svg viewBox="0 0 24 24" fill="none" className="h-[54%] w-[54%]">
           <path
             d="M5 12.5 L10 17.5 L19 7"
-            stroke="var(--bp-live)"
+            stroke="currentColor"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"

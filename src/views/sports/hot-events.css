@@ -462,6 +462,15 @@
   line-height: 1.7;
   margin: 12px 0;
 }
+.hot-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
 .hot-empty {
   padding: 60px 25px;
   text-align: center;

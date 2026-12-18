@@ -15,6 +15,7 @@ import { BpGuideRow } from "./bp-guide-row";
 import { BpGuideRuler } from "./bp-guide-ruler";
 import { useBpT } from "./bp-i18n";
 import { subscribeBpTick } from "./bp-live-tick";
+import { useBpStudio } from "./studio";
 import type { BpGuideRow as BpGuideRowData } from "./use-bp-guide-data";
 import { bpMountRange, useBpGuideMetrics, type BpGuideCursor } from "./use-bp-guide-layout";
 import { useBpGuideNav } from "./use-bp-guide-nav";
@@ -22,6 +23,7 @@ import { useBpGuideNav } from "./use-bp-guide-nav";
 type LaneFor = (channel: IptvChannel, windowStart: number, windowEnd: number) => BpGuideCell[];
 
 function BpGuideNowLine({ viewStartMs, metrics }: { viewStartMs: number; metrics: GuideMetrics }) {
+  const studio = useBpStudio();
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -42,7 +44,7 @@ function BpGuideNowLine({ viewStartMs, metrics }: { viewStartMs: number; metrics
       ref={ref}
       aria-hidden
       className="pointer-events-none absolute inset-y-0 left-0 z-[2] w-[2px]"
-      style={{ background: "var(--bp-live)" }}
+      style={{ background: studio ? "var(--color-ink)" : "var(--bp-live)" }}
     />
   );
 }
@@ -65,6 +67,7 @@ export function BpGuide({
   onNowBoundary?: (ms: number) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const metrics = useBpGuideMetrics(rootRef);
 
@@ -228,8 +231,9 @@ export function BpGuide({
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "linear-gradient(to bottom, color-mix(in oklab, var(--bp-void) 88%, transparent) 0%, color-mix(in oklab, var(--bp-void) 95%, transparent) 10%, color-mix(in oklab, var(--bp-void) 96%, transparent) 100%)",
+          background: studio
+            ? "var(--color-canvas)"
+            : "linear-gradient(to bottom, color-mix(in oklab, var(--bp-void) 88%, transparent) 0%, color-mix(in oklab, var(--bp-void) 95%, transparent) 10%, color-mix(in oklab, var(--bp-void) 96%, transparent) 100%)",
         }}
       />
 

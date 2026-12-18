@@ -3,6 +3,7 @@ import type { PlayerBridge, PlayerSnapshot } from "@/lib/player/bridge";
 import { getPlaybackPosition } from "@/lib/player/playback-clock";
 import { isLocalUrl } from "@/lib/player/local-url";
 import { isLivePlaybackSrc } from "@/lib/player/live-src";
+import { freshHeadersFor } from "@/lib/own-servers/use-fresh-sign-in";
 import type { PlayerSrc } from "@/lib/view";
 
 const WAKE_GAP_MS = 30_000;
@@ -43,14 +44,23 @@ export function useWakeReconnect(params: {
       );
       // Reconnect what is playing now; a manual swap carries its headers in its proxy URL, so src headers stay with src.url.
       const url = activeUrlRef?.current ?? s.url;
-      void b.load({
-        url,
-        subtitles: s.subtitles,
-        notWebReady: s.notWebReady,
-        isLive: live,
-        headers: url === s.url ? s.headers : undefined,
-        startAtSec: !live && pos > 1 ? pos : undefined,
-      });
+      const load = (headers: typeof s.headers) =>
+        b.load({
+          url,
+          subtitles: s.subtitles,
+          notWebReady: s.notWebReady,
+          isLive: live,
+          headers,
+          startAtSec: !live && pos > 1 ? pos : undefined,
+        });
+      if (url !== s.url) void load(undefined);
+      else if (!s.ownServer) void load(s.headers);
+      else
+        void freshHeadersFor(s)
+          .catch(() => s.headers)
+          .then((headers) => {
+            if (bridgeRef.current === b) void load(headers);
+          });
     }, TICK_MS);
     return () => window.clearInterval(id);
   }, [bridgeRef, activeUrlRef]);

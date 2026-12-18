@@ -11,6 +11,15 @@ import type { PlayerSrc } from "@/lib/view";
 import { useSubtitleChoices } from "@/views/play-picker/hooks/use-subtitle-choices";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
+import { BpChip } from "./bp-library-chips";
+import {
+  BpsButton,
+  BpsButtonRow,
+  BpsPageHeader,
+  BpsSettingsGroup,
+  BpsSettingsRow,
+  useBpStudio,
+} from "./studio";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 type Selection = string | "off" | null;
@@ -30,11 +39,12 @@ export function BpSubtitleStep({
   onCancel: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { loading, error, results, groups, bestId } = useSubtitleChoices(src);
   const [selected, setSelected] = useState<Selection>(null);
   const [activeLang, setActiveLang] = useState("all");
   const inited = useRef(false);
-  const seedRef = useRef<HTMLButtonElement | null>(null);
+  const boxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (loading || inited.current) return;
@@ -50,7 +60,8 @@ export function BpSubtitleStep({
 
   useEffect(() => {
     const prev = currentBpFocus(document.querySelector<HTMLElement>("[data-bp-root]"));
-    if (seedRef.current) setBpFocus(seedRef.current, { silent: true });
+    const seed = boxRef.current?.querySelector<HTMLElement>('[data-bp-autofocus="true"]');
+    if (seed) setBpFocus(seed, { silent: true });
     return () => {
       if (prev?.isConnected) setBpFocus(prev, { silent: true });
     };
@@ -95,9 +106,114 @@ export function BpSubtitleStep({
   const context = src.episode
     ? `${src.meta.name} · S${src.episode.imdbSeason ?? src.episode.season}E${src.episode.imdbEpisode ?? src.episode.episode}`
     : src.meta.name;
+  const status = `${context} · ${loading ? t("Finding subtitles…") : t("{n} tracks", { n: total })}`;
+  const emptyNote = error
+    ? t("Couldn't load subtitles. You can start anyway and add one later in the player.")
+    : t("No subtitles found. Start anyway, Harbor keeps looking while you watch.");
+
+  if (studio) {
+    return (
+      <div
+        ref={boxRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("Choose subtitles")}
+        data-bp-dialog
+        className="absolute inset-0 z-[75] flex flex-col bg-canvas [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+      >
+        <BpsPageHeader
+          title={t("Choose subtitles")}
+          subtitle={status}
+          className="px-[var(--bp-gutter)] pt-[calc(clamp(24px,4vh,48px)_+_var(--bp-safe-y,0px))]"
+        />
+
+        <section data-bp-row className="relative shrink-0">
+          <div
+            data-bp-scroll-x
+            className="flex gap-[clamp(8px,0.75vw,15px)] overflow-x-auto px-[var(--bp-gutter)] pt-[clamp(16px,2.6vh,32px)] pb-[clamp(10px,1.6vh,20px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <BpChip
+              label={t("All languages")}
+              count={total}
+              selected={activeLang === "all"}
+              onSelect={() => setActiveLang("all")}
+            />
+            {groups.map((g) => (
+              <BpChip
+                key={g.langKey}
+                label={g.langDisplay}
+                count={g.items.length}
+                selected={activeLang === g.langKey}
+                onSelect={() => setActiveLang(g.langKey)}
+              />
+            ))}
+          </div>
+        </section>
+
+        <div
+          data-bp-scroll-y
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[var(--bp-gutter)] py-[8px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <BpsSettingsGroup>
+            <StudioTrack>
+              <BpsSettingsRow
+                title={t("No subtitles")}
+                icon={<CaptionsOff size={22} strokeWidth={2} />}
+                picked={selected === "off"}
+                autofocus
+                onSelect={() => setSelected("off")}
+              />
+            </StudioTrack>
+            {visible.map((r) => (
+              <StudioTrack key={r.id}>
+                <BpsSettingsRow
+                  title={r.title || languageName(r.lang)}
+                  description={trackDetail(r, t)}
+                  icon={<Flag language={languageName(r.lang)} size="md" showLabel={false} />}
+                  value={r.id === bestId ? t("Best match") : undefined}
+                  picked={r.id === selected}
+                  onSelect={() => setSelected(r.id)}
+                />
+              </StudioTrack>
+            ))}
+          </BpsSettingsGroup>
+          {(loading || total === 0) && (
+            <p
+              role="status"
+              className="flex items-center gap-[12px] px-[6px] pt-[clamp(14px,2.2vh,28px)] text-[clamp(14.5px,2.05vh,22px)] leading-[1.5] text-ink-muted"
+            >
+              {loading && (
+                <Loader2
+                  size={20}
+                  className="shrink-0 animate-spin motion-reduce:[animation-duration:2.4s]"
+                  strokeWidth={2.2}
+                />
+              )}
+              {loading ? t("Finding subtitles…") : emptyNote}
+            </p>
+          )}
+        </div>
+
+        <div className="shrink-0 px-[var(--bp-gutter)] pt-[clamp(12px,1.8vh,24px)] pb-[var(--bp-hint-h,28px)]">
+          <BpsButtonRow>
+            <BpsButton onSelect={onCancel}>{t("Back")}</BpsButton>
+            <BpsButton onSelect={() => onStart(src)}>{t("Skip, let Harbor choose")}</BpsButton>
+            <BpsButton
+              tone="primary"
+              icon={<Play size={20} className="fill-current" strokeWidth={0} />}
+              onSelect={start}
+            >
+              {t("Start playback")}
+            </BpsButton>
+          </BpsButtonRow>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
+      ref={boxRef}
       role="dialog"
       aria-modal="true"
       aria-label={t("Choose subtitles")}
@@ -110,9 +226,7 @@ export function BpSubtitleStep({
           {t("Choose subtitles")}
         </h2>
         <p className="line-clamp-1 text-[clamp(13px,1.75vh,20px)] font-medium text-ink-subtle">
-          {context}
-          {" · "}
-          {loading ? t("Finding subtitles…") : t("{n} tracks", { n: total })}
+          {status}
         </p>
       </header>
 
@@ -159,7 +273,6 @@ export function BpSubtitleStep({
       >
         <div data-bp-row data-bp-scroll-x style={{ containIntrinsicSize: "auto 96px" }}>
           <BpTrackRow
-            ref={seedRef}
             autofocus
             label={t("No subtitles")}
             selected={selected === "off"}
@@ -179,9 +292,7 @@ export function BpSubtitleStep({
         )}
         {!loading && total === 0 && (
           <p className="px-[clamp(4px,0.4vw,8px)] text-[clamp(13px,1.8vh,20px)] font-medium text-ink-subtle">
-            {error
-              ? t("Couldn't load subtitles. You can start anyway and add one later in the player.")
-              : t("No subtitles found. Start anyway, Harbor keeps looking while you watch.")}
+            {emptyNote}
           </p>
         )}
         {visible.map((r) => (
@@ -252,6 +363,20 @@ export function BpSubtitleStep({
   );
 }
 
+/** One stop for the remote, and nothing is drawn for the rows off screen. */
+function StudioTrack({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      data-bp-row
+      data-bp-scroll-x
+      className="shrink-0"
+      style={{ containIntrinsicSize: "auto 8vh" }}
+    >
+      {children}
+    </div>
+  );
+}
+
 function trackDetail(r: SubResult, t: (k: string) => string): string {
   const parts: string[] = [r.source];
   if (r.format) parts.push(r.format.toUpperCase());
@@ -260,7 +385,6 @@ function trackDetail(r: SubResult, t: (k: string) => string): string {
 }
 
 function BpTrackRow({
-  ref,
   autofocus,
   label,
   detail,
@@ -270,7 +394,6 @@ function BpTrackRow({
   onPick,
   icon,
 }: {
-  ref?: React.Ref<HTMLButtonElement>;
   autofocus?: boolean;
   label: string;
   detail?: string;
@@ -282,7 +405,6 @@ function BpTrackRow({
 }) {
   return (
     <button
-      ref={ref}
       type="button"
       data-bp-focusable
       data-bp-chip

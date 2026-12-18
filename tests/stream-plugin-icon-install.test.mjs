@@ -42,6 +42,9 @@ function installer({ fetched, prior, fails = false, disabled = false } = {}) {
       },
     },
     "@/lib/secret-store": { setSecret() {} },
+    "@/lib/digest": { sha256Hex: async () => "" },
+    "./foreign": { isForeignFormat: () => false },
+    "./fetch-json": {},
     "./manifest": { pluginIdFor: () => "fixture" },
     "./native": {
       requireAndroidExtensions: async () => {
@@ -50,7 +53,7 @@ function installer({ fetched, prior, fails = false, disabled = false } = {}) {
       installNativeArchive: async () => ({ extensionId: "fixture" }),
     },
     "./runtime": { disposeStreamPlugin() {} },
-    "./source": { workerPluginFor: (p) => p },
+    "./source": { workerPluginFor: (p) => p, lateSource: () => undefined },
     "./store": { streamPluginById: () => prior, saveStreamPlugin: async (p) => saved.push(p) },
     "./types": { PluginError: class extends Error {} },
   };

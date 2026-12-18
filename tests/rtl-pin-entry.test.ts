@@ -16,7 +16,9 @@ const KEYPADS = [
   "src/components/profile-picker/pin-entry.tsx",
 ];
 
-const BP_KEYPADS = ["src/views/big-picture/bp-who-is-watching-pin.tsx"];
+const BP_PIN = "src/views/big-picture/bp-who-is-watching-pin.tsx";
+const BP_CODE = "src/views/big-picture/player/bp-player-harbors.tsx";
+const BP_KEYPADS = [BP_PIN, BP_CODE];
 
 test("Arabic really does flip the document, so PIN order is at risk", () => {
   assert.match(read("src/lib/i18n/store.ts"), /root\.dir = isRtl\(lang\) \? "rtl" : "ltr";/);
@@ -42,13 +44,18 @@ test("every numeric keypad stays left to right", () => {
 test("the ten-foot keypad stays left to right too", () => {
   for (const p of BP_KEYPADS) {
     const src = read(p);
-    assert.match(src, /dir="ltr"\s*\n\s*data-bp-grid/, `${p} keypad would render 3,2,1 in Arabic`);
-    assert.match(
-      src,
-      /<div dir="ltr" className="flex items-center gap-\[clamp\(10px,1\.2vh,18px\)\]" aria-hidden>/,
-      `${p} PIN dots would fill right to left in Arabic`,
-    );
+    assert.match(src, /dir="ltr"\s+data-bp-grid/, `${p} keypad would render 3,2,1 in Arabic`);
   }
+  assert.match(
+    read(BP_PIN),
+    /<div dir="ltr" className="flex items-center gap-\[clamp\(10px,1\.2vh,18px\)\]" aria-hidden>/,
+    `${BP_PIN} PIN dots would fill right to left in Arabic`,
+  );
+  assert.match(
+    read(BP_CODE),
+    /role="status"\s*\n\s*dir="ltr"/,
+    `${BP_CODE} code would fill right to left in Arabic`,
+  );
 });
 
 test("these are still the only numeric keypads in the app", () => {

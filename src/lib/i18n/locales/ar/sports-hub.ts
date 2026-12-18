@@ -20,18 +20,8 @@ export default {
   "Basketball court": "ملعب كرة السلة",
   "American football field": "ملعب كرة القدم الأمريكية",
   "Loading schedules…": "جارٍ تحميل الجداول…",
-  "Show market odds": "عرض احتمالات السوق",
-  "Optional Polymarket prices on event details. Off by default.":
-    "أسعار Polymarket اختيارية في تفاصيل الحدث. معطلة افتراضيًا.",
-  "Market odds": "احتمالات السوق",
-  "Hide odds": "إخفاء الاحتمالات",
-  "Loading market odds…": "جارٍ تحميل احتمالات السوق…",
   "No matching market is available.": "لا يوجد سوق مطابق متاح.",
   "Market data is unavailable right now.": "بيانات السوق غير متاحة حاليًا.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "احتمالات مستنتجة من السوق. قد تتغير الأسعار؛ هذه ليست توقعات.",
-  "View market": "عرض السوق",
-  "Fetched {time}": "تم الجلب {time}",
   "Minimize player": "تصغير المشغّل",
   "Restore video": "إظهار الفيديو مجددًا",
   "Audio only": "صوت فقط",

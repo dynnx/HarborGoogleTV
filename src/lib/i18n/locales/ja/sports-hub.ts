@@ -20,18 +20,8 @@ export default {
   "Basketball court": "バスケットボールコート",
   "American football field": "アメリカンフットボールフィールド",
   "Loading schedules…": "日程を読み込み中…",
-  "Show market odds": "市場オッズを表示",
-  "Optional Polymarket prices on event details. Off by default.":
-    "イベント詳細にPolymarketの価格を表示する任意機能です。初期設定ではオフです。",
-  "Market odds": "市場オッズ",
-  "Hide odds": "オッズを非表示",
-  "Loading market odds…": "市場オッズを読み込み中…",
   "No matching market is available.": "一致する市場はありません。",
   "Market data is unavailable right now.": "市場データは現在利用できません。",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "市場価格から算出された確率です。価格は変動する場合があり、予測ではありません。",
-  "View market": "市場を見る",
-  "Fetched {time}": "取得時刻：{time}",
   "Minimize player": "プレーヤーを最小化",
   "Restore video": "映像を再表示",
   "Audio only": "音声のみ",

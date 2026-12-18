@@ -164,6 +164,9 @@ export function sanitizeTheme(t: Partial<ThemeSettings> | undefined): ThemeSetti
     backgroundImage: imgOk ? (t.backgroundImage ?? null) : null,
     customColors,
     customFontId: typeof t.customFontId === "string" ? t.customFontId : null,
+    ...(t.menuPosition === "left" || t.menuPosition === "top"
+      ? { menuPosition: t.menuPosition }
+      : {}),
   };
 }
 
@@ -312,6 +315,7 @@ export function parseStoredSettings(raw: string | null): {
     parsed.sportsHiddenRows = Array.isArray(parsed.sportsHiddenRows)
       ? parsed.sportsHiddenRows.filter((row) => typeof row === "string")
       : [];
+    parsed.sportsMainSports = parsed.sportsMainSports !== false;
     parsed.sportsOnlyMyTeams = parsed.sportsOnlyMyTeams === true;
     parsed.sportsHideScores = parsed.sportsHideScores === true;
     parsed.sportsTeamReminders = parsed.sportsTeamReminders === true;
@@ -361,6 +365,23 @@ export function parseStoredSettings(raw: string | null): {
     if (parsed._lineFreeOptInV1 !== true) {
       parsed.playerD3d11Flip = false;
       parsed._lineFreeOptInV1 = true;
+    }
+    // Studio replaced the original look as the default. Only a profile still on that
+    // default is moved, once; picking Harbor classic afterwards stays.
+    if (parsed._studioDefaultV1 !== true) {
+      const theme = parsed.theme as Partial<ThemeSettings> | undefined;
+      if (!theme || theme.preset == null || theme.preset === "cool-grey") {
+        parsed.theme = {
+          ...DEFAULT_THEME,
+          ...theme,
+          preset: "studio",
+          fontPair:
+            !theme?.fontPair || theme.fontPair === "sentient-switzer"
+              ? DEFAULT_THEME.fontPair
+              : theme.fontPair,
+        };
+      }
+      parsed._studioDefaultV1 = true;
     }
     if (!parsed._anime4kIndicatorOffV1) {
       parsed.playerAnime4kIndicator = false;
@@ -504,7 +525,6 @@ export function parseStoredSettings(raw: string | null): {
         ? parsed.christmasBanner
         : undefined,
       festiveSnow: parsed.festiveSnow !== false,
-      festiveSleigh: parsed.festiveSleigh !== false,
       festiveCountdown: parsed.festiveCountdown !== false,
       festivePalette: parsed.festivePalette === true,
       togetherRelayUrl: migratePublicRelayUrl(

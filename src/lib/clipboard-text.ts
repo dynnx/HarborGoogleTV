@@ -17,6 +17,11 @@ export async function copyText(text: string): Promise<boolean> {
   } catch {
     // Older browser contexts may still allow the user-initiated legacy command.
   }
+  return copyBySelecting(text);
+}
+
+/** The copy that also works on a page opened over plain http. */
+export function copyBySelecting(text: string): boolean {
   if (typeof document === "undefined") return false;
   const active = document.activeElement as HTMLElement | null;
   const input =

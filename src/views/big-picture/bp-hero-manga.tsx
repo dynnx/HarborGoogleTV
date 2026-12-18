@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { exitBigPicture, pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
+import { useInstallFeatures } from "@/lib/features/install";
 import { resolveAnimeSourceReading, type AnimeReadingSource } from "@/lib/manga/anime-adaptation";
 import { useProfiles } from "@/lib/profiles";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
@@ -18,6 +19,7 @@ export function BpHeroManga({ meta }: { meta: Meta }) {
   const t = useBpT();
   const { openEBook } = useView();
   const kid = Boolean(useProfiles().activeProfile?.kid);
+  const ebookEnabled = useInstallFeatures().ebook;
   const [source, setSource] = useState<AnimeReadingSource | null>(null);
   const poster = useProxiedImageSrc(bpCardArt(source?.node.poster, THUMB_W));
 
@@ -38,7 +40,7 @@ export function BpHeroManga({ meta }: { meta: Meta }) {
   const { kind, node } = source;
   if (kid && kind !== "ebook") return null;
   // The eBook reader is a desktop page, and a television has no desktop to open it on.
-  if (kind === "ebook" && bpTvShell()) return null;
+  if (kind === "ebook" && (!ebookEnabled || bpTvShell())) return null;
   const actionLabel = t(kind === "ebook" ? "Read the eBook" : "Read the Manga");
 
   const open = async () => {

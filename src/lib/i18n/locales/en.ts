@@ -1,4 +1,8 @@
+import googleTvAddons from "./en/google-tv-addons";
+import foreignAddons from "./en/foreign-addons";
+import readerPlugins from "./en/reader-plugins";
 import readerTools from "./en/reader-tools";
+import videoSites from "./en/video-sites";
 import ebookPdf from "./en/ebook-pdf";
 import playOrders from "./en/play-orders";
 import gameRomLibrary from "./en/game-rom-library";
@@ -79,6 +83,7 @@ import contextActionsFallback from "./context-actions-fallback";
 import uiFallback from "./ui-fallback";
 
 import settingsRefinements from "./en/settings-refinements";
+import bpSettingsLook from "./en/bp-settings-look";
 
 import nytTv from "./en/nyt-tv";
 import curatedLists from "./en/curated-lists";
@@ -170,6 +175,7 @@ const en: Record<string, string> = {
   "nav.manga": "Manga",
   "nav.ebook": "eBook",
   "nav.subling": "Subling",
+  "nav.videoSites": "Video sites",
   "nav.live": "Live TV",
   "nav.sports": "Sports",
   "nav.playlists": "Playlists",
@@ -460,6 +466,7 @@ const en: Record<string, string> = {
   "update.of": "{downloaded} of {total}",
   "mpv.conf": "mpv.conf",
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...nytTv,
   ...curatedLists,
   ...filmRegistry,
@@ -511,7 +518,17 @@ const en: Record<string, string> = {
   ...playOrders,
   ...ebookPdf,
   ...readerTools,
+  ...videoSites,
+  ...foreignAddons,
+  ...readerPlugins,
+  ...ownServers,
+  ...googleTvAddons,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default en;
 import videoCast from "./en/video-cast";
+import ownServers from "./en/own-servers";
+import menuPosition from "./en/menu-position";
+import googleTvStudio from "./en/google-tv-studio";

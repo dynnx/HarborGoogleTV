@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SFX } from "@/lib/sfx";
+import { useBpStudio } from "./studio";
 
 // The chip band bleeds to the physical screen edge so the strip reads as
 // continuing off screen. The ramp is one gutter wide at both ends, which is
@@ -15,6 +16,10 @@ const TRACK =
 // margin. Inside a dialog panel that pushes the strip outside the panel.
 const FLUSH = { paddingInline: 0, marginInline: 0 } as const;
 
+// Without its real height an unfocused strip claims 340px for a moment, and
+// moving down from it scrolls the first row of cards off the top.
+const CHIP_HEIGHT = { containIntrinsicSize: "auto 45px" } as const;
+
 export function BpChipRow({
   children,
   trailing,
@@ -24,13 +29,15 @@ export function BpChipRow({
   trailing?: ReactNode;
   flush?: boolean;
 }) {
+  const studio = useBpStudio();
   return (
     <div
       data-bp-row
-      style={flush ? FLUSH : undefined}
+      style={{ ...(flush ? FLUSH : null), ...(studio ? CHIP_HEIGHT : null) }}
       className="flex items-center gap-[clamp(6px,0.6vw,12px)]"
     >
-      <div data-bp-scroll-x className={TRACK}>
+      {/* Room at the end too, or the ring on the last chip is cut off. */}
+      <div data-bp-scroll-x className={studio ? `${TRACK} pe-[22px] last:-me-[22px]` : TRACK}>
         {children}
       </div>
       {trailing}
@@ -75,7 +82,7 @@ export function BpChip({
         SFX.click();
         onSelect();
       }}
-      className={`flex h-[clamp(44px,5vh,58px)] shrink-0 items-center gap-[clamp(5px,0.45vw,9px)] rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
+      className={`bp-chip flex h-[clamp(44px,5vh,58px)] shrink-0 items-center gap-[clamp(5px,0.45vw,9px)] rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
         disabled ? "opacity-55" : ""
       } ${
         selected ? "bg-[var(--bp-on)] text-ink" : "border border-[var(--bp-edge)] text-ink-subtle"

@@ -1,9 +1,6 @@
 import { addonBaseUrl } from "@/lib/addon-url";
 import type { Meta } from "@/lib/cinemeta";
 import { pushBigPicture } from "@/lib/big-picture";
-import type { MangaListing } from "@/lib/manga/directory";
-import { activeMangaSourceId } from "@/lib/manga/sources";
-import { routedId, splitRouted } from "@/lib/manga/source-match";
 import { BpResultCard } from "../bp-result-card";
 import { BpTile } from "../bp-tile";
 import {
@@ -16,6 +13,8 @@ import {
 } from "../bp-search-rows";
 import type { BpSearchSection } from "../use-bp-search";
 import type { BpGroupCell } from "./bp-search-group";
+import { openManga } from "./bp-search-open";
+import { bpStudioSearchCells } from "./bp-search-studio-cells";
 
 export type BpCellHandlers = {
   onSelect: (m: Meta) => void;
@@ -29,29 +28,6 @@ function addonBase(transportUrl: string): string {
   return addonBaseUrl(transportUrl);
 }
 
-// A franchise row's manga entries carry an AniList id, a source's own hits carry
-// that source's. The title page takes either and finds the chapters by name.
-function openManga(
-  id: string,
-  manga: Pick<MangaListing, "title" | "cover">,
-  h: BpCellHandlers,
-): void {
-  const anilistId = id.startsWith("anilist:") ? Number(id.slice("anilist:".length)) : 0;
-  const routed = splitRouted(id) ? id : routedId(activeMangaSourceId(), id);
-  h.onCommit();
-  pushBigPicture({
-    kind: "manga-title",
-    listing: {
-      key: anilistId > 0 ? `a:${anilistId}` : `s:${routed}`,
-      id: anilistId,
-      title: manga.title,
-      altTitles: [],
-      cover: manga.cover,
-      genres: [],
-    },
-  });
-}
-
 function titleCell(m: Meta, width: string, h: BpCellHandlers): BpGroupCell {
   if (m.type === "manga") {
     return {
@@ -60,7 +36,7 @@ function titleCell(m: Meta, width: string, h: BpCellHandlers): BpGroupCell {
         <div className="shrink-0" style={{ width }}>
           <BpResultCard
             meta={m}
-            onSelect={() => openManga(m.id, { title: m.name, cover: m.poster }, h)}
+            onSelect={() => openManga(m.id, { title: m.name, cover: m.poster }, h.onCommit)}
           />
         </div>
       ),
@@ -80,7 +56,13 @@ function titleCell(m: Meta, width: string, h: BpCellHandlers): BpGroupCell {
 // and a count over an empty track, which is exactly the "search found less than it
 // should" the owner reported: manga and the addon index counted toward hasResults
 // while nothing on screen drew them.
-export function bpSearchCells(section: BpSearchSection, h: BpCellHandlers): BpGroupCell[] {
+export function bpSearchCells(
+  section: BpSearchSection,
+  h: BpCellHandlers,
+  studio = false,
+): BpGroupCell[] {
+  const own = studio ? bpStudioSearchCells(section, h) : null;
+  if (own) return own;
   switch (section.kind) {
     case "top":
       return section.meta ? [titleCell(section.meta, HERO, h)] : [];
@@ -111,7 +93,7 @@ export function bpSearchCells(section: BpSearchSection, h: BpCellHandlers): BpGr
     case "manga":
       return section.manga.map((m) => ({
         key: `manga:${m.id}`,
-        node: <BpMangaCell manga={m} onOpen={() => openManga(m.id, m, h)} />,
+        node: <BpMangaCell manga={m} onOpen={() => openManga(m.id, m, h.onCommit)} />,
       }));
 
     case "livetv":

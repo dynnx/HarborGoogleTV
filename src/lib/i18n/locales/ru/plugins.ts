@@ -134,6 +134,8 @@ const plugins: Record<string, string> = {
   "Check repositories daily": "Проверять репозитории ежедневно",
   "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
     "Раз в день искать новые версии и показывать здесь кнопку «Обновить». Harbor никогда не устанавливает обновления сам.",
+  "Settings this plugin asked for. Stored only in this browser and on your Harbor server.":
+    "Настройки, которые запросил этот плагин. Хранятся только в этом браузере и на вашем сервере Harbor.",
   "Settings this plugin asked for. Stored on this computer only.":
     "Настройки, которые запросил этот плагин. Хранятся только на этом компьютере.",
   "This plugin's settings form failed to load: {error}":
@@ -144,6 +146,13 @@ const plugins: Record<string, string> = {
   "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
     "Небольшие скрипты, которые находят потоки, мангу и книги на сайтах, неизвестных Harbor, установленные из выбранных вами репозиториев.",
   "Remove all": "Удалить все",
+  "{count} plugin": "{count} плагин",
+  "{count} update available": "{count} обновление доступно",
+  "Added {repo} with {count} provider.": "{repo} добавлен: {count} провайдер.",
+  "Found {count} stream for {title} in {seconds}s":
+    "Найден {count} поток для {title} за {seconds} с",
+  "Found {count} stream in {seconds}s.": "Найден {count} поток за {seconds} с.",
+  "{requests} request": "{requests} запрос",
 };
 
 export default plugins;

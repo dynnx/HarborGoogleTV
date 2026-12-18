@@ -192,6 +192,8 @@ async function stepTvdb(ctx: Ctx): Promise<BpCollectionEntry[]> {
     return [];
   });
   ctx.tvdbFailed = broke === slice.length;
+  // Nobody answered, so the rest of the names would only keep the page waiting.
+  if (ctx.tvdbFailed) ctx.at += 1;
   const flat = groups.flatMap((g) =>
     g.slice(0, TVDB_HITS_PER_NAME).map((h): BpCollectionEntry => ({
       key: `tvdb:${h.id}`,

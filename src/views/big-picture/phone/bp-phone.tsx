@@ -17,7 +17,7 @@ import { BODY, TITLE } from "../bp-connect-parts";
 import { useBpT } from "../bp-i18n";
 
 const HEADING =
-  "mt-[clamp(10px,1.8vh,24px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle";
+  "mt-[clamp(10px,1.8vh,24px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(16px,2.35vh,26px)] [[data-bp-studio]_&]:font-semibold [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-normal [[data-bp-studio]_&]:text-ink";
 
 /** The two ways to use a phone with this television, and the iPhones it knows. */
 export function BpPhone() {

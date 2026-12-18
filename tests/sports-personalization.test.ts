@@ -2,10 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { LeagueDef, SportsGame } from "../src/lib/sports/espn-types";
 import {
+  MAIN_SPORTS,
   selectedSportsLeagues,
+  shownSportsLeagues,
   sportsSelectionScope,
   gamesInSportsSelection,
 } from "../src/lib/sports/personalization.ts";
+import { HUB_LEAGUES } from "../src/lib/sports/hub-data.ts";
 
 const league = (key: string, group: string): LeagueDef => ({
   key,
@@ -70,4 +73,18 @@ test("aggregate feeds and cached extra events cannot leak into any personal rows
   );
   assert.equal(selected[0], games[0]);
   assert.deepEqual(gamesInSportsSelection(games, catalog, []), []);
+});
+test("esports-only picks still show the main sports, and the picks stay untouched", () => {
+  const picked = ["VALORANT", "F1", "RLCS"];
+  const shown = shownSportsLeagues(picked, true);
+  assert.deepEqual(shown.slice(0, 3), ["VALORANT", "F1", "RLCS"]);
+  for (const key of ["NFL", "NBA", "NHL", "MLB", "EPL", "UFC"]) assert.ok(shown.includes(key), key);
+  assert.equal(new Set(shown).size, shown.length);
+  assert.deepEqual(picked, ["VALORANT", "F1", "RLCS"]);
+  assert.deepEqual(shownSportsLeagues(picked, false), picked);
+  assert.deepEqual(shownSportsLeagues([], true), []);
+});
+test("every main sport is a real league", () => {
+  const known = new Set(HUB_LEAGUES.map((item) => item.key));
+  assert.deepEqual(MAIN_SPORTS.filter((key) => !known.has(key)), []);
 });

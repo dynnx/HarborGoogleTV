@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pushBpBack } from "./bp-back";
 import { BpChip, BpChipRow } from "./bp-library-chips";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, BpsDialog, useBpStudio } from "./studio";
 import { bpFocusables, currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 export type BpFilterOption = { id: string; label: string; count?: number };
@@ -32,15 +33,68 @@ export type BpFilterGroup = {
  * focus stops where it had eighteen, and the active state stays readable on the
  * chip without opening anything.
  */
-export function BpLibraryFilters({
-  groups,
-  title = "Filters",
-  onClose,
-}: {
+export function BpLibraryFilters(props: BpLibraryFiltersProps) {
+  return useBpStudio() ? <StudioFilters {...props} /> : <ClassicFilters {...props} />;
+}
+
+type BpLibraryFiltersProps = {
   title?: string;
   groups: readonly BpFilterGroup[];
   onClose: () => void;
-}) {
+};
+
+function isPicked(group: BpFilterGroup, id: string): boolean {
+  return group.selected?.(id) ?? group.active === id;
+}
+
+function StudioFilters({ groups, title = "Filters", onClose }: BpLibraryFiltersProps) {
+  const t = useBpT();
+  // Opens on what is already chosen. Fixed at opening, so a pick does not move it.
+  const [start] = useState(() => {
+    for (const group of groups) {
+      const option = group.options.find((o) => isPicked(group, o.id));
+      if (option) return `${group.key}:${option.id}`;
+    }
+    return null;
+  });
+
+  return (
+    <BpsDialog
+      title={t(title)}
+      onClose={onClose}
+      width="980px"
+      actions={
+        <BpsButton tone="primary" onSelect={onClose}>
+          {t("Done")}
+        </BpsButton>
+      }
+    >
+      <div className="flex flex-col gap-[clamp(12px,2vh,24px)] px-[clamp(10px,1vw,16px)] pb-[6px]">
+        {groups.map((group) => (
+          <div key={group.key} className="flex flex-col gap-[clamp(6px,1vh,12px)]">
+            <h3 className="text-[clamp(14px,2vh,22px)] font-medium text-ink-muted">
+              {group.heading}
+            </h3>
+            <BpChipRow flush>
+              {group.options.map((option) => (
+                <BpChip
+                  key={option.id}
+                  label={option.label}
+                  count={option.count}
+                  selected={isPicked(group, option.id)}
+                  autofocus={start === `${group.key}:${option.id}`}
+                  onSelect={() => group.onPick(option.id)}
+                />
+              ))}
+            </BpChipRow>
+          </div>
+        ))}
+      </div>
+    </BpsDialog>
+  );
+}
+
+function ClassicFilters({ groups, title = "Filters", onClose }: BpLibraryFiltersProps) {
   const t = useBpT();
   const panelRef = useRef<HTMLDivElement | null>(null);
 

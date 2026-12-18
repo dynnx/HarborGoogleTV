@@ -4,7 +4,9 @@ import { Play } from "@/components/icons/play-filled";
 import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import { setBpFocus } from "../use-bp-focus";
+import { S_PILL_MAIN, S_PILL_QUIET } from "./bp-player-studio";
 import { blockSpaceActivate, bpSurfaceVars, ensureBpPlayerSurfaceTokens } from "./bp-up-next";
 
 const ACTION =
@@ -36,6 +38,7 @@ export function BpResumePrompt({
   onStartOver: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const resumeRef = useRef<HTMLButtonElement | null>(null);
 
   useLayoutEffect(() => ensureBpPlayerSurfaceTokens(), []);
@@ -63,6 +66,7 @@ export function BpResumePrompt({
   return (
     <div
       data-bp-player-surface="true"
+      data-bp-studio={studio ? "" : undefined}
       data-bp-dialog
       style={bpSurfaceVars()}
       role="dialog"
@@ -79,18 +83,34 @@ export function BpResumePrompt({
       />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: "var(--bp-scrim-up)" }}
+        style={{
+          background: studio
+            ? "linear-gradient(to top, var(--bp-void) 50%, transparent 92%)"
+            : "var(--bp-scrim-up)",
+        }}
       />
 
       <div
         className="relative flex flex-col gap-[clamp(10px,1.3vh,22px)] px-[var(--bp-gutter)] pb-[calc(clamp(38px,5.2vh,86px)_+_var(--bp-safe-y,0px))] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_60ms_backwards] motion-reduce:[animation:none]"
         style={{ maxWidth: "min(100%, 62rem)" }}
       >
-        <p className="text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.2em] text-ink-subtle">
+        <p
+          className={
+            studio
+              ? "text-[clamp(14px,2vh,22px)] font-medium text-ink-muted"
+              : "text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.2em] text-ink-subtle"
+          }
+        >
           {t("Pick up where you left off")}
         </p>
 
-        <h2 className="line-clamp-2 font-display text-[clamp(28px,5.2vh,76px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
+        <h2
+          className={
+            studio
+              ? "line-clamp-2 text-[clamp(28px,5vh,60px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink"
+              : "line-clamp-2 font-display text-[clamp(28px,5.2vh,76px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink"
+          }
+        >
           {title}
         </h2>
 
@@ -103,8 +123,10 @@ export function BpResumePrompt({
         {totalSec > 0 && (
           <>
             <div
-              className="mt-[clamp(4px,0.6vh,10px)] w-full overflow-hidden rounded-full bg-[var(--bp-edge-2)]"
-              style={{ height: "clamp(6px,0.8vh,12px)" }}
+              className={`mt-[clamp(4px,0.6vh,10px)] w-full overflow-hidden rounded-full ${
+                studio ? "bg-ink/25" : "bg-[var(--bp-edge-2)]"
+              }`}
+              style={{ height: studio ? "4px" : "clamp(6px,0.8vh,12px)" }}
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={Math.round(totalSec)}
@@ -144,8 +166,8 @@ export function BpResumePrompt({
               SFX.click();
               onResume();
             }}
-            className={`${ACTION} bg-[var(--bp-on)] text-ink`}
-            style={{ height: ACTION_H }}
+            className={studio ? S_PILL_MAIN : `${ACTION} bg-[var(--bp-on)] text-ink`}
+            style={studio ? undefined : { height: ACTION_H }}
           >
             <Play size={24} className="fill-current" strokeWidth={0} />
             {t("Resume from {time}", { time: formatTime(resumeSec) })}
@@ -160,8 +182,10 @@ export function BpResumePrompt({
               SFX.click();
               onStartOver();
             }}
-            className={`${ACTION} border border-[var(--bp-edge-2)] text-ink`}
-            style={{ height: ACTION_H }}
+            className={
+              studio ? S_PILL_QUIET : `${ACTION} border border-[var(--bp-edge-2)] text-ink`
+            }
+            style={studio ? undefined : { height: ACTION_H }}
           >
             <RotateCcw size={22} strokeWidth={2.6} />
             {t("Start Over")}

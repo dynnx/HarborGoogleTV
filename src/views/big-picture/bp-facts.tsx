@@ -2,6 +2,7 @@ import { Info } from "lucide-react";
 import type { TmdbDetail } from "@/lib/providers/tmdb/tmdb-details";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 import { BP_DETAIL_HEADING, BP_DETAIL_TRACK, bpShortDate } from "./detail/bp-detail-chrome";
 
 export type BpFactRow = [label: string, value: string];
@@ -94,6 +95,7 @@ const PREVIEW = 3;
  */
 export function BpFacts({ detail, onOpen }: { detail: TmdbDetail; onOpen: () => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const rows = bpFactRows(detail, t);
   if (rows.length === 0) return null;
 
@@ -114,23 +116,43 @@ export function BpFacts({ detail, onOpen }: { detail: TmdbDetail; onOpen: () => 
             onOpen();
           }}
           aria-label={t("All details")}
-          className="flex shrink-0 flex-col gap-[clamp(5px,0.7vh,11px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] p-[clamp(16px,1.6vw,30px)] text-start"
+          className={`flex shrink-0 flex-col rounded-[var(--bp-r-md)] bg-[var(--bp-panel)] p-[clamp(16px,1.6vw,30px)] text-start ${
+            studio
+              ? "gap-[clamp(7px,1.1vh,14px)]"
+              : "gap-[clamp(5px,0.7vh,11px)] border border-[var(--bp-edge)]"
+          }`}
           style={{ width: "min(58vw, 780px)" }}
         >
           {shown.map(([label, value]) => (
             <span key={label} className="flex w-full items-baseline gap-[clamp(12px,1.4vw,28px)]">
-              <span className="w-[clamp(118px,12vw,220px)] shrink-0 text-[clamp(11px,1.45vh,17px)] font-bold uppercase tracking-[0.15em] text-ink-subtle">
+              <span
+                className={`w-[clamp(118px,12vw,220px)] shrink-0 ${
+                  studio
+                    ? "text-[clamp(14px,2vh,22px)] text-ink-muted"
+                    : "text-[clamp(11px,1.45vh,17px)] font-bold uppercase tracking-[0.15em] text-ink-subtle"
+                }`}
+              >
                 {label}
               </span>
               {/* truncate, not line-clamp-1: a -webkit-box child under
                   items-baseline aligns off its own box rather than its text,
                   and every one of these lines is a single line by design. */}
-              <span className="min-w-0 flex-1 truncate text-[clamp(14px,2vh,24px)] font-semibold leading-snug text-ink">
+              <span
+                className={`min-w-0 flex-1 truncate text-[clamp(14px,2vh,24px)] leading-snug text-ink ${
+                  studio ? "font-medium" : "font-semibold"
+                }`}
+              >
                 {value}
               </span>
             </span>
           ))}
-          <span className="flex items-center gap-[clamp(9px,0.8vw,15px)] pt-[clamp(4px,0.6vh,10px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold text-ink-muted">
+          <span
+            className={`flex items-center gap-[clamp(9px,0.8vw,15px)] pt-[clamp(4px,0.6vh,10px)] text-ink-muted ${
+              studio
+                ? "text-[clamp(14px,2vh,22px)] font-medium"
+                : "text-[clamp(12.5px,1.78vh,20px)] font-semibold"
+            }`}
+          >
             <Info size={20} strokeWidth={2.1} className="shrink-0" />
             {rest > 0 ? t("{n} more details", { n: rest }) : t("All details")}
           </span>

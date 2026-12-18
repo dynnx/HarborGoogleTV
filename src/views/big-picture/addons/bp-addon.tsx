@@ -6,6 +6,7 @@ import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "../bp-i18n";
 import { BpTile } from "../bp-tile";
+import { BpsButton, BpsEmptyState, useBpStudio } from "../studio";
 import { useBpAddonCatalogs, useBpAddonFeed } from "./use-bp-addon-catalogs";
 
 const MARK = "max-h-full max-w-[min(38vw,520px)] object-contain";
@@ -46,6 +47,7 @@ export function BpAddon({
   onSelect: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { catalogs, loading: manifestLoading } = useBpAddonCatalogs(base);
   const [pickedKey, setPickedKey] = useState("");
   const picked = catalogs.find((c) => c.key === pickedKey) ?? catalogs[0];
@@ -59,11 +61,16 @@ export function BpAddon({
   }, [base]);
 
   const empty = !manifestLoading && catalogs.length === 0;
+  const note = empty
+    ? t(
+        "This addon provides streams only. It has no catalog to browse, but it still works behind every title you open.",
+      )
+    : t("This catalog came back empty. Try another one, or check the addon in Settings.");
 
   return (
     <div className="relative flex h-full flex-col gap-[clamp(11px,1.4vh,22px)] px-[var(--bp-gutter)] pb-[var(--bp-hint-h)] pt-[var(--bp-page-top)]">
       <div className="relative flex shrink-0 flex-col gap-[clamp(5px,0.7vh,11px)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_backwards] motion-reduce:[animation:none]">
-        <span className="text-[clamp(15px,1.9vh,18px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+        <span className="bp-eyebrow text-[clamp(15px,1.9vh,18px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
           {hostOf(base)}
         </span>
         <div className="flex min-h-[clamp(44px,6.4vh,88px)] items-center">
@@ -78,7 +85,7 @@ export function BpAddon({
         >
           <div
             data-bp-scroll-x
-            className="flex items-center gap-[clamp(6px,0.6vw,12px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex items-center gap-[clamp(6px,0.6vw,12px)] overflow-x-auto py-[26px] -my-[26px] [[data-bp-studio]_&]:px-[8px] [[data-bp-studio]_&]:-mx-[8px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {catalogs.map((c, i) => (
               <button
@@ -93,7 +100,7 @@ export function BpAddon({
                   SFX.click();
                   setPickedKey(c.key);
                 }}
-                className={`${CHIP} border ${
+                className={`${CHIP} bp-chip [[data-bp-studio]_&]:border-transparent border ${
                   picked?.key === c.key
                     ? "border-transparent bg-[var(--bp-on)] text-ink"
                     : "border-[var(--bp-edge)] text-ink-subtle"
@@ -105,7 +112,7 @@ export function BpAddon({
               </button>
             ))}
           </div>
-          <span className="ms-auto shrink-0 text-[clamp(15px,1.9vh,18px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+          <span className="bp-eyebrow ms-auto shrink-0 [[data-bp-studio]_&]:ps-[16px] text-[clamp(15px,1.9vh,18px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
             {loading
               ? t("Loading...")
               : metas.length > 0
@@ -135,16 +142,21 @@ export function BpAddon({
               <BpTile key={`${m.id}-${i}`} meta={m} onSelect={onSelect} />
             ))}
           </div>
+        ) : studio ? (
+          <BpsEmptyState
+            title={note}
+            action={
+              empty ? (
+                <BpsButton autofocus restoreKey="addon:back" onSelect={popBigPicture}>
+                  {t("Back")}
+                </BpsButton>
+              ) : undefined
+            }
+          />
         ) : (
           <div className="flex h-full min-h-[30vh] flex-col items-center justify-center gap-[clamp(16px,2.2vh,32px)] px-6 text-center">
             <p className="max-w-[46ch] text-[clamp(18px,2.4vh,24px)] font-medium leading-snug text-ink-subtle">
-              {empty
-                ? t(
-                    "This addon provides streams only. It has no catalog to browse, but it still works behind every title you open.",
-                  )
-                : t(
-                    "This catalog came back empty. Try another one, or check the addon in Settings.",
-                  )}
+              {note}
             </p>
             {/* A stream-only addon renders no chips and no grid, and a page with
                 nothing data-bp-focusable sends the next arrow press into the top
@@ -188,7 +200,7 @@ function BpAddonSkeleton() {
           <div
             key={i}
             data-bp-plate
-            className="rounded-sm bg-[var(--bp-panel)]"
+            className="rounded-sm bg-[var(--bp-panel)] [[data-bp-studio]_&]:rounded-[8px]"
             style={{ aspectRatio: "2 / 3" }}
           />
         ))}

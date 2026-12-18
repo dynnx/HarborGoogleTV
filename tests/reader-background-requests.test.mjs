@@ -46,6 +46,14 @@ test("background plugin lookups cannot use the interactive text transport", asyn
   assert.equal(calls[0][0], "quiet");
   assert.equal(calls[0][3], 20_000);
   assert.equal(calls[0][4], 8 * 1024 * 1024);
+  for (const [maxBytes, allowed] of [
+    [12, 12],
+    [99, 16],
+  ]) {
+    const policy = { publicOnly: true, maxBytes: maxBytes * 1024 * 1024 };
+    await runPluginHttp("https://source.example/catalog", {}, policy);
+    assert.equal(calls.pop()[4], allowed * 1024 * 1024);
+  }
   await runPluginHttp("https://source.example/chapter", {});
   assert.equal(calls[1][0], "interactive");
 });
@@ -306,6 +314,7 @@ test("manga plugin workers isolate background requests and dispose both modes", 
     },
     "./adapter": { toSummaries: (v) => v, toChapters: (v) => v },
     "../seanime/runtime": {},
+    "./aidoku": {},
   });
   const plugin = { id: "source", name: "Source" };
   await pluginProvider(plugin, true).search("Title", 0);

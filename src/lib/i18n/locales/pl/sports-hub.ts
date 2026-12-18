@@ -20,18 +20,8 @@ export default {
   "Basketball court": "Boisko do koszykówki",
   "American football field": "Boisko do futbolu amerykańskiego",
   "Loading schedules…": "Ładowanie terminarzy…",
-  "Show market odds": "Pokaż kursy rynkowe",
-  "Optional Polymarket prices on event details. Off by default.":
-    "Opcjonalne ceny Polymarket w szczegółach wydarzenia. Domyślnie wyłączone.",
-  "Market odds": "Kursy rynkowe",
-  "Hide odds": "Ukryj kursy",
-  "Loading market odds…": "Ładowanie kursów rynkowych…",
   "No matching market is available.": "Brak pasującego rynku.",
   "Market data is unavailable right now.": "Dane rynkowe są teraz niedostępne.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "Prawdopodobieństwa wynikające z rynku. Ceny mogą się zmieniać; to nie jest prognoza.",
-  "View market": "Zobacz rynek",
-  "Fetched {time}": "Pobrano {time}",
   "Minimize player": "Minimalizuj odtwarzacz",
   "Restore video": "Przywróć obraz",
   "Audio only": "Tylko dźwięk",

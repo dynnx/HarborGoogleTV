@@ -70,7 +70,7 @@ export function toChapters(v: unknown): MangaChapter[] {
   for (const item of arr(v)) {
     if (out.length >= 5_000) break;
     const o = rec(item);
-    const id = clamp(str(o.id), 512);
+    const id = clamp(str(o.id), 1024);
     if (!id) continue;
     const pages = typeof o.pages === "number" && o.pages >= 0 ? Math.trunc(o.pages) : 0;
     out.push({
@@ -90,6 +90,8 @@ export function toChapters(v: unknown): MangaChapter[] {
 
 const ALLOWED_PAGE_HEADERS = new Set(["referer", "origin", "user-agent"]);
 const HOST_BOUND_HEADERS = new Set(["referer", "origin"]);
+const CLOSED_PAGE_HEADERS =
+  /^(?:host|connection|content-|transfer-|accept-encoding$|proxy-|x-harbor)/;
 function hasControlChar(s: string): boolean {
   for (let i = 0; i < s.length; i++) {
     const code = s.charCodeAt(i);
@@ -143,6 +145,7 @@ function sanitizePageHeaders(
   url: string,
   raw: unknown,
   originHost: string | null,
+  open: boolean,
 ): Record<string, string> | undefined {
   if (!raw || typeof raw !== "object") return undefined;
   const targetHost = hostOf(url);
@@ -151,11 +154,17 @@ function sanitizePageHeaders(
   for (const key of Object.keys(raw as Record<string, unknown>)) {
     if (BAD_KEYS.has(key)) continue;
     const low = key.toLowerCase();
-    if (!ALLOWED_PAGE_HEADERS.has(low)) continue;
+    if (
+      open
+        ? CLOSED_PAGE_HEADERS.test(low) || !/^[a-z0-9-]+$/.test(low)
+        : !ALLOWED_PAGE_HEADERS.has(low)
+    )
+      continue;
+    if (Object.keys(out).length >= 20) break;
     const value = (raw as Record<string, unknown>)[key];
     if (typeof value !== "string" || !value || hasControlChar(value)) continue;
     const clean = value.length > 2048 ? value.slice(0, 2048) : value;
-    if (HOST_BOUND_HEADERS.has(low)) {
+    if (!open && HOST_BOUND_HEADERS.has(low)) {
       const valueHost = hostOf(clean);
       if (!valueHost) continue;
       const allowed =
@@ -167,7 +176,8 @@ function sanitizePageHeaders(
   return Object.keys(out).length ? out : undefined;
 }
 
-export function toPages(v: unknown, sourceUrl?: string): MangaPage[] {
+/** `open` keeps every header a source names, for formats that may already send any they like. */
+export function toPages(v: unknown, sourceUrl?: string, open = false): MangaPage[] {
   const originHost = sourceUrl ? hostOf(sourceUrl) : null;
   const out: MangaPage[] = [];
   for (const item of arr(v)) {
@@ -183,7 +193,7 @@ export function toPages(v: unknown, sourceUrl?: string): MangaPage[] {
     }
     const url = typeof candidate === "string" ? candidate.trim() : "";
     if (!isSafeUrl(url)) continue;
-    const headers = sanitizePageHeaders(url, rawHeaders, originHost);
+    const headers = sanitizePageHeaders(url, rawHeaders, originHost, open);
     if (sourceUrl && originHost && !headers?.referer) {
       try {
         const source = new URL(sourceUrl);
@@ -203,8 +213,8 @@ export function toPages(v: unknown, sourceUrl?: string): MangaPage[] {
   return out;
 }
 
-export function toStrings(v: unknown, sourceUrl?: string): string[] {
-  return toPages(v, sourceUrl).map((p) => p.url);
+export function toStrings(v: unknown, sourceUrl?: string, open = false): string[] {
+  return toPages(v, sourceUrl, open).map((p) => p.url);
 }
 
 export function toTags(v: unknown): MangaTag[] {

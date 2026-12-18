@@ -7,7 +7,7 @@ import { BpGrid, BpGridScroller } from "../bp-grid";
 const COLUMNS = "repeat(auto-fill, minmax(clamp(138px, 11.5vw, 232px), 1fr))";
 
 const CELL =
-  "group relative flex aspect-[5/4] flex-col items-center justify-center gap-[clamp(7px,1vh,16px)] overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(8px,0.8vw,16px)] text-center transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none data-[bp-focus=true]:border-transparent data-[bp-focus=true]:bg-[var(--bp-focus-face)]";
+  "bp-sp-card group relative flex aspect-[5/4] flex-col items-center justify-center gap-[clamp(7px,1vh,16px)] overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(8px,0.8vw,16px)] text-center transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none data-[bp-focus=true]:border-transparent data-[bp-focus=true]:bg-[var(--bp-focus-face)]";
 
 const MARK =
   "h-[clamp(40px,4.6vw,82px)] w-[clamp(40px,4.6vw,82px)] text-ink-subtle transition-colors duration-[var(--bp-dur-fast)] motion-reduce:transition-none group-data-[bp-focus=true]:text-ink";

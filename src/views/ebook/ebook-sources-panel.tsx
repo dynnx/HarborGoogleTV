@@ -11,7 +11,9 @@ import {
   FolderOpen,
   Languages,
   Loader2,
+  Library,
   PackageOpen,
+  Pencil,
   Plus,
   RefreshCw,
   Scale,
@@ -40,13 +42,21 @@ import {
 } from "@/lib/ebook/extensions";
 import {
   addEBookFolder,
+  addEBookCatalog,
   addEBookGutendex,
+  hasEBookCatalog,
   hasEBookGutendex,
+  isOwnServerSource,
   listEBookSources,
   removeEBookSource,
   subscribeEBookSources,
   type EBookSource,
 } from "@/lib/ebook/sources";
+import { OwnServerCards, OwnServerForm } from "@/views/manga/manga-sources-panel/own-server-form";
+import { OWN_SERVER_NAMES } from "@/lib/own-servers/connect";
+import { shownAddress } from "@/lib/own-servers/store";
+import { usePluginListFilter } from "@/components/plugin-list-filter";
+import { confirmStranger } from "@/lib/plugins/trust";
 import { PluginGuide } from "@/views/manga/manga-sources-panel/plugin-guide";
 import {
   googleBooksApiKey,
@@ -421,20 +431,35 @@ function SourceIcon({ source }: { source: EBookSource }) {
 function SourceRow({ source }: { source: EBookSource }) {
   const t = useT();
   const [removing, setRemoving] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const own = isOwnServerSource(source.kind) ? source.kind : null;
   return (
     <div
-      className={`overflow-hidden transition-all duration-300 ${removing ? "max-h-0 scale-95 opacity-0" : "max-h-28"}`}
+      className={`overflow-hidden transition-all duration-300 ${removing ? "max-h-0 scale-95 opacity-0" : editing ? "max-h-[900px]" : "max-h-28"}`}
     >
       <div className={CARD}>
         <div className="flex items-center gap-4 px-4 py-4">
           <SourceIcon source={source} />
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="truncate text-[16px] font-semibold text-ink">{source.name}</span>
-            <span className="truncate text-[13px] text-ink-subtle">{source.location}</span>
+            <span className="truncate text-[13px] text-ink-subtle">
+              {shownAddress(source.location)}
+            </span>
           </span>
           <span className="text-[12px] font-medium text-ink-muted">
-            {source.kind === "local" ? t("Folder") : t("Site")}
+            {own ? OWN_SERVER_NAMES[own] : source.kind === "local" ? t("Folder") : t("Site")}
           </span>
+          {own && (
+            <button
+              type="button"
+              aria-label={t("Edit {name}", { name: source.name })}
+              aria-expanded={editing}
+              onClick={() => setEditing((now) => !now)}
+              className="ebook-source-icon-button"
+            >
+              <Pencil size={17} />
+            </button>
+          )}
           <button
             type="button"
             aria-label={t("Remove {name}", { name: source.name })}
@@ -447,6 +472,17 @@ function SourceRow({ source }: { source: EBookSource }) {
             <Trash2 size={18} />
           </button>
         </div>
+        {own && editing && (
+          <div className="harbor-rise border-t border-edge-soft p-5">
+            <OwnServerForm
+              kind={own}
+              editId={source.id}
+              inputClass={INPUT}
+              buttonClass={PRIMARY_BTN}
+              onDone={() => setEditing(false)}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -530,6 +566,46 @@ function GutenbergQuickAdd() {
           <span className="truncate text-[13px] text-ink-muted">
             75,000 free public domain books, no account needed
           </span>
+        </span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center text-ink-muted">
+          {added ? <Check size={18} /> : <Plus size={18} />}
+        </span>
+      </button>
+    </div>
+  );
+}
+
+const CATALOG_CARDS = [
+  {
+    kind: "archive",
+    name: "Internet Archive",
+    about: "Public-domain and openly licensed books (not lending-only copies)",
+  },
+  {
+    kind: "openlibrary",
+    name: "Open Library",
+    about: "Search public-domain editions, read through Internet Archive scans",
+  },
+  { kind: "unglue", name: "Unglue.it", about: "Free Creative Commons and open-access books" },
+] as const;
+
+function CatalogQuickAdd({ kind, name, about }: (typeof CATALOG_CARDS)[number]) {
+  const t = useT();
+  const [added, setAdded] = useState(() => hasEBookCatalog(kind));
+  return (
+    <div className={`group ${CARD}`}>
+      <button
+        type="button"
+        disabled={added}
+        onClick={() => setAdded(addEBookCatalog(kind))}
+        className="ebook-source-add-row flex w-full items-center gap-4 px-4 py-4 text-start"
+      >
+        <span className="ebook-source-icon">
+          <Library size={20} aria-hidden="true" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-[16px] font-semibold text-ink">{name}</span>
+          <span className="truncate text-[13px] text-ink-muted">{t(about)}</span>
         </span>
         <span className="grid h-9 w-9 shrink-0 place-items-center text-ink-muted">
           {added ? <Check size={18} /> : <Plus size={18} />}
@@ -636,8 +712,9 @@ function PluginRow({ item, repoUrl }: { item: EBookPluginManifest; repoUrl: stri
     try {
       if (!installed) await installEBookPlugin(item, repoUrl);
       else await removeEBookPlugin(item.id);
-    } catch {
-      setError(t("Install failed"));
+    } catch (cause) {
+      // The LNReader installer says why in plain words.
+      setError(item.format && cause instanceof Error ? t(cause.message) : t("Install failed"));
     } finally {
       setBusy(false);
     }
@@ -694,6 +771,8 @@ function RepoCard({ url }: { url: string }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [updating, setUpdating] = useState(false);
   const [updateError, setUpdateError] = useState(false);
+  const plugins = useMemo(() => repo?.plugins ?? [], [repo]);
+  const list = usePluginListFilter(plugins);
   useEffect(() => {
     let cancelled = false;
     setState("loading");
@@ -778,9 +857,11 @@ function RepoCard({ url }: { url: string }) {
         repo &&
         (repo.plugins.length ? (
           <div className="divide-y divide-edge-soft border-t border-edge-soft">
-            {repo.plugins.map((item) => (
+            {list.bar}
+            {list.shown.map((item) => (
               <PluginRow key={item.id} item={item} repoUrl={url} />
             ))}
+            {list.more}
           </div>
         ) : (
           <div className="border-t border-edge-soft py-8 text-center text-[13.5px] text-ink-muted">
@@ -797,10 +878,12 @@ function Extensions() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const add = async () => {
+    const address = url.trim();
+    if (!(await confirmStranger(t, [address]))) return;
     setBusy(true);
     setError(null);
     try {
-      await addEBookRepo(url.trim());
+      await addEBookRepo(address);
       setUrl("");
     } catch {
       setError(t("Could not load that eBook extension repository"));
@@ -1061,7 +1144,18 @@ export function EBookSourcesView({ onBack }: { onBack: () => void }) {
               <SectionLabel>{t("Bring your own")}</SectionLabel>
               <div className="grid gap-3">
                 <GutenbergQuickAdd />
+                {CATALOG_CARDS.map((card) => (
+                  <CatalogQuickAdd key={card.kind} {...card} />
+                ))}
                 <LocalFolder />
+                <OwnServerCards
+                  cardClass={`group ${CARD}`}
+                  rowClass="ebook-source-add-row flex w-full items-center gap-4 px-4 py-4 text-start"
+                  iconClass="ebook-source-icon"
+                  plusClass="grid h-9 w-9 shrink-0 place-items-center text-ink-muted"
+                  inputClass={INPUT}
+                  buttonClass={PRIMARY_BTN}
+                />
               </div>
             </div>
           </WorkspaceSection>

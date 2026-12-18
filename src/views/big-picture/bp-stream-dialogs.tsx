@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Users } from "lucide-react";
 import { exitBigPicture, pushBigPicture } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
@@ -8,6 +8,7 @@ import { formatSize, streamSummaryParts } from "@/views/play-picker/picker-utils
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
 import { bpTvShell } from "./bp-logic";
+import { BpsButton, BpsDialog, useBpStudio } from "./studio";
 import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 
 /** Told to whoever asked for the title from elsewhere, such as a paired phone. */
@@ -38,23 +39,119 @@ function useSeededFocus(ref: React.RefObject<HTMLButtonElement | null>, onBack: 
   );
 }
 
+type DialogProps = {
+  title: string;
+  body: string;
+  /** Said about the stream itself, in a card under the text. */
+  facts?: StreamFacts;
+  /** The first one gets the remote. */
+  actions: DialogAction[];
+  onBack: () => void;
+};
+
+type DialogAction = { label: string; loud?: boolean; closes?: boolean; onSelect: () => void };
+
+type StreamFacts = { name: string; seeders: string | null; details: string[] };
+
+function BpStreamDialog(props: DialogProps) {
+  return useBpStudio() ? <StudioDialog {...props} /> : <ClassicDialog {...props} />;
+}
+
+function StudioDialog({ title, body, facts, actions, onBack }: DialogProps) {
+  return (
+    <BpsDialog
+      title={title}
+      description={body}
+      onClose={onBack}
+      width="680px"
+      actions={actions.map((a, i) => (
+        <BpsButton
+          key={a.label}
+          tone={a.loud ? "primary" : "secondary"}
+          autofocus={i === 0}
+          onSelect={a.onSelect}
+        >
+          {a.label}
+        </BpsButton>
+      ))}
+    >
+      {facts && (
+        <div className="mx-[clamp(10px,1vw,16px)] flex flex-col gap-[4px] rounded-[8px] bg-raised px-[clamp(14px,1.3vw,24px)] py-[clamp(10px,1.6vh,18px)]">
+          <span className="line-clamp-2 text-[clamp(15px,2.1vh,23px)] font-medium text-ink [overflow-wrap:anywhere]">
+            {facts.name}
+          </span>
+          <span className="text-[clamp(13.5px,1.9vh,21px)] tabular-nums text-ink-muted">
+            {[facts.seeders, ...facts.details].filter(Boolean).join(" · ")}
+          </span>
+        </div>
+      )}
+    </BpsDialog>
+  );
+}
+
+function ClassicDialog({ title, body, facts, actions, onBack }: DialogProps) {
+  const seedRef = useRef<HTMLButtonElement | null>(null);
+  useSeededFocus(seedRef, onBack);
+  return (
+    <BpDialogShell title={title} body={body} extra={facts && <ClassicFacts {...facts} />}>
+      {actions.map((a, i) => (
+        <button
+          key={a.label}
+          ref={i === 0 ? seedRef : undefined}
+          type="button"
+          data-bp-focusable
+          data-bp-chip
+          data-bp-autofocus={i === 0 ? "true" : undefined}
+          onClick={() => {
+            if (a.closes) SFX.close();
+            else SFX.click();
+            a.onSelect();
+          }}
+          className={a.loud ? BTN_LOUD : BTN_QUIET}
+        >
+          {a.label}
+        </button>
+      ))}
+    </BpDialogShell>
+  );
+}
+
+function ClassicFacts({ name, seeders, details }: StreamFacts) {
+  return (
+    <div className="flex flex-col gap-[clamp(6px,0.8vh,12px)] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] py-[clamp(12px,1.5vh,20px)]">
+      <span className="line-clamp-2 font-mono text-[clamp(12.5px,1.7vh,19px)] text-ink [overflow-wrap:anywhere]">
+        {name}
+      </span>
+      <span className="flex flex-wrap items-center gap-x-[clamp(10px,1vw,18px)] gap-y-1 text-[clamp(12px,1.6vh,18px)] font-medium text-ink-subtle">
+        {seeders && (
+          <span className="flex items-center gap-1.5">
+            <Users size={15} strokeWidth={2.2} />
+            {seeders}
+          </span>
+        )}
+        {details.map((d, i) => (
+          <span key={i}>{d}</span>
+        ))}
+      </span>
+    </div>
+  );
+}
+
 function BpDialogShell({
-  label,
   title,
   body,
   extra,
   children,
 }: {
-  label: string;
   title: string;
   body: string;
-  extra?: React.ReactNode;
-  children: React.ReactNode;
+  extra?: ReactNode;
+  children: ReactNode;
 }) {
   return (
     <div
       role="dialog"
-      aria-label={label}
+      aria-label={title}
       data-bp-dialog
       className="absolute inset-0 z-[70] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_80%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
     >
@@ -94,75 +191,28 @@ export function BpP2pDialog({
   onCancel: () => void;
 }) {
   const t = useBpT();
-  const seedRef = useRef<HTMLButtonElement | null>(null);
-  useSeededFocus(seedRef, onCancel);
-  const title = stream.parsedTitle || stream.title || stream.name || t("This source");
+  const studio = useBpStudio();
+  const size = stream.size != null ? formatSize(stream.size) : "";
   const summary = streamSummaryParts(stream).filter((p) => !/seed/i.test(p));
 
   return (
-    <BpDialogShell
-      label={t("Stream this via peer-to-peer?")}
+    <BpStreamDialog
       title={t("Stream this via peer-to-peer?")}
       body={t(
         "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.",
       )}
-      extra={
-        <div className="flex flex-col gap-[clamp(6px,0.8vh,12px)] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] py-[clamp(12px,1.5vh,20px)]">
-          <span className="line-clamp-2 font-mono text-[clamp(12.5px,1.7vh,19px)] text-ink [overflow-wrap:anywhere]">
-            {title}
-          </span>
-          <span className="flex flex-wrap items-center gap-x-[clamp(10px,1vw,18px)] gap-y-1 text-[clamp(12px,1.6vh,18px)] font-medium text-ink-subtle">
-            {stream.seeders != null && (
-              <span className="flex items-center gap-1.5">
-                <Users size={15} strokeWidth={2.2} />
-                {t("{n} seeders", { n: stream.seeders })}
-              </span>
-            )}
-            {stream.size != null && <span>{formatSize(stream.size)}</span>}
-            {summary.length > 0 && <span>{summary.join(" · ")}</span>}
-          </span>
-        </div>
-      }
-    >
-      <button
-        ref={seedRef}
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus="true"
-        onClick={() => {
-          SFX.close();
-          onCancel();
-        }}
-        className={BTN_QUIET}
-      >
-        {t("Cancel")}
-      </button>
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        onClick={() => {
-          SFX.click();
-          onConfirm(false);
-        }}
-        className={BTN_LOUD}
-      >
-        {t("Stream")}
-      </button>
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        onClick={() => {
-          SFX.click();
-          onConfirm(true);
-        }}
-        className={BTN_QUIET}
-      >
-        {t("Always stream P2P")}
-      </button>
-    </BpDialogShell>
+      facts={{
+        name: stream.parsedTitle || stream.title || stream.name || t("This source"),
+        seeders: stream.seeders != null ? t("{n} seeders", { n: stream.seeders }) : null,
+        details: studio ? summary : [size, summary.join(" · ")].filter(Boolean),
+      }}
+      actions={[
+        { label: t("Cancel"), closes: true, onSelect: onCancel },
+        { label: t("Stream"), loud: true, onSelect: () => onConfirm(false) },
+        { label: t("Always stream P2P"), onSelect: () => onConfirm(true) },
+      ]}
+      onBack={onCancel}
+    />
   );
 }
 
@@ -174,97 +224,51 @@ export function BpDebridDownDialog({
   onBack: () => void;
 }) {
   const t = useBpT();
-  const seedRef = useRef<HTMLButtonElement | null>(null);
-  useSeededFocus(seedRef, onBack);
-
   return (
-    <BpDialogShell
-      label={t("Debrid is down")}
+    <BpStreamDialog
       title={t("Your debrid service can't process this right now.")}
       body={t(
         "Real-Debrid, TorBox, AllDebrid and Premiumize all have brief outages where they stop returning links. Wait a few minutes and try again, or check the service's status page.",
       )}
-    >
-      <button
-        ref={seedRef}
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus="true"
-        onClick={() => {
-          SFX.click();
-          onTryAgain();
-        }}
-        className={BTN_LOUD}
-      >
-        {t("Try again")}
-      </button>
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        onClick={() => {
-          SFX.close();
-          onBack();
-        }}
-        className={BTN_QUIET}
-      >
-        {t("Back")}
-      </button>
-    </BpDialogShell>
+      actions={[
+        { label: t("Try again"), loud: true, onSelect: onTryAgain },
+        { label: t("Back"), closes: true, onSelect: onBack },
+      ]}
+      onBack={onBack}
+    />
   );
 }
 
 export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: () => void }) {
   const t = useBpT();
   const { openSettings } = useView();
-  const seedRef = useRef<HTMLButtonElement | null>(null);
   useNothingToPlay();
-  useSeededFocus(seedRef, onClose);
 
   return (
-    <BpDialogShell
-      label={t("No streaming sources yet")}
+    <BpStreamDialog
       title={t("No streaming sources yet")}
       body={t(
         "Harbor needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.",
         { title },
       )}
-    >
-      <button
-        ref={seedRef}
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus="true"
-        onClick={() => {
-          SFX.close();
-          onClose();
-        }}
-        className={BTN_LOUD}
-      >
-        {t("Back")}
-      </button>
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        onClick={() => {
-          SFX.click();
-          // On a television there is nothing behind Big Picture to leave for.
-          if (bpTvShell()) {
-            onClose();
-            pushBigPicture({ kind: "more-addons" });
-            return;
-          }
-          exitBigPicture();
-          openSettings("streaming");
-        }}
-        className={BTN_QUIET}
-      >
-        {bpTvShell() ? t("Get add-ons") : t("Leave Big Picture and open settings")}
-      </button>
-    </BpDialogShell>
+      actions={[
+        { label: t("Back"), loud: true, closes: true, onSelect: onClose },
+        {
+          label: bpTvShell() ? t("Get add-ons") : t("Leave Big Picture and open settings"),
+          onSelect: () => {
+            // On a television there is nothing behind Big Picture to leave for.
+            if (bpTvShell()) {
+              onClose();
+              pushBigPicture({ kind: "more-addons" });
+              return;
+            }
+            exitBigPicture();
+            openSettings("streaming");
+          },
+        },
+      ]}
+      onBack={onClose}
+    />
   );
 }
 
@@ -282,48 +286,23 @@ export function BpAutoExhaustedDialog({
   onBack: () => void;
 }) {
   const t = useBpT();
-  const seedRef = useRef<HTMLButtonElement | null>(null);
   useNothingToPlay();
-  useSeededFocus(seedRef, onBrowse);
   const label = episode
     ? `${title} S${episode.imdbSeason ?? episode.season}E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}`
     : title;
 
   return (
-    <BpDialogShell
-      label={t("We could not find a working stream")}
+    <BpStreamDialog
       title={t("We could not find a working stream")}
       body={t(
         "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.",
         { n: triedCount, title: label },
       )}
-    >
-      <button
-        ref={seedRef}
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus="true"
-        onClick={() => {
-          SFX.click();
-          onBrowse();
-        }}
-        className={BTN_LOUD}
-      >
-        {t("Browse sources")}
-      </button>
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        onClick={() => {
-          SFX.close();
-          onBack();
-        }}
-        className={BTN_QUIET}
-      >
-        {t("Back")}
-      </button>
-    </BpDialogShell>
+      actions={[
+        { label: t("Browse sources"), loud: true, onSelect: onBrowse },
+        { label: t("Back"), closes: true, onSelect: onBack },
+      ]}
+      onBack={onBrowse}
+    />
   );
 }

@@ -1,5 +1,5 @@
 import { AUTOMATIC_SUBTITLE_BUFFER_SEC } from "@/lib/subtitles/autoload";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   emptySnapshot,
   initialPlayerSnapshot,
@@ -286,5 +286,18 @@ export function usePlayerBridge(params: {
     );
   }, [bridgeReady, engine, settings.playerHdrToSdr, settings.playerDisplayPanel, bridgeRef]);
 
-  return { snap, engine, bridgeReady, bridgeKey, embedActive, svpActive: svpOn };
+  // A book has no picture to wait for, so it is ready once its length is known. The server knows
+  // its chapters, also when it is made of many files.
+  const book = src.ownServer;
+  const shown = useMemo(() => {
+    if (!book) return snap;
+    const loaded = snap.durationSec > 0 && (snap.status === "playing" || snap.status === "paused");
+    return {
+      ...snap,
+      firstFrameReady: snap.firstFrameReady || loaded,
+      chapters: book.chapters?.length ? book.chapters : snap.chapters,
+    };
+  }, [snap, book]);
+
+  return { snap: shown, engine, bridgeReady, bridgeKey, embedActive, svpActive: svpOn };
 }

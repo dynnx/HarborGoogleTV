@@ -26,7 +26,7 @@ function baseHeaders(): HeadersInit {
   return {
     "Content-Type": "application/json",
     "trakt-api-version": TRAKT_API_VERSION,
-    "trakt-api-key": TRAKT_CLIENT_ID,
+    "trakt-api-key": getSession()?.clientId || TRAKT_CLIENT_ID,
   };
 }
 
@@ -41,7 +41,9 @@ function proxyHeaders(): HeadersInit {
 
 async function refreshAccessToken(): Promise<TraktSession | null> {
   const current = getSession();
-  if (!current) return null;
+  // Harbor's proxy refreshes with Harbor's secret. A sign-in from somebody's own app needs that
+  // app's secret, which stays on the device that has it; the new pair arrives from there.
+  if (!current || current.clientId) return null;
   let res: Response;
   try {
     res = await fetch(TRAKT_TOKEN_PROXY, {

@@ -3,6 +3,7 @@ import { Wifi, WifiOff, BatteryCharging, CloudOff } from "lucide-react";
 import { isAndroid } from "@/lib/platform";
 import { useSyncQueueStale } from "@/lib/profile-sync";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 
 type BatteryInfo = { level: number; charging: boolean };
 
@@ -60,6 +61,7 @@ function useOnline(): boolean {
 }
 
 function BatteryGlyph({ level, charging }: BatteryInfo) {
+  const studio = useBpStudio();
   const pct = Math.round(level * 100);
   const low = pct <= 20 && !charging;
   return (
@@ -67,7 +69,9 @@ function BatteryGlyph({ level, charging }: BatteryInfo) {
       {charging ? (
         <BatteryCharging
           strokeWidth={2}
-          className="h-[clamp(14px,1.9vh,22px)] w-auto text-[var(--bp-live)]"
+          className={`h-[clamp(14px,1.9vh,22px)] w-auto ${
+            studio ? "text-ink-muted" : "text-[var(--bp-live)]"
+          }`}
         />
       ) : (
         <span

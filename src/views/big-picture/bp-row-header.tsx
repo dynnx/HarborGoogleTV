@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { goBigPictureTab, type BigPictureTabKind } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
+import { useBpT } from "./bp-i18n";
 
 /**
  * What a row says about itself, and where it goes.
@@ -59,8 +61,10 @@ export type BpRowLead = {
 // The clamp is lifted to --bp-row-title in bp-tokens (base = clamp(19px,2.6vh,32px))
 // so the non-TV upscale can raise every row heading from one place while the
 // television keeps the floor this comment records.
+// Desktop's row heading (components/row.tsx): plain medium weight in full ink,
+// no dimming. The server and Mac apps are the reference for every Big Picture row.
 export const BP_ROW_TITLE =
-  "min-w-0 truncate text-[length:var(--bp-row-title)] font-bold leading-[1.25] tracking-[-0.015em] text-[color-mix(in_oklab,var(--color-ink)_55%,transparent)] transition-colors duration-[var(--bp-focus-fade)] ease-[var(--bp-ease)] [[data-bp-row-focus]_&]:text-ink motion-reduce:transition-none";
+  "bp-row-title min-w-0 truncate text-[length:var(--bp-row-title)] font-medium leading-[1.25] tracking-tight text-ink";
 
 // Focusable, and reachable by exactly one press: Right at the last cell of the
 // row. The comment this replaces refused that, and its reasoning still holds
@@ -109,8 +113,11 @@ export const BP_ROW_TITLE =
 // data-bp-chip is the top bar's own focus treatment, an accent fill rather than
 // a ring. That is the right one here: this is the same destination the tab strip
 // holds, and at 44px it is the same height as the tab it leads to.
+//
+// Styled after desktop's "See all" (views/home/customizable-rows.tsx): a small
+// subtle label sitting right after the title rather than out at the far edge.
 const SEE_ALL =
-  "invisible -my-[10px] flex min-h-[44px] shrink-0 items-center gap-[clamp(3px,0.3vw,6px)] rounded-[var(--bp-r-xs)] px-[clamp(11px,1vw,20px)] text-[clamp(15px,1.9vh,22px)] font-semibold text-ink-muted opacity-0 transition-[opacity,visibility,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] [[data-bp-row-focus]_&]:visible [[data-bp-row-focus]_&]:opacity-100 motion-reduce:transition-none";
+  "invisible -my-[10px] flex min-h-[44px] shrink-0 items-center gap-[clamp(2px,0.2vw,4px)] rounded-[var(--bp-r-xs)] px-[clamp(9px,0.8vw,16px)] text-[clamp(12.5px,1.6vh,18px)] font-medium text-ink-subtle opacity-0 transition-[opacity,visibility,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] [[data-bp-row-focus]_&]:visible [[data-bp-row-focus]_&]:opacity-100 motion-reduce:transition-none";
 
 // The restore key is lead-namespaced so bpRailStep's first-card fallback steps
 // over it if the visibility gate above is ever loosened. It is never written to
@@ -129,6 +136,7 @@ function BpRowSeeAll({
   tab?: BigPictureTabKind;
   open?: () => void;
 }) {
+  const t = useBpT();
   return (
     <button
       type="button"
@@ -147,13 +155,22 @@ function BpRowSeeAll({
       aria-label={`${title}, ${action}`}
       className={SEE_ALL}
     >
-      <span className="truncate">{action}</span>
-      <ChevronRight className="dir-icon shrink-0" size={17} strokeWidth={2.4} />
+      <span className="truncate">{t("See all")}</span>
+      <ChevronRight className="dir-icon shrink-0" size={15} strokeWidth={2.4} />
     </button>
   );
 }
 
-export function BpRowHeader({ title, lead }: { title: string; lead?: BpRowLead }) {
+export function BpRowHeader({
+  title,
+  lead,
+  children,
+}: {
+  title: string;
+  lead?: BpRowLead;
+  /** Stands between the heading and the see-all, such as the tabs of the Streaming row. */
+  children?: ReactNode;
+}) {
   return (
     // items-center, not items-baseline. The see-all is a flex row whose last
     // item is an svg with no baseline of its own, so baseline alignment against
@@ -166,8 +183,9 @@ export function BpRowHeader({ title, lead }: { title: string; lead?: BpRowLead }
     // band read twice: at the old clamp(10px,1.3vh,18px) the heading sat 32px off
     // the posters unfocused and the row cost 38.5px of a 641px panel for a 19px
     // word. 4px here leaves 8px between the heading and a grown card's ring.
-    <div className="mb-[clamp(4px,0.5vh,10px)] flex items-center justify-between gap-[clamp(10px,1vw,20px)] px-[var(--bp-gutter)]">
-      <h2 className={BP_ROW_TITLE}>{title}</h2>
+    <div className="mb-[clamp(4px,0.5vh,10px)] flex items-center gap-[clamp(4px,0.4vw,8px)] px-[var(--bp-gutter)]">
+      <h2 className={children ? `${BP_ROW_TITLE} shrink-0` : BP_ROW_TITLE}>{title}</h2>
+      {children}
       {/* A label AND somewhere to go, never one. A label with no destination
           would be a focus stop that does nothing on Enter, which is the exact
           failure the addon lead tile was. */}

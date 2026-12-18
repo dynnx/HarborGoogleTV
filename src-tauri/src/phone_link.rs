@@ -6,7 +6,7 @@ use axum::body::Bytes;
 use axum::extract::{ConnectInfo, DefaultBodyLimit, State};
 use axum::http::{header, HeaderMap, Method, StatusCode, Uri};
 use axum::response::{IntoResponse, Response};
-use mdns_sd::{ServiceDaemon, ServiceInfo};
+use mdns_sd::{ServiceDaemon, ServiceEvent, ServiceInfo};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
@@ -26,6 +26,8 @@ const MAX_LARGE_BODY: usize = 512 * 1024;
 const MAX_CONNECTIONS: usize = 24;
 /// Installing extensions takes longest; the phone waits three minutes for it.
 const ANSWER_TIMEOUT: Duration = Duration::from_secs(180);
+/// What another Harbor answers to a code or a title fits many times over.
+const MAX_REPLY: usize = 64 * 1024;
 
 #[derive(Clone, Serialize)]
 pub struct LinkRequest {
@@ -277,6 +279,137 @@ pub fn phone_link_reply(id: u64, status: u16, body: String) {
     }
 }
 
+/// Another Harbor on the Wi-Fi, as it announces itself.
+#[derive(Debug, Clone, Serialize)]
+pub struct Harbor {
+    id: String,
+    name: String,
+    kind: String,
+    host: String,
+    port: u16,
+}
+
+#[derive(Serialize)]
+pub struct Harbors {
+    /// What the others call this computer.
+    name: String,
+    harbors: Vec<Harbor>,
+}
+
+/// The address to reach it at: an ordinary home one before the rest. A `fe80::` address only
+/// works together with the network card it belongs to, which an announcement doesn't say.
+fn reachable<'a>(addresses: impl Iterator<Item = &'a IpAddr>) -> Option<IpAddr> {
+    let usable = |address: &IpAddr| match address {
+        IpAddr::V4(_) => true,
+        IpAddr::V6(v6) => v6.segments()[0] & 0xffc0 != 0xfe80,
+    };
+    addresses
+        .copied()
+        .filter(|address| is_local(*address) && usable(address))
+        .min_by_key(|address| match address {
+            IpAddr::V4(v4) if v4.is_private() => (0, *address),
+            IpAddr::V4(_) => (1, *address),
+            IpAddr::V6(_) => (2, *address),
+        })
+}
+
+fn look_around(window: Duration) -> Result<Vec<Harbor>, String> {
+    let daemon = ServiceDaemon::new().map_err(|e| e.to_string())?;
+    let found = daemon.browse(SERVICE_TYPE).map_err(|e| e.to_string())?;
+    let until = std::time::Instant::now() + window;
+    let mut harbors = HashMap::new();
+    while let Some(left) = until.checked_duration_since(std::time::Instant::now()) {
+        match found.recv_timeout(left) {
+            Ok(ServiceEvent::ServiceResolved(info)) => {
+                let text = |key: &str| info.get_property_val_str(key).unwrap_or_default().to_string();
+                let Some(host) = reachable(info.get_addresses().iter()) else {
+                    continue;
+                };
+                let harbor = Harbor {
+                    id: text("id"),
+                    name: text("name"),
+                    kind: text("kind"),
+                    host: host.to_string(),
+                    port: info.get_port(),
+                };
+                harbors.insert(info.get_fullname().to_string(), harbor);
+            }
+            Ok(ServiceEvent::ServiceRemoved(_, fullname)) => {
+                harbors.remove(&fullname);
+            }
+            Ok(_) => {}
+            Err(_) => break,
+        }
+    }
+    let _ = daemon.shutdown();
+    Ok(harbors.into_values().collect())
+}
+
+#[tauri::command]
+pub async fn harbor_link_find(ms: u64) -> Result<Harbors, String> {
+    let window = Duration::from_millis(ms.clamp(500, 10_000));
+    tokio::task::spawn_blocking(move || {
+        Ok(Harbors {
+            name: computer_name(),
+            harbors: look_around(window)?,
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[derive(Debug, Serialize)]
+pub struct HarborReply {
+    status: u16,
+    body: String,
+}
+
+/// Asks another Harbor for the page. Only at home, only this protocol, and never by a detour.
+#[tauri::command]
+pub async fn harbor_link_ask(
+    host: String,
+    port: u16,
+    method: String,
+    path: String,
+    token: String,
+    body: String,
+    ms: u64,
+) -> Result<HarborReply, String> {
+    let address: IpAddr = host.parse().map_err(|_| "Not an address.".to_string())?;
+    if !is_local(address) || !path.starts_with("/remote/v1/") {
+        return Err("Only another Harbor at home can be asked.".to_string());
+    }
+    let client = reqwest::Client::builder()
+        .no_proxy()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_millis(ms.clamp(1000, 60_000)))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let url = format!("http://{}{path}", SocketAddr::new(address, port));
+    let mut request = match method.as_str() {
+        "GET" => client.get(url),
+        "POST" => client
+            .post(url)
+            .header("content-type", "application/json")
+            .body(body),
+        _ => return Err("Unknown method.".to_string()),
+    };
+    if !token.is_empty() {
+        request = request.header("authorization", format!("Bearer {token}"));
+    }
+    let mut reply = request.send().await.map_err(|e| e.to_string())?;
+    let status = reply.status().as_u16();
+    let mut read = Vec::new();
+    while let Some(part) = reply.chunk().await.map_err(|e| e.to_string())? {
+        if read.len() + part.len() > MAX_REPLY {
+            return Err("That answer is too long for Harbor.".to_string());
+        }
+        read.extend_from_slice(&part);
+    }
+    let body = String::from_utf8_lossy(&read).into_owned();
+    Ok(HarborReply { status, body })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -358,6 +491,52 @@ mod tests {
         let other = client.delete(format!("{base}/info"));
         assert_eq!(other.send().await.unwrap().status(), 405);
         closing.cancel();
+    }
+
+    #[tokio::test]
+    async fn asks_another_harbor_and_nobody_else() {
+        let (base, closing) = door().await;
+        let port: u16 = base.split([':', '/']).nth(4).unwrap().parse().unwrap();
+        let ask = |host: &str, path: &str| {
+            harbor_link_ask(
+                host.to_string(),
+                port,
+                "POST".to_string(),
+                path.to_string(),
+                "abc".to_string(),
+                "{\"type\":\"movie\"}".to_string(),
+                5000,
+            )
+        };
+        let reply = ask("127.0.0.1", "/remote/v1/open").await.unwrap();
+        assert_eq!(reply.status, 202);
+        let seen: serde_json::Value = serde_json::from_str(&reply.body).unwrap();
+        assert_eq!(seen["path"], "/remote/v1/open");
+        assert_eq!(seen["authorization"], "Bearer abc");
+        assert_eq!(seen["body"], "{\"type\":\"movie\"}");
+        assert!(ask("8.8.8.8", "/remote/v1/open").await.is_err());
+        assert!(ask("router.local", "/remote/v1/open").await.is_err());
+        assert!(ask("127.0.0.1", "/admin").await.is_err());
+        closing.cancel();
+    }
+
+    #[test]
+    fn prefers_an_ordinary_home_address() {
+        let pick = |list: &[&str]| {
+            let parsed: Vec<IpAddr> = list.iter().map(|a| a.parse().unwrap()).collect();
+            reachable(parsed.iter()).map(|a| a.to_string())
+        };
+        let home = Some("192.168.1.4".to_string());
+        assert_eq!(pick(&["fe80::1", "169.254.1.1", "192.168.1.4", "100.64.0.3"]), home);
+        assert_eq!(pick(&["fe80::1", "fd00::2"]), Some("fd00::2".to_string()));
+        assert_eq!(pick(&["100.64.0.3", "fe80::1"]), None);
+    }
+
+    /// Looks at the real network: `cargo test finds_harbors -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn finds_harbors() {
+        println!("{:#?}", look_around(Duration::from_secs(4)).unwrap());
     }
 
     #[test]

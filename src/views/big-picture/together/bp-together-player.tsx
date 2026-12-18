@@ -21,7 +21,8 @@ const FOREIGN_MS = 8_000;
 const LOST_MS = 10_000;
 const PILL =
   "flex max-w-[min(62vw,900px)] items-center gap-[clamp(10px,1vw,20px)] rounded-full bg-[rgba(0,0,0,0.74)] px-[clamp(18px,1.7vw,34px)] py-[clamp(9px,1.3vh,18px)] text-[clamp(15px,2.1vh,24px)] font-semibold text-white";
-const HEAD = "font-display text-[clamp(30px,4.4vh,52px)] font-semibold leading-[1.1] text-ink";
+const HEAD =
+  "font-display text-[clamp(30px,4.4vh,52px)] font-semibold leading-[1.1] text-ink [[data-bp-studio]_&]:text-[clamp(26px,4vh,46px)]";
 const SUB = "max-w-[44ch] text-[clamp(16px,2.2vh,25px)] leading-snug text-ink-muted";
 
 /**

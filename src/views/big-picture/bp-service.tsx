@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Tv } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { goBigPictureTab } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
@@ -15,6 +16,7 @@ import { useBpRail } from "./use-bp-rail";
 import { bpRailSignature, useBpLayoutReflow } from "./use-bp-row-layout";
 import { bpServiceRowKey, useBpServiceRows } from "./use-bp-service-rows";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, BpsEmptyState, useBpStudio } from "./studio";
 
 const ACTION =
   "relative mt-[clamp(4px,0.8vh,12px)] flex min-h-[clamp(48px,6vh,64px)] items-center rounded-full border border-[var(--bp-edge-2)] px-[clamp(26px,2.4vw,46px)] text-[clamp(15px,2vh,21px)] font-bold text-ink transition-[background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] motion-reduce:transition-none";
@@ -27,6 +29,7 @@ export function BpService({
   onSelect: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const grid = useBpRowGrid();
   const meta = SERVICES[service];
   const { rows, loading, hasKey } = useBpServiceRows(service);
@@ -43,7 +46,7 @@ export function BpService({
     seedBpMeta(seed ?? null);
   }, [seed?.id]);
 
-  const tint = (
+  const tint = studio ? null : (
     <div
       aria-hidden
       className="pointer-events-none absolute inset-0"
@@ -65,19 +68,30 @@ export function BpService({
   }
 
   if (rows.length === 0) {
+    const why = hasKey
+      ? t("Nothing matched this filter. Try another category or change your region in Settings.")
+      : t("Add a TMDB key in Setup to power this view.");
+    if (studio)
+      return (
+        <BpsEmptyState
+          className="h-full"
+          icon={<Tv size={28} strokeWidth={1.8} />}
+          title={meta.name}
+          description={why}
+          action={
+            <BpsButton tone="primary" autofocus onSelect={() => goBigPictureTab("settings")}>
+              {t("Open settings")}
+            </BpsButton>
+          }
+        />
+      );
     return (
       <div className="relative flex h-full flex-col items-center justify-center gap-[clamp(12px,1.8vh,22px)] px-[var(--bp-gutter)] text-center">
         {tint}
         <h2 className="font-display text-[clamp(20px,3vh,38px)] font-semibold text-ink">
           {meta.name}
         </h2>
-        <p className="max-w-[46ch] text-[clamp(13px,1.85vh,21px)] text-ink-muted">
-          {hasKey
-            ? t(
-                "Nothing matched this filter. Try another category or change your region in Settings.",
-              )
-            : t("Add a TMDB key in Setup to power this view.")}
-        </p>
+        <p className="max-w-[46ch] text-[clamp(13px,1.85vh,21px)] text-ink-muted">{why}</p>
         <button
           type="button"
           data-bp-focusable

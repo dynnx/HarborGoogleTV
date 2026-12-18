@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Link2, Loader2, Package } from "../icons";
 import { useT } from "@/lib/i18n";
 import { addRepoAnyKind, pluginKinds, usePluginKindsVersion, type RepoView } from "@/lib/plugins";
+import { addressesToTrust, confirmStranger } from "@/lib/plugins/trust";
 import { useSettings } from "@/lib/settings";
 import { loadStreamPlugins, splitRepoLinks } from "@/lib/streams/plugins";
 import { ROW_ACTION_PRIMARY, SettingRow } from "../kit";
 import { Section, ToggleRow } from "../shared";
-import { errorText } from "./copy";
+import { errorText, skippedText } from "./copy";
 import { RepoGroup } from "./repo-group";
 
 export function RepositoriesTab() {
@@ -21,6 +22,7 @@ export function RepositoriesTab() {
   const add = async () => {
     const links = splitRepoLinks(link);
     if (!links.length || busy) return;
+    if (!(await confirmStranger(t, addressesToTrust(links)))) return;
     setBusy(true);
     setError(null);
     setAdded(null);
@@ -37,7 +39,17 @@ export function RepositoriesTab() {
     if (last) {
       setLink("");
       setAdded(
-        t("Added {repo} with {count} providers.", { repo: last.name, count: last.entries.length }),
+        [
+          last.entries.length === 1
+            ? t("Added {repo} with {count} provider.", { repo: last.name, count: 1 })
+            : t("Added {repo} with {count} providers.", {
+                repo: last.name,
+                count: last.entries.length,
+              }),
+          last.skipped ? skippedText(t, last.skipped) : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
       );
       window.setTimeout(() => setAdded(null), 5000);
     }
@@ -60,9 +72,9 @@ export function RepositoriesTab() {
     <>
       <Section
         title={t("Add a repository")}
-        subtitle={t(
+        subtitle={`${t(
           "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories, provider-script repositories and Android extension repositories as they are, and installs nothing until you choose to.",
-        )}
+        )} ${t("Links made for Seanime and Sora work here too.")} ${t("Lists made for LNReader (books) and Aidoku (manga) work too.")}`}
       >
         <SettingRow
           wide

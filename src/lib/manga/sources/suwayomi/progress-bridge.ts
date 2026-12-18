@@ -20,6 +20,21 @@ export function setSuwayomiBaseResolver(fn: (sourceId: string) => string | null)
   resolver = fn;
 }
 
+type OwnServerProgress = {
+  sourceId: string;
+  chapterId: string;
+  page: number;
+  totalPages: number;
+  completed: boolean;
+};
+
+let ownServerSink: ((entry: OwnServerProgress) => void) | null = null;
+
+/** Komga and Kavita chapters take the same road here, but have their own way of saving. */
+export function setOwnServerProgressSink(sink: (entry: OwnServerProgress) => void): void {
+  ownServerSink = sink;
+}
+
 const AGG_SEP = "::";
 
 function stripAggregate(chapterId: string): { harborId?: string; raw: string } {
@@ -68,7 +83,18 @@ export function queueSuwayomiProgress(entry: {
 }): void {
   if (!entry.chapterId) return;
   const { harborId, raw } = stripAggregate(entry.chapterId);
-  if (!decodeChapterId(raw)) return;
+  if (!decodeChapterId(raw)) {
+    const sourceId = harborId ?? entry.sourceId;
+    if (sourceId)
+      ownServerSink?.({
+        sourceId,
+        chapterId: raw,
+        page: entry.page,
+        totalPages: entry.totalPages,
+        completed: entry.completed === true,
+      });
+    return;
+  }
   const baseUrl = baseForChapter(raw, harborId ?? entry.sourceId);
   if (!baseUrl) return;
   const queueKey = JSON.stringify([baseUrl, raw]);

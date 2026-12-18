@@ -32,6 +32,7 @@ import { SportsExplorer } from "./sports/sports-explorer";
 import { SportIcon } from "./sports/sport-icon";
 import {
   selectedSportsLeagues,
+  shownSportsLeagues,
   sportsSelectionScope,
   gamesInSportsSelection,
 } from "@/lib/sports/personalization";
@@ -163,9 +164,13 @@ function SportsHubView({ active = false }: { active?: boolean }) {
       selectedSportsLeagues(HUB_LEAGUES, settings.sportsLeagues, !!fav.personalized, HUB_DEFAULTS),
     [settings.sportsLeagues, fav.personalized],
   );
+  const shown = useMemo(
+    () => shownSportsLeagues(selected, settings.sportsMainSports),
+    [selected, settings.sportsMainSports],
+  );
   const scope = useMemo(
-    () => sportsSelectionScope(HUB_LEAGUES, selected, requestedGroup, browsing, leagueFilter),
-    [selected, requestedGroup, browsing, leagueFilter],
+    () => sportsSelectionScope(HUB_LEAGUES, shown, requestedGroup, browsing, leagueFilter),
+    [shown, requestedGroup, browsing, leagueFilter],
   );
   const { group, leagues } = scope;
   const personalGroups = HUB_GROUPS.filter(
@@ -258,7 +263,7 @@ function SportsHubView({ active = false }: { active?: boolean }) {
   );
   const coming = next.filter((g) =>
     group === "all"
-      ? selected.some((k) => HUB_LEAGUES.find((l) => l.key === k)?.tag === g.league)
+      ? shown.some((k) => HUB_LEAGUES.find((l) => l.key === k)?.tag === g.league)
       : hubLeague(g.league)?.group === group,
   );
   const hiddenRows = settings.sportsHiddenRows;
@@ -343,7 +348,7 @@ function SportsHubView({ active = false }: { active?: boolean }) {
           ["live", "Live now"],
           ["schedule", "Schedule"],
           ["explore", "Explore sports"],
-          ["hot", "Hot Events"],
+          ["hot", "Your events"],
         ].map(([key, label]) => (
           <button
             key={key}
@@ -716,8 +721,10 @@ function SportsHubView({ active = false }: { active?: boolean }) {
               active={active && !setup}
               refresh={refresh}
               favourites={fav.teams}
+              picked={selected}
               onOpen={open}
               onExplore={() => setTab("explore")}
+              onPersonalize={() => setSetup(true)}
             />
           </Suspense>
         )}

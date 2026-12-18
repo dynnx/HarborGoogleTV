@@ -6,9 +6,16 @@ import type { PlayEpisode } from "@/lib/view";
 import { bpCardArt } from "./bp-art";
 import { pushBpBack } from "./bp-back";
 import { useBpT } from "./bp-i18n";
+import { BpsButton, BpsButtonRow, useBpStudio } from "./studio";
 import { setBpFocus } from "./use-bp-focus";
 
 const BLUR_BED_WIDTH = 140;
+const STUDIO_BED_WIDTH = 960;
+
+function episodeLine(episode: PlayEpisode): string {
+  const at = `S${episode.imdbSeason ?? episode.season} · E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}`;
+  return episode.name ? `${at} · ${episode.name}` : at;
+}
 
 export function BpAutoStep({
   meta,
@@ -22,10 +29,12 @@ export function BpAutoStep({
   onCancel: () => void;
 }) {
   const t = useBpT();
-  const seedRef = useRef<HTMLButtonElement | null>(null);
+  const studio = useBpStudio();
+  const boxRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (seedRef.current) setBpFocus(seedRef.current, { silent: true });
+    const seed = boxRef.current?.querySelector<HTMLElement>('[data-bp-autofocus="true"]');
+    if (seed) setBpFocus(seed, { silent: true });
   }, []);
 
   useEffect(
@@ -37,11 +46,73 @@ export function BpAutoStep({
     [onCancel],
   );
 
-  const backdrop = bpCardArt(episode?.still || meta.background || meta.poster, BLUR_BED_WIDTH);
+  const backdrop = bpCardArt(
+    episode?.still || meta.background || meta.poster,
+    studio ? STUDIO_BED_WIDTH : BLUR_BED_WIDTH,
+  );
   const caption = attemptIdx > 0 ? t("Trying source {n}", { n: attemptIdx + 1 }) : t("Connecting");
+
+  if (studio) {
+    return (
+      <div
+        ref={boxRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={caption}
+        data-bp-dialog
+        className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-canvas px-[var(--bp-gutter)] text-center [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+      >
+        {backdrop && (
+          <img
+            src={backdrop}
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          />
+        )}
+        {meta.logo ? (
+          <img
+            src={meta.logo}
+            alt={meta.name}
+            className="relative max-h-[clamp(72px,13vh,160px)] w-auto max-w-[min(44vw,560px)] object-contain"
+          />
+        ) : (
+          <h2 className="relative line-clamp-2 max-w-[60vw] font-display text-[clamp(32px,5.6vh,64px)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
+            {meta.name}
+          </h2>
+        )}
+        {episode && (
+          <p className="relative mt-[clamp(14px,2.2vh,26px)] line-clamp-1 max-w-[60vw] text-[clamp(15px,2.15vh,24px)] font-medium text-ink">
+            {episodeLine(episode)}
+          </p>
+        )}
+        <p
+          role="status"
+          className={`relative flex items-center gap-[12px] text-[clamp(15px,2.15vh,24px)] text-ink-muted ${
+            episode ? "mt-[clamp(4px,0.7vh,8px)]" : "mt-[clamp(16px,2.6vh,30px)]"
+          }`}
+        >
+          <Loader2
+            size={20}
+            strokeWidth={2.2}
+            className="animate-spin motion-reduce:[animation-duration:2.4s]"
+          />
+          {caption}
+        </p>
+        <div className="relative mt-[clamp(28px,5vh,56px)]">
+          <BpsButtonRow>
+            <BpsButton autofocus onSelect={onCancel}>
+              {t("Choose a source instead")}
+            </BpsButton>
+          </BpsButtonRow>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
+      ref={boxRef}
       role="dialog"
       aria-modal="true"
       aria-label={caption}
@@ -72,8 +143,7 @@ export function BpAutoStep({
         )}
         {episode && (
           <p className="text-[clamp(12.5px,1.7vh,19px)] font-bold uppercase tracking-[0.28em] text-ink-subtle">
-            {`S${episode.imdbSeason ?? episode.season} · E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}`}
-            {episode.name ? ` · ${episode.name}` : ""}
+            {episodeLine(episode)}
           </p>
         )}
         <p className="flex items-center gap-[clamp(9px,0.9vw,16px)] text-[clamp(14px,1.95vh,22px)] font-semibold text-ink-subtle">
@@ -93,7 +163,6 @@ export function BpAutoStep({
         className="relative flex gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <button
-          ref={seedRef}
           type="button"
           data-bp-focusable
           data-bp-chip

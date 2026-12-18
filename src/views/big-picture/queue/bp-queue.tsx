@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowLeft, Settings, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Settings } from "lucide-react";
 import { goBigPictureTab } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
 import { isRtl, useUiLanguage } from "@/lib/i18n";
@@ -9,6 +9,7 @@ import { pushBpBack, runBpBack } from "../bp-back";
 import { useBpCopyGate } from "../bp-backdrop-commit";
 import { BpConfirm } from "../bp-confirm";
 import { BP_HERO_RING } from "../bp-hero-style";
+import { forceBpMeta, readBpMeta } from "../bp-focus-meta";
 import { useBpT } from "../bp-i18n";
 import { requestBpPlay } from "../bp-play-request";
 import { currentBpFocus, recoverBpFocus } from "../use-bp-focus";
@@ -18,6 +19,14 @@ import { BpQueueRail } from "./bp-queue-rail";
 import { BP_QUEUE_HINT_CLEAR, BpQueuePosition, BpQueueStage, BpQueueThumb } from "./bp-queue-stage";
 import { useBpQueue } from "./use-bp-queue";
 import { useBpQueueArt } from "./use-bp-queue-art";
+import { useBpStudio } from "../studio";
+import {
+  BpQueueStudioLoading,
+  BpQueueStudioPosition,
+  BpQueueStudioRest,
+  BpQueueStudioSlots,
+  type BpQueueSlot,
+} from "./bp-queue-studio";
 
 const DECK_KEY = "bp-queue:deck";
 const CLICK_MS = 90;
@@ -46,16 +55,7 @@ const RAIL_ROW: CSSProperties = { contentVisibility: "visible", marginInline: 0 
 const TRACK =
   "flex items-center gap-[clamp(10px,0.9vw,18px)] overflow-x-auto py-[34px] -my-[34px] ps-[26px] -ms-[26px] pe-[26px] -me-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
-type Slot = {
-  key: string;
-  label: string;
-  icon: LucideIcon;
-  primary?: boolean;
-  flip?: boolean;
-  onPress: () => void;
-};
-
-function BpQueueSlotRail({ slots }: { slots: Slot[] }) {
+function BpQueueSlotRail({ slots }: { slots: BpQueueSlot[] }) {
   return (
     <section data-bp-row data-bp-row-key="queue-rail" style={RAIL_ROW}>
       <div data-bp-scroll-x className={TRACK}>
@@ -88,6 +88,7 @@ function BpQueueSlotRail({ slots }: { slots: Slot[] }) {
 export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
   const t = useBpT();
   const rtl = isRtl(useUiLanguage());
+  const studio = useBpStudio();
   const queue = useBpQueue();
   const art = useBpQueueArt(queue.current);
   const [zone, setZone] = useState<"deck" | "rail">("deck");
@@ -99,6 +100,17 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
   const entry = queue.current;
   const ready = queue.status === "ready" && entry !== null;
   const total = queue.entries.length;
+
+  // The quick panel acts on the published title, so it has to be the one on screen.
+  const shownMeta = ready ? entry.meta : null;
+  useEffect(() => {
+    const before = readBpMeta();
+    return () => forceBpMeta(before);
+  }, []);
+  useEffect(() => {
+    if (shownMeta) forceBpMeta(shownMeta);
+  }, [shownMeta]);
+
   const ordinal = ready ? String(queue.index + 1).padStart(String(total).length, "0") : "";
 
   // Empty until the ladder has committed something, and only then the entry id.
@@ -204,7 +216,7 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
           ? t("Come back tomorrow, or clear what you skipped in Settings.")
           : "";
 
-  const back: Slot = {
+  const back: BpQueueSlot = {
     key: "back",
     label: t("Back to Discover"),
     icon: ArrowLeft,
@@ -214,7 +226,7 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
     },
   };
 
-  const slots: Slot[] =
+  const slots: BpQueueSlot[] =
     queue.status === "nokey"
       ? [
           {
@@ -227,6 +239,14 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
           back,
         ]
       : [back];
+
+  if (studio && !ready && queue.status !== "loading") {
+    return (
+      <div ref={rootRef} className="absolute inset-0 bg-canvas">
+        <BpQueueStudioRest status={queue.status} heading={heading} blurb={blurb} slots={slots} />
+      </div>
+    );
+  }
 
   return (
     <div ref={rootRef} className="absolute inset-0">
@@ -250,18 +270,22 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
               carries the surface's only autofocus marker, because every seeding
               path reads that attribute and the deck is the one cell where Left
               and Right step the queue and the art is not veiled. */}
-          <section data-bp-row data-bp-row-key="queue-deck" className="h-full" style={DECK_ROW}>
-            <button
-              type="button"
-              data-bp-focusable
-              data-bp-autofocus="true"
-              data-bp-restore-key={DECK_KEY}
-              aria-label={entry ? entry.meta.name : t("Discovery Queue")}
-              onFocus={() => setZone("deck")}
-              onClick={onPlay}
-              className="absolute inset-0 cursor-default"
-            />
-          </section>
+          {(ready || !studio) && (
+            <section data-bp-row data-bp-row-key="queue-deck" className="h-full" style={DECK_ROW}>
+              <button
+                type="button"
+                data-bp-focusable
+                data-bp-autofocus="true"
+                data-bp-restore-key={DECK_KEY}
+                aria-label={entry ? entry.meta.name : t("Discovery Queue")}
+                onFocus={() => setZone("deck")}
+                onClick={onPlay}
+                // Studio shows focus with the two white arrows; a ring here would
+                // draw one line across the buttons below.
+                className={`absolute inset-0 cursor-default ${studio && total > 1 ? "outline-none!" : ""}`}
+              />
+            </section>
+          )}
 
           <div
             className="pointer-events-none absolute flex flex-col gap-[clamp(8px,1.1vh,18px)]"
@@ -272,7 +296,16 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
               zIndex: 7,
             }}
           >
-            {(ready || queue.status === "loading") && (
+            {studio && ready && (
+              <BpQueueStudioPosition
+                index={queue.index}
+                total={total}
+                tag={copy.shown ? t(copy.shown.tag) : ""}
+                series={copy.shown?.meta.type === "series" && copy.shown.tag !== "Series"}
+                on={copy.on}
+              />
+            )}
+            {!studio && (ready || queue.status === "loading") && (
               <BpQueuePosition
                 index={queue.index}
                 total={ready ? total : 0}
@@ -282,6 +315,8 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
             )}
             {ready ? (
               <BpQueueCopy entry={entry} shown={copy.shown} on={copy.on} />
+            ) : studio ? (
+              <BpQueueStudioLoading />
             ) : (
               <div className="flex flex-col gap-[clamp(7px,1vh,16px)]">
                 <h1 className={BP_QUEUE_TITLE}>{heading}</h1>
@@ -310,6 +345,10 @@ export function BpQueue({ onSelect }: { onSelect: (m: Meta) => void }) {
               onBlock={() => setConfirming(true)}
               onDialog={setDialog}
             />
+          ) : studio ? (
+            <div className="px-[var(--bp-gutter)]">
+              <BpQueueStudioSlots slots={slots} seed />
+            </div>
           ) : (
             <BpQueueSlotRail slots={slots} />
           )}

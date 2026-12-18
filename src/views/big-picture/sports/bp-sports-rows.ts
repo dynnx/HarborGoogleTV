@@ -16,7 +16,7 @@ const HOT_REASONS = new Set([
 ]);
 
 const reasonKey = (reason: string): string =>
-  HOT_REASONS.has(reason) ? reason : "In the spotlight";
+  HOT_REASONS.has(reason) ? reason : "From your sports";
 
 const reasonLabel = (reason: string, t: BpSportsT): string => {
   if (reason === "Championship stage") return t("Championship stage");
@@ -25,7 +25,7 @@ const reasonLabel = (reason: string, t: BpSportsT): string => {
   if (reason === "Fight night") return t("Fight night");
   if (reason === "Your team") return t("Your team");
   if (reason === "Live now") return t("Live now");
-  return t("In the spotlight");
+  return t("From your sports");
 };
 
 export function bpSportsLeagueRows(games: SportsGame[], prefix: string): BpSportsRowModel[] {
@@ -143,8 +143,8 @@ export function bpSportsHotRows(events: HotEvent[], t: BpSportsT): BpSportsRowMo
   return [
     {
       key: "hot:top",
-      title: t("Hot right now"),
-      description: t("The events people are turning up for."),
+      title: t("Coming up for you"),
+      description: t("From the teams, leagues and games you picked."),
       games: events.slice(0, 12).map((event) => event.game),
     },
     ...groups,

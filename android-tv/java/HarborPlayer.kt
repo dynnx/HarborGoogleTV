@@ -29,6 +29,7 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.MergingMediaSource
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.webkit.JavaScriptReplyProxy
@@ -123,9 +124,10 @@ class HarborPlayer(private val activity: MainActivity, private val web: WebView)
       .setPrioritizeTimeOverSizeThresholds(false)
       .build()
 
+    val sources = DefaultMediaSourceFactory(readAhead ?: network)
     val player = ExoPlayer.Builder(activity, renderers)
       .setLoadControl(memory)
-      .setMediaSourceFactory(DefaultMediaSourceFactory(readAhead ?: network))
+      .setMediaSourceFactory(sources)
       .setAudioAttributes(
         AudioAttributes.Builder()
           .setUsage(C.USAGE_MEDIA)
@@ -161,7 +163,16 @@ class HarborPlayer(private val activity: MainActivity, private val web: WebView)
     val item = MediaItem.Builder().setUri(Uri.parse(url))
     m.optString("mime").takeIf { it.isNotEmpty() }?.let { item.setMimeType(it) }
     val from = m.optLong("ms", 0)
-    if (from > 0) player.setMediaItem(item.build(), from) else player.setMediaItem(item.build())
+    // Some sites keep picture and sound in two files. They are played as one.
+    val sound = m.optString("sound")
+    if (sound.isNotEmpty()) {
+      val both = MergingMediaSource(
+        true,
+        sources.createMediaSource(item.build()),
+        sources.createMediaSource(MediaItem.fromUri(sound)),
+      )
+      player.setMediaSource(both, from)
+    } else if (from > 0) player.setMediaItem(item.build(), from) else player.setMediaItem(item.build())
     player.playWhenReady = m.optBoolean("play", false)
     player.prepare()
     main.post(tick)

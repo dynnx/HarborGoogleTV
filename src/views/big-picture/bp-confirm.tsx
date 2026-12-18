@@ -4,7 +4,7 @@ import { currentBpFocus, setBpFocus } from "./use-bp-focus";
 import { pushBpBack } from "./bp-back";
 
 const BTN =
-  "h-[clamp(56px,6.6vh,72px)] flex-1 rounded-[var(--bp-r-xs)] border text-[clamp(17px,2.2vh,22px)] font-bold";
+  "bp-dialog-button h-[clamp(56px,6.6vh,72px)] flex-1 rounded-[var(--bp-r-xs)] border text-[clamp(17px,2.2vh,22px)] font-bold";
 
 export function BpConfirm({
   title,
@@ -49,17 +49,19 @@ export function BpConfirm({
       role="dialog"
       aria-label={title}
       data-bp-dialog
-      className="absolute inset-0 z-[70] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_78%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+      className="bp-dialog-scrim absolute inset-0 z-[70] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_78%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
     >
       <div
-        className="flex flex-col gap-[clamp(18px,2.4vh,32px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)] p-[clamp(26px,3vw,46px)]"
+        className="bp-dialog-panel flex flex-col gap-[clamp(18px,2.4vh,32px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)] p-[clamp(26px,3vw,46px)]"
         style={{ width: `min(84vw, ${width})` }}
       >
         <div className="flex flex-col gap-[clamp(6px,0.9vh,13px)]">
           <h2 className="font-display text-[clamp(28px,3.6vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
             {title}
           </h2>
-          <p className="text-[clamp(17px,2.2vh,22px)] leading-relaxed text-ink-subtle">{body}</p>
+          <p className="whitespace-pre-line break-words text-[clamp(17px,2.2vh,22px)] leading-relaxed text-ink-subtle">
+            {body}
+          </p>
         </div>
 
         {/* Neither of these may rest as a fill. bp-tokens fills the FOCUSED chip

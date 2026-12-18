@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { CloudOff, EyeOff } from "lucide-react";
+import { pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
 import { useSettings } from "@/lib/settings";
 import { BpAnimeHero } from "./bp-anime-hero";
@@ -10,6 +12,7 @@ import { BpSkeletonRow } from "./bp-page-skeleton";
 import type { BpRailEntry } from "./bp-rail";
 import { BpRow } from "./bp-row";
 import { BpRowGrid, useBpRowGrid } from "./bp-row-grid";
+import { BpsButton, BpsEmptyState, useBpStudio } from "./studio";
 import { setBpFocus } from "./use-bp-focus";
 import { useBpAnime } from "./use-bp-anime";
 import { bpRailSignature } from "./use-bp-row-layout";
@@ -18,7 +21,13 @@ const SKELETON_MAX_MS = 9000;
 const VISIBLE_ROWS = 60;
 
 export function BpAnime({ onSelect }: { onSelect: (m: Meta) => void }) {
+  const [attempt, setAttempt] = useState(0);
+  return <BpAnimeBody key={attempt} onSelect={onSelect} onRetry={() => setAttempt((n) => n + 1)} />;
+}
+
+function BpAnimeBody({ onSelect, onRetry }: { onSelect: (m: Meta) => void; onRetry: () => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings } = useSettings();
   const data = useBpAnime();
   const grid = useBpRowGrid();
@@ -69,22 +78,48 @@ export function BpAnime({ onSelect }: { onSelect: (m: Meta) => void }) {
   }, [data.cwRow, data.rows]);
 
   if (settings.hideContent.anime) {
+    const title = t("Anime is hidden");
+    const body = t("Turn anime back on in Harbor's content settings to browse it here.");
+    if (!studio) return <BpPageMessage title={title} body={body} />;
     return (
-      <BpPageMessage
-        title={t("Anime is hidden")}
-        body={t("Turn anime back on in Harbor's content settings to browse it here.")}
-      />
+      <div className="flex h-full">
+        <BpsEmptyState
+          icon={<EyeOff size={26} strokeWidth={1.75} />}
+          title={title}
+          description={body}
+          action={
+            <BpsButton
+              tone="primary"
+              autofocus
+              onSelect={() => pushBigPicture({ kind: "settings" })}
+            >
+              {t("Open settings")}
+            </BpsButton>
+          }
+        />
+      </div>
     );
   }
 
   if (data.failed) {
+    const title = t("Couldn't load anime");
+    const body = t(
+      "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.",
+    );
+    if (!studio) return <BpPageMessage title={title} body={body} />;
     return (
-      <BpPageMessage
-        title={t("Couldn't load anime")}
-        body={t(
-          "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.",
-        )}
-      />
+      <div className="flex h-full">
+        <BpsEmptyState
+          icon={<CloudOff size={26} strokeWidth={1.75} />}
+          title={title}
+          description={body}
+          action={
+            <BpsButton tone="primary" autofocus onSelect={onRetry}>
+              {t("Try again")}
+            </BpsButton>
+          }
+        />
+      </div>
     );
   }
 

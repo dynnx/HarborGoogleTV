@@ -8,8 +8,10 @@ import {
   BpSecondaryAction,
 } from "../bp-detail-actions";
 import { useBpT } from "../bp-i18n";
+import { BpsBadge, useBpStudio } from "../studio";
 import type { BpDetailAction } from "../use-bp-detail-actions";
 import { BpSportsLeagueMark, BpSportsMark } from "./bp-sports-mark";
+import { bpScorePart, bpScoreSize } from "./bp-sports-score";
 import { BpSportsWhoPanel } from "./bp-sports-who-panel";
 import { BP_WHO_LIFT } from "./bp-sports-who-parts";
 import { bpSportsWhoSubject, type BpSportsWhoSubject } from "./bp-sports-who-subject";
@@ -31,8 +33,16 @@ const SUB =
 const SCORE =
   "font-display text-[calc(clamp(72px,9.2vh,150px)*var(--bp-up,1))] font-semibold leading-[0.9] tracking-[-0.035em] tabular-nums text-ink";
 
+/** A cricket score would run over both badges at full size. */
+const SCORE_SIZE = {
+  full: "",
+  long: "whitespace-nowrap !text-[calc(clamp(38px,5.4vh,82px)*var(--bp-up,1))] !tracking-[-0.02em]",
+  longest:
+    "whitespace-nowrap !text-[calc(clamp(26px,3.7vh,56px)*var(--bp-up,1))] !tracking-[-0.02em]",
+} as const;
+
 const VERSUS =
-  "font-display text-[calc(clamp(24px,3.2vh,42px)*var(--bp-up,1))] font-semibold uppercase leading-none tracking-[0.16em] text-ink-subtle";
+  "bp-sp-label font-display text-[calc(clamp(24px,3.2vh,42px)*var(--bp-up,1))] font-semibold uppercase leading-none tracking-[0.16em] text-ink-subtle";
 
 const CLOCK =
   "max-w-[clamp(150px,16vw,300px)] text-center text-[calc(clamp(15px,2.05vh,25px)*var(--bp-up,1))] font-semibold leading-[1.3] text-ink-muted";
@@ -140,6 +150,7 @@ export function BpSportsEventHero({
   actions: BpDetailAction[];
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const [whoStack, setWhoStack] = useState<BpSportsWhoSubject[]>([]);
   const who = whoStack[whoStack.length - 1] ?? null;
   const { game, leagueLabel, when, sides, scores } = data;
@@ -154,6 +165,10 @@ export function BpSportsEventHero({
       source: game.source,
       profile: key === "home" ? data.detail?.homeProfile : data.detail?.awayProfile,
     });
+  const away = bpScorePart(game.away.score);
+  const home = bpScorePart(game.home.score);
+  const score = `${away.main} : ${home.main}`;
+  const overs = [away.note, home.note].filter(Boolean).join(" : ");
   const live = game.state === "in";
   const finished = game.state === "post";
   const held = data.detail !== null;
@@ -190,22 +205,25 @@ export function BpSportsEventHero({
       <div className="relative flex min-h-[clamp(420px,58vh,760px)] flex-col justify-end px-[var(--bp-gutter)] pb-[clamp(16px,2.2vh,38px)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]">
         <div className="flex items-center gap-[clamp(10px,1vw,20px)]">
           <BpSportsLeagueMark league={data.league} size="clamp(36px, 4.4vh, 60px)" />
-          <span className="text-[calc(clamp(14px,1.85vh,22px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle">
+          <span className="bp-sp-label text-[calc(clamp(14px,1.85vh,22px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle">
             {leagueLabel}
           </span>
-          {live && (
+          {studio && live && <BpsBadge tone="danger">{t("Live now")}</BpsBadge>}
+          {studio && finished && <BpsBadge tone="neutral">{t("Final")}</BpsBadge>}
+          {studio && saved && <BpsBadge tone="neutral">{t("Saved")}</BpsBadge>}
+          {!studio && live && (
             <span className={`${PILL} bg-[var(--bp-live)] text-[var(--bp-void)]`}>
               {t("Live now")}
             </span>
           )}
-          {finished && (
+          {!studio && finished && (
             <span
               className={`${PILL} bg-[var(--bp-void)]/70 text-ink ring-1 ring-[var(--bp-edge-2)]`}
             >
               {t("Final")}
             </span>
           )}
-          {saved && (
+          {!studio && saved && (
             <span
               className={`${PILL} bg-[var(--bp-void)]/70 text-ink-subtle ring-1 ring-[var(--bp-edge-2)]`}
             >
@@ -216,7 +234,7 @@ export function BpSportsEventHero({
 
         {title !== "" && (
           <h1
-            className={`mt-[clamp(10px,1.2vh,20px)] line-clamp-2 font-display text-[calc(clamp(30px,4.2vh,56px)*var(--bp-up,1))] font-semibold leading-[1.06] tracking-[-0.025em] text-ink ${MEASURE}`}
+            className={`mt-[clamp(10px,1.2vh,20px)] line-clamp-2 pb-[0.12em] font-display text-[calc(clamp(30px,4.2vh,56px)*var(--bp-up,1))] font-semibold leading-[1.06] tracking-[-0.025em] text-ink ${MEASURE}`}
           >
             {title}
           </h1>
@@ -240,10 +258,11 @@ export function BpSportsEventHero({
             <div className="flex min-w-0 flex-col items-center gap-[clamp(9px,1.1vh,17px)] px-[clamp(4px,0.6vw,16px)]">
               <span
                 style={{ minHeight: MARK }}
-                className={`flex items-center ${scores ? SCORE : VERSUS}`}
+                className={`flex items-center ${scores ? `${SCORE} ${SCORE_SIZE[bpScoreSize(score.length)]}` : VERSUS}`}
               >
-                {scores ? `${game.away.score || "0"} : ${game.home.score || "0"}` : t("vs")}
+                {scores ? score : t("vs")}
               </span>
+              {scores && overs && <span className={CLOCK}>{overs}</span>}
               {game.detail && <span className={CLOCK}>{game.detail}</span>}
             </div>
             <BpEventSide

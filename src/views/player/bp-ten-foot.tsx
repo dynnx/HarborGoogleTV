@@ -1,8 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { Captions, Check, Gauge, Languages, LoaderCircle, Timer } from "lucide-react";
+import {
+  Captions,
+  Check,
+  Gauge,
+  Languages,
+  ListOrdered,
+  LoaderCircle,
+  MonitorSmartphone,
+  Timer,
+} from "lucide-react";
 import { AllAddonsIcon } from "@/components/icons/harbor-glyphs";
 import type { SubtitleMenuProps } from "@/components/player/subtitle-menu/types";
 import type { PlayerBridge, PlayerSnapshot } from "@/lib/player/bridge";
+import { hasOneSource } from "@/lib/player/one-source";
 import { writePlayerPrefs } from "@/lib/player-prefs";
 import { useSettings } from "@/lib/settings";
 import type { SkipSegment } from "@/lib/skip-intro";
@@ -10,6 +20,9 @@ import type { SpoilerMask } from "@/lib/spoilers";
 import type { ScoredStream } from "@/lib/streams/types";
 import { rememberedChoiceFromLoad, type SubChoiceInput } from "@/lib/subtitles/subtitle-memory";
 import type { EngineStats } from "@/lib/torrent/engine-stats";
+import { harborPlay } from "@/lib/tv-link/harbors";
+import { linkAvailable } from "@/lib/tv-link/port";
+import type { SendToHarborOptions } from "@/lib/tv-link/use-send-to-harbor";
 import { useView, type PlayerSrc, type PlayEpisode } from "@/lib/view";
 import { MEDIA_SERVER_QUALITIES } from "@/lib/media-server/quality";
 import { switchMediaServerQuality } from "@/lib/media-server/playback";
@@ -19,6 +32,16 @@ import { BpConnecting } from "@/views/big-picture/player/bp-connecting";
 import { pushBpBack } from "@/views/big-picture/bp-back";
 import { BpLeaveConfirm } from "@/views/big-picture/player/bp-leave-confirm";
 import { useBpPlayer } from "@/views/big-picture/player/bp-player-context";
+import {
+  S_CARD,
+  S_ROW,
+  S_SCRIM,
+  S_TEXT,
+  S_TITLE,
+} from "@/views/big-picture/player/bp-player-studio";
+import { useBpStudio } from "@/views/big-picture/studio";
+import { BpPlayerChapters } from "@/views/big-picture/player/bp-player-chapters";
+import { BpPlayerHarbors } from "@/views/big-picture/player/bp-player-harbors";
 import { BpPlayerAudio, BpPlayerSources } from "@/views/big-picture/player/bp-player-sources";
 import { BpPlayerShell } from "@/views/big-picture/player/bp-player-shell";
 import { BpPlayerTime, type BpPlayerTimeProps } from "@/views/big-picture/player/bp-player-time";
@@ -66,6 +89,7 @@ export type BpTenFootProps = {
   onResume: () => void;
   onStartOver: () => void;
   onRate: (rate: number) => void;
+  onSentToHarbor: () => void;
   sleep: PlayerOverlayLayersProps["sleep"];
 };
 
@@ -228,7 +252,23 @@ function BpTenFoot(props: BpTenFootProps) {
           </BpPlayerSlot>
         )}
 
-        {!resuming && !src.isLive && (
+        {!resuming && snap.chapters.length > 1 && (
+          <BpPlayerSlot
+            area="panel"
+            id="chapters"
+            label={t("Chapters")}
+            icon={<ListOrdered size={21} strokeWidth={2.2} />}
+            shellNav
+          >
+            <ChaptersPanel
+              chapters={snap.chapters}
+              positionSec={snap.positionSec}
+              onSeek={props.onSkip}
+            />
+          </BpPlayerSlot>
+        )}
+
+        {!resuming && !src.isLive && !hasOneSource(src.meta.id) && (
           <BpPlayerSlot
             area="panel"
             id="sources"
@@ -260,6 +300,23 @@ function BpTenFoot(props: BpTenFootProps) {
               onRate={props.onRate}
               sleep={props.sleep}
               live={!!src.isLive}
+            />
+          </BpPlayerSlot>
+        )}
+
+        {!resuming && linkAvailable() && harborPlay(src, 0) && (
+          <BpPlayerSlot
+            area="panel"
+            id="harbor"
+            label={t("Play on another Harbor")}
+            icon={<MonitorSmartphone size={21} strokeWidth={2.2} />}
+            shellNav
+          >
+            <HarborsPanel
+              src={src}
+              pause={() => bridgeRef.current?.pause()}
+              resume={() => void bridgeRef.current?.play()}
+              onSent={props.onSentToHarbor}
             />
           </BpPlayerSlot>
         )}
@@ -368,6 +425,7 @@ export function BpTenFootLayer({ p }: { p: PlayerOverlayLayersProps }) {
         p.bridgeRef.current?.setRate(rate);
         writePlayerPrefs(p.src.meta.id, { rate });
       }}
+      onSentToHarbor={() => void p.closePlayer()}
       sleep={p.sleep}
     />
   );
@@ -388,6 +446,16 @@ function AudioPanel(props: Omit<Parameters<typeof BpPlayerAudio>[0], "onClose">)
 function TimePanel(props: Omit<BpPlayerTimeProps, "onClose">) {
   const { closePanel } = useBpPlayer();
   return <BpPlayerTime {...props} onClose={closePanel} />;
+}
+
+function ChaptersPanel(props: Omit<Parameters<typeof BpPlayerChapters>[0], "onClose">) {
+  const { closePanel } = useBpPlayer();
+  return <BpPlayerChapters {...props} onClose={closePanel} />;
+}
+
+function HarborsPanel(props: SendToHarborOptions) {
+  const { closePanel } = useBpPlayer();
+  return <BpPlayerHarbors {...props} onClose={closePanel} />;
 }
 
 function SourcesPanel(props: Omit<Parameters<typeof BpPlayerSources>[0], "onClose">) {
@@ -416,6 +484,12 @@ function HomeServerQualityPanel({
 }) {
   const t = useBpT();
   const { closePanel } = useBpPlayer();
+  const studio = useBpStudio();
+  const claim = useCallback(() => {
+    closePanel();
+    return true;
+  }, [closePanel]);
+  useEffect(() => pushBpBack(claim), [claim]);
   const { replacePlayerSrc } = useView();
   const [switching, setSwitching] = useState<MediaServerQuality | null>(null);
   const [error, setError] = useState("");
@@ -437,6 +511,56 @@ function HomeServerQualityPanel({
       setSwitching(null);
     }
   };
+  if (studio) {
+    return (
+      <div data-bp-dialog className={S_SCRIM}>
+        <div
+          className={`${S_CARD} max-h-full w-[min(92vw,820px)] gap-[clamp(10px,1.6vh,22px)] p-[clamp(18px,2.8vh,38px)]`}
+        >
+          <div>
+            <h2 className={S_TITLE}>{t("Home server quality")}</h2>
+            <p className={`${S_TEXT} mt-[4px]`}>{t("Switch quality without losing your place.")}</p>
+          </div>
+          <div
+            data-bp-scroll-y
+            className="-m-[6px] grid min-h-0 grid-cols-2 gap-[clamp(6px,0.8vw,12px)] overflow-y-auto p-[6px]"
+          >
+            {MEDIA_SERVER_QUALITIES.map((quality, index) => {
+              const active = quality.id === src.homeServer?.quality;
+              return (
+                <button
+                  key={quality.id}
+                  type="button"
+                  data-bp-focusable
+                  data-bp-chip
+                  data-bp-autofocus={index === 0 ? "true" : undefined}
+                  aria-pressed={active}
+                  disabled={switching != null}
+                  onClick={() => void select(quality.id)}
+                  className={`${S_ROW} min-h-[clamp(52px,7vh,78px)] justify-between text-[clamp(15px,2.1vh,23px)] font-medium`}
+                >
+                  <span>{t(quality.label)}</span>
+                  {switching === quality.id ? (
+                    <LoaderCircle
+                      className="shrink-0 animate-spin motion-reduce:[animation-duration:2.4s]"
+                      size={22}
+                    />
+                  ) : active ? (
+                    <Check className="shrink-0" size={22} />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+          {error && (
+            <p role="alert" className="text-[clamp(14px,1.95vh,21px)] leading-[1.45] text-danger">
+              {error}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       data-bp-dialog

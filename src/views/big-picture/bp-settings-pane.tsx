@@ -1,16 +1,7 @@
 import { useEffect, useState } from "react";
 import { flagSrc } from "@/components/flag";
-import { ServiceLogo } from "@/components/service-logo";
-import { LANGUAGES } from "@/lib/i18n";
-import type { StreamingService } from "@/lib/settings";
 import type { Settings } from "@/lib/settings/types";
-import {
-  bpOverscanLabel,
-  bpServiceItems,
-  bpSoundLabel,
-  type BpCatId,
-  type BpT,
-} from "./bp-settings-catalog";
+import { bpOverscanLabel, type BpCatId, type BpT } from "./bp-settings-catalog";
 
 const STILL = "https://image.tmdb.org/t/p/w780/eGX66zonvc4bXg3rM08RUxdYSDx.jpg";
 
@@ -45,25 +36,10 @@ function useAppVersion(): string {
 function Screen({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="relative w-full max-w-[calc(clamp(220px,42vh,460px)*16/9)] overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-void)] ring-1 ring-[var(--bp-edge)]"
+      className="pointer-events-none relative w-full max-w-[calc(clamp(110px,24vh,260px)*16/9)] shrink-0 overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-void)] ring-1 ring-[var(--bp-edge)]"
       style={{ aspectRatio: "16 / 9" }}
     >
       {children}
-    </div>
-  );
-}
-
-function Lines({ rows }: { rows: Array<[string, string]> }) {
-  return (
-    <div className="flex flex-col gap-[clamp(6px,0.9vh,13px)]">
-      {rows.map(([k, v]) => (
-        <div key={k} className="flex items-baseline justify-between gap-[clamp(10px,1vw,20px)]">
-          <span className="truncate text-[clamp(12px,1.6vh,17px)] font-medium text-ink-subtle">
-            {k}
-          </span>
-          <span className="shrink-0 text-[clamp(13px,1.8vh,19px)] font-bold text-ink">{v}</span>
-        </div>
-      ))}
     </div>
   );
 }
@@ -187,125 +163,34 @@ function HomePreview({ mode }: { mode: Settings["homeMode"] }) {
   );
 }
 
-function ServicesPreview({ s, t }: { s: Settings; t: BpT }) {
-  const on = bpServiceItems(s).filter((i) => i.on);
-  if (on.length === 0) {
-    return (
-      <p className="text-[clamp(13px,1.8vh,19px)] font-medium text-ink-subtle">
-        {t("Turn off what you do not have")}
-      </p>
-    );
-  }
-  return (
-    <div className="flex flex-wrap items-center gap-[clamp(7px,0.8vw,14px)]">
-      {on.slice(0, 18).map((item) => (
-        <span
-          key={item.value}
-          className="flex h-[clamp(38px,4.8vh,54px)] items-center justify-center rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)] px-[clamp(10px,1vw,18px)]"
-        >
-          <ServiceLogo service={item.value as StreamingService} height={20} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
-export function BpSettingsPane({
+/**
+ * The picture a category can show before its controls, the way the desktop
+ * settings page puts a live preview above a group (SettingsWorkbench in
+ * src/views/settings/kit.tsx). Categories with nothing to picture show the app
+ * version on Interface and nothing elsewhere: the controls under the title
+ * already say every current value.
+ */
+export function BpSettingsPreview({
   cat,
-  title,
   s,
   t,
   overscan,
-  connected,
 }: {
   cat: BpCatId;
-  title: string;
   s: Settings;
   t: BpT;
   overscan: number;
-  connected: string[];
 }) {
   const version = useAppVersion();
-  const language = LANGUAGES.find((l) => l.code === s.uiLanguage);
-
-  return (
-    <section
-      aria-hidden
-      className="pointer-events-none flex min-w-0 flex-1 flex-col justify-center gap-[clamp(10px,1.6vh,24px)]"
-    >
-      <h2 className="font-display text-[clamp(20px,3.2vh,42px)] font-semibold leading-tight text-ink">
-        {title}
-      </h2>
-
-      {cat === "picture" && <PicturePreview overscan={overscan} t={t} />}
-      {cat === "subtitles" && <SubtitlePreview s={s} t={t} />}
-      {cat === "home" && <HomePreview mode={s.homeMode} />}
-      {cat === "services" && <ServicesPreview s={s} t={t} />}
-
-      {cat === "language" && language && (
-        <div className="flex flex-col gap-[clamp(4px,0.7vh,10px)]">
-          <span
-            lang={language.code}
-            dir={language.rtl ? "rtl" : "ltr"}
-            className={`text-[clamp(34px,6.2vh,76px)] font-semibold leading-none text-ink ${
-              language.rtl ? "font-arabic" : "font-display"
-            }`}
-          >
-            {language.greeting}
-          </span>
-          <span className="text-[clamp(13px,1.8vh,19px)] font-medium text-ink-subtle">
-            {language.nativeLabel}
-          </span>
-        </div>
-      )}
-
-      {cat === "playback" && (
-        <Lines
-          rows={[
-            [t("Player engine"), s.playerEngine === "auto" ? t("Auto") : s.playerEngine],
-            [
-              t("Play button behavior"),
-              t(
-                s.playbackSourcePreference === "ask"
-                  ? "Ask every time"
-                  : s.playbackSourcePreference === "local"
-                    ? "Local Library"
-                    : s.playbackSourcePreference === "online"
-                      ? "Online streams"
-                      : "Home server",
-              ),
-            ],
-            [
-              t("Hardware acceleration"),
-              t(s.mpvHwdec === "auto" ? "Auto" : s.mpvHwdec === "on" ? "On" : "Off"),
-            ],
-            [t("Skip intros"), t(s.autoSkipIntro ? "On" : "Off")],
-            [t("Auto-play next episode"), t(s.autoPlayNextEpisode ? "On" : "Off")],
-            [t("Instant play"), t(s.instantPlay ? "On" : "Off")],
-          ]}
-        />
-      )}
-
-      {cat === "setup" && (
-        <Lines
-          rows={[
-            ["TMDB", s.tmdbKey.trim() ? t("On") : t("None")],
-            [t("Live TV playlists"), String(s.iptvPlaylists.length)],
-            [t("Setup"), connected.length > 0 ? connected.join(", ") : t("None")],
-          ]}
-        />
-      )}
-
-      {cat === "interface" && (
-        <Lines
-          rows={[
-            [t("Interface sounds"), bpSoundLabel(t, s.bigPictureSound)],
-            [t("Controller navigation"), t(s.tvNavigation ? "On" : "Off")],
-            [t("Open in Big Picture"), t(s.bigPictureAutoStart ? "On" : "Off")],
-            ...(version ? ([[t("Version"), version]] as Array<[string, string]>) : []),
-          ]}
-        />
-      )}
-    </section>
-  );
+  if (cat === "picture") return <PicturePreview overscan={overscan} t={t} />;
+  if (cat === "subtitles") return <SubtitlePreview s={s} t={t} />;
+  if (cat === "home") return <HomePreview mode={s.homeMode} />;
+  if (cat === "interface" && version) {
+    return (
+      <p className="text-[clamp(12px,1.8vh,18px)] text-ink-subtle">
+        {t("Version")} {version}
+      </p>
+    );
+  }
+  return null;
 }

@@ -26,6 +26,7 @@ import { FIELD_ART, FIELD_SIZE, ballparkPoint } from "./field-art";
 import { FormSquares } from "./form-squares";
 import { EventLogo } from "./hub-cards";
 import { MatchDisclosure } from "./match-disclosure";
+import { LeagueFeedSections } from "./league-feed-sections";
 import "./match-extras.css";
 
 type Sides = Record<Side, SportsSide>;
@@ -101,6 +102,7 @@ export function MatchExtrasSections({ detail }: { detail: SportsMatchDetail }) {
           <Plays plays={extras.plays} sides={sides} />
         </MatchDisclosure>
       )}
+      <LeagueFeedSections detail={detail} />
       {(extras.form.home.length > 0 || extras.form.away.length > 0) && (
         <MatchDisclosure title={t("Last five games")} icon={TrendingUp} scroll={false}>
           <div className="mx-columns">

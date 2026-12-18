@@ -63,7 +63,7 @@ function Key({
         SFX.click();
         onPress();
       }}
-      className={`flex h-[clamp(46px,5.4vh,66px)] min-w-[46px] flex-1 items-center justify-center rounded-[var(--bp-r-sm)] border text-[clamp(14px,2.1vh,26px)] font-semibold transition-[transform,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] ${
+      className={`flex h-[clamp(46px,5.4vh,66px)] min-w-[46px] flex-1 items-center justify-center rounded-[var(--bp-r-sm)] border [[data-bp-studio]_&]:border-transparent text-[clamp(14px,2.1vh,26px)] font-semibold transition-[transform,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] ${
         on
           ? "border-transparent bg-[var(--bp-on)] text-ink"
           : "border-[var(--bp-edge)] bg-[var(--bp-panel-2)] text-ink"

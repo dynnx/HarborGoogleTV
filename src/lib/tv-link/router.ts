@@ -68,6 +68,13 @@ export function episodeOf(videoId: string | null): { season: number; episode: nu
   return full ? { season: Number(full[1]), episode: Number(full[2]) } : null;
 }
 
+/** Harbor on a phone or an Apple TV writes "tmdb:603"; here the number alone says too little. */
+export function titleIdHere(id: string, type: LinkOpen["type"], episode: boolean): string {
+  const bare = /^tmdb:(\d+)$/.exec(id);
+  if (!bare) return id;
+  return `tmdb:${type === "series" || episode ? "tv" : "movie"}:${bare[1]}`;
+}
+
 function token(request: LinkRequest): string {
   return /^bearer\s+(\S+)$/i.exec(request.authorization.trim())?.[1] ?? "";
 }
@@ -140,9 +147,10 @@ export function createLinkRouter(deps: LinkRouterDeps) {
     if (closed) return closed;
     const at = episodeOf(cleanText(body.videoId, 300));
     const position = cleanNumber(body.position);
+    const type = body.type as LinkOpen["type"];
     deps.open({
-      type: body.type as LinkOpen["type"],
-      id,
+      type,
+      id: titleIdHere(id, type, at !== null),
       title: cleanText(body.name, 200) ?? "",
       poster: publicArtwork(body.poster),
       season: at?.season ?? null,

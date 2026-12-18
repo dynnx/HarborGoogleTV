@@ -29,7 +29,6 @@ import { getLeagueLabel } from "@/lib/sports/espn-leagues";
 import { PlayEventIcon } from "@/views/sports/play-event-icon";
 import { VenuePreview } from "@/views/sports/venue-preview";
 import { FieldPreview } from "@/views/sports/field-preview";
-import { EventOdds } from "@/views/sports/event-odds";
 import { AthleteProfileLink } from "@/views/sports/athlete-profile";
 import { TennisMatchPanel } from "./match-detail-view/tennis-match-panel";
 import { MatchExtrasSections } from "@/views/sports/match-extras";
@@ -280,7 +279,6 @@ function HeadToHeadMatchDetail({
           sport={sportsLeagueByTag(game.league)?.group ?? ""}
         />
         <WhereToWatch game={{ ...current, broadcasts: current.broadcasts ?? game.broadcasts }} />
-        <EventOdds game={current} />
       </div>
       <div className="sh-detail-content">
         {officialBoxing ? (

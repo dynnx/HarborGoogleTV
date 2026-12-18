@@ -20,18 +20,8 @@ export default {
   "Basketball court": "Lapangan bola basket",
   "American football field": "Lapangan sepak bola Amerika",
   "Loading schedules…": "Memuat jadwal…",
-  "Show market odds": "Tampilkan odds pasar",
-  "Optional Polymarket prices on event details. Off by default.":
-    "Harga Polymarket opsional di detail acara. Nonaktif secara bawaan.",
-  "Market odds": "Odds pasar",
-  "Hide odds": "Sembunyikan odds",
-  "Loading market odds…": "Memuat odds pasar…",
   "No matching market is available.": "Tidak ada pasar yang cocok tersedia.",
   "Market data is unavailable right now.": "Data pasar saat ini tidak tersedia.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "Probabilitas tersirat pasar. Harga dapat berubah; ini bukan prediksi.",
-  "View market": "Lihat pasar",
-  "Fetched {time}": "Diambil {time}",
   "Minimize player": "Perkecil pemutar",
   "Restore video": "Tampilkan kembali video",
   "Audio only": "Hanya audio",

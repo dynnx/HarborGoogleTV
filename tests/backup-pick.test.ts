@@ -239,3 +239,42 @@ test("failed history replacement preserves destination shards even during legacy
     h.cleanup();
   }
 });
+
+test("what proves this device to other Harbors and phones stays out of backups", async () => {
+  const own = [
+    "harbor.tvlink.harbors.v1",
+    "harbor.tvlink.identity.v1",
+    "harbor.tvlink.vault.v1.phone-1",
+    "harbor.tvlink.id",
+    "harbor.tvlink.devices.v1",
+  ];
+  const stored = [...own, "harbor.tvlink.on"];
+  const before = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    value: {
+      length: stored.length,
+      key: (i: number) => stored[i] ?? null,
+      getItem: () => "private",
+    },
+  });
+  try {
+    const backup = loadBackup({
+      "@/lib/secret-store": {
+        getAllSecrets: () => Object.fromEntries(own.map((key) => [key, "private"])),
+      },
+      "@/lib/local-library": { localLibraryReady: async () => {}, readLocalLibrary: () => [] },
+    });
+    const made = await backup.buildBackup(["other"]);
+    assert.deepEqual(Object.keys(made.data), ["harbor.tvlink.on"]);
+
+    // Nor does a file that somehow holds them put them here.
+    const data = Object.fromEntries(stored.map((key) => [key, "private"]));
+    const read = backup.parseBackup(JSON.stringify({ ...made, data }));
+    assert.ok(read.ok);
+    assert.deepEqual(Object.keys(read.backup.data), ["harbor.tvlink.on"]);
+  } finally {
+    if (before) Object.defineProperty(globalThis, "localStorage", before);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+  }
+});

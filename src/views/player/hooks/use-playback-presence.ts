@@ -71,7 +71,8 @@ export function usePlaybackPresence(params: {
         subtitle: epLine || year,
         metaId: src.meta.id ?? undefined,
         metaType: src.meta.type ?? undefined,
-        posterUrl: src.meta.poster ?? src.episode?.still ?? undefined,
+        // The cover of an own server has that server's address in it.
+        posterUrl: src.ownServer ? undefined : (src.meta.poster ?? src.episode?.still ?? undefined),
         smallImageUrl: src.episode?.still ?? undefined,
         year,
         paused: snap.status === "paused",

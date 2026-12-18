@@ -12,6 +12,7 @@ import {
   type CardKey,
 } from "@/lib/profile-card-layout";
 import { ProfileCardControls } from "./profile-card-controls";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import { useMangaProgressList } from "@/lib/manga-progress";
 import { useWatchedCount } from "@/lib/playback-history";
@@ -76,6 +77,7 @@ export function ProfileView({
 }) {
   const { goBack } = useView();
   const t = useT();
+  const features = useInstallFeatures();
   const { authKey, user } = useAuth();
   const { activeProfile } = useProfiles();
   const { settings } = useSettings();
@@ -359,7 +361,7 @@ export function ProfileView({
         />
       ) : undefined,
     favbooks:
-      summary.isOwner || (summary.favorites?.book?.length ?? 0) > 0 ? (
+      features.ebook && (summary.isOwner || (summary.favorites?.book?.length ?? 0) > 0) ? (
         <FavoritesCard
           kind="book"
           items={summary.favorites?.book ?? []}
@@ -369,7 +371,7 @@ export function ProfileView({
         />
       ) : undefined,
     favmusic:
-      summary.isOwner || (summary.favorites?.music?.length ?? 0) > 0 ? (
+      features.music && (summary.isOwner || (summary.favorites?.music?.length ?? 0) > 0) ? (
         <FavoritesCard
           kind="music"
           items={summary.favorites?.music ?? []}

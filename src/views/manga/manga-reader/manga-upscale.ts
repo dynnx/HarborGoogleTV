@@ -66,7 +66,7 @@ export async function readBlob(
 ): Promise<Blob | null> {
   // Suwayomi must use the shared request queue even for enhancement and crop.
   // A direct CORS fetch bypasses both the server limit and its 429 cooldown.
-  if (isTauri && isSuwayomiServerUrl(url)) {
+  if (globalThis.__HARBOR_SERVER__?.images?.wants(url) || (isTauri && isSuwayomiServerUrl(url))) {
     try {
       return await chapterImageBlob(url, headers, options);
     } catch {

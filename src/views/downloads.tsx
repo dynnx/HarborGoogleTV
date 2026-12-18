@@ -123,7 +123,7 @@ export function DownloadsView({ active = false }: { active?: boolean }) {
   );
   const subtitle =
     visibleItems.length === 0
-      ? t("Saved movies, episodes, and eBooks for offline use")
+      ? t("Saved movies and episodes for offline use")
       : [
           visibleItems.length === 1
             ? t("1 item")

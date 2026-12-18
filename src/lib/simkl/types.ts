@@ -1,6 +1,8 @@
 export type SimklSession = {
   accessToken: string;
   username: string | null;
+  /** Set when the sign-in came from somebody's own Simkl app on another device. */
+  clientId?: string;
 };
 
 export type SimklPin = {

@@ -33,6 +33,9 @@ export function useStreamSwitcher(params: {
   const checkShownRef = useRef(false);
   const [streamCheckOpen, setStreamCheckOpen] = useState(false);
   const isLive = src.meta.id?.startsWith("iptv:") ?? false;
+  // A video from a site has no other streams to pick from.
+  const isSiteVideo = src.meta.id?.startsWith("vod:site:") ?? false;
+  const isBook = !!src.ownServer;
   const startedEnough = usePlaybackFlag(() => getPlaybackPosition() >= 1.5);
   useEffect(() => {
     checkShownRef.current = false;
@@ -41,12 +44,12 @@ export function useStreamSwitcher(params: {
   useEffect(() => {
     if (checkShownRef.current) return;
     if (checkShownThisSession) return;
-    if (isLive) return;
+    if (isLive || isSiteVideo || isBook) return;
     if (snap.status !== "playing" || !startedEnough) return;
     checkShownRef.current = true;
     checkShownThisSession = true;
     setStreamCheckOpen(true);
-  }, [snap.status, startedEnough, src.url, isLive]);
+  }, [snap.status, startedEnough, src.url, isLive, isSiteVideo, isBook]);
   useEffect(() => {
     if (!streamCheckOpen) return;
     const t = window.setTimeout(() => setStreamCheckOpen(false), 5500);

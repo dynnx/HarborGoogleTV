@@ -2,6 +2,7 @@ import { PackageOpen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Loader2, RefreshCw, Trash2 } from "../icons";
 import { AddonLogo } from "@/components/addon-logo";
+import { usePluginListFilter } from "@/components/plugin-list-filter";
 import { relativeTime } from "@/lib/dates";
 import { useT, useUiLanguage } from "@/lib/i18n";
 import type { EntryView, KindAdapter, RepoView } from "@/lib/plugins";
@@ -9,7 +10,7 @@ import { Nested, SettingGroup, SettingRow } from "../kit";
 import { RowControl, RowDesc, RowNote, RowText, RowTitle } from "../shared";
 import { SButton } from "../ui";
 import { BARE_ICON, Chip, languageNames } from "./bits";
-import { errorText, kindLabel } from "./copy";
+import { entryKindLabel, errorText, formatLabel, kindLabel, skippedText } from "./copy";
 
 function foreignText(t: (k: string) => string, kind: RepoView["foreign"]): string {
   if (kind === "tachiyomi") {
@@ -26,6 +27,9 @@ function foreignText(t: (k: string) => string, kind: RepoView["foreign"]): strin
     "This does not look like a plugin repository. Harbor reads its own plugin manifests, provider-script manifests and Android extension repositories.",
   );
 }
+
+/** Lists of hundreds of websites, where having all of them would only make every search slow. */
+const PICK_ONE_BY_ONE = new Set(["lnreader", "aidoku"]);
 
 type Confirm = "remove" | "remove-all" | null;
 
@@ -73,6 +77,7 @@ export function RepoGroup({ repo, adapter }: { repo: RepoView; adapter: KindAdap
     action();
   };
 
+  const list = usePluginListFilter(repo.entries);
   const pending = repo.entries.filter((e) => !e.installed && !e.repoDisabled);
   const installed = repo.entries.filter((e) => e.installed && e.installedId);
   const updatable = repo.entries.filter((e) => e.updateAvailable && e.installedId);
@@ -117,7 +122,9 @@ export function RepoGroup({ repo, adapter }: { repo: RepoView; adapter: KindAdap
 
   const headerDesc =
     repo.updates > 0
-      ? t("{count} updates available", { count: repo.updates })
+      ? repo.updates === 1
+        ? t("{count} update available", { count: 1 })
+        : t("{count} updates available", { count: repo.updates })
       : `${repo.host}${repo.checkedAt ? ` · ${t("checked {when}", { when: relativeTime(repo.checkedAt) })}` : ""}`;
   const warn = repo.error
     ? t("Could not reach this repository. Installed plugins keep working.")
@@ -138,10 +145,13 @@ export function RepoGroup({ repo, adapter }: { repo: RepoView; adapter: KindAdap
           <RowTitle>
             <span className="min-w-0">{repo.name}</span>
             <Chip>{kindLabel(t, repo.kind)}</Chip>
-            {repo.format === "provider-script" && <Chip>{t("Script")}</Chip>}
-            {repo.format === "android-extension" && <Chip>{t("Android")}</Chip>}
+            {formatLabel(t, repo.format) && <Chip>{formatLabel(t, repo.format)}</Chip>}
             {repo.entries.length > 0 && (
-              <Chip>{t("{count} plugins", { count: repo.entries.length })}</Chip>
+              <Chip>
+                {repo.entries.length === 1
+                  ? t("{count} plugin", { count: 1 })
+                  : t("{count} plugins", { count: repo.entries.length })}
+              </Chip>
             )}
             {repo.installedCount > 0 && (
               <Chip accent>{t("{count} installed", { count: repo.installedCount })}</Chip>
@@ -162,7 +172,7 @@ export function RepoGroup({ repo, adapter }: { repo: RepoView; adapter: KindAdap
               )}
             </SButton>
           )}
-          {pending.length > 0 && !repo.foreign && (
+          {pending.length > 0 && !repo.foreign && !PICK_ONE_BY_ONE.has(repo.format) && (
             <SButton variant="primary" disabled={!!busy} onClick={() => void installAll()}>
               {busy === "install-all" ? (
                 <Loader2 size={16} className="animate-spin" />
@@ -241,7 +251,8 @@ export function RepoGroup({ repo, adapter }: { repo: RepoView; adapter: KindAdap
             <SettingRow label={t("This repository lists no plugins.")} />
           )}
 
-          {repo.entries.map((entry) => (
+          {list.bar}
+          {list.shown.map((entry) => (
             <EntryRow
               key={entry.id}
               entry={entry}
@@ -253,6 +264,10 @@ export function RepoGroup({ repo, adapter }: { repo: RepoView; adapter: KindAdap
               run={run}
             />
           ))}
+
+          {list.more}
+
+          {!!repo.skipped && <SettingRow label={skippedText(t, repo.skipped)} />}
         </Nested>
       )}
     </SettingGroup>
@@ -293,7 +308,8 @@ function EntryRow({
       label={
         <span className="flex min-w-0 flex-wrap items-center gap-2">
           <span className="min-w-0">{entry.name}</span>
-          <Chip>v{entry.version}</Chip>
+          {entry.version && <Chip>v{entry.version}</Chip>}
+          {entryKindLabel(t, entry.format) && <Chip>{entryKindLabel(t, entry.format)}</Chip>}
           {entry.installed && <Chip accent>{t("Installed")}</Chip>}
           {entry.nsfw && <Chip>18+</Chip>}
         </span>

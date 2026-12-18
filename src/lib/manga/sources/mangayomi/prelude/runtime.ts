@@ -37,6 +37,15 @@ function __hyReq(method, url, headers, body) {
   });
 }
 
+// Mangayomi's selectFirst always gives an element, an empty one when nothing matches, and sources read
+// .text from it without looking.
+[DomElement, Document].forEach(function (Type) {
+  var find = Type.prototype.selectFirst;
+  Type.prototype.selectFirst = function (sel) {
+    return find.call(this, sel) || new DomElement({ t: "", a: {}, c: [] });
+  };
+});
+
 function Client() {}
 Client.prototype.get = function (url, headers) { return __hyReq("GET", url, headers, null); };
 Client.prototype.head = function (url, headers) { return __hyReq("HEAD", url, headers, null); };
@@ -273,12 +282,12 @@ function __hyToPages(res, ext) {
 }
 
 function __hyFilters(ext, tagId) {
-  if (!tagId) return [];
-  var m = /^(\d+):(\d+)$/.exec(String(tagId));
-  if (!m) return [];
   var fl;
   try { fl = ext.getFilterList(); } catch (e) { return []; }
   if (!Array.isArray(fl)) return [];
+  // Sources read their own filters by position, so without a tag they still get the untouched list.
+  var m = /^(\d+):(\d+)$/.exec(String(tagId || ""));
+  if (!m) return fl;
   var f = fl[+m[1]], vi = +m[2];
   if (!f) return fl;
   try {

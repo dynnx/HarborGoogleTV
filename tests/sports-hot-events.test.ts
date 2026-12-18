@@ -80,8 +80,35 @@ test("highlight reasons follow explicit event signals rather than invented popul
     now,
     (game) => game.id === "followed",
   );
-  assert.equal(results[0].reason, "Championship stage");
-  assert.equal(results[1].reason, "Your team");
+  assert.deepEqual(
+    results.map((item) => item.reason),
+    ["Your team", "Championship stage", "From your sports"],
+  );
+});
+test("in a league with a followed team, other games only show when a title is on the line", () => {
+  const stage = (round: string) => ({
+    context: { id: round, name: "Rocket League Championship Series", round, draw: "", venue: "", major: false },
+  });
+  const results = hotEvents(
+    [
+      game("mine", "RLCS", stage("Swiss")),
+      game("other", "RLCS", stage("Swiss round 2")),
+      game("final", "RLCS", stage("Grand Final")),
+      game("race", "F1"),
+    ],
+    now,
+    (item) => item.id === "mine",
+    (item) => item.league === "RLCS",
+  );
+  assert.deepEqual(
+    results.map((item) => item.game.id),
+    ["mine", "final", "race"],
+  );
+  assert.equal(results[0].group, "esports");
+});
+test("followed teams are never cut by the limit that keeps one sport from filling the page", () => {
+  const many = Array.from({ length: 10 }, (_, index) => game(`mine-${index}`));
+  assert.equal(hotEvents(many, now, () => true).length, 10);
 });
 
 test("date-only events remain eligible after their noon anchor until the published day ends", () => {

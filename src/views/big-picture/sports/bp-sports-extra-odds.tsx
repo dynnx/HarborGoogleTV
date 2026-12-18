@@ -121,7 +121,7 @@ function BpOddsCell({
           </span>
           <span className="flex h-[clamp(5px,0.7vh,10px)] w-full overflow-hidden rounded-full bg-[var(--bp-void)]/60">
             <span
-              className="h-full bg-[var(--bp-on)]"
+              className="bp-sp-fill h-full bg-[var(--bp-on)]"
               style={{ width: `${Math.round(outcome.probability * 100)}%` }}
             />
             <span className="h-full flex-1 bg-[var(--bp-edge-2)]" />

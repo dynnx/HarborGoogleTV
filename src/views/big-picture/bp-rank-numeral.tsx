@@ -1,36 +1,28 @@
-import { bpBoxCss, type BpArtBox } from "./bp-art";
+import { BP_TILE_BOX, bpBoxCss, type BpArtBox } from "./bp-art";
 
-// Desktop's ranked card draws an OUTLINE numeral: a 2.6px rim in ink-muted with
-// no fill. At two feet that reads as restraint. At ten feet a rim that thin is
-// not a mark, it is a smudge, and the numeral is the one thing a Top 10 row
-// exists to say. So Big Picture fills it and keeps the rim as the lit edge:
-// a dark solid form punched into the ambient art, which is the house rule that
-// depth comes from darkening rather than from a new colour.
+// Desktop's ranked card draws an OUTLINE numeral: a rim in ink-muted with no
+// fill (components/top-rank-card.tsx). Big Picture matches it now; the server
+// and Mac apps are the reference look. The rim scales with the cell (RIM below),
+// so it stays a clear line at ten feet rather than desktop's fixed 2.6px.
 //
 // Both terms are custom properties on the element so they can be pushed live
 // over CDP against the real 1140x641 canvas. Apparent size across a room is
 // judged, never derived, and it has been derived wrong here before.
-const FILL = "var(--bp-void)";
+const FILL = "transparent";
 const INK = "var(--color-ink-muted)";
 
 // A fraction of the cell, never a literal px. Desktop's 2.6 was authored for its
 // own 181px cell; a literal here would render the same rim on a 220px floor and
 // on a 350px ceiling, so the numeral would look heavier on a handheld than on a
 // television for no reason anyone chose.
-const RIM = 0.016;
+const RIM = 0.014;
 
 // Opaque black because a mask reads alpha and nothing else. It is not a colour
 // the theme has any say in, and swapping it for a token that resolves to
 // anything translucent erases the numeral.
 //
-// A LEADING feather only. Desktop also fades the tail out from 54 percent, which
-// on this surface buys nothing: the poster is opaque and covers everything past
-// the gutter, so the tail fade is behind the art on every rank but 1, and on
-// rank 1 it eats the half of the glyph that carries its identity. What the
-// feather is actually for is the head: the glyph starts outside its own cell and
-// would otherwise put a hard vertical edge in the gap, a few px off the
-// neighbouring poster.
-const MASK = "linear-gradient(to right, transparent 0, black 10%, black 100%)";
+// Desktop's mask, feathered at both ends: the tail fades out under the poster.
+const MASK = "linear-gradient(to right, transparent 0, black 12%, black 54%, transparent 82%)";
 
 // TRAP, and it is the one a later polish pass will walk into. This mask is a
 // render surface per cell, so a ranked row carries ten of them. They are safe
@@ -58,6 +50,7 @@ export function BpRankNumeral({ rank, box }: { rank: number; box: BpArtBox }) {
   return (
     <span
       aria-hidden
+      data-bp-rank-numeral
       className="pointer-events-none absolute top-0 flex h-full select-none items-center leading-none"
       style={{
         insetInlineStart: rank === 1 ? "18%" : "-3%",
@@ -89,11 +82,37 @@ export function BpRankNumeral({ rank, box }: { rank: number; box: BpArtBox }) {
               opaque grey blot on top of the art, and only ever on the tenth
               card. Same fill as the rest of the numeral instead, so the overlap
               is seamless and nothing is painted that is not the numeral. */}
-          <span style={{ marginInlineStart: "-0.2em" }}>0</span>
+          <span style={{ marginInlineStart: "-0.2em", color: "var(--color-canvas)" }}>0</span>
         </>
       ) : (
         rank
       )}
+    </span>
+  );
+}
+
+const POSTER = bpBoxCss(BP_TILE_BOX.poster);
+
+/**
+ * Studio's number: solid, quiet and standing on the poster's foot, its end just behind the
+ * poster. Static for the same reason as the outlined one.
+ */
+export function BpStudioRankNumeral({ rank }: { rank: number }) {
+  return (
+    <span
+      aria-hidden
+      data-bp-rank-numeral
+      className="pointer-events-none absolute select-none whitespace-nowrap leading-none text-ink opacity-[0.26]"
+      style={{
+        // The tight spacing also pulls the last digit over the edge, so it ends behind the poster.
+        insetInlineEnd: `calc(${POSTER} + 2px)`,
+        bottom: "-0.13em",
+        fontWeight: 700,
+        fontSize: `calc(${POSTER} * 0.84)`,
+        letterSpacing: "-0.08em",
+      }}
+    >
+      {rank}
     </span>
   );
 }

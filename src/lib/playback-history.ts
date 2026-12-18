@@ -22,6 +22,7 @@ import {
   stremioProfileId,
 } from "./active-profile-id";
 import { cwProfileScope } from "./cw-profile";
+import { noteYearWatch } from "./year-in-review";
 
 type ActualPlaybackState = { actual?: ActualPlayback };
 
@@ -506,6 +507,7 @@ export function recordActualPlayback(playback: ActualPlayback): boolean {
   const safe = persistableActualPlayback(playback);
   if (!safe || !validActualPlayback(safe)) return false;
   playback = safe;
+  noteYearWatch(playback);
   const all = readAll();
   const key = entryKey(
     playback.src.meta.id,

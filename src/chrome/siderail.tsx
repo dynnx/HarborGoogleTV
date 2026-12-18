@@ -1,3 +1,4 @@
+import { PRIMARY_NAV_IDS } from "./navigation-policy";
 import { usePreviewNavCustomization } from "@/lib/theme-preview";
 import { useContextMenu } from "@/lib/context-menu";
 import { useState } from "react";
@@ -26,18 +27,6 @@ import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { close, minimize, toggleMaximize } from "@/lib/window";
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-
-const PRIMARY_IDS = new Set([
-  "home",
-  "discover",
-  "movies",
-  "shows",
-  "kids",
-  "anime",
-  "live",
-  "sports",
-  "vod",
-]);
 
 export function SideRail() {
   const editing = useNavEditMode();
@@ -72,9 +61,9 @@ export function SideRail() {
     useAvailableNavItems(),
     usePreviewNavCustomization(settings.navCustomization),
   );
-  const primary = items.filter((item) => PRIMARY_IDS.has(item.id) && isVisible(item));
+  const primary = items.filter((item) => PRIMARY_NAV_IDS.has(item.id) && isVisible(item));
   const secondary = items.filter(
-    (item) => item.id !== "settings" && !PRIMARY_IDS.has(item.id) && isVisible(item),
+    (item) => item.id !== "settings" && !PRIMARY_NAV_IDS.has(item.id) && isVisible(item),
   );
   const settingsItem = items.find((item) => item.id === "settings");
 

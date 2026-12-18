@@ -5,6 +5,7 @@ const store = createPluginStore<InstalledPlugin>("harbor-manga-plugins");
 
 export const subscribePlugins = store.subscribe;
 export const installedPluginsSync = store.pluginsSync;
+export const installedPluginsKnown = store.known;
 export const loadInstalledPlugins = store.loadPlugins;
 export const savePlugin = store.savePlugin;
 export const deletePlugin = store.deletePlugin;

@@ -132,6 +132,8 @@ export type PlayerBridge = {
   /** Commit the matching DOM position only after the native viewport has moved. */
   moveEmbeddedSurface?: (rect: PlayerEmbedRect, commit: () => void) => boolean;
   attach: (host: HTMLElement) => void;
+  /** The page's own <video>, when one plays the film: the AirPlay and Google Cast pickers act on it. */
+  mediaElement?: () => HTMLVideoElement | null;
   detach: () => void;
   load: (src: PlayerSource) => Promise<void>;
   // `reason` only names the caller in mpv's log (see pause-trace.ts); playback

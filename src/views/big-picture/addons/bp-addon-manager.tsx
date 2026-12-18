@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { Puzzle } from "lucide-react";
 import { resolveAddonLogo } from "@/components/addon-logo";
 import { isAddonEnabled } from "@/lib/addon-store";
 import { addonDescriptionText } from "@/lib/addons-store/describe";
@@ -10,6 +11,8 @@ import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { BpOnboardField } from "../onboarding/bp-onboard-field";
+import { BpsButton, BpsEmptyState, BpsSkeleton, useBpStudio } from "../studio";
+import { setBpFocus } from "../use-bp-focus";
 import { BpAddonActions, BpAddonSetup, type BpAddonAction } from "./bp-addon-dialogs";
 import { BpAddonRow } from "./bp-addon-row";
 import { useBpAddonDirectory } from "./use-bp-addon-directory";
@@ -25,8 +28,27 @@ const HIDDEN_CATEGORIES = new Set(["nsfw", "adult"]);
 // The directory names its categories in lower case.
 const titled = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 
+// The button pressed is about to go, so the pane's own pill takes the cursor first.
+function focusPane(id: string) {
+  const pill = document.querySelector<HTMLElement>(
+    `[data-bp-root] [data-bp-restore-key="addons-pane:${id}"]`,
+  );
+  if (pill) setBpFocus(pill, { silent: true });
+}
+
+function LoadingRows() {
+  return (
+    <div className="flex flex-col gap-[clamp(8px,1.1vh,15px)]">
+      {Array.from({ length: 5 }, (_, i) => (
+        <BpsSkeleton key={i} className="h-[clamp(68px,8.6vh,104px)] w-full" />
+      ))}
+    </div>
+  );
+}
+
 export function BpAddonManager() {
   const t = useBpT();
+  const studio = useBpStudio();
   const manager = useBpAddonManager();
   const categories = useCategories();
   const [pane, setPane] = useState<string>(INSTALLED);
@@ -35,6 +57,7 @@ export function BpAddonManager() {
   const [removing, setRemoving] = useState<ResolvedAddon | null>(null);
   const browsing = pane !== INSTALLED && pane !== LINK;
   const directory = useBpAddonDirectory(browsing ? pane : null);
+  const quiet = studio && browsing && directory.addons.length === 0;
   const root = document.querySelector("[data-bp-root]");
   const { installed, installedIds, busy } = manager;
 
@@ -114,7 +137,7 @@ export function BpAddonManager() {
             </p>
           </div>
 
-          <div data-bp-rail-row={0}>
+          <div data-bp-rail-row={0} className="[[data-bp-studio]_&]:pb-[clamp(8px,1.4vh,16px)]">
             <BpChipRow>
               {panes.map((one) => (
                 <BpChip
@@ -149,7 +172,32 @@ export function BpAddonManager() {
                 />
               );
             })}
-          {pane === INSTALLED && installed.length === 0 && (
+          {studio &&
+            pane === INSTALLED &&
+            installed.length === 0 &&
+            (manager.loading ? (
+              <LoadingRows />
+            ) : (
+              <div data-bp-rail-row={1}>
+                <BpsEmptyState
+                  icon={<Puzzle size={30} strokeWidth={1.8} />}
+                  title={t("No add-ons yet. Pick some from Top rated, or add one by its link.")}
+                  action={
+                    <BpsButton
+                      tone="primary"
+                      restoreKey="addons-empty:top"
+                      onSelect={() => {
+                        focusPane("top");
+                        setPane("top");
+                      }}
+                    >
+                      {t("Top rated")}
+                    </BpsButton>
+                  }
+                />
+              </div>
+            ))}
+          {!studio && pane === INSTALLED && installed.length === 0 && (
             <p className={NOTE}>
               {manager.loading
                 ? t("Looking for your add-ons…")
@@ -169,14 +217,25 @@ export function BpAddonManager() {
                 />
               </div>
               <div data-bp-rail-row={2}>
-                <BpChipRow>
-                  <BpChip
-                    label={busy === LINK ? t("Adding…") : t("Add this add-on")}
+                {studio ? (
+                  <BpsButton
+                    tone="primary"
                     disabled={busy !== null || !link.trim()}
                     restoreKey="addons-link:add"
                     onSelect={() => void manager.install(LINK, link)}
-                  />
-                </BpChipRow>
+                  >
+                    {busy === LINK ? t("Adding…") : t("Add this add-on")}
+                  </BpsButton>
+                ) : (
+                  <BpChipRow>
+                    <BpChip
+                      label={busy === LINK ? t("Adding…") : t("Add this add-on")}
+                      disabled={busy !== null || !link.trim()}
+                      restoreKey="addons-link:add"
+                      onSelect={() => void manager.install(LINK, link)}
+                    />
+                  </BpChipRow>
+                )}
               </div>
             </>
           )}
@@ -205,7 +264,7 @@ export function BpAddonManager() {
                 />
               );
             })}
-          {browsing && (directory.more || directory.failed) && (
+          {browsing && !quiet && (directory.more || directory.failed) && (
             <div data-bp-rail-row={directory.addons.length + 1}>
               <BpChipRow>
                 <BpChip
@@ -222,7 +281,38 @@ export function BpAddonManager() {
               </BpChipRow>
             </div>
           )}
-          {browsing && directory.addons.length === 0 && (
+          {quiet &&
+            (directory.loading ? (
+              <LoadingRows />
+            ) : (
+              <div data-bp-rail-row={1}>
+                <BpsEmptyState
+                  icon={<Puzzle size={30} strokeWidth={1.8} />}
+                  title={
+                    directory.failed
+                      ? t(
+                          "The add-on directory isn't answering. You can still add one by its link.",
+                        )
+                      : t("Nothing here right now.")
+                  }
+                  action={
+                    directory.failed || directory.more ? (
+                      <BpsButton
+                        tone="primary"
+                        restoreKey="addons-more"
+                        onSelect={() => {
+                          focusPane(pane);
+                          directory.next();
+                        }}
+                      >
+                        {directory.failed ? t("Try again") : t("Show more")}
+                      </BpsButton>
+                    ) : undefined
+                  }
+                />
+              </div>
+            ))}
+          {browsing && !studio && directory.addons.length === 0 && (
             <p className={NOTE}>
               {directory.loading
                 ? t("Loading add-ons…")

@@ -4,7 +4,8 @@ import { isAppliedAutoSync, useAutoSyncHandle } from "@/components/player/autosy
 import { loadSubPresets } from "@/lib/player/sub-presets";
 import { useSettings } from "@/lib/settings";
 import { useBpT } from "../bp-i18n";
-import { Chip, LABEL, NOTE, Row, SPIN, Stepper, offsetLabel } from "./bp-subtitle-parts";
+import { useBpStudio } from "../studio";
+import { Chip, Row, SPIN, Stepper, offsetLabel, useBpSubText } from "./bp-subtitle-parts";
 
 const DELAY_STEPS = [-1, -0.1, 0.1, 1];
 
@@ -22,6 +23,8 @@ export function BpSubtitleSync({
   onDelay: (sec: number) => void;
 }) {
   const t = useBpT();
+  const text = useBpSubText();
+  const studio = useBpStudio();
   const autoSync = useAutoSyncHandle();
   const busy = autoSync?.status === "analyzing" || autoSync?.status === "listening";
   const offset = offsetLabel(delaySec, t);
@@ -29,7 +32,7 @@ export function BpSubtitleSync({
   return (
     <>
       <Row>
-        <span className={LABEL}>{t("Auto sync")}</span>
+        <span className={text.label}>{t("Auto sync")}</span>
         <Chip
           label={busy ? t("Cancel sync") : t("Auto sync")}
           on={busy}
@@ -51,11 +54,11 @@ export function BpSubtitleSync({
         )}
       </Row>
       {autoSync?.status === "matched-embedded" && (
-        <p className={NOTE}>{t("Matched embedded subtitles")}</p>
+        <p className={text.note}>{t("Matched embedded subtitles")}</p>
       )}
-      {!canSync && <p className={NOTE}>{t("Needs an external subtitle")}</p>}
+      {!canSync && <p className={text.note}>{t("Needs an external subtitle")}</p>}
       <Row>
-        <span className={LABEL}>{t("Manual offset")}</span>
+        <span className={text.label}>{t("Manual offset")}</span>
         {DELAY_STEPS.map((step) => (
           <Chip
             key={step}
@@ -63,25 +66,33 @@ export function BpSubtitleSync({
             onPress={() => onDelay(Number((delaySec + step).toFixed(1)))}
           />
         ))}
-        <span className="shrink-0 px-[clamp(10px,1vw,20px)] font-display text-[clamp(24px,4vh,52px)] font-semibold tabular-nums text-ink">
+        <span
+          className={
+            studio
+              ? "shrink-0 px-[clamp(10px,1vw,20px)] text-[clamp(20px,3vh,36px)] font-semibold tabular-nums text-ink"
+              : "shrink-0 px-[clamp(10px,1vw,20px)] font-display text-[clamp(24px,4vh,52px)] font-semibold tabular-nums text-ink"
+          }
+        >
           {offset}
         </span>
         <Chip label={t("Reset")} onPress={() => onDelay(0)} />
       </Row>
-      <p className={NOTE}>{t("Subtitles late? Nudge plus. Early? Nudge minus.")}</p>
+      <p className={text.note}>{t("Subtitles late? Nudge plus. Early? Nudge minus.")}</p>
     </>
   );
 }
 
 export function BpSubtitleLook() {
   const t = useBpT();
+  const text = useBpSubText();
+  const studio = useBpStudio();
   const { settings, update } = useSettings();
   const presets = useMemo(() => loadSubPresets(), []);
 
   return (
     <>
       <Row>
-        <span className={LABEL}>{t("Presets")}</span>
+        <span className={text.label}>{t("Presets")}</span>
         {presets.map((p, i) => (
           <Chip key={p.id} label={p.name} seed={i === 0} onPress={() => update(p.values)} />
         ))}
@@ -110,7 +121,7 @@ export function BpSubtitleLook() {
         />
       </Row>
       <Row>
-        <span className={LABEL}>{t("Backing")}</span>
+        <span className={text.label}>{t("Backing")}</span>
         <Chip
           label={t("Shadow")}
           on={settings.subStyle === "shadow"}
@@ -135,7 +146,11 @@ export function BpSubtitleLook() {
       {/* The sample approximates mpv with CSS. The colours are user data written
           straight to the renderer, not UI styling, which is why they are the one
           place a raw value belongs. */}
-      <div className="mt-auto flex items-end justify-center rounded-[var(--bp-r-md)] bg-[var(--bp-void)] p-[clamp(20px,3vh,48px)]">
+      <div
+        className={`mt-auto flex items-end justify-center rounded-[var(--bp-r-md)] p-[clamp(20px,3vh,48px)] ${
+          studio ? "bg-canvas" : "bg-[var(--bp-void)]"
+        }`}
+      >
         <span
           className="text-center leading-tight"
           style={{

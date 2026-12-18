@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { WifiOff } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import type { LibraryItem } from "@/lib/stremio";
 import type { HomeRow } from "@/views/home/home-types";
-import { pushBigPicture } from "@/lib/big-picture";
+import { goBigPictureTab, pushBigPicture } from "@/lib/big-picture";
 import { isAndroidTv } from "@/lib/platform";
 import { useSettings, type StreamingService } from "@/lib/settings";
 import { useMobileCw, useMobileCwReady } from "@/views/mobile/mobile-cw-row";
@@ -17,11 +18,17 @@ import { useBpPagePhase } from "./bp-catalog-page";
 import { useBpRail } from "./use-bp-rail";
 import type { BpCollectionTarget } from "./use-bp-collections";
 import { BpRow, bpRowShape, useBpNumerals } from "./bp-row";
+import { BpOwnHomeRow } from "./bp-home-own-rows";
 import { BpBandIdentity } from "./bp-section";
 import { BpCollectionsRow } from "./bp-collections-row";
 import { BpLiveRow } from "./bp-live-row";
 import { BpServiceRow } from "./bp-service-row";
+import { BpStreamingRow } from "./bp-streaming-row";
+import { BpFeastRow, useBpChristmas } from "./bp-feast-row";
+import { bpChristmasPlace, bpRowMix, CHRISTMAS_ROW } from "./bp-home-mix";
+import { safeHomeRows } from "./bp-home-rows";
 import { useBpCatalog } from "./use-bp-catalog";
+import { bpOwnRowShown, useBpOwnRows } from "./use-bp-own-rows";
 import {
   bpHomeSignature,
   bpRailSignature,
@@ -32,6 +39,7 @@ import { useBpT } from "./bp-i18n";
 import { forgetBpPosition, forgetBpRowPosition } from "./bp-restore";
 import type { BpRowLead } from "./bp-row-header";
 import { BAND_SETTLE_MS, publishBpBand, useBpBandState } from "./use-bp-sections";
+import { BpsButton, BpsEmptyState, useBpStudio } from "./studio";
 
 const VISIBLE_ROWS = 60;
 const SERVICES_SLOT = 2;
@@ -57,6 +65,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     [cwAll, cwReady, cwHidden],
   );
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings } = useSettings();
   const numerals = useBpNumerals();
   const { band, art: bandArt } = useBpBandState(BAND_SETTLE_MS);
@@ -74,7 +83,23 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
   const showServices = services.length > 0;
   const showCollections = Boolean(settings.tmdbKey) && !collectionsHidden;
   const cwShown = !cwHidden && (!cwReady || cw.length > 0);
-  const signature = bpHomeSignature(cwShown, showServices, showCollections, rows);
+  // Harbor's own rows, Studio only. They never join `rows`: the hero, the Top 10 and the
+  // first ring all read its first entry.
+  const ownRows = useBpOwnRows(studio, cwAll, rows);
+  const christmasOn = useBpChristmas() && studio;
+  const layout = useMemo(() => safeHomeRows(settings.homeRows), [settings.homeRows]);
+  const christmas = christmasOn
+    ? bpChristmasPlace(
+        layout,
+        rows.map((row) => row.key),
+      )
+    : null;
+  const homeSignature = bpHomeSignature(cwShown, showServices, showCollections, rows);
+  const signature = bpRailSignature([
+    homeSignature,
+    ...ownRows.filter(bpOwnRowShown).map((row) => `${row.key}<${row.after ?? ""}`),
+    ...(christmas ? [`${CHRISTMAS_ROW}<${christmas.after ?? ""}`] : []),
+  ]);
   const pageRef = useRef<HTMLDivElement | null>(null);
   const phase = useBpPagePhase(pageRef);
   const { railRef, activeRow, railShift } = useBpRail(
@@ -143,6 +168,22 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     return <BpPageSkeleton topClass="pt-[var(--bp-page-top)]" />;
 
   if (failed && rows.length === 0 && cw.length === 0) {
+    if (studio)
+      return (
+        <BpsEmptyState
+          className="h-full"
+          icon={<WifiOff size={28} strokeWidth={1.8} />}
+          title={t("Couldn't load your catalogs")}
+          description={t(
+            "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
+          )}
+          action={
+            <BpsButton tone="primary" autofocus onSelect={() => goBigPictureTab("settings")}>
+              {t("Open settings")}
+            </BpsButton>
+          }
+        />
+      );
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
         <h2 className="font-display text-[clamp(20px,3vh,38px)] font-semibold text-ink">
@@ -160,6 +201,35 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
   // Indices come from position in this list, never from arithmetic: a gap in
   // data-bp-rail-row is what breaks vertical navigation outright.
   const entries: BpRailEntry[] = [];
+  // Pushed even when empty, as every other row here, so none of them renumbers the rest.
+  const pushOwnRows = (after: string | null, band: BpRailEntry["band"]) => {
+    for (const row of ownRows) {
+      if (row.after !== after) continue;
+      entries.push({
+        key: row.key,
+        band: row.key === "home-manga" ? "reading" : band,
+        node: <BpOwnHomeRow row={row} />,
+      });
+    }
+  };
+
+  const pushChristmas = (after: string | null, band: BpRailEntry["band"]) => {
+    if (!christmas || christmas.after !== after) return;
+    entries.push({
+      key: CHRISTMAS_ROW,
+      band,
+      node: (
+        <BpFeastRow
+          title={layout.renamed[CHRISTMAS_ROW] ?? t("Christmas Picks")}
+          onSelect={onSelect}
+        />
+      ),
+    });
+  };
+  const pushAfter = (row: HomeRow, band: BpRailEntry["band"]) => {
+    pushOwnRows(row.key, band);
+    pushChristmas(row.key, band);
+  };
 
   // Pushed UNCONDITIONALLY, so a hidden row keeps its index (BpCwRow returns null and
   // empty:hidden collapses the wrapper) instead of renumbering every row below it.
@@ -177,7 +247,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
           autofocusFirst={seedRow === "cw"}
           lead={{
             rowKey: "cw",
-            title: t("Jump back in"),
+            title: studio ? t("Continue Watching") : t("Jump back in"),
             action: t("Your library"),
             tab: "library",
           }}
@@ -186,10 +256,25 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     });
   }
 
+  pushOwnRows(null, "resume");
+
   entries.push({
     key: "services",
-    band: "services",
-    node: showServices ? (
+    // Studio's row holds titles, so the hero speaks for the card under the ring.
+    band: studio ? "catalog" : "services",
+    node: !showServices ? null : studio ? (
+      <BpStreamingRow
+        services={services}
+        onSelect={onSelect}
+        onOpen={openService}
+        lead={{
+          rowKey: "services",
+          title: t("Streaming"),
+          action: t("See all"),
+          tab: "settings",
+        }}
+      />
+    ) : (
       <BpServiceRow
         services={services}
         onOpen={openService}
@@ -200,8 +285,9 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
           tab: "settings",
         }}
       />
-    ) : null,
+    ),
   });
+  pushChristmas(null, "catalog");
 
   // Pushed unconditionally: BpLiveRow renders nothing without playlists, and the
   // empty wrapper collapses via empty:hidden, so rail indices stay contiguous
@@ -222,22 +308,33 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     ),
   });
 
+  // Desktop home.tsx draws the first catalog row as a numbered Top 10 unless
+  // Home is in classic mode, titled "Top 10 …" when its name has no "top".
+  const topFirst = settings.homeMode !== "classic" && (rows[0]?.metas.length ?? 0) >= 10;
   head.forEach((row, i) => {
+    const top = topFirst && i === 0;
+    const title = !top
+      ? row.name
+      : row.name.toLowerCase().includes("top")
+        ? t(row.name)
+        : t("Top 10 {name}", { name: t(row.name) });
     entries.push({
       key: row.key,
       band: "catalog",
       node: (
         <BpRow
-          title={row.name}
+          title={title}
           metas={row.metas}
           row={row}
-          shape={bpRowShape(row, numerals)}
+          shape={top ? "rank" : bpRowShape(row, numerals)}
           onSelect={onSelect}
           autofocusFirst={seedRow === "catalog" && i === 0}
           lead={catalogLead(row)}
+          mix={studio ? bpRowMix(row.key) : undefined}
         />
       ),
     });
+    pushAfter(row, "catalog");
   });
 
   entries.push({
@@ -268,10 +365,13 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
           shape={bpRowShape(row, numerals)}
           onSelect={onSelect}
           lead={catalogLead(row)}
+          mix={studio ? bpRowMix(row.key) : undefined}
         />
       ),
     });
+    pushAfter(row, "more");
   }
+  for (const row of rows.slice(VISIBLE_ROWS)) pushAfter(row, "more");
 
   return (
     <div ref={pageRef} className="relative flex h-full flex-col">

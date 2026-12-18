@@ -23,7 +23,7 @@ const LIST =
   "-mx-[16px] flex max-h-[36vh] flex-col gap-[clamp(7px,0.8vh,13px)] overflow-y-auto px-[16px] py-[clamp(12px,1.4vh,20px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 const field = (lit: boolean) =>
-  `flex h-[clamp(48px,6vh,70px)] min-w-0 flex-1 items-center gap-[clamp(9px,0.8vw,16px)] rounded-[var(--bp-r-md)] border bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] ${lit ? "border-[var(--bp-focus-stroke)]" : "border-[var(--bp-edge-2)]"}`;
+  `bp-sp-field flex h-[clamp(48px,6vh,70px)] min-w-0 flex-1 items-center gap-[clamp(9px,0.8vw,16px)] rounded-[var(--bp-r-md)] border bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] ${lit ? "border-[var(--bp-focus-stroke)]" : "border-[var(--bp-edge-2)]"}`;
 
 const INPUT =
   "min-w-0 flex-1 bg-transparent text-[calc(clamp(17px,2.4vh,31px)*var(--bp-up,1))] font-semibold text-ink outline-none placeholder:text-ink-subtle";
@@ -90,7 +90,7 @@ export function BpSportsAddonListings({
       {typing && (
         <div data-bp-row style={BP_ADDON_FLUSH}>
           <div data-bp-scroll-x className="flex items-center gap-[clamp(9px,0.9vw,16px)]">
-            <span className={field(lit)}>
+            <span data-lit={lit} className={field(lit)}>
               <Search size={20} strokeWidth={2.2} className="shrink-0 text-ink-subtle" />
               <input
                 ref={fieldRef}
@@ -188,7 +188,7 @@ export function BpSportsAddonListings({
         data-bp-row
         data-bp-scroll-x
         style={BP_ADDON_FLUSH}
-        className="flex shrink-0 gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="bp-sp-strip flex shrink-0 gap-[clamp(9px,0.9vw,16px)] overflow-x-auto py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {rows.length > 0 && (
           <button

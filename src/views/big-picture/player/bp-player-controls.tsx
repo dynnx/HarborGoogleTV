@@ -3,6 +3,7 @@ import { SkipBackIcon, SkipIcon } from "@/components/icons/harbor-glyphs";
 import { useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 import type { BpPlayback } from "./use-bp-playback";
 
 const ROUND =
@@ -17,6 +18,9 @@ const ROUND =
 const SECONDARY =
   "h-[clamp(48px,5.6vh,68px)] w-[clamp(48px,5.6vh,68px)] border border-[var(--bp-edge-2)] bg-[var(--bp-void)]/70 text-ink";
 const PRIMARY = "h-[clamp(56px,6.6vh,82px)] w-[clamp(56px,6.6vh,82px)] bg-[var(--bp-on)] text-ink";
+const S_SECONDARY =
+  "h-[clamp(48px,5.6vh,68px)] w-[clamp(48px,5.6vh,68px)] bg-[var(--bp-on)]/85 text-ink";
+const S_PRIMARY = "h-[clamp(56px,6.6vh,82px)] w-[clamp(56px,6.6vh,82px)] bg-ink text-canvas";
 
 function BpControl({
   label,
@@ -35,6 +39,8 @@ function BpControl({
   onPress: () => void;
   children: React.ReactNode;
 }) {
+  const studio = useBpStudio();
+  const look = primary ? (studio ? S_PRIMARY : PRIMARY) : studio ? S_SECONDARY : SECONDARY;
   return (
     <button
       type="button"
@@ -50,7 +56,7 @@ function BpControl({
         SFX.click();
         onPress();
       }}
-      className={`${ROUND} ${primary ? PRIMARY : SECONDARY} ${disabled ? "opacity-35" : ""}`}
+      className={`${ROUND} ${look} ${disabled ? "opacity-35" : ""}`}
     >
       {children}
     </button>

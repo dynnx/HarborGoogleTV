@@ -56,7 +56,7 @@ export function BpStepLayout() {
                   // dead button on the one screen with two cells and no skip.
                   advanceBpOnboardRing();
                 }}
-                className={`flex min-w-0 flex-1 flex-col gap-[clamp(10px,1.3vh,18px)] rounded-[var(--bp-r-md)] border p-[clamp(14px,1.4vw,28px)] text-start transition-colors duration-[var(--bp-dur-fast)] ${
+                className={`flex min-w-0 flex-1 flex-col gap-[clamp(10px,1.3vh,18px)] rounded-[var(--bp-r-md)] border [[data-bp-studio]_&]:border-transparent p-[clamp(14px,1.4vw,28px)] text-start transition-colors duration-[var(--bp-dur-fast)] ${
                   selected
                     ? "border-transparent bg-[var(--bp-glass)]"
                     : "border-[var(--bp-edge)] bg-[var(--bp-panel)]"

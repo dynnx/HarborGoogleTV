@@ -1,4 +1,9 @@
-export type BpPosition = { key: string; scrollTop: number };
+export type BpPosition = {
+  key: string;
+  scrollTop: number;
+  /** The same card can stand in two rows, so the row it was left in goes first. */
+  row?: string;
+};
 
 const positions = new Map<string, BpPosition>();
 

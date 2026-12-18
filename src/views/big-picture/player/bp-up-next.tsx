@@ -15,8 +15,10 @@ import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "../bp-art";
 import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
 import { bpOverscan } from "../bp-safe-area";
+import { useBpStudio } from "../studio";
 import { BP_TOKENS, ensureBigPictureTokens } from "../bp-tokens";
 import { useBpPlayerOptional } from "./bp-player-context";
+import { S_PILL_MAIN, S_PILL_QUIET } from "./bp-player-studio";
 
 const RING_R = 19;
 const RING_C = 2 * Math.PI * RING_R;
@@ -109,6 +111,7 @@ export function BpUpNext({
   seedFocus?: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const shell = useBpPlayerOptional();
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -145,6 +148,7 @@ export function BpUpNext({
     <div
       ref={rootRef}
       data-bp-player-surface="true"
+      data-bp-studio={studio ? "" : undefined}
       style={bpSurfaceVars()}
       className="pointer-events-none absolute inset-0 z-30"
     >
@@ -157,10 +161,10 @@ export function BpUpNext({
         }`}
         style={{
           bottom: BP_STAGE_BOTTOM,
-          borderRadius: "var(--bp-r-lg)",
-          border: "1px solid var(--bp-edge-2)",
+          borderRadius: studio ? "var(--bps-r-dialog)" : "var(--bp-r-lg)",
+          border: studio ? undefined : "1px solid var(--bp-edge-2)",
           background: "var(--bp-panel-2)",
-          boxShadow: "0 40px 120px -30px rgba(0, 0, 0, 0.9)",
+          boxShadow: studio ? undefined : "0 40px 120px -30px rgba(0, 0, 0, 0.9)",
         }}
       >
         <div className="flex items-start gap-[clamp(13px,1.3vw,26px)] p-[clamp(14px,1.7vh,26px)]">
@@ -176,7 +180,13 @@ export function BpUpNext({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span className="grid h-full place-items-center px-2 text-center text-[clamp(11px,1.45vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+              <span
+                className={
+                  studio
+                    ? "grid h-full place-items-center px-2 text-center text-[clamp(13px,1.8vh,20px)] font-medium text-ink-muted"
+                    : "grid h-full place-items-center px-2 text-center text-[clamp(11px,1.45vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
+                }
+              >
                 {epLabel}
               </span>
             )}
@@ -184,13 +194,23 @@ export function BpUpNext({
 
           <div className="flex min-w-0 flex-1 flex-col gap-[clamp(4px,0.6vh,10px)]">
             <div className="flex items-start justify-between gap-[clamp(8px,0.8vw,16px)]">
-              <span className="pt-[2px] text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.14em] text-ink-subtle">
+              <span
+                className={
+                  studio
+                    ? "pt-[2px] text-[clamp(14px,1.95vh,21px)] font-medium text-ink-muted"
+                    : "pt-[2px] text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.14em] text-ink-subtle"
+                }
+              >
                 {t("Up Next")}
               </span>
               <CountdownRing seconds={seconds} progress={progress} ticking={visible} />
             </div>
 
-            <h3 className="line-clamp-2 font-display text-[clamp(16px,2.35vh,32px)] font-semibold leading-[1.15] tracking-[-0.01em] text-ink">
+            <h3
+              className={`line-clamp-2 text-[clamp(16px,2.35vh,32px)] font-semibold leading-[1.15] tracking-[-0.01em] text-ink ${
+                studio ? "" : "font-display"
+              }`}
+            >
               {title}
             </h3>
 
@@ -214,7 +234,7 @@ export function BpUpNext({
                   SFX.click();
                   onPlay();
                 }}
-                className={`${ACTION} bg-[var(--bp-on)] text-ink`}
+                className={studio ? S_PILL_MAIN : `${ACTION} bg-[var(--bp-on)] text-ink`}
               >
                 <Play size={20} className="fill-current" strokeWidth={0} />
                 {t("Play now")}
@@ -236,7 +256,9 @@ export function BpUpNext({
                     SFX.close();
                     onCancel();
                   }}
-                  className={`${ACTION} border border-[var(--bp-edge-2)] text-ink`}
+                  className={
+                    studio ? S_PILL_QUIET : `${ACTION} border border-[var(--bp-edge-2)] text-ink`
+                  }
                 >
                   <X size={20} strokeWidth={2.6} />
                   {t("Keep watching")}

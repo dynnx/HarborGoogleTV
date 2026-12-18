@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { bpBoxPx, bpCardArt, bpViewportWidth, type BpArtBox } from "./bp-art";
 import { bpBootSplashDismiss, bpBootSplashUp } from "./bp-boot-splash";
 import { bpIntroPoolLoad } from "./bp-intro-pool";
+import { useBpStudio } from "./studio";
 
 const COLUMNS = 8;
 const PER_COLUMN = 6;
@@ -59,6 +60,8 @@ function BpIntroColumn({ idx, posters }: { idx: number; posters: string[] }) {
 }
 
 export function BpIntro({ pool, leaving }: { pool: Meta[]; leaving: boolean }) {
+  // Studio opens on a flat page: the mark and a thin ring, no poster wall.
+  const studio = useBpStudio();
   const frozen = useRef<string[] | null>(null);
   // Read once, at the first render, so the mosaic is never blank while the
   // shell is still fetching rows. Reading it inside the effect below would be
@@ -102,7 +105,7 @@ export function BpIntro({ pool, leaving }: { pool: Meta[]; leaving: boolean }) {
     >
       {/* Not on a television: ninety-six posters and eight drifting columns, decoded
           and painted in the seconds home needs to build itself behind them. */}
-      {!isAndroidTv() && (
+      {!isAndroidTv() && !studio && (
         <div className="absolute inset-0 flex gap-[clamp(10px,1vw,20px)] px-[clamp(10px,1vw,20px)] opacity-[0.5] [animation:bp-intro-bed_1400ms_var(--bp-ease)_both] motion-reduce:[animation:none]">
           {Array.from({ length: COLUMNS }, (_, col) => (
             <BpIntroColumn key={col} idx={col} posters={posters} />
@@ -110,13 +113,15 @@ export function BpIntro({ pool, leaving }: { pool: Meta[]; leaving: boolean }) {
         </div>
       )}
 
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, color-mix(in oklab, var(--bp-void) 62%, transparent) 0%, color-mix(in oklab, var(--bp-void) 88%, transparent) 52%, var(--bp-void) 100%)",
-        }}
-      />
+      {!studio && (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, color-mix(in oklab, var(--bp-void) 62%, transparent) 0%, color-mix(in oklab, var(--bp-void) 88%, transparent) 52%, var(--bp-void) 100%)",
+          }}
+        />
+      )}
 
       <div className="relative flex h-full flex-col items-center justify-center gap-[clamp(28px,4.5vh,64px)]">
         <CustomArtwork

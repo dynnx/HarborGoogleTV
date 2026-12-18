@@ -3,6 +3,7 @@ import { Delete, Space, X } from "lucide-react";
 import { isAndroid } from "@/lib/platform";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 
 const LETTERS = [
   "1234567890".split(""),
@@ -37,6 +38,7 @@ function Key({
   disabled?: boolean;
   children?: React.ReactNode;
 }) {
+  const studio = useBpStudio();
   return (
     <button
       type="button"
@@ -49,7 +51,11 @@ function Key({
         SFX.click();
         onPress();
       }}
-      className="flex h-[clamp(44px,5.4vh,64px)] min-w-[44px] flex-1 items-center justify-center rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel-2)] text-[clamp(14px,2.15vh,25px)] font-semibold text-ink transition-[transform,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)]"
+      className={`flex h-[clamp(44px,5.4vh,64px)] min-w-[44px] flex-1 items-center justify-center rounded-[var(--bp-r-sm)] border text-ink transition-[transform,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] ${
+        studio
+          ? "border-transparent bg-[var(--bp-on)] text-[clamp(17px,2.6vh,28px)] font-medium"
+          : "border-[var(--bp-edge)] bg-[var(--bp-panel-2)] text-[clamp(14px,2.15vh,25px)] font-semibold"
+      }`}
       style={wide ? { flexGrow: wide } : undefined}
     >
       {children ?? label}

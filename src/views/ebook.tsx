@@ -2477,12 +2477,21 @@ function EBookChapterSection({
   );
 }
 
+/** Some sources send the exact moment, others words of their own such as "2 days ago". */
+function chapterDate(value: string | undefined): string | undefined {
+  if (!value || !/^\d{4}-\d{2}-\d{2}T/.test(value)) return value;
+  const at = new Date(value);
+  if (Number.isNaN(at.getTime())) return value;
+  return at.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
+
 function EBookChapterMeta({ chapter }: { chapter: EBookChapter }) {
   const t = useT();
+  const published = chapterDate(chapter.publishAt);
   return (
     <span className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-ink-subtle">
-      {chapter.publishAt && <span className="shrink-0">{chapter.publishAt}</span>}
-      {chapter.publishAt && chapter.views !== undefined && <span aria-hidden>·</span>}
+      {published && <span className="shrink-0">{published}</span>}
+      {published && chapter.views !== undefined && <span aria-hidden>·</span>}
       {chapter.views !== undefined && (
         <span className="shrink-0">
           {t("{count} views", {

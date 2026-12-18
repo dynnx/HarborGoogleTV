@@ -204,16 +204,19 @@ function ChapterMeta({ chapter }: { chapter: MangaChapter }) {
   return (
     <span className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-ink-subtle">
       {group && (
-        <span className="shrink-0 rounded-full bg-accent/12 px-2 py-[3px] text-[11px] font-semibold text-accent ring-1 ring-accent/25">
+        <span
+          title={group}
+          className="min-w-0 truncate rounded-full bg-accent/12 px-2 py-[3px] text-[11px] font-semibold text-accent ring-1 ring-inset ring-accent/25"
+        >
           {group}
         </span>
       )}
       {group && rel && (
-        <span aria-hidden className="text-ink-subtle/50">
+        <span aria-hidden className="shrink-0 text-ink-subtle/50">
           ·
         </span>
       )}
-      {rel && <span className="shrink-0">{rel}</span>}
+      {rel && <span className="shrink-0 whitespace-nowrap">{rel}</span>}
     </span>
   );
 }
@@ -364,6 +367,7 @@ export function ChapterList({
   everyCopy = false,
   sources,
   pending = false,
+  unanswered = false,
   onRefresh,
   scrollRoot,
 }: {
@@ -383,6 +387,8 @@ export function ChapterList({
   /** The choice of source, above the chapters. */
   sources?: ReactNode;
   pending?: boolean;
+  /** A source gave no answer, which the sources above already say. */
+  unanswered?: boolean;
   onRefresh?: () => void;
   scrollRoot?: RefObject<HTMLElement | null>;
 }) {
@@ -549,20 +555,22 @@ export function ChapterList({
           {refreshButton}
         </div>
         {sources}
-        <div className="rounded-2xl border border-edge-soft bg-surface/40 px-6 py-14 text-center">
-          {pending ? (
-            <p className="flex items-center justify-center gap-2 text-[15px] text-ink-muted">
-              <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
-              {t("Loading chapters...")}
-            </p>
-          ) : (
-            <p className="text-[15px] text-ink-muted">
-              {t("No chapters available in {lang} from this source.", {
-                lang: languageName(selectedLang),
-              })}
-            </p>
-          )}
-        </div>
+        {(pending || !unanswered) && (
+          <div className="rounded-2xl border border-edge-soft bg-surface/40 px-6 py-14 text-center">
+            {pending ? (
+              <p className="flex items-center justify-center gap-2 text-[15px] text-ink-muted">
+                <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
+                {t("Loading chapters...")}
+              </p>
+            ) : (
+              <p className="text-[15px] text-ink-muted">
+                {t("No chapters available in {lang} from this source.", {
+                  lang: languageName(selectedLang),
+                })}
+              </p>
+            )}
+          </div>
+        )}
       </section>
     );
   }
@@ -601,17 +609,13 @@ export function ChapterList({
           cur ? "bg-accent/5" : ""
         }`}
       >
-        {!cur && isRead(c) && (
-          <span className="absolute end-3 top-2">
-            <ReadTag />
-          </span>
-        )}
-        <div className="flex min-w-0 flex-col gap-0.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <div className="flex items-center gap-2">
             <span className={`text-[12px] ${cur ? "text-accent" : "text-ink-subtle"}`}>
               {c.chapter == null ? t("Oneshot") : t("Ch. {n}", { n: c.chapter })}
             </span>
             {c.id === animeEndId && <AnimeEndTag />}
+            {!cur && isRead(c) && <ReadTag />}
           </div>
           <span className="truncate text-[16px] font-semibold text-ink">
             {c.title?.trim() ? c.title : chapterLabel(c.chapter)}
@@ -622,7 +626,7 @@ export function ChapterList({
             </div>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex max-w-[55%] shrink-0 items-center gap-2.5">
           <ChapterMeta chapter={c} />
           <ChapterDownloadButton
             mangaId={mangaId ?? ""}
@@ -897,17 +901,13 @@ export function ChapterList({
                   cur ? "border-accent/70" : "border-edge-soft hover:border-edge"
                 }`}
               >
-                {!cur && isRead(c) && (
-                  <span className="absolute end-3 top-2.5">
-                    <ReadTag />
-                  </span>
-                )}
                 <div className="flex flex-col gap-0.5">
                   <div className="flex items-center gap-2">
                     <span className={`text-[12px] ${cur ? "text-accent" : "text-ink-subtle"}`}>
                       {c.chapter == null ? t("Oneshot") : t("Ch. {n}", { n: c.chapter })}
                     </span>
                     {c.id === animeEndId && <AnimeEndTag />}
+                    {!cur && isRead(c) && <ReadTag />}
                   </div>
                   <span className="line-clamp-1 text-[15px] font-semibold text-ink">
                     {c.title?.trim() ? c.title : chapterLabel(c.chapter)}

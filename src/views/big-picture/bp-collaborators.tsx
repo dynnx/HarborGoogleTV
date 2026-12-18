@@ -3,9 +3,11 @@ import { pushBigPicture } from "@/lib/big-picture";
 import { IMG } from "@/lib/providers/tmdb/tmdb-client";
 import { SFX } from "@/lib/sfx";
 import { COLLAB_RAIL_MIN, type Collaborator } from "@/views/person/collaborator-rank";
-import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
+import { BP_TILE_BOX, bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
 import { BpArt } from "./bp-art-img";
 import { useBpT } from "./bp-i18n";
+import { BP_DETAIL_HEADING, BP_DETAIL_TRACK } from "./detail/bp-detail-chrome";
+import { BpsPosterCard, useBpStudio } from "./studio";
 
 const BOX: BpArtBox = { min: 124, vw: 10, max: 196 };
 const CELL = bpBoxCss(BOX);
@@ -67,6 +69,24 @@ function BpCollaboratorCard({ person }: { person: Collaborator }) {
   );
 }
 
+function StudioCollaboratorCard({ person }: { person: Collaborator }) {
+  const t = useBpT();
+  const shared = t("{n} titles together", { n: person.titles });
+  return (
+    <BpsPosterCard
+      title={person.name}
+      subtitle={person.role ? `${person.role} · ${shared}` : shared}
+      image={
+        person.profilePath
+          ? bpCardArt(`${IMG}/w342${person.profilePath}`, bpBoxPx(BP_TILE_BOX.poster))
+          : undefined
+      }
+      restoreKey={`bp-collab:${person.id}`}
+      onSelect={() => pushBigPicture({ kind: "person", personId: person.id, name: person.name })}
+    />
+  );
+}
+
 // No skeleton on purpose. The rail legitimately resolves to nothing below
 // COLLAB_RAIL_MIN, and a shimmer that sometimes vanishes reads worse than a row
 // that quietly appears. Callers still push this row unconditionally so its
@@ -74,7 +94,21 @@ function BpCollaboratorCard({ person }: { person: Collaborator }) {
 // focusable is stepped over, a missing index is a dead end.
 export function BpCollaboratorRow({ people }: { people: Collaborator[] }) {
   const t = useBpT();
+  const studio = useBpStudio();
   if (people.length < COLLAB_RAIL_MIN) return null;
+
+  if (studio) {
+    return (
+      <section data-bp-row data-bp-row-key="collaborators" className="relative">
+        <h2 className={BP_DETAIL_HEADING}>{t("Frequent Collaborators")}</h2>
+        <div data-bp-scroll-x className={BP_DETAIL_TRACK}>
+          {people.map((p) => (
+            <StudioCollaboratorCard key={p.id} person={p} />
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section data-bp-row data-bp-row-key="collaborators" className="relative">

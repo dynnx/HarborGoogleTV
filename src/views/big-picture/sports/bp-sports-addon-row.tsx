@@ -14,7 +14,7 @@ import type { BpSportsAddonSources } from "./bp-sports-addon-sources";
 const SHOWN = 8;
 
 const TILE =
-  "flex min-h-[clamp(64px,7vh,92px)] w-[clamp(250px,22vw,420px)] shrink-0 items-center gap-[clamp(11px,0.9vw,18px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(13px,1.1vw,22px)] py-[clamp(11px,1.2vh,19px)] text-start";
+  "bp-sp-card flex min-h-[clamp(64px,7vh,92px)] w-[clamp(250px,22vw,420px)] shrink-0 items-center gap-[clamp(11px,0.9vw,18px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(13px,1.1vw,22px)] py-[clamp(11px,1.2vh,19px)] text-start";
 
 export function BpSportsAddonRow({
   sources,

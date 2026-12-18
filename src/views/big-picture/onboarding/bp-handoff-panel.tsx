@@ -27,7 +27,7 @@ export function BpHandoffPanel({
     <div className="flex shrink-0 flex-wrap items-center gap-[clamp(14px,1.8vw,34px)]">
       <div
         key={codeDisplay ?? "idle"}
-        className="flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] [animation:bp-code-in_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+        className="flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] [[data-bp-studio]_&]:border-0 [animation:bp-code-in_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
         style={{ width: SIDE, height: SIDE, background: live ? QR_LIGHT : "var(--bp-panel)" }}
       >
         {live && qr ? (
@@ -48,7 +48,7 @@ export function BpHandoffPanel({
 
       <div className="flex min-w-0 flex-col gap-[clamp(7px,0.9vh,14px)]">
         {codeDisplay ? (
-          <span className="font-display text-[clamp(24px,3.7vh,50px)] font-semibold leading-none tracking-[0.1em] text-ink">
+          <span className="font-display text-[clamp(24px,3.7vh,50px)] font-semibold leading-none tracking-[0.1em] text-ink [[data-bp-studio]_&]:tracking-[0.05em]">
             {codeDisplay}
           </span>
         ) : (

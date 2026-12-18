@@ -24,21 +24,22 @@ import { setSecondarySub } from "@/lib/player/secondary-sub";
 import { useSettings } from "@/lib/settings";
 import { splitTracksByPreferredLanguage } from "@/lib/subtitles/language";
 import { subtitleTrackLanguageLabel } from "@/lib/subtitles/track-label";
+import { pushBpBack } from "../bp-back";
 import { setBpFocus } from "../bp-focus-core";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
+import { S_CARD, S_SCRIM, S_TITLE } from "./bp-player-studio";
 import { BpSubtitleFind, type BpSubtitleTarget } from "./bp-subtitle-find";
 import {
   Chip,
   HIDE_BAR,
-  LABEL,
-  MUTED,
-  NOTE,
   Row,
   SPIN,
   SubLine,
   offsetLabel,
   tagsOf,
   trackDetail,
+  useBpSubText,
 } from "./bp-subtitle-parts";
 import { BpSubtitleLook, BpSubtitleSync } from "./bp-subtitle-tune";
 
@@ -57,7 +58,14 @@ const ALL = "__all__";
 
 export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
   const t = useBpT();
+  const studio = useBpStudio();
+  const text = useBpSubText();
   const { onClose, tracks, selectedId, onSelect, onDelay, onAddSubtitle, delaySec } = props;
+  const claim = useCallback(() => {
+    onClose();
+    return true;
+  }, [onClose]);
+  useEffect(() => pushBpBack(claim), [claim]);
   const { settings } = useSettings();
   // Harbor can't see which subtitles the user's own mpv has, so this list stays empty then.
   const externalMpv = externalMpvEnabled(settings);
@@ -183,16 +191,32 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="absolute inset-0 flex items-center justify-center bg-[var(--bp-void)]/88 [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+      className={
+        studio
+          ? S_SCRIM
+          : "absolute inset-0 flex items-center justify-center bg-[var(--bp-void)]/88 [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+      }
     >
-      <div className="flex h-[min(86vh,900px)] w-[min(92vw,1180px)] flex-col overflow-hidden rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(20px,2.2vw,44px)] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)] [animation:bp-enter_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]">
+      <div
+        className={
+          studio
+            ? `${S_CARD} h-[min(86vh,900px)] w-[min(92vw,1180px)] px-[clamp(20px,2.2vw,44px)]`
+            : "flex h-[min(86vh,900px)] w-[min(92vw,1180px)] flex-col overflow-hidden rounded-[var(--bp-r-lg)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(20px,2.2vw,44px)] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)] [animation:bp-enter_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+        }
+      >
         <header className="flex shrink-0 flex-col gap-[clamp(3px,0.4vh,7px)] pt-[clamp(20px,2.6vh,40px)]">
-          <h2 className="flex items-center gap-[clamp(8px,0.8vw,15px)] font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-            <Captions size={28} strokeWidth={2} />
+          <h2
+            className={
+              studio
+                ? S_TITLE
+                : "flex items-center gap-[clamp(8px,0.8vw,15px)] font-display text-[clamp(20px,2.9vh,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink"
+            }
+          >
+            {!studio && <Captions size={28} strokeWidth={2} />}
             {t("Subtitles")}
           </h2>
           <p
-            className={`line-clamp-1 ${MUTED}`}
+            className={`line-clamp-1 ${text.muted}`}
           >{`${context} · ${selected ? variantTitle(selected) : t("Off")} · ${offset}`}</p>
         </header>
 
@@ -207,19 +231,19 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
         <div
           data-bp-lane
           data-bp-scroll-y
-          className={`flex min-h-0 flex-1 flex-col gap-[clamp(8px,0.9vh,14px)] overflow-y-auto pt-[clamp(6px,1vh,14px)] pb-[clamp(20px,2.4vh,36px)] ${HIDE_BAR}`}
+          className={`flex min-h-0 flex-1 flex-col gap-[clamp(8px,0.9vh,14px)] overflow-y-auto pt-[clamp(6px,1vh,14px)] pb-[clamp(20px,2.4vh,36px)] ${HIDE_BAR} ${studio ? "-mx-[8px] px-[8px]" : ""}`}
         >
           {lane === "tracks" && (
             <>
               {externalMpv && (
-                <p className={NOTE}>
+                <p className={text.note}>
                   {t(
                     "Harbor sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
                   )}
                 </p>
               )}
               <Row>
-                <span className={LABEL}>{t("Languages")}</span>
+                <span className={text.label}>{t("Languages")}</span>
                 <Chip
                   label={`${t("All languages")} ${langTracks.length}`}
                   on={activeLang === ALL}
@@ -236,7 +260,7 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
                 ))}
               </Row>
               <Row>
-                <span className={LABEL}>{t("Filters")}</span>
+                <span className={text.label}>{t("Filters")}</span>
                 <Chip label={t("All")} on={source === "all"} onPress={() => setSource("all")} />
                 <Chip
                   label={t("Embedded")}
@@ -277,10 +301,10 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
                   onPress={() => void loadLocal()}
                 />
               </Row>
-              {localError && <p className={NOTE}>{localError}</p>}
+              {localError && <p className={text.note}>{localError}</p>}
               {better && (
                 <Row>
-                  <span className={LABEL}>{t("Better match")}</span>
+                  <span className={text.label}>{t("Better match")}</span>
                   <Chip
                     label={variantTitle(better.track)}
                     onPress={() => onSelect(better.track.id)}
@@ -341,13 +365,13 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
                 );
               })}
               {visible.length === 0 && !externalMpv && (
-                <p className={NOTE}>
+                <p className={text.note}>
                   {t("No tracks match these filters. Try toggling HI/SDH or Forced.")}
                 </p>
               )}
               {hidden.length > 0 && (
                 <Row>
-                  <span className={MUTED}>
+                  <span className={text.muted}>
                     {t("{count} hidden by Subtitle languages in Settings", {
                       count: hidden.length,
                     })}

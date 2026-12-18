@@ -6,6 +6,7 @@ import { FiltersTab } from "./streaming-sources-panel/filters-tab";
 import { SortingTab } from "./streaming-sources-panel/sorting-tab";
 import { PickerTab } from "./streaming-sources-panel/picker-tab";
 import { HomeServersTab } from "./streaming-sources-panel/home-servers-tab";
+import { AudiobookServers } from "./streaming-sources-panel/audiobook-servers";
 
 export type { DebridKey };
 
@@ -70,7 +71,12 @@ export function StreamingSourcesPanel({
             saveKey={saveKey}
           />
         )}
-        {tab === "home-servers" && <HomeServersTab />}
+        {tab === "home-servers" && (
+          <>
+            <HomeServersTab />
+            <AudiobookServers />
+          </>
+        )}
         {tab === "filters" && <FiltersTab />}
         {tab === "sorting" && <SortingTab />}
         {tab === "picker" && <PickerTab />}

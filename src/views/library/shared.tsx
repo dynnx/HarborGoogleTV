@@ -15,6 +15,7 @@ export type Tab =
   | "history"
   | "local"
   | "media-servers"
+  | "audiobooks"
   | "torbox"
   | "lists"
   | "groups"

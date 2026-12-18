@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { RefreshCw, SlidersHorizontal } from "lucide-react";
 import { Search } from "@/components/icons/search-icon";
 import type { Meta } from "@/lib/cinemeta";
+import { pushBigPicture } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
 import { useSettings } from "@/lib/settings";
 import { applyFilter, countByType, type SortKey, type TypeKey } from "@/views/library/shared";
@@ -11,6 +12,11 @@ import { BpChip, BpChipRow } from "./bp-library-chips";
 import { BpLibraryFilters, type BpFilterGroup } from "./bp-library-filters";
 import { BpLibrarySearch } from "./bp-library-search";
 import { BpLibrarySections } from "./bp-library-sections";
+import {
+  BpLibraryStudioEmpty,
+  BpLibraryStudioHeader,
+  BpLibraryStudioSkeleton,
+} from "./bp-library-studio";
 import {
   buildBpSections,
   capBpSections,
@@ -25,6 +31,8 @@ import {
 } from "@/views/library/filter-preferences";
 import { useBpT } from "./bp-i18n";
 import { useBpPersistedState } from "./bp-view-state";
+import { useBpStudio } from "./studio";
+import { setBpFocus } from "./use-bp-focus";
 
 const PAGE = 40;
 
@@ -139,6 +147,8 @@ function emptyCopy(params: {
 
 export function BpLibrary({ onSelect }: { onSelect: (m: Meta) => void }) {
   const t = useBpT();
+  const studio = useBpStudio();
+  const pageRef = useRef<HTMLDivElement | null>(null);
   const { settings, update } = useSettings();
   const tabs = useBpLibraryTabs();
   const [stored, setTab] = useBpPersistedState<BpLibTab>("libraryTab", "library");
@@ -383,6 +393,125 @@ export function BpLibrary({ onSelect }: { onSelect: (m: Meta) => void }) {
     .map((label) => t(label))
     .join("  ·  ");
 
+  // Three stops, not eighteen, and each of the three is a different KIND of
+  // thing: what you are looking at, what you are looking for, and go get it
+  // again. Refresh is an action rather than a filter, so it stays out of the
+  // filter panel however tempting the tidiness is.
+  const toolbar = (
+    <BpChipRow>
+      <BpChip
+        label={summary}
+        ariaLabel={`${t("Filters")}: ${summary}`}
+        icon={<SlidersHorizontal size={16} strokeWidth={2.3} />}
+        selected={Boolean(group) || Boolean(library) || genres.size > 0 || type !== "all"}
+        onSelect={() => {
+          SFX.open();
+          setFiltering(true);
+        }}
+      />
+
+      <BpChip
+        label={query || t("Search")}
+        icon={<Search size={16} strokeWidth={2.3} />}
+        selected={Boolean(query)}
+        onSelect={() => setSearching(true)}
+      />
+
+      {NETWORK_TABS.has(tab) && (
+        <BpChip
+          label={t("Refresh")}
+          icon={
+            <RefreshCw
+              size={16}
+              strokeWidth={2.3}
+              className={feed.status === "loading" ? "animate-spin motion-reduce:animate-none" : ""}
+            />
+          }
+          onSelect={() => {
+            SFX.open();
+            feed.refresh();
+          }}
+        />
+      )}
+    </BpChipRow>
+  );
+
+  const grid = !showEmpty && !first && (
+    <BpLibrarySections
+      sections={paged.sections}
+      episodes={tab === "history" && episodes}
+      shown={paged.shown}
+      hasMore={paged.shown < visible.length}
+      onMore={() => setLimit((n) => n + PAGE)}
+      onSelect={onSelect}
+    />
+  );
+
+  const dialogs = (
+    <>
+      {filtering && <BpLibraryFilters groups={filterGroups} onClose={() => setFiltering(false)} />}
+
+      {searching && (
+        <BpLibrarySearch query={query} onChange={setQuery} onClose={() => setSearching(false)} />
+      )}
+    </>
+  );
+
+  if (studio) {
+    // The button that was pressed goes away with the empty state, so the remote moves first.
+    const toOpenTab = () => {
+      const el = pageRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      if (el) setBpFocus(el, { silent: true });
+    };
+    return (
+      <div
+        ref={pageRef}
+        className="flex h-full flex-col gap-[clamp(10px,1.6vh,20px)] bg-canvas px-[var(--bp-gutter)] pt-[var(--bp-page-top)]"
+      >
+        <BpLibraryStudioHeader
+          tabs={tabs.map((item) => ({ id: item.id, label: t(item.label) }))}
+          tab={tab}
+          count={visible.length}
+          seed={showEmpty || first}
+          onTab={setTab}
+        />
+        {/* A row not drawn yet counts as 340px high, which pushed the grid down and made the
+            first card scroll out of view. */}
+        <div className="shrink-0 [&>[data-bp-row]]:![contain-intrinsic-size:auto_48px]">
+          {toolbar}
+        </div>
+        <BpGridScroller>
+          {first && <BpLibraryStudioSkeleton wide={tab === "history" && episodes} />}
+          {grid}
+          {showEmpty && (
+            <BpLibraryStudioEmpty
+              tab={tab}
+              status={feed.status}
+              service={SERVICE_NAMES[tab]}
+              signedIn={feed.signedIn}
+              filtered={feed.entries.length > 0}
+              hidden={feed.hidden ?? 0}
+              onClearFilters={() => {
+                toOpenTab();
+                setType("all");
+                setQuery("");
+                setGroup("");
+                setLibrary("");
+                setGenres(new Set());
+              }}
+              onRetry={() => {
+                toOpenTab();
+                feed.refresh();
+              }}
+              onSettings={() => pushBigPicture({ kind: "settings" })}
+            />
+          )}
+        </BpGridScroller>
+        {dialogs}
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full flex-col gap-[clamp(6px,0.8vh,14px)] px-[var(--bp-gutter)] pt-[var(--bp-page-top)]">
       <BpChipRow
@@ -406,62 +535,12 @@ export function BpLibrary({ onSelect }: { onSelect: (m: Meta) => void }) {
         ))}
       </BpChipRow>
 
-      {/* Three stops, not eighteen, and each of the three is a different KIND of
-          thing: what you are looking at, what you are looking for, and go get it
-          again. Refresh is an action rather than a filter, so it stays out of
-          the filter panel however tempting the tidiness is. */}
-      <BpChipRow>
-        <BpChip
-          label={summary}
-          ariaLabel={`${t("Filters")}: ${summary}`}
-          icon={<SlidersHorizontal size={16} strokeWidth={2.3} />}
-          selected={Boolean(group) || Boolean(library) || genres.size > 0 || type !== "all"}
-          onSelect={() => {
-            SFX.open();
-            setFiltering(true);
-          }}
-        />
-
-        <BpChip
-          label={query || t("Search")}
-          icon={<Search size={16} strokeWidth={2.3} />}
-          selected={Boolean(query)}
-          onSelect={() => setSearching(true)}
-        />
-
-        {NETWORK_TABS.has(tab) && (
-          <BpChip
-            label={t("Refresh")}
-            icon={
-              <RefreshCw
-                size={16}
-                strokeWidth={2.3}
-                className={
-                  feed.status === "loading" ? "animate-spin motion-reduce:animate-none" : ""
-                }
-              />
-            }
-            onSelect={() => {
-              SFX.open();
-              feed.refresh();
-            }}
-          />
-        )}
-      </BpChipRow>
+      {toolbar}
 
       <BpGridScroller>
         {first && <BpCollectionSkeleton />}
 
-        {!showEmpty && !first && (
-          <BpLibrarySections
-            sections={paged.sections}
-            episodes={tab === "history" && episodes}
-            shown={paged.shown}
-            hasMore={paged.shown < visible.length}
-            onMore={() => setLimit((n) => n + PAGE)}
-            onSelect={onSelect}
-          />
-        )}
+        {grid}
 
         {showEmpty && (
           <div className="flex h-full min-h-[40vh] items-center justify-center">
@@ -479,11 +558,7 @@ export function BpLibrary({ onSelect }: { onSelect: (m: Meta) => void }) {
         )}
       </BpGridScroller>
 
-      {filtering && <BpLibraryFilters groups={filterGroups} onClose={() => setFiltering(false)} />}
-
-      {searching && (
-        <BpLibrarySearch query={query} onChange={setQuery} onClose={() => setSearching(false)} />
-      )}
+      {dialogs}
     </div>
   );
 }

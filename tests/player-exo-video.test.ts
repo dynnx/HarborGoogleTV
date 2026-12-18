@@ -38,7 +38,9 @@ const hooks = registerHooks({
 const { createHtml5Bridge } = await import("../src/lib/player/html5/bridge.ts").finally(() =>
   hooks.deregister(),
 );
-const { cannotDecode, playableFirst } = await import("../src/lib/player/exo-video.ts");
+const { cannotDecode, playableFirst, splitJoined } =
+  await import("../src/lib/player/exo-video.ts");
+const { joinedAddress } = await import("../src/lib/video-sites/streams.ts");
 
 // Stands in for Rust's local relay.
 const relays: { url: string; open: boolean }[] = [];
@@ -297,4 +299,42 @@ test("a missing decoder is told apart from a broken connection", () => {
   assert.equal(cannotDecode("ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES: x"), true);
   assert.equal(cannotDecode("ERROR_CODE_IO_NETWORK_CONNECTION_FAILED: x"), false);
   assert.equal(cannotDecode(null), false);
+});
+
+test("picture and sound kept apart reach ExoPlayer as two addresses", async () => {
+  relays.length = 0;
+  const video = "https://cdn.example/v.mp4?name=é%25";
+  const sound = "https://cdn.example/a.m4a";
+  await open({ url: joinedAddress(video, sound), headers: { Referer: "https://a.example" } });
+  const load = commands("load")[0];
+  assert.equal(load.url, video);
+  assert.equal(load.sound, sound);
+  assert.equal(load.ahead, false);
+  assert.deepEqual(load.headers, { Referer: "https://a.example" });
+  assert.equal(relays.length, 0);
+});
+
+test("both halves go through the relay when they are plain http", async () => {
+  relays.length = 0;
+  const { bridge } = await open({
+    url: joinedAddress("http://cdn.example/v.mp4", "http://cdn.example/a.m4a"),
+  });
+  await settled();
+  assert.deepEqual(
+    relays.map((r) => r.url),
+    ["http://cdn.example/v.mp4", "http://cdn.example/a.m4a"],
+  );
+  const load = commands("load")[0];
+  assert.equal(load.url, "http://127.0.0.1:9/s/0");
+  assert.equal(load.sound, "http://127.0.0.1:9/s/1");
+  bridge.destroy();
+  assert.deepEqual(
+    relays.map((r) => r.open),
+    [false, false],
+  );
+});
+
+test("an ordinary address is not taken for a joined one", () => {
+  assert.equal(splitJoined("https://cdn.example/film.mkv"), null);
+  assert.equal(splitJoined("edl://%9999"), null);
 });

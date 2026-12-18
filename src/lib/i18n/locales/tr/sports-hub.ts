@@ -20,18 +20,8 @@ export default {
   "Basketball court": "Basketbol sahası",
   "American football field": "Amerikan futbolu sahası",
   "Loading schedules…": "Takvimler yükleniyor…",
-  "Show market odds": "Piyasa oranlarını göster",
-  "Optional Polymarket prices on event details. Off by default.":
-    "Etkinlik ayrıntılarında isteğe bağlı Polymarket fiyatları. Varsayılan olarak kapalıdır.",
-  "Market odds": "Piyasa oranları",
-  "Hide odds": "Oranları gizle",
-  "Loading market odds…": "Piyasa oranları yükleniyor…",
   "No matching market is available.": "Eşleşen bir piyasa mevcut değil.",
   "Market data is unavailable right now.": "Piyasa verileri şu anda mevcut değil.",
-  "Market-implied probabilities. Prices can change; this is not a prediction.":
-    "Piyasanın ima ettiği olasılıklar. Fiyatlar değişebilir; bu bir tahmin değildir.",
-  "View market": "Piyasayı görüntüle",
-  "Fetched {time}": "Alınma zamanı: {time}",
   "Minimize player": "Oynatıcıyı küçült",
   "Restore video": "Görüntüyü geri getir",
   "Audio only": "Yalnızca ses",

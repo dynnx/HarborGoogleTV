@@ -2,6 +2,7 @@ import { CalendarDays, KeyRound, TriangleAlert, type LucideIcon } from "lucide-r
 import { todayLocalISO } from "@/lib/calendar-core";
 import { useBpT } from "../bp-i18n";
 import { BpChip } from "../bp-library-chips";
+import { BpsButton, useBpStudio } from "../studio";
 import { monthOf } from "./bp-calendar-days";
 import { SCOPE_NAME } from "./bp-calendar-text";
 import type { useBpCalendar, useBpCalendarView } from "./use-bp-calendar";
@@ -118,17 +119,28 @@ export function BpCalendarNoticeRow({
   index: number;
   notice: BpCalendarNotice;
 }) {
+  const studio = useBpStudio();
   return (
     <div data-bp-rail-row={index}>
       <div data-bp-row style={{ containIntrinsicSize: "auto 70px" }}>
         <div className="flex items-center gap-[clamp(12px,1.2vw,22px)] rounded-[var(--bp-r-md)] bg-[var(--bp-panel)] px-[clamp(14px,1.4vw,26px)] py-[clamp(9px,1.2vh,16px)]">
-          <Icon size={24} strokeWidth={2} className="shrink-0 text-[var(--bp-touch)]" />
+          <Icon
+            size={24}
+            strokeWidth={2}
+            className={`shrink-0 ${studio ? "text-ink-muted" : "text-[var(--bp-touch)]"}`}
+          />
           <p className="min-w-0 flex-1 text-[clamp(14px,1.85vh,21px)] leading-[1.4] text-ink-muted">
             {text}
           </p>
-          {action && onAction && (
-            <BpChip label={action} restoreKey={`notice:${key}`} onSelect={onAction} />
-          )}
+          {action &&
+            onAction &&
+            (studio ? (
+              <BpsButton restoreKey={`notice:${key}`} onSelect={onAction}>
+                {action}
+              </BpsButton>
+            ) : (
+              <BpChip label={action} restoreKey={`notice:${key}`} onSelect={onAction} />
+            ))}
         </div>
       </div>
     </div>

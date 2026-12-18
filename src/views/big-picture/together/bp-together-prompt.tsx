@@ -53,9 +53,9 @@ export function BpTogetherPrompt({
       role="dialog"
       aria-label={`${kicker}: ${title}`}
       data-bp-dialog
-      className="absolute inset-0 z-[70] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_78%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
+      className="bp-dialog-scrim absolute inset-0 z-[70] flex items-center justify-center bg-[color-mix(in_oklab,var(--bp-void)_78%,transparent)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_backwards] motion-reduce:[animation:none]"
     >
-      <div className="flex w-[min(84vw,clamp(560px,52vw,980px))] items-center gap-[clamp(20px,2.4vw,48px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)] p-[clamp(24px,2.8vw,50px)]">
+      <div className="flex w-[min(84vw,clamp(560px,52vw,980px))] items-center gap-[clamp(20px,2.4vw,48px)] rounded-[var(--bp-r-sm)] bg-[var(--bp-panel)] [[data-bp-studio]_&]:rounded-[16px] [[data-bp-studio]_&]:bg-[var(--bp-panel-2)] p-[clamp(24px,2.8vw,50px)]">
         {poster && (
           <RoomArt
             src={poster}
@@ -66,7 +66,7 @@ export function BpTogetherPrompt({
           <span className="text-[clamp(13px,1.8vh,21px)] font-semibold text-ink-subtle">
             {kicker}
           </span>
-          <h2 className="line-clamp-2 font-display text-[clamp(28px,4vh,46px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+          <h2 className="line-clamp-2 font-display text-[clamp(28px,4vh,46px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink [[data-bp-studio]_&]:text-[clamp(22px,3.2vh,34px)]">
             {title}
           </h2>
           {note && <p className={NOTE}>{note}</p>}
@@ -78,7 +78,13 @@ export function BpTogetherPrompt({
             style={ROW_FLUSH}
             className="flex gap-[clamp(9px,0.9vw,16px)]"
           >
-            <TogetherAction icon={acceptIcon} label={acceptLabel} autofocus onPress={onAccept} />
+            <TogetherAction
+              icon={acceptIcon}
+              label={acceptLabel}
+              primary
+              autofocus
+              onPress={onAccept}
+            />
             <TogetherAction label={declineLabel} onPress={onDecline} />
           </div>
         </div>

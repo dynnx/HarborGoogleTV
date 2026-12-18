@@ -95,6 +95,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./ar/ebook-sources";
 import settingsRefinements from "./ar/settings-refinements";
+import bpSettingsLook from "./ar/bp-settings-look";
 import experimentalUpdates from "./ar/experimental-updates";
 import coverage from "./ar/coverage";
 import subtitles from "./ar/subtitles";
@@ -361,6 +362,7 @@ const ar: Record<string, string> = {
   ...audit,
   ...experimentalUpdates,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -502,9 +504,21 @@ const ar: Record<string, string> = {
     "تعذر على Refract تأكيد تغيير قائمة المشاهدة. حاول مجددًا.",
   "Refract HTTP {status}": "Refract HTTP {status}",
   ...readerTools,
+  ...foreignAddons,
+  ...ownServers,
+  ...videoSites,
+  ...readerPlugins,
+  ...menuPosition,
+  ...googleTvStudio,
 };
 
 export default ar;
 import videoCast from "./ar/video-cast";
 import castStudio from "./ar/cast-studio";
 import externalAudio from "./ar/external-audio";
+import foreignAddons from "./ar/foreign-addons";
+import ownServers from "./ar/own-servers";
+import videoSites from "./ar/video-sites";
+import readerPlugins from "./ar/reader-plugins";
+import menuPosition from "./ar/menu-position";
+import googleTvStudio from "./ar/google-tv-studio";

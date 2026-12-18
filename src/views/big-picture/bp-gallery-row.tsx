@@ -6,6 +6,7 @@ import { bpBoxCss, bpBoxPx, bpCardArt, bpHeroArt, type BpArtBox } from "./bp-art
 import { BpArt } from "./bp-art-img";
 import { pushBpBack } from "./bp-back";
 import { bpOverscan } from "./bp-safe-area";
+import { useBpStudio } from "./studio";
 import { BP_DETAIL_HEADING, BP_DETAIL_TRACK_TIGHT } from "./detail/bp-detail-chrome";
 
 export type BpGalleryShape = "wide" | "tall" | "logo";
@@ -50,6 +51,7 @@ function BpGalleryLightbox({
   onClose: () => void;
   onStep: (delta: number) => void;
 }) {
+  const studio = useBpStudio();
   useEffect(
     () =>
       pushBpBack(() => {
@@ -94,6 +96,7 @@ function BpGalleryLightbox({
     // detail page, and the animation shorthands were invalid outright.
     <div
       data-bp-root
+      data-bp-studio={studio ? "" : undefined}
       data-bp-overlay
       style={{ "--bp-overscan": String(bpOverscan()) } as CSSProperties}
       className="fixed inset-0 z-[960] flex items-center justify-center bg-[var(--bp-void)] [animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
@@ -113,7 +116,13 @@ function BpGalleryLightbox({
           claims, and a full-bleed still with a bare counter floating in it looks
           like a dead end. The glyphs are physical-key mapping, not reading
           order, so they do not flip under rtl. */}
-      <span className="pointer-events-none absolute bottom-[calc(clamp(16px,2.4vh,34px)_+_var(--bp-safe-y,0px))] left-1/2 flex -translate-x-1/2 items-center gap-[clamp(8px,0.8vw,15px)] rounded-full bg-[var(--bp-void)]/80 px-[clamp(12px,1.1vw,20px)] py-[clamp(5px,0.6vh,9px)] text-[clamp(11px,1.5vh,17px)] font-semibold tabular-nums text-ink-muted ring-1 ring-[var(--bp-edge-2)]">
+      <span
+        className={`pointer-events-none absolute bottom-[calc(clamp(16px,2.4vh,34px)_+_var(--bp-safe-y,0px))] left-1/2 flex -translate-x-1/2 items-center gap-[clamp(8px,0.8vw,15px)] rounded-full tabular-nums ${
+          studio
+            ? "bg-black/75 px-[clamp(14px,1.2vw,24px)] py-[clamp(7px,1vh,13px)] text-[clamp(14px,2vh,22px)] font-medium text-white"
+            : "bg-[var(--bp-void)]/80 px-[clamp(12px,1.1vw,20px)] py-[clamp(5px,0.6vh,9px)] text-[clamp(11px,1.5vh,17px)] font-semibold text-ink-muted ring-1 ring-[var(--bp-edge-2)]"
+        }`}
+      >
         <ChevronLeft
           size={19}
           strokeWidth={2.4}

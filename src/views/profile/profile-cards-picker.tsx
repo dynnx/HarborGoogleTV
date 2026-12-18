@@ -2,6 +2,7 @@ import { createPortal } from "react-dom";
 import { ArrowDown, ArrowUp, Check, Eye, EyeOff, X } from "lucide-react";
 import { useState } from "react";
 import { socialPatch } from "@/lib/social/client";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import { useEscape } from "@/components/modal-shell";
 import {
@@ -91,7 +92,17 @@ export function ProfileCardsPicker({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const shown = order.filter((k) => !hidden.includes(k));
+  const features = useInstallFeatures();
+  const available = order.filter(
+    (k) => (k !== "favbooks" || features.ebook) && (k !== "favmusic" || features.music),
+  );
+  const shown = available.filter((k) => !hidden.includes(k));
+
+  // Cards this app leaves out keep their place in the saved order.
+  const move = (key: CardKey, dir: -1 | 1) => {
+    const next = [...moveCard(available, key, dir)];
+    setOrder(order.map((k) => (available.includes(k) ? next.shift()! : k)));
+  };
 
   const toggleHide = (key: CardKey) => {
     setHidden((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]));
@@ -138,15 +149,15 @@ export function ProfileCardsPicker({
             )}
           </p>
           <ul className="flex flex-col gap-2">
-            {order.map((k, i) => (
+            {available.map((k, i) => (
               <CardRow
                 key={k}
                 label={t(CARD_LABELS[k])}
                 position={i + 1}
                 first={i === 0}
-                last={i === order.length - 1}
+                last={i === available.length - 1}
                 hidden={hidden.includes(k)}
-                onMove={(dir) => setOrder((cur) => moveCard(cur, k, dir))}
+                onMove={(dir) => move(k, dir)}
                 onToggleHide={() => toggleHide(k)}
               />
             ))}

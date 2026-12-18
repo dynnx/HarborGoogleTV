@@ -11,11 +11,33 @@ type Port = {
 type Incoming =
   | ({ t: "request" } & LinkRequest)
   | { t: "ready"; port: number; name: string }
-  | { t: "failed"; message: string };
+  | { t: "failed"; message: string }
+  | { t: "found"; id: number; name: string; harbors: unknown }
+  | { t: "answered"; id: number; status: number; body: string };
+
+type Reply = Extract<Incoming, { t: "found" | "answered" }>;
 
 function port(): Port | null {
   if (typeof window === "undefined") return null;
   return (window as Window & { HarborLink?: Port }).HarborLink ?? null;
+}
+
+let serving: ((message: Incoming) => void) | null = null;
+const waiting = new Map<number, (message: Reply) => void>();
+let lastAsked = 0;
+
+/** One port carries both what iPhones ask of this television and what it asks of others. */
+function hear(native: Port): void {
+  native.onmessage = (event) => {
+    let m: Incoming;
+    try {
+      m = JSON.parse(event.data) as Incoming;
+    } catch {
+      return;
+    }
+    if (m.t === "found" || m.t === "answered") waiting.get(m.id)?.(m);
+    else serving?.(m);
+  };
 }
 
 /** Harbor on a computer, where src-tauri/src/phone_link.rs listens. */
@@ -122,13 +144,7 @@ export function startLink(options: LinkOptions): () => void {
   const reply = (id: number, given: LinkAnswer) =>
     say({ c: "reply", id, status: given.status, body: JSON.stringify(given.body) });
 
-  native.onmessage = (event) => {
-    let m: Incoming;
-    try {
-      m = JSON.parse(event.data) as Incoming;
-    } catch {
-      return;
-    }
+  serving = (m) => {
     if (m.t === "ready") {
       name = m.name || name;
       options.onPort(m.port);
@@ -147,11 +163,67 @@ export function startLink(options: LinkOptions): () => void {
       );
     }
   };
+  hear(native);
   setStatus("starting");
   say({ c: "start", id: options.id, port: options.port });
   return () => {
-    native.onmessage = null;
+    serving = null;
     say({ c: "stop" });
     setStatus("off");
   };
+}
+
+export type HarborAddress = { host: string; port: number };
+export type HarborAsk = { method: string; path: string; token: string; body: string };
+
+/** How long other Harbors get to say they are there. */
+const FIND_MS = 2500;
+/** A television that just woke up takes a moment to answer. */
+const ASK_MS = 12_000;
+
+function askNative<T extends Reply["t"]>(
+  t: T,
+  message: Record<string, unknown>,
+  patience: number,
+): Promise<Extract<Reply, { t: T }>> {
+  const native = port();
+  if (!native) return Promise.reject(new Error("There is no link here."));
+  hear(native);
+  const id = ++lastAsked;
+  return new Promise<Extract<Reply, { t: T }>>((done, fail) => {
+    // An older app around this page doesn't know the question and stays silent.
+    const timer = setTimeout(() => fail(new Error("No answer.")), patience);
+    waiting.set(id, (m) => {
+      clearTimeout(timer);
+      if (m.t === t) done(m as Extract<Reply, { t: T }>);
+      else fail(new Error("Not the answer asked for."));
+    });
+    native.postMessage(JSON.stringify({ ...message, id }));
+  }).finally(() => waiting.delete(id));
+}
+
+/** The Harbors that can be found on the Wi-Fi now, and what they call this one. */
+export async function findHarbors(): Promise<{ name: string; harbors: unknown }> {
+  if (linkOnDesktop()) return invoke("harbor_link_find", { ms: FIND_MS });
+  return askNative("found", { c: "find", ms: FIND_MS }, FIND_MS + 4000);
+}
+
+/**
+ * Sends a request to another Harbor. A page can't do it alone: it would say where it comes
+ * from, and every Harbor turns web pages away.
+ */
+export async function askHarbor(to: HarborAddress, ask: HarborAsk): Promise<LinkAnswer> {
+  const message = { host: to.host, port: to.port, ...ask, ms: ASK_MS };
+  const given = linkOnDesktop()
+    ? await invoke<{ status: number; body: string }>("harbor_link_ask", message)
+    : await askNative("answered", { c: "ask", ...message }, ASK_MS + 4000);
+  if (given.status === 0) throw new Error("No answer.");
+  let body: unknown = null;
+  try {
+    body = JSON.parse(given.body);
+  } catch {
+    /* not a Harbor */
+  }
+  const fields = body && typeof body === "object" && !Array.isArray(body) ? body : {};
+  return { status: given.status, body: fields as Record<string, unknown> };
 }

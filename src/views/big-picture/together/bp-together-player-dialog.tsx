@@ -4,6 +4,7 @@ import { getLeaveConfirm, subscribeLeaveConfirm } from "@/lib/player/leave-confi
 import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "../bp-back";
 import { ensureBigPictureTokens } from "../bp-tokens";
+import { useBpStudio } from "../studio";
 import { currentBpFocus, setBpFocus, type BpDir } from "../use-bp-focus";
 
 const DIRS: Record<string, BpDir> = {
@@ -37,6 +38,7 @@ export function PlayerDialog({
   onBack: () => void;
   children: ReactNode;
 }) {
+  const studio = useBpStudio();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef(onBack);
   backRef.current = onBack;
@@ -102,6 +104,7 @@ export function PlayerDialog({
     <div
       ref={rootRef}
       data-bp-root
+      data-bp-studio={studio ? "" : undefined}
       data-bp-overlay="true"
       role="dialog"
       aria-modal="true"
@@ -121,9 +124,10 @@ export function PlayerDialog({
               type="button"
               data-bp-focusable
               data-bp-chip
+              data-bp-tone={i === 0 ? undefined : "secondary"}
               data-bp-autofocus={i === 0 ? "true" : undefined}
               onClick={a.run}
-              className="flex h-[clamp(52px,6.4vh,76px)] shrink-0 items-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(22px,2vw,40px)] text-[clamp(16px,2.2vh,24px)] font-semibold text-ink"
+              className="bp-solid bp-act [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:h-[clamp(46px,6.4vh,68px)] flex h-[clamp(52px,6.4vh,76px)] shrink-0 items-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(22px,2vw,40px)] text-[clamp(16px,2.2vh,24px)] font-semibold text-ink"
             >
               {a.label}
             </button>

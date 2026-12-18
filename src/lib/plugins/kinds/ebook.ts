@@ -7,6 +7,7 @@ import {
   loadEBookExtensions,
   removeEBookPlugin,
   removeEBookRepo,
+  saveEBookPluginSettings,
   setEBookPluginEnabled,
   subscribeEBookExtensions,
   type EBookPluginRepo,
@@ -20,6 +21,7 @@ import {
   type PluginView,
   type RepoView,
 } from "../types";
+import { installError, settingsOf } from "./reader-formats";
 
 type Cached = {
   repo: EBookPluginRepo | null;
@@ -48,6 +50,21 @@ async function browse(url: string): Promise<void> {
   notify();
 }
 
+function newerVersion(p: { id: string; repoUrl: string; version: string }): string | null {
+  const listed = cache.get(p.repoUrl)?.repo?.plugins.find((m) => m.id === p.id);
+  return listed && listed.version !== p.version ? listed.version : null;
+}
+
+async function install(repoUrl: string, entryId: string): Promise<void> {
+  const item = cache.get(repoUrl)?.repo?.plugins.find((m) => m.id === entryId);
+  if (!item) throw new PluginError("no-answer");
+  try {
+    await installEBookPlugin(item, repoUrl);
+  } catch (error) {
+    throw item.format ? installError(error) : error;
+  }
+}
+
 function pluginViews(): PluginView[] {
   return installedEBookPlugins().map((p) => ({
     kind: "ebook",
@@ -60,12 +77,12 @@ function pluginViews(): PluginView[] {
     icon: p.icon,
     repoUrl: p.repoUrl,
     repoName: repoTitle(cache.get(p.repoUrl)?.repo?.name, p.repoUrl),
-    format: "harbor",
+    format: p.format ?? "harbor",
     enabled: p.enabled,
-    hasSettings: false,
-    state: p.enabled ? "ok" : "off",
+    hasSettings: !!p.fields?.length,
+    state: !p.enabled ? "off" : newerVersion(p) ? "update" : "ok",
     error: null,
-    updateVersion: null,
+    updateVersion: newerVersion(p),
     canRevert: false,
     previousVersion: null,
     hosts: [],
@@ -90,7 +107,8 @@ function repoViews(): RepoView[] {
         lang: m.lang ? [m.lang] : [],
         nsfw: m.nsfw,
         icon: m.icon,
-        format: "harbor",
+        description: m.site,
+        format: m.format ?? "harbor",
         installed: !!cur,
         installedId: cur?.id ?? null,
         installedVersion: cur?.version ?? null,
@@ -103,7 +121,7 @@ function repoViews(): RepoView[] {
       url,
       name: repoTitle(repo?.name, url),
       host: repoHost(url),
-      format: "harbor",
+      format: repo?.plugins[0]?.format ?? "harbor",
       entries,
       installedCount: entries.filter((e) => e.installed).length,
       updates: entries.filter((e) => e.updateAvailable).length,
@@ -160,11 +178,19 @@ export const ebookKind: KindAdapter = {
     cache.delete(url);
     notify();
   },
-  install: async (repoUrl, entryId) => {
-    const item = cache.get(repoUrl)?.repo?.plugins.find((m) => m.id === entryId);
-    if (!item) throw new PluginError("no-answer");
-    await installEBookPlugin(item, repoUrl);
+  install,
+  update: async (id) => {
+    const plugin = installedEBookPlugins().find((p) => p.id === id);
+    if (plugin) await install(plugin.repoUrl, id);
   },
   uninstall: removeEBookPlugin,
   setEnabled: setEBookPluginEnabled,
+  settingsFields: async (id) =>
+    settingsOf(installedEBookPlugins().find((p) => p.id === id)?.fields ?? []),
+  settingsValues: (id) =>
+    (installedEBookPlugins().find((p) => p.id === id)?.config ?? {}) as Record<
+      string,
+      string | boolean
+    >,
+  saveSettings: (id, values) => saveEBookPluginSettings(id, values),
 };

@@ -20,6 +20,7 @@ import {
   upscaleBestPage,
 } from "@/lib/manga/upscale/best";
 import { MANGA_PAGE_CACHED_EVENT } from "@/lib/manga/upscale/events";
+import { hasPageWork } from "@/lib/manga/plugins/page-work";
 import { reportMangaDexPage } from "@/lib/manga/sources/mangadex";
 import { fetchImageObjectUrl, IMAGE_FALLBACK_HEADERS, rememberPageAspect } from "./reader-utils";
 import { TallStripEnhancement } from "./tall-strip-enhancement";
@@ -42,8 +43,9 @@ type Status = "loading" | "loaded" | "error";
 
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 const needsRecoveredImage = (url: string, headers?: Record<string, string>) =>
-  isTauri &&
-  (isSuwayomiServerUrl(url) || isBatcaveImageUrl(url) || !!cachedChapterImage(url, headers));
+  globalThis.__HARBOR_SERVER__?.images?.wants(url) ||
+  (isTauri &&
+    (isSuwayomiServerUrl(url) || isBatcaveImageUrl(url) || !!cachedChapterImage(url, headers)));
 
 export function PageImage({
   url,
@@ -119,9 +121,14 @@ export function PageImage({
 
   const wantHeaderFetch = isTauri && !!headers && Object.keys(headers).length > 0 && !headerFailed;
   const wantUpscaleBytes = isTauri && settings.mangaUpscaleEnabled;
-  const nativeFetch = wantHeaderFetch || (isTauri && nativeFallback);
+  const nativeFetch = wantHeaderFetch || nativeFallback;
 
   const failHeaders = () => {
+    // Without the source's own step the plain address shows a scrambled picture.
+    if (hasPageWork(url)) {
+      setStatus("error");
+      return;
+    }
     setBlobUrl(null);
     setHeaderFailed(true);
   };
@@ -848,7 +855,8 @@ export function PageImage({
               setImageError(new ReaderImageError("decode"));
               setStatus("error");
             } else if (wantHeaderFetch) failHeaders();
-            else if (isTauri && !nativeFallback) setNativeFallback(true);
+            else if ((isTauri || globalThis.__HARBOR_SERVER__) && !nativeFallback)
+              setNativeFallback(true);
             else setStatus("error");
           }}
           className={`${className ?? ""} ${nativeFetch && bust === 0 && cachedChapterImage(url, headers) ? "" : "transition-opacity duration-500"} ${loaded ? "opacity-100" : "opacity-0"}`}

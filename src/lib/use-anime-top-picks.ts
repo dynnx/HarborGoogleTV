@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { activeProfileId } from "@/lib/active-profile-id";
 import type { Meta } from "@/lib/cinemeta";
 import { subscribe as subscribeTaste } from "@/lib/discover/store";
 import { getDownvotedIds, getUpvotedIds, subscribePrefs } from "@/lib/feed/preferences";
@@ -32,6 +33,9 @@ const CAP = 24;
 const SEQUEL_ROLES = new Set(["sequel", "side_story", "parent_story", "spinoff", "spin_off"]);
 const VISIT_KEY = "harbor.anime.toppicks.visit.v1";
 const CACHE_KEY = "harbor.anime.toppicks.cache.v2";
+
+const KEEP_MS = 10 * 60_000;
+let built = { at: 0, profile: "" };
 
 function nextVisit(): number {
   try {
@@ -97,11 +101,19 @@ export function useAnimeTopPicks(input: {
   heroMetas: Meta[];
   watchHistoryRecs: Meta[];
   favoriteGenres: number[];
+  /** Coming back from a title finds the same picks in the same places. */
+  keep?: boolean;
 }): Meta[] {
-  const { libItems, continueWatching, heroMetas, watchHistoryRecs, favoriteGenres } = input;
+  const { libItems, continueWatching, heroMetas, watchHistoryRecs, favoriteGenres, keep } = input;
   const [picks, setPicks] = useState<Meta[]>(() => readCachedPicks());
   const [version, setVersion] = useState(0);
   const seedRef = useRef<number>(dayIndex() * 1000 + nextVisit());
+  const keptRef = useRef(
+    !!keep &&
+      picks.length > 0 &&
+      built.profile === activeProfileId() &&
+      Date.now() - built.at < KEEP_MS,
+  );
   const picksRef = useRef(picks);
   picksRef.current = picks;
 
@@ -147,6 +159,7 @@ export function useAnimeTopPicks(input: {
   const genreKey = favoriteGenres.join(",");
 
   useEffect(() => {
+    if (keptRef.current && version === 0) return;
     let cancelled = false;
     const seed = seedRef.current;
     (async () => {
@@ -225,6 +238,7 @@ export function useAnimeTopPicks(input: {
       if (!cancelled) {
         setPicks(ranked);
         writeCachedPicks(ranked);
+        built = { at: Date.now(), profile: activeProfileId() };
       }
     })();
     return () => {

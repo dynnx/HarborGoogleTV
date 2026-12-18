@@ -28,7 +28,7 @@ export function BpTmdbShowcase() {
         aria-hidden
         className="pointer-events-none mt-auto flex w-full max-w-full flex-col gap-[clamp(11px,1.5vh,22px)] pb-[clamp(44px,6.4vh,104px)] [animation:bp-rise_var(--bp-dur-slow)_var(--bp-ease)_both] motion-reduce:[animation:none]"
       >
-        <div className="relative w-full overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)]">
+        <div className="relative w-full overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)] [[data-bp-studio]_&]:ring-0">
           <div style={{ aspectRatio: "16 / 9" }}>
             <img
               src={BACKDROP}
@@ -39,7 +39,7 @@ export function BpTmdbShowcase() {
             />
           </div>
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 [[data-bp-studio]_&]:!bg-[rgba(0,0,0,0.3)] [[data-bp-studio]_&]:![background-image:none]"
             style={{
               background:
                 "linear-gradient(0deg, var(--bp-void) 4%, color-mix(in oklab, var(--bp-void) 62%, transparent) 32%, transparent 68%)",
@@ -61,7 +61,7 @@ export function BpTmdbShowcase() {
               className="flex min-w-0 flex-1 flex-col items-center gap-[clamp(4px,0.6vh,8px)]"
             >
               <span
-                className="block w-full overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)]"
+                className="block w-full overflow-hidden rounded-[var(--bp-r-sm)] bg-[var(--bp-panel-2)] ring-1 ring-[var(--bp-edge)] [[data-bp-studio]_&]:ring-0"
                 style={{ aspectRatio: "1" }}
               >
                 <img

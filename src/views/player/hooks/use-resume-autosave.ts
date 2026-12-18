@@ -204,7 +204,8 @@ export function useResumeAutosave(params: ResumeAutosaveParams) {
       resolvedImdbVerified: rv,
     } = current.latest;
     const id = s.meta.id;
-    if (!id || id.startsWith("iptv:")) return;
+    // Audiobookshelf keeps the place in a book itself.
+    if (!id || id.startsWith("iptv:") || s.ownServer) return;
     if (sn.durationSec > 0 && sn.durationSec < STUB_MAX_SEC) return;
     const pos = current.position;
     if (pos < MIN_POSITION_SEC) return;

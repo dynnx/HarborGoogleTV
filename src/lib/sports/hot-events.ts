@@ -2,32 +2,14 @@ import type { SportsGame } from "./espn-types";
 import { eventCards } from "./hub-cache";
 import { hubLeague } from "./hub-data";
 
-export const HOT_EVENT_LEAGUES = [
-  "UFC",
-  "PFL",
-  "ONE",
-  "BOXING",
-  "F1",
-  "NFL",
-  "NBA",
-  "WNBA",
-  "MLB",
-  "NHL",
-  "EPL",
-  "UCL",
-  "LALIGA",
-  "SERIEA",
-  "TENNIS",
-  "LCK",
-  "LEC",
-  "RLCS",
-];
 export type HotEvent = {
   game: SportsGame;
   reason: string;
   icon: string;
   score: number;
   group: string;
+  /** One of the followed teams is playing. */
+  mine: boolean;
 };
 
 const localDay = (ms: number) => {
@@ -48,11 +30,23 @@ export function hotEventCalendarParts(game: SportsGame, locale: string) {
   };
 }
 
-/** Editorial signals from schedule metadata, never invented audience/popularity counts. */
+const ESPORTS_TAGS = new Set(["DOTA2", "CS2", "CSGO", "LOL", "VALORANT", "RLCS", "R6", "OWCS", "CDL"]);
+const FINALS =
+  /\b(?:grand final|finals|championship|world cup|super bowl)\b|(?:^|\s)final(?:\s|$)/i;
+
+export const hotEventGroup = (league: string) =>
+  ESPORTS_TAGS.has(league) ? "esports" : hubLeague(league)?.group || "other";
+
+/**
+ * What is coming up in someone's own sports: their teams first, then the big events of what they
+ * picked. Pass only games from their picks. `narrowed` marks games in a league where they follow a
+ * team; there the other teams' games only appear when a title is on the line.
+ */
 export function hotEvents(
   games: SportsGame[],
   now: number,
   follows: (game: SportsGame) => boolean = () => false,
+  narrowed: (game: SportsGame) => boolean = () => false,
 ): HotEvent[] {
   const candidates = eventCards(
     games.filter(
@@ -67,18 +61,20 @@ export function hotEvents(
         game.startMs < now + 30 * 86400000,
     ),
   )
-    .map((game) => {
-      const group = hubLeague(game.league)?.group || "other";
-      const title = `${game.context?.name || ""} ${game.context?.round || ""} ${game.detail}`;
-      let reason = "In the spotlight",
-        icon = "flame",
+    .flatMap((game) => {
+      const group = hotEventGroup(game.league);
+      // Esports leagues are often named "… Championship Series", so only the stage counts there.
+      const title =
+        group === "esports"
+          ? `${game.context?.round || ""} ${game.detail}`
+          : `${game.context?.name || ""} ${game.context?.round || ""} ${game.detail}`;
+      const mine = follows(game);
+      const decider = !!game.context?.major || FINALS.test(title);
+      if (!mine && !decider && narrowed(game)) return [];
+      let reason = "From your sports",
+        icon = "trophy",
         score = 10;
-      if (
-        game.context?.major ||
-        /\b(?:grand final|finals|championship|world cup|super bowl)\b|(?:^|\s)final(?:\s|$)/i.test(
-          title,
-        )
-      ) {
+      if (decider) {
         reason = "Championship stage";
         icon = "trophy";
         score += 55;
@@ -94,10 +90,10 @@ export function hotEvents(
         reason = "Fight night";
         icon = "boxing";
         score += 30;
-      } else if (["UCL", "NFL", "NBA"].includes(game.league)) score += 20;
-      if (follows(game)) {
-        score += 18;
-        if (reason === "In the spotlight") {
+      }
+      if (mine) {
+        score += 100;
+        if (reason === "From your sports") {
           reason = "Your team";
           icon = "crown";
         }
@@ -108,7 +104,7 @@ export function hotEvents(
       }
       const days = Math.max(0, (game.startMs - now) / 86400000);
       score += Math.max(0, 14 - days);
-      return { game, reason, icon, score, group };
+      return [{ game, reason, icon, score, group, mine }];
     })
     .sort(
       (a, b) =>
@@ -118,6 +114,7 @@ export function hotEvents(
   const counts = new Map<string, number>();
   return candidates
     .filter((item) => {
+      if (item.mine) return true;
       const count = counts.get(item.group) || 0;
       counts.set(item.group, count + 1);
       return count < 6;

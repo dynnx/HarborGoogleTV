@@ -2413,6 +2413,8 @@ pub fn run() {
             phone_link::phone_link_start,
             phone_link::phone_link_stop,
             phone_link::phone_link_reply,
+            phone_link::harbor_link_find,
+            phone_link::harbor_link_ask,
             dlna::lan_ip,
             cast::cast_load,
             cast::cast_play,

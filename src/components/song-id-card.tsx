@@ -1,5 +1,6 @@
 import { ArrowUpRight, Music } from "@/views/settings/icons";
 import { SongIdSave } from "./song-id-save";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import type { SongIdToastMsg } from "@/lib/song-id";
 
@@ -21,6 +22,7 @@ export function SongIdCard({
   animateArtwork?: boolean;
 }) {
   const t = useT();
+  const musicEnabled = useInstallFeatures().music;
   const compact = style === "compact";
   const listening = message.kind === "info";
   const isResult = message.kind === "result";
@@ -91,7 +93,7 @@ export function SongIdCard({
               {t("Open on YouTube")}
               <ArrowUpRight size={compact ? 13 : 15} strokeWidth={2.4} />
             </span>
-            {message.song && <SongIdSave song={message.song} compact={compact} />}
+            {musicEnabled && message.song && <SongIdSave song={message.song} compact={compact} />}
           </span>
         )}
       </div>

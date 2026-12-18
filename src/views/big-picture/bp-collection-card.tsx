@@ -3,11 +3,18 @@ import { SFX } from "@/lib/sfx";
 import { bpCardArt, bpTileArtWidth } from "./bp-art";
 import { BpArt } from "./bp-art-img";
 import { useBpT } from "./bp-i18n";
+import { BpsBadge, BpsSkeleton, useBpStudio } from "./studio";
 import { publishBpBandArt, type BpBandArt } from "./use-bp-sections";
 import type { BpCollectionEntry } from "./use-bp-collection-feed";
 
 const SCRIM =
   "linear-gradient(to top, color-mix(in oklab, var(--bp-void) 92%, transparent) 0%, color-mix(in oklab, var(--bp-void) 44%, transparent) 54%, transparent 100%)";
+
+const STUDIO_SCRIM =
+  "linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.3) 46%, transparent 78%)";
+
+const STUDIO_SHELL =
+  "relative flex shrink-0 items-end overflow-hidden rounded-[var(--bp-r-md)] bg-[var(--bp-panel-2)] text-start";
 
 const SHELL =
   "relative flex shrink-0 items-end overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] text-start";
@@ -19,7 +26,7 @@ function metaLine(entry: BpCollectionEntry, t: T): string {
   if (entry.byline) bits.push(entry.byline);
   if (entry.source === "mine" || entry.source === "community") {
     if (entry.count != null) bits.push(t("{count} items", { count: entry.count }));
-  } else if (entry.count != null) {
+  } else if (entry.count) {
     bits.push(t("{count} films", { count: entry.count }));
   } else if (entry.source === "tvdb") {
     bits.push(t("TVDB list"));
@@ -49,13 +56,17 @@ export function BpCollectionCard({
   onOpen,
   autofocus,
   width,
+  bare,
 }: {
   entry: BpCollectionEntry;
   onOpen: (entry: BpCollectionEntry) => void;
   autofocus?: boolean;
   width?: string;
+  /** Studio: only the name, for a row whose heading already says what these are. */
+  bare?: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const [sized, setSized] = useState(true);
   const bandArt = bpCollectionBandArt(entry, t);
   // A sized url is a guess about what the host serves at that path, and TVDB
@@ -76,29 +87,49 @@ export function BpCollectionCard({
         onOpen(entry);
       }}
       aria-label={entry.name}
-      className={SHELL}
+      className={studio ? STUDIO_SHELL : SHELL}
       style={{ width: width ?? "100%", aspectRatio: "16 / 9" }}
     >
       <BpArt
         src={src}
-        className="object-cover opacity-0 transition-opacity duration-[var(--bp-dur-slow)] data-[on=true]:opacity-85"
+        className={`object-cover opacity-0 transition-opacity duration-[var(--bp-dur-slow)] ${
+          studio ? "data-[on=true]:opacity-100" : "data-[on=true]:opacity-85"
+        }`}
         onLoad={(e) => e.currentTarget.setAttribute("data-on", "true")}
         onError={() => setSized(false)}
       />
-      <span aria-hidden className="absolute inset-0" style={{ background: SCRIM }} />
-      <span className="relative flex w-full flex-col gap-[clamp(3px,0.5vh,7px)] p-[clamp(10px,0.9vw,18px)]">
-        <span className="truncate text-[clamp(12px,1.6vh,18px)] font-bold uppercase tracking-[0.1em] text-ink-subtle">
-          {metaLine(entry, t)}
+      <span
+        aria-hidden
+        className="absolute inset-0"
+        style={{ background: studio ? STUDIO_SCRIM : SCRIM }}
+      />
+      {studio ? (
+        <>
+          {!bare && (
+            <BpsBadge className="absolute start-[8px] top-[8px] max-w-[calc(100%-16px)]">
+              <span className="truncate leading-[1.3]">{metaLine(entry, t)}</span>
+            </BpsBadge>
+          )}
+          <span className="relative line-clamp-2 w-full p-[clamp(10px,0.95vw,18px)] text-[clamp(15.5px,2.25vh,25px)] font-semibold leading-[1.2] tracking-[-0.01em] text-white">
+            {entry.name}
+          </span>
+        </>
+      ) : (
+        <span className="relative flex w-full flex-col gap-[clamp(3px,0.5vh,7px)] p-[clamp(10px,0.9vw,18px)]">
+          <span className="truncate text-[clamp(12px,1.6vh,18px)] font-bold uppercase tracking-[0.1em] text-ink-subtle">
+            {metaLine(entry, t)}
+          </span>
+          <span className="line-clamp-2 text-[clamp(12.5px,1.7vh,20px)] font-semibold leading-tight text-ink">
+            {entry.name}
+          </span>
         </span>
-        <span className="line-clamp-2 text-[clamp(12.5px,1.7vh,20px)] font-semibold leading-tight text-ink">
-          {entry.name}
-        </span>
-      </span>
+      )}
     </button>
   );
 }
 
 export function BpCollectionMoreCard({ label, onOpen }: { label: string; onOpen: () => void }) {
+  const studio = useBpStudio();
   return (
     <button
       type="button"
@@ -109,10 +140,16 @@ export function BpCollectionMoreCard({ label, onOpen }: { label: string; onOpen:
         SFX.click();
         onOpen();
       }}
-      className={`${SHELL} items-center justify-center border-dashed`}
+      className={`${studio ? STUDIO_SHELL : SHELL} items-center justify-center ${studio ? "" : "border-dashed"}`}
       style={{ width: "100%", aspectRatio: "16 / 9" }}
     >
-      <span className="px-[clamp(10px,0.9vw,18px)] text-center text-[clamp(12.5px,1.7vh,20px)] font-semibold leading-tight text-ink-muted">
+      <span
+        className={`px-[clamp(10px,0.9vw,18px)] text-center font-semibold leading-tight ${
+          studio
+            ? "text-[clamp(15px,2.1vh,23px)] text-ink"
+            : "text-[clamp(12.5px,1.7vh,20px)] text-ink-muted"
+        }`}
+      >
         {label}
       </span>
     </button>
@@ -125,6 +162,8 @@ export function BpCollectionMoreCard({ label, onOpen }: { label: string; onOpen:
 // the whole rest of the row. The motion belongs to one shared BpShimmer over the
 // plate group, which is what bp-cw-row and bp-anime-row already do.
 export function BpCollectionCardSkeleton() {
+  const studio = useBpStudio();
+  if (studio) return <BpsSkeleton style={{ width: "100%", aspectRatio: "16 / 9" }} />;
   return (
     <div
       className="rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] bg-[var(--bp-panel)]"

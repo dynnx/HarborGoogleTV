@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { isBundledEngineUrl, isLocalEngineUrl } from "@/lib/stremio-server";
 import { parseEngineStats, readinessScore, type EngineStats } from "@/lib/torrent/engine-stats";
 import { torrentEngineStats } from "@/lib/torrent/local-engine";
 import { useBpT } from "../bp-i18n";
+import { useBpStudio } from "../studio";
 
 export type BpP2pPhase = "searching" | "connected" | "slow" | "no-peers";
 
@@ -251,6 +253,45 @@ export function BpP2pReadout({
   const parts = telemetryParts(status, t);
   const searching = status.torrent && status.peers === 0 && !done;
   const showPct = status.torrent && pct >= 1;
+  const studio = useBpStudio();
+
+  if (studio) {
+    return (
+      <div className="flex w-full flex-col items-center gap-[clamp(7px,1vh,14px)] text-center">
+        <p
+          role="status"
+          className="flex items-center gap-[clamp(9px,0.8vw,15px)] text-[clamp(15px,2.1vh,23px)] font-medium text-ink"
+        >
+          <Loader2
+            aria-hidden
+            size={20}
+            strokeWidth={2.2}
+            className={`shrink-0 ${reduce ? "" : "animate-spin"}`}
+          />
+          {label}
+          {showPct && <span className="tabular-nums text-ink-muted">{Math.round(pct)}%</span>}
+        </p>
+        {showPct && (
+          <div className="h-[4px] w-[clamp(220px,24vw,440px)] overflow-hidden rounded-full bg-ink/25">
+            <div
+              className="h-full rounded-full bg-ink"
+              style={{ width: `${pct}%`, transition: `width ${done ? 340 : 1900}ms linear` }}
+            />
+          </div>
+        )}
+        {parts.length > 0 && (
+          <p className="text-[clamp(14px,1.9vh,21px)] tabular-nums text-ink-muted">
+            {parts.join(" · ")}
+          </p>
+        )}
+        {note && (
+          <p className="max-w-[52ch] text-[clamp(14px,1.9vh,21px)] leading-[1.45] text-ink-muted">
+            {note}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="flex w-full flex-col gap-[clamp(9px,1.15vh,17px)]">

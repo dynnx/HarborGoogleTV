@@ -2,6 +2,9 @@ import { Check, Link2, Loader2, Plus } from "lucide-react";
 import { useState } from "react";
 import { useT } from "@/lib/i18n";
 import { installedPluginsSync } from "@/lib/manga/plugins";
+import { addVideoExtensions, type VideoExtensions } from "@/lib/plugins/seanime-link";
+import { confirmStranger } from "@/lib/plugins/trust";
+import { pluginErrorCode } from "@/lib/streams/plugins/types";
 import { SEANIME_PREFIX, type SeanimeManifest } from "@/lib/manga/seanime/manifest";
 import { CARD, INPUT } from "./shared";
 import { SourceIcon } from "./source-icon";
@@ -40,16 +43,41 @@ export function ExtensionLink() {
       const address = link.trim();
       if (!/^https?:\/\/.+/i.test(address))
         throw new Error("Type the whole link, starting with https://");
-      const list = await (await seanimeInstaller()).lookUpSeanime(address);
+      if (!(await confirmStranger(t, [address]))) return null;
+      const [manga, video] = await Promise.allSettled([
+        (await seanimeInstaller()).lookUpSeanime(address),
+        addVideoExtensions(address),
+      ]);
+      const watching = video.status === "fulfilled" ? videoNote(video.value) : null;
+      if (manga.status === "rejected") {
+        // The other look says why in better words when the extension is one Harbor can't run.
+        if (video.status === "rejected" && pluginErrorCode(video.reason) === "not-supported")
+          throw video.reason;
+        if (!watching) throw manga.reason;
+        setLink("");
+        setFound([]);
+        return watching;
+      }
+      const list = manga.value;
       if (list.length > 1) {
         setFound(list);
-        return t("{n} extensions at that link. Pick the ones you want.", { n: list.length });
+        const pick = t("{n} extensions at that link. Pick the ones you want.", { n: list.length });
+        return watching ? `${pick} ${watching}` : pick;
       }
       const ready = await install(list[0]);
       setLink("");
       setFound([]);
-      return ready;
+      return watching ? `${ready} ${watching}` : ready;
     });
+
+  const videoNote = (video: VideoExtensions | null): string | null => {
+    if (!video) return null;
+    if (video.ready)
+      return t("{name} is for watching. It is ready, in Settings under Plugins.", {
+        name: video.ready,
+      });
+    return t("{n} more for watching are in Settings, under Plugins.", { n: video.count });
+  };
 
   return (
     <div className={`flex flex-col gap-2.5 px-5 py-4 ${CARD}`}>

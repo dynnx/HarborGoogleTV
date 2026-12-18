@@ -1,4 +1,5 @@
 import { SFX } from "@/lib/sfx";
+import { BpsButton, BpsEmptyState, useBpStudio } from "./studio";
 
 const COLUMN = "max-w-[min(36vw,410px)]";
 
@@ -21,6 +22,23 @@ export function BpPageMessage({
   action?: string;
   onAction?: () => void;
 }) {
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <BpsEmptyState
+        className="h-full"
+        title={title}
+        description={body}
+        action={
+          action && onAction ? (
+            <BpsButton tone="primary" autofocus onSelect={onAction}>
+              {action}
+            </BpsButton>
+          ) : undefined
+        }
+      />
+    );
+  }
   return (
     <div className="flex h-full flex-col justify-center px-[var(--bp-gutter)]">
       <div className={COLUMN}>

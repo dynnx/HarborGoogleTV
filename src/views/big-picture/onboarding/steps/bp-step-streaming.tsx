@@ -3,6 +3,7 @@ import { SERVICES } from "@/lib/providers/streaming";
 import { SFX } from "@/lib/sfx";
 import { useSettings, type StreamingService } from "@/lib/settings";
 import { useBpT } from "../../bp-i18n";
+import { useBpStudio } from "../../studio";
 import { BP_ROW_FLUSH, BpDecisionNote, BpDecisionScroll } from "../bp-step-parts";
 
 const PER_ROW = 4;
@@ -16,6 +17,7 @@ function chunk<T>(list: T[], size: number): T[][] {
 
 export function BpStepStreaming() {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings, toggleStreaming } = useSettings();
   const all = Object.keys(SERVICES) as StreamingService[];
   const on = all.filter((s) => settings.streaming[s]).length;
@@ -32,22 +34,25 @@ export function BpStepStreaming() {
                   key={svc}
                   type="button"
                   data-bp-focusable
-                  data-bp-chip
+                  data-bp-chip={studio ? undefined : ""}
+                  data-bp-tile={studio ? "wide" : undefined}
                   aria-pressed={enabled}
                   aria-label={SERVICES[svc].name}
                   onClick={() => {
                     SFX.click();
                     toggleStreaming(svc);
                   }}
-                  className={`relative flex h-[clamp(70px,8.6vh,120px)] min-w-[44px] flex-1 items-center justify-center overflow-hidden rounded-[var(--bp-r-md)] border px-[clamp(9px,0.9vw,18px)] transition-colors duration-[var(--bp-dur-fast)] ${
+                  className={`relative flex h-[clamp(70px,8.6vh,120px)] min-w-[44px] flex-1 items-center justify-center overflow-hidden rounded-[var(--bp-r-md)] border [[data-bp-studio]_&]:border-transparent px-[clamp(9px,0.9vw,18px)] transition-colors duration-[var(--bp-dur-fast)] ${
                     enabled
                       ? "border-[var(--bp-edge-2)] bg-[var(--bp-panel-2)]"
-                      : "border-[var(--bp-edge)] bg-[var(--bp-panel)] opacity-45"
+                      : studio
+                        ? "flex-col gap-[2px] bg-[var(--bp-panel)] [&>:first-child]:opacity-45"
+                        : "border-[var(--bp-edge)] bg-[var(--bp-panel)] opacity-45"
                   }`}
                 >
                   <ServiceLogo service={svc} height={28} />
                   {!enabled && (
-                    <span className="absolute bottom-[6px] end-[8px] rounded-full bg-[var(--bp-void)] px-[clamp(6px,0.55vw,11px)] py-[2px] text-[clamp(9.5px,1.2vh,14px)] font-bold uppercase tracking-[0.12em] text-ink-subtle">
+                    <span className="absolute bottom-[6px] end-[8px] rounded-full bg-[var(--bp-void)] px-[clamp(6px,0.55vw,11px)] py-[2px] text-[clamp(9.5px,1.2vh,14px)] font-bold uppercase tracking-[0.12em] text-ink-subtle [[data-bp-studio]_&]:static [[data-bp-studio]_&]:bg-transparent [[data-bp-studio]_&]:py-0 [[data-bp-studio]_&]:text-[clamp(12px,1.5vh,17px)] [[data-bp-studio]_&]:leading-tight [[data-bp-studio]_&]:font-medium [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-normal">
                       {t("Off")}
                     </span>
                   )}

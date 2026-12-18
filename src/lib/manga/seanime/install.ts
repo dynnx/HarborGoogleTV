@@ -4,8 +4,8 @@ import { disposePlugin } from "../plugins/runtime";
 import { installedPluginsSync, savePlugin } from "../plugins/store";
 import type { InstalledPlugin } from "../plugins/types";
 import { PluginWorker } from "../plugins/worker-host";
-import { stripTypes } from "./compose";
 import { SEANIME_HTTP_POLICY, seanimeSource } from "./runtime";
+import { readTypeScript } from "./typescript";
 import {
   isNewerVersion,
   isSeanimePlugin,
@@ -77,7 +77,9 @@ export async function lookUpSeanime(address: string): Promise<SeanimeManifest[]>
   throw new Error(
     all.length === 0
       ? "There are no extensions at that link."
-      : "There are no manga extensions at that link.",
+      : all.some((m) => /^(onlinestream|anime-torrent)-provider$/.test(m.type))
+        ? "That link is for watching, not reading. Add it in Settings, under Plugins."
+        : "There are no manga extensions at that link.",
   );
 }
 
@@ -104,9 +106,8 @@ export async function installSeanime(listed: SeanimeManifest): Promise<Installed
   let code = manifest.payloadUrl ? await download(manifest.payloadUrl) : (manifest.payload ?? "");
   if (!code.trim()) throw new Error("The extension's manifest has no code in it.");
   if (manifest.language === "typescript") {
-    const compiler = await import("@/assets/manga-extensions/typescript.js?raw");
     try {
-      code = stripTypes(compiler.default, code);
+      code = await readTypeScript(code);
     } catch {
       throw new Error("The extension's TypeScript couldn't be read.");
     }

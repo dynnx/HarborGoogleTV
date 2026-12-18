@@ -17,13 +17,19 @@ import android.webkit.WebView
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import org.json.JSONArray
 import org.json.JSONObject
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 /**
  * Lets Harbor on an iPhone find this television and talk to its page: announces
  * the service on the Wi-Fi and passes requests between [HarborLinkServer] and
  * src/lib/tv-link, which decides what they may do. Off until the page starts it,
  * and while Harbor is not on screen.
+ *
+ * Also the way out: looks for other Harbors and passes the page's requests to one
+ * ([HarborLinkClient]), so a film can go on there.
  *
  * Only the app's own origin may talk to it, so a trailer iframe cannot.
  */
@@ -40,6 +46,10 @@ class HarborLink(private val activity: Activity, web: WebView) {
   private var wanted: JSONObject? = null
   private var port = 0
   private var visible = true
+  private val asking: ExecutorService = Executors.newFixedThreadPool(2) { work ->
+    Thread(work, "harbor-link-ask").apply { isDaemon = true }
+  }
+  private var looking: HarborSearch? = null
 
   init {
     if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
@@ -79,8 +89,37 @@ class HarborLink(private val activity: Activity, web: WebView) {
         },
         AudioManager.FLAG_SHOW_UI,
       )
+      "find" -> find(m.getLong("id"), m.getLong("ms").coerceIn(500, 10_000))
+      "ask" -> asking.execute { ask(m) }
       "reply" -> server?.answer(m.getLong("id"), m.getInt("status"), m.getString("body"))
     }
+  }
+
+  private fun find(id: Long, ms: Long) {
+    looking?.stop()
+    val search = nsd?.let { HarborSearch(it, main) }
+    looking = search
+    search?.start()
+    main.postDelayed({
+      search?.stop()
+      if (looking === search) looking = null
+      send(
+        JSONObject().put("t", "found").put("id", id).put("name", name)
+          .put("harbors", JSONArray(search?.found?.values ?: emptyList<JSONObject>())),
+      )
+    }, ms)
+  }
+
+  private fun ask(m: JSONObject) {
+    val reply = runCatching {
+      HarborLinkClient.ask(
+        m.getString("host"), m.getInt("port"), m.getString("method"), m.getString("path"),
+        m.getString("token"), m.getString("body"), m.getInt("ms").coerceIn(1000, 60_000),
+      )
+    }.getOrElse { HarborLinkClient.Reply(0, "") }
+    val json = JSONObject().put("t", "answered").put("id", m.optLong("id"))
+      .put("status", reply.status).put("body", reply.body)
+    main.post { send(json) }
   }
 
   // Takes the road a real remote's key takes, so the page can't tell them apart.
@@ -174,5 +213,75 @@ class HarborLink(private val activity: Activity, web: WebView) {
     val to = page ?: return
     if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return
     runCatching { to.postMessage(m.toString()) }
+  }
+}
+
+/** The Harbors that announce themselves on the Wi-Fi right now. */
+private class HarborSearch(private val nsd: NsdManager, private val main: Handler) {
+  val found = LinkedHashMap<String, JSONObject>()
+  private val waiting = ArrayDeque<NsdServiceInfo>()
+  private var resolving = false
+  private var stopped = false
+
+  private val listener = object : NsdManager.DiscoveryListener {
+    override fun onServiceFound(info: NsdServiceInfo) {
+      main.post {
+        waiting.addLast(info)
+        next()
+      }
+    }
+    override fun onServiceLost(info: NsdServiceInfo) {
+      main.post { found.remove(info.serviceName) }
+    }
+    override fun onDiscoveryStarted(type: String) {}
+    override fun onDiscoveryStopped(type: String) {}
+    override fun onStartDiscoveryFailed(type: String, code: Int) {}
+    override fun onStopDiscoveryFailed(type: String, code: Int) {}
+  }
+
+  fun start() {
+    runCatching { nsd.discoverServices("_harbor-link._tcp", NsdManager.PROTOCOL_DNS_SD, listener) }
+  }
+
+  fun stop() {
+    if (stopped) return
+    stopped = true
+    waiting.clear()
+    runCatching { nsd.stopServiceDiscovery(listener) }
+  }
+
+  // Android looks up one address at a time and refuses a second question meanwhile.
+  @Suppress("DEPRECATION")
+  private fun next() {
+    if (resolving || stopped) return
+    val info = waiting.removeFirstOrNull() ?: return
+    resolving = true
+    val answer = object : NsdManager.ResolveListener {
+      override fun onServiceResolved(resolved: NsdServiceInfo) = done(resolved)
+      override fun onResolveFailed(info: NsdServiceInfo, code: Int) = done(null)
+    }
+    runCatching { nsd.resolveService(info, answer) }.onFailure { done(null) }
+  }
+
+  private fun done(info: NsdServiceInfo?) {
+    main.post {
+      resolving = false
+      if (info != null) read(info)
+      next()
+    }
+  }
+
+  @Suppress("DEPRECATION")
+  private fun read(info: NsdServiceInfo) {
+    val host = info.host ?: return
+    if (!HarborLinkServer.isLocal(host)) return
+    val text = { key: String -> info.attributes[key]?.toString(Charsets.UTF_8) ?: "" }
+    found[info.serviceName] = JSONObject()
+      .put("id", text("id"))
+      .put("name", text("name"))
+      .put("kind", text("kind"))
+      // Without the network card's name, which an address may carry after a "%".
+      .put("host", host.hostAddress?.substringBefore('%') ?: "")
+      .put("port", info.port)
   }
 }

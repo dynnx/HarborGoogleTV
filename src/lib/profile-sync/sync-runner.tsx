@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useCloudState } from "@/lib/cloud/use-github-account";
 import "@/lib/layout-sync/register";
 import { startProfileSync, stopProfileSync } from "./scheduler";
 
@@ -11,10 +12,13 @@ import { startProfileSync, stopProfileSync } from "./scheduler";
  * add `import "@/lib/layout-sync/register";` above once that module lands.
  */
 export function ProfileSyncRunner() {
+  // Two places that both think they hold the truth would undo each other's changes.
+  const elsewhere = useCloudState().user !== null;
   useEffect(() => {
+    if (elsewhere) return;
     const stop = startProfileSync();
     return () => stop();
-  }, []);
+  }, [elsewhere]);
   return null;
 }
 

@@ -6,10 +6,12 @@ import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { Section, ToggleRow } from "../shared";
 import { TrailerQualityPreview } from "./trailer-quality-preview";
+import { setSponsorBlockEnabled, useSponsorBlockEnabled } from "@/lib/sponsorblock";
 
 export function TrailersTab() {
   const t = useT();
   const { settings, update } = useSettings();
+  const sponsorBlock = useSponsorBlockEnabled();
   return (
     <Section title={t("Trailer quality")} subtitle={t("Choose trailer playback quality.")}>
       <SettingRow
@@ -80,6 +82,14 @@ export function TrailersTab() {
           />
         </Nested>
       )}
+      <ToggleRow
+        label={t("Skip sponsor segments in YouTube videos")}
+        sub={t(
+          "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Harbor plays itself: trailers and sports video cards. YouTube players that Harbor only embeds cannot be skipped.",
+        )}
+        value={sponsorBlock}
+        onChange={setSponsorBlockEnabled}
+      />
       <ToggleRow
         label={t("Scroll up for the trailer")}
         sub={t(

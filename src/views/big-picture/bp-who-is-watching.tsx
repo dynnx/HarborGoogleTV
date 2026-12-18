@@ -41,13 +41,16 @@ export function BpWhoIsWatching({ onClose }: { onClose: () => void }) {
   const [blockedId, setBlockedId] = useState<string | null>(null);
   const timers = useRef<number[]>([]);
 
+  const typingPin = view.kind === "pin";
   useEffect(
     () =>
       pushBpBack(() => {
-        onClose();
+        // Back from the PIN pad returns to the faces, not into the profile that is already open.
+        if (typingPin) setView({ kind: "list" });
+        else onClose();
         return true;
       }),
-    [onClose],
+    [onClose, typingPin],
   );
 
   useEffect(
@@ -273,7 +276,8 @@ function BpWhoNotice({
           data-bp-focusable
           data-bp-chip
           onClick={retry}
-          className="flex items-center gap-2.5 rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] font-semibold text-ink"
+          data-bp-tone="secondary"
+          className="bp-solid bp-act [[data-bp-studio]_&]:border-transparent flex items-center gap-2.5 rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] font-semibold text-ink"
           style={{
             height: "clamp(46px, 5.2vh, 72px)",
             paddingInline: "clamp(18px, 1.9vh, 34px)",

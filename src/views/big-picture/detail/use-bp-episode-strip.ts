@@ -82,6 +82,7 @@ export function useBpEpisodeStrip({
   tvId,
   imdbId,
   cwEntry,
+  target,
   enabled,
 }: {
   meta: Meta;
@@ -89,6 +90,8 @@ export function useBpEpisodeStrip({
   tvId: number | null;
   imdbId: string | null;
   cwEntry?: LibraryItem | null;
+  /** The episode a card on Home named. It wins over the resume point when the show lists it. */
+  target?: { season: number; episode: number };
   enabled: boolean;
 }): BpEpisodeStripState {
   const { settings } = useSettings();
@@ -139,10 +142,9 @@ export function useBpEpisodeStrip({
     return m;
   }, [bySeason]);
 
+  const aim = target && groupOf.has(`${target.season}:${target.episode}`) ? target : resumeAt;
   const defaultSeason =
-    (resumeAt ? groupOf.get(`${resumeAt.season}:${resumeAt.episode}`) : undefined) ??
-    seasons[0] ??
-    0;
+    (aim ? groupOf.get(`${aim.season}:${aim.episode}`) : undefined) ?? seasons[0] ?? 0;
   const active = season ?? defaultSeason;
 
   const all = useMemo(() => bySeason.get(active) ?? [], [bySeason, active]);
@@ -152,11 +154,8 @@ export function useBpEpisodeStrip({
   // episode without advancing past a finished one, so the card the strip parks
   // on is always the card the Play button would play.
   const rawResume = useMemo(
-    () =>
-      resumeAt
-        ? all.findIndex((e) => e.season === resumeAt.season && e.episode === resumeAt.episode)
-        : -1,
-    [all, resumeAt],
+    () => (aim ? all.findIndex((e) => e.season === aim.season && e.episode === aim.episode) : -1),
+    [all, aim],
   );
   const parkIndex = rawResume >= 0 && rawResume < Math.min(total, MAX_REACH) ? rawResume : -1;
   const reach = parkIndex < 0 ? 0 : Math.min(parkIndex + 12, MAX_REACH);

@@ -65,7 +65,7 @@ export function BpLiveSeat({
   home: boolean;
 }) {
   const face = home
-    ? "bg-[var(--bp-on)] text-ink"
+    ? "bp-sp-home bg-[var(--bp-on)] text-ink"
     : "bg-[var(--bp-void)]/85 text-ink ring-1 ring-[var(--bp-edge-2)]";
   return (
     <span

@@ -349,7 +349,7 @@ function sendBeacon(
         "Content-Type": "application/json",
         Authorization: `Bearer ${session.accessToken}`,
         "trakt-api-version": TRAKT_API_VERSION,
-        "trakt-api-key": TRAKT_CLIENT_ID,
+        "trakt-api-key": getSession()?.clientId || TRAKT_CLIENT_ID,
       },
       body: JSON.stringify(body),
     });

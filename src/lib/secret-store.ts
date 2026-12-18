@@ -16,12 +16,20 @@ const SECRET_PREFIXES = [
   "harbor.mal.session.v1",
   "harbor.anilist.session.v1",
   "harbor.media-server.token.v1",
+  "harbor.own-server.token.v1",
   "harbor.plex-auth.device.v1",
   "harbor.publicmetadb.session.v1",
   "harbor.refract.key.v1",
   // This device's key towards paired iPhones, and what was last sent to them.
   "harbor.tvlink.identity.v1",
   "harbor.tvlink.vault.v1",
+  // The sign-in that keeps choices the same on all of someone's devices.
+  "harbor.github.session.v1",
+  // What the sync passphrase gives, and the PINs that go sealed with it.
+  "harbor.github.seal.v1",
+  "harbor.pin.v1",
+  // What other Harbors gave this one to be let in with.
+  "harbor.tvlink.harbors.v1",
   IPTV_CREDENTIALS_KEY,
   SETTINGS_SECRETS_PREFIX,
 ];
@@ -83,9 +91,12 @@ const IMMEDIATE_KEY_PREFIXES = [
   "harbor.mal.session.v1",
   "harbor.anilist.session.v1",
   "harbor.media-server.token.v1",
+  "harbor.own-server.token.v1",
   "harbor.plex-auth.device.v1",
   "harbor.publicmetadb.session.v1",
   "harbor.refract.key.v1",
+  "harbor.github.session.v1",
+  "harbor.github.seal.v1",
 ];
 
 function isImmediateKey(key: string): boolean {
@@ -100,6 +111,8 @@ export function isSecretKey(key: string): boolean {
 export function secretKeyForProfile(key: string, profileId: string): string {
   // Settings secrets follow the blob's scope (shared or per profile), which the backup retargets itself.
   if (key.startsWith(`${SETTINGS_SECRETS_PREFIX}.`) || key === IPTV_CREDENTIALS_KEY) return key;
+  // One secret per server, and the list of servers is shared by every profile.
+  if (key.startsWith("harbor.own-server.token.v1.")) return key;
   for (const prefix of SECRET_PREFIXES) {
     if (key === prefix || key.startsWith(`${prefix}.`)) return `${prefix}.${profileId}`;
   }

@@ -13,11 +13,12 @@ import {
   useBpCardState,
   type BpCardLift,
 } from "./bp-card-state-marks";
-import { BpRankNumeral } from "./bp-rank-numeral";
+import { BpRankNumeral, BpStudioRankNumeral } from "./bp-rank-numeral";
 import { bpScoreLimit } from "./bp-score-chips";
 import { useBpPosterChain } from "./bp-poster-chain";
 import { useBpArt } from "./use-bp-art";
 import { useBpCardBadges } from "./use-bp-card-badges";
+import { useBpStudio } from "./studio";
 
 export type BpTileShape = "poster" | "wide" | "rank";
 
@@ -36,15 +37,23 @@ const RANK_BOX: BpArtBox = {
   max: BP_TILE_BOX.poster.max / RANK_ART,
 };
 
-// 10/9, not desktop's 228/246. The extra height there is the caption printed
-// under the poster, and Big Picture prints the title inside the art instead.
-// 0.6 of the width at 2/3 is 0.9, so the cell ends exactly where the poster
-// does and a ranked row keeps the same height as its neighbours in the rail.
-const RANK_CELL_RATIO = "10 / 9";
+// Desktop's 228/246: the poster ends at 0.9 of the width and the title is
+// printed under it, like every captioned row (components/top-rank-card.tsx).
+const RANK_CELL_RATIO = "228 / 246";
+
+// Studio's ranked cell: a full poster with the number standing at its left, wider for the 10.
+const STUDIO_RANK_CELL = 1.443;
+const STUDIO_RANK_TEN = 1.76;
 
 // The row's label tile has to match the cell height, and that number belongs
 // beside the box it comes from rather than as a second clamp in bp-row.
-export const BP_RANK_CELL_HEIGHT = `calc(${bpBoxCss(RANK_BOX)} * 0.9)`;
+export const BP_RANK_CELL_HEIGHT = `calc(${bpBoxCss(RANK_BOX)} * 246 / 228)`;
+
+// Desktop's caption under a poster (components/pick-card.tsx, medium weight in
+// full ink) and under a ranked cell (top-rank-card.tsx, subtle), off the art. One line here rather than two, so a row
+// keeps its height on the television canvas.
+const CAPTION =
+  "pointer-events-none block truncate text-start text-[clamp(12.5px,1.85vh,20px)] leading-[1.3]";
 
 const SHAPE = {
   poster: { ratio: "2 / 3", box: BP_TILE_BOX.poster, art: 1 },
@@ -72,6 +81,8 @@ function BpTileBody({
   corner,
   fluid,
   rank,
+  caption,
+  bare,
 }: {
   meta: Meta;
   shape?: BpTileShape;
@@ -81,10 +92,16 @@ function BpTileBody({
   fluid?: boolean;
   /** 1-based position, drawn as the numeral behind a shape="rank" cell. */
   rank?: number;
+  /** Print the title under the poster, as desktop rows do, instead of inside the art on focus. */
+  caption?: boolean;
+  /** The picture alone. The title is written on it only while there is no picture. */
+  bare?: boolean;
 }) {
   const boxRef = useRef<HTMLButtonElement | null>(null);
   const { settings } = useSettings();
   const ranked = shape === "rank";
+  const studio = useBpStudio();
+  const quiet = bare || (ranked && studio);
   const { src: override, custom } = useBpPosterChain(meta, shape, boxRef);
   const art = useBpArt({
     ref: boxRef,
@@ -142,7 +159,10 @@ function BpTileBody({
   // cell drawing a numeral rather than on any setting.
   const state = ranked ? { ...cardState, top10: false } : cardState;
   const showTitle = !settings.hidePosterTitles && !custom;
-  const lift: BpCardLift = !showTitle ? "none" : art.url ? "focus" : "always";
+  // A ranked cell always prints its title under the poster, like desktop's.
+  const below = showTitle && !quiet && shape !== "wide" && (ranked || !!caption);
+  const inArt = quiet ? !art.url : showTitle && !below;
+  const lift: BpCardLift = !inArt ? "none" : art.url ? "focus" : "always";
 
   // No z-index on the ranked poster below, however much desktop's z-10 invites
   // one. bp-tokens gives the FOCUSED tile z-index 5, so a standing 10 on every
@@ -167,12 +187,12 @@ function BpTileBody({
       onBlur={() => setFocused(false)}
       onClick={() => onSelect(meta)}
       aria-label={meta.name}
-      className={`group overflow-hidden rounded-[var(--bp-r-xs)] bg-[var(--bp-panel)] ${
+      className={`group overflow-hidden rounded-xl bg-[var(--bp-panel)] ${
         ranked ? "absolute end-0 top-0" : "relative"
-      } ${ranked ? "w-[60%]" : fluid ? "w-full" : "shrink-0"}`}
+      } ${fluid ? "w-full" : "shrink-0"}`}
       style={
         {
-          width: ranked || fluid ? undefined : bpBoxCss(dims.box),
+          width: fluid ? undefined : bpBoxCss(ranked ? BP_TILE_BOX.poster : dims.box),
           aspectRatio: dims.ratio,
           ...(glow ? { "--bp-art-glow": glow } : null),
         } as React.CSSProperties
@@ -193,11 +213,13 @@ function BpTileBody({
           style={plate ? { background: plate } : undefined}
         />
       )}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-0 transition-opacity duration-[var(--bp-focus-fade)] group-data-[bp-focus=true]:opacity-100"
-        style={{ background: "var(--bp-scrim-up)" }}
-      />
+      {!quiet && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-0 transition-opacity duration-[var(--bp-focus-fade)] group-data-[bp-focus=true]:opacity-100"
+          style={{ background: "var(--bp-scrim-up)" }}
+        />
+      )}
       {/* --bp-focus-fade, not --bp-dur, on both this and the scrim above. These
           are the two elements that keep the arriving AND the departing tile
           dirty for the whole 260ms, which is why removing the card scale on its
@@ -205,7 +227,7 @@ function BpTileBody({
           is the more expensive of the pair, because line-clamp-2 is its own clip
           over two glyph runs, so a group opacity strictly between 0 and 1 opens
           a real offscreen pass rather than folding into the draw. */}
-      {showTitle && (
+      {inArt && (
         <span
           data-bp-tile-title
           className={`pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 px-2.5 pb-2 text-start text-[clamp(10.5px,1.4vh,16px)] font-semibold leading-tight text-ink transition-opacity duration-[var(--bp-focus-fade)] group-data-[bp-focus=true]:opacity-100 ${
@@ -232,7 +254,40 @@ function BpTileBody({
     </button>
   );
 
-  if (!ranked) return card;
+  if (!ranked && !below) return card;
+
+  if (!ranked) {
+    return (
+      <div
+        className="flex shrink-0 flex-col"
+        style={{ width: fluid ? "100%" : bpBoxCss(dims.box) }}
+      >
+        {card}
+        <span
+          data-bp-tile-caption
+          className={`mt-[clamp(7px,1.1vh,12px)] font-medium text-ink ${CAPTION}`}
+        >
+          {meta.name}
+        </span>
+      </div>
+    );
+  }
+
+  if (studio) {
+    const poster = bpBoxCss(BP_TILE_BOX.poster);
+    return (
+      <div
+        className="relative shrink-0"
+        style={{
+          width: `calc(${poster} * ${rank === 10 ? STUDIO_RANK_TEN : STUDIO_RANK_CELL})`,
+          height: `calc(${poster} * 3 / 2)`,
+        }}
+      >
+        <BpStudioRankNumeral rank={rank ?? 1} />
+        {card}
+      </div>
+    );
+  }
 
   // The cell, not the card. Only the poster carries data-bp-focusable, so the
   // focus engine measures the same 2:3 box it measures in every other row and a
@@ -250,6 +305,15 @@ function BpTileBody({
     >
       <BpRankNumeral rank={rank ?? 1} box={RANK_BOX} />
       {card}
+      {below && (
+        <span
+          data-bp-tile-caption="rank"
+          className={`absolute end-0 w-[63%] text-ink-subtle ${CAPTION}`}
+          style={{ top: `calc(${bpBoxCss(dims.box)} * 0.93)` }}
+        >
+          {meta.name}
+        </span>
+      )}
     </div>
   );
 }

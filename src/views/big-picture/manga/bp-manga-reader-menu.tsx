@@ -163,19 +163,19 @@ export function BpMangaReaderMenu({
       </div>
       <div ref={panel} className="flex flex-col gap-[clamp(10px,1.7vh,22px)]">
         {total > 0 && (
-          <div className="flex items-center gap-[clamp(12px,1.2vw,24px)] text-[clamp(13px,1.8vh,21px)] font-semibold tabular-nums">
+          <div className="flex items-center gap-[clamp(12px,1.2vw,24px)] text-[clamp(13px,1.8vh,21px)] font-semibold tabular-nums [[data-bp-studio]_&]:font-medium">
             <span className="shrink-0">{t("Page {n} of {total}", { n: page + 1, total })}</span>
             <span
               aria-hidden
               dir={rtl && mode !== "strip" ? "rtl" : "ltr"}
-              className="h-[6px] flex-1 overflow-hidden rounded-full bg-white/20"
+              className="h-[6px] flex-1 overflow-hidden rounded-full bg-white/20 [[data-bp-studio]_&]:h-[4px] [[data-bp-studio]_&]:bg-white/25"
             >
               <span
-                className="block h-full rounded-full bg-[var(--bp-touch)]"
+                className="block h-full rounded-full bg-[var(--bp-touch)] [[data-bp-studio]_&]:bg-white"
                 style={{ width: `${Math.min(100, ((page + 1) / total) * 100)}%` }}
               />
             </span>
-            <span className="shrink-0 text-white/65">
+            <span className="shrink-0 text-white/65 [[data-bp-studio]_&]:text-white/75">
               {t("Chapter {n} of {total}", { n: index + 1, total: chapters.length })}
             </span>
           </div>
@@ -323,7 +323,9 @@ export function BpMangaReaderMenu({
             </>
           )}
         </BpChipRow>
-        <p className="text-[clamp(11.5px,1.6vh,18px)] text-white/55">{hint}</p>
+        <p className="text-[clamp(11.5px,1.6vh,18px)] text-white/55 [[data-bp-studio]_&]:text-[clamp(13px,1.8vh,20px)] [[data-bp-studio]_&]:text-white/70">
+          {hint}
+        </p>
       </div>
     </div>
   );

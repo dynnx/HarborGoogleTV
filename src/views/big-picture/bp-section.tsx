@@ -73,11 +73,11 @@ export function BpBandIdentity({
     >
       <span className="flex items-center gap-[clamp(8px,0.9vw,16px)]">
         {bug && <BpBandBug key={bug} src={bug} />}
-        <span className="text-[clamp(10px,1.3vh,15px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+        <span className="bp-eyebrow text-[clamp(10px,1.3vh,15px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
           {t(shown.band.eyebrow)}
         </span>
       </span>
-      <span className="mt-[clamp(6px,0.8vh,12px)] h-px w-[clamp(38px,4vw,72px)] bg-[var(--bp-edge-2)]" />
+      <span className="mt-[clamp(6px,0.8vh,12px)] h-px w-[clamp(38px,4vw,72px)] bg-[var(--bp-edge-2)] [[data-bp-studio]_&]:hidden" />
 
       {/* art.title and art.line are runtime strings off the focused cell and
           must never reach t(). Only the band's own literals are translated. */}

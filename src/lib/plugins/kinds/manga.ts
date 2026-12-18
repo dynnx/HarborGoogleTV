@@ -1,6 +1,7 @@
 import {
   addRepo,
   browseRepo,
+  disposePlugin,
   installPlugin,
   installedPluginsSync,
   loadInstalledPlugins,
@@ -11,6 +12,7 @@ import {
   subscribePlugins,
   subscribeRepos,
   uninstallPlugin,
+  type InstalledPlugin,
   type PluginRepo,
 } from "@/lib/manga/plugins";
 import { disposeMangayomiSource, removeMangayomiRecord } from "@/lib/manga/sources/mangayomi";
@@ -28,6 +30,7 @@ import {
   subscribeMangayomiSources,
 } from "@/lib/manga/sources/mangayomi/store";
 import type { MangayomiIndexEntry } from "@/lib/manga/sources/mangayomi/types";
+import { aidokuPluginFields, saveAidokuSettings } from "@/lib/manga/plugins/aidoku";
 import { normalizeRepoUrl, repoTitle } from "@/lib/streams/plugins/manifest";
 import { PluginError } from "@/lib/streams/plugins/types";
 import {
@@ -37,6 +40,7 @@ import {
   type PluginView,
   type RepoView,
 } from "../types";
+import { installError, settingsOf } from "./reader-formats";
 
 type Cached = {
   repo: PluginRepo | null;
@@ -89,6 +93,29 @@ async function browse(url: string): Promise<void> {
   notify();
 }
 
+function newerVersion(p: InstalledPlugin): string | null {
+  const listed = cache.get(p.repoUrl)?.repo?.plugins.find((m) => m.id === p.id);
+  return listed && listed.version !== p.version ? listed.version : null;
+}
+
+async function install(repoUrl: string, entryId: string): Promise<void> {
+  const c = cache.get(repoUrl);
+  const manifest = c?.repo?.plugins.find((m) => m.id === entryId);
+  if (manifest) {
+    try {
+      await installPlugin(manifest, repoUrl);
+    } catch (error) {
+      throw manifest.format ? installError(error) : error;
+    }
+    return;
+  }
+  const entry = c?.index?.find((e) => mangayomiEntryId(e, repoUrl) === entryId);
+  if (!entry) throw new PluginError("no-answer");
+  await installMangayomiSource(entry, repoUrl);
+}
+
+const heldPlugin = (id: string) => installedPluginsSync().find((p) => p.id === id);
+
 function pluginViews(): PluginView[] {
   const native: PluginView[] = installedPluginsSync().map((p) => ({
     kind: "manga",
@@ -101,12 +128,12 @@ function pluginViews(): PluginView[] {
     icon: p.icon,
     repoUrl: p.repoUrl,
     repoName: repoTitle(cache.get(p.repoUrl)?.repo?.name, p.repoUrl),
-    format: "harbor",
+    format: p.format ?? "harbor",
     enabled: p.enabled,
-    hasSettings: false,
-    state: p.enabled ? "ok" : "off",
+    hasSettings: p.format === "aidoku" && aidokuPluginFields(p).length > 0,
+    state: !p.enabled ? "off" : newerVersion(p) ? "update" : "ok",
     error: null,
-    updateVersion: null,
+    updateVersion: newerVersion(p),
     canRevert: false,
     previousVersion: null,
     hosts: [],
@@ -163,16 +190,17 @@ function repoViews(): RepoView[] {
     let format = "harbor";
     let foreign: RepoView["foreign"] = null;
     if (repo && repo.plugins.length > 0) {
+      format = repo.plugins[0]!.format ?? "harbor";
       entries = repo.plugins.map((m) => {
         const cur = installedNative.get(m.id);
         return {
           id: m.id,
           name: m.name,
           version: m.version,
-          lang: m.lang ? [m.lang] : [],
+          lang: m.langs ?? (m.lang ? [m.lang] : []),
           nsfw: m.nsfw,
           icon: m.icon,
-          format: "harbor",
+          format: m.format ?? "harbor",
           installed: !!cur,
           installedId: cur?.id ?? null,
           installedVersion: cur?.version ?? null,
@@ -259,18 +287,44 @@ export const mangaKind: KindAdapter = {
     cache.delete(url);
     notify();
   },
-  install: async (repoUrl, entryId) => {
-    const c = cache.get(repoUrl);
-    const manifest = c?.repo?.plugins.find((m) => m.id === entryId);
-    if (manifest) {
-      await installPlugin(manifest, repoUrl);
-      return;
+  install,
+  installAll: async (repoUrl, onProgress) => {
+    const listed = cache.get(repoUrl)?.repo?.plugins ?? [];
+    if (!listed.length) return importMangayomiRepo(repoUrl, onProgress);
+    const wanted = listed.filter((m) => !heldPlugin(m.id));
+    let installed = 0;
+    for (const [i, m] of wanted.entries()) {
+      await install(repoUrl, m.id).then(
+        () => installed++,
+        () => {},
+      );
+      onProgress?.(i + 1, wanted.length);
     }
-    const entry = c?.index?.find((e) => mangayomiEntryId(e, repoUrl) === entryId);
-    if (!entry) throw new PluginError("no-answer");
-    await installMangayomiSource(entry, repoUrl);
+    return { installed, failed: wanted.length - installed };
   },
-  installAll: (repoUrl, onProgress) => importMangayomiRepo(repoUrl, onProgress),
+  update: async (id) => {
+    const native = heldPlugin(id);
+    if (native) return install(native.repoUrl, id);
+    const other = mangayomiSourcesSync().find((r) => r.id === id);
+    if (!other) return;
+    const index = cache.get(other.repoUrl)?.index ?? [];
+    const script = scriptHref(other.sourceCodeUrl, other.repoUrl);
+    const entry = index.find((e) => scriptHref(e.sourceCodeUrl, other.repoUrl) === script);
+    if (entry) await install(other.repoUrl, mangayomiEntryId(entry, other.repoUrl));
+  },
+  settingsFields: async (id) => {
+    const plugin = heldPlugin(id);
+    return plugin?.format === "aidoku" ? settingsOf(aidokuPluginFields(plugin)) : [];
+  },
+  settingsValues: (id) => (heldPlugin(id)?.config ?? {}) as Record<string, string | boolean>,
+  saveSettings: async (id, values) => {
+    const plugin = heldPlugin(id);
+    if (plugin?.format !== "aidoku") return;
+    await saveAidokuSettings(plugin, values);
+    disposePlugin(id);
+    // Lists kept from before the change were made with the old settings.
+    (await import("@/lib/manga/api")).clearMangaCache();
+  },
   uninstall: async (id) => {
     if (id.startsWith("my-")) {
       await removeMangayomiRecord(id);

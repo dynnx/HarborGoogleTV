@@ -3,14 +3,22 @@ import { Check, Loader2, X } from "lucide-react";
 import {
   addHtmlSource,
   addMangaSource,
+  isOwnServerKind,
   removeMangaSource,
   type MangaSource,
 } from "@/lib/manga/sources";
 import { parseHtmlConfig, resolveFavicon } from "@/lib/manga/sources/html";
+import { OwnServerForm } from "./own-server-form";
 import { INPUT } from "./shared";
 import { useT } from "@/lib/i18n";
 
 export function SourceEditor({ source, onDone }: { source: MangaSource; onDone: () => void }) {
+  if (isOwnServerKind(source.kind))
+    return <OwnServerForm kind={source.kind} editId={source.id} onDone={onDone} />;
+  return <AddressEditor source={source} onDone={onDone} />;
+}
+
+function AddressEditor({ source, onDone }: { source: MangaSource; onDone: () => void }) {
   const t = useT();
   const isHtml = source.kind === "html";
   const [name, setName] = useState(source.name);

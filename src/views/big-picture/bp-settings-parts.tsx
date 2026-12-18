@@ -1,322 +1,182 @@
-import { Fragment, type ReactNode } from "react";
-import { ChevronRight, LogOut } from "lucide-react";
-import { ServiceLogo } from "@/components/service-logo";
-import type { StreamingService } from "@/lib/settings";
+import type { ReactNode } from "react";
+import {
+  Captions,
+  Check,
+  ChevronRight,
+  House,
+  Languages,
+  LayoutGrid,
+  type LucideIcon,
+  Monitor,
+  PanelLeft,
+  Play,
+  Plug,
+  SlidersHorizontal,
+  User,
+} from "lucide-react";
+import { profileInitials } from "@/lib/profiles";
 import { SFX } from "@/lib/sfx";
-import { BP_ROW_FLUSH } from "./onboarding/bp-step-parts";
-import type { BpMultiItem, BpOption } from "./bp-settings-catalog";
+import type { BpCatId, BpControl, BpT } from "./bp-settings-catalog";
 
-/**
- * Every row here is a direct child of the column, which is the [data-bp-scroll-y]
- * element, so bpRailStep resolves the rail as row.parentElement and vertical
- * never measures the page. Wrapping any of these in another div breaks that.
- *
- * contain-intrinsic-size is set per row because the [data-bp-row] rule in
- * bp-tokens defaults it to 340px, which is a catalog row and five times these.
- */
-const CONTROL_ROW = { ...BP_ROW_FLUSH, containIntrinsicSize: "auto 64px" } as const;
+// Drawn like the Apple TV app's settings (HarborTV ListRowButtonStyle): a quiet
+// rounded plate per row, and the row under the remote filled white with dark
+// text and lifted a little. Nothing else marks focus, so a filled row is always
+// the cursor and never a choice; the current choice is the checkmark.
+const ROW =
+  "group flex w-full items-center gap-[clamp(12px,1.4vw,24px)] rounded-[clamp(10px,1.5vh,16px)] bg-[var(--bp-glass)] px-[clamp(16px,1.7vw,30px)] py-[clamp(10px,1.7vh,20px)] text-start text-ink transition-[transform,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] data-[bp-focus=true]:scale-[1.02] data-[bp-focus=true]:bg-ink data-[bp-focus=true]:text-canvas motion-reduce:transition-none motion-reduce:data-[bp-focus=true]:scale-100";
 
-const CELL_BASE =
-  "flex shrink-0 items-center justify-center rounded-[var(--bp-r-sm)] border text-center transition-colors duration-[var(--bp-dur-fast)]";
+const TITLE = "truncate text-[clamp(15px,2.4vh,30px)] font-medium leading-tight";
 
-const CELL_ON = "border-transparent bg-[var(--bp-glass)] font-bold text-ink";
-const CELL_OFF = "border-[var(--bp-edge)] bg-[var(--bp-panel)] font-semibold text-ink-subtle";
+const SOFT =
+  "text-ink-muted group-data-[bp-focus=true]:text-canvas group-data-[bp-focus=true]:opacity-70";
 
-const TRACK =
-  "flex gap-[clamp(5px,0.5vw,10px)] overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+const DETAIL = `truncate text-[clamp(12px,1.8vh,21px)] leading-tight ${SOFT}`;
 
-const LABEL =
-  "block truncate text-[clamp(11px,1.45vh,15px)] font-bold uppercase tracking-[0.14em] text-ink-subtle";
+const VALUE = `max-w-[45%] shrink-0 truncate text-[clamp(14px,2.3vh,28px)] leading-tight ${SOFT}`;
 
-const CELL_H = "h-[clamp(44px,5.6vh,58px)]";
+export const BP_ROW_ICON = "h-[clamp(18px,3vh,34px)] w-[clamp(18px,3vh,34px)] shrink-0";
 
-// Rendered at its own value so the control shows the thing rather than naming
-// it. Four words for four sizes is a paragraph a remote cannot judge.
-const LETTER_PX: Record<string, string> = {
+/** One icon per category, in the stroke weight of the sidebar's icons. */
+export const BP_CAT_ICON: Record<BpCatId, LucideIcon> = {
+  picture: Monitor,
+  language: Languages,
+  subtitles: Captions,
+  playback: Play,
+  home: House,
+  appearance: PanelLeft,
+  services: LayoutGrid,
+  setup: Plug,
+  interface: SlidersHorizontal,
+};
+
+/** The letter drawn beside each subtitle size. */
+export const BP_SUB_SIZE_PX: Record<string, string> = {
   "24": "15px",
   "32": "19px",
   "44": "24px",
   "60": "30px",
 };
 
-export function BpSettingsColumnBox({
-  children,
-  scrollRef,
-  scrollable = false,
-}: {
-  children: ReactNode;
-  scrollRef?: React.RefObject<HTMLDivElement | null>;
-  scrollable?: boolean;
-}) {
+export function bpIsToggle(control: BpControl): boolean {
   return (
-    // Categories fit the fixed box and stay still. Control rows may grow when a
-    // choice group becomes a grid, so that depth opts into the focus engine's
-    // centred vertical scrolling instead of letting lower settings clip.
-    <div
-      ref={scrollRef}
-      data-bp-scroll-y
-      data-bp-center={scrollable ? "" : undefined}
-      className={`flex min-h-0 w-[clamp(330px,38%,470px)] shrink-0 flex-col gap-[clamp(5px,0.8vh,10px)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-        scrollable ? "overflow-y-auto" : "overflow-hidden"
-      }`}
-    >
-      {children}
-    </div>
+    control.kind === "options" &&
+    control.options.length === 2 &&
+    control.options.some((o) => o.value === "on") &&
+    control.options.some((o) => o.value === "off")
   );
 }
 
-export function BpCategoryRow({
-  index,
-  label,
-  summary,
-  active,
+export function bpMultiValue(control: Extract<BpControl, { kind: "multi" }>, t: BpT): string {
+  const on = control.items.filter((item) => item.on).sort((a, b) => a.rank - b.rank);
+  if (control.render === "logo") return t("{n} on", { n: on.length });
+  return on.length > 0 ? on.map((item) => item.label).join(", ") : t("None");
+}
+
+/**
+ * Every settings screen is a plain column of these. They are not rail rows:
+ * the overview lays them out two to a line, and the engine's spatial pass is
+ * what keeps Down in the same column there (a rail step would always land on
+ * the first cell of the next line).
+ */
+export function BpSettingsRow({
+  settingsKey,
+  lead,
+  title,
+  detail,
+  value,
+  badge,
+  checked,
+  chevron,
   autofocus,
   onPress,
   onFocus,
 }: {
-  index: number;
-  label: string;
-  summary: string;
-  active: boolean;
-  autofocus: boolean;
+  /** Lets the page put the ring back on this row when the viewer comes back. */
+  settingsKey: string;
+  lead?: ReactNode;
+  title: string;
+  detail?: string;
+  value?: string;
+  badge?: ReactNode;
+  checked?: boolean;
+  chevron?: boolean;
+  autofocus?: boolean;
   onPress: () => void;
-  onFocus: () => void;
+  onFocus?: () => void;
 }) {
   return (
-    <div data-bp-rail-row={index} className="shrink-0">
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus={autofocus ? "true" : undefined}
-        onFocus={onFocus}
-        onClick={() => {
-          SFX.click();
-          onPress();
-        }}
-        className={`flex h-[clamp(46px,6.6vh,62px)] w-full items-center gap-[clamp(10px,1vw,18px)] rounded-[var(--bp-r-sm)] px-[clamp(12px,1.2vw,22px)] text-ink text-start transition-colors duration-[var(--bp-dur-fast)] ${
-          active ? "bg-[var(--bp-glass)]" : "bg-transparent"
-        }`}
-      >
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-[color:inherit] text-[clamp(15px,2.1vh,21px)] font-bold leading-tight">
-            {label}
-          </span>
-          <span className="truncate text-[color:inherit] text-[clamp(11px,1.5vh,15px)] font-medium leading-tight opacity-65">
-            {summary}
-          </span>
+    <button
+      type="button"
+      data-bp-focusable
+      data-bp-autofocus={autofocus ? "true" : undefined}
+      data-bp-settings-key={settingsKey}
+      aria-pressed={checked}
+      onFocus={onFocus}
+      onClick={() => {
+        SFX.click();
+        onPress();
+      }}
+      className={ROW}
+    >
+      {lead !== undefined && (
+        <span className="flex w-[clamp(22px,3.4vh,40px)] shrink-0 items-center justify-center">
+          {lead}
         </span>
-        <ChevronRight size={18} strokeWidth={2.4} className="shrink-0 opacity-55" />
-      </button>
-    </div>
+      )}
+      <span className="flex min-w-0 flex-1 flex-col gap-[clamp(2px,0.3vh,4px)]">
+        <span className={TITLE}>{title}</span>
+        {detail && <span className={DETAIL}>{detail}</span>}
+      </span>
+      {value && <span className={VALUE}>{value}</span>}
+      {badge}
+      {checked && (
+        <Check aria-hidden strokeWidth={3} className="h-[clamp(16px,2.6vh,28px)] w-auto shrink-0" />
+      )}
+      {chevron && (
+        <ChevronRight
+          aria-hidden
+          strokeWidth={2.4}
+          className={`h-[clamp(14px,2.2vh,24px)] w-auto shrink-0 opacity-60 ${SOFT}`}
+        />
+      )}
+    </button>
   );
 }
 
-export function BpOptionRow({
-  index,
-  label,
-  value,
-  options,
-  letter,
-  columns,
-  autofocus,
-  onPick,
-  onCellFocus,
-}: {
-  index: number;
-  label: string;
-  value: string;
-  options: BpOption[];
-  letter?: boolean;
-  columns?: 2;
-  autofocus: boolean;
-  onPick: (value: string) => void;
-  onCellFocus?: (value: string) => void;
-}) {
-  const rows =
-    columns === 2
-      ? Array.from({ length: Math.ceil(options.length / 2) }, (_, row) =>
-          options.slice(row * 2, row * 2 + 2),
-        )
-      : [options];
-
+/** Small caps label over a group of rows. */
+export function BpSettingsHeading({ children }: { children: ReactNode }) {
   return (
-    <Fragment>
-      {rows.map((row, rowIndex) => (
-        <div
-          key={`${label}:${rowIndex}`}
-          data-bp-rail-row={index + rowIndex}
-          data-bp-row
-          style={CONTROL_ROW}
-          className="shrink-0"
-        >
-          {rowIndex === 0 && <span className={LABEL}>{label}</span>}
-          <div
-            data-bp-scroll-x
-            className={`${TRACK} ${rowIndex === 0 ? "mt-[clamp(3px,0.5vh,7px)]" : ""}`}
-          >
-            {row.map((o, cellIndex) => {
-              const optionIndex = rowIndex * 2 + cellIndex;
-              const on = o.value === value;
-              return (
-                <button
-                  key={o.value}
-                  type="button"
-                  data-bp-focusable
-                  data-bp-chip
-                  data-bp-autofocus={autofocus && optionIndex === 0 ? "true" : undefined}
-                  aria-pressed={on}
-                  aria-label={o.label}
-                  onFocus={onCellFocus ? () => onCellFocus(o.value) : undefined}
-                  onClick={() => {
-                    SFX.click();
-                    onPick(o.value);
-                  }}
-                  className={`${CELL_BASE} ${CELL_H} ${on ? CELL_ON : CELL_OFF} min-w-[clamp(56px,6vw,96px)] px-[clamp(6px,0.7vw,14px)] ${
-                    columns === 2 ? "w-[calc((100%-clamp(5px,0.5vw,10px))/2)] flex-none" : "flex-1"
-                  }`}
-                  style={letter ? { fontSize: LETTER_PX[o.value] ?? "17px" } : undefined}
-                >
-                  {letter ? (
-                    <span aria-hidden className="font-bold leading-none">
-                      A
-                    </span>
-                  ) : (
-                    <span className="truncate text-[clamp(12px,1.7vh,17px)] leading-tight">
-                      {o.label}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-    </Fragment>
+    <h3 className="ps-[clamp(4px,0.6vw,8px)] text-[clamp(11px,1.7vh,19px)] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+      {children}
+    </h3>
   );
 }
 
-export function BpMultiRow({
-  index,
-  label,
-  items,
-  render,
-  autofocus,
-  onToggle,
+/** The profile's disc beside the overview title. Shown, not focusable: the sidebar's avatar switches. */
+export function BpSettingsAvatar({
+  name,
+  color,
+  avatar,
 }: {
-  index: number;
-  label: string;
-  items: BpMultiItem[];
-  render: "logo" | "text";
-  autofocus: boolean;
-  onToggle: (value: string) => void;
+  name: string;
+  color: string;
+  avatar: string | null;
 }) {
   return (
-    <div data-bp-rail-row={index} data-bp-row style={CONTROL_ROW} className="shrink-0">
-      <span className={LABEL}>{label}</span>
-      <div data-bp-scroll-x className={`${TRACK} mt-[clamp(3px,0.5vh,7px)]`}>
-        {items.map((item, i) => (
-          <button
-            key={item.value}
-            type="button"
-            data-bp-focusable
-            data-bp-chip
-            data-bp-autofocus={autofocus && i === 0 ? "true" : undefined}
-            aria-pressed={item.on}
-            aria-label={item.label}
-            onClick={() => {
-              SFX.click();
-              onToggle(item.value);
-            }}
-            className={`${CELL_BASE} ${CELL_H} ${item.on ? CELL_ON : CELL_OFF} gap-[clamp(4px,0.4vw,8px)] px-[clamp(9px,0.9vw,16px)] ${
-              item.on ? "" : "opacity-60"
-            }`}
-          >
-            {render === "logo" ? (
-              <ServiceLogo service={item.value as StreamingService} height={20} />
-            ) : (
-              <span className="truncate text-[clamp(12px,1.7vh,17px)] leading-tight">
-                {item.label}
-              </span>
-            )}
-            {item.on && item.rank > 0 && (
-              <span className="flex h-[clamp(18px,2.2vh,24px)] w-[clamp(18px,2.2vh,24px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-void)] text-[clamp(10px,1.3vh,14px)] font-bold text-ink">
-                {item.rank}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function BpPushRow({
-  index,
-  label,
-  detail,
-  autofocus,
-  onPress,
-}: {
-  index: number;
-  label: string;
-  detail: string;
-  autofocus: boolean;
-  onPress: () => void;
-}) {
-  return (
-    <div data-bp-rail-row={index} className="shrink-0">
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus={autofocus ? "true" : undefined}
-        onClick={() => {
-          SFX.click();
-          onPress();
-        }}
-        className="flex w-full items-center gap-[clamp(10px,1vw,18px)] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel)] px-[clamp(12px,1.2vw,22px)] py-[clamp(9px,1.3vh,16px)] text-ink text-start transition-colors duration-[var(--bp-dur-fast)]"
-      >
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-[color:inherit] text-[clamp(14px,2vh,20px)] font-bold leading-tight">
-            {label}
-          </span>
-          <span className="truncate text-[color:inherit] text-[clamp(11px,1.5vh,15px)] font-medium leading-tight opacity-65">
-            {detail}
-          </span>
+    <span
+      aria-hidden
+      className="relative flex h-[clamp(48px,8vh,96px)] w-[clamp(48px,8vh,96px)] shrink-0 items-center justify-center overflow-hidden rounded-full"
+      style={{ background: avatar || !color ? "var(--bp-panel-2)" : color }}
+    >
+      {avatar ? (
+        <img src={avatar} alt="" draggable={false} className="h-full w-full object-cover" />
+      ) : name ? (
+        <span className="text-[clamp(18px,3vh,36px)] font-bold leading-none text-canvas">
+          {profileInitials(name)}
         </span>
-        <ChevronRight size={18} strokeWidth={2.4} className="shrink-0 opacity-55" />
-      </button>
-    </div>
-  );
-}
-
-export function BpActionRow({
-  index,
-  label,
-  autofocus,
-  onPress,
-  flush,
-}: {
-  index: number;
-  label: string;
-  autofocus: boolean;
-  onPress: () => void;
-  flush?: boolean;
-}) {
-  return (
-    <div data-bp-rail-row={index} className={`shrink-0 ${flush ? "" : "mt-auto"}`}>
-      <button
-        type="button"
-        data-bp-focusable
-        data-bp-chip
-        data-bp-autofocus={autofocus ? "true" : undefined}
-        onClick={onPress}
-        className="flex h-[clamp(46px,6.2vh,60px)] w-full items-center justify-center gap-[clamp(7px,0.7vw,12px)] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge-2)] text-[clamp(14px,2vh,20px)] font-bold text-ink transition-colors duration-[var(--bp-dur-fast)]"
-      >
-        {!flush && <LogOut size={17} strokeWidth={2.3} />}
-        {label}
-      </button>
-    </div>
+      ) : (
+        <User strokeWidth={1.9} className="h-[50%] w-auto text-ink-subtle" />
+      )}
+    </span>
   );
 }

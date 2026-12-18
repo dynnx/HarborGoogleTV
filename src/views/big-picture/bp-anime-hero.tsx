@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useHeroLogos } from "@/components/anime-hero/use-hero-logos";
+import { LOGO_FILTER, useLogoTone } from "@/lib/logo-tone";
 import type { Meta } from "@/lib/cinemeta";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { useSettings } from "@/lib/settings";
@@ -18,6 +19,7 @@ import {
   useBpFocusedMeta,
 } from "./bp-focus-meta";
 import { bpHeroMode } from "./bp-rail";
+import { useBpStudio } from "./studio";
 
 const HERO_H: Record<BpPagePhase, string> = {
   nav: "h-[clamp(374px,58.3vh,630px)]",
@@ -47,6 +49,8 @@ function BpHeroLogo({ title, logo }: { title: string; logo?: string }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const studio = useBpStudio();
+  const tone = useLogoTone(studio && logo ? logo : null);
   useEffect(() => {
     const el = imgRef.current;
     setLoaded(Boolean(el?.complete && el.naturalWidth > 0));
@@ -65,17 +69,27 @@ function BpHeroLogo({ title, logo }: { title: string; logo?: string }) {
     );
   }
   return (
-    <img
-      ref={imgRef}
-      src={logo}
-      alt={title}
-      decoding="async"
-      onLoad={() => setLoaded(true)}
-      onError={() => setFailed(true)}
-      style={{ opacity: loaded ? 1 : 0 }}
-      data-bp-anime-logo
-      className={`block w-auto object-contain object-left drop-shadow-[0_5px_22px_color-mix(in_oklab,var(--bp-void)_72%,transparent)] transition-opacity duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none rtl:object-right ${LOGO_BOX}`}
-    />
+    <>
+      <img
+        ref={imgRef}
+        src={logo}
+        alt={title}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        style={{
+          opacity: loaded ? 1 : 0,
+          filter: tone === "dark" || tone === "mixed" ? LOGO_FILTER[tone] : undefined,
+        }}
+        data-bp-anime-logo
+        className={`block w-auto object-contain object-left drop-shadow-[0_5px_22px_color-mix(in_oklab,var(--bp-void)_72%,transparent)] transition-opacity duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none rtl:object-right ${LOGO_BOX}`}
+      />
+      {studio && title && (
+        <p data-bp-hero-short aria-hidden>
+          {title}
+        </p>
+      )}
+    </>
   );
 }
 
@@ -97,6 +111,7 @@ export function BpAnimeHero({
   onSelect: (m: Meta) => void;
 }) {
   const { settings } = useSettings();
+  const studio = useBpStudio();
 
   const leadCw = useMemo(() => cwItems.find((i) => i.background) ?? cwItems[0] ?? null, [cwItems]);
   const lead = useMemo(
@@ -163,14 +178,18 @@ export function BpAnimeHero({
           {hero?.description && (
             <p
               data-bp-hero-desc-anime
-              className={`mt-[clamp(14px,1.8vh,22px)] line-clamp-2 text-[clamp(15px,1.7vh,26px)] leading-[1.55] text-ink-muted ${COPY_W}`}
+              className={
+                studio
+                  ? "mt-[clamp(10px,1.6vh,18px)] line-clamp-3 max-w-[min(42vw,560px)] text-[clamp(14.5px,2.05vh,22px)] leading-[1.5] text-ink-muted"
+                  : `mt-[clamp(14px,1.8vh,22px)] line-clamp-2 text-[clamp(15px,1.7vh,26px)] leading-[1.55] text-ink-muted ${COPY_W}`
+              }
             >
               {hero.description}
             </p>
           )}
         </div>
 
-        <div data-bp-hero-actions>
+        <div data-bp-hero-actions className={studio ? "mt-[clamp(16px,2.6vh,28px)]" : undefined}>
           <BpAnimeHeroActions
             phase={phase}
             subject={subject}

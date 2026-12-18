@@ -4,6 +4,7 @@ import { isRtl, useUiLanguage } from "@/lib/i18n";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { SFX } from "@/lib/sfx";
 import { useArtGlow } from "../bp-art-color";
+import { useBpStudio } from "../studio";
 
 export const BP_ADDON_CARD_W = "clamp(214px, 17.6vw, 318px)";
 export const BP_ADDON_CARD_H = `calc(${BP_ADDON_CARD_W} * 0.75)`;
@@ -52,7 +53,7 @@ const FLOOR =
 const MARK_SHADOW = "drop-shadow(0 3px 14px color-mix(in oklab, var(--bp-void) 80%, transparent))";
 
 const SHELL =
-  "group relative block shrink-0 overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] text-start";
+  "group relative block shrink-0 overflow-hidden rounded-[var(--bp-r-md)] border border-[var(--bp-edge)] [[data-bp-studio]_&]:border-0 text-start";
 
 // Bottom-anchored like bandTint(), so the addon's own colour wells up out of the
 // card rather than sitting behind the mark where it reads as mud.
@@ -100,6 +101,7 @@ export function BpAddonCard<E extends BpAddonCardEntry>({
   onFocus?: (entry: E) => void;
 }) {
   const rtl = isRtl(useUiLanguage());
+  const studio = useBpStudio();
   const [touched, setTouched] = useState(false);
   const [glowSeed, setGlowSeed] = useState<string>();
   const [failedUrl, setFailedUrl] = useState<string>();
@@ -120,7 +122,7 @@ export function BpAddonCard<E extends BpAddonCardEntry>({
     if (!touched || !markSrc) return;
     setGlowSeed((prev) => prev ?? markSrc);
   }, [touched, markSrc]);
-  const glow = useArtGlow(glowSeed);
+  const glow = useArtGlow(studio ? undefined : glowSeed);
 
   const host = hostOf(entry.transportUrl);
   // A manifest stripped by the quota branch arrives with no name at all. The
@@ -220,7 +222,7 @@ export function BpAddonCard<E extends BpAddonCardEntry>({
                opacity over the same nine-cell mosaic, so both the offscreen pass
                and its contents are re-resolved on every frame it runs for.
                BP_TOKENS zeroes it on a television. */
-            className="grid h-full w-full gap-[2px] opacity-[0.55] saturate-[0.85] transition-[opacity,filter] duration-[var(--bp-focus-fade)] ease-[var(--bp-ease)] group-data-[bp-focus=true]:opacity-[0.8] group-data-[bp-focus=true]:saturate-100"
+            className="grid h-full w-full gap-[2px] opacity-[0.55] saturate-[0.85] transition-[opacity,filter] duration-[var(--bp-focus-fade)] ease-[var(--bp-ease)] group-data-[bp-focus=true]:opacity-[0.8] group-data-[bp-focus=true]:saturate-100 [[data-bp-studio]_&]:!opacity-[0.22] [[data-bp-studio]_&]:!filter-none"
             style={{
               gridTemplateColumns: "repeat(3, 1fr)",
               gridTemplateRows: cells.length <= 3 ? "1fr" : "repeat(2, 1fr)",
@@ -246,12 +248,12 @@ export function BpAddonCard<E extends BpAddonCardEntry>({
         <>
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 [[data-bp-studio]_&]:hidden"
             style={{ background: rtl ? SCRIM_RTL : SCRIM_LTR }}
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 [[data-bp-studio]_&]:hidden"
             style={{ background: FLOOR }}
           />
         </>
@@ -274,7 +276,7 @@ export function BpAddonCard<E extends BpAddonCardEntry>({
               markOn ? "opacity-100" : "opacity-0"
             }`}
             style={{
-              filter: MARK_SHADOW,
+              filter: studio ? undefined : MARK_SHADOW,
               objectPosition: entry.hasCatalogs ? (rtl ? "right center" : "left center") : "center",
             }}
           />
@@ -285,7 +287,7 @@ export function BpAddonCard<E extends BpAddonCardEntry>({
           } ${wordmarkOn ? "opacity-100" : "opacity-0"}`}
         >
           {eyebrow && (
-            <span className="line-clamp-1 text-[clamp(9.5px,1.2vh,13px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+            <span className="bp-eyebrow line-clamp-1 text-[clamp(9.5px,1.2vh,13px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
               {eyebrow}
             </span>
           )}

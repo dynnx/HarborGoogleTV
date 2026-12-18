@@ -59,7 +59,7 @@ function markers(
 
 function BpPitchDot({ spot, home }: { spot: Marked; home: boolean }) {
   const face = home
-    ? "bg-[var(--bp-on)] text-ink"
+    ? "bp-sp-home bg-[var(--bp-on)] text-ink"
     : "bg-[var(--bp-void)]/85 text-ink ring-1 ring-[var(--bp-edge-2)]";
   return (
     <span
@@ -123,7 +123,7 @@ export function BpSportsPitchCell({
         <span className={BP_SPORTS_MICRO}>{home.formation}</span>
         <span className={BP_SPORTS_MICRO}>{away.formation}</span>
       </span>
-      <span className="relative block w-full overflow-hidden rounded-[var(--bp-r-sm)] [aspect-ratio:16/10]">
+      <span className="relative block w-full overflow-hidden rounded-[var(--bp-r-sm)] [aspect-ratio:16/10] [[data-bp-studio]_&]:max-h-[56vh]">
         <span className={GRASS} />
         <span className={`${LINE} inset-[2.5%]`} />
         <span className={`${LINE} left-1/2 top-[2.5%] bottom-[2.5%] w-0 border-y-0 border-r-0`} />

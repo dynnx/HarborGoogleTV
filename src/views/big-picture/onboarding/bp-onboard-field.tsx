@@ -51,11 +51,11 @@ export function BpOnboardField({
     <div data-bp-row style={FIELD_SCOPE}>
       <div data-bp-scroll-x className="flex items-end gap-[clamp(9px,0.9vw,16px)]">
         <label className="flex min-w-0 flex-1 flex-col gap-[clamp(4px,0.6vh,9px)]">
-          <span className="text-[clamp(11px,1.45vh,17px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+          <span className="bp-eyebrow text-[clamp(11px,1.45vh,17px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
             {label}
           </span>
           <span
-            className={`flex h-[clamp(54px,6.4vh,80px)] items-center rounded-[var(--bp-r-md)] border bg-[var(--bp-panel)] px-[clamp(16px,1.4vw,28px)] ${
+            className={`bp-field-box flex h-[clamp(54px,6.4vh,80px)] items-center rounded-[var(--bp-r-md)] border bg-[var(--bp-panel)] px-[clamp(16px,1.4vw,28px)] [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:bg-[var(--bp-panel-2)] [[data-bp-studio]_&]:focus-within:shadow-[inset_0_0_0_2px_var(--color-ink)] ${
               active ? "border-[var(--bp-focus-stroke)]" : "border-[var(--bp-edge-2)]"
             }`}
           >
@@ -88,7 +88,7 @@ export function BpOnboardField({
               onBlur={() => setArmed(false)}
               placeholder={placeholder}
               aria-label={label}
-              className="min-w-0 flex-1 bg-transparent text-[clamp(16px,2.3vh,30px)] font-semibold tracking-[0.01em] text-ink outline-none placeholder:text-ink-subtle"
+              className="min-w-0 flex-1 bg-transparent text-[clamp(16px,2.3vh,30px)] font-semibold tracking-[0.01em] text-ink outline-none [[data-bp-studio]_&]:font-medium [[data-bp-studio]_&]:!outline-none placeholder:text-ink-subtle"
             />
           </span>
         </label>
@@ -102,7 +102,7 @@ export function BpOnboardField({
               onReveal();
             }}
             aria-label={revealed ? t("Hide") : t("Show")}
-            className="flex h-[clamp(54px,6.4vh,80px)] w-[clamp(54px,6.4vh,80px)] shrink-0 items-center justify-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] text-ink"
+            className="flex h-[clamp(54px,6.4vh,80px)] w-[clamp(54px,6.4vh,80px)] shrink-0 items-center justify-center rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] text-ink [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:bg-[var(--bp-panel-2)]"
           >
             {revealed ? (
               <EyeOff size={22} strokeWidth={2.1} />

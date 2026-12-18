@@ -1,6 +1,7 @@
 import { SFX } from "@/lib/sfx";
 import type { PickerItem } from "@/views/detail/series-episodes/season-arc-picker";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 
 function yearOf(value: string | undefined): string {
   return value && value.length >= 4 ? value.slice(0, 4) : "";
@@ -34,10 +35,47 @@ export function BpAnimeSeasonChip({
   onSelect: () => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const years = seasonYears(item);
   const meta = [years, item.count > 0 ? t("{n} episodes", { n: item.count }) : ""]
     .filter(Boolean)
     .join(" · ");
+
+  if (studio) {
+    return (
+      <button
+        type="button"
+        data-bp-focusable
+        data-bp-chip
+        data-bp-restore-key={`bp-anime-season:${item.key}`}
+        aria-pressed={selected}
+        onClick={() => {
+          SFX.click();
+          onSelect();
+        }}
+        className={`bp-chip flex min-h-[clamp(52px,7.4vh,78px)] shrink-0 flex-col justify-center rounded-[var(--bp-r-lg)] px-[clamp(16px,1.4vw,26px)] text-start ${
+          selected ? "bg-ink text-canvas" : "bg-elevated text-ink-muted"
+        }`}
+      >
+        <span className="flex items-center gap-[8px]">
+          <span className="max-w-[clamp(220px,24vw,420px)] truncate text-[clamp(14.5px,2.1vh,23px)] font-medium text-ink">
+            {item.name}
+          </span>
+          {item.badge && (
+            <span className="shrink-0 rounded-full border border-current px-[8px] text-[clamp(12px,1.65vh,18px)] font-medium leading-[1.4] opacity-75">
+              {item.badge}
+            </span>
+          )}
+        </span>
+        {meta && (
+          <span className="text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
+            {meta}
+          </span>
+        )}
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"

@@ -27,6 +27,7 @@ import { hasPlaybackStartedForStallCheck, stallWaitMs } from "@/lib/player/stall
 import { useAuth } from "@/lib/auth";
 import { embedFlags } from "./player/player-utils";
 import { HdrAutoScope } from "./player/hdr-auto-scope";
+import { AudiobookCover } from "./player/audiobook-cover";
 import { useFullscreen } from "./player/hooks/use-fullscreen";
 import { useSvpGuard } from "./player/hooks/use-svp-guard";
 import { usePlayerCast } from "./player/hooks/use-player-cast";
@@ -149,6 +150,7 @@ import { usePlayerInteractionLock } from "./player/hooks/use-player-interaction-
 import { isNextAired } from "@/lib/cw-resurface";
 import { exitAnyFullscreen } from "@/lib/fullscreen-state";
 import { dismissChatHistory } from "@/lib/together/chat-history-dismiss";
+import { hasOneSource } from "@/lib/player/one-source";
 
 const InPlayerLayoutEditor = lazy(() => import("./settings/player-layout-panel/in-player-editor"));
 
@@ -355,6 +357,8 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     engineStats,
     activeUrlRef,
   });
+
+  const onlySource = hasOneSource(src.meta.id);
 
   useWakeReconnect({ bridgeRef, src, snap, activeUrlRef });
 
@@ -695,7 +699,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   const endScreen = useEndScreen({
     src,
     snap,
-    enabled: !docked && !pipMode && !src.pipDocked,
+    enabled: !src.ownServer && !docked && !pipMode && !src.pipDocked,
     leadSec: settings.endScreenLeadSec,
     // In a room only the host's choice moves everyone; guests wait for it.
     countdownSec: inRoom && !isHost ? 0 : settings.endScreenCountdownSec,
@@ -1427,7 +1431,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
         playing,
         title,
         subtitle,
-        artUrl,
+        src.ownServer ? null : artUrl,
         isLiveLike ? null : duration,
         isLiveLike ? null : position,
         vol,
@@ -1468,6 +1472,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     src.liveProgram,
     src.meta.poster,
     src.meta.background,
+    src.ownServer,
     isLiveLike,
     hasPrevEpisodeNow,
     hasNextEpisodeNow,
@@ -1576,14 +1581,23 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
   });
 
   const cancelToPicker = useCallback(() => {
-    if (isLocalSrc || src.meta.id?.startsWith("iptv:")) {
+    if (isLocalSrc || onlySource || src.meta.id?.startsWith("iptv:")) {
       void closePlayer();
       return;
     }
     bridgeRef.current?.destroy();
     bridgeRef.current = null;
     openPicker(src.meta, src.episode, { autoPlay: false, queueItemId: src.queueItemId });
-  }, [bridgeRef, closePlayer, isLocalSrc, openPicker, src.episode, src.meta, src.queueItemId]);
+  }, [
+    bridgeRef,
+    closePlayer,
+    isLocalSrc,
+    onlySource,
+    openPicker,
+    src.episode,
+    src.meta,
+    src.queueItemId,
+  ]);
   const { variant: streamPillVariant, dismiss: dismissStreamPill } = useStreamPill({
     srcUrl: src.url,
     snap,
@@ -2081,6 +2095,9 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
           if (resuming) hideForResume();
         }}
       />
+      {src.ownServer && src.meta.poster && !docked && (
+        <AudiobookCover cover={src.meta.poster} name={src.title} />
+      )}
       {docked && (
         <SportsDockControls
           dragHandlers={dockDrag.handlers}
@@ -2161,12 +2178,21 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       {sourceError && !docked && (
         <SourceErrorCard
           error={sourceError}
+          onlySource={onlySource}
           onChoose={() => {
             clearSourceError();
+            if (onlySource) {
+              void closePlayer();
+              return;
+            }
             openPicker(src.meta, src.episode, { autoPlay: false, queueItemId: src.queueItemId });
           }}
           onRetry={() => {
             clearSourceError();
+            if (onlySource) {
+              replacePlayerSrc({ ...src, attempt: (src.attempt ?? 0) + 1 });
+              return;
+            }
             openPicker(src.meta, src.episode, { autoPlay: true, queueItemId: src.queueItemId });
           }}
         />

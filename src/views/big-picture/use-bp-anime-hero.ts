@@ -247,6 +247,7 @@ export function useBpAnimeTopPicks(params: {
     heroMetas,
     watchHistoryRecs,
     favoriteGenres: settings.animeFavoriteGenres,
+    keep: true,
   });
   const [enriched, setEnriched] = useState<Meta[]>([]);
 

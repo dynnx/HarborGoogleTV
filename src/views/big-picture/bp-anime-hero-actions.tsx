@@ -8,6 +8,7 @@ import type { BpPagePhase } from "./bp-catalog-page";
 import { forceBpMeta, lockBpMeta, unlockBpMeta } from "./bp-focus-meta";
 import { useBpT } from "./bp-i18n";
 import { requestBpPlay } from "./bp-play-request";
+import { BpsButton, useBpStudio } from "./studio";
 
 const PRIMARY_BOX = { height: "var(--bp-action-h)", borderRadius: "var(--bp-r-xs)" };
 const SECONDARY_BOX = { height: "var(--bp-action-box)", borderRadius: "var(--bp-r-xs)" };
@@ -35,8 +36,57 @@ export function BpAnimeHeroActions({
   onSelect: (m: Meta) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const play = resume ? t("Resume") : t("Start Watching");
   const grown = phase === "hero";
+
+  const start = () => {
+    if (!subject) return;
+    const metaId = `${subject.type}:${subject.id}`;
+    forceBpMeta(subject);
+    requestBpPlay(metaId, null);
+    pushBigPicture({ kind: "detail", metaId });
+  };
+
+  if (studio) {
+    return (
+      <div data-bp-row style={{ contentVisibility: "visible" }}>
+        <div
+          role="group"
+          aria-label={subject?.name}
+          onFocus={() => lockBpMeta(lead)}
+          onBlur={() => unlockBpMeta()}
+          className="flex items-center gap-[clamp(12px,1vw,20px)]"
+        >
+          <BpsButton
+            tone="primary"
+            icon={
+              resume ? (
+                <RotateCcw size={18} strokeWidth={2.2} />
+              ) : (
+                <Play size={18} strokeWidth={0} className="fill-current" />
+              )
+            }
+            autofocus
+            restoreKey="anime-hero-play"
+            onSelect={start}
+          >
+            {play}
+          </BpsButton>
+          {grown && (
+            <BpsButton
+              restoreKey="anime-hero-info"
+              onSelect={() => {
+                if (subject) onSelect(subject);
+              }}
+            >
+              {t("More Info")}
+            </BpsButton>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div data-bp-row style={{ contentVisibility: "visible" }} className="mt-[14px]">
@@ -55,10 +105,7 @@ export function BpAnimeHeroActions({
           onClick={() => {
             if (!subject) return;
             SFX.click();
-            const metaId = `${subject.type}:${subject.id}`;
-            forceBpMeta(subject);
-            requestBpPlay(metaId, null);
-            pushBigPicture({ kind: "detail", metaId });
+            start();
           }}
           style={PRIMARY_BOX}
           className={`${SHAPE} ${grown ? REST_HAIRLINE : REST_FILL} ${BP_ACTION_RING}`}

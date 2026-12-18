@@ -9,6 +9,7 @@ import {
   syncAnswer,
   type SyncBook,
   type SyncHost,
+  type Json,
   type SyncItems,
 } from "../src/lib/tv-link/sync";
 import { LinkPairing } from "../src/lib/tv-link/pairing";
@@ -20,7 +21,13 @@ import {
   vaultBox,
   type VaultIdentity,
 } from "../src/lib/tv-link/vault";
-import { vaultLines } from "../src/lib/tv-link/vault-lines";
+import { serverKey, type HeldServer, type SharedServer } from "../src/lib/own-servers/link";
+import {
+  addonKey,
+  vaultLines,
+  type SealedAddon,
+  type SessionName,
+} from "../src/lib/tv-link/vault-lines";
 
 const NOW = 1_800_000_000_000;
 
@@ -83,7 +90,10 @@ test("an overheard token alone opens nothing", async () => {
   const { phone, screen, vault } = await meet();
   const wrong = await phoneBox(phone, screen, await vault.offer("p"), "other token");
   const sealed = await wrong.box.seal("request", "x");
-  assert.equal(await vault.take("p", phone.publicKey, "token", { pub: wrong.pub, ...sealed }), null);
+  assert.equal(
+    await vault.take("p", phone.publicKey, "token", { pub: wrong.pub, ...sealed }),
+    null,
+  );
 
   const stranger = await freshIdentity();
   const forged = await phoneBox(stranger, screen, await vault.offer("p"), "token");
@@ -127,7 +137,39 @@ function screen(lists: StoredPlaylist[] = [], start: Partial<Settings> = {}) {
   let settings = { ...DEFAULT, ...start } as Settings;
   let ready = true;
   const book: SyncBook = emptyBook();
+  const signIns: Partial<Record<SessionName, Json>> = {};
+  const held = {
+    pin: null as string | null | undefined,
+    addons: [] as SealedAddon[],
+    servers: [] as HeldServer[],
+    serversAway: false,
+    placedServers: [] as Record<string, Json>[],
+  };
+  const session = (name: SessionName) => ({
+    get: () => signIns[name] ?? null,
+    set: (value: Json) => void (signIns[name] = value),
+  });
   const lines = vaultLines({
+    addons: () => held.addons,
+    placeAddons: (changes) => {
+      for (const [key, value] of Object.entries(changes)) {
+        held.addons = held.addons.filter(({ url }) => addonKey(url) !== key);
+        const v = value as { url: string; off?: boolean } | null;
+        if (v) held.addons.push({ url: v.url, off: v.off === true });
+      }
+    },
+    sessions: {
+      trakt: session("trakt"),
+      simkl: session("simkl"),
+      anilist: session("anilist"),
+      mal: session("mal"),
+      stremio: session("stremio"),
+    },
+    pin: () => held.pin,
+    setPin: (pin) => void (held.pin = pin),
+    servers: () => held.servers,
+    serversAway: () => held.serversAway,
+    placeServers: (changes) => void held.placedServers.push(changes),
     ready: () => ready,
     settings: () => settings,
     update: (patch) => void (settings = { ...settings, ...patch }),
@@ -143,6 +185,8 @@ function screen(lists: StoredPlaylist[] = [], start: Partial<Settings> = {}) {
   return {
     book,
     lines,
+    signIns,
+    held,
     lists: () => lists,
     settings: () => settings,
     update: (patch: Partial<Settings>) => void (settings = { ...settings, ...patch }),
@@ -243,4 +287,82 @@ test("a changed password keeps the list, and with it its favorites", () => {
   );
   mac.ask({ "live.list|feed": { at: NOW + 2, v: null } }, {}, NOW + 3);
   assert.equal(mac.lists().length, 0);
+});
+
+test("sign-ins, the PIN, addons and the other keys go along; a sign-out does not", () => {
+  const mac = screen([], { omdbKey: "omdb-key", jinaKey: "jina-key" });
+  mac.signIns.trakt = { accessToken: "a", refreshToken: "r", createdAt: 1, expiresIn: 9 };
+  mac.held.pin = "1234";
+  mac.held.addons = [{ url: "https://addon.test/manifest.json", off: false }];
+  const first = mac.ask({});
+  assert.equal(first.items["key|omdb"]?.v, "omdb-key");
+  assert.equal(first.items["key|ts|jinaKey"]?.v, "jina-key");
+  assert.deepEqual(first.items["key|trakt"]?.v, mac.signIns.trakt);
+  assert.equal(first.items["key|pin"]?.v, "1234");
+  assert.deepEqual(first.items[addonKey("https://addon.test/manifest.json")]?.v, {
+    url: "https://addon.test/manifest.json",
+    n: 0,
+  });
+
+  delete mac.signIns.trakt;
+  mac.held.pin = undefined;
+  look(mac.book, mac.lines, NOW + 10);
+  assert.notEqual(mac.book.items["key|trakt"]?.v, null, "signed out here only");
+  assert.notEqual(mac.book.items["key|pin"]?.v, null, "a PIN never kept as typed says nothing");
+
+  mac.ask(
+    {
+      "key|trakt": { at: NOW + 20, v: null },
+      "key|ts|jinaKey": { at: NOW + 20, v: "newer" },
+      "key|pin": { at: NOW + 20, v: null },
+      [addonKey("https://addon.test/manifest.json")]: { at: NOW + 20, v: null },
+    },
+    {},
+    NOW + 30,
+  );
+  assert.equal(mac.signIns.trakt, undefined);
+  assert.equal(mac.settings().jinaKey, "newer");
+  assert.equal(mac.held.pin, null);
+  assert.deepEqual(mac.held.addons, []);
+});
+
+test("own servers go along under the iPhone's keys; one whose sign-in can't be read isn't removed", () => {
+  const mac = screen();
+  const komga: SharedServer = {
+    kind: "komga",
+    name: "Comics",
+    address: "http://192.168.1.20:25600",
+    username: "sam",
+    password: "pw",
+    key: "",
+    usesKey: false,
+  };
+  const server = {
+    id: "own-komga-1",
+    kind: "komga",
+    name: "Comics",
+    baseUrl: komga.address,
+    auth: "password",
+    username: "sam",
+  } as const;
+  mac.held.servers = [{ server, shared: komga }];
+  const key = serverKey(komga);
+  assert.equal(key, "key|server|4a1200a7a15f8e1580d8e0c83cd339c2", "as Swift makes it");
+  const first = mac.ask({});
+  assert.deepEqual(first.items[key]?.v, { ...komga });
+  assert.ok(!JSON.stringify(mac.book).includes("pw"), "the book holds no password");
+
+  mac.held.servers = [];
+  mac.held.serversAway = true;
+  look(mac.book, mac.lines, NOW + 10);
+  assert.notEqual(mac.book.items[key]?.v, null, "a sign-in that couldn't be read says nothing");
+  mac.held.servers = [{ server, shared: komga }];
+  mac.held.serversAway = false;
+  look(mac.book, mac.lines, NOW + 20);
+  mac.held.servers = [];
+  look(mac.book, mac.lines, NOW + 30);
+  assert.equal(mac.book.items[key]?.v, null, "removed here, removed everywhere");
+
+  mac.ask({ [key]: { at: NOW + 40, v: { ...komga } } }, {}, NOW + 50);
+  assert.deepEqual(mac.held.placedServers.at(-1), { [key]: { ...komga } });
 });

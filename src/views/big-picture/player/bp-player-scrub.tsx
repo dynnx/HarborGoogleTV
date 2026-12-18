@@ -3,6 +3,7 @@ import { fmtTime } from "@/components/player/transport/transport-utils";
 import { useSettings } from "@/lib/settings";
 import { useBpT } from "../bp-i18n";
 import type { BpDir } from "../bp-focus-core";
+import { useBpStudio } from "../studio";
 import { setBpPlayerKeyHandler } from "./bp-player-key";
 import type { BpPlayback } from "./use-bp-playback";
 
@@ -46,6 +47,7 @@ export function BpPlayerScrub({
   active: boolean;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   const { settings } = useSettings();
   const ref = useRef<HTMLDivElement | null>(null);
   const [pending, setPending] = useState<number | null>(null);
@@ -133,16 +135,24 @@ export function BpPlayerScrub({
         aria-valuetext={fmtTime(position)}
         data-bp-focusable={playback.live ? undefined : true}
         data-bp-restore-key="player:scrub"
-        className="group relative flex h-[clamp(44px,5vh,60px)] items-center outline-none"
+        className={`group relative flex h-[clamp(44px,5vh,60px)] items-center ${
+          studio ? "outline-none!" : "outline-none"
+        }`}
       >
-        <div className="relative h-[clamp(5px,0.6vh,8px)] w-full overflow-hidden rounded-full bg-[var(--bp-edge-2)]">
+        <div
+          className={
+            studio
+              ? "relative h-[clamp(4px,0.55vh,7px)] w-full overflow-hidden rounded-full bg-ink/25 group-data-[bp-focus=true]:h-[clamp(8px,1.1vh,14px)]"
+              : "relative h-[clamp(5px,0.6vh,8px)] w-full overflow-hidden rounded-full bg-[var(--bp-edge-2)]"
+          }
+        >
           <div
             className="absolute inset-y-0 left-0 rounded-full bg-ink/30"
             style={{ width: `${buffered}%` }}
           />
           <div
             className={`absolute inset-y-0 left-0 rounded-full transition-[width] duration-[var(--bp-dur-fast)] ease-linear motion-reduce:transition-none ${
-              playback.live ? "bg-[var(--bp-live)]" : "bg-ink"
+              playback.live && !studio ? "bg-[var(--bp-live)]" : "bg-ink"
             }`}
             style={{ width: `${played}%` }}
           />
@@ -156,20 +166,40 @@ export function BpPlayerScrub({
         </div>
         <span
           aria-hidden
-          className="pointer-events-none absolute top-1/2 h-[clamp(16px,1.8vh,22px)] w-[clamp(16px,1.8vh,22px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink opacity-0 shadow-[0_2px_10px_rgba(0,0,0,0.7)] transition-[opacity,transform] duration-[var(--bp-dur-fast)] group-data-[bp-focus=true]:[transform:scale(1.25)] group-data-[bp-focus=true]:opacity-100 motion-reduce:transition-none"
+          className={
+            studio
+              ? "pointer-events-none absolute top-1/2 h-[clamp(24px,3.2vh,38px)] w-[clamp(24px,3.2vh,38px)] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-canvas bg-ink opacity-0 transition-opacity duration-[var(--bp-dur-fast)] group-data-[bp-focus=true]:opacity-100 motion-reduce:transition-none"
+              : "pointer-events-none absolute top-1/2 h-[clamp(16px,1.8vh,22px)] w-[clamp(16px,1.8vh,22px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink opacity-0 shadow-[0_2px_10px_rgba(0,0,0,0.7)] transition-[opacity,transform] duration-[var(--bp-dur-fast)] group-data-[bp-focus=true]:[transform:scale(1.25)] group-data-[bp-focus=true]:opacity-100 motion-reduce:transition-none"
+          }
           style={{ left: `${played}%` }}
         />
-        <span
-          aria-hidden
-          style={RING}
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-[clamp(5px,0.6vh,8px)] -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-[var(--bp-dur-fast)] group-data-[bp-focus=true]:opacity-100 motion-reduce:transition-none"
-        />
+        {!studio && (
+          <span
+            aria-hidden
+            style={RING}
+            className="pointer-events-none absolute inset-x-0 top-1/2 h-[clamp(5px,0.6vh,8px)] -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-[var(--bp-dur-fast)] group-data-[bp-focus=true]:opacity-100 motion-reduce:transition-none"
+          />
+        )}
       </div>
-      <div className="flex items-center justify-between gap-[clamp(10px,1vw,20px)] text-[clamp(12px,1.6vh,18px)] font-semibold tabular-nums text-ink-subtle">
-        <span className={pending === null ? "" : "text-ink"}>{fmtTime(position)}</span>
+      <div
+        className={`flex items-center justify-between gap-[clamp(10px,1vw,20px)] tabular-nums ${
+          studio
+            ? "text-[clamp(13.5px,1.85vh,20px)] font-medium text-ink-muted"
+            : "text-[clamp(12px,1.6vh,18px)] font-semibold text-ink-subtle"
+        }`}
+      >
+        <span className={pending === null && !studio ? "" : "text-ink"}>{fmtTime(position)}</span>
         {playback.live ? (
-          <span className="flex items-center gap-2 font-bold uppercase tracking-[0.16em] text-[var(--bp-live)]">
-            <span className="h-[8px] w-[8px] rounded-full bg-[var(--bp-live)]" />
+          <span
+            className={
+              studio
+                ? "flex items-center gap-2 font-semibold text-ink"
+                : "flex items-center gap-2 font-bold uppercase tracking-[0.16em] text-[var(--bp-live)]"
+            }
+          >
+            <span
+              className={`h-[8px] w-[8px] rounded-full ${studio ? "bg-danger" : "bg-[var(--bp-live)]"}`}
+            />
             {t("Live")}
           </span>
         ) : (

@@ -1,4 +1,5 @@
 import harborDiscord from "@/assets/harbor-discord.svg";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { ROW_DESC, Section, ToggleRow } from "../shared";
@@ -33,6 +34,7 @@ export function PrivacyTab() {
 function DiscordPresenceRow() {
   const t = useT();
   const { settings, update } = useSettings();
+  const musicEnabled = useInstallFeatures().music;
   const on = settings.discordRichPresence;
   return (
     <>
@@ -88,15 +90,17 @@ function DiscordPresenceRow() {
               onChange={(discordShowTimestamp) => update({ discordShowTimestamp })}
             />
           )}
-          <ToggleRow
-            label={t("Show what you are listening to")}
-            sub={t(
-              "Share the track, artist and album art while music plays, with a Listen in Harbor button.",
-            )}
-            value={settings.discordMusicPresence}
-            onChange={(discordMusicPresence) => update({ discordMusicPresence })}
-          />
-          {settings.discordMusicPresence && settings.discordShowWhenPaused && (
+          {musicEnabled && (
+            <ToggleRow
+              label={t("Show what you are listening to")}
+              sub={t(
+                "Share the track, artist and album art while music plays, with a Listen in Harbor button.",
+              )}
+              value={settings.discordMusicPresence}
+              onChange={(discordMusicPresence) => update({ discordMusicPresence })}
+            />
+          )}
+          {musicEnabled && settings.discordMusicPresence && settings.discordShowWhenPaused && (
             <ToggleRow
               label={t("Hide music after pausing")}
               sub={t(

@@ -7,7 +7,6 @@ import { updateNuvioProfile } from "@/lib/nuvio/nuvio-profiles";
 import { isNuvioProviderActive } from "@/lib/active-profile-id";
 import { ProfileAvatar, SubtitleText } from "@/chrome/account-menu/account-menu-parts";
 import { useAuth } from "@/lib/auth";
-import { currentAuthor, subscribeAuthor } from "@/lib/theme-auth";
 import { useT } from "@/lib/i18n";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
@@ -128,8 +127,6 @@ function RailAccount() {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const { user } = useAuth();
   const { activeProfile, updateProfile } = useProfiles();
-  const [author, setAuthor] = useState(currentAuthor);
-  useEffect(() => subscribeAuthor(() => setAuthor(currentAuthor())), []);
   const { settings, update } = useSettings();
   const isNuvio = settings.accountProvider === "nuvio" || isNuvioProviderActive();
   const harborAvatar =
@@ -189,7 +186,7 @@ function RailAccount() {
       <span className="hset-rail-me-text">
         <span className="hset-rail-me-name">{name}</span>
         <span className="hset-rail-me-sub">
-          <SubtitleText author={author} />
+          <SubtitleText />
         </span>
       </span>
     </div>

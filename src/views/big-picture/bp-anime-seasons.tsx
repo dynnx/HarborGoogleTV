@@ -26,12 +26,18 @@ import {
   BP_EPISODE_GROW_STEP,
 } from "./bp-episode-window";
 import { useBpT } from "./bp-i18n";
+import { BP_ROW_TITLE } from "./bp-row-header";
+import { BpsBadge, BpsProgress, BpsSkeleton, useBpStudio } from "./studio";
 import { bpAnimePlayEpisode, type BpAnimeDetail } from "./use-bp-anime-detail";
 
 const MAX_REACH = 180;
 
 const CHIPS =
-  "flex items-center gap-[clamp(6px,0.6vw,12px)] overflow-x-auto px-[var(--bp-gutter)] py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+  "flex items-center overflow-x-auto px-[var(--bp-gutter)] py-[26px] -my-[26px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
+// The spoiler masks from bp-episode-still for text that sits under its card, not in it.
+const PEER_SPOILER_TEXT =
+  "blur-[6px] select-none transition-[filter] duration-[var(--bp-dur)] ease-[var(--bp-ease)] peer-data-[bp-focus=true]:blur-[0px] motion-reduce:transition-none";
 
 function shortOrderLabel(label: string): string {
   return label.replace(/\s*Order$/i, "");
@@ -47,6 +53,7 @@ function BpAnimeEpisodeCard({
   backdrop,
   showRating,
   showSynopsis,
+  studio,
   onPlay,
   onFocus,
 }: {
@@ -59,6 +66,7 @@ function BpAnimeEpisodeCard({
   backdrop?: string;
   showRating: boolean;
   showSynopsis: boolean;
+  studio: boolean;
   onPlay: (e: PlayEpisode) => void;
   onFocus: () => void;
 }) {
@@ -84,6 +92,65 @@ function BpAnimeEpisodeCard({
     ep.length ? t("{n} min", { n: ep.length }) : "",
   ].filter(Boolean);
   const rating = showRating && ep.rating != null && ep.rating > 0 ? ep.rating : null;
+
+  if (studio) {
+    return (
+      <div className="flex shrink-0 flex-col text-start" style={{ width: BP_EPISODE_CARD_W }}>
+        <button
+          type="button"
+          data-bp-focusable
+          data-bp-tile
+          data-bp-anime-ep={ep.id}
+          data-bp-restore-key={`bp-anime-ep:${ep.id}`}
+          onFocus={onFocus}
+          onClick={() => {
+            SFX.click();
+            onPlay(bpAnimePlayEpisode(ep));
+          }}
+          aria-label={ep.title ? `${epLabel}, ${ep.title}` : epLabel}
+          className="group peer relative block w-full shrink-0 overflow-hidden bg-[var(--bp-panel-2)]"
+          style={{ aspectRatio: "16 / 9" }}
+        >
+          <span className={`absolute inset-0 block ${spoiler.thumb ? BP_SPOILER_THUMB : ""}`}>
+            <BpEpisodeStill chain={chain} label={ep.number} backdrop={backdrop} />
+          </span>
+          {(watched || nextUp) && (
+            <BpsBadge
+              tone={watched ? "overlay" : "solid"}
+              icon={watched ? <Check size={14} strokeWidth={2.2} /> : undefined}
+              className="absolute start-[8px] top-[8px]"
+            >
+              {watched ? t("Watched") : t("Up next")}
+            </BpsBadge>
+          )}
+          {rating != null && <BpEpisodeRating value={rating} isImdb={!!ep.ratingIsImdb} />}
+          {ratio > 0.01 && ratio < 0.97 && (
+            <BpsProgress value={ratio} className="absolute inset-x-0 bottom-0" />
+          )}
+        </button>
+        <span className="mt-[clamp(9px,1.3vh,14px)] flex items-center gap-[8px] text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
+          <span className="truncate">{[tag, ...facts].join(" · ")}</span>
+          {ep.filler && <BpsBadge tone="neutral">{t("Filler")}</BpsBadge>}
+        </span>
+        <span
+          className={`mt-[2px] line-clamp-1 text-[clamp(13.5px,1.95vh,21px)] font-medium leading-[1.35] text-ink ${
+            spoiler.title ? PEER_SPOILER_TEXT : ""
+          }`}
+        >
+          {ep.title || epLabel}
+        </span>
+        {showSynopsis && ep.synopsis && (
+          <span
+            className={`mt-[2px] line-clamp-2 text-[clamp(12.5px,1.75vh,19px)] leading-[1.45] text-ink-muted ${
+              spoiler.desc ? PEER_SPOILER_TEXT : ""
+            }`}
+          >
+            {ep.synopsis}
+          </span>
+        )}
+      </div>
+    );
+  }
 
   return (
     <button
@@ -172,6 +239,19 @@ function hasSeasonChips(anime: BpAnimeDetail): boolean {
 
 function BpEpisodesHeading({ count }: { count: number }) {
   const t = useBpT();
+  const studio = useBpStudio();
+  if (studio) {
+    return (
+      <div className="mb-[clamp(6px,0.8vh,12px)] flex items-baseline gap-[12px] px-[var(--bp-gutter)]">
+        <h2 className={BP_ROW_TITLE}>{t("Episodes")}</h2>
+        {count > 0 && (
+          <span className="text-[clamp(13.5px,1.95vh,21px)] tabular-nums text-ink-muted">
+            {t("{n} episodes", { n: count })}
+          </span>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="mb-[clamp(6px,0.8vh,12px)] flex flex-wrap items-baseline gap-x-[clamp(9px,1vw,18px)] gap-y-1 px-[var(--bp-gutter)]">
       <h2 className="text-[clamp(20px,2.8vh,28px)] font-bold tracking-[-0.01em] text-ink">
@@ -188,6 +268,7 @@ function BpEpisodesHeading({ count }: { count: number }) {
 
 export function BpAnimeSeasonChips({ anime }: { anime: BpAnimeDetail }) {
   const t = useBpT();
+  const studio = useBpStudio();
   if (!hasSeasonChips(anime)) return null;
   const hasSeasons = anime.seasons.length > 1;
   const hasOrders = anime.orderTypes.length > 1;
@@ -218,11 +299,20 @@ export function BpAnimeSeasonChips({ anime }: { anime: BpAnimeDetail }) {
           data-bp-row sections under one data-bp-rail-row index leave the second
           unreachable, because bpRailStep measures the whole index and lands on
           cells[0]. */}
-      <div data-bp-scroll-x className={CHIPS}>
+      <div
+        data-bp-scroll-x
+        className={`${CHIPS} ${studio ? "gap-[clamp(12px,1vw,20px)]" : "gap-[clamp(6px,0.6vw,12px)]"}`}
+      >
         {hasSeasons && seasonNodes}
         {hasSeasons && hasOrders && <BpChipDivider />}
         {hasOrders && (
-          <span className="flex shrink-0 items-center pe-[clamp(2px,0.3vw,6px)] text-[clamp(14px,1.9vh,18px)] font-bold uppercase tracking-[0.14em] text-ink-subtle">
+          <span
+            className={`flex shrink-0 items-center pe-[clamp(2px,0.3vw,6px)] ${
+              studio
+                ? "text-[clamp(14px,2vh,22px)] text-ink-muted"
+                : "text-[clamp(14px,1.9vh,18px)] font-bold uppercase tracking-[0.14em] text-ink-subtle"
+            }`}
+          >
             {t("Order")}
           </span>
         )}
@@ -253,6 +343,7 @@ export function BpAnimeEpisodeStrip({
   // Read once here, not per card: the strip mounts up to MAX_REACH cards and a
   // settings write would otherwise re-render every one of them.
   const { settings } = useSettings();
+  const studio = useBpStudio();
   const { episodes, nextUpId, seasonKey } = anime;
   const count = episodes.length;
   const chips = hasSeasonChips(anime);
@@ -299,7 +390,17 @@ export function BpAnimeEpisodeStrip({
       {!chips && <BpEpisodesHeading count={count} />}
       {count === 0 ? (
         <div className={BP_EPISODE_STRIP} aria-hidden>
-          <BpEpisodeStripSkeleton />
+          {studio ? (
+            [0, 1, 2, 3, 4].map((i) => (
+              <BpsSkeleton
+                key={i}
+                className="shrink-0 bg-[var(--bp-panel-2)]"
+                style={{ width: BP_EPISODE_CARD_W, aspectRatio: "16 / 9" }}
+              />
+            ))
+          ) : (
+            <BpEpisodeStripSkeleton />
+          )}
         </div>
       ) : (
         <div
@@ -329,6 +430,7 @@ export function BpAnimeEpisodeStrip({
                 backdrop={backdrop}
                 showRating={settings.showEpisodeRating}
                 showSynopsis={settings.showEpisodeDescription}
+                studio={studio}
                 onPlay={onPlay}
                 onFocus={() => {
                   anchor(at);

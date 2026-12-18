@@ -3,7 +3,7 @@ import { SFX } from "@/lib/sfx";
 import { BODY, TITLE } from "../bp-connect-parts";
 
 export const HEADING =
-  "mt-[clamp(10px,1.8vh,24px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle";
+  "mt-[clamp(10px,1.8vh,24px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(16px,2.35vh,26px)] [[data-bp-studio]_&]:font-semibold [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-normal [[data-bp-studio]_&]:text-ink";
 export const NOTE = "text-[clamp(13px,1.8vh,21px)] leading-snug text-ink-subtle";
 export const PROBLEM = "text-[clamp(14px,2vh,23px)] font-semibold leading-snug text-ink";
 export const ROW_FLUSH = { paddingInline: 0, marginInline: 0 } as const;
@@ -50,6 +50,7 @@ export function TogetherPage({
 export function TogetherAction({
   label,
   icon,
+  primary,
   disabled,
   autofocus,
   restoreKey,
@@ -57,6 +58,7 @@ export function TogetherAction({
 }: {
   label: string;
   icon?: ReactNode;
+  primary?: boolean;
   disabled?: boolean;
   autofocus?: boolean;
   restoreKey?: string;
@@ -67,6 +69,7 @@ export function TogetherAction({
       type="button"
       data-bp-focusable
       data-bp-chip
+      data-bp-tone={primary ? undefined : "secondary"}
       data-bp-autofocus={autofocus ? "true" : undefined}
       data-bp-restore-key={restoreKey}
       data-bp-disabled={disabled ? "true" : undefined}
@@ -76,7 +79,7 @@ export function TogetherAction({
         SFX.click();
         onPress();
       }}
-      className={`flex h-[clamp(50px,6.2vh,70px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(18px,1.7vw,34px)] text-[clamp(15px,2.05vh,22px)] font-semibold text-ink ${
+      className={`bp-solid bp-act [[data-bp-studio]_&]:border-transparent [[data-bp-studio]_&]:h-[clamp(46px,6.4vh,68px)] flex h-[clamp(50px,6.2vh,70px)] shrink-0 items-center gap-[clamp(8px,0.7vw,14px)] rounded-[var(--bp-r-md)] border border-[var(--bp-edge-2)] px-[clamp(18px,1.7vw,34px)] text-[clamp(15px,2.05vh,22px)] font-semibold text-ink ${
         disabled ? "opacity-55" : ""
       }`}
     >

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
-import { activeLayout } from "@/lib/theme";
+import { activeLayout, DEFAULT_THEME } from "@/lib/theme";
 import { useView } from "@/lib/view";
 import {
   matchesSettingsSearch,
@@ -1132,7 +1132,7 @@ export type SettingsOption = {
   tab?: string;
   anchorTitle?: string;
   keywords?: string[];
-  feature?: "games" | "library";
+  feature?: "games" | "library" | "music" | "ebook";
 };
 
 const NAV_ITEM_BY_ID = new Map(NAV_GROUPS.flatMap((g) => g.items).map((i) => [i.id, i] as const));
@@ -8309,6 +8309,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     tab: "privacy",
     anchorTitle: "Discord Rich Presence",
     keywords: ["music on discord", "now playing status", "listening presence", "track on discord"],
+    feature: "music",
   },
   {
     label: "Watch party join button",
@@ -10308,6 +10309,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "song artwork icon",
       "spotify style icon",
     ],
+    feature: "music",
   },
   {
     label: "App icon",
@@ -10972,6 +10974,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "pdf download folder",
       "kindle",
     ],
+    feature: "ebook",
   },
   {
     label: "Show seconds",
@@ -11051,6 +11054,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "books api",
       "reading list",
     ],
+    feature: "ebook",
   },
   {
     label: "Home servers (Jellyfin, Emby, Plex)",
@@ -11566,6 +11570,38 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
+    label: "Menu position",
+    section: "theme",
+    tab: "interface",
+    anchorTitle: "Menu",
+    keywords: [
+      "menu position",
+      "left menu",
+      "top menu",
+      "sidebar",
+      "top bar",
+      "menu on top",
+      "move the sidebar",
+      "navigation bar",
+      "tabs at the top",
+    ],
+  },
+  {
+    label: "Collapse menu",
+    section: "theme",
+    tab: "interface",
+    anchorTitle: "Menu",
+    keywords: [
+      "collapse menu",
+      "collapse sidebar",
+      "hide labels",
+      "icons only",
+      "smaller sidebar",
+      "fold the menu",
+      "mini sidebar",
+    ],
+  },
+  {
     label: "Animated sidebar icons",
     section: "theme",
     anchorTitle: "Sidebar",
@@ -11637,6 +11673,8 @@ export function useNavSearch(trimmed: string) {
       (o) =>
         (o.feature !== "games" || gamesEnabled) &&
         (o.feature !== "library" || libraryEnabled) &&
+        (o.feature !== "music" || features.music) &&
+        (o.feature !== "ebook" || features.ebook) &&
         matchesSettingsSearch(
           trimmed,
           o.anchorTitle ? [o.label, o.anchorTitle] : [o.label],
@@ -11648,7 +11686,7 @@ export function useNavSearch(trimmed: string) {
         rankSettingsSearch(trimmed, a.label, a.keywords ?? []) -
         rankSettingsSearch(trimmed, b.label, b.keywords ?? []),
     );
-  }, [gamesEnabled, libraryEnabled, t, trimmed]);
+  }, [features.ebook, features.music, gamesEnabled, libraryEnabled, t, trimmed]);
   return { matches, optionMatches };
 }
 
@@ -11962,7 +12000,8 @@ export function SettingsNav({
     playerLayout: null,
     controllers: settings.controllerSupportEnabled ? "on" : null,
     theme:
-      settings.theme.preset === "cool-grey" && settings.theme.fontPair === "sentient-switzer"
+      settings.theme.preset === DEFAULT_THEME.preset &&
+      settings.theme.fontPair === DEFAULT_THEME.fontPair
         ? null
         : "•",
     badges: null,

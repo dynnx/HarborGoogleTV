@@ -3,12 +3,13 @@ import { dwarn } from "@/lib/debug";
 import type { StreamRequest } from "../addons";
 import type { Stream } from "../types";
 import { toStreams } from "./adapter";
+import { foreignSkip, isForeignFormat } from "./foreign";
 import { repoKey } from "./manifest";
 import { PRELUDE_VERSION } from "./provider-compat/prelude";
 import { buildPluginRequest } from "./request";
 import { providesOwnRows, runnableStreamPlugins } from "./runnable";
 import { recordSkip, runStreamPlugin } from "./runtime";
-import { settingsFingerprint } from "./source";
+import { settingsFingerprint, settingsStillNeeded } from "./source";
 import { installedStreamPluginsSync } from "./store";
 import type { InstalledStreamPlugin } from "./types";
 import { CAPSTAN_ID_PREFIX } from "./extension/detail";
@@ -149,8 +150,10 @@ export async function runPluginAddon(
   const plugins = pluginsForAddon(addon);
   const results = await Promise.allSettled(
     plugins.map(async (plugin) => {
+      const asked = Date.now();
       const request = await buildPluginRequest(req, pickedId, plugin, tmdbKey);
       const native = plugin.format === "android-extension";
+      const foreign = isForeignFormat(plugin.format);
       if (plugin.format === "provider-script" && !request.tmdb) {
         recordSkip(plugin, `No TMDB id for ${request.title || pickedId}`);
         return [];
@@ -159,7 +162,17 @@ export async function runPluginAddon(
         recordSkip(plugin, `No title to search for ${pickedId}`);
         return [];
       }
-      const budget = plugin.timeoutMs ? Math.min(plugin.timeoutMs, timeoutMs) : timeoutMs;
+      const skip = foreignSkip(plugin, request, settingsStillNeeded(plugin));
+      if (skip) {
+        recordSkip(plugin, skip);
+        return [];
+      }
+      let budget = plugin.timeoutMs ? Math.min(plugin.timeoutMs, timeoutMs) : timeoutMs;
+      if (foreign) {
+        // Looking the anime up counts against the same limit, and the add-on is told what is left.
+        budget = Math.max(3_000, budget - (Date.now() - asked));
+        request.budgetMs = budget;
+      }
       const raw = await runStreamPlugin(plugin, request, signal, budget);
       return toStreams(raw, {
         req: request,
@@ -167,7 +180,7 @@ export async function runPluginAddon(
         addonName: addon.manifest.name,
         addonUrl: addon.transportUrl,
         pluginName: plugin.name,
-        trustHeaders: native,
+        trustHeaders: native || foreign,
       });
     }),
   );

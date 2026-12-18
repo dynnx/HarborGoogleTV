@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LoaderCircle, Volume2, VolumeX } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { loadSportsYoutubeVideos, type SportsYoutubeQuery } from "@/lib/sports/youtube-videos";
+import { attachSponsorBlockToYoutubePlayer } from "@/lib/sponsorblock";
 import "./sports-video-preview.css";
 
 type Player = {
@@ -132,6 +133,7 @@ export function SportsVideoPreview({
       stopCurrent = stop;
       const controller = new AbortController();
       let player: Player | undefined;
+      let stopSkip: (() => void) | undefined;
       let videoId: string | undefined;
       let soundOn = false;
       let intentional = false;
@@ -156,6 +158,7 @@ export function SportsVideoPreview({
       window.addEventListener("resize", stop);
       motion.addEventListener("change", stop);
       cleanup = () => {
+        stopSkip?.();
         controller.abort();
         clearTimeout(deadline);
         observer.disconnect();
@@ -197,6 +200,7 @@ export function SportsVideoPreview({
           const host = document.createElement("span");
           layer.querySelector(".sh-video-preview-host")?.appendChild(host);
           videoId = videos[0].id;
+          stopSkip = attachSponsorBlockToYoutubePlayer(() => player, videos[0].id);
           const saved = resumes.get(videoId);
           const resume = saved && Date.now() - saved.at < 30 * 60_000 ? saved : undefined;
           soundOn = resume?.unmuted ?? false;

@@ -9,6 +9,7 @@ import { Music, Check, RotateCw } from "../icons";
 import { useSettings } from "@/lib/settings";
 import { useAuth } from "@/lib/auth";
 import { hasCustomMetaAddon, hasCustomMetaAddonAsync } from "@/lib/meta-resource";
+import { useInstallFeatures } from "@/lib/features/install";
 import { useT } from "@/lib/i18n";
 import { Section, Segmented, ToggleRow } from "../shared";
 import { ROW_ACTION, SettingGroup, SettingRow, Nested } from "../kit";
@@ -39,6 +40,7 @@ export function ProvidersTab(props: ProviderKeysArgs) {
       cancelled = true;
     };
   }, [authKey]);
+  const ebookEnabled = useInstallFeatures().ebook;
   const t = useT();
   const { keyRow, modals } = useProviderKeys(props);
   const [configureSources, setConfigureSources] = useState(false);
@@ -61,7 +63,7 @@ export function ProvidersTab(props: ProviderKeysArgs) {
           {keyRow("fanart")}
           {keyRow("rpdb")}
           {keyRow("postersrv")}
-          {keyRow("nyt")}
+          {ebookEnabled && keyRow("nyt")}
         </SettingGroup>
       </Section>
 

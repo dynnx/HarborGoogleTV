@@ -1,5 +1,6 @@
 import { markPlaybackTrace } from "@/lib/perf/playback-trace";
 import { useEffect, useRef, useState } from "react";
+import { CoverImg } from "@/components/cover-img";
 import { HarborLoader } from "@/components/harbor-loader";
 import { CustomArtwork } from "@/components/custom-artwork";
 import type { PlayerSnapshot } from "@/lib/player/bridge";
@@ -117,6 +118,7 @@ export function CinematicPlayerLoader({
   });
   if (!mounted) return null;
   const backdrop = src.episode?.still || src.meta.background || src.meta.poster;
+  const Backdrop = src.ownServer ? CoverImg : "img";
   return (
     <div
       data-tauri-drag-region
@@ -126,7 +128,7 @@ export function CinematicPlayerLoader({
     >
       <Topbar connecting />
       {backdrop && (
-        <img
+        <Backdrop
           src={backdrop}
           alt=""
           aria-hidden

@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import { flagUrl } from "@/lib/iptv/country-detect";
 import { SFX } from "@/lib/sfx";
 import { useBpT } from "./bp-i18n";
+import { useBpStudio } from "./studio";
 
 export type BpLiveFilterItem = {
   key: string;
@@ -45,6 +46,7 @@ export function BpLiveFilters({
   onSelect: (key: string) => void;
 }) {
   const t = useBpT();
+  const studio = useBpStudio();
   return (
     <div data-bp-row className="flex items-center">
       <div data-bp-scroll-x className={TRACK}>
@@ -70,7 +72,7 @@ export function BpLiveFilters({
                 // [data-bp-chip][data-bp-focus] in bp-tokens; only the scale is
                 // ours. Resting selected is --bp-on so active and focus never
                 // read as the same object.
-                className={`flex h-[clamp(46px,5.2vh,60px)] shrink-0 items-center gap-[clamp(6px,0.5vw,10px)] rounded-full px-[clamp(15px,1.3vw,24px)] text-[clamp(13px,1.85vh,21px)] font-semibold transition-[transform,background-color,border-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] data-[bp-focus=true]:[transform:scale(1.04)] motion-reduce:data-[bp-focus=true]:[transform:none] ${
+                className={`${studio ? "bp-chip " : ""}flex h-[clamp(46px,5.2vh,60px)] shrink-0 items-center gap-[clamp(6px,0.5vw,10px)] rounded-full px-[clamp(15px,1.3vw,24px)] text-[clamp(13px,1.85vh,21px)] font-semibold transition-[transform,background-color,border-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] data-[bp-focus=true]:[transform:scale(1.04)] motion-reduce:data-[bp-focus=true]:[transform:none] ${
                   on
                     ? "bg-[var(--bp-on)] text-ink"
                     : "border border-[var(--bp-edge)] text-ink-muted"
@@ -81,7 +83,7 @@ export function BpLiveFilters({
                     size="1em"
                     strokeWidth={2}
                     fill={hasFavs ? "currentColor" : "none"}
-                    className={`shrink-0 ${hasFavs ? "text-[var(--bp-touch)]" : ""}`}
+                    className={`shrink-0 ${hasFavs && !studio ? "text-[var(--bp-touch)]" : ""}`}
                   />
                 )}
                 {item.flagCode && <FilterFlag code={item.flagCode} />}
@@ -89,7 +91,9 @@ export function BpLiveFilters({
                   {item.translateLabel ? t(item.label) : item.label}
                 </span>
                 {showCount && (
-                  <span className="text-[clamp(11px,1.45vh,16px)] font-bold tabular-nums opacity-55">
+                  <span
+                    className={`text-[clamp(11px,1.45vh,16px)] tabular-nums ${studio ? "font-medium opacity-70" : "font-bold opacity-55"}`}
+                  >
                     {item.count.toLocaleString()}
                   </span>
                 )}

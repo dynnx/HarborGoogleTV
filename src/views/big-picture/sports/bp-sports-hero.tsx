@@ -14,8 +14,10 @@ import { BP_ACTION_RING, BP_ACTION_SOLID } from "../bp-action-style";
 import { BP_COPY_IN, BP_COPY_OUT, useBpCopyGate } from "../bp-backdrop-commit";
 import { BpHeroPips } from "../bp-hero-pips";
 import { useBpT } from "../bp-i18n";
+import { BpsBadge, useBpStudio } from "../studio";
 import { useBpSportsWatchNow } from "./bp-sports-card";
 import type { BpSportsSelect } from "./bp-sports-types";
+import { bpScorePart, bpScoreSize } from "./bp-sports-score";
 import { useBpSportsCycle } from "./use-bp-sports-cycle";
 
 const BOX = "h-[clamp(268px,40vh,432px)]";
@@ -31,13 +33,13 @@ const SCORE =
   "font-display text-[calc(clamp(38px,5.4vh,68px)*var(--bp-up,1))] font-semibold leading-none tracking-[-0.02em] tabular-nums text-ink";
 
 const VERSUS =
-  "font-display text-[calc(clamp(19px,2.4vh,30px)*var(--bp-up,1))] font-semibold uppercase tracking-[0.16em] text-ink-muted";
+  "bp-sp-label font-display text-[calc(clamp(19px,2.4vh,30px)*var(--bp-up,1))] font-semibold uppercase tracking-[0.16em] text-ink-muted";
 
 const META =
   "mt-[clamp(10px,1.4vh,20px)] line-clamp-1 text-[calc(clamp(13.5px,1.75vh,19px)*var(--bp-up,1))] font-medium tracking-[0.01em] text-ink-muted";
 
 const EYEBROW =
-  "text-[calc(clamp(12.5px,1.55vh,18px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle";
+  "bp-sp-label bp-sp-small text-[calc(clamp(12.5px,1.55vh,18px)*var(--bp-up,1))] font-bold uppercase tracking-[0.14em] text-ink-subtle";
 
 const FIGHT_NAME =
   "max-w-[min(34vw,560px)] truncate font-display text-[calc(clamp(28px,4.1vh,52px)*var(--bp-up,1))] font-semibold leading-[1.05] tracking-[-0.02em] text-ink";
@@ -69,7 +71,7 @@ function BpSportsFaceOffSide({
       alt={alt}
       decoding="async"
       onError={() => setAt((n) => n + 1)}
-      className={`h-full w-1/2 object-contain object-bottom drop-shadow-[0_14px_40px_rgba(0,0,0,0.7)] ${mirrored ? "-scale-x-100" : ""}`}
+      className={`bp-sp-flat h-full w-1/2 object-contain object-bottom drop-shadow-[0_14px_40px_rgba(0,0,0,0.7)] ${mirrored ? "-scale-x-100" : ""}`}
       style={{ maskImage: FOOT_FADE, WebkitMaskImage: FOOT_FADE }}
     />
   );
@@ -136,7 +138,7 @@ function BpSportsHeroMark({
       alt={alt}
       decoding="async"
       onError={() => setAt((n) => n + 1)}
-      className={`${MARK} drop-shadow-[0_6px_22px_rgba(0,0,0,0.65)]`}
+      className={`${MARK} bp-sp-flat drop-shadow-[0_6px_22px_rgba(0,0,0,0.65)]`}
     />
   );
 }
@@ -156,6 +158,7 @@ export function BpSportsHero({
 }) {
   const t = useBpT();
   const lang = useUiLanguage();
+  const studio = useBpStudio();
   const watchNow = useBpSportsWatchNow();
   const { index, bump } = useBpSportsCycle(games.length, active);
   const at = games.length > 0 ? index % games.length : 0;
@@ -201,7 +204,9 @@ export function BpSportsHero({
       away: [art.away ?? "", game.away.logo],
       homeName: game.home.name,
       awayName: game.away.name,
-      score: scored ? `${game.home.score} - ${game.away.score}` : "",
+      score: scored
+        ? `${bpScorePart(game.home.score).main} - ${bpScorePart(game.away.score).main}`
+        : "",
       live: game.state === "in",
       clock: game.detail,
       meta: parts.join(" · "),
@@ -260,7 +265,13 @@ export function BpSportsHero({
                 </span>
               ) : null}
               <span className={EYEBROW}>{shown.leagueLabel}</span>
-              {shown.live && (
+              {shown.live && studio && (
+                <BpsBadge tone="danger">
+                  {t("Live")}
+                  {shown.clock ? ` · ${shown.clock}` : ""}
+                </BpsBadge>
+              )}
+              {shown.live && !studio && (
                 <span
                   className="flex h-[calc(clamp(24px,2.9vh,34px)*var(--bp-up,1))] items-center gap-[6px] rounded-full px-[clamp(9px,0.7vw,14px)] text-[calc(clamp(11.5px,1.45vh,16px)*var(--bp-up,1))] font-bold uppercase tracking-[0.12em]"
                   style={{ background: "var(--bp-live)", color: "var(--bp-void)" }}
@@ -298,7 +309,15 @@ export function BpSportsHero({
                 </div>
                 <div className="pb-[calc(clamp(24px,3.2vh,46px)*var(--bp-up,1))]">
                   {shown.score ? (
-                    <span className={SCORE}>{shown.score}</span>
+                    <span
+                      className={`${SCORE} whitespace-nowrap ${
+                        bpScoreSize(shown.score.length) === "full"
+                          ? ""
+                          : "!text-[calc(clamp(26px,3.6vh,46px)*var(--bp-up,1))]"
+                      }`}
+                    >
+                      {shown.score}
+                    </span>
                   ) : (
                     <span className={VERSUS}>{t("vs")}</span>
                   )}
