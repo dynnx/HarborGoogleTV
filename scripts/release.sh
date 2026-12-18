@@ -131,15 +131,17 @@ run env HARBOR_KEYSTORE="$keys/release.jks" HARBOR_KEYSTORE_PASSWORD_FILE="$keys
 check_apks() {
   local tools=$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
   local want=$("$tools/apksigner" verify --print-certs "${assets[1]}" | sed -n 's/.*SHA-256 digest: //p' | head -1)
-  local apk
+  local apk badging cert
   for apk in $assets; do
     [[ -f $apk && $apk -nt $conf ]] || die "$apk was not built"
-    "$tools/aapt2" dump badging "$apk" | grep -q "versionName='$next'" || die "$apk is not version $next"
+    # Read it whole first: grep -q stopping early counts as a failure under pipefail.
+    badging=$("$tools/aapt2" dump badging "$apk")
+    [[ $badging == *"versionName='$next'"* ]] || die "$apk is not version $next"
     [[ $("$tools/apksigner" verify --print-certs "$apk" | sed -n 's/.*SHA-256 digest: //p' | head -1) == "$want" ]] ||
       die "$apk is signed with a different key"
   done
-  "${JAVA_HOME:+$JAVA_HOME/bin/}keytool" -list -keystore "$keys/release.jks" -storepass:file "$keys/password.txt" -v 2>/dev/null |
-    tr -d ':' | tr 'A-F' 'a-f' | grep -q "sha256 *$want" || die "the APKs are not signed with $keys/release.jks"
+  cert=$("${JAVA_HOME:+$JAVA_HOME/bin/}keytool" -list -keystore "$keys/release.jks" -storepass:file "$keys/password.txt" -v 2>/dev/null | tr -d ':' | tr 'A-F' 'a-f')
+  [[ $cert == *"$want"* ]] || die "the APKs are not signed with $keys/release.jks"
 }
 run check_apks
 
