@@ -16,7 +16,13 @@ export function useImdbId(
   options?: { enabled?: boolean },
 ): ResolvedImdb {
   const enabled = options?.enabled ?? true;
-  const requestKey = JSON.stringify([meta.id, meta.type, meta.addonOrigin?.id, tmdbKey]);
+  const requestKey = JSON.stringify([
+    meta.id,
+    meta.type,
+    meta.imdb_id,
+    meta.addonOrigin?.id,
+    tmdbKey,
+  ]);
   const [resolved, setResolved] = useState<{ key: string; value: ResolvedImdb }>({
     key: "",
     value: UNRESOLVED,
@@ -66,9 +72,16 @@ export function useImdbId(
       set(NOT_FOUND);
       return;
     }
+    if (meta.imdb_id && /^tt\d+$/.test(meta.imdb_id)) {
+      set({ id: meta.imdb_id, verified: true });
+      return;
+    }
     (async () => {
       if (tmdbKey) {
-        const id = await tmdbImdbId(tmdbKey, meta.id).catch(() => null);
+        // Some addons list titles as `tmdb:{id}`, without the movie/tv part.
+        const kind = narrowMediaType(meta.type) === "series" ? "tv" : "movie";
+        const tmdbId = meta.id.replace(/^tmdb:(?=\d+$)/, `tmdb:${kind}:`);
+        const id = await tmdbImdbId(tmdbKey, tmdbId).catch(() => null);
         if (id) {
           set({ id, verified: true });
           return;
@@ -84,6 +97,6 @@ export function useImdbId(
     return () => {
       cancelled = true;
     };
-  }, [meta.id, meta.type, meta.addonOrigin?.id, tmdbKey, enabled, requestKey]);
+  }, [meta.id, meta.type, meta.imdb_id, meta.addonOrigin?.id, tmdbKey, enabled, requestKey]);
   return enabled && resolved.key === requestKey ? resolved.value : UNRESOLVED;
 }

@@ -1,4 +1,5 @@
 import * as addonUrl from "../src/lib/addon-url.ts";
+import * as errorCards from "../src/lib/addon-error-card.ts";
 import { streamKey } from "../src/lib/streams/identity.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -107,6 +108,7 @@ function transport(empty = false) {
   };
   const api = load("../src/lib/streams/addons.ts", {
     "@/lib/safe-fetch": { safeFetch: fetch, safeFetchLocal: fetch, safeFetchWithTimeout: fetch },
+    "@/lib/addon-error-card": errorCards,
     "./prefetch-request": {
       clearPrefetchedRequests() {},
       prefetchRequest: (_key, signal, _prefetch, run) => run(signal),

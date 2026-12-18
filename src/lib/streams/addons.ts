@@ -2,6 +2,7 @@ import { addonBaseUrl, addonResourceUrl } from "@/lib/addon-url";
 import { streamKey } from "./identity";
 import { safeFetch as fetch, safeFetchLocal, safeFetchWithTimeout } from "@/lib/safe-fetch";
 import type { Addon } from "@/lib/addons";
+import { isErrorStream, isSourceStream } from "@/lib/addon-error-card";
 import { clearPrefetchedRequests, prefetchRequest } from "./prefetch-request";
 import { dlog, dwarn } from "@/lib/debug";
 import { isHarborFetchPolicyError } from "@/lib/fetch-fallback-policy";
@@ -239,8 +240,11 @@ export async function fetchAddonStreams(
           name,
           p: (async () => {
             let result = await fetchOne(addon, req.type, id, signal, timeoutMs, altTypes, prefetch);
-            if (result.failure) noteFailure(addon.manifest.id, name, result.failure);
-            if (!result.failure && result.streams.length === 0 && !signal.aborted) {
+            let failure = result.failure;
+            // An addon that answers one identity with an error may still know the other.
+            // One that never answered would only time out again.
+            const answered = !failure || failure === "http";
+            if (answered && !result.streams.some(isSourceStream) && !signal.aborted) {
               for (const alternate of fallbackIds) {
                 const retry = await fetchOne(
                   addon,
@@ -251,17 +255,19 @@ export async function fetchAddonStreams(
                   [],
                   prefetch,
                 );
-                if (retry.failure) noteFailure(addon.manifest.id, name, retry.failure);
-                if (retry.streams.length > 0) {
+                failure ??= retry.failure;
+                if (retry.streams.some(isSourceStream)) {
                   console.info(
                     `[addons] ${name}: ${idScheme(id)} returned empty, ${idScheme(alternate)} matched`,
                   );
                   result = retry;
+                  failure = undefined;
                   break;
                 }
                 if (signal.aborted) break;
               }
             }
+            if (failure) noteFailure(addon.manifest.id, name, failure);
             return result.streams.map((s, idx) => ({
               ...s,
               addonPriority: priority,
@@ -550,7 +556,12 @@ async function fetchOneUncached(
         return { failure: "http" };
       }
       const json = (await res.json()) as { streams?: RawStream[] };
-      const list = json.streams ?? [];
+      const rows = json.streams ?? [];
+      const list = rows.filter((s) => !isErrorStream(s));
+      if (list.length < rows.length) {
+        dwarn(`[addons] ${addon.manifest.name} sent an error row for ${t}/${id}`);
+        if (!list.some(isSourceStream)) return { streams: [], failure: "http" };
+      }
       const ranked = isAddonRanked(addon);
       const streams = list.map((s) => {
         const mapped = {
@@ -594,9 +605,10 @@ async function fetchOneUncached(
 
   const primary = await queryOnce(type);
   if (!primary.streams) return { streams: [], failure: primary.failure };
-  if (primary.streams.length > 0 || altTypes.length === 0) return { streams: primary.streams };
+  if (primary.streams.length > 0 || altTypes.length === 0)
+    return { streams: primary.streams, failure: primary.failure };
   const settled = await Promise.allSettled(altTypes.map((t) => queryOnce(t)));
-  let failure: AddonFailureCode | undefined;
+  let failure = primary.failure;
   for (const r of settled) {
     if (r.status !== "fulfilled") continue;
     if (r.value.streams && r.value.streams.length > 0) return { streams: r.value.streams };

@@ -4,6 +4,7 @@ import { runLanes } from "@/lib/run-lanes";
 import { addonConfigurationKey } from "@/lib/addon-configuration-key";
 import { allowDirectHost, safeFetch as fetch } from "@/lib/safe-fetch";
 import type { AddonOrigin, Meta } from "./cinemeta";
+import { isErrorMeta, withoutErrorMetas } from "./addon-error-card";
 import { fetchManifestAt, filterEnabled, loadInstalled } from "./addon-store";
 import { isNuvioProviderActive } from "@/lib/active-profile-id";
 import { resolveEffectiveStremioAuthKey } from "@/lib/auth";
@@ -557,7 +558,7 @@ async function loadCatalogRow(
   const json = await fetchJsonWithTimeout(url, 8000, acceptLanguage);
   if (json === undefined) return { value: null, ok: false };
   try {
-    const raw: Meta[] = (json as { metas?: Meta[] }).metas ?? [];
+    const raw = withoutErrorMetas((json as { metas?: Meta[] }).metas ?? []);
     if (raw.length === 0) return { value: null, ok: true };
     const origin = {
       id: addon.manifest.id,
@@ -630,7 +631,8 @@ export async function fetchAddonMeta(base: string, type: string, id: string): Pr
   if (!res || !res.ok) return null;
   try {
     const json = await res.json();
-    return (json.meta ?? null) as Meta | null;
+    const meta = (json.meta ?? null) as Meta | null;
+    return isErrorMeta(meta) ? null : meta;
   } catch {
     return null;
   }
@@ -652,7 +654,7 @@ export async function fetchAddonCatalogPage(
   if (!res || !res.ok) return [];
   try {
     const json = await res.json();
-    return (json.metas ?? []) as Meta[];
+    return withoutErrorMetas((json.metas ?? []) as Meta[]);
   } catch {
     return [];
   }

@@ -1,4 +1,5 @@
 import * as addonUrl from "../src/lib/addon-url.ts";
+import * as errorCards from "../src/lib/addon-error-card.ts";
 // @ts-expect-error Node-only tests
 import assert from "node:assert/strict";
 // @ts-expect-error Node-only tests
@@ -53,6 +54,7 @@ function resolver() {
     throw new Error(`Unexpected dependency: ${name}`);
   }, metadataExports);
   const mocks: Record<string, any> = {
+    "./addon-error-card": errorCards,
     "./metadata-addons": metadataExports,
     "./cinemeta": {
       cinemetaEnabled: () => true,

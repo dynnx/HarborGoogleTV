@@ -1,4 +1,5 @@
 import * as addonUrl from "../src/lib/addon-url.ts";
+import * as errorCards from "../src/lib/addon-error-card.ts";
 import { streamKey } from "../src/lib/streams/identity.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -48,6 +49,7 @@ function addonsHarness(response) {
     "src/lib/streams/addons.ts",
     {
       ...shared,
+      "@/lib/addon-error-card": errorCards,
       "./prefetch-request": {
         clearPrefetchedRequests() {},
         prefetchRequest: (_key, signal, _prefetch, run) => run(signal),

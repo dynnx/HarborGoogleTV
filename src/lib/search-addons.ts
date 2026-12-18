@@ -1,6 +1,7 @@
 import { addonBaseUrl, addonResourceUrl } from "@/lib/addon-url";
 import { isCollectionCatalog, type Addon, type CatalogDef } from "./addons";
 import type { Meta } from "./cinemeta";
+import { isErrorMeta } from "./addon-error-card";
 import { safeFetch } from "./safe-fetch";
 
 const CAP_PER_CATALOG = 20;
@@ -123,7 +124,7 @@ export async function searchAddonCatalogs(
   for (const r of settled) {
     if (r.status !== "fulfilled") continue;
     for (const m of r.value.metas) {
-      if (!m?.id || seen.has(m.id)) continue;
+      if (!m?.id || seen.has(m.id) || isErrorMeta(m)) continue;
       seen.add(m.id);
       const tagged: Meta = {
         ...m,
@@ -299,7 +300,7 @@ export async function searchAddonGroups(
         if (r.value.answered) answered = true;
         if (metas.length >= cap) continue;
         for (const m of r.value.metas) {
-          if (!m?.id || seen.has(m.id)) continue;
+          if (!m?.id || seen.has(m.id) || isErrorMeta(m)) continue;
           seen.add(m.id);
           metas.push({
             ...m,

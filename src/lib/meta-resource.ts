@@ -6,6 +6,7 @@ import { filterEnabled, loadInstalled } from "./addon-store";
 import { readActiveStremioAuthKey } from "./auth";
 import { lruSet } from "./cache";
 import { addonOnlyMetadata } from "./metadata-policy";
+import { isErrorMeta } from "./addon-error-card";
 import {
   orderedMetadataAddons,
   providesMetadata,
@@ -205,7 +206,11 @@ async function fetchAddonMeta(addon: Addon, type: string, id: string): Promise<M
     if (!res.ok) return null;
     const json = (await res.json()) as { meta?: Meta };
     const value = json.meta;
-    return value && typeof value.id === "string" && value.id && typeof value.name === "string"
+    return value &&
+      typeof value.id === "string" &&
+      value.id &&
+      typeof value.name === "string" &&
+      !isErrorMeta(value)
       ? value
       : null;
   } catch {

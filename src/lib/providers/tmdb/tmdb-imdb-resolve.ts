@@ -10,6 +10,27 @@ const imdbSubs = new Map<string, Set<() => void>>();
 let imdbLoaded = false;
 let imdbSaveTimer: number | null = null;
 
+// A title without a counterpart stays null for this session only: the request may have
+// failed, or the provider may add the ID later. Saving it would hide every source that
+// needs the missing ID for good.
+const RETRY_FAILED_MS = 10_000;
+const failedLookups = new Map<string, number>();
+
+function knownPairs(entries: Iterable<[string, string | null]>): Array<[string, string]> {
+  return [...entries].filter((e): e is [string, string] => typeof e[1] === "string");
+}
+
+function noteLookup(id: string, answered: boolean): void {
+  if (answered) failedLookups.delete(id);
+  else lruSet(failedLookups, id, Date.now() + RETRY_FAILED_MS, IMDB_CACHE_MAX);
+}
+
+function settledLookup(cache: Map<string, string | null>, id: string): string | null | undefined {
+  const known = cache.get(id);
+  if (known !== null) return known;
+  return (failedLookups.get(id) ?? Infinity) <= Date.now() ? undefined : null;
+}
+
 function loadImdbCache() {
   if (imdbLoaded) return;
   imdbLoaded = true;
@@ -17,7 +38,7 @@ function loadImdbCache() {
     const raw = localStorage.getItem(IMDB_CACHE_KEY);
     if (raw) {
       const obj = JSON.parse(raw) as Record<string, string | null>;
-      for (const [k, v] of Object.entries(obj)) imdbCache.set(k, v);
+      for (const [k, v] of knownPairs(Object.entries(obj))) imdbCache.set(k, v);
     }
   } catch {
     /* ignore */
@@ -28,7 +49,10 @@ function persistImdbSoon() {
   if (imdbSaveTimer) clearTimeout(imdbSaveTimer);
   imdbSaveTimer = window.setTimeout(() => {
     try {
-      localStorage.setItem(IMDB_CACHE_KEY, JSON.stringify(Object.fromEntries(imdbCache)));
+      localStorage.setItem(
+        IMDB_CACHE_KEY,
+        JSON.stringify(Object.fromEntries(knownPairs(imdbCache))),
+      );
     } catch {
       /* ignore */
     }
@@ -79,11 +103,14 @@ export async function tmdbImdbId(key: string, metaId: string): Promise<string | 
   if (!match) return null;
   const [, kind, id] = match;
   loadImdbCache();
-  if (imdbCache.has(metaId)) return imdbCache.get(metaId) ?? null;
+  const known = settledLookup(imdbCache, metaId);
+  if (known !== undefined) return known;
   if (inflightImdb.has(metaId)) return inflightImdb.get(metaId)!;
   const p = (async () => {
     const data = await get<{ imdb_id?: string | null }>(key, `${kind}/${id}/external_ids`);
-    const imdb = data?.imdb_id && data.imdb_id.startsWith("tt") ? data.imdb_id : null;
+    const found = data?.imdb_id && data.imdb_id.startsWith("tt") ? data.imdb_id : null;
+    const imdb = found ?? imdbCache.get(metaId) ?? null;
+    noteLookup(metaId, data != null);
     lruSet(imdbCache, metaId, imdb, IMDB_CACHE_MAX);
     persistImdbSoon();
     notifyImdb(metaId);
@@ -108,7 +135,7 @@ function loadTmdbCache() {
     const raw = localStorage.getItem(TMDB_CACHE_KEY);
     if (raw) {
       const obj = JSON.parse(raw) as Record<string, string | null>;
-      for (const [k, v] of Object.entries(obj)) tmdbCache.set(k, v);
+      for (const [k, v] of knownPairs(Object.entries(obj))) tmdbCache.set(k, v);
     }
   } catch {
     /* ignore */
@@ -119,7 +146,10 @@ function persistTmdbSoon() {
   if (tmdbSaveTimer) clearTimeout(tmdbSaveTimer);
   tmdbSaveTimer = window.setTimeout(() => {
     try {
-      localStorage.setItem(TMDB_CACHE_KEY, JSON.stringify(Object.fromEntries(tmdbCache)));
+      localStorage.setItem(
+        TMDB_CACHE_KEY,
+        JSON.stringify(Object.fromEntries(knownPairs(tmdbCache))),
+      );
     } catch {
       /* ignore */
     }
@@ -184,7 +214,8 @@ export async function tmdbIdFromImdb(
 ): Promise<string | null> {
   if (!imdbId.startsWith("tt") || !key) return null;
   loadTmdbCache();
-  if (tmdbCache.has(imdbId)) return tmdbCache.get(imdbId) ?? null;
+  const known = settledLookup(tmdbCache, imdbId);
+  if (known !== undefined) return known;
   if (inflightTmdb.has(imdbId)) return inflightTmdb.get(imdbId)!;
   const p = (async () => {
     const data = await get<{
@@ -199,6 +230,8 @@ export async function tmdbIdFromImdb(
     else if (tv && !movie) resolved = `tmdb:tv:${tv}`;
     else if (movie) resolved = `tmdb:movie:${movie}`;
     else if (tv) resolved = `tmdb:tv:${tv}`;
+    resolved ??= tmdbCache.get(imdbId) ?? null;
+    noteLookup(imdbId, data != null);
     lruSet(tmdbCache, imdbId, resolved, TMDB_CACHE_MAX);
     persistTmdbSoon();
     notifyTmdb(imdbId);

@@ -1,4 +1,5 @@
 import * as addonUrl from "../src/lib/addon-url.ts";
+import * as errorCards from "../src/lib/addon-error-card.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -21,6 +22,7 @@ function provider() {
     (name) =>
       ({
         "@/lib/addon-url": addonUrl,
+        "./addon-error-card": errorCards,
         "./addons": { isCollectionCatalog: () => false },
         "./safe-fetch": {
           safeFetch: async () => {

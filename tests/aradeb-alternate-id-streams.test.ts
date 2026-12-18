@@ -1,3 +1,4 @@
+import * as errorCards from "../src/lib/addon-error-card.ts";
 import { streamKey } from "../src/lib/streams/identity.ts";
 import { addonBaseUrl, addonResourceUrl } from "../src/lib/addon-url.ts";
 // @ts-expect-error Node-only test
@@ -33,6 +34,7 @@ function harness(successfulScheme: "tmdb" | "imdb") {
         };
       },
     },
+    "@/lib/addon-error-card": errorCards,
     "./prefetch-request": {
       prefetchRequest: async (_key: string, _signal: AbortSignal, _prefetch: boolean, load: any) =>
         load(_signal),

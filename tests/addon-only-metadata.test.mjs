@@ -1,3 +1,4 @@
+import * as errorCards from "../src/lib/addon-error-card.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
@@ -74,6 +75,7 @@ function fixture({ only = true, addons = [], results = {}, order = [] } = {}) {
     {
       "./metadata-policy": policy,
       "./cinemeta": cinemeta,
+      "./addon-error-card": errorCards,
       "./metadata-addons": metadata,
       "@/lib/addon-url": {
         addonBaseUrl: (url) => url.replace(/\/manifest\.json\/?$/i, "").replace(/\/+$/, ""),
