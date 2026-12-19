@@ -6,13 +6,16 @@ import { STALL_WAIT_OPTIONS, stallWaitSec } from "@/lib/player/stall-wait";
 import { ALL_LANGUAGE_NAMES } from "@/lib/subtitles/language";
 import { mediaServerConnections } from "@/lib/media-server/connections";
 import { CLASSIC_THEME_ID, getThemeById } from "@/lib/theme";
+import { bpBarStyle } from "./bp-bar-style";
 import { bpTvShell } from "./bp-logic";
 import { bpMenuCollapsed, bpMenuIsLeft } from "./bp-menu-side";
+import { bpSublingControls, bpSublingSummary } from "./subling/bp-subling-settings";
 
 export type BpCatId =
   | "picture"
   | "language"
   | "subtitles"
+  | "subling"
   | "playback"
   | "home"
   | "appearance"
@@ -20,7 +23,13 @@ export type BpCatId =
   | "setup"
   | "interface";
 
-export type BpPane = "connect" | "debrid" | "live" | "updates";
+export type BpPane =
+  | "connect"
+  | "debrid"
+  | "live"
+  | "updates"
+  | "subling-words"
+  | "subling-sync";
 
 export type BpT = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -49,6 +58,7 @@ export const BP_CAT_IDS: readonly BpCatId[] = [
   "picture",
   "language",
   "subtitles",
+  "subling",
   "playback",
   "home",
   "appearance",
@@ -234,6 +244,8 @@ export function bpSettingsControls(
     ];
   }
 
+  if (id === "subling") return bpSublingControls(s, t);
+
   if (id === "playback") {
     return [
       {
@@ -377,7 +389,10 @@ export function bpSettingsControls(
 
   // Theme, then the same two settings as the desktop app's Appearance → Interface → Menu:
   // theme.menuPosition (Left unless Top is picked) and the collapse (bp-menu-side.ts).
+  // Across the top, Studio asks for a bar style instead, and only "Full" can collapse.
   if (id === "appearance") {
+    const left = bpMenuIsLeft(s.theme.menuPosition);
+    const barStyle = bpBarStyle(s);
     return [
       {
         kind: "options",
@@ -390,13 +405,31 @@ export function bpSettingsControls(
         kind: "options",
         id: "menuPosition",
         label: t("Menu position"),
-        value: s.theme.menuPosition === "top" ? "top" : "left",
+        value: left ? "left" : "top",
         options: [
           { value: "left", label: t("Left") },
           { value: "top", label: t("Top") },
         ],
       },
-      ...(studio && bpMenuIsLeft(s.theme.menuPosition)
+      ...(studio && !left
+        ? [
+            {
+              kind: "options" as const,
+              id: "topBarStyle",
+              label: t("Top bar style"),
+              value: barStyle,
+              options: [
+                { value: "icons", label: t("Icons") },
+                { value: "apple", label: t("Apple") },
+                { value: "words", label: t("Words") },
+                { value: "one", label: t("One word") },
+                { value: "slide", label: t("Slide") },
+                { value: "full", label: t("Full") },
+              ],
+            },
+          ]
+        : []),
+      ...(studio && left
         ? [
             {
               kind: "options" as const,
@@ -410,13 +443,17 @@ export function bpSettingsControls(
             },
           ]
         : []),
-      {
-        kind: "options",
-        id: "menuCollapse",
-        label: t("Collapse menu"),
-        value: boolValue(bpMenuCollapsed(s, studio)),
-        options: onOff(t),
-      },
+      ...(!studio || left || barStyle === "full"
+        ? [
+            {
+              kind: "options" as const,
+              id: "menuCollapse",
+              label: t("Collapse menu"),
+              value: boolValue(bpMenuCollapsed(s, studio)),
+              options: onOff(t),
+            },
+          ]
+        : []),
       ...(studio
         ? [
             {
@@ -534,6 +571,7 @@ export function bpSettingsCategories(
     picture: t("Picture"),
     language: t("Language"),
     subtitles: t("Subtitles"),
+    subling: "Subling",
     playback: t("Playback"),
     home: t("Home"),
     appearance: t("Appearance"),
@@ -546,11 +584,15 @@ export function bpSettingsCategories(
       s.posterQuality === "balanced" ? "Balanced" : s.posterQuality === "high" ? "High" : "Max",
     )}`,
     language: language?.nativeLabel ?? s.uiLanguage,
+    subling: bpSublingSummary(s, t),
     subtitles: subLang ? `${subLang} / ${s.subFontSize}px` : t("Off"),
     playback: `${s.playerEngine === "auto" ? t("Auto") : s.playerEngine === "mpv" ? "mpv" : "HTML5"}`,
     home: s.homeMode === "harbor" ? t("Pier") : t("Classic"),
-    appearance: `${s.theme.menuPosition === "top" ? t("Top") : t("Left")}${
-      bpMenuCollapsed(s, studio) ? ` / ${t("Collapse menu")}` : ""
+    appearance: `${bpMenuIsLeft(s.theme.menuPosition) ? t("Left") : t("Top")}${
+      bpMenuCollapsed(s, studio) &&
+      (!studio || bpMenuIsLeft(s.theme.menuPosition) || bpBarStyle(s) === "full")
+        ? ` / ${t("Collapse menu")}`
+        : ""
     }`,
     services: t("{n} on", { n: services }),
     setup: connected.length > 0 ? connected.join(", ") : t("None"),

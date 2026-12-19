@@ -224,6 +224,7 @@ test("background ebook searches keep a separate worker from user-selected source
   // Exercise the actual cache and deadline helpers; this test only isolates the plugin transport.
   mocks["./search-performance"] = load("src/lib/ebook/search-performance.ts", {});
   mocks["./local-details"] = { applyLocalEBookDetails: (item) => item };
+  mocks["@/lib/platform"] = { isAndroid: () => false };
   const api = load(path, mocks);
   await api.searchSourceEBookCatalog("Title", "all", { background: true });
   await api.searchSourceEBookCatalog("Title", "plugin:one");

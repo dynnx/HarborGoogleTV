@@ -23,8 +23,29 @@ const TOAST_MS = 2_600;
 const PART = 24_000;
 
 /** Where to stand once the pages are known: on a paragraph, or at either end. */
-type Place = { line: number } | "start" | "end";
+type Place = { line: number; into?: number } | "start" | "end";
 type Unit = { from: number; to: number } | { image: string };
+
+/** The pages of the sheet a paragraph runs over, with how much of it stands on each. */
+function partsOf(el: HTMLElement, child: Element): { page: number; height: number }[] {
+  const step = el.clientWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
+  const left = el.getBoundingClientRect().left - el.scrollLeft;
+  return Array.from(child.getClientRects(), (box) => ({
+    page: Math.max(0, Math.round((box.left - left) / step)),
+    height: box.height,
+  }));
+}
+
+/** The page that holds the point this far (0 to 1) into a paragraph. */
+function pageInto(el: HTMLElement, child: Element, into: number): number {
+  const parts = partsOf(el, child);
+  let left = into * parts.reduce((sum, part) => sum + part.height, 0) + 1;
+  for (const part of parts) {
+    if (left <= part.height) return part.page;
+    left -= part.height;
+  }
+  return parts.length ? parts[parts.length - 1].page : 0;
+}
 
 function unitsOf(lines: string[], images: string[]): Unit[] {
   const units: Unit[] = [];
@@ -70,6 +91,8 @@ export function BpBookReader({
   const surface = useRef<HTMLButtonElement | null>(null);
   const sheet = useRef<HTMLDivElement | null>(null);
   const place = useRef<Place>(start.fresh ? "start" : { line: -1 });
+  /** The words the text size is being changed around, until the page is turned. */
+  const held = useRef<{ line: number; into: number } | null>(null);
   /** The page each paragraph on the sheet starts on. */
   const starts = useRef<number[]>([]);
   const label = useCallback((one: EBookChapter, at: number) => bookChapterLabel(one, at, t), [t]);
@@ -145,12 +168,15 @@ export function BpBookReader({
       return box ? Math.max(0, Math.round((box.left - left) / step)) : 0;
     });
     const at = place.current;
+    const child = typeof at === "object" && at.into ? el.children[at.line - shown.from] : null;
     const to =
       at === "start"
         ? 0
         : at === "end"
           ? count - 1
-          : (starts.current[Math.max(0, at.line - shown.from)] ?? 0);
+          : child && typeof at === "object"
+            ? pageInto(el, child, at.into ?? 0)
+            : (starts.current[Math.max(0, at.line - shown.from)] ?? 0);
     const next = Math.min(count - 1, to);
     el.scrollLeft = next * step;
     setPages(count);
@@ -173,6 +199,20 @@ export function BpBookReader({
     if (fresh >= 0) return shown.from + fresh;
     const through = starts.current.filter((at) => at < page).length - 1;
     return shown.from + Math.max(0, through);
+  };
+  // The very first words on this page, also when they are halfway through a long paragraph.
+  const wordsHere = (): { line: number; into: number } => {
+    const el = sheet.current;
+    if (!el || !shown || "image" in shown) return { line: lineHere(), into: 0 };
+    const children = Array.from(el.children);
+    for (let i = 0; i < children.length; i++) {
+      const parts = partsOf(el, children[i]);
+      if (!parts.some((part) => part.page === page)) continue;
+      const all = parts.reduce((sum, part) => sum + part.height, 0);
+      const before = parts.reduce((sum, part) => sum + (part.page < page ? part.height : 0), 0);
+      return { line: shown.from + i, into: all ? before / all : 0 };
+    }
+    return { line: lineHere(), into: 0 };
   };
   const share = (): number => {
     if (!units.length) return 0;
@@ -219,6 +259,7 @@ export function BpBookReader({
       if (!one) return;
       save.current();
       place.current = at;
+      held.current = null;
       setMenu(false);
       setContent(null);
       setIndex(next);
@@ -230,6 +271,7 @@ export function BpBookReader({
 
   const turn = (way: 1 | -1, repeat: boolean) => {
     if (!content) return;
+    held.current = null;
     if (way > 0 ? page < pages - 1 : page > 0) {
       setPage(page + way);
       if (!repeat) SFX.pageTurn(way > 0 ? "next" : "prev");
@@ -290,8 +332,11 @@ export function BpBookReader({
   }, [menu]);
 
   const change = (patch: Partial<typeof prefs>) => {
-    // Bigger words move to other pages, so the place is held by its paragraph.
-    place.current = last && !("size" in patch) ? "end" : { line: lineHere() };
+    // Bigger words move to other pages, so the place is held by the words on top of this one.
+    if ("size" in patch) {
+      held.current = held.current ?? wordsHere();
+      place.current = held.current;
+    }
     const next = { ...prefs, ...patch };
     saveBookPrefs(next);
     setPrefs(next);

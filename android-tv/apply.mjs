@@ -41,6 +41,12 @@ edit(join(main, "AndroidManifest.xml"), [
     "    <application\n",
     '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n\n    <application\n',
   ],
+  // HarborCast.kt calls out for TVs on the Wi-Fi.
+  [
+    "CHANGE_WIFI_MULTICAST_STATE",
+    "    <application\n",
+    '    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />\n\n    <application\n',
+  ],
   [
     "android.hardware.touchscreen",
     "    <application\n",

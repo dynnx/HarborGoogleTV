@@ -39,8 +39,8 @@ function loadCard(posters) {
       EpisodeReviewsIconButton: stub,
     },
     "./episode-rating-badge": { EpisodeRatingBadge: stub },
-    "@/components/poster": {
-      Poster: (props) => {
+    "@/components/episode-poster": {
+      EpisodePoster: (props) => {
         posters.push(props);
         return React.createElement("span", { "data-src": props.src });
       },

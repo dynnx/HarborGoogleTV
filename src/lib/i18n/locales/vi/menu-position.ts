@@ -19,6 +19,12 @@ const menuPosition: Record<string, string> = {
     "Chỉ hiện biểu tượng cho đến khi bạn chuyển vào menu.",
   Kids: "Trẻ em",
   "Add-ons": "Tiện ích bổ sung",
+  "Top bar style": "Kiểu thanh trên cùng",
+  Icons: "Biểu tượng",
+  Apple: "Apple",
+  Words: "Chữ",
+  "One word": "Một từ",
+  Slide: "Trượt",
 };
 
 export default menuPosition;

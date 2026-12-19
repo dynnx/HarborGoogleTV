@@ -64,7 +64,7 @@ function harness(layout: "list" | "grid" | "strip", videos: NonNullable<Meta["vi
       manualEpisodeKeys: () => ({ watched: [], unwatched: [] }),
       manualWatchedState: () => undefined,
     },
-    "@/components/poster": { Poster: "Poster" },
+    "@/components/episode-poster": { EpisodePoster: "Poster" },
     "@/lib/spoilers": spoilers,
     "@/lib/season-lock": { autoPlaysEpisode: () => true },
     "@/lib/settings": {

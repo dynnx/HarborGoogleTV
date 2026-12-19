@@ -93,7 +93,10 @@ Tired of typing with the remote? Pier can take links, keys and text from your iP
 - **Live TV:** your M3U or Xtream playlists with a programme guide, and free channel lists you can choose to add.
 - **Sports:** live scores, schedules, standings, match pages and esports.
 - **Manga** on the big screen.
+- **Free books:** Project Gutenberg, Internet Archive, Open Library and Unglue.it, to read on the TV.
 - **Together:** watch in sync with friends.
+- **Casting** to another Pier, Chromecast, Roku and DLNA.
+- **Language learning:** [Subling](https://github.com/dynnx/Subling)'s dual subtitles and word look-up, off until you turn it on, in the player under **Subtitles > Subling** or in Settings. Sign in with GitHub there and your words and cards sync with Subling on your other devices.
 - **The same on every device:** sign in with GitHub and your profiles, themes, teams and settings follow you. With a passphrase only you know, keys, sign-ins, addons and extensions come along too, encrypted.
 - **Your Stremio library,** with Continue Watching.
 

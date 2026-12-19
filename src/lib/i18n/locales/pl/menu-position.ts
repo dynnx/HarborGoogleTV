@@ -19,6 +19,12 @@ const menuPosition: Record<string, string> = {
     "Pokazuj tylko ikony, dopóki nie przejdziesz do menu.",
   Kids: "Dla dzieci",
   "Add-ons": "Dodatki",
+  "Top bar style": "Styl górnego paska",
+  Icons: "Ikony",
+  Apple: "Apple",
+  Words: "Słowa",
+  "One word": "Jedno słowo",
+  Slide: "Przesuwane",
 };
 
 export default menuPosition;

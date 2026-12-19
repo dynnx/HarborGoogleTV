@@ -6,7 +6,7 @@ import { EpisodeDownloadButton } from "./episode-download-button";
 import { EpisodeReviewsDialog, EpisodeReviewsIconButton } from "./episode-reviews-dialog";
 import { useEffect, useRef, useState } from "react";
 import { EpisodeRatingBadge } from "./episode-rating-badge";
-import { Poster } from "@/components/poster";
+import { EpisodePoster } from "@/components/episode-poster";
 import type { Meta } from "@/lib/cinemeta";
 import { prefetchSegments } from "@/lib/skip-intro";
 import { formatAirDate } from "@/lib/dates";
@@ -103,7 +103,9 @@ export function EpisodeGridCard({
       >
         <div className="relative aspect-video overflow-hidden rounded-xl">
           <div className={thumbDim}>
-            <Poster
+            <EpisodePoster
+              about={stillAbout(g)}
+              backdrop={cardMeta.background}
               src={still}
               seed={g.key}
               ratio="landscape"
@@ -250,6 +252,14 @@ function absoluteLabel(g: GridEpisode, episodeNumber: number, t: T): string | nu
   return abs != null ? bidiIsolate(t("Abs E{n}", { n: abs })) : null;
 }
 
+const stillAbout = (g: GridEpisode) =>
+  g.reviews && {
+    imdb: g.reviews.imdbId,
+    season: g.reviews.season,
+    episode: g.reviews.episode,
+    aired: g.airDate,
+  };
+
 export function EpisodePreview({
   meta,
   g,
@@ -284,7 +294,13 @@ export function EpisodePreview({
         className="block w-full text-start"
       >
         <div className="relative aspect-video overflow-hidden">
-          <Poster src={still} seed={g.key} ratio="landscape" />
+          <EpisodePoster
+            about={stillAbout(g)}
+            backdrop={meta.background}
+            src={still}
+            seed={g.key}
+            ratio="landscape"
+          />
           {watched && <div className="absolute inset-0 bg-canvas/45" />}
           <span className="absolute start-2 top-2 rounded-md bg-canvas/95 px-1.5 py-0.5 text-[11px] font-semibold text-ink">
             {g.number}

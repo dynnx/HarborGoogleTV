@@ -18,6 +18,7 @@ class MainActivity : TauriActivity() {
   private var web: WebView? = null
   private var player: HarborPlayer? = null
   private var link: HarborLink? = null
+  private var cast: HarborCast? = null
   private var update: HarborUpdate? = null
 
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +48,7 @@ class MainActivity : TauriActivity() {
     webView.setBackgroundColor(Color.BLACK)
     player = HarborPlayer(this, webView)
     link = HarborLink(this, webView)
+    cast = HarborCast(this, webView)
     update = HarborUpdate(this, webView)
   }
 
@@ -103,6 +105,8 @@ class MainActivity : TauriActivity() {
     player = null
     link?.stop()
     link = null
+    cast?.stop()
+    cast = null
     update?.stop()
     update = null
     super.onDestroy()

@@ -16,7 +16,7 @@
 
 use crate::{
     crash_report, diagnostics, download, ebook_tts, fonts, gamepad, http_fetch, local_lib,
-    media_server, power, proc_mem, settings_store, stream_proxy, streams, stremio_auth,
+    media_server, power, proc_mem, settings_store, stream_proxy, streams, stremio_auth, subling,
     subtitle_credentials, temp_prune, torrent_engine, transcode, web_server,
 };
 
@@ -96,6 +96,11 @@ pub fn run() {
             media_server::media_server_request,
             http_fetch::harbor_fetch,
             http_fetch::harbor_upload,
+            subling::subling_storage_load,
+            subling::subling_storage_save,
+            subling::subling_fetch,
+            subling::subling_fetch_abort,
+            subling::subling_detect_language,
             subtitle_credentials::subtitle_credential_bind,
             subtitle_credentials::subtitle_credentials_clear,
             stream_proxy::proxy_register,

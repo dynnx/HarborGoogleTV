@@ -464,7 +464,7 @@ function loadGridCard(onReviews: () => void = () => {}) {
           }),
       },
       "./episode-rating-badge": { EpisodeRatingBadge: () => null },
-      "@/components/poster": { Poster: () => null },
+      "@/components/episode-poster": { EpisodePoster: () => null },
       "@/lib/skip-intro": { prefetchSegments: () => {} },
       "@/lib/dates": { formatAirDate: () => "" },
       "@/lib/episode-absolute": episodeAbsolute,

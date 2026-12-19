@@ -14,6 +14,12 @@ const menuPosition: Record<string, string> = {
   "Fold the menu down to icons only. Point at an icon to see its name.":
     "Fold the menu down to icons only. Point at an icon to see its name.",
   "Show only icons until you move onto the menu.": "Show only icons until you move onto the menu.",
+  "Top bar style": "Top bar style",
+  Icons: "Icons",
+  Apple: "Apple",
+  Words: "Words",
+  "One word": "One word",
+  Slide: "Slide",
 };
 
 export default menuPosition;

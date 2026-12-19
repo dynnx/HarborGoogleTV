@@ -19,6 +19,12 @@ const menuPosition: Record<string, string> = {
     "Показывать только значки, пока вы не перейдёте в меню.",
   Kids: "Дети",
   "Add-ons": "Дополнения",
+  "Top bar style": "Стиль верхней панели",
+  Icons: "Значки",
+  Apple: "Apple",
+  Words: "Слова",
+  "One word": "Одно слово",
+  Slide: "Лента",
 };
 
 export default menuPosition;

@@ -4,6 +4,7 @@ import { getPlaybackPosition } from "@/lib/player/playback-clock";
 import { isLocalUrl } from "@/lib/player/local-url";
 import { isLivePlaybackSrc } from "@/lib/player/live-src";
 import { freshHeadersFor } from "@/lib/own-servers/use-fresh-sign-in";
+import { tvCastLive } from "@/lib/tv-cast/guard";
 import type { PlayerSrc } from "@/lib/view";
 
 const WAKE_GAP_MS = 30_000;
@@ -30,7 +31,7 @@ export function useWakeReconnect(params: {
       if (gap < WAKE_GAP_MS) return;
 
       const s = srcRef.current;
-      if (isLocalUrl(s.url)) return;
+      if (isLocalUrl(s.url) || tvCastLive()) return;
       const snap = snapRef.current;
       if (snap.status === "ended" || snap.status === "idle") return;
       if (snap.durationSec <= 0 && getPlaybackPosition() <= 0) return;

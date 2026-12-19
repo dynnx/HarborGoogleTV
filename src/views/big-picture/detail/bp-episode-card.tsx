@@ -67,6 +67,12 @@ export function BpEpisodeCard({
     runtime ? t("{n} min", { n: runtime }) : "",
   ].filter(Boolean);
   const label = name && !spoiler.title ? `${epLabel}, ${name}` : epLabel;
+  const about = {
+    imdb: ep.imdbId ?? ep.videoId?.split(":")[0],
+    season: ep.imdbSeason ?? ep.season,
+    episode: ep.imdbEpisode ?? ep.episode,
+    aired: ep.airDate ?? fact?.airDate,
+  };
   const press = () => {
     SFX.click();
     onPlay(stills[0] ? { ...ep, still: stills[0] } : ep);
@@ -87,7 +93,7 @@ export function BpEpisodeCard({
           style={{ aspectRatio: "16 / 9" }}
         >
           <span className={`absolute inset-0 block ${spoiler.thumb ? BP_SPOILER_THUMB : ""}`}>
-            <BpEpisodeStill chain={stills} label={ep.label} backdrop={backdrop} />
+            <BpEpisodeStill chain={stills} label={ep.label} backdrop={backdrop} about={about} />
           </span>
           {watched && (
             <BpsBadge className="absolute end-[8px] top-[8px]">
@@ -139,7 +145,7 @@ export function BpEpisodeCard({
     >
       <span className="relative block w-full overflow-hidden" style={{ aspectRatio: "16 / 9" }}>
         <span className={`absolute inset-0 block ${spoiler.thumb ? BP_SPOILER_THUMB : ""}`}>
-          <BpEpisodeStill chain={stills} label={ep.label} backdrop={backdrop} />
+          <BpEpisodeStill chain={stills} label={ep.label} backdrop={backdrop} about={about} />
         </span>
         <span className="absolute inset-0 flex items-center justify-center bg-[var(--bp-void)]/55 opacity-0 transition-opacity duration-[var(--bp-dur)] group-data-[bp-focus=true]:opacity-100 motion-reduce:transition-none">
           <Play size={26} className="fill-ink text-ink" strokeWidth={0} />

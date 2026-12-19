@@ -49,6 +49,7 @@ function fixture() {
         return adoptionWorks;
       },
     },
+    "@/lib/subling/tv/config": { SUBLING_TV_DEFAULTS: { on: false } },
     "@/lib/library-groups": {
       normalizeLibraryGroups: identity,
       normalizeLibraryGroupSections: identity,

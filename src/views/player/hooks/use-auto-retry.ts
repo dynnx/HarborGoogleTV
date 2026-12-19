@@ -29,6 +29,7 @@ import type { Meta } from "@/lib/cinemeta";
 import type { PlayerSrc, PlayEpisode, PickerOptions } from "@/lib/view";
 import { isPlaybackActorCurrent } from "@/lib/playback-history";
 import { continuationAppliesToSource } from "@/lib/player/continue-playback";
+import { tvCastLive } from "@/lib/tv-cast/guard";
 import { playerLoadIdentity } from "@/lib/player/load-identity";
 import {
   BLACK_SCREEN_GRACE_MS,
@@ -300,7 +301,7 @@ export function useAutoRetry(params: {
 
   const triggerAutoRetry = useCallback(
     (reason: string, terminalFailure = false, unplayable = false) => {
-      if (autoRetriedRef.current) return;
+      if (autoRetriedRef.current || tvCastLive()) return;
       const continuation = src.continuation;
       if (
         continuation &&

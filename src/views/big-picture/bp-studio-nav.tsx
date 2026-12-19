@@ -29,6 +29,7 @@ import {
 import { goBigPictureTab, type BigPictureTabKind } from "@/lib/big-picture";
 import type { LockableTab } from "@/lib/parental";
 import { useHasBooks } from "./books/bp-books-state";
+import { bpBarPlaces } from "./bp-bar-style";
 import { bpMenuOrder, bpMenuPlaces, type BpMenuGroupId, type BpNavKind } from "./bp-studio-places";
 import { visibleTabs, type BpTabGate } from "./bp-top-bar";
 
@@ -50,6 +51,14 @@ export type BpStudioMenu = {
   groups: { id: BpMenuGroupId; label: string; icon: LucideIcon; entries: BpNavEntry[] }[];
   foot: BpNavEntry[];
   /** Every page the menu leads to, in the order the page keys walk them. */
+  kinds: BpNavKind[];
+};
+
+/** The short bars across the top (bp-bar.tsx): a row of rooms, and the rest under More. */
+export type BpBarMenu = {
+  search: BpNavEntry | null;
+  rooms: BpNavEntry[];
+  more: BpNavEntry[];
   kinds: BpNavKind[];
 };
 
@@ -179,4 +188,28 @@ export function useBpStudioMenu(gate: BpTabGate): BpStudioMenu {
       kinds: bpMenuOrder(places),
     };
   }, [gate, books]);
+}
+
+/** The same pages as the panel, split for the short bars (bp-bar-style.ts). */
+export function useBpBarMenu(menu: BpStudioMenu, gate: BpTabGate): BpBarMenu {
+  const books = useHasBooks();
+  return useMemo(() => {
+    const entries = new Map<BpNavKind, BpNavEntry>();
+    for (const entry of [
+      ...menu.pinned,
+      ...menu.groups.flatMap((group) => group.entries),
+      ...menu.foot,
+    ]) {
+      entries.set(entry.kind, entry.kind === "library" ? { ...entry, label: "Library" } : entry);
+    }
+    const rooms = ROOMS.map((room) => room.kind).filter((kind) => books || kind !== "more-books");
+    const places = bpBarPlaces(menu.kinds, gate.navOrder, rooms);
+    const list = (kinds: BpNavKind[]) => kinds.flatMap((kind) => entries.get(kind) ?? []);
+    return {
+      search: places.search ? menu.search : null,
+      rooms: list(places.rooms),
+      more: list(places.more),
+      kinds: places.kinds,
+    };
+  }, [menu, gate.navOrder, books]);
 }

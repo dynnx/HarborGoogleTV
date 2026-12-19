@@ -1,11 +1,6 @@
-const IMG_RE = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+import { inflateRaw } from "@/lib/unzip";
 
-async function inflateRaw(data: Uint8Array): Promise<Uint8Array> {
-  const ds = new DecompressionStream("deflate-raw");
-  const stream = new Blob([data]).stream().pipeThrough(ds);
-  const buf = await new Response(stream).arrayBuffer();
-  return new Uint8Array(buf);
-}
+const IMG_RE = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
 
 export type CbzEntry = { name: string; data: Uint8Array };
 

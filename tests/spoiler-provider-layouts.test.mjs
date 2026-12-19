@@ -48,7 +48,9 @@ const base = {
   "@/lib/spoilers": spoilers,
   "@/components/episode-release-countdown": { EpisodeReleaseCountdown: stub },
   "@/components/icons/play-filled": { Play: stub },
-  "@/components/poster": { Poster: () => jsx.jsx("span", { "data-art": true }) },
+  "@/components/episode-poster": {
+    EpisodePoster: () => jsx.jsx("span", { "data-art": true }),
+  },
 };
 const meta = { id: "addon:fixture", name: "Fixture", type: "series" };
 const videos = [1, 2, 3].map((episode) => ({

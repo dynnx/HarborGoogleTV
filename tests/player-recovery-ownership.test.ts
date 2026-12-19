@@ -79,6 +79,7 @@ function recoveryHarness() {
     usePlaybackFlag: (read: () => boolean) => read(),
     isLocalUrl: () => false,
     cannotDecode,
+    tvCastLive: () => false,
     isTruncatedEnd: () => false,
     clearOnePickerCache: (...args: any[]) => cleared.push(args),
     isPlaybackActorCurrent: () => actorCurrent,

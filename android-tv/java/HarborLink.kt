@@ -97,7 +97,12 @@ class HarborLink(private val activity: Activity, web: WebView) {
 
   private fun find(id: Long, ms: Long) {
     looking?.stop()
-    val search = nsd?.let { HarborSearch(it, main) }
+    val search = nsd?.let {
+      HarborSearch(it, main, "_harbor-link._tcp") { text, address, port ->
+        JSONObject().put("id", text("id")).put("name", text("name")).put("kind", text("kind"))
+          .put("host", address).put("port", port)
+      }
+    }
     looking = search
     search?.start()
     main.postDelayed({
@@ -216,8 +221,15 @@ class HarborLink(private val activity: Activity, web: WebView) {
   }
 }
 
-/** The Harbors that announce themselves on the Wi-Fi right now. */
-private class HarborSearch(private val nsd: NsdManager, private val main: Handler) {
+/** Everything that announces itself on the Wi-Fi as [type] right now: other Harbors, Chromecasts. */
+internal class HarborSearch(
+  private val nsd: NsdManager,
+  private val main: Handler,
+  private val type: String,
+  /** Keeps the network card's name, which an IPv6 address may need to be reached. */
+  private val keepNetwork: Boolean = false,
+  private val describe: (text: (String) -> String, host: String, port: Int) -> JSONObject,
+) {
   val found = LinkedHashMap<String, JSONObject>()
   private val waiting = ArrayDeque<NsdServiceInfo>()
   private var resolving = false
@@ -240,7 +252,7 @@ private class HarborSearch(private val nsd: NsdManager, private val main: Handle
   }
 
   fun start() {
-    runCatching { nsd.discoverServices("_harbor-link._tcp", NsdManager.PROTOCOL_DNS_SD, listener) }
+    runCatching { nsd.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, listener) }
   }
 
   fun stop() {
@@ -258,7 +270,17 @@ private class HarborSearch(private val nsd: NsdManager, private val main: Handle
     resolving = true
     val answer = object : NsdManager.ResolveListener {
       override fun onServiceResolved(resolved: NsdServiceInfo) = done(resolved)
-      override fun onResolveFailed(info: NsdServiceInfo, code: Int) = done(null)
+      override fun onResolveFailed(info: NsdServiceInfo, code: Int) {
+        // Another search of this app is asking; take its turn after that one.
+        if (code == NsdManager.FAILURE_ALREADY_ACTIVE) {
+          main.postDelayed({
+            if (!stopped) waiting.addLast(info)
+            done(null)
+          }, 120)
+        } else {
+          done(null)
+        }
+      }
     }
     runCatching { nsd.resolveService(info, answer) }.onFailure { done(null) }
   }
@@ -276,12 +298,9 @@ private class HarborSearch(private val nsd: NsdManager, private val main: Handle
     val host = info.host ?: return
     if (!HarborLinkServer.isLocal(host)) return
     val text = { key: String -> info.attributes[key]?.toString(Charsets.UTF_8) ?: "" }
-    found[info.serviceName] = JSONObject()
-      .put("id", text("id"))
-      .put("name", text("name"))
-      .put("kind", text("kind"))
-      // Without the network card's name, which an address may carry after a "%".
-      .put("host", host.hostAddress?.substringBefore('%') ?: "")
-      .put("port", info.port)
+    val written = host.hostAddress ?: ""
+    // An address may carry the network card's name after a "%".
+    val address = if (keepNetwork) written else written.substringBefore('%')
+    found[info.serviceName] = describe(text, address, info.port)
   }
 }

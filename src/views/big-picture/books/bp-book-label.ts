@@ -6,7 +6,8 @@ export function bookChapterLabel(
   t: (key: string, vars?: Record<string, string | number>) => string,
 ): string {
   return (
-    chapter.title?.trim() ||
+    // Gutenberg writes its first page as "Cover", with the marks.
+    chapter.title?.trim().replace(/^"([^"]+)"$/, "$1") ||
     t("Chapter {n}", { n: chapter.chapter?.trim() || String(index + 1) })
   );
 }

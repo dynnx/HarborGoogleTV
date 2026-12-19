@@ -1,5 +1,12 @@
-async function inflateRaw(bytes: Uint8Array): Promise<Uint8Array> {
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+export async function inflateRaw(bytes: Uint8Array): Promise<Uint8Array> {
+  let inflater: DecompressionStream;
+  try {
+    inflater = new DecompressionStream("deflate-raw");
+  } catch {
+    // Browsers before Chrome 103, such as the one in a TV stick, can't do raw deflate.
+    return (await import("fflate")).inflateSync(bytes);
+  }
+  const stream = new Blob([bytes]).stream().pipeThrough(inflater);
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 

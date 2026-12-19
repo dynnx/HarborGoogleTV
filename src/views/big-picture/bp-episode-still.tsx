@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { ImdbIcon } from "@/components/icons/imdb-icon";
+import type { StillAbout } from "@/lib/episode-still-backup";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
+import { useBackupStill } from "@/lib/use-backup-still";
 import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
 import { BpArt } from "./bp-art-img";
 import { BP_METRIC_CHIP, BP_DETAIL_TRACK_TIGHT } from "./detail/bp-detail-chrome";
@@ -91,10 +93,13 @@ export function BpEpisodeStill({
   chain,
   label,
   backdrop,
+  about,
 }: {
   chain: string[];
   label: number;
   backdrop?: string;
+  /** Asked about once nothing in the chain loads: its last addresses are guesses. */
+  about?: StillAbout;
 }) {
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
@@ -107,7 +112,9 @@ export function BpEpisodeStill({
     setStep(0);
     setReady(false);
   }, [key]);
-  const url = chain[step];
+  const backup = useBackupStill(about, step >= chain.length);
+  const url =
+    step < chain.length ? chain[step] : step === chain.length ? (backup ?? undefined) : undefined;
   const src = useProxiedImageSrc(url);
   // The bed is one series backdrop drawn at 25 percent behind a numeral in a
   // 212px box. Asked for at hero size that is a 1920x1080 metahub file, 7.9MB
@@ -133,7 +140,7 @@ export function BpEpisodeStill({
         onLoad={() => setReady(true)}
         onError={() => {
           setReady(false);
-          setStep((s) => Math.min(s + 1, chain.length));
+          setStep((s) => Math.min(s + 1, chain.length + 1));
         }}
         className={`object-cover transition-opacity duration-[var(--bp-dur)] ease-[var(--bp-ease)] motion-reduce:transition-none ${
           ready ? "opacity-100" : "opacity-0"

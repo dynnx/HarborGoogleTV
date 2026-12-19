@@ -5,7 +5,7 @@ import { Play } from "@/components/icons/play-filled";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import { useEffect, useMemo, useState } from "react";
 import { EpisodeRatingBadge } from "./episode-rating-badge";
-import { Poster } from "@/components/poster";
+import { EpisodePoster } from "@/components/episode-poster";
 import type { Meta } from "@/lib/cinemeta";
 import { formatAirDate } from "@/lib/dates";
 import { distinctAbsolute } from "@/lib/episode-absolute";
@@ -117,7 +117,14 @@ export function EpisodeRow({
       >
         <div className="relative w-[200px] shrink-0 overflow-hidden rounded-lg">
           <div className={spoiler?.thumb ? SPOILER_THUMB_CLASS : undefined}>
-            <Poster
+            <EpisodePoster
+              about={{
+                imdb: seriesImdbId,
+                season: ep.seasonNumber,
+                episode: ep.episodeNumber,
+                aired: ep.airDate,
+              }}
+              backdrop={meta.background}
               src={still}
               seed={String(ep.id)}
               ratio="landscape"

@@ -19,6 +19,12 @@ const menuPosition: Record<string, string> = {
     "N'afficher que les icônes tant que vous n'allez pas dans le menu.",
   Kids: "Enfants",
   "Add-ons": "Modules complémentaires",
+  "Top bar style": "Style de la barre du haut",
+  Icons: "Icônes",
+  Apple: "Apple",
+  Words: "Mots",
+  "One word": "Un seul mot",
+  Slide: "Défilant",
 };
 
 export default menuPosition;

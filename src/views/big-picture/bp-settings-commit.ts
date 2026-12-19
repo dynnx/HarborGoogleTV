@@ -4,7 +4,8 @@ import { useSettings, type StreamingService } from "@/lib/settings";
 import { declineSportsConsent, resetSportsConsent } from "@/lib/sports/consent";
 import type { Settings } from "@/lib/settings/types";
 import { SFX } from "@/lib/sfx";
-import { type ActiveThemeId, fontPairForTheme, getThemeById } from "@/lib/theme";
+import { sublingTvPatch } from "@/lib/subling/tv/config";
+import { type ActiveThemeId, fontPairForTheme, getThemeById, TOP_BAR_STYLES } from "@/lib/theme";
 import { nextBackgroundImage } from "@/lib/theme-background";
 import { bpMenuCollapsePatch } from "./bp-menu-side";
 import { bpOverscan, setBpOverscan } from "./bp-safe-area";
@@ -55,6 +56,10 @@ export function useBpSettingsWriter(): BpSettingsWriter {
       if (id === "uiLanguage") {
         setUiLanguage(value as UiLanguage);
         update({ uiLanguage: value as UiLanguage });
+        return;
+      }
+      if (id.startsWith("subling:")) {
+        update({ sublingTv: sublingTvPatch(settings, id.slice(8), value) });
         return;
       }
       if (id === "subSize") {
@@ -144,6 +149,11 @@ export function useBpSettingsWriter(): BpSettingsWriter {
         update({
           theme: { ...settings.theme, menuPosition: value === "top" ? "top" : "left" },
         });
+        return;
+      }
+      if (id === "topBarStyle") {
+        const style = TOP_BAR_STYLES.find((name) => name === value);
+        if (style) update({ theme: { ...settings.theme, topBarStyle: style } });
         return;
       }
       if (id === "menuStyle") {

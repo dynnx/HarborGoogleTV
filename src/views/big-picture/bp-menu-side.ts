@@ -1,10 +1,13 @@
 import type { Settings } from "@/lib/settings/types";
+import { BP_BAR_TOKENS } from "./bp-bar-css";
+import { bpTvShell } from "./bp-logic";
 import { BP_STUDIO_MENU_TOKENS } from "./bp-studio-menu-css";
 
 // Big Picture's menu sits down the left (bp-side-rail.tsx, drawn like the desktop
 // and Harbor Server sidebar) or across the top (bp-top-bar.tsx). Settings →
 // Appearance → Menu picks it, the same theme.menuPosition the desktop app reads,
-// and Left is the default. "Collapse menu" (settings.sidebarCollapsed) folds the
+// and Left is the default, except on a television, where a person who never chose gets
+// the top. "Collapse menu" (settings.sidebarCollapsed) folds the
 // left menu down to its icons until the ring moves onto it. In Studio the left menu
 // is bp-studio-rail.tsx in one of two styles (settings.studioMenuStyle): Classic, this
 // same column, or Floating, a panel that the collapse setting puts out of sight.
@@ -44,13 +47,10 @@ export function bpMenuOpening(): void {
 }
 
 export function bpMenuIsLeft(menuPosition: "left" | "top" | undefined): boolean {
-  return menuPosition !== "top";
+  return menuPosition ? menuPosition !== "top" : !bpTvShell();
 }
 
-type MenuSettings = Pick<
-  Settings,
-  "sidebarCollapsed" | "studioRailOpen" | "studioMenuStyle"
-> & {
+type MenuSettings = Pick<Settings, "sidebarCollapsed" | "studioRailOpen" | "studioMenuStyle"> & {
   theme: Pick<Settings["theme"], "menuPosition">;
 };
 
@@ -70,9 +70,7 @@ export function bpMenuCollapsePatch(
   studio: boolean,
   collapsed: boolean,
 ): Partial<Settings> {
-  return bpMenuFloats(s, studio)
-    ? { studioRailOpen: !collapsed }
-    : { sidebarCollapsed: collapsed };
+  return bpMenuFloats(s, studio) ? { studioRailOpen: !collapsed } : { sidebarCollapsed: collapsed };
 }
 
 // Appended to BP_TOKENS. The sidebar is a fixed column, sized like the desktop
@@ -133,6 +131,12 @@ export const BP_SIDE_RAIL_TOKENS = `
 }
 [data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-box] {
   height: calc(78px - var(--bp-hero-trim));
+}
+/* Harbor classic and kids: the low hero has no room for the name under the bar. */
+[data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-logo],
+[data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-title],
+[data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-anime-hero="slim"] [data-bp-anime-logo] {
+  display: none;
 }
 [data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-anime-hero="top"] {
   height: calc(var(--bp-page-top) + 186px - var(--bp-hero-trim));
@@ -332,4 +336,4 @@ export const BP_SIDE_RAIL_TOKENS = `
     transform: none;
   }
 }
-${BP_STUDIO_MENU_TOKENS}`;
+${BP_STUDIO_MENU_TOKENS}${BP_BAR_TOKENS}`;

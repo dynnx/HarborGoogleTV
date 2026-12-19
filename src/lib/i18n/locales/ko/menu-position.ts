@@ -18,6 +18,12 @@ const menuPosition: Record<string, string> = {
   "Show only icons until you move onto the menu.": "메뉴로 이동하기 전까지 아이콘만 표시합니다.",
   Kids: "키즈",
   "Add-ons": "애드온",
+  "Top bar style": "상단 바 스타일",
+  Icons: "아이콘",
+  Apple: "Apple",
+  Words: "단어",
+  "One word": "한 단어",
+  Slide: "슬라이드",
 };
 
 export default menuPosition;

@@ -41,7 +41,6 @@ mod process_output;
 mod proc_guard;
 mod proc_mem;
 mod settings_store;
-#[cfg(desktop)]
 mod subling;
 #[cfg(desktop)]
 mod display_rate;

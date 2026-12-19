@@ -18,6 +18,12 @@ const menuPosition: Record<string, string> = {
   "Show only icons until you move onto the menu.": "Menüye geçene kadar yalnızca simgeleri göster.",
   Kids: "Çocuklar",
   "Add-ons": "Add-on'lar",
+  "Top bar style": "Üst çubuk stili",
+  Icons: "Simgeler",
+  Apple: "Apple",
+  Words: "Sözcükler",
+  "One word": "Tek sözcük",
+  Slide: "Kayan",
 };
 
 export default menuPosition;

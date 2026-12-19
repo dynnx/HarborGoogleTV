@@ -5,6 +5,7 @@ import {
 import { DEFAULT_THEME } from "@/lib/theme";
 import { DEFAULT_FULLSCREEN_CLOCK_SIZE_PX } from "@/lib/local-time";
 import { AUTO_DISPLAY } from "@/lib/monitors";
+import { SUBLING_TV_DEFAULTS } from "@/lib/subling/tv/config";
 import type { Settings, SecondaryProfilePrivileges } from "./types";
 
 export const STORAGE_KEY = "harbor.settings";
@@ -386,6 +387,7 @@ export const DEFAULT: Settings = {
   sublingInPlayer: true,
   sublingKeysFirst: true,
   sublingOfferMade: false,
+  sublingTv: SUBLING_TV_DEFAULTS,
   subHideSdh: false,
   secondarySubLang: "",
   subSecondaryPlacement: "top",

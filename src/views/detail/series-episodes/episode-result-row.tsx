@@ -1,6 +1,6 @@
 import { Play } from "@/components/icons/play-filled";
 import type { Meta } from "@/lib/cinemeta";
-import { Poster } from "@/components/poster";
+import { EpisodePoster } from "@/components/episode-poster";
 import { useT } from "@/lib/i18n";
 
 type Video = NonNullable<Meta["videos"]>[number];
@@ -26,7 +26,13 @@ export function EpisodeResultRow({
       }`}
     >
       <div className="relative w-40 shrink-0 overflow-hidden rounded-lg">
-        <Poster
+        <EpisodePoster
+          about={{
+            imdb: video.id?.split(":")[0],
+            season: video.season ?? 0,
+            episode: video.episode ?? 0,
+            aired: video.released ?? video.firstAired,
+          }}
           src={video.thumbnail || undefined}
           seed={String(video.id ?? video.episode)}
           ratio="landscape"

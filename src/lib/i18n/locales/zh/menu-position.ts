@@ -18,6 +18,12 @@ const menuPosition: Record<string, string> = {
   "Show only icons until you move onto the menu.": "在你移到菜单之前只显示图标。",
   Kids: "儿童",
   "Add-ons": "插件",
+  "Top bar style": "顶部栏样式",
+  Icons: "图标",
+  Apple: "Apple",
+  Words: "文字",
+  "One word": "单个词",
+  Slide: "滑动",
 };
 
 export default menuPosition;

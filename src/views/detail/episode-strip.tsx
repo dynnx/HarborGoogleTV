@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { EpisodePreview } from "./episode-grid-card";
 import { DragStrip } from "@/components/drag-strip";
-import { Poster } from "@/components/poster";
+import { EpisodePoster } from "@/components/episode-poster";
 import { EpisodeReleaseCountdown } from "@/components/episode-release-countdown";
 import { formatAirDate } from "@/lib/dates";
 import { distinctAbsolute } from "@/lib/episode-absolute";
@@ -296,7 +296,14 @@ function EpisodeStripCard({
         className="relative aspect-video overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
       >
         <div className={spoiler?.thumb ? SPOILER_THUMB_CLASS : undefined}>
-          <Poster
+          <EpisodePoster
+            about={{
+              imdb: seriesImdbId,
+              season: ep.seasonNumber,
+              episode: ep.episodeNumber,
+              aired: ep.airDate,
+            }}
+            backdrop={meta.background}
             src={still}
             seed={String(ep.id)}
             ratio="landscape"

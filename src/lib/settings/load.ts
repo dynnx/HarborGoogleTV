@@ -4,6 +4,7 @@ import {
   isKnownPreset,
   type CustomColors,
   type ThemeSettings,
+  TOP_BAR_STYLES,
 } from "@/lib/theme";
 import { languageName } from "@/lib/subtitles/language";
 import { ORIGINAL_AUDIO_LANG } from "@/lib/player/audio-language";
@@ -166,6 +167,9 @@ export function sanitizeTheme(t: Partial<ThemeSettings> | undefined): ThemeSetti
     customFontId: typeof t.customFontId === "string" ? t.customFontId : null,
     ...(t.menuPosition === "left" || t.menuPosition === "top"
       ? { menuPosition: t.menuPosition }
+      : {}),
+    ...(t.topBarStyle && TOP_BAR_STYLES.includes(t.topBarStyle)
+      ? { topBarStyle: t.topBarStyle }
       : {}),
   };
 }

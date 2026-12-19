@@ -4812,14 +4812,14 @@ const uiFallback: Record<string, string> = {
   // Casting through the system's AirPlay and Google Cast pickers (src/lib/cast/system-cast.ts).
   "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.":
     "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.",
-  "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.":
-    "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.",
+  "On Google TV, Chromecast, Roku and DLNA TVs are in the TV player's menu, under Cast to another screen.":
+    "On Google TV, Chromecast, Roku and DLNA TVs are in the TV player's menu, under Cast to another screen.",
   "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.":
     "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.",
   "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.":
     "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.",
-  "Google TV can't cast to other TVs. Use Play on another Pier.":
-    "Google TV can't cast to other TVs. Use Play on another Pier.",
+  "On Google TV, use Cast to another screen in the TV player's menu.":
+    "On Google TV, use Cast to another screen in the TV player's menu.",
   "This browser can't cast. Use Safari for AirPlay or Chrome for Google Cast.":
     "This browser can't cast. Use Safari for AirPlay or Chrome for Google Cast.",
   "No Google Cast device answered. Make sure it's on and on the same Wi-Fi.":
@@ -4864,6 +4864,137 @@ const uiFallback: Record<string, string> = {
   "Public or Beta, and check for a new version": "Public or Beta, and check for a new version",
   "This TV has no browser. Type the address on your phone.":
     "This TV has no browser. Type the address on your phone.",
+  "{name} takes no orders from other apps. On the Roku, open Settings, System, Advanced system settings, Control by mobile apps, and set Network access to Default.":
+    "{name} takes no orders from other apps. On the Roku, open Settings, System, Advanced system settings, Control by mobile apps, and set Network access to Default.",
+  "{name} refused this (answer {code}).": "{name} refused this (answer {code}).",
+  "{name} needs the free Media Assistant channel for this. Add it from the Roku Channel Store, then try again.":
+    "{name} needs the free Media Assistant channel for this. Add it from the Roku Channel Store, then try again.",
+  "Play": "Play",
+  "{name} refused the connection. Try restarting it.":
+    "{name} refused the connection. Try restarting it.",
+  "Couldn't reach {name}. Check that it's on and on the same Wi-Fi.":
+    "Couldn't reach {name}. Check that it's on and on the same Wi-Fi.",
+  "{name} didn't accept a secure connection. Update its software if this keeps happening.":
+    "{name} didn't accept a secure connection. Update its software if this keeps happening.",
+  "{name} stopped answering. It may have gone to sleep or left the Wi-Fi.":
+    "{name} stopped answering. It may have gone to sleep or left the Wi-Fi.",
+  "{name} ended the connection. Another app or phone may have taken it over.":
+    "{name} ended the connection. Another app or phone may have taken it over.",
+  "{name} dropped the connection. Wake its screen and try again.":
+    "{name} dropped the connection. Wake its screen and try again.",
+  "This source wants a sign-in that another TV can't send. Pick another source.":
+    "This source wants a sign-in that another TV can't send. Pick another source.",
+  "This source doesn't let another TV open it. The link may have run out. Pick another source.":
+    "This source doesn't let another TV open it. The link may have run out. Pick another source.",
+  "Lost contact with {name}. It may be off or not on the Wi-Fi.":
+    "Lost contact with {name}. It may be off or not on the Wi-Fi.",
+  "{name} took the stream but never started it. Try another source.":
+    "{name} took the stream but never started it. Try another source.",
+  "{name} couldn't play this source. Try another one.":
+    "{name} couldn't play this source. Try another one.",
+  "{name} couldn't start its player. It may be busy with another app.":
+    "{name} couldn't start its player. It may be busy with another app.",
+  "{name} stopped loading this. Another app may have taken it over.":
+    "{name} stopped loading this. Another app may have taken it over.",
+  "{name} can't play this source. MKV, HEVC, AC3 and DTS often fail on a Chromecast; an MP4 or HLS source usually works.":
+    "{name} can't play this source. MKV, HEVC, AC3 and DTS often fail on a Chromecast; an MP4 or HLS source usually works.",
+  "{name} can't do that right now.": "{name} can't do that right now.",
+  "{name} is busy with another app.": "{name} is busy with another app.",
+  "{name} can't jump around in this stream.": "{name} can't jump around in this stream.",
+  "{name} can't play this kind of file. Try another source.":
+    "{name} can't play this kind of file. Try another source.",
+  "{name} couldn't fetch this stream. Try another source.":
+    "{name} couldn't fetch this stream. Try another source.",
+  "Stop": "Stop",
+  "Pause": "Pause",
+  "Picture and sound come separately here, and a TV takes only one address.":
+    "Picture and sound come separately here, and a TV takes only one address.",
+  "Only streams with a web address can be cast.": "Only streams with a web address can be cast.",
+  "This is a file on this TV, and another TV can't open it.":
+    "This is a file on this TV, and another TV can't open it.",
+  "Pier on this TV is fetching this stream itself, so another TV can't open it. Pick a debrid or direct source.":
+    "Pier on this TV is fetching this stream itself, so another TV can't open it. Pick a debrid or direct source.",
+  "Cast to another screen": "Cast to another screen",
+  "Pier apps": "Pier apps",
+  "TVs and speakers": "TVs and speakers",
+  "Subtitles don't go along to these.": "Subtitles don't go along to these.",
+  "Looking for TVs…": "Looking for TVs…",
+  "No TV found. Check that it's on and on the same Wi-Fi.":
+    "No TV found. Check that it's on and on the same Wi-Fi.",
+  "Scan again": "Scan again",
+  "Sound only": "Sound only",
+  "Connecting…": "Connecting…",
+  "Starting…": "Starting…",
+  "Live": "Live",
+  "Playing on {name}": "Playing on {name}",
+  "Back 10 seconds": "Back 10 seconds",
+  "Forward 30 seconds": "Forward 30 seconds",
+  "Volume down": "Volume down",
+  "Volume up": "Volume up",
+  "Stop and watch here": "Stop and watch here",
+  "Sign in with GitHub": "Sign in with GitHub",
+  "My words and cards": "My words and cards",
+  "Subling did not answer. Go back and try again.": "Subling did not answer. Go back and try again.",
+  "{language}: {total} words, {known} known and {learning} learning": "{language}: {total} words, {known} known and {learning} learning",
+  "Review {language} cards": "Review {language} cards",
+  "{count} cards": "{count} cards",
+  "{count} due": "{count} due",
+  "Done for today": "Done for today",
+  "Saved cards": "Saved cards",
+  "Words you looked up": "Words you looked up",
+  "Lines you kept": "Lines you kept",
+  "While you watch, press Up on a subtitle line, then OK on a word. Lines and words you open are sent to the translators and dictionaries Subling uses: Google Translate, Microsoft Translator, MyMemory, Wiktionary, Tatoeba and Jisho.": "While you watch, press Up on a subtitle line, then OK on a word. Lines and words you open are sent to the translators and dictionaries Subling uses: Google Translate, Microsoft Translator, MyMemory, Wiktionary, Tatoeba and Jisho.",
+  "Press again to remove": "Press again to remove",
+  "Done for today.": "Done for today.",
+  "Again": "Again",
+  "Hard": "Hard",
+  "Hear it": "Hear it",
+  "Show the answer": "Show the answer",
+  "Learn from subtitles": "Learn from subtitles",
+  "Language to learn": "Language to learn",
+  "My language": "My language",
+  "Very large": "Very large",
+  "Translation under the line": "Translation under the line",
+  "Meaning under each word": "Meaning under each word",
+  "Words I don't know": "Words I don't know",
+  "Every word": "Every word",
+  "Kana over the words": "Kana over the words",
+  "Pinyin over the words": "Pinyin over the words",
+  "Underline new words": "Underline new words",
+  "Review cards, words you looked up and lines you kept": "Review cards, words you looked up and lines you kept",
+  "Through your own GitHub account": "Through your own GitHub account",
+  "Open {address} on your phone and type this code.": "Open {address} on your phone and type this code.",
+  "This page goes on by itself when you are done.": "This page goes on by itself when you are done.",
+  "Signed in to GitHub as {name}. Last synced: {when}": "Signed in to GitHub as {name}. Last synced: {when}",
+  "Your words, cards and languages, the same on every device where you use Subling.": "Your words, cards and languages, the same on every device where you use Subling.",
+  "Disconnect GitHub": "Disconnect GitHub",
+  "Your words stay on this TV.": "Your words stay on this TV.",
+  "Getting a code…": "Getting a code…",
+  "Pier shows a code that you type on your phone.": "Pier shows a code that you type on your phone.",
+  "Very common, number {rank}": "Very common, number {rank}",
+  "Common": "Common",
+  "Less common": "Less common",
+  "Rare": "Rare",
+  "A form of {word}": "A form of {word}",
+  "Learning": "Learning",
+  "Known": "Known",
+  "Ignore": "Ignore",
+  "Couldn't get the meaning.": "Couldn't get the meaning.",
+  "No translation found": "No translation found",
+  "Not saved. Try again": "Not saved. Try again",
+  "Save word": "Save word",
+  "Hear word": "Hear word",
+  "Hear line": "Hear line",
+  "Play line again": "Play line again",
+  "Line kept": "Line kept",
+  "Keep line": "Keep line",
+  "Dictionary": "Dictionary",
+  "Examples": "Examples",
+  "Two lines: the language you are learning and your own. Press Up on a line to go through its words.": "Two lines: the language you are learning and your own. Press Up on a line to go through its words.",
+  "Getting {language} subtitles…": "Getting {language} subtitles…",
+  "These subtitles are pictures, so Subling can't read them.": "These subtitles are pictures, so Subling can't read them.",
+  "There are no {language} subtitles for this video.": "There are no {language} subtitles for this video.",
+  "Left and Right: next word · OK: meaning · Up: hear it · Down: keep watching": "Left and Right: next word · OK: meaning · Up: hear it · Down: keep watching",
 };
 
 export default uiFallback;

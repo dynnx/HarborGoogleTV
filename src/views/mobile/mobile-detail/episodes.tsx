@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
-import { Poster } from "@/components/poster";
+import { EpisodePoster } from "@/components/episode-poster";
 import { daysFromTodayLocal, formatAirDate } from "@/lib/dates";
 import { tmdbSeasonEpisodes, type Episode, type TmdbDetail } from "@/lib/providers/tmdb";
 import { isAnimeMeta } from "@/lib/anime-id";
@@ -196,7 +196,8 @@ export function EpisodeSection({
         season,
         episode: e.episodeNumber,
         name: prev?.name || e.name || undefined,
-        still: prev?.still || stillFrom(e.stillPath, e.stillUrl),
+        // Cinemeta always has an address, TMDB only when there is a picture.
+        still: stillFrom(e.stillPath, e.stillUrl) || prev?.still,
         overview: prev?.overview || e.overview || undefined,
         runtime: e.runtime,
         airDate: prev?.airDate || e.airDate,
@@ -238,7 +239,13 @@ export function EpisodeSection({
       ) : (
         <div className="flex flex-col gap-1.5">
           {episodes.map((ep) => (
-            <EpisodeItem key={ep.episode} ep={ep} onPlay={onPlay} />
+            <EpisodeItem
+              key={ep.episode}
+              ep={ep}
+              imdbId={imdbId}
+              backdrop={full?.background ?? meta.background}
+              onPlay={onPlay}
+            />
           ))}
         </div>
       )}
@@ -342,7 +349,17 @@ function SeasonSheet({
   return typeof document !== "undefined" ? createPortal(sheet, document.body) : sheet;
 }
 
-function EpisodeItem({ ep, onPlay }: { ep: Ep; onPlay: (ep: Ep) => void }) {
+function EpisodeItem({
+  ep,
+  imdbId,
+  backdrop,
+  onPlay,
+}: {
+  ep: Ep;
+  imdbId: string | null;
+  backdrop?: string;
+  onPlay: (ep: Ep) => void;
+}) {
   const t = useT();
   const upcoming = isUpcoming(ep.airDate);
   const sub = [
@@ -360,7 +377,14 @@ function EpisodeItem({ ep, onPlay }: { ep: Ep; onPlay: (ep: Ep) => void }) {
     >
       <div className="relative w-[128px] shrink-0 overflow-hidden rounded-xl">
         <div className={upcoming ? "opacity-70" : undefined}>
-          <Poster src={ep.still} seed={`${ep.season}-${ep.episode}`} ratio="landscape" lazy />
+          <EpisodePoster
+            about={{ imdb: imdbId, season: ep.season, episode: ep.episode, aired: ep.airDate }}
+            backdrop={backdrop}
+            src={ep.still}
+            seed={`${ep.season}-${ep.episode}`}
+            ratio="landscape"
+            lazy
+          />
         </div>
         <span className="absolute start-1.5 top-1.5 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white">
           {ep.episode}

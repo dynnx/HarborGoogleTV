@@ -18,6 +18,12 @@ const menuPosition: Record<string, string> = {
   "Show only icons until you move onto the menu.": "اعرض الأيقونات فقط حتى تنتقل إلى القائمة.",
   Kids: "الأطفال",
   "Add-ons": "الإضافات",
+  "Top bar style": "نمط الشريط العلوي",
+  Icons: "أيقونات",
+  Apple: "Apple",
+  Words: "كلمات",
+  "One word": "كلمة واحدة",
+  Slide: "انزلاق",
 };
 
 export default menuPosition;

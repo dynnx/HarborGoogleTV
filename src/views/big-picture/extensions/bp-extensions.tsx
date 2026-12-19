@@ -29,6 +29,7 @@ import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { BpBookSources } from "../books/bp-book-sources";
+import { useHasBooks } from "../books/bp-books-state";
 import {
   BpsButton,
   BpsButtonRow,
@@ -66,6 +67,7 @@ async function addList(link: string): Promise<RepoView> {
 
 export function BpExtensions() {
   const t = useBpT();
+  const books = useHasBooks();
   const studio = useBpStudio();
   const { activeProfile } = useProfiles();
   const { settings, update } = useSettings();
@@ -376,14 +378,16 @@ export function BpExtensions() {
                 "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.",
               )}
             </p>
-            <BpActionRow
-              index={rows++}
-              restoreKey="ext:books"
-              name={t("Books from your own server")}
-              note={t("Komga, Kavita or an OPDS feed. They open in More, under Books.")}
-              action={t("Open")}
-              onPress={() => setServers(true)}
-            />
+            {books && (
+              <BpActionRow
+                index={rows++}
+                restoreKey="ext:books"
+                name={t("Books from your own server")}
+                note={t("Komga, Kavita or an OPDS feed. They open in More, under Books.")}
+                action={t("Open")}
+                onPress={() => setServers(true)}
+              />
+            )}
           </>
         )}
 

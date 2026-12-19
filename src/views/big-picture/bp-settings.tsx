@@ -19,6 +19,7 @@ import { BpConnect } from "./bp-connect";
 import { BpDebrid, bpDebridConnected } from "./bp-debrid";
 import { BpLiveSetup } from "./bp-live-setup";
 import { BpUpdates } from "./bp-updates";
+import { BpSublingSync, BpSublingWords } from "./subling/bp-subling-panes";
 import { useBpOnboardFacts } from "./onboarding/use-bp-onboard-facts";
 import {
   bpConnectedNames,
@@ -55,7 +56,7 @@ type View =
 
 const GROUPS: { title: string; cats: BpCatId[] }[] = [
   { title: "Sources", cats: ["setup", "services"] },
-  { title: "Watching", cats: ["picture", "playback", "subtitles", "language"] },
+  { title: "Watching", cats: ["picture", "playback", "subtitles", "subling", "language"] },
   { title: "General", cats: ["home", "appearance", "interface"] },
 ];
 
@@ -194,6 +195,10 @@ export function BpSettings() {
           <BpDebrid onBack={done} />
         ) : view.pane === "updates" ? (
           <BpUpdates onBack={done} />
+        ) : view.pane === "subling-words" ? (
+          <BpSublingWords onBack={done} />
+        ) : view.pane === "subling-sync" ? (
+          <BpSublingSync onBack={done} />
         ) : (
           <BpLiveSetup onDone={done} onBack={done} />
         )}

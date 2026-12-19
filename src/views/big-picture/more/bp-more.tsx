@@ -70,7 +70,7 @@ const ROOMS: Room[] = [
   {
     route: { kind: "more-books" },
     name: "Books",
-    about: "Read from your own server or the book lists you added",
+    about: "Thousands of free books, and your own",
     icon: <BookOpen className={GLYPH} strokeWidth={1.8} />,
   },
   {

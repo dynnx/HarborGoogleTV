@@ -25,6 +25,7 @@ import { ensureNativeMemory } from "@/lib/native-memory";
 import { isLocalEngineUrl } from "@/lib/stremio-server";
 import { withoutInitialBufferGate } from "@/lib/player/buffer-profile";
 import { mpvDiskCache } from "@/lib/player/disk-cache";
+import { guardPlayer } from "@/lib/tv-cast/guard";
 import { pickBridge } from "../player-utils";
 
 function snapChangedIgnoringClock(a: PlayerSnapshot, b: PlayerSnapshot): boolean {
@@ -241,7 +242,7 @@ export function usePlayerBridge(params: {
           : null,
       });
       if (cancelled) return;
-      bridge = choose;
+      bridge = guardPlayer(choose);
       bridge.attach(host);
       bridgeRef.current = bridge;
       setEngine(chosen);

@@ -11,7 +11,9 @@ use tauri::Manager;
 
 const STORAGE_FILE: &str = "subling-storage.json";
 const MAX_RESPONSE_BYTES: usize = 64 * 1024 * 1024;
+#[cfg(desktop)]
 const FRAME_TIMEOUT: Duration = Duration::from_secs(25);
+#[cfg(desktop)]
 const AUDIO_TIMEOUT: Duration = Duration::from_secs(40);
 
 // ---------------------------------------------------------------- storage
@@ -281,6 +283,7 @@ pub async fn subling_detect_language(text: String) -> LanguageGuess {
 
 // ---------------------------------------------------------------- pictures and sound for cards
 
+#[cfg(desktop)]
 pub(crate) fn input_args(
     source: &str,
     headers: &Option<HashMap<String, String>>,
@@ -307,6 +310,7 @@ pub(crate) fn input_args(
     Ok(args)
 }
 
+#[cfg(desktop)]
 async fn cut(
     start: f64,
     input: Vec<String>,
@@ -335,6 +339,7 @@ async fn cut(
 }
 
 /// A JPEG of the picture at `time`, at most `max_w` wide, as base64.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn subling_frame(
     source: String,
@@ -362,6 +367,7 @@ pub async fn subling_frame(
 }
 
 /// The sound from `start` to `end` as Ogg Opus, base64. `audio_index` counts the audio tracks.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn subling_audio(
     source: String,
@@ -389,6 +395,7 @@ pub async fn subling_audio(
     Ok(base64::engine::general_purpose::STANDARD.encode(bytes))
 }
 
+#[cfg(desktop)]
 #[derive(Serialize)]
 pub struct EmbeddedLine {
     start: f64,
@@ -398,6 +405,7 @@ pub struct EmbeddedLine {
 
 /// Lines `from..from + length` seconds of a subtitle inside a remote MKV, read through the file's
 /// own index, so the video itself is not downloaded. Empty when the file has no usable index.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn subling_embedded_lines(
     source: String,

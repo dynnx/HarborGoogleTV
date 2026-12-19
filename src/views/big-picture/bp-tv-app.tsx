@@ -47,6 +47,7 @@ import { ViewProvider, useView } from "@/lib/view";
 import { PhoneLink } from "./phone/bp-phone-link";
 import { BpUpdateWatch } from "./bp-update-watch";
 import { SyncHost } from "./phone/sync-host";
+import { SublingTvEngine } from "./subling/subling-tv-engine";
 import { BpErrorBoundary } from "./bp-error-boundary";
 import { setBpTvShell } from "./bp-logic";
 import { setBpOverscanDefault, TEN_FOOT_OVERSCAN } from "./bp-safe-area";
@@ -144,6 +145,7 @@ function BpTvRoot() {
       <RemoteOpenBridge />
       <SyncHost />
       <PhoneLink />
+      <SublingTvEngine />
       <BpUpdateWatch />
       {player && (
         <Suspense fallback={null}>

@@ -2073,9 +2073,15 @@ export type ThemeSettings = {
   customColors: CustomColors | null;
   /** Settings → Appearance → Menu. Unset follows the theme's own menu (the left sidebar for the default theme). */
   menuPosition?: MenuPosition;
+  /** Settings → Appearance → Top bar style, on the television. Unset is "icons". */
+  topBarStyle?: TopBarStyle;
 };
 
 export type MenuPosition = "left" | "top";
+
+/** How the menu across the top looks. "full" is the bar with every page in it. */
+export const TOP_BAR_STYLES = ["icons", "apple", "words", "one", "slide", "full"] as const;
+export type TopBarStyle = (typeof TOP_BAR_STYLES)[number];
 
 // Theme layouts whose main menu already sits down the left side, or across the top.
 const LEFT_MENU_LAYOUTS: ReadonlySet<ThemeLayout> = new Set([

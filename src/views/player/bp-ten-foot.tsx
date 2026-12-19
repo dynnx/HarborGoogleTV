@@ -20,9 +20,6 @@ import type { SpoilerMask } from "@/lib/spoilers";
 import type { ScoredStream } from "@/lib/streams/types";
 import { rememberedChoiceFromLoad, type SubChoiceInput } from "@/lib/subtitles/subtitle-memory";
 import type { EngineStats } from "@/lib/torrent/engine-stats";
-import { harborPlay } from "@/lib/tv-link/harbors";
-import { linkAvailable } from "@/lib/tv-link/port";
-import type { SendToHarborOptions } from "@/lib/tv-link/use-send-to-harbor";
 import { useView, type PlayerSrc, type PlayEpisode } from "@/lib/view";
 import { MEDIA_SERVER_QUALITIES } from "@/lib/media-server/quality";
 import { switchMediaServerQuality } from "@/lib/media-server/playback";
@@ -41,13 +38,14 @@ import {
 } from "@/views/big-picture/player/bp-player-studio";
 import { useBpStudio } from "@/views/big-picture/studio";
 import { BpPlayerChapters } from "@/views/big-picture/player/bp-player-chapters";
-import { BpPlayerHarbors } from "@/views/big-picture/player/bp-player-harbors";
+import { BpPlayerCast, canCastFrom, castLabel } from "@/views/big-picture/player/bp-player-cast";
 import { BpPlayerAudio, BpPlayerSources } from "@/views/big-picture/player/bp-player-sources";
 import { BpPlayerShell } from "@/views/big-picture/player/bp-player-shell";
 import { BpPlayerTime, type BpPlayerTimeProps } from "@/views/big-picture/player/bp-player-time";
 import { BpPlayerSlot } from "@/views/big-picture/player/bp-player-slots";
 import { BpPlayerSubtitles } from "@/views/big-picture/player/bp-player-subtitles";
 import { BpResumePrompt } from "@/views/big-picture/player/bp-resume-prompt";
+import { BpSubling } from "@/views/big-picture/player/bp-subling";
 import type { PlayerOverlayLayersProps } from "./player-overlay-layers";
 import { requestPlayerClose } from "./request-player-close";
 import { SkipPillContainer } from "./skip-pill-container";
@@ -206,6 +204,15 @@ function BpTenFoot(props: BpTenFootProps) {
             onCancelAutoNext={props.onCancelAutoNext}
           />
         </BpPlayerSlot>
+        <BpPlayerSlot area="stage">
+          <BpSubling
+            src={src}
+            snap={snap}
+            bridgeRef={bridgeRef}
+            metaImdbId={props.metaImdbId}
+            hidden={resuming || props.loaderForceShow || props.sourceFailed}
+          />
+        </BpPlayerSlot>
 
         {resuming && (
           <BpPlayerSlot area="panel" id={RESUME_PANEL} shellNav>
@@ -304,16 +311,18 @@ function BpTenFoot(props: BpTenFootProps) {
           </BpPlayerSlot>
         )}
 
-        {!resuming && linkAvailable() && harborPlay(src, 0) && (
+        {!resuming && canCastFrom(src) && (
           <BpPlayerSlot
             area="panel"
             id="harbor"
-            label={t("Play on another Pier")}
+            label={t(castLabel())}
             icon={<MonitorSmartphone size={21} strokeWidth={2.2} />}
             shellNav
           >
-            <HarborsPanel
+            <CastPanel
               src={src}
+              url={props.currentUrl}
+              subtitles={snap.subtitleTracks.some((x) => x.selected)}
               pause={() => bridgeRef.current?.pause()}
               resume={() => void bridgeRef.current?.play()}
               onSent={props.onSentToHarbor}
@@ -453,9 +462,9 @@ function ChaptersPanel(props: Omit<Parameters<typeof BpPlayerChapters>[0], "onCl
   return <BpPlayerChapters {...props} onClose={closePanel} />;
 }
 
-function HarborsPanel(props: SendToHarborOptions) {
+function CastPanel(props: Omit<Parameters<typeof BpPlayerCast>[0], "onClose">) {
   const { closePanel } = useBpPlayer();
-  return <BpPlayerHarbors {...props} onClose={closePanel} />;
+  return <BpPlayerCast {...props} onClose={closePanel} />;
 }
 
 function SourcesPanel(props: Omit<Parameters<typeof BpPlayerSources>[0], "onClose">) {

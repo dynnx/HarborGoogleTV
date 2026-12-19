@@ -35,7 +35,9 @@ import { BpPhoneTyping } from "./bp-phone-typing";
 import { BpTopBar, bpTabKinds, useBpTabGate } from "./bp-top-bar";
 import { BpSideRail } from "./bp-side-rail";
 import { bpMenuCollapsed, bpMenuFloats, bpMenuIsLeft, syncBpMenu } from "./bp-menu-side";
-import { openBpNav, useBpNavGroups, useBpStudioMenu } from "./bp-studio-nav";
+import { BpBar } from "./bp-bar";
+import { bpBarStyle } from "./bp-bar-style";
+import { openBpNav, useBpBarMenu, useBpNavGroups, useBpStudioMenu } from "./bp-studio-nav";
 import { bpNavActive } from "./bp-studio-places";
 import { BpStudioBar } from "./bp-studio-bar";
 import { BpStudioRail } from "./bp-studio-rail";
@@ -186,6 +188,7 @@ export function BigPictureShell() {
   const menuMini = bpMenuCollapsed(menuSettings, studio);
   const menuFloats = bpMenuFloats(menuSettings, studio);
   syncBpMenu(menuLeft, studio);
+  const barStyle = studio && !menuLeft ? bpBarStyle(menuSettings) : "full";
   const { active, stack } = useBigPicture();
   const { picker, player, exitPlayback } = useView();
   const route = stack[stack.length - 1] ?? { kind: "home" as const };
@@ -207,9 +210,15 @@ export function BigPictureShell() {
   const tabOrder = useMemo(() => bpTabKinds(tabGate), [tabGate]);
   const navGroups = useBpNavGroups(tabGate);
   const navMenu = useBpStudioMenu(tabGate);
+  const barMenu = useBpBarMenu(navMenu, tabGate);
   const navKinds = useMemo(
-    () => (menuLeft ? navMenu.kinds : navGroups.flatMap((g) => g.entries.map((e) => e.kind))),
-    [menuLeft, navMenu, navGroups],
+    () =>
+      menuLeft
+        ? navMenu.kinds
+        : barStyle === "full"
+          ? navGroups.flatMap((g) => g.entries.map((e) => e.kind))
+          : barMenu.kinds,
+    [menuLeft, navMenu, navGroups, barStyle, barMenu],
   );
   const navActive = useMemo(
     () =>
@@ -534,6 +543,7 @@ export function BigPictureShell() {
           // key press, so the one subtree invalidation lands on that pick
           // (bp-menu-side.ts).
           data-bp-menu={menuLeft ? "left" : undefined}
+          data-bp-bar-style={barStyle === "full" ? undefined : barStyle}
           data-bp-menu-floats={menuFloats ? "" : undefined}
           data-bp-menu-mini={menuLeft && menuMini ? "" : undefined}
           role="application"
@@ -561,6 +571,14 @@ export function BigPictureShell() {
                 floats={menuFloats}
                 hides={menuMini}
                 onBack={() => leaveMenu(stack.length <= 1)}
+              />
+            ) : barStyle !== "full" ? (
+              <BpBar
+                look={barStyle}
+                menu={barMenu}
+                active={navActive}
+                covered={layer !== ""}
+                page={routeId}
               />
             ) : (
               <BpStudioBar groups={navGroups} active={navActive} icons={menuMini} />
@@ -670,7 +688,11 @@ export function BigPictureShell() {
               {route.kind === "more-extensions" && <BpExtensions />}
               {route.kind === "more-sites" && <BpSites />}
               {route.kind === "more-audiobooks" && <BpAudiobooks />}
-              {route.kind === "more-books" && <BpBooks />}
+              {route.kind === "more-books" && (
+                <BpLocked tab="manga">
+                  <BpBooks />
+                </BpLocked>
+              )}
               {route.kind === "settings" && (
                 <BpLocked tab="settings">
                   <BpSettings />

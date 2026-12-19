@@ -460,9 +460,18 @@ export function useBpFocusRoot(params: {
               railMissed = true;
             }
           }
+          // Studio's short bars (bp-bar.tsx) stand over the page, so Down goes back to
+          // the cell Up left, not to whatever is under the item.
+          const bar = root.querySelector("[data-bp-bar]") !== null;
+          const back = bar && dir === "down" && bpInChrome(from) ? pageFocusRef.current : null;
+          if (back?.isConnected && root.contains(back) && applyBpFocus(back, { dir })) {
+            landed = back;
+            return;
+          }
           const picked = moveVertically(from, root, pool, dir, railMissed && bpInSelfRail(from));
           deep = picked.revert;
           landed = picked.el;
+          if (bar && landed && bpInChrome(landed) && !bpInChrome(from)) pageFocusRef.current = from;
         } else {
           landed = stepAcross(from, () => pool);
         }

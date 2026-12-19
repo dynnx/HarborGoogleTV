@@ -54,7 +54,7 @@ export function castMenuNote(env: CastEnv, hasVideoElement: boolean): string | n
     return "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.";
   }
   if (env.android) {
-    return "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.";
+    return "On Google TV, Chromecast, Roku and DLNA TVs are in the TV player's menu, under Cast to another screen.";
   }
   if (env.macos && !hasVideoElement) {
     return "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.";
@@ -92,7 +92,7 @@ export function castButtonState(
   if (env.android) {
     return {
       enabled: false,
-      reason: "Google TV can't cast to other TVs. Use Play on another Pier.",
+      reason: "On Google TV, use Cast to another screen in the TV player's menu.",
     };
   }
   if (env.web) {

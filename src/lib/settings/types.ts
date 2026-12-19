@@ -14,6 +14,7 @@ import type { SubtitleOffsetPosition, SubtitleOffsetSize } from "@/lib/player/su
 import type { BufferSizeId } from "@/lib/player/buffer-profile";
 import type { UiLanguage } from "@/lib/i18n/languages";
 import type { DisplaySelection } from "@/lib/monitors";
+import type { SublingTv } from "@/lib/subling/tv/config";
 
 export type StreamingService =
   | "netflix"
@@ -497,6 +498,8 @@ export type Settings = {
   sublingKeysFirst: boolean;
   /** Offer to make subtitles from the sound over a video that has none. */
   sublingOfferMade: boolean;
+  /** Subling on the TV (src/lib/subling/tv). Apart from sublingInPlayer, which is the Mac's. */
+  sublingTv: SublingTv;
   subHideSdh: boolean;
   secondarySubLang: string;
   subSecondaryPlacement: "top" | "bottom";

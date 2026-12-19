@@ -19,6 +19,12 @@ const menuPosition: Record<string, string> = {
     "メニューに移動するまでアイコンだけを表示します。",
   Kids: "キッズ",
   "Add-ons": "アドオン",
+  "Top bar style": "上部バーのスタイル",
+  Icons: "アイコン",
+  Apple: "Apple",
+  Words: "文字",
+  "One word": "1語だけ",
+  Slide: "スライド",
 };
 
 export default menuPosition;
