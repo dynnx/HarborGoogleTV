@@ -10,7 +10,7 @@ export function playbackTimelineFailure(error: unknown): { code: string; message
       "The playback cache does not contain exactly one embedded subtitle track. Turn off secondary subtitles and let more dialogue buffer before retrying.",
     "cache-subtitle-invalid": "The embedded subtitle timestamps could not be read reliably.",
     "cache-subtitle-read-failed":
-      "Harbor could not decode the embedded subtitle timings from the playback cache.",
+      "Pier could not decode the embedded subtitle timings from the playback cache.",
     "cache-subtitle-insufficient":
       "Too few embedded subtitle timings are buffered. Let a dialogue scene play, then try again.",
     "cache-audio-timeline-timeout": "Verifying the buffered audio against the source timed out.",
@@ -19,7 +19,7 @@ export function playbackTimelineFailure(error: unknown): { code: string; message
     "cache-audio-timeline-source-timeout":
       "Opening or seeking the source stream to verify buffered audio timestamps timed out.",
     "cache-audio-timeline-probe-failed":
-      "Harbor could not read packet timestamps for the audio verification.",
+      "Pier could not read packet timestamps for the audio verification.",
     "cache-audio-timeline-invalid":
       "The audio verification returned missing or unsupported timestamp data.",
     "cache-audio-timeline-unverified":
@@ -29,6 +29,6 @@ export function playbackTimelineFailure(error: unknown): { code: string; message
   };
   return {
     code,
-    message: `${messages[code] ?? "Harbor could not verify the buffered audio timeline."} No correction was applied.`,
+    message: `${messages[code] ?? "Pier could not verify the buffered audio timeline."} No correction was applied.`,
   };
 }

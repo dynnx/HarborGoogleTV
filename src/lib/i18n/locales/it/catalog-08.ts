@@ -10,8 +10,8 @@ const catalog08: Record<string, string> = {
     "Salta «Chi sta guardando?» e avvia sempre con questo profilo. I profili protetti da PIN non possono essere predefiniti.",
   "Skip ad": "Salta l'annuncio",
   "Skip for now": "Salta per ora",
-  "Skip if you'd rather just use Cinemeta. Harbor still works, you'll just see fewer rails.":
-    "Salta se preferisci usare solo Cinemeta. Harbor continuerà a funzionare, ma vedrai meno sezioni.",
+  "Skip if you'd rather just use Cinemeta. Pier still works, you'll just see fewer rails.":
+    "Salta se preferisci usare solo Cinemeta. Pier continuerà a funzionare, ma vedrai meno sezioni.",
   "Skip injected ad": "Salta l'annuncio inserito",
   "Skip injected ad?": "Saltare l'annuncio inserito?",
   "Skip injected ads automatically": "Salta automaticamente gli annunci inseriti",
@@ -19,18 +19,18 @@ const catalog08: Record<string, string> = {
   "Skip intros & credits": "Salta sigle e titoli di coda",
   "Skip intros and credits": "Salta sigle e titoli di coda",
   "Skip setup": "Salta la configurazione",
-  "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Harbor remembers your choice after the first confirmation anyway.":
-    "Salta la richiesta «Riprodurre in streaming tramite peer-to-peer?» e avvia subito i torrent non memorizzati nella cache. Harbor ricorda comunque la tua scelta dopo la prima conferma.",
+  "Skip the 'stream over peer-to-peer?' prompt and start uncached torrents immediately. Pier remembers your choice after the first confirmation anyway.":
+    "Salta la richiesta «Riprodurre in streaming tramite peer-to-peer?» e avvia subito i torrent non memorizzati nella cache. Pier ricorda comunque la tua scelta dopo la prima conferma.",
   "Skip the launch": "Salta l'avvio",
   "Skip these tracks": "Salta queste tracce",
-  "Skip this and Harbor runs on Cinemeta. You just see fewer rows.":
-    "Salta questo passaggio e Harbor userà Cinemeta. Vedrai solo meno righe.",
-  "Skip this and Harbor still works. Your library just stays local.":
-    "Salta questo passaggio e Harbor continuerà a funzionare. La tua Libreria resterà solo in locale.",
+  "Skip this and Pier runs on Cinemeta. You just see fewer rows.":
+    "Salta questo passaggio e Pier userà Cinemeta. Vedrai solo meno righe.",
+  "Skip this and Pier still works. Your library just stays local.":
+    "Salta questo passaggio e Pier continuerà a funzionare. La tua Libreria resterà solo in locale.",
   "Skip to the next episode if available.": "Passa all'Episodio successivo, se disponibile.",
   "Skip to the previous episode if available.": "Passa all'Episodio precedente, se disponibile.",
   "Skip, I can do this later": "Salta, posso farlo più tardi",
-  "Skip, let Harbor choose": "Salta, lascia scegliere a Harbor",
+  "Skip, let Pier choose": "Salta, lascia scegliere a Pier",
   "Skipped, not rated or not supported": "Saltato, non valutato o non supportato",
   "Sleep at end": "Sospensione alla fine",
   "Sleep at end of episode": "Sospensione alla fine dell'Episodio",
@@ -67,8 +67,8 @@ const catalog08: Record<string, string> = {
     "Risincronizzazione intelligente con riconoscimento vocale",
   "Smooth motion": "Movimento fluido",
   "Smooth motion (interpolation) & SVP": "Movimento fluido (interpolazione) e SVP",
-  "Smooth motion runs on the bundled mpv engine in the Harbor desktop app. It has no effect in the browser.":
-    "Il movimento fluido usa il motore mpv incluso nell'app desktop Harbor. Non ha effetto nel browser.",
+  "Smooth motion runs on the bundled mpv engine in the Pier desktop app. It has no effect in the browser.":
+    "Il movimento fluido usa il motore mpv incluso nell'app desktop Pier. Non ha effetto nel browser.",
   "Smooth on weak PCs": "Fluido sui PC meno potenti",
   "Smooth scrolling": "Scorrimento fluido",
   "Smoothing off": "Uniformità disattivata",
@@ -141,8 +141,8 @@ const catalog08: Record<string, string> = {
     "Codice sorgente: {code}. Circa 200 righe di JavaScript, senza dipendenze. Leggilo prima della distribuzione se vuoi sapere cosa viene eseguito.",
   Sources: "Fonti",
   "Sources & library": "Fonti e libreria",
-  "Sources Harbor flagged as broken. Clear to give them another chance.":
-    "Fonti che Harbor ha contrassegnato come non funzionanti. Cancella l'elenco per dare loro un'altra possibilità.",
+  "Sources Pier flagged as broken. Clear to give them another chance.":
+    "Fonti che Pier ha contrassegnato come non funzionanti. Cancella l'elenco per dare loro un'altra possibilità.",
   "Sources are not cached for this title. Open the picker page to refresh.":
     "Le fonti non sono memorizzate nella cache per questo titolo. Apri la pagina di selezione per aggiornarle.",
   "Sources by addon": "Fonti per Add-on",
@@ -301,8 +301,8 @@ const catalog08: Record<string, string> = {
   "Stop drawing": "Smetti di disegnare",
   "Stop feeding the hero carousel (back to automatic)":
     "Non usare più questo elemento nel carosello principale (torna alla modalità automatica)",
-  "Stop playback when you minimize Harbor or send it to the tray.":
-    "Interrompi la riproduzione quando riduci a icona Harbor o lo sposti nell'area di notifica.",
+  "Stop playback when you minimize Pier or send it to the tray.":
+    "Interrompi la riproduzione quando riduci a icona Pier o lo sposti nell'area di notifica.",
   "Stop playback whenever another window takes focus.":
     "Interrompi la riproduzione quando un'altra finestra passa in primo piano.",
   "Stop recording": "Interrompi registrazione",
@@ -319,8 +319,8 @@ const catalog08: Record<string, string> = {
   "Stops the TV playing to an empty room all night.":
     "Impedisce alla TV di restare accesa tutta la notte in una stanza vuota.",
   Storage: "Archiviazione",
-  "Storage is full. Clear Harbor cache storage, then try saving again.":
-    "Spazio di archiviazione esaurito. Svuota la cache di Harbor, quindi riprova a salvare.",
+  "Storage is full. Clear Pier cache storage, then try saving again.":
+    "Spazio di archiviazione esaurito. Svuota la cache di Pier, quindi riprova a salvare.",
   "Storage location": "Posizione di archiviazione",
   "Storage overview": "Panoramica dell'archiviazione",
   "Store each title in its own folder with its EPUB or PDF":
@@ -355,10 +355,10 @@ const catalog08: Record<string, string> = {
     "La riproduzione dello stream dovrebbe iniziare entro pochi secondi.",
   "Stream switcher": "Selettore degli stream",
   "Stream this via peer-to-peer?": "Riprodurre questo contenuto in streaming tramite peer-to-peer?",
-  "Stream torrents straight from Harbor's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
-    "Riproduci i torrent in streaming direttamente dal motore integrato di Harbor quando non hai configurato un servizio debrid o un torrent non è nella cache. La connessione ai peer avviene tramite la tua rete. Disattiva questa opzione per riprodurre solo link debrid e diretti.",
-  "Stream torrents through Harbor's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
-    "Riproduci i torrent in streaming tramite il motore peer-to-peer Rust di Harbor anziché tramite Stremio Server incluso. Se non riesce a connettersi, passa automaticamente all'alternativa. Lo stato e l'autotest si trovano nella scheda Motore locale qui sotto.",
+  "Stream torrents straight from Pier's built-in engine when you have no debrid set up, or a torrent isn't cached. This connects to peers over your own connection. Turn off to only ever play debrid and direct links.":
+    "Riproduci i torrent in streaming direttamente dal motore integrato di Pier quando non hai configurato un servizio debrid o un torrent non è nella cache. La connessione ai peer avviene tramite la tua rete. Disattiva questa opzione per riprodurre solo link debrid e diretti.",
+  "Stream torrents through Pier's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
+    "Riproduci i torrent in streaming tramite il motore peer-to-peer Rust di Pier anziché tramite Stremio Server incluso. Se non riesce a connettersi, passa automaticamente all'alternativa. Lo stato e l'autotest si trovano nella scheda Motore locale qui sotto.",
   "Streamer release rule": "Regola sulle release dello streamer",
   Streamers: "Streamer",
   Streaming: "Streaming",
@@ -381,8 +381,8 @@ const catalog08: Record<string, string> = {
     "I sostenitori di Stremio ricevono un badge speciale sul loro profilo Harbor.",
   "Stremio account": "Account Stremio",
   "Stremio account (email / sign out)": "Account Stremio (email / Esci)",
-  "Stremio addon, packaged into Harbor's catalog.":
-    "Add-on Stremio incluso nel catalogo di Harbor.",
+  "Stremio addon, packaged into Pier's catalog.":
+    "Add-on Stremio incluso nel catalogo di Pier.",
   "Stremio cards": "Schede Stremio",
   "Stremio did not accept that email and password.":
     "Stremio non ha accettato l'email e la password.",
@@ -522,7 +522,7 @@ const catalog08: Record<string, string> = {
   "Swedish Cinema": "Cinema svedese",
   "Swedish Films": "Film svedesi",
   Switch: "Cambia",
-  "Switch Harbor to {language}?": "Passare Harbor a {language}?",
+  "Switch Pier to {language}?": "Passare Pier a {language}?",
   "Switch profile": "Cambia profilo",
   "Switch source": "Cambia fonte",
   "Switch stream": "Cambia stream",
@@ -546,8 +546,8 @@ const catalog08: Record<string, string> = {
   Sync: "Sincronizza",
   "Sync Offset": "Offset di sincronizzazione",
   "Sync across your devices": "Sincronizza su tutti i tuoi dispositivi",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Sincronizza e monitora Film, Serie e anime su tutti i servizi che usi. Harbor segna su Simkl come visti i titoli che completi e mantiene aggiornata la Lista dei titoli da vedere. Gratis su simkl.com.",
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    "Sincronizza e monitora Film, Serie e anime su tutti i servizi che usi. Pier segna su Simkl come visti i titoli che completi e mantiene aggiornata la Lista dei titoli da vedere. Gratis su simkl.com.",
   "Sync everywhere": "Sincronizza ovunque",
   "Sync from here": "Sincronizza da qui",
   "Sync indicator": "Indicatore di sincronizzazione",
@@ -640,8 +640,8 @@ const catalog08: Record<string, string> = {
   "TV navigation": "Navigazione TV",
   "TV navigation in player": "Navigazione TV nel player",
   "TV only": "Solo TV",
-  "TV only. Older sets crop the outer edge of the picture. Nudge Harbor inward until nothing is cut off.":
-    "Solo TV. I televisori meno recenti tagliano i bordi esterni dell'immagine. Sposta Harbor verso l'interno finché non viene tagliato più nulla.",
+  "TV only. Older sets crop the outer edge of the picture. Nudge Pier inward until nothing is cut off.":
+    "Solo TV. I televisori meno recenti tagliano i bordi esterni dell'immagine. Sposta Pier verso l'interno finché non viene tagliato più nulla.",
   "TV shows wide art cards with the logo on them. Poster is the classic grid.":
     "TV mostra schede orizzontali con il logo sull'immagine. Poster usa la griglia classica.",
   "TV uses wide rounded cards with the logo on the art, like a TV home screen. Poster is the classic grid.":
@@ -738,8 +738,8 @@ const catalog08: Record<string, string> = {
   "Thanks! This helps us know the betas are heading the right way.":
     "Grazie! Ci aiuta a capire se le versioni beta stanno andando nella direzione giusta.",
   "Thanks. Sent for review.": "Grazie. Inviato per la revisione.",
-  "That Harbor is on the network but is not answering, so it cannot be driven.":
-    "Harbor è in rete ma non risponde, quindi non può essere controllato.",
+  "That Pier is on the network but is not answering, so it cannot be driven.":
+    "Pier è in rete ma non risponde, quindi non può essere controllato.",
   "That SVG is {size} (max 512 KB). Optimize it at svgomg or save it smaller and try again.":
     "Questo SVG pesa {size} (massimo 512 KB). Ottimizzalo con svgomg oppure salvalo con dimensioni inferiori e riprova.",
   "That code has expired": "Il codice è scaduto",
@@ -778,8 +778,8 @@ const catalog08: Record<string, string> = {
   "That list is private or doesn't exist. Public lists only.":
     "La lista è privata o non esiste. Sono ammesse solo liste pubbliche.",
   "That looks like spam, try rephrasing": "Sembra spam, prova a riformulare",
-  'That looks like the v4 Read Access Token. Harbor needs the shorter "API Key (v3 auth)" from the same page.':
-    'Sembra il v4 Read Access Token. Harbor richiede la chiave più breve "API Key (v3 auth)" disponibile nella stessa pagina.',
+  'That looks like the v4 Read Access Token. Pier needs the shorter "API Key (v3 auth)" from the same page.':
+    'Sembra il v4 Read Access Token. Pier richiede la chiave più breve "API Key (v3 auth)" disponibile nella stessa pagina.',
   "That pack's file isn't valid JSON": "Il file del pacchetto non contiene JSON valido",
   "That page is full": "La pagina è piena",
   "That route wouldn't chart. Try a different direction.":
@@ -816,8 +816,8 @@ const catalog08: Record<string, string> = {
   "The CPU decodes everything. Most compatible, but it runs hot and can stutter on 4K. Use this only if the picture glitches with hardware decoding on.":
     "La CPU decodifica tutto. Offre la massima compatibilità, ma si scalda e può andare a scatti in 4K. Usala solo se l'immagine presenta problemi con la decodifica hardware attiva.",
   "The CW": "The CW",
-  "The Harbor relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Harbor server.":
-    "Il relay Harbor è un Cloudflare Worker che ospita le stanze WebSocket per Guarda insieme. Ogni utente ne esegue uno proprio. Non esiste un server Harbor centrale.",
+  "The Pier relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Pier server.":
+    "Il relay Pier è un Cloudflare Worker che ospita le stanze WebSocket per Guarda insieme. Ogni utente ne esegue uno proprio. Non esiste un server Pier centrale.",
   "The Home Front": "Il fronte interno",
   "The King": "Il re",
   "The Last Stand": "L'ultima resistenza",
@@ -881,8 +881,8 @@ const catalog08: Record<string, string> = {
     "L'ora di fine deve essere successiva a quella di inizio.",
   "The engine listens on a local port and joins the DHT to find peers. Active transfers are the streams it currently has open.":
     "Il motore resta in ascolto su una porta locale e si unisce alla DHT per trovare peer. I trasferimenti attivi sono gli stream che ha aperto al momento.",
-  "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Harbor can't read is skipped, so a typo won't break playback. Restart playback to apply.":
-    "L'opzione avanzata per utenti esperti. Un'opzione mpv per riga nel formato key=value, esattamente come in mpv.conf. Queste opzioni vengono applicate per ultime, quindi hanno la precedenza su tutte le impostazioni precedenti. Harbor ignora ciò che non riesce a leggere, perciò un errore di battitura non interromperà la riproduzione. Riavvia la riproduzione per applicarle.",
+  "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Pier can't read is skipped, so a typo won't break playback. Restart playback to apply.":
+    "L'opzione avanzata per utenti esperti. Un'opzione mpv per riga nel formato key=value, esattamente come in mpv.conf. Queste opzioni vengono applicate per ultime, quindi hanno la precedenza su tutte le impostazioni precedenti. Pier ignora ciò che non riesce a leggere, perciò un errore di battitura non interromperà la riproduzione. Riavvia la riproduzione per applicarle.",
   "The free tier is $0 for personal use. Just pick the first option, no payment needed.":
     "Il piano gratuito costa $0 per uso personale. Scegli la prima opzione, non è richiesto alcun pagamento.",
   "The full annual amount upfront": "L'intero importo annuo in anticipo",
@@ -922,8 +922,8 @@ const catalog08: Record<string, string> = {
   "The next three screens need typing. Scan this and your phone does it for you.":
     "Nelle prossime tre schermate dovrai digitare. Scansiona questo codice e fallo dal telefono.",
   "The one you are about to watch stays readable.": "Quello che stai per guardare resta leggibile.",
-  "The operating system draws native window controls, so Harbor cannot change their appearance.":
-    "I controlli nativi della finestra sono disegnati dal sistema operativo, quindi Harbor non può cambiarne l'aspetto.",
+  "The operating system draws native window controls, so Pier cannot change their appearance.":
+    "I controlli nativi della finestra sono disegnati dal sistema operativo, quindi Pier non può cambiarne l'aspetto.",
   "The order also decides which addon's rows win on your Home screen.":
     "L'ordine determina anche quali sezioni degli Add-on hanno la precedenza nella Home.",
   "The originals": "Gli originali",
@@ -937,8 +937,8 @@ const catalog08: Record<string, string> = {
     "Il server della playlist ha rifiutato la connessione.",
   "The playlist server is down or your network is blocking it. Try again in a few minutes.":
     "Il server della playlist non è disponibile o la rete lo sta bloccando. Riprova tra qualche minuto.",
-  "The pointer your right stick moves around Harbor. Pick a shape or use your own image.":
-    "Il puntatore che muovi in Harbor con la levetta destra. Scegli una forma o usa un'immagine personalizzata.",
+  "The pointer your right stick moves around Pier. Pick a shape or use your own image.":
+    "Il puntatore che muovi in Pier con la levetta destra. Scegli una forma o usa un'immagine personalizzata.",
   "The practical default.": "La scelta predefinita più pratica.",
   "The price drops by half": "Il prezzo si dimezza",
   "The primary manages profiles and can't be deleted. Transfer it here to delete the old one.":
@@ -947,16 +947,16 @@ const catalog08: Record<string, string> = {
     "Il provider ha rifiutato la richiesta. Il link è probabilmente scaduto, bloccato nella tua regione o ha esaurito la quota.",
   "The provider's server could not be reached. It may be offline, or you have no connection.":
     "Impossibile raggiungere il server del provider. Potrebbe essere offline oppure potresti non avere connessione.",
-  "The provider's server returned an error. Nothing on Harbor's side can fix this. Pick another source.":
-    "Il server del provider ha restituito un errore. Harbor non può risolvere il problema. Scegli un'altra fonte.",
+  "The provider's server returned an error. Nothing on Pier's side can fix this. Pick another source.":
+    "Il server del provider ha restituito un errore. Pier non può risolvere il problema. Scegli un'altra fonte.",
   "The quick brown fox jumps": "La veloce volpe marrone salta",
   "The quick brown fox jumps over the lazy dog":
     "La rapida volpe marrone salta sopra il cane pigro",
   "The ratings row on a title's detail page, next to runtime and genre.":
     "La riga delle valutazioni nella pagina dei dettagli di un titolo, accanto a durata e genere.",
   "The real footage": "Le riprese reali",
-  "The resolution Harbor downloads for each image when you export a title's metadata next to the file on disk.":
-    "La risoluzione usata da Harbor per scaricare ogni immagine quando esporti i metadati di un titolo accanto al file sul disco.",
+  "The resolution Pier downloads for each image when you export a title's metadata next to the file on disk.":
+    "La risoluzione usata da Pier per scaricare ogni immagine quando esporti i metadati di un titolo accanto al file sul disco.",
   "The same as gross": "Lo stesso importo della retribuzione lorda",
   "The same camera pan on each setting. The lit lane is what you get right now.":
     "La stessa panoramica con ogni impostazione. La corsia illuminata mostra il risultato attuale.",
@@ -982,8 +982,8 @@ const catalog08: Record<string, string> = {
     "Nella pagina Impostazioni c'è una lista a sinistra. Fai clic su API in fondo.",
   "The shape of the whole Home page. Everything below tunes the rows inside it.":
     "La struttura dell'intera pagina Home. Le opzioni qui sotto regolano le righe al suo interno.",
-  "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
-    "La nave sta salpando. Grazie per aver guardato con Harbor: ora è il momento di ascoltare i grandi.",
+  "The ship is sailing away. Thanks for watching with Pier, it's time to listen to your grown-ups.":
+    "La nave sta salpando. Grazie per aver guardato con Pier: ora è il momento di ascoltare i grandi.",
   "The signing bonus from year one": "Un premio alla firma previsto nel primo anno",
   "The source responded but the stream would not open. Try a different one.":
     "La fonte ha risposto, ma non è stato possibile aprire lo stream. Provane un'altra.",
@@ -995,8 +995,8 @@ const catalog08: Record<string, string> = {
   "The test calls": "Le chiamate di test",
   "The test calls {code} and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "Il test chiama {code} e conferma che il worker sia raggiungibile e utilizzi una versione aggiornata. Se il test riesce, le stanze Guarda insieme potranno connettersi.",
-  "The timing checks disagreed, so Harbor left the subtitle unchanged.":
-    "I controlli di sincronizzazione non concordavano, quindi Harbor non ha modificato il sottotitolo.",
+  "The timing checks disagreed, so Pier left the subtitle unchanged.":
+    "I controlli di sincronizzazione non concordavano, quindi Pier non ha modificato il sottotitolo.",
   "The timing difference was too large to correct safely. Try another subtitle.":
     "La differenza di sincronizzazione era troppo grande per correggerla in sicurezza. Prova un altro sottotitolo.",
   "The title shown at the top of the player.":
@@ -1040,8 +1040,8 @@ const catalog08: Record<string, string> = {
   "These cards run down your public profile. Set the order they appear in, and hide any you would rather keep to yourself.":
     "Queste schede compaiono in verticale sul tuo profilo pubblico. Impostane l'ordine e nascondi quelle che preferisci tenere private.",
   "These episodes are already downloading.": "Il download di questi episodi è già in corso.",
-  "These live in Harbor on this computer and never touch your account.":
-    "Questi dati restano in Harbor su questo computer e non vengono mai associati al tuo account.",
+  "These live in Pier on this computer and never touch your account.":
+    "Questi dati restano in Pier su questo computer e non vengono mai associati al tuo account.",
   "These need the television in front of you, either because they show a pairing code or because the credential should never leave the device.":
     "Queste operazioni richiedono di avere davanti la TV, perché mostrano un codice di abbinamento o perché le credenziali non devono mai lasciare il dispositivo.",
   "These rails activate once a TMDB key is set. You can come back to this anytime in Settings.":
@@ -1050,8 +1050,8 @@ const catalog08: Record<string, string> = {
     "Queste righe richiedono una chiave TMDB per mostrare contenuti.",
   "These settings belong to a profile, and this computer is not in one. Pick a profile and the TV will follow it.":
     "Queste impostazioni appartengono a un profilo, ma questo computer non è associato ad alcun profilo. Scegli un profilo e la TV lo seguirà.",
-  "These tune the bundled mpv engine, which runs in the Harbor desktop app. They have no effect in the browser.":
-    "Queste opzioni regolano il motore mpv incluso nell'app desktop Harbor. Non hanno alcun effetto nel browser.",
+  "These tune the bundled mpv engine, which runs in the Pier desktop app. They have no effect in the browser.":
+    "Queste opzioni regolano il motore mpv incluso nell'app desktop Pier. Non hanno alcun effetto nel browser.",
   "These two points are very close ({n}s apart). Pick one near the start and one near the end, or the timing can drift at the edges.":
     "Questi due punti sono molto vicini (distano {n}s). Scegline uno vicino all'inizio e uno vicino alla fine, altrimenti la sincronizzazione potrebbe slittare alle estremità.",
   "They said the harbour would be quiet tonight.":
@@ -1061,8 +1061,8 @@ const catalog08: Record<string, string> = {
   "Things you still do on the TV itself": "Operazioni da fare comunque sulla TV",
   "Thinner outline": "Contorno più sottile",
   "This Afternoon": "Questo pomeriggio",
-  "This Harbor takes commands from this computer. Forget it to take that back.":
-    "Questo Harbor riceve comandi da questo computer. Rimuovilo per revocare il controllo.",
+  "This Pier takes commands from this computer. Forget it to take that back.":
+    "Questo Pier riceve comandi da questo computer. Rimuovilo per revocare il controllo.",
   "This Morning": "Questa mattina",
   "This Xtream account is expired, banned, or disabled on the provider side. Renew or confirm with your provider.":
     "Questo account Xtream è scaduto, bloccato o disattivato dal provider. Rinnovalo o chiedi conferma al provider.",
@@ -1088,8 +1088,8 @@ const catalog08: Record<string, string> = {
   "This comment can't be posted.": "Impossibile pubblicare questo commento.",
   "This computer": "Questo computer",
   "This device": "Questo dispositivo",
-  "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":
-    "Questo non sembra un repository di plugin Harbor. Harbor richiede un file JSON con la struttura { name, plugins: [ ... ] }.",
+  "This doesn't look like a Pier plugin repo. Pier expects a JSON file shaped { name, plugins: [ ... ] }.":
+    "Questo non sembra un repository di plugin Pier. Pier richiede un file JSON con la struttura { name, plugins: [ ... ] }.",
   "This eBook could not be exported": "Impossibile esportare questo eBook",
   "This eBook is not connected to an installed source.":
     "Questo eBook non è collegato a una fonte installata.",
@@ -1110,18 +1110,18 @@ const catalog08: Record<string, string> = {
     "Questo gruppo non ha ancora aggiunto una descrizione.",
   "This group's feed could not be loaded. Try again in a moment.":
     "Impossibile caricare il feed del gruppo. Riprova tra poco.",
-  "This instance of Harbor is made for desktop. Our standalone iOS and Android apps are coming soon, each with a bespoke, mobile-first experience built for its native platform.":
-    "Questa versione di Harbor è pensata per desktop. Le nostre app autonome per iOS e Android arriveranno presto, ciascuna con un'esperienza mobile su misura, progettata appositamente per la propria piattaforma nativa.",
-  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Harbor can't import them.":
-    "Questo è un repository Mangayomi, ma le sue fonti usano Dart o non sono fonti manga, quindi Harbor non può importarle.",
-  "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
-    "Questo è un repository Mangayomi. Harbor esegue nativamente le sue fonti JavaScript. Importale per aggiungerle alla tua libreria manga.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Questo è un repository Mangayomi. L'importazione nativa non è ancora supportata. Per accedere subito al catalogo più ampio, avvia un server Suwayomi e collegalo a Harbor dalla sezione Server.",
-  "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
-    "Questo è un repository Paperback (iOS), che Harbor non può usare. Per le fonti desktop, collega un server Suwayomi dalla sezione Server.",
-  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "Questo è un repository Tachiyomi / Mihon. Si tratta di estensioni Android (APK), quindi Harbor non può eseguirle direttamente. Per usare queste fonti su desktop, avvia un server Suwayomi e collegalo a Harbor dalla sezione Server.",
+  "This instance of Pier is made for desktop. Our standalone iOS and Android apps are coming soon, each with a bespoke, mobile-first experience built for its native platform.":
+    "Questa versione di Pier è pensata per desktop. Le nostre app autonome per iOS e Android arriveranno presto, ciascuna con un'esperienza mobile su misura, progettata appositamente per la propria piattaforma nativa.",
+  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Pier can't import them.":
+    "Questo è un repository Mangayomi, ma le sue fonti usano Dart o non sono fonti manga, quindi Pier non può importarle.",
+  "This is a Mangayomi repo. Pier runs its JavaScript sources natively. Import them to add these sources to your manga library.":
+    "Questo è un repository Mangayomi. Pier esegue nativamente le sue fonti JavaScript. Importale per aggiungerle alla tua libreria manga.",
+  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Pier to it from the Servers section.":
+    "Questo è un repository Mangayomi. L'importazione nativa non è ancora supportata. Per accedere subito al catalogo più ampio, avvia un server Suwayomi e collegalo a Pier dalla sezione Server.",
+  "This is a Paperback (iOS) repo, which Pier can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
+    "Questo è un repository Paperback (iOS), che Pier non può usare. Per le fonti desktop, collega un server Suwayomi dalla sezione Server.",
+  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Pier can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Pier to it from the Servers section.":
+    "Questo è un repository Tachiyomi / Mihon. Si tratta di estensioni Android (APK), quindi Pier non può eseguirle direttamente. Per usare queste fonti su desktop, avvia un server Suwayomi e collegalo a Pier dalla sezione Server.",
   "This is a metadata-based release estimate, not a measured timing score.":
     "Questa è una stima della data di uscita basata sui metadati, non un punteggio di sincronizzazione misurato.",
   "This is how a subtitle will look.": "Ecco come apparirà un sottotitolo.",
@@ -1147,13 +1147,13 @@ const catalog08: Record<string, string> = {
   "This member has hidden their showcase, activity and friends from public view.":
     "Questo membro ha nascosto al pubblico la propria vetrina, l'attività e gli amici.",
   "This month": "Questo mese",
-  "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.":
-    "Questo aggiornamento sostituisce anche i lettori e gli strumenti inclusi in Harbor, quindi viene installato tramite Harbor Shipyard. Harbor si chiude, il programma di installazione termina e poi Harbor si riapre.",
-  "This one installs through Harbor Shipyard, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":
-    "Questo aggiornamento viene installato tramite Harbor Shipyard, ma il relativo manifesto non contiene una firma. Harbor non eseguirà un programma di installazione che non può verificare. Scaricalo ed eseguilo manualmente.",
+  "This one also replaces Pier's bundled players and tools, so it installs through Pier Shipyard. Pier closes, the installer finishes, then Pier reopens.":
+    "Questo aggiornamento sostituisce anche i lettori e gli strumenti inclusi in Pier, quindi viene installato tramite Pier Shipyard. Pier si chiude, il programma di installazione termina e poi Pier si riapre.",
+  "This one installs through Pier Shipyard, but the update manifest carries no signature for it. Pier will not run an installer it cannot verify. Download it and run it yourself.":
+    "Questo aggiornamento viene installato tramite Pier Shipyard, ma il relativo manifesto non contiene una firma. Pier non eseguirà un programma di installazione che non può verificare. Scaricalo ed eseguilo manualmente.",
   "This only takes a moment the first time.": "Solo la prima volta richiede qualche istante.",
-  "This opens Harbor to devices on your Wi-Fi. You can turn it off again in Settings.":
-    "Consente ai dispositivi sulla tua rete Wi-Fi di accedere a Harbor. Puoi disattivarlo di nuovo nelle Impostazioni.",
+  "This opens Pier to devices on your Wi-Fi. You can turn it off again in Settings.":
+    "Consente ai dispositivi sulla tua rete Wi-Fi di accedere a Pier. Puoi disattivarlo di nuovo nelle Impostazioni.",
   "This order drives your catalog rows and the default stream order. A stream priority set in Settings overrides it for streams.":
     "Questo ordine determina le righe del catalogo e l'ordine predefinito degli stream. Un'eventuale priorità degli stream configurata nelle Impostazioni ha la precedenza per gli stream.",
   "This order syncs to every Stremio app signed into this account.":
@@ -1170,8 +1170,8 @@ const catalog08: Record<string, string> = {
     "Questa playlist non contiene serie. Potrebbe includere solo canali in diretta oppure usare un accesso Xtream che rende disponibili le serie separatamente.",
   "This reads pages a browser can already load. It does not, and must not be made to, bypass a login, password, paywall, or any access control.":
     "Questa funzione legge pagine che un browser può già caricare. Non aggira, e non deve essere modificata per aggirare, accessi, password, paywall o altri controlli di accesso.",
-  "This replaces your current Harbor setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Harbor reloads when it finishes.":
-    "Questa operazione sostituisce la configurazione attuale di Harbor, inclusi tema, layout della Home, impostazioni, Add-on, profili e altro, con le {n} voci salvate nel file. L'accesso a Stremio resta invariato. Al termine, Harbor si ricarica.",
+  "This replaces your current Pier setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Pier reloads when it finishes.":
+    "Questa operazione sostituisce la configurazione attuale di Pier, inclusi tema, layout della Home, impostazioni, Add-on, profili e altro, con le {n} voci salvate nel file. L'accesso a Stremio resta invariato. Al termine, Pier si ricarica.",
   "This repository lists no eBook extensions.":
     "Questo repository non contiene estensioni per eBook.",
   "This repository lists no plugins.": "Questo repository non contiene plugin.",
@@ -1181,8 +1181,8 @@ const catalog08: Record<string, string> = {
   "This section depends on the addon": "Questa sezione dipende dall'Add-on",
   "This section relies on TMDB discovery features.":
     "Questa sezione usa le funzioni di scoperta di TMDB.",
-  "This server is too old to add repos from Harbor":
-    "Questo server è troppo vecchio per aggiungere repository da Harbor",
+  "This server is too old to add repos from Pier":
+    "Questo server è troppo vecchio per aggiungere repository da Pier",
   "This server lists no extensions": "Questo server non contiene estensioni",
   "This server needs a username and password": "Questo server richiede nome utente e password",
   "This server responded but is not supported": "Il server ha risposto, ma non è supportato",
@@ -1192,8 +1192,8 @@ const catalog08: Record<string, string> = {
     "Imposta la stessa lingua per interfaccia, metadati, sottotitoli e audio.",
   "This show": "Questa serie",
   "This show: {title}": "Questa serie: {title}",
-  "This site may not support Harbor's temporary viewer. Retry the original link or open it in your browser.":
-    "Questo sito potrebbe non supportare il visualizzatore temporaneo di Harbor. Riprova con il link originale o aprilo nel browser.",
+  "This site may not support Pier's temporary viewer. Retry the original link or open it in your browser.":
+    "Questo sito potrebbe non supportare il visualizzatore temporaneo di Pier. Riprova con il link originale o aprilo nel browser.",
   "This source": "Questa fonte",
   "This source did not provide any chapters.": "Questa fonte non ha fornito capitoli.",
   "This source did not respond": "Questa fonte non ha risposto",
@@ -1201,11 +1201,11 @@ const catalog08: Record<string, string> = {
   "This source is down": "Questa fonte non è disponibile",
   "This source is not a downloadable season package. Pick another package.":
     "Questa fonte non è un pacchetto Stagione scaricabile. Scegli un altro pacchetto.",
-  "This source is not cached. Harbor will stream it peer to peer, which shares data with other peers.":
-    "Questa fonte non è nella cache. Harbor la riprodurrà in P2P, condividendo dati con altri peer.",
+  "This source is not cached. Pier will stream it peer to peer, which shares data with other peers.":
+    "Questa fonte non è nella cache. Pier la riprodurrà in P2P, condividendo dati con altri peer.",
   "This source is slow. Try another.": "Questa fonte è lenta. Provane un'altra.",
-  "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
-    "Questa fonte non è nella cache del tuo servizio debrid, quindi Harbor la recupererebbe direttamente dai peer. L'avvio può richiedere qualche istante e i torrent con pochi seed potrebbero subire interruzioni per il buffering.",
+  "This source isn't cached on your debrid, so Pier would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.":
+    "Questa fonte non è nella cache del tuo servizio debrid, quindi Pier la recupererebbe direttamente dai peer. L'avvio può richiedere qualche istante e i torrent con pochi seed potrebbero subire interruzioni per il buffering.",
   "This source rejected the stream": "Questa fonte ha rifiutato lo stream",
   "This source returned no chapters for this title.":
     "Questa fonte non ha restituito capitoli per questo titolo.",
@@ -1224,8 +1224,8 @@ const catalog08: Record<string, string> = {
   "This user hasn't featured any lists": "Questo utente non ha messo in evidenza alcuna lista",
   "This user hasn't written anything yet": "Questo utente non ha ancora scritto nulla",
   "This user keeps their friends private": "Questo utente mantiene privata la lista degli amici",
-  "This usually means antivirus removed the server file (stremio-server.exe). Add Harbor's install folder to your antivirus exclusions, then reinstall.":
-    "Di solito significa che l'antivirus ha rimosso il file del server (stremio-server.exe). Aggiungi la cartella di installazione di Harbor alle esclusioni dell'antivirus, quindi reinstalla.",
+  "This usually means antivirus removed the server file (stremio-server.exe). Add Pier's install folder to your antivirus exclusions, then reinstall.":
+    "Di solito significa che l'antivirus ha rimosso il file del server (stremio-server.exe). Aggiungi la cartella di installazione di Pier alle esclusioni dell'antivirus, quindi reinstalla.",
   "This week": "Questa settimana",
   "Thread body (optional)": "Testo della discussione (facoltativo)",
   "Thread title": "Titolo della discussione",
@@ -1272,8 +1272,8 @@ const catalog08: Record<string, string> = {
   "To get a Charity badge, forward your donation receipt or invoice to":
     "Per ottenere il badge Beneficenza, inoltra la ricevuta o la fattura della donazione a",
   "To run a public relay, post the": "Per gestire un relay pubblico, pubblica",
-  "To run a public relay, post the {code} URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay, {kbd}.":
-    "Per gestire un relay pubblico, pubblica l'URL {code} su r/Stremio o negli spazi della tua community. Gli altri utenti di Harbor possono incollarlo in Impostazioni, Harbor Relay, {kbd}.",
+  "To run a public relay, post the {code} URL on r/Stremio or wherever your community lives. Other Pier users paste it into Settings, Pier Relay, {kbd}.":
+    "Per gestire un relay pubblico, pubblica l'URL {code} su r/Stremio o negli spazi della tua community. Gli altri utenti di Pier possono incollarlo in Impostazioni, Pier Relay, {kbd}.",
   "To the side": "Di lato",
   Today: "Oggi",
   "Today's openers": "Le aperture di oggi",

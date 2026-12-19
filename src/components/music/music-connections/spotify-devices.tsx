@@ -100,7 +100,7 @@ export function SpotifyPlaybackTarget() {
         const managedName =
           soloist.status === "fulfilled" &&
           (soloist.value.running || (soloist.value.keyConfigured && !!soloist.value.executablePath))
-            ? "Harbor Soloist"
+            ? "Pier Soloist"
             : null;
         if (found.status === "fulfilled") setDevices(selectableSpotifyDevices(found.value, managedName));
         else setError(describe(found.reason));
@@ -174,10 +174,10 @@ export function SpotifyPlaybackTarget() {
           <p className="text-[13px] leading-5 text-ink-muted">{t("music.spotifyDevices.body")}</p>
           {legacySoloistTarget && (
             <p role="status" className="mt-2 text-[12px] leading-5 text-ink-muted">
-              Harbor Soloist was previously saved as a remote device. It's now
-              controlled directly by Harbor's Soloist engine, and the saved
+              Pier Soloist was previously saved as a remote device. It's now
+              controlled directly by Pier's Soloist engine, and the saved
               selection will be corrected when the next song starts. Select
-              Harbor below to switch sooner (which may pause this song).
+              Pier below to switch sooner (which may pause this song).
             </p>
           )}
           <p className="mt-1 text-[12px] font-medium text-ink-muted" role="status">

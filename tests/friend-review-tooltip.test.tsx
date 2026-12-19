@@ -52,7 +52,7 @@ new Function("require", "exports", source)((name: string) => {
   return dependencies[name];
 }, exports);
 
-test("rated and unrated hover descriptions share a centered gold Harbor icon at the original 20px size", () => {
+test("rated and unrated hover descriptions share a centered gold Pier icon at the original 20px size", () => {
   for (const fixture of [
     { friends: [{ handle: "fixture", alias: "Fixture", score: 8 }], averageScore: 8 },
     { friends: [], community: [], averageScore: null },
@@ -63,7 +63,7 @@ test("rated and unrated hover descriptions share a centered gold Harbor icon at 
     );
     try {
       const icon = dom.window.document.querySelector('svg[class*="mx-auto"]')!;
-      assert.ok(icon, "Harbor mark uses gold");
+      assert.ok(icon, "Pier mark uses gold");
       assert.match(icon.getAttribute("class")!, /mx-auto/);
       assert.match(icon.getAttribute("class")!, /eba018/);
       const badge = dom.window.document.querySelector("div[role=img]");

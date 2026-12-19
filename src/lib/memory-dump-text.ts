@@ -228,7 +228,7 @@ function causeSection(input: DumpInput): string[] {
 export function buildDumpText(input: DumpInput): string {
   const lines: string[] = [];
   lines.push("==========================================================");
-  lines.push("  HARBOR MEMORY PROFILE DUMP");
+  lines.push("  PIER MEMORY PROFILE DUMP");
   lines.push(`  Dumped at: ${new Date(input.now).toLocaleString()}`);
   lines.push(`  Window: last ${input.elapsedSec.toFixed(1)}s since reset`);
   lines.push("==========================================================");

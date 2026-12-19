@@ -46,7 +46,7 @@ export type CardThemePreset = {
  * renders afterwards comes from the API, which is the single source of truth.
  */
 export const CARD_THEMES: CardThemePreset[] = [
-  { id: "harbor", label: "Harbor", from: "#7b5cff", to: "#1b1030", accent: "#7b5cff" },
+  { id: "harbor", label: "Pier", from: "#7b5cff", to: "#1b1030", accent: "#7b5cff" },
   { id: "aurora", label: "Aurora", from: "#22d3ee", to: "#4f46e5", accent: "#22d3ee" },
   { id: "midnight", label: "Midnight", from: "#1e293b", to: "#020617", accent: "#94a3b8" },
   { id: "ember", label: "Ember", from: "#f97316", to: "#7f1d1d", accent: "#fb923c" },

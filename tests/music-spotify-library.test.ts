@@ -66,7 +66,7 @@ test("loading the helper performs no account reads or mutations", () => {
   assert.deepEqual(events, []);
 });
 
-test("import reads every page before creating one Harbor copy, preserving real track IDs", async () => {
+test("import reads every page before creating one Pier copy, preserving real track IDs", async () => {
   const { library, calls, events } = fixture((command, args) =>
     command === "music_spotify_library_page"
       ? args.offset === 0
@@ -98,7 +98,7 @@ test("import reads every page before creating one Harbor copy, preserving real t
   assert.deepEqual(events, ["harbor:music-library-changed"]);
 });
 
-test("a later-page failure or invalid cursor leaves Harbor untouched", async () => {
+test("a later-page failure or invalid cursor leaves Pier untouched", async () => {
   for (const failure of ["page-error", "repeated", "overflow"]) {
     const { library, calls, events } = fixture((command, args) => {
       if (command !== "music_spotify_library_page") return undefined;

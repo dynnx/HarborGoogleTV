@@ -160,17 +160,17 @@ fn default_display() -> TrayDisplay {
         theme_id: "cool-grey".to_string(),
         themes: vec![ThemeEntry {
             id: "cool-grey".to_string(),
-            name: "Harbor default".to_string(),
+            name: "Pier default".to_string(),
         }],
         tokens,
         labels: Labels {
-            show: "Show Harbor".to_string(),
+            show: "Show Pier".to_string(),
             theme: "Theme".to_string(),
             always_on_top: "Always on Top".to_string(),
             pause_minimized: "Pause When Minimized".to_string(),
             pause_unfocused: "Pause When Unfocused".to_string(),
             close_to_tray: "Close to Tray".to_string(),
-            quit: "Quit Harbor".to_string(),
+            quit: "Quit Pier".to_string(),
             error: "Could not apply this change. Try again.".to_string(),
         },
         direction: Direction::Ltr,
@@ -372,7 +372,7 @@ fn ensure_window(app: AppHandle) {
             let builder =
                 WebviewWindowBuilder::new(&app, LABEL, WebviewUrl::App("tray.html".into()))
                     .owner_raw(windows::Win32::Foundation::HWND(owner as *mut _))
-                    .title("Harbor")
+                    .title("Pier")
                     .inner_size(520.0, 450.0)
                     .visible(false)
                     .focused(false)

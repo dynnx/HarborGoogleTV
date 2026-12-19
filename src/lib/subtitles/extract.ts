@@ -14,14 +14,14 @@ export function subtitleDownloadError(reason: string): string {
   if (reason.includes("denied access") || /\b(401|403)\b/.test(reason))
     return "The stream provider denied access while reading the embedded subtitles.";
   if (reason.includes("ffmpeg not found"))
-    return "Harbor could not find FFmpeg to export this track.";
+    return "Pier could not find FFmpeg to export this track.";
   if (reason.includes("track missing") || reason.includes("matches no streams"))
     return "The selected subtitle track is missing from the video opened for export.";
   if (reason.includes("image subtitle") || reason.includes("bitmap to bitmap"))
     return "This subtitle track contains images and cannot be saved as SRT text.";
   if (reason === "extract-empty" || reason === "no-cues" || reason.includes("no subtitle content"))
     return "No subtitle text was found in the selected track.";
-  if (reason === "read-failed") return "Harbor could not read the selected external subtitle file.";
+  if (reason === "read-failed") return "Pier could not read the selected external subtitle file.";
   return "FFmpeg could not extract the selected subtitle track from the video.";
 }
 

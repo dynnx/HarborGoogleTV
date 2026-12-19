@@ -20,7 +20,7 @@ export const nativeSiteFetch: SiteFetch = async (request) => {
     request.timeoutMs,
     request.maxBytes,
   );
-  if (!asked) throw new Error("This needs the Harbor app.");
+  if (!asked) throw new Error("This needs the Pier app.");
   const answer = await asked;
   return { status: answer.status, headers: answer.headers, bodyBase64: answer.body };
 };

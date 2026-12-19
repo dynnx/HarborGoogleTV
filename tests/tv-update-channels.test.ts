@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import "./_localstorage-stub.ts";
 import {
@@ -8,6 +9,7 @@ import {
   formatVersion,
   parseReleases,
   parseVersion,
+  pickAsset,
   pickUpdate,
 } from "@/lib/tv-update/version";
 import { fetchTvReleases } from "@/lib/tv-update/store";
@@ -24,10 +26,10 @@ function release(tag: string, prerelease = tag.includes("-beta."), extra: object
     draft: false,
     prerelease,
     body: `notes for ${tag}`,
-    html_url: `https://github.com/dynnx/HarborGoogleTV/releases/tag/${tag}`,
+    html_url: `https://github.com/dynnx/pier-google-tv/releases/tag/${tag}`,
     assets: [
-      { name: "HarborGoogleTV.apk", size: 10, digest: "sha256:aa", browser_download_url: "u32" },
-      { name: "HarborGoogleTV-64bit.apk", size: 12, digest: null, browser_download_url: "u64" },
+      { name: "Pier-GoogleTV.apk", size: 10, digest: "sha256:aa", browser_download_url: "u32" },
+      { name: "Pier-GoogleTV-64bit.apk", size: 12, digest: null, browser_download_url: "u64" },
     ],
     ...extra,
   };
@@ -131,9 +133,37 @@ test("the feed is this app's own repo, never upstream Harbor", async () => {
   }) as typeof fetch;
   const list = await fetchTvReleases(fake);
   assert.deepEqual(asked, [
-    "https://api.github.com/repos/dynnx/HarborGoogleTV/releases?per_page=20",
+    "https://api.github.com/repos/dynnx/pier-google-tv/releases?per_page=20",
   ]);
   assert.equal(list[0].tag, "v9.0.0");
   const failing = (async () => new Response("{}", { status: 403 })) as typeof fetch;
   await assert.rejects(fetchTvReleases(failing));
+});
+
+test("the new file names win and the old ones still work, per chip", () => {
+  const file = (name: string) => ({ name, size: 1, digest: null, url: "" });
+  const old = [file("HarborGoogleTV-64bit.apk"), file("HarborGoogleTV.apk")];
+  const both = [...old, file("Pier-GoogleTV-64bit.apk"), file("Pier-GoogleTV.apk")];
+  for (const chip of ["", "-64bit"]) {
+    const name = `Pier-GoogleTV${chip}.apk`;
+    assert.equal(pickAsset(both, name)?.name, name);
+    assert.equal(pickAsset(old, name)?.name, `HarborGoogleTV${chip}.apk`);
+  }
+  assert.equal(pickAsset([file("HarborGoogleTV-64bit.apk")], "Pier-GoogleTV.apk"), null);
+  assert.equal(pickAsset([file("notes.txt")], "Pier-GoogleTV.apk"), null);
+  assert.equal(pickAsset(both, null), null);
+});
+
+test("the Android side allows exactly the four release files", () => {
+  const kotlin = readFileSync("android-tv/java/HarborUpdate.kt", "utf8");
+  const names = new Set(kotlin.match(/"[\w.-]+\.apk"/g)?.filter((n) => n !== '"base.apk"'));
+  assert.deepEqual(
+    [...names].sort(),
+    [
+      '"HarborGoogleTV-64bit.apk"',
+      '"HarborGoogleTV.apk"',
+      '"Pier-GoogleTV-64bit.apk"',
+      '"Pier-GoogleTV.apk"',
+    ],
+  );
 });

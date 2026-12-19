@@ -19,7 +19,7 @@ export default {
   "games.stardew.refresh": "मॉड रीफ़्रेश करें",
 
   "games.stardew.import": "मॉड ZIP आयात करें",
-  "games.stardew.manage": "Harbor से प्रबंधित",
+  "games.stardew.manage": "Pier से प्रबंधित",
   "games.stardew.manageNote":
     "डाउनलोड किया हुआ SMAPI मॉड यहाँ प्रबंधित करने के लिए आयात करें। अपडेट करने के लिए उसका नया ZIP आयात करें।",
   "games.stardew.previous": "पिछले संस्करण",
@@ -37,7 +37,7 @@ export default {
   "games.stardew.dependentsError":
     "एक चालू मॉड को यह संस्करण चाहिए। पहले उस मॉड को बंद करें या संगत संस्करण चुनें।",
   "games.stardew.unmanagedError":
-    "यह मॉड Harbor के रिकॉर्ड से बाहर पहले से मौजूद है। आयात करने से पहले मौजूदा कॉपी अलग रखें।",
+    "यह मॉड Pier के रिकॉर्ड से बाहर पहले से मौजूद है। आयात करने से पहले मौजूदा कॉपी अलग रखें।",
   "games.stardew.archiveError":
     "एक तैयार मॉड फ़ोल्डर वाला ZIP चुनें, अधिकतम 32 MB (निकालने के बाद 128 MB)। सोर्स कोड डाउनलोड इंस्टॉल करने योग्य मॉड नहीं हैं।",
   "games.stardew.moreFiles": "{count} और फ़ाइलें",

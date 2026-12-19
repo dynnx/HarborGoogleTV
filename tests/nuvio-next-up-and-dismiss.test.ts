@@ -524,7 +524,7 @@ test("Nuvio Mobile CW removal: mobile dismissal via bare ID or wildcard suppress
   assert.equal(
     items.length,
     0,
-    "Dismissing bare TMDB ID on mobile must suppress IMDb in-progress and Next-Up cards in Harbor",
+    "Dismissing bare TMDB ID on mobile must suppress IMDb in-progress and Next-Up cards in Pier",
   );
 });
 

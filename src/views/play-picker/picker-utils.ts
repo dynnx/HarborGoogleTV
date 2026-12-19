@@ -637,7 +637,7 @@ export function translatePickerError(t: Translate, error: PickerError): string {
       );
     case "engine-not-ready":
       return t(
-        "Harbor's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.",
+        "Pier's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.",
       );
     case "direct-torrent-disabled":
       return t(
@@ -648,7 +648,7 @@ export function translatePickerError(t: Translate, error: PickerError): string {
     case "addon-not-configured":
       return t("This addon isn't fully configured. Open its setup page and finish the wizard.");
     case "external-url-only":
-      return t("This source only opens in an external browser, not in Harbor's player.");
+      return t("This source only opens in an external browser, not in Pier's player.");
     case "youtube-only":
       return t("This is a YouTube link, not a video file. Open it in a browser instead.");
     case "nzb-needs-external-player":
@@ -677,7 +677,7 @@ export function translatePickerError(t: Translate, error: PickerError): string {
       );
     case "download-season-partial":
       return t(
-        "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.",
+        "Queued {queued} of {total} episodes. Pier could not match every episode in this package.",
         { queued: error.queued, total: error.total },
       );
     case "stream-proxy-start-failed":
@@ -687,13 +687,13 @@ export function translatePickerError(t: Translate, error: PickerError): string {
         "This source isn't ready on your debrid yet. Try it again in a moment or pick another.",
       );
     case "debrid-queue-unsupported":
-      return t("Your debrid service doesn't support queueing torrents from Harbor yet.");
+      return t("Your debrid service doesn't support queueing torrents from Pier yet.");
     case "exact-file-unavailable":
       return t(
         "Your debrid couldn't serve the selected file from this source. Pick another source.",
       );
     case "episode-unconfirmed":
-      return t("Harbor couldn't find this episode's file in this source. Pick another source.");
+      return t("Pier couldn't find this episode's file in this source. Pick another source.");
     case "unknown-playback":
       return error.detail;
   }
@@ -741,7 +741,7 @@ export function translateDebridBannerTitle(t: Translate, banner: DebridBanner): 
         name: banner.name,
       });
     case "rate-limited":
-      return t("{name} is rate-limiting Harbor right now.", { name: banner.name });
+      return t("{name} is rate-limiting Pier right now.", { name: banner.name });
     case "unauthorized":
       return t("{name} rejected your API key.", { name: banner.name });
     case "not-premium":

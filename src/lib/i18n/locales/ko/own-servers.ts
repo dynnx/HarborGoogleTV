@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "이 주소에는 도서 또는 만화 피드가 없습니다",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "이 계정은 해당 작업을 할 수 없습니다. 서버를 운영하는 사람에게 문의하세요.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "이 주소는 Harbor를 다른 곳으로 보냅니다. 브라우저가 최종적으로 도착한 주소를 사용하세요.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "이 주소는 Pier를 다른 곳으로 보냅니다. 브라우저가 최종적으로 도착한 주소를 사용하세요.",
   "This feed needs no sign-in":
     "이 피드는 로그인이 필요 없습니다",
   "This library is empty.":
     "이 라이브러리는 비어 있습니다.",
   "This server asks for a username and password":
     "이 서버는 사용자 이름과 비밀번호를 요구합니다",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "집에 있는 서버를 사용하려면 Harbor Server 설정의 HARBOR_ALLOW_HOSTS에 {address}을(를) 추가하고 다시 시작하세요.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "집에 있는 서버를 사용하려면 Pier Server 설정의 HARBOR_ALLOW_HOSTS에 {address}을(를) 추가하고 다시 시작하세요.",
   "Use a username and password instead":
     "대신 사용자 이름과 비밀번호 사용",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "키는 Kavita의 설정, API Key에 있습니다.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "만화는 만화 탭에, 책은 eBooks에 표시됩니다",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "비밀번호는 로그인에만 사용되며 Harbor는 저장하지 않습니다.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "비밀번호는 로그인에만 사용되며 Pier는 저장하지 않습니다.",
   "Your sign-in has ended. Sign in again in Settings.":
     "로그인이 만료되었습니다. 설정에서 다시 로그인하세요.",
 };

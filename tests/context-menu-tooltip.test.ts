@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { act, createElement } from "react";
 import { HoverTooltip } from "../src/components/hover-tooltip.tsx";
 
-test("Harbor menu tooltips preserve fullscreen, focus, and Escape ownership", async () => {
+test("Pier menu tooltips preserve fullscreen, focus, and Escape ownership", async () => {
   const dom = new JSDOM("<!doctype html><div id='fullscreen'><div id='root'></div></div>");
   Object.assign(globalThis, {
     window: dom.window,

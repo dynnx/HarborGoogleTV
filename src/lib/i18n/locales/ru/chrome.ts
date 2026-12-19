@@ -42,7 +42,7 @@ const chrome: Record<string, string> = {
   "chrome.parentalOn": "Родительский контроль включён",
   "chrome.lockedRequiresPin": "{label} (заблокировано, нужен PIN)",
   "chrome.lockedShort": "{label} · заблокировано",
-  "chrome.harborHome": "Главная Harbor",
+  "chrome.harborHome": "Главная Pier",
   "chrome.sectionLibrary": "Библиотека",
   "profile.whoWatching": "Кто смотрит",
   "profile.editThis": "Изменить этот профиль",
@@ -56,7 +56,7 @@ const chrome: Record<string, string> = {
   "Signed out of Harbor": "Вы вышли из Harbor",
   "Sign out of Harbor": "Выйти из Harbor",
   "profile.fallback": "Профиль",
-  "welcome.title": "Добро пожаловать в Harbor",
+  "welcome.title": "Добро пожаловать в Pier",
   "welcome.subtitle":
     "Интерфейс теперь на русском. Сменить язык можно в любой момент в настройках.",
   "welcome.dismiss": "Начать",

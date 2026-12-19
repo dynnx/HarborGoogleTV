@@ -318,10 +318,10 @@ export function TrayMenu({ snapshot, onAction, onDismiss, onSubmenuChange }: Pro
       <div className="tray-panel tray-main-panel" style={panelStyle(snapshot.layout)}>
         <header className="tray-header">
           <HarborMark className="tray-brand-mark" />
-          <span>Harbor</span>
+          <span>Pier</span>
         </header>
         <div className="tray-separator" role="separator" />
-        <div role="menu" aria-label="Harbor" aria-busy={busy}>
+        <div role="menu" aria-label="Pier" aria-busy={busy}>
           {row(0, "show", PanelsTopLeft)}
           <button
             ref={(element) => {

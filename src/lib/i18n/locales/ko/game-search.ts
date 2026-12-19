@@ -4,12 +4,12 @@ export default {
   "games.searchUi.aiPlaceholder": "게임의 특징, 분위기 또는 하고 싶은 것을 설명하세요…",
   "games.searchUi.guide": "제목으로 검색한 뒤 필터로 결과를 좁혀 보세요.",
   "games.searchUi.aiGuide":
-    "원하는 것을 설명하세요. Harbor가 AI 추천을 Steam 카탈로그에서 확인합니다.",
+    "원하는 것을 설명하세요. Pier가 AI 추천을 Steam 카탈로그에서 확인합니다.",
   "games.searchUi.web": "웹 정보",
   "games.searchUi.settings": "AI 설정",
   "games.searchUi.setup": "AI 제공업체 연결",
   "games.searchUi.setupNote":
-    "Harbor에서 사용 중인 OpenRouter 또는 Groq 계정과 모델을 그대로 사용하세요.",
+    "Pier에서 사용 중인 OpenRouter 또는 Groq 계정과 모델을 그대로 사용하세요.",
   "games.searchUi.aiHint": "준비되면 Enter를 누르세요. 선택한 필터는 AI 결과에도 적용됩니다.",
   "games.searchUi.thinking": "게임을 찾고 Steam에서 확인하는 중…",
   "games.searchUi.verified": "Steam 일치 결과 {count}개 · AI 추천",

@@ -119,7 +119,7 @@ test("warm async matches invalidate when another release of the same game was se
   assert.equal(other[0].release.id, edition.id);
 });
 
-test("Harbor, community and website records retain their original direct, page and magnet choices", () => {
+test("Pier, community and website records retain their original direct, page and magnet choices", () => {
   const files = [
     { name: "Archive", url: "https://example.org/game.zip", kind: "direct" as const },
     { name: "Publisher", url: "https://example.org/game", kind: "page" as const },
@@ -131,7 +131,7 @@ test("Harbor, community and website records retain their original direct, page a
   ];
   const native = parseSourceManifest({
     schema: SOURCE_SCHEMA,
-    name: "Harbor",
+    name: "Pier",
     items: [{ id: "known", title: release.title, game: { steamId: 77 }, files }],
   });
   const community = parseSourceManifest({

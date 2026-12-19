@@ -199,7 +199,7 @@ export function BpP2pDialog({
     <BpStreamDialog
       title={t("Stream this via peer-to-peer?")}
       body={t(
-        "This source isn't cached on your debrid, so Harbor would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.",
+        "This source isn't cached on your debrid, so Pier would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.",
       )}
       facts={{
         name: stream.parsedTitle || stream.title || stream.name || t("This source"),
@@ -248,7 +248,7 @@ export function BpNoSourcesDialog({ title, onClose }: { title: string; onClose: 
     <BpStreamDialog
       title={t("No streaming sources yet")}
       body={t(
-        "Harbor needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.",
+        "Pier needs at least one streaming source before it can play {title}. Install a stream addon or add a debrid key in settings.",
         { title },
       )}
       actions={[
@@ -295,7 +295,7 @@ export function BpAutoExhaustedDialog({
     <BpStreamDialog
       title={t("We could not find a working stream")}
       body={t(
-        "Harbor tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.",
+        "Pier tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.",
         { n: triedCount, title: label },
       )}
       actions={[

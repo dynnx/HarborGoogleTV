@@ -62,7 +62,7 @@ test("tray colors preserve the user's palette and reject unresolved or inherited
   assert.equal(tokens["--color-edge-soft"], "#77777740");
 });
 
-test("invalid custom colors use Harbor's real defaults rather than an empty popup palette", async () => {
+test("invalid custom colors use Pier's real defaults rather than an empty popup palette", async () => {
   const { resolveTrayTokens } = await import("../src/lib/tray-menu-state.ts");
   const tokens = resolveTrayTokens(
     { ...DEFAULT_THEME, preset: "custom", customColors: null },
@@ -77,13 +77,13 @@ test("invalid custom colors use Harbor's real defaults rather than an empty popu
 test("long translated labels and user theme names expand menus within native width limits", async () => {
   const { trayMenuWidths } = await import("../src/lib/tray-menu-state.ts");
   const labels = {
-    show: "Show Harbor",
+    show: "Show Pier",
     theme: "Theme",
     alwaysOnTop: "Always on top",
     pauseMinimized: "Pause when minimized",
     pauseUnfocused: "Pause when unfocused",
     closeToTray: "Close to the system tray",
-    quit: "Quit Harbor",
+    quit: "Quit Pier",
     error: "Try again",
   };
   const short = trayMenuWidths(labels, [{ id: "short", name: "Short" }], (text) => text.length * 7);

@@ -155,7 +155,7 @@ test("explicit watchlist removal reports provider failure and preserves aggregat
   assert.deepEqual(
     result.outcomes.map((o) => [o.provider, o.status]),
     [
-      ["Harbor", "updated"],
+      ["Pier", "updated"],
       ["Trakt", "updated"],
       ["Simkl", "failed"],
     ],
@@ -164,7 +164,7 @@ test("explicit watchlist removal reports provider failure and preserves aggregat
     h.calls.some((c) => c.provider === "aggregate"),
     false,
   );
-  assert.throws(() => h.actions.requireMediaActionSuccess(result), /Harbor.*Trakt.*Simkl/s);
+  assert.throws(() => h.actions.requireMediaActionSuccess(result), /Pier.*Trakt.*Simkl/s);
 });
 
 test("partial provider errors translate their labels and reasons before interpolation", () => {
@@ -185,7 +185,7 @@ test("partial provider errors translate their labels and reasons before interpol
       h.actions.requireMediaActionSuccess(
         {
           outcomes: [
-            { provider: "Harbor", status: "updated" },
+            { provider: "Pier", status: "updated" },
             {
               provider: "Simkl",
               status: "unsupported",
@@ -195,7 +195,7 @@ test("partial provider errors translate their labels and reasons before interpol
         },
         translate,
       ),
-    { message: "تم التحديث لدى: Harbor.\nSimkl: لم تعد الوجهة متاحة." },
+    { message: "تم التحديث لدى: Pier.\nSimkl: لم تعد الوجهة متاحة." },
   );
 });
 
@@ -227,7 +227,7 @@ test("skipping an unsafe provider keeps confirmed safe changes and reports it", 
   assert.deepEqual(
     result.outcomes.map((o) => [o.provider, o.status]),
     [
-      ["Harbor", "updated"],
+      ["Pier", "updated"],
       ["Trakt", "updated"],
       ["Simkl", "unsupported"],
     ],
@@ -256,7 +256,7 @@ test("a confirmation-required provider write makes no changes until it is confir
   assert.deepEqual(
     allowed.outcomes.map((outcome) => [outcome.provider, outcome.status]),
     [
-      ["Harbor", "updated"],
+      ["Pier", "updated"],
       ["Trakt", "updated"],
       ["Simkl", "updated"],
     ],

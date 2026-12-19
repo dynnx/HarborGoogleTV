@@ -109,7 +109,7 @@ export function BpSubtitleStep({
   const status = `${context} · ${loading ? t("Finding subtitles…") : t("{n} tracks", { n: total })}`;
   const emptyNote = error
     ? t("Couldn't load subtitles. You can start anyway and add one later in the player.")
-    : t("No subtitles found. Start anyway, Harbor keeps looking while you watch.");
+    : t("No subtitles found. Start anyway, Pier keeps looking while you watch.");
 
   if (studio) {
     return (
@@ -197,7 +197,7 @@ export function BpSubtitleStep({
         <div className="shrink-0 px-[var(--bp-gutter)] pt-[clamp(12px,1.8vh,24px)] pb-[var(--bp-hint-h,28px)]">
           <BpsButtonRow>
             <BpsButton onSelect={onCancel}>{t("Back")}</BpsButton>
-            <BpsButton onSelect={() => onStart(src)}>{t("Skip, let Harbor choose")}</BpsButton>
+            <BpsButton onSelect={() => onStart(src)}>{t("Skip, let Pier choose")}</BpsButton>
             <BpsButton
               tone="primary"
               icon={<Play size={20} className="fill-current" strokeWidth={0} />}
@@ -342,7 +342,7 @@ export function BpSubtitleStep({
             }}
             className="h-[clamp(48px,5.6vh,66px)] shrink-0 rounded-[var(--bp-r-xs)] border border-[var(--bp-edge-2)] px-[clamp(18px,1.6vw,32px)] text-[clamp(14px,1.95vh,22px)] font-bold text-ink"
           >
-            {t("Skip, let Harbor choose")}
+            {t("Skip, let Pier choose")}
           </button>
           <button
             type="button"

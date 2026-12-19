@@ -88,7 +88,7 @@ impl ClientRegistry {
         slot.update_required = true;
         // Pre-scope clients only render the existing pairing alert. Re-scanning
         // the QR opens the current bundle; the pairing token itself is unchanged.
-        slot.tx.send(r#"{"t":"error","code":"unauthorized","message":"Reopen the Harbor remote using the QR code to update the reader controls."}"#.to_string()).is_ok()
+        slot.tx.send(r#"{"t":"error","code":"unauthorized","message":"Reopen the Pier remote using the QR code to update the reader controls."}"#.to_string()).is_ok()
     }
 
     fn update_required(&self, client_id: u64) -> bool {
@@ -145,7 +145,7 @@ fn serve_bundled_asset(app: &AppHandle, raw_path: &str) -> Response<Body> {
             .status(StatusCode::NOT_FOUND)
             .header(header::CONTENT_TYPE, "text/plain")
             .body(Body::from(
-                "Harbor web assets are not available in this build.",
+                "Pier web assets are not available in this build.",
             ))
             .unwrap(),
     }
@@ -425,7 +425,7 @@ const TOKEN_HEX_LEN: usize = 64;
 const UNAUTHED_OUTBOUND: [&str; 4] = ["hello", "pong", "error", "harborSetup"];
 // Frames remote_ws_send may address to one unauthed socket: the broadcast set plus its own acks.
 const UNAUTHED_DIRECT: [&str; 5] = ["hello", "pong", "error", "ack", "harborSetup"];
-const UNAUTHORIZED_FRAME: &str = r#"{"t":"error","code":"unauthorized","message":"Scan the QR code in Harbor again to pair this remote."}"#;
+const UNAUTHORIZED_FRAME: &str = r#"{"t":"error","code":"unauthorized","message":"Scan the QR code in Pier again to pair this remote."}"#;
 
 fn token_slot() -> &'static Mutex<Option<String>> {
     static S: OnceLock<Mutex<Option<String>>> = OnceLock::new();
@@ -662,12 +662,12 @@ pub async fn web_serve_start(app: AppHandle) -> Result<u16, String> {
     });
     if is_tauri_dev() {
         eprintln!(
-            "[web-serve] Harbor remote WS on 0.0.0.0:{} (UI proxied from {})",
+            "[web-serve] Pier remote WS on 0.0.0.0:{} (UI proxied from {})",
             WEB_PORT, DEV_FRONTEND
         );
     } else {
         eprintln!(
-            "[web-serve] Harbor web UI + remote WS listening on 0.0.0.0:{}",
+            "[web-serve] Pier web UI + remote WS listening on 0.0.0.0:{}",
             WEB_PORT
         );
     }

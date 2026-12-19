@@ -377,7 +377,7 @@ function MusicViewContent({ active }: { active: boolean }) {
   const searchGeneration = useRef(0);
 
   useEffect(() => {
-    if (active) document.title = `${t("music.title")} | Harbor`;
+    if (active) document.title = `${t("music.title")} | Pier`;
   }, [active, t]);
 
   const runSearch = useCallback(
@@ -903,12 +903,12 @@ function MusicViewContent({ active }: { active: boolean }) {
           typed,
           null,
           outcome.errors.length
-            ? t("Harbor could not reach your music sources while searching for {query}.", {
+            ? t("Pier could not reach your music sources while searching for {query}.", {
                 query: typed,
               })
             : alternatives
               ? t(
-                  "No connected music source has {query}. Harbor also searched {alternatives} and found nothing.",
+                  "No connected music source has {query}. Pier also searched {alternatives} and found nothing.",
                   { query: typed, alternatives },
                 )
               : t("No connected music source has {query}.", { query: typed }),

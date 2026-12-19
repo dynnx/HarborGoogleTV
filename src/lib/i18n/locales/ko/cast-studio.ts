@@ -14,8 +14,8 @@ const castStudio: Record<string, string> = {
   "If the TV shows nothing or stops:": "TV에 아무것도 나오지 않거나 멈출 때:",
   "Keep the TV and this computer on the same Wi-Fi or router.":
     "TV와 이 컴퓨터를 같은 Wi-Fi나 공유기에 연결하세요.",
-  "Allow Harbor through the Windows firewall on private networks.":
-    "개인 네트워크에서 Windows 방화벽에 Harbor를 허용하세요.",
+  "Allow Pier through the Windows firewall on private networks.":
+    "개인 네트워크에서 Windows 방화벽에 Pier를 허용하세요.",
   "Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.":
     "오래된 TV는 스트리밍을 MPEG-TS로, TV 박스는 HLS로 설정하세요.",
   "Turn on Force conversion if the picture or sound is missing.":
@@ -86,8 +86,8 @@ const castStudio: Record<string, string> = {
   "Applying…": "적용 중…",
   "Converting {speed}×": "변환 중 {speed}×",
   Direct: "직접",
-  "The TV stopped answering. Harbor keeps looking for it.":
-    "TV가 응답하지 않습니다. Harbor가 계속 찾고 있습니다.",
+  "The TV stopped answering. Pier keeps looking for it.":
+    "TV가 응답하지 않습니다. Pier가 계속 찾고 있습니다.",
   "Playback stopped on the TV.": "TV에서 재생이 멈췄습니다.",
   "Resume on TV": "TV에서 이어 보기",
   "Not responding": "응답 없음",

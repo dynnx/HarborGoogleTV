@@ -245,7 +245,7 @@ export function createExternalMpvBridge(opts: ExternalMpvOptions): PlayerBridge 
     const sub = document.createElement("p");
     sub.className = "max-w-[48ch] text-[15px] text-white/60";
     sub.textContent = t(
-      "Harbor keeps your progress in sync while it plays. Close mpv to come back here.",
+      "Pier keeps your progress in sync while it plays. Close mpv to come back here.",
     );
     notice.append(title, sub);
     host.appendChild(notice);

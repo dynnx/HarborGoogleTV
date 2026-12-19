@@ -13,14 +13,14 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "Bu filtrelerle eşleşen kaynak yok.",
   "None of the {n} sources match these filters.":
     "{n} kaynaktan hiçbiri bu filtrelerle eşleşmiyor.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "Harbor'ın seçimi: {name}, {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "Bu filtrelerle Harbor'ın seçimi: {name}, {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Harbor'ın seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Bu filtrelerle Harbor'ın seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "Pier'in seçimi: {name}, {resolution}, {size}.",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "Bu filtrelerle Pier'in seçimi: {name}, {resolution}, {size}.",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Pier'in seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Bu filtrelerle Pier'in seçimi {addon} üzerinden geliyor: {resolution}, {size}.",
   "unknown quality": "bilinmeyen kalite",
   "size unknown": "boyut bilinmiyor",
   "Played last time.": "Geçen sefer oynatıldı.",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Toplu paket.",
   "With {first} and {second}.": "{first} ve {second} ile.",
   "With {format}.": "{format} ile.",
-  "In Harbor ranking order.": "Harbor sıralamasına göre.",
+  "In Pier ranking order.": "Pier sıralamasına göre.",
   "In addon order.": "Eklenti sırasına göre.",
   "In Watch Together order, the host's source first.":
     "Birlikte İzle sırasına göre, önce ev sahibinin kaynağı.",
@@ -50,20 +50,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Seed sayısına göre sıralandı, en az önce.",
   "Sorted by size, largest first.": "Boyuta göre sıralandı, en büyük önce.",
   "Sorted by size, smallest first.": "Boyuta göre sıralandı, en küçük önce.",
-  "Back to Harbor ranking": "Harbor sıralamasına dön",
+  "Back to Pier ranking": "Pier sıralamasına dön",
   "Back to addon order": "Eklenti sırasına dön",
   "Back to Watch Together order": "Birlikte İzle sırasına dön",
   "The list has changed.": "Liste değişti.",
   Seeders: "Seed",
-  "Harbor's pick": "Harbor'ın seçimi",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern, görseli ve filtreleri yana, tüm kaynakları ise sütun başlıklarından sıraladığınız tek bir listeye yerleştirir.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "Harbor Modern'de dosya adlarını tam olarak, dosya adı olmayan yerlerde ise eklentinin tüm açıklamasını gösterir.",
+  "Pier's pick": "Pier'in seçimi",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "Pier Modern, görseli ve filtreleri yana, tüm kaynakları ise sütun başlıklarından sıraladığınız tek bir listeye yerleştirir.",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "Pier Modern'de dosya adlarını tam olarak, dosya adı olmayan yerlerde ise eklentinin tüm açıklamasını gösterir.",
   "Artwork behind the picker": "Seçicinin arkasında görsel",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "İçeriğin görselini tüm seçicinin arkasında yavaşça belirtir. Yalnızca Harbor Modern.",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "İçeriğin görselini tüm seçicinin arkasında yavaşça belirtir. Yalnızca Pier Modern.",
 };
 
 export default pickerModern;

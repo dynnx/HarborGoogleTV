@@ -343,7 +343,7 @@ export function AdvancedMpvSection() {
                 </div>
                 <p className="max-w-[76ch] text-[13.5px] leading-relaxed text-ink-muted">
                   {t(
-                    'When configuring custom HDR directives in mpv.conf (such as target-peak, tone-mapping, or inverse-tone-mapping) or loading custom GLSL shaders (such as HDR-Toys or custom tone-mappers), ensure your HDR mode is set to "Default" under Player & quality → Player engine rather than "Tonemap to SDR" or "True HDR". Harbor\'s built-in tonemapping and HDR window modes inject automated color management flags that will override, conflict with, or double-process your custom shaders and directives. Selecting "Default" lets vanilla mpv hand full, unhindered control to your custom configuration.',
+                    'When configuring custom HDR directives in mpv.conf (such as target-peak, tone-mapping, or inverse-tone-mapping) or loading custom GLSL shaders (such as HDR-Toys or custom tone-mappers), ensure your HDR mode is set to "Default" under Player & quality → Player engine rather than "Tonemap to SDR" or "True HDR". Pier\'s built-in tonemapping and HDR window modes inject automated color management flags that will override, conflict with, or double-process your custom shaders and directives. Selecting "Default" lets vanilla mpv hand full, unhindered control to your custom configuration.',
                   )}
                 </p>
               </div>
@@ -421,7 +421,7 @@ export function AdvancedMpvSection() {
             )}
             {mpvCheck.valid === 0 && mpvCheck.skipped === 0 && (
               <span className="text-ink-subtle">
-                {t("No custom options. Harbor uses your video settings.")}
+                {t("No custom options. Pier uses your video settings.")}
               </span>
             )}
           </p>
@@ -514,7 +514,7 @@ export function AdvancedMpvSection() {
             )}
             {inputCheck.valid === 0 && inputCheck.skipped === 0 && (
               <span className="text-ink-subtle">
-                {t("No custom bindings defined. Harbor uses default hotkeys.")}
+                {t("No custom bindings defined. Pier uses default hotkeys.")}
               </span>
             )}
           </p>
@@ -630,7 +630,7 @@ UP add volume 2`}
                       type="button"
                       onClick={() => setRemovingItem({ item: shader, type: "shader" })}
                       className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-muted transition hover:bg-rose-500/20 hover:text-rose-400"
-                      title={t("Remove shader from Harbor")}
+                      title={t("Remove shader from Pier")}
                     >
                       <Trash2 size={15} />
                     </button>
@@ -757,7 +757,7 @@ UP add volume 2`}
                       type="button"
                       onClick={() => setRemovingItem({ item: script, type: "script" })}
                       className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-muted transition hover:bg-rose-500/20 hover:text-rose-400"
-                      title={t("Remove script from Harbor")}
+                      title={t("Remove script from Pier")}
                     >
                       <Trash2 size={15} />
                     </button>
@@ -936,14 +936,14 @@ function RemovalConfirmationModal({
             <Trash2 size={20} />
           </div>
           <div className="flex flex-col">
-            <h3 className="text-[16px] font-bold text-ink">{t("Remove from Harbor?")}</h3>
+            <h3 className="text-[16px] font-bold text-ink">{t("Remove from Pier?")}</h3>
             <span className="text-[12px] text-ink-muted truncate max-w-[280px]">{itemName}</span>
           </div>
         </div>
 
         <p className="text-[13.5px] leading-relaxed text-ink-muted">
           {t(
-            "This will remove the file reference from Harbor's settings. The real file on your disk will remain completely untouched.",
+            "This will remove the file reference from Pier's settings. The real file on your disk will remain completely untouched.",
           )}
         </p>
 
@@ -1123,7 +1123,7 @@ function CodeEditorModal({
               type="button"
               onClick={onRemoveRequest}
               className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-subtle transition hover:bg-rose-500/20 hover:text-rose-400"
-              title={t("Remove file from Harbor")}
+              title={t("Remove file from Pier")}
             >
               <Trash2 size={16} />
             </button>

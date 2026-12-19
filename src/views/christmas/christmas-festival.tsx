@@ -296,7 +296,7 @@ export function FestivalHero({ date, onOpen }: { date: Date; onOpen: Open }) {
 
       <div className="xf-hero-copy">
         <div className="xf-brand">
-          <span>Harbor</span>
+          <span>Pier</span>
           <h1>{t("christmas.festival.title")}</h1>
         </div>
         <div className="xf-overline">

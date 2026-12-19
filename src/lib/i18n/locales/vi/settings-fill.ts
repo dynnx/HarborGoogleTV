@@ -14,16 +14,16 @@ const settingsFill: Record<string, string> = {
     "Có thể dùng mọi ID mô hình từ console.groq.com/docs/models tại đây.",
   "Any model id from openrouter.ai/models works here, including :free variants.":
     "Có thể dùng mọi ID mô hình từ openrouter.ai/models tại đây, kể cả các biến thể :free.",
-  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Harbor.":
-    'Các tệp của SVP đã có nhưng không thể tải công cụ VapourSynth ({err}). Nguyên nhân thường là mục VapourSynth đã lỗi thời hoặc thiếu Microsoft VC++ runtime. Hãy cài đặt lại SVP hoặc cài phiên bản "Visual C++ Redistributable (x64)" mới nhất từ Microsoft, rồi mở lại Harbor.',
-  "Smooth motion runs on the bundled mpv engine in the Harbor desktop app. It has no effect in the browser.":
-    "Chuyển động mượt chạy trên công cụ mpv tích hợp trong ứng dụng Harbor dành cho máy tính. Tính năng này không có tác dụng trong trình duyệt.",
+  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Pier.":
+    'Các tệp của SVP đã có nhưng không thể tải công cụ VapourSynth ({err}). Nguyên nhân thường là mục VapourSynth đã lỗi thời hoặc thiếu Microsoft VC++ runtime. Hãy cài đặt lại SVP hoặc cài phiên bản "Visual C++ Redistributable (x64)" mới nhất từ Microsoft, rồi mở lại Pier.',
+  "Smooth motion runs on the bundled mpv engine in the Pier desktop app. It has no effect in the browser.":
+    "Chuyển động mượt chạy trên công cụ mpv tích hợp trong ứng dụng Pier dành cho máy tính. Tính năng này không có tác dụng trong trình duyệt.",
   "Subtitle auto-sync": "Tự động đồng bộ phụ đề",
-  "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
-    "Harbor tự căn thời gian của mọi phụ đề ngoài bị lệch theo âm thanh. Tính năng hoạt động trên trình phát mpv và không thay đổi các track nhúng vì chúng đã được đồng bộ.",
+  "Pier times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
+    "Pier tự căn thời gian của mọi phụ đề ngoài bị lệch theo âm thanh. Tính năng hoạt động trên trình phát mpv và không thay đổi các track nhúng vì chúng đã được đồng bộ.",
   "Auto-sync subtitles": "Tự động đồng bộ phụ đề",
-  "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own. Off by default.":
-    "Khi phụ đề xuất hiện sớm hoặc muộn, Harbor sẽ phân tích lời thoại và tự điều chỉnh thời gian. Mặc định tắt.",
+  "When a subtitle runs early or late, Pier measures the speech and corrects the timing on its own. Off by default.":
+    "Khi phụ đề xuất hiện sớm hoặc muộn, Pier sẽ phân tích lời thoại và tự điều chỉnh thời gian. Mặc định tắt.",
   "Let structural tiers auto-apply": "Cho phép tự động áp dụng các cấp cấu trúc",
   "Identity matches from content hashing and the community database always apply on their own. Timing worked out from the audio only offers a fix until it has earned trust. Turn this on to let those audio-derived fixes apply automatically too.":
     "Các kết quả khớp danh tính từ hàm băm nội dung và cơ sở dữ liệu cộng đồng luôn tự động được áp dụng. Căn thời gian chỉ dựa trên âm thanh chỉ đưa ra bản sửa tạm thời cho đến khi đủ độ tin cậy. Bật tùy chọn này để các bản sửa dựa trên âm thanh đó cũng tự động được áp dụng.",
@@ -31,11 +31,11 @@ const settingsFill: Record<string, string> = {
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "Liên tục theo dõi trong khi phát và nhẹ nhàng căn lại thời gian nếu phụ đề bị lệch đồng bộ giữa chừng.",
   "Smart resync with speech recognition": "Đồng bộ lại thông minh bằng nhận dạng giọng nói",
-  "For the hardest files and the Try again button, Harbor transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
-    "Với những tệp khó xử lý nhất và nút Thử lại, Harbor chép lời một đoạn hội thoại ngắn ngay trên thiết bị rồi căn phụ đề theo lời nói thực tế. Cần bản dựng có tính năng asr-whisper và sẽ tải xuống một mô hình nhỏ trong lần sử dụng đầu tiên.",
+  "For the hardest files and the Try again button, Pier transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
+    "Với những tệp khó xử lý nhất và nút Thử lại, Pier chép lời một đoạn hội thoại ngắn ngay trên thiết bị rồi căn phụ đề theo lời nói thực tế. Cần bản dựng có tính năng asr-whisper và sẽ tải xuống một mô hình nhỏ trong lần sử dụng đầu tiên.",
   "Community sync": "Đồng bộ cộng đồng",
-  "A good correction only has to be found once. Harbor can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
-    "Một bản sửa tốt chỉ cần được tìm ra một lần. Harbor có thể chia sẻ các bản sửa đã xác minh để người tiếp theo dùng cùng tệp và phụ đề nhận kết quả tức thì. Bản ghi được định danh bằng dấu vân tay đã thêm salt, tuyệt đối không dùng tệp hay thông tin cá nhân của bạn.",
+  "A good correction only has to be found once. Pier can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
+    "Một bản sửa tốt chỉ cần được tìm ra một lần. Pier có thể chia sẻ các bản sửa đã xác minh để người tiếp theo dùng cùng tệp và phụ đề nhận kết quả tức thì. Bản ghi được định danh bằng dấu vân tay đã thêm salt, tuyệt đối không dùng tệp hay thông tin cá nhân của bạn.",
   "Use community corrections": "Dùng bản sửa từ cộng đồng",
   "Check the shared database first. When this exact subtitle has already been synced by someone else, yours snaps into place with no analysis.":
     "Kiểm tra cơ sở dữ liệu dùng chung trước. Nếu phụ đề chính xác này đã được người khác đồng bộ, phụ đề của bạn sẽ khớp ngay mà không cần phân tích.",
@@ -46,24 +46,24 @@ const settingsFill: Record<string, string> = {
   "Private mode": "Chế độ riêng tư",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "Không bao giờ liên hệ với máy chủ cộng đồng theo bất kỳ chiều nào. Thiết bị này sẽ không tra cứu hay đóng góp bất kỳ dữ liệu nào.",
-  "Harbor ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Harbor.":
-    "Harbor cung cấp biểu tượng cúp trung tính cho mọi giải thưởng. Cài đặt gói biểu tượng hoặc tải ảnh riêng lên cho từng giải để cá nhân hóa. Các gói do người tạo tự lưu trữ, vì vậy hình ảnh thuộc về họ và không được đóng gói cùng Harbor.",
+  "Pier ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Pier.":
+    "Pier cung cấp biểu tượng cúp trung tính cho mọi giải thưởng. Cài đặt gói biểu tượng hoặc tải ảnh riêng lên cho từng giải để cá nhân hóa. Các gói do người tạo tự lưu trữ, vì vậy hình ảnh thuộc về họ và không được đóng gói cùng Pier.",
   "View community award packs": "Xem các gói giải thưởng cộng đồng",
   "Icon packs and single-award art from the community":
     "Gói biểu tượng và hình ảnh cho từng giải thưởng từ cộng đồng",
   "Upload an image per award, or name your zip files after the ID shown under each one (tap to copy). Natural names work too, so best_soundtrack, movie_of_the_year, etc. still match.":
     "Tải lên một ảnh cho mỗi giải thưởng, hoặc đặt tên các tệp zip theo ID hiển thị bên dưới từng giải (chạm để sao chép). Tên tự nhiên cũng được hỗ trợ, nên best_soundtrack, movie_of_the_year, v.v. vẫn sẽ khớp.",
-  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Harbor only stores the URLs you install, never the images.":
-    "Gói giải thưởng gồm một tệp JSON duy nhất cùng các ảnh mà tệp đó trỏ tới. Lưu trữ cả hai ở bất kỳ nơi công khai nào (máy chủ riêng, kho GitHub, v.v.) rồi chia sẻ URL của JSON. Harbor chỉ lưu các URL bạn cài đặt, không bao giờ lưu ảnh.",
+  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Pier only stores the URLs you install, never the images.":
+    "Gói giải thưởng gồm một tệp JSON duy nhất cùng các ảnh mà tệp đó trỏ tới. Lưu trữ cả hai ở bất kỳ nơi công khai nào (máy chủ riêng, kho GitHub, v.v.) rồi chia sẻ URL của JSON. Pier chỉ lưu các URL bạn cài đặt, không bao giờ lưu ảnh.",
   "Each key above is an award ID. Any key you omit falls back to the default trophy (or a lower-priority pack). The full list of IDs is every award shown in the grid above.":
     "Mỗi khóa bên trên là một ID giải thưởng. Khóa nào bị bỏ qua sẽ dùng cúp mặc định (hoặc gói có mức ưu tiên thấp hơn). Danh sách ID đầy đủ gồm mọi giải thưởng hiển thị trong lưới bên trên.",
-  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Harbor matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
-    'Đặt tên từng tệp ảnh theo ID giải thưởng, cho chúng vào tệp .zip rồi dùng "Nhập gói .zip" bên trên. Không cần JSON hay dịch vụ lưu trữ. Harbor sẽ ghép từng tệp với giải thưởng tương ứng, lưu cục bộ, đổi kích thước và bỏ qua mọi tệp không nhận dạng được.',
+  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Pier matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
+    'Đặt tên từng tệp ảnh theo ID giải thưởng, cho chúng vào tệp .zip rồi dùng "Nhập gói .zip" bên trên. Không cần JSON hay dịch vụ lưu trữ. Pier sẽ ghép từng tệp với giải thưởng tương ứng, lưu cục bộ, đổi kích thước và bỏ qua mọi tệp không nhận dạng được.',
   "Watched badge": "Huy hiệu đã xem",
   "How episodes are grouped for shows and anime. TVDB is the default: it gives the arc, DVD, and absolute orderings anime fans expect, with no key needed. TMDB keeps the plain aired order. Either way, every episode still plays and marks watched the same.":
     "Cách nhóm các tập của phim bộ và anime. TVDB là mặc định: cung cấp thứ tự theo mạch truyện, DVD và thứ tự tuyệt đối mà người hâm mộ anime mong đợi, không cần khóa. TMDB giữ nguyên thứ tự phát sóng thông thường. Dù chọn cách nào, mọi tập vẫn phát và được đánh dấu đã xem như nhau.",
-  "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Harbor's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":
-    "Biến nút mùa thành một bảng đầy đủ: các thẻ thứ tự (Phát sóng, DVD, Tuyệt đối và mọi thứ tự mà phim có) cùng bảng mùa hiển thị khoảng ngày phát sóng và số tập. Được bật mặc định cho anime qua dịch vụ TVDB của Harbor, không cần khóa. Thêm khóa TVDB riêng để dùng cho phim bộ thông thường.",
+  "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Pier's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":
+    "Biến nút mùa thành một bảng đầy đủ: các thẻ thứ tự (Phát sóng, DVD, Tuyệt đối và mọi thứ tự mà phim có) cùng bảng mùa hiển thị khoảng ngày phát sóng và số tập. Được bật mặc định cho anime qua dịch vụ TVDB của Pier, không cần khóa. Thêm khóa TVDB riêng để dùng cho phim bộ thông thường.",
   'When Esc would close the player, show a quick confirm first. You can tick "Don\'t ask me again" in that prompt to always leave on Esc.':
     'Khi Esc sắp đóng trình phát, trước tiên hãy hiện xác nhận nhanh. Bạn có thể chọn "Đừng hỏi lại" trong lời nhắc đó để Esc luôn thoát ngay.',
   "Short seek (Shift + arrows)": "Tua ngắn (Shift + phím mũi tên)",
@@ -85,8 +85,8 @@ const settingsFill: Record<string, string> = {
   "Poster shine on hover": "Hiệu ứng sáng poster khi di chuột",
   "A subtle tvOS style light sweep across a poster when you hover it. Off by default; the card lift stays either way.":
     "Hiệu ứng ánh sáng lướt nhẹ kiểu tvOS trên poster khi bạn di chuột qua. Mặc định tắt; hiệu ứng nâng thẻ vẫn luôn được giữ nguyên.",
-  "Looking for Harbor in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
-    "Bạn đang tìm Harbor trong trình duyệt, điều khiển từ xa trên điện thoại hoặc điều khiển từ xa cho trình đọc manga? Chúng đã được chuyển sang trang Điều khiển từ xa.",
+  "Looking for Pier in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
+    "Bạn đang tìm Pier trong trình duyệt, điều khiển từ xa trên điện thoại hoặc điều khiển từ xa cho trình đọc manga? Chúng đã được chuyển sang trang Điều khiển từ xa.",
   "X-Ray (experimental)": "X-Ray (thử nghiệm)",
   "Amazon-style X-Ray: open the cast while you watch and tap anyone for their bio and everything they have been in. On-device face matching to show who is on screen is coming next. Off by default.":
     "X-Ray kiểu Amazon: mở danh sách diễn viên khi đang xem và nhấn vào bất kỳ ai để xem tiểu sử cùng mọi tác phẩm họ từng tham gia. Tính năng đối chiếu khuôn mặt ngay trên thiết bị để cho biết ai đang xuất hiện trên màn hình sẽ sớm ra mắt. Mặc định tắt.",
@@ -106,10 +106,10 @@ const settingsFill: Record<string, string> = {
   "After 3": "Sau 3 tập",
   "After 4": "Sau 4 tập",
   "After 5": "Sau 5 tập",
-  "Remotes are served by the desktop app. Open these settings on your computer's Harbor to get the links.":
-    "Các điều khiển từ xa do ứng dụng máy tính cung cấp. Mở phần cài đặt này trong Harbor trên máy tính để lấy liên kết.",
-  "Harbor on other devices": "Harbor trên thiết bị khác",
-  "Serve Harbor on your network": "Cung cấp Harbor trên mạng của bạn",
+  "Remotes are served by the desktop app. Open these settings on your computer's Pier to get the links.":
+    "Các điều khiển từ xa do ứng dụng máy tính cung cấp. Mở phần cài đặt này trong Pier trên máy tính để lấy liên kết.",
+  "Pier on other devices": "Pier trên thiết bị khác",
+  "Serve Pier on your network": "Cung cấp Pier trên mạng của bạn",
   "One switch powers everything on this page: the web app, the phone remote, and the manga reader remote.":
     "Một công tắc bật mọi tính năng trên trang này: ứng dụng web, điều khiển từ xa bằng điện thoại và điều khiển từ xa cho trình đọc manga.",
   "Phone remote": "Điều khiển từ xa bằng điện thoại",
@@ -122,17 +122,17 @@ const settingsFill: Record<string, string> = {
     "Bật công tắc phía trên để địa chỉ điều khiển từ xa bằng điện thoại và điều khiển từ xa cho trình đọc manga xuất hiện tại đây.",
   "On a beta that's giving you trouble? Pick an earlier build below and run its installer over your current copy. Your library, settings, and downloads all stay put.":
     "Bản beta đang gây lỗi? Chọn một bản dựng cũ hơn bên dưới rồi chạy trình cài đặt đè lên bản hiện tại. Thư viện, cài đặt và nội dung tải xuống vẫn được giữ nguyên.",
-  "Picture shaders run on the bundled mpv engine in the Harbor desktop app. They have no effect in the browser.":
-    "Shader hình ảnh chạy trên công cụ mpv tích hợp trong ứng dụng Harbor cho máy tính. Chúng không có tác dụng trong trình duyệt.",
+  "Picture shaders run on the bundled mpv engine in the Pier desktop app. They have no effect in the browser.":
+    "Shader hình ảnh chạy trên công cụ mpv tích hợp trong ứng dụng Pier cho máy tính. Chúng không có tác dụng trong trình duyệt.",
   "Download the desktop app to use shaders.": "Tải ứng dụng máy tính để dùng shader.",
   "More picture shaders": "Thêm shader hình ảnh",
-  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
-    "Các trình nâng cấp độ phân giải bằng mạng nơ-ron, tăng độ nét và ánh xạ tông màu HDR được chuyển sang mpv. Mỗi shader do tác giả lưu trữ, không được tích hợp vào Harbor. Hãy tải các shader bạn muốn; Harbor sẽ xâu chuỗi chúng theo đúng thứ tự và áp dụng trong trình phát.",
+  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Pier. Download the ones you want; Pier chains them in the right order and applies them in the player.":
+    "Các trình nâng cấp độ phân giải bằng mạng nơ-ron, tăng độ nét và ánh xạ tông màu HDR được chuyển sang mpv. Mỗi shader do tác giả lưu trữ, không được tích hợp vào Pier. Hãy tải các shader bạn muốn; Pier sẽ xâu chuỗi chúng theo đúng thứ tự và áp dụng trong trình phát.",
   Cleared: "Đã xóa",
   "Sure?": "Chắc chứ?",
   "Storage overview": "Tổng quan bộ nhớ",
-  "Everything Harbor saves lives on this computer. If space runs low, clear a cache below; Harbor rebuilds them as you browse.":
-    "Mọi dữ liệu Harbor lưu đều nằm trên máy tính này. Nếu sắp hết dung lượng, hãy xóa một bộ nhớ đệm bên dưới; Harbor sẽ tạo lại khi bạn duyệt nội dung.",
+  "Everything Pier saves lives on this computer. If space runs low, clear a cache below; Pier rebuilds them as you browse.":
+    "Mọi dữ liệu Pier lưu đều nằm trên máy tính này. Nếu sắp hết dung lượng, hãy xóa một bộ nhớ đệm bên dưới; Pier sẽ tạo lại khi bạn duyệt nội dung.",
   "App storage": "Bộ nhớ ứng dụng",
   "{quota} available": "Còn trống {quota}",
   "Settings storage": "Bộ nhớ cài đặt",
@@ -149,8 +149,8 @@ const settingsFill: Record<string, string> = {
   "Parsed playlists, program guide, and series info. Re-downloads on next open.":
     "Danh sách phát, lịch chương trình và thông tin phim bộ đã phân tích. Sẽ tải lại vào lần mở tiếp theo.",
   "Dead stream marks": "Dấu luồng hỏng",
-  "Sources Harbor flagged as broken. Clear to give them another chance.":
-    "Các nguồn bị Harbor đánh dấu là hỏng. Xóa để thử lại các nguồn này.",
+  "Sources Pier flagged as broken. Clear to give them another chance.":
+    "Các nguồn bị Pier đánh dấu là hỏng. Xóa để thử lại các nguồn này.",
   "Continue Watching suggestions cache": "Bộ nhớ đệm đề xuất Xem tiếp",
   "Resurface picks for the home rail. Rebuilds overnight.":
     "Đưa lại các nội dung đề xuất lên hàng nội dung trang chủ. Được tạo lại qua đêm.",
@@ -172,11 +172,11 @@ const settingsFill: Record<string, string> = {
   "None installed yet. Add Stremio subtitle addons under Streaming sources.":
     "Chưa cài đặt tiện ích nào. Thêm tiện ích bổ sung phụ đề Stremio trong Nguồn phát trực tuyến.",
   "Subtitle sources": "Nguồn phụ đề",
-  "Harbor searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
-    "Harbor tìm kiếm đồng thời trong mọi nguồn bạn bật, sau đó hợp nhất và loại bỏ kết quả trùng lặp thành một danh sách gọn gàng. Tắt nguồn để ngừng lấy dữ liệu từ nguồn đó.",
+  "Pier searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
+    "Pier tìm kiếm đồng thời trong mọi nguồn bạn bật, sau đó hợp nhất và loại bỏ kết quả trùng lặp thành một danh sách gọn gàng. Tắt nguồn để ngừng lấy dữ liệu từ nguồn đó.",
   OpenSubtitles: "OpenSubtitles",
-  "Harbor's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
-    "Tính năng tìm kiếm OpenSubtitles tích hợp của Harbor, được bật theo mặc định. Nếu bạn cài đặt tiện ích bổ sung OpenSubtitles, tính năng này sẽ tự động nhường chỗ để kết quả không bao giờ bị trùng lặp.",
+  "Pier's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
+    "Tính năng tìm kiếm OpenSubtitles tích hợp của Pier, được bật theo mặc định. Nếu bạn cài đặt tiện ích bổ sung OpenSubtitles, tính năng này sẽ tự động nhường chỗ để kết quả không bao giờ bị trùng lặp.",
   Wyzie: "Wyzie",
   "Search the Wyzie community subtitle index. Requires an API key.":
     "Tìm trong chỉ mục phụ đề cộng đồng Wyzie. Cần khóa API.",
@@ -204,8 +204,8 @@ const settingsFill: Record<string, string> = {
     "Phóng đại nhẹ các áp phích lân cận khi bạn di chuyển qua một hàng áp phích, giống như thanh Dock. Tắt theo mặc định.",
   "Liquid Glass": "Kính lỏng",
   "Use liquid glass": "Dùng kính lỏng",
-  "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Harbor.":
-    "Dùng kính lỏng cho ô tìm kiếm dạng viên thuốc và các mũi tên cuộn hàng. Các cài đặt giao diện bên dưới được dùng chung cho mọi bề mặt kính trong Harbor.",
+  "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Pier.":
+    "Dùng kính lỏng cho ô tìm kiếm dạng viên thuốc và các mũi tên cuộn hàng. Các cài đặt giao diện bên dưới được dùng chung cho mọi bề mặt kính trong Pier.",
   "Enhanced liquid glass": "Kính lỏng nâng cao",
   "A richer glass treatment. May look better while using more graphics resources.":
     "Hiệu ứng kính phong phú hơn. Có thể đẹp hơn nhưng dùng nhiều tài nguyên đồ họa hơn.",
@@ -213,12 +213,12 @@ const settingsFill: Record<string, string> = {
   "Glass blur": "Độ nhòe của kính",
   "Glass tint": "Màu phủ kính",
   "Featured source": "Nguồn nổi bật",
-  "What fills the hero. Trending is a fresh top list from Harbor, refreshed through the day. Classic uses your own Home rows.":
-    "Nội dung hiển thị trong vùng nổi bật. Thịnh hành là danh sách hàng đầu mới nhất từ Harbor, được cập nhật trong ngày. Cổ điển dùng các hàng Trang chủ của riêng bạn.",
+  "What fills the hero. Trending is a fresh top list from Pier, refreshed through the day. Classic uses your own Home rows.":
+    "Nội dung hiển thị trong vùng nổi bật. Thịnh hành là danh sách hàng đầu mới nhất từ Pier, được cập nhật trong ngày. Cổ điển dùng các hàng Trang chủ của riêng bạn.",
   Classic: "Cổ điển",
   Screensaver: "Trình bảo vệ màn hình",
-  "When Harbor sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.":
-    "Khi Harbor không hoạt động ở màn hình trước, ứng dụng sẽ lần lượt hiển thị các phông nền điện ảnh cùng đồng hồ và nội dung thịnh hành. Bất kỳ thao tác di chuyển hoặc phím nào cũng sẽ đưa bạn trở lại. Tắt theo mặc định.",
+  "When Pier sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.":
+    "Khi Pier không hoạt động ở màn hình trước, ứng dụng sẽ lần lượt hiển thị các phông nền điện ảnh cùng đồng hồ và nội dung thịnh hành. Bất kỳ thao tác di chuyển hoặc phím nào cũng sẽ đưa bạn trở lại. Tắt theo mặc định.",
   "Ambient screensaver": "Trình bảo vệ màn hình sống động",
   "Start after": "Bắt đầu sau",
   "3 min": "3 phút",
@@ -226,27 +226,27 @@ const settingsFill: Record<string, string> = {
   "10 min": "10 phút",
   "15 min": "15 phút",
   "Moving the window": "Di chuyển cửa sổ",
-  "Choose where you can grab Harbor to drag it around your screen.":
-    "Chọn vị trí bạn có thể nắm giữ Harbor để kéo ứng dụng quanh màn hình.",
+  "Choose where you can grab Pier to drag it around your screen.":
+    "Chọn vị trí bạn có thể nắm giữ Pier để kéo ứng dụng quanh màn hình.",
   "Native-style hybrid bar": "Thanh kết hợp kiểu nguyên bản",
-  "Turn off the native window title bar above to use Harbor's hybrid bar instead.":
-    "Tắt thanh tiêu đề cửa sổ nguyên bản ở trên để dùng thanh kết hợp của Harbor.",
-  "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
-    "Đặt các nút cửa sổ gọn gàng, trông như nguyên bản vào góc trên cùng, kèm nhãn khi di chuột. Trên macOS, chúng trở thành các chấm đèn giao thông. Hòa vào Harbor nhưng vẫn mang cảm giác như thanh tiêu đề của chính hệ thống.",
+  "Turn off the native window title bar above to use Pier's hybrid bar instead.":
+    "Tắt thanh tiêu đề cửa sổ nguyên bản ở trên để dùng thanh kết hợp của Pier.",
+  "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Pier while feeling like your system's own title bar.":
+    "Đặt các nút cửa sổ gọn gàng, trông như nguyên bản vào góc trên cùng, kèm nhãn khi di chuột. Trên macOS, chúng trở thành các chấm đèn giao thông. Hòa vào Pier nhưng vẫn mang cảm giác như thanh tiêu đề của chính hệ thống.",
   "Frost the top bar on scroll": "Làm mờ thanh trên cùng khi cuộn",
   "As you scroll, the top bar frosts over the content beneath it. Off by default; it uses a blur, so leave it off on lower-end machines.":
     "Khi bạn cuộn, thanh trên cùng sẽ phủ hiệu ứng kính mờ lên nội dung bên dưới. Tắt theo mặc định; tính năng này dùng hiệu ứng làm nhòe, vì vậy nên tắt trên máy cấu hình thấp.",
   "Top-right controls": "Điều khiển góc trên bên phải",
-  "The operating system draws native window controls, so Harbor cannot change their appearance.":
-    "Hệ điều hành hiển thị các nút điều khiển cửa sổ nguyên bản nên Harbor không thể thay đổi giao diện của chúng.",
+  "The operating system draws native window controls, so Pier cannot change their appearance.":
+    "Hệ điều hành hiển thị các nút điều khiển cửa sổ nguyên bản nên Pier không thể thay đổi giao diện của chúng.",
   "Choose how Watch Together and the minimize, maximize, and close buttons look. Liquid glass replaces the clean transparent controls.":
     "Chọn giao diện cho Xem cùng nhau và các nút thu nhỏ, phóng to, đóng. Kính lỏng thay thế các nút điều khiển trong suốt, tối giản.",
   "Clean transparent": "Trong suốt gọn gàng",
   "Liquid glass": "Kính lỏng",
   Filled: "Tô đầy",
   "Drag the window from anywhere": "Kéo cửa sổ từ bất kỳ đâu",
-  "Move Harbor by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
-    "Di chuyển Harbor bằng cách kéo bất kỳ vùng trống nào trên trang, không chỉ thanh trên cùng. Tắt tùy chọn này để thao tác nhấp trong trang không làm cửa sổ xê dịch.",
+  "Move Pier by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
+    "Di chuyển Pier bằng cách kéo bất kỳ vùng trống nào trên trang, không chỉ thanh trên cùng. Tắt tùy chọn này để thao tác nhấp trong trang không làm cửa sổ xê dịch.",
   "Stream priority": "Ưu tiên luồng phát",
   "Results from addons higher in this list come first. If one finds nothing, the next fills in.":
     "Kết quả từ các tiện ích bổ sung ở vị trí cao hơn trong danh sách này sẽ xuất hiện trước. Nếu một tiện ích không tìm thấy gì, tiện ích tiếp theo sẽ bổ sung.",
@@ -258,8 +258,8 @@ const settingsFill: Record<string, string> = {
   "{n} addons don't provide streams and aren't listed.":
     "{n} tiện ích bổ sung không cung cấp luồng phát nên không có trong danh sách.",
   "Moved {name} to position {n} of {total}": "Đã chuyển {name} đến vị trí {n} trên {total}",
-  "Harbor ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
-    "Cách xếp hạng của Harbor đưa các nguồn có điểm cao nhất lên trước. Thứ tự tiện ích bổ sung giữ nguyên thứ tự kết quả do từng tiện ích trả về, giống như ứng dụng Stremio và Vidi. Mục ưu tiên luồng phát bên dưới quyết định tiện ích nào đứng đầu trong cả hai chế độ.",
+  "Pier ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
+    "Cách xếp hạng của Pier đưa các nguồn có điểm cao nhất lên trước. Thứ tự tiện ích bổ sung giữ nguyên thứ tự kết quả do từng tiện ích trả về, giống như ứng dụng Stremio và Vidi. Mục ưu tiên luồng phát bên dưới quyết định tiện ích nào đứng đầu trong cả hai chế độ.",
   "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream. Off by default.":
     "Nếu luồng phát không bắt đầu kịp thời (nguồn không hoạt động hoặc tiện ích bổ sung gặp sự cố), tự động thử luồng phát khả dụng tiếp theo. Mặc định tắt.",
   "How long to wait first": "Thời gian chờ ban đầu",
@@ -267,8 +267,8 @@ const settingsFill: Record<string, string> = {
     "Các tiện ích bổ sung chậm và nguồn P2P thường cần hơn 10 giây để bắt đầu. Hãy tăng thời gian này nếu luồng phát bị bỏ qua trước khi có đủ thời gian kết nối.",
   "{n} sec": "{n} giây",
   "Only start the P2P engine when needed": "Chỉ khởi động công cụ P2P khi cần",
-  "Harbor normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
-    "Harbor thường khởi động công cụ P2P ngay khi mở ứng dụng để luồng P2P đầu tiên kết nối nhanh hơn. Việc này duy trì một nút DHT hoạt động và giao tiếp với mạng ngay cả khi bạn không xem gì. Bật tùy chọn này nếu đang dùng kết nối tính phí theo lưu lượng hoặc bị giới hạn: khi đó công cụ chỉ khởi động khi bạn thực sự phát luồng P2P lần đầu. Có hiệu lực từ lần khởi động tiếp theo.",
+  "Pier normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
+    "Pier thường khởi động công cụ P2P ngay khi mở ứng dụng để luồng P2P đầu tiên kết nối nhanh hơn. Việc này duy trì một nút DHT hoạt động và giao tiếp với mạng ngay cả khi bạn không xem gì. Bật tùy chọn này nếu đang dùng kết nối tính phí theo lưu lượng hoặc bị giới hạn: khi đó công cụ chỉ khởi động khi bạn thực sự phát luồng P2P lần đầu. Có hiệu lực từ lần khởi động tiếp theo.",
   "What fullscreen does": "Chế độ toàn màn hình hoạt động thế nào",
   "True fullscreen covers the whole screen and hides the taskbar. Maximize fills the screen but keeps the taskbar and title bar, so you can still switch apps.":
     "Toàn màn hình thực sự phủ kín toàn bộ màn hình và ẩn thanh tác vụ. Phóng to lấp đầy màn hình nhưng vẫn giữ thanh tác vụ và thanh tiêu đề để bạn vẫn có thể chuyển ứng dụng.",
@@ -281,8 +281,8 @@ const settingsFill: Record<string, string> = {
   "Show a second subtitle in another language at the same time. Handy when you are learning a language: keep the one you are learning as your main subtitle, and put your own language here.":
     "Hiển thị đồng thời phụ đề thứ hai bằng ngôn ngữ khác. Hữu ích khi học ngoại ngữ: đặt ngôn ngữ đang học làm phụ đề chính và chọn ngôn ngữ của bạn tại đây.",
   "Second subtitle language": "Ngôn ngữ phụ đề thứ hai",
-  "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
-    "Harbor tự động tải phụ đề này khi có bản phụ đề bằng ngôn ngữ đó. Bạn cũng có thể đặt hoặc xóa phụ đề thứ hai cho từng video trong menu phụ đề của trình phát.",
+  "Pier loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
+    "Pier tự động tải phụ đề này khi có bản phụ đề bằng ngôn ngữ đó. Bạn cũng có thể đặt hoặc xóa phụ đề thứ hai cho từng video trong menu phụ đề của trình phát.",
   "Where it shows": "Vị trí hiển thị",
   "Top of the screen": "Đầu màn hình",
   "Above the main line": "Phía trên dòng chính",
@@ -307,10 +307,10 @@ const settingsFill: Record<string, string> = {
     "Bao gồm Comet, MediaFusion, AIOStreams, StremThru, Jackettio và nhiều tiện ích khác, cùng tài khoản TorBox và Usenet. Không cần Docker, máy chủ hay cấu hình.",
   "Support Harbor": "Hỗ trợ Harbor",
   "Who keeps this running": "Ai duy trì dịch vụ này",
-  "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":
-    "Hệ thống backend của Harbor chạy trên ElfHosted. Họ đã chủ động đảm nhận việc này mà không cần ai đề nghị, còn Harbor chưa bao giờ thu phí bất kỳ thứ gì.",
-  "If you want to put money somewhere and you use Harbor, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Harbor depends on stay paid for.":
-    "Nếu muốn đóng góp tài chính và đang dùng Harbor, đăng ký ElfHosted là cách hữu ích nhất. Bạn nhận được một phiên bản được quản lý, đồng thời chi phí cho các máy chủ mà Harbor phụ thuộc vào vẫn được duy trì.",
+  "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
+    "Hệ thống backend của Pier chạy trên ElfHosted. Họ đã chủ động đảm nhận việc này mà không cần ai đề nghị, còn Pier chưa bao giờ thu phí bất kỳ thứ gì.",
+  "If you want to put money somewhere and you use Pier, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Pier depends on stay paid for.":
+    "Nếu muốn đóng góp tài chính và đang dùng Pier, đăng ký ElfHosted là cách hữu ích nhất. Bạn nhận được một phiên bản được quản lý, đồng thời chi phí cho các máy chủ mà Pier phụ thuộc vào vẫn được duy trì.",
   "Browse ElfHosted": "Khám phá ElfHosted",
   "One-off donation": "Quyên góp một lần",
   "Donating to Harbor": "Quyên góp cho Harbor",
@@ -319,21 +319,21 @@ const settingsFill: Record<string, string> = {
   "People have offered plenty of times and the answer has stayed no. If you were going to send something, send it to ElfHosted above so the infrastructure stays up, or to one of the charities below. Both do more good than paying me would.":
     "Nhiều người đã đề nghị không ít lần và câu trả lời vẫn luôn là không. Nếu định gửi tiền, hãy gửi cho ElfHosted ở trên để duy trì cơ sở hạ tầng, hoặc cho một trong các tổ chức từ thiện bên dưới. Cả hai lựa chọn đều có ích hơn việc trả tiền cho tôi.",
   "If you would rather give it away": "Nếu bạn muốn dành khoản đó để quyên góp",
-  "No affiliation, no referral links, and Harbor gets nothing from these. They are just places where money goes further than it does here.":
-    "Không liên kết, không có liên kết giới thiệu và Harbor không nhận được gì từ những tổ chức này. Đây chỉ là những nơi mà số tiền đóng góp tạo ra nhiều giá trị hơn ở đây.",
+  "No affiliation, no referral links, and Pier gets nothing from these. They are just places where money goes further than it does here.":
+    "Không liên kết, không có liên kết giới thiệu và Pier không nhận được gì từ những tổ chức này. Đây chỉ là những nơi mà số tiền đóng góp tạo ra nhiều giá trị hơn ở đây.",
   "Insecticide-treated nets. One of the most cost-effective interventions measured.":
     "Màn tẩm thuốc diệt côn trùng. Một trong những biện pháp can thiệp hiệu quả nhất về chi phí từng được đánh giá.",
   "Cash straight to people living in extreme poverty, no strings.":
     "Trao tiền trực tiếp, vô điều kiện cho người sống trong cảnh nghèo cùng cực.",
   "Emergency medical care in crisis zones.": "Chăm sóc y tế khẩn cấp tại các vùng khủng hoảng.",
-  "Keeps the web's memory alive. Harbor would be poorer without it.":
-    "Gìn giữ ký ức của web. Harbor sẽ thiếu thốn hơn nếu không có tổ chức này.",
+  "Keeps the web's memory alive. Pier would be poorer without it.":
+    "Gìn giữ ký ức của web. Pier sẽ thiếu thốn hơn nếu không có tổ chức này.",
   "Who pays for the servers, and where to put money if you want to.":
     "Ai chi trả cho máy chủ và nên đóng góp vào đâu nếu bạn muốn.",
-  "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
-    "Backend của Harbor chạy trên ElfHosted. Họ vận hành máy chủ của chúng tôi miễn phí cho cộng đồng.",
-  "Keeping Harbor's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Harbor stays funded at the same time.":
-    "Việc duy trì backend của Harbor trực tuyến thực sự tốn kém, và ElfHosted chi trả để cộng đồng không phải gánh khoản này. Đăng ký thuê bao là cách tốt nhất để duy trì điều đó, và đây không phải khoản quyên góp. Bạn có được hạ tầng phù hợp cho thiết lập riêng, đồng thời Harbor tiếp tục có kinh phí hoạt động.",
+  "Pier's backend runs on ElfHosted. They run our servers at no cost to the community.":
+    "Backend của Pier chạy trên ElfHosted. Họ vận hành máy chủ của chúng tôi miễn phí cho cộng đồng.",
+  "Keeping Pier's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Pier stays funded at the same time.":
+    "Việc duy trì backend của Pier trực tuyến thực sự tốn kém, và ElfHosted chi trả để cộng đồng không phải gánh khoản này. Đăng ký thuê bao là cách tốt nhất để duy trì điều đó, và đây không phải khoản quyên góp. Bạn có được hạ tầng phù hợp cho thiết lập riêng, đồng thời Pier tiếp tục có kinh phí hoạt động.",
   "Private Stremio add-ons with 10x the rate limits and built-in stream proxying, from $9 a month.":
     "Các tiện ích bổ sung Stremio riêng tư với giới hạn tốc độ gấp 10 lần và proxy luồng tích hợp, từ $9 mỗi tháng.",
   "Managed Plex, Emby, or Jellyfin, running in minutes with no hardware and no Docker.":
@@ -372,16 +372,16 @@ const settingsFill: Record<string, string> = {
     "Chăm sóc y tế khẩn cấp tại các vùng khủng hoảng, độc lập với chính trị.",
   "Look any of them up on Charity Navigator": "Tra cứu bất kỳ tổ chức nào trên Charity Navigator",
   "Built on Stremio": "Xây dựng trên Stremio",
-  "Harbor would not be possible without Stremio. It is the foundation everything here is built on.":
-    "Harbor sẽ không thể tồn tại nếu thiếu Stremio. Đây là nền tảng của mọi thứ được xây dựng tại đây.",
-  "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
-    "Harbor sử dụng giao thức tiện ích bổ sung của Stremio, và toàn bộ hệ sinh thái tiện ích bổ sung phát triển từ công trình của họ. Stremio được cộng đồng tài trợ, còn những người ủng hộ đóng góp sẽ được truy cập sớm các tính năng thử nghiệm. Nếu có khả năng, hãy ủng hộ họ một phần.",
+  "Pier would not be possible without Stremio. It is the foundation everything here is built on.":
+    "Pier sẽ không thể tồn tại nếu thiếu Stremio. Đây là nền tảng của mọi thứ được xây dựng tại đây.",
+  "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
+    "Pier sử dụng giao thức tiện ích bổ sung của Stremio, và toàn bộ hệ sinh thái tiện ích bổ sung phát triển từ công trình của họ. Stremio được cộng đồng tài trợ, còn những người ủng hộ đóng góp sẽ được truy cập sớm các tính năng thử nghiệm. Nếu có khả năng, hãy ủng hộ họ một phần.",
   "Support Stremio": "Ủng hộ Stremio",
   "Stremio Supporters get a special badge on their Harbor profile.":
     "Người ủng hộ Stremio nhận được huy hiệu đặc biệt trên hồ sơ Harbor.",
   "Your own private {name}, bundled with Debridge": "{name} riêng tư của bạn, đi kèm Debridge",
-  "Who keeps the lights on, what Harbor is built on, and where to put money if you want to.":
-    "Ai duy trì hệ thống hoạt động, Harbor được xây dựng trên nền tảng nào và nên đóng góp vào đâu nếu bạn muốn.",
+  "Who keeps the lights on, what Pier is built on, and where to put money if you want to.":
+    "Ai duy trì hệ thống hoạt động, Pier được xây dựng trên nền tảng nào và nên đóng góp vào đâu nếu bạn muốn.",
   "If you were going to send something, send it to ElfHosted or Stremio above, or to one of the charities below. They all do more good with it.":
     "Nếu định gửi tiền, hãy gửi cho ElfHosted hoặc Stremio ở trên, hoặc cho một trong các tổ chức từ thiện bên dưới. Tất cả đều giúp số tiền đó tạo ra nhiều giá trị hơn.",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
@@ -428,21 +428,21 @@ const settingsFill: Record<string, string> = {
   "Could not reach TMDB. Check the connection.":
     "Không thể kết nối với TMDB. Hãy kiểm tra kết nối.",
   "Edge margin": "Lề màn hình",
-  "Finish setting up Harbor": "Hoàn tất thiết lập Harbor",
+  "Finish setting up Pier": "Hoàn tất thiết lập Pier",
   "Get one free at {url}": "Nhận miễn phí tại {url}",
   "Getting a code ready…": "Đang chuẩn bị mã…",
-  Harbor: "Harbor",
-  "Harbor needs a TMDB key for artwork, rows and collections. It is free.":
-    "Harbor cần khóa TMDB để tải hình ảnh, hàng và bộ sưu tập. Khóa này miễn phí.",
-  "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
-    "Harbor phát IPTV từ nhà cung cấp của bạn. Thêm danh sách phát để tự động điền lịch chương trình.",
+  Pier: "Pier",
+  "Pier needs a TMDB key for artwork, rows and collections. It is free.":
+    "Pier cần khóa TMDB để tải hình ảnh, hàng và bộ sưu tập. Khóa này miễn phí.",
+  "Pier plays IPTV from your own provider. Add a playlist and the guide fills in.":
+    "Pier phát IPTV từ nhà cung cấp của bạn. Thêm danh sách phát để tự động điền lịch chương trình.",
   Interface: "Giao diện",
   "Live TV playlists": "Danh sách phát TV trực tiếp",
   "Nothing connected yet. Scan a code with your phone.":
     "Chưa có kết nối nào. Hãy quét mã bằng điện thoại.",
   "Phone setup is off": "Thiết lập bằng điện thoại đang tắt",
-  "Press OK on a field to type, or use the Harbor remote on your phone.":
-    "Nhấn OK trên một trường để nhập hoặc dùng điều khiển Harbor trên điện thoại.",
+  "Press OK on a field to type, or use the Pier remote on your phone.":
+    "Nhấn OK trên một trường để nhập hoặc dùng điều khiển Pier trên điện thoại.",
   "Raise this only if your TV cuts off the edges of the picture.":
     "Chỉ tăng mục này nếu TV cắt mất các cạnh hình ảnh.",
   "Replace the saved key": "Thay khóa đã lưu",
@@ -462,8 +462,8 @@ const settingsFill: Record<string, string> = {
   "Your Stremio library": "Thư viện Stremio của bạn",
   "{count} added": "Đã thêm {count}",
   "Performance notice": "Lưu ý về hiệu năng",
-  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Harbor slows down or your device gets hot.":
-    "Tính năng quét khuôn mặt trực tiếp tải các mô hình AI trên thiết bị và có thể làm tăng đáng kể mức sử dụng RAM, CPU và GPU trong khi phát. Hãy tắt tính năng này nếu Harbor chạy chậm hoặc thiết bị nóng lên.",
+  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Pier slows down or your device gets hot.":
+    "Tính năng quét khuôn mặt trực tiếp tải các mô hình AI trên thiết bị và có thể làm tăng đáng kể mức sử dụng RAM, CPU và GPU trong khi phát. Hãy tắt tính năng này nếu Pier chạy chậm hoặc thiết bị nóng lên.",
 };
 
 export default settingsFill;

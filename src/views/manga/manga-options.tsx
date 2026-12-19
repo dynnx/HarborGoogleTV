@@ -72,7 +72,7 @@ export function MangaReadingOptions() {
           options={[
             {
               value: "",
-              label: t("Same as Harbor ({language})", {
+              label: t("Same as Pier ({language})", {
                 language: languageName(getUiLanguage().split("-")[0].toLowerCase()),
               }),
             },

@@ -136,7 +136,7 @@ test("what was filtered, sorted and opened is still so after a Play attempt", as
   }
 });
 
-test("what sticks to the top keeps clear of Harbor's own title bar, which lies over the page", async () => {
+test("what sticks to the top keeps clear of Pier's own title bar, which lies over the page", async () => {
   const room = () =>
     document
       .querySelector("h1")!

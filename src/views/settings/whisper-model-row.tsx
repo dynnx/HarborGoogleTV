@@ -76,7 +76,7 @@ export function WhisperModelRow() {
     ? t("Checking speech model…")
     : !supported
       ? t(
-          "Whisper is not included in this build. Install a Windows Harbor build with Whisper support.",
+          "Whisper is not included in this build. Install a Windows Pier build with Whisper support.",
         )
       : installed
         ? t("Installed locally. The model is used for difficult subtitle sync attempts.")

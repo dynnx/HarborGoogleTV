@@ -10,8 +10,8 @@ const movie = { id: "tt123", type: "movie", name: "Fixture" } as Meta;
 function harness() {
   const calls: Array<{ watched: boolean; options: Record<string, unknown> }> = [];
   let confirmed = true;
-  let first: unknown = { outcomes: [{ provider: "Harbor", status: "updated" }] };
-  let second: unknown = { outcomes: [{ provider: "Harbor", status: "updated" }] };
+  let first: unknown = { outcomes: [{ provider: "Pier", status: "updated" }] };
+  let second: unknown = { outcomes: [{ provider: "Pier", status: "updated" }] };
   const mocks: Record<string, unknown> = {
     "./confirm-action": { confirmAction: async () => confirmed },
     "./i18n": { t: (key: string) => key },
@@ -56,7 +56,7 @@ test("movie unwatch asks once and retries with Simkl removal allowed", async () 
   const h = harness();
   h.results(
     { confirmation: "simkl-library-removal", outcomes: [] },
-    { outcomes: [{ provider: "Harbor", status: "updated" }] },
+    { outcomes: [{ provider: "Pier", status: "updated" }] },
   );
   const result = await h.actions.setMovieWatchedWithConfirmation(movie, false, {
     title: "Fixture",
@@ -66,7 +66,7 @@ test("movie unwatch asks once and retries with Simkl removal allowed", async () 
     [false, true],
   );
   assert.equal(h.calls[0]?.watched, false);
-  assert.deepEqual(result, { outcomes: [{ provider: "Harbor", status: "updated" }] });
+  assert.deepEqual(result, { outcomes: [{ provider: "Pier", status: "updated" }] });
 });
 
 test("cancelling the Simkl confirmation makes no change", async () => {
@@ -82,7 +82,7 @@ test("non-Simkl unwatch runs once without a prompt", async () => {
   const h = harness();
   const result = await h.actions.setMovieWatchedWithConfirmation(movie, false);
   assert.equal(h.calls.length, 1);
-  assert.deepEqual(result, { outcomes: [{ provider: "Harbor", status: "updated" }] });
+  assert.deepEqual(result, { outcomes: [{ provider: "Pier", status: "updated" }] });
 });
 
 test("optimistic watched state clears both Stremio watched counters", () => {

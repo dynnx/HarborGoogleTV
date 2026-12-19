@@ -9,12 +9,12 @@ const videoSites: Record<string, string> = {
     "النوع",
   "The site did not answer.":
     "لم يردّ الموقع.",
-  "The plugin tried to reach an address it did not list, so Harbor stopped it.":
-    "حاولت الإضافة الوصول إلى عنوان لم تذكره، لذلك أوقفها Harbor.",
-  "The site wants you to sign in for this. Harbor can't sign in to video sites.":
-    "يطلب الموقع تسجيل الدخول لهذا. لا يستطيع Harbor تسجيل الدخول إلى مواقع الفيديو.",
-  "The site wants to check that you are a person. Harbor can't do that check.":
-    "يريد الموقع التأكد من أنك شخص حقيقي. لا يستطيع Harbor إجراء هذا التحقق.",
+  "The plugin tried to reach an address it did not list, so Pier stopped it.":
+    "حاولت الإضافة الوصول إلى عنوان لم تذكره، لذلك أوقفها Pier.",
+  "The site wants you to sign in for this. Pier can't sign in to video sites.":
+    "يطلب الموقع تسجيل الدخول لهذا. لا يستطيع Pier تسجيل الدخول إلى مواقع الفيديو.",
+  "The site wants to check that you are a person. Pier can't do that check.":
+    "يريد الموقع التأكد من أنك شخص حقيقي. لا يستطيع Pier إجراء هذا التحقق.",
   "The site has an age limit on this and wants you to sign in.":
     "للموقع حدّ عمري لهذا المحتوى ويطلب تسجيل الدخول.",
   "The site says this is not available.":
@@ -23,8 +23,8 @@ const videoSites: Record<string, string> = {
     "لا تستطيع هذه الإضافة فعل ذلك.",
   "This list has been open for a while. Load it again to go on.":
     "هذه القائمة مفتوحة منذ فترة. حمّلها مرة أخرى للمتابعة.",
-  "The plugin took too long, so Harbor stopped it.":
-    "استغرقت الإضافة وقتًا طويلًا، لذلك أوقفها Harbor.",
+  "The plugin took too long, so Pier stopped it.":
+    "استغرقت الإضافة وقتًا طويلًا، لذلك أوقفها Pier.",
   "The plugin stopped working. Try again, or check for an update.":
     "توقفت الإضافة عن العمل. حاول مرة أخرى أو تحقق من وجود تحديث.",
   "The plugin could not read the site. The site may have changed or blocked it.":
@@ -37,18 +37,18 @@ const videoSites: Record<string, string> = {
     "لم يعد من هذا العنوان شيء قابل للاستخدام.",
   "That address is not a Grayjay plugin or a list of them.":
     "هذا العنوان ليس إضافة Grayjay ولا قائمة بها.",
-  "The plugin does not match its signature. Someone may have changed it, so Harbor did not add it.":
-    "الإضافة لا تطابق توقيعها. ربما غيّرها أحد، لذلك لم يضفها Harbor.",
-  "This plugin needs something Harbor does not have: {name}.":
-    "تحتاج هذه الإضافة إلى شيء لا يملكه Harbor: {name}.",
+  "The plugin does not match its signature. Someone may have changed it, so Pier did not add it.":
+    "الإضافة لا تطابق توقيعها. ربما غيّرها أحد، لذلك لم يضفها Pier.",
+  "This plugin needs something Pier does not have: {name}.":
+    "تحتاج هذه الإضافة إلى شيء لا يملكه Pier: {name}.",
   "{name} is already added from someone else. Remove it first if you want this one.":
     "{name} مضافة بالفعل من مصدر آخر. أزلها أولًا إذا أردت هذه.",
-  "This site only plays in a real web browser, so Harbor can't play it.":
-    "يعمل هذا الموقع في متصفح ويب حقيقي فقط، لذلك لا يستطيع Harbor تشغيله.",
-  "This video is copy protected, so Harbor can't play it.":
-    "هذا الفيديو محمي من النسخ، لذلك لا يستطيع Harbor تشغيله.",
-  "This video comes in a form Harbor's player can't open yet.":
-    "هذا الفيديو بصيغة لا يستطيع مشغّل Harbor فتحها بعد.",
+  "This site only plays in a real web browser, so Pier can't play it.":
+    "يعمل هذا الموقع في متصفح ويب حقيقي فقط، لذلك لا يستطيع Pier تشغيله.",
+  "This video is copy protected, so Pier can't play it.":
+    "هذا الفيديو محمي من النسخ، لذلك لا يستطيع Pier تشغيله.",
+  "This video comes in a form Pier's player can't open yet.":
+    "هذا الفيديو بصيغة لا يستطيع مشغّل Pier فتحها بعد.",
   "The site gave no video to play here.":
     "لم يعطِ الموقع أي فيديو للتشغيل هنا.",
   "Shorts":
@@ -57,16 +57,16 @@ const videoSites: Record<string, string> = {
     "{name} محدّث.",
   "Added {name}. It is under Video sites in the menu.":
     "تمت إضافة {name}. ستجده تحت مواقع الفيديو في القائمة.",
-  "Remove {name} from Harbor?":
-    "إزالة {name} من Harbor؟",
+  "Remove {name} from Pier?":
+    "إزالة {name} من Pier؟",
   "Add a video site":
     "إضافة موقع فيديو",
-  "Paste the link of a Grayjay plugin, or of a list of them. Harbor shows you what it may do and adds nothing until you say yes.":
-    "الصق رابط إضافة Grayjay أو قائمة بها. يعرض لك Harbor ما قد تفعله ولا يضيف شيئًا حتى توافق.",
+  "Paste the link of a Grayjay plugin, or of a list of them. Pier shows you what it may do and adds nothing until you say yes.":
+    "الصق رابط إضافة Grayjay أو قائمة بها. يعرض لك Pier ما قد تفعله ولا يضيف شيئًا حتى توافق.",
   "Plugin link":
     "رابط الإضافة",
-  "Harbor comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
-    "لا يأتي Harbor بأي مواقع من عنده. تسجيل الدخول إلى موقع لا يعمل هنا، لذلك يظهر فقط ما يراه الجميع دون حساب.",
+  "Pier comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
+    "لا يأتي Pier بأي مواقع من عنده. تسجيل الدخول إلى موقع لا يعمل هنا، لذلك يظهر فقط ما يراه الجميع دون حساب.",
   "In that list":
     "في تلك القائمة",
   "You already have everything in it.":
@@ -93,22 +93,22 @@ const videoSites: Record<string, string> = {
     "{host} وكل ما تحته",
   "The plugin is signed, and the signature fits.":
     "الإضافة موقّعة، والتوقيع سليم.",
-  "The plugin is not signed, so Harbor can't tell if someone changed it.":
-    "الإضافة غير موقّعة، لذلك لا يستطيع Harbor معرفة ما إذا غيّرها أحد.",
+  "The plugin is not signed, so Pier can't tell if someone changed it.":
+    "الإضافة غير موقّعة، لذلك لا يستطيع Pier معرفة ما إذا غيّرها أحد.",
   "It can run code it gets from those addresses. That code stays locked in with the plugin.":
     "يمكنها تشغيل شيفرة تأتيها من تلك العناوين. تبقى هذه الشيفرة محبوسة داخل الإضافة.",
-  "It can't see your files, your accounts or the rest of Harbor.":
-    "لا تستطيع رؤية ملفاتك أو حساباتك أو بقية Harbor.",
-  "Harbor can't sign in to video sites, so parts that need an account won't work.":
-    "لا يستطيع Harbor تسجيل الدخول إلى مواقع الفيديو، لذلك لن تعمل الأجزاء التي تحتاج إلى حساب.",
-  "The site may ask to check that you are a person. Harbor can't do that check, so it stops there.":
-    "قد يطلب الموقع التأكد من أنك شخص حقيقي. لا يستطيع Harbor إجراء هذا التحقق، فيتوقف عندها.",
+  "It can't see your files, your accounts or the rest of Pier.":
+    "لا تستطيع رؤية ملفاتك أو حساباتك أو بقية Pier.",
+  "Pier can't sign in to video sites, so parts that need an account won't work.":
+    "لا يستطيع Pier تسجيل الدخول إلى مواقع الفيديو، لذلك لن تعمل الأجزاء التي تحتاج إلى حساب.",
+  "The site may ask to check that you are a person. Pier can't do that check, so it stops there.":
+    "قد يطلب الموقع التأكد من أنك شخص حقيقي. لا يستطيع Pier إجراء هذا التحقق، فيتوقف عندها.",
   "Update {name}?":
     "تحديث {name}؟",
   "Add {name}?":
     "إضافة {name}؟",
-  "Harbor did not make it and has not checked it. Only go on if you trust the people behind it.":
-    "لم يصنعه Harbor ولم يفحصه. تابع فقط إذا كنت تثق بمن صنعوه.",
+  "Pier did not make it and has not checked it. Only go on if you trust the people behind it.":
+    "لم يصنعه Pier ولم يفحصه. تابع فقط إذا كنت تثق بمن صنعوه.",
   "Made by":
     "صنعه",
   "It does not say":

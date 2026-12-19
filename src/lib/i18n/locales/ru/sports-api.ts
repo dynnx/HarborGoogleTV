@@ -3,8 +3,8 @@ export default {
     "API-Sports отклонил этот ключ. Проверьте его в панели API-Sports.",
   "Your API-Sports request allowance is exhausted. Public feeds remain available.":
     "Лимит запросов API-Sports исчерпан. Общедоступные источники остаются доступны.",
-  "API-Sports is limiting requests. Harbor will retry after the waiting period.":
-    "API-Sports ограничивает запросы. Harbor повторит попытку после периода ожидания.",
+  "API-Sports is limiting requests. Pier will retry after the waiting period.":
+    "API-Sports ограничивает запросы. Pier повторит попытку после периода ожидания.",
   "API-Sports is unavailable right now. Public feeds remain available.":
     "API-Sports сейчас недоступен. Общедоступные источники остаются доступны.",
   "The key could not be saved. Your previous key is unchanged.":

@@ -29,7 +29,7 @@ test("a Cinemeta detail rating remains IMDb when the incoming catalog has no rat
     "9.3",
   );
 });
-test("full Cinemeta metadata restores the badge without a Harbor rating service", () => {
+test("full Cinemeta metadata restores the badge without a Pier rating service", () => {
   assert.equal(detailImdbRating({ id: "tt1", fullId: "tt1", full: "8.2", harbor: null }), "8.2");
 });
 test("metadata from the previous title cannot supply the current title rating", () => {

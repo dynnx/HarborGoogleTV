@@ -92,7 +92,7 @@ export function BpUpdateDialog() {
           description={
             <>
               <p>
-                {t("Harbor {version} is ready. You have {current}.", {
+                {t("Pier {version} is ready. You have {current}.", {
                   version: bpUpdateVersion(s),
                   current: s.current,
                 })}
@@ -160,7 +160,7 @@ export function BpUpdateDialog() {
             {s.update.prerelease ? t("Beta update available") : t("Update available")}
           </h2>
           <p className="text-[clamp(17px,2.2vh,22px)] leading-relaxed text-ink-subtle">
-            {t("Harbor {version} is ready. You have {current}.", {
+            {t("Pier {version} is ready. You have {current}.", {
               version: bpUpdateVersion(s),
               current: s.current,
             })}

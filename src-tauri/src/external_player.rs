@@ -236,10 +236,10 @@ fn follow(app: AppHandle, session: u64, path: String) {
     let mut state = PlayerState { session, ..Default::default() };
     let Some((reader, mut writer)) = connect_when_ready(session, &path) else {
         state.launch_error = Some(if session_alive(session) {
-            "Harbor could not connect to mpv to follow playback.".into()
+            "Pier could not connect to mpv to follow playback.".into()
         } else {
             "mpv closed right after it started. Check the mpv location and mpv options in \
-             Harbor's player settings."
+             Pier's player settings."
                 .into()
         });
         // If Harbor can't listen to mpv, nothing would save the progress, so close it.
@@ -369,7 +369,7 @@ pub async fn external_player_start(
         .spawn()
         .map_err(|e| {
             format!(
-                "Could not start mpv at \"{binary}\": {e}. Check the mpv location in Harbor's \
+                "Could not start mpv at \"{binary}\": {e}. Check the mpv location in Pier's \
                  player settings."
             )
         })?;

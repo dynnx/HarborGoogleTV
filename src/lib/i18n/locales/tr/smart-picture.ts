@@ -23,8 +23,8 @@ const smartPicture: Record<string, string> = {
   "A lighter neural upscaler. Runs on most graphics cards.":
     "Daha hafif bir sinir ağı ölçekleyicisi. Çoğu ekran kartında çalışır.",
   "The full chain. Needs a strong graphics card.": "Tam zincir. Güçlü bir ekran kartı gerektirir.",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
-    "Harbor her video için gölgelendiricileri kendisi seçer: biri anime, biri film ve diziler için olmak üzere, videonun çözünürlüğüne göre.",
+  "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+    "Pier her video için gölgelendiricileri kendisi seçer: biri anime, biri film ve diziler için olmak üzere, videonun çözünürlüğüne göre.",
   "Enable Smart picture": "Akıllı görüntüyü etkinleştir",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":
     "Gereken gölgelendirici dosyalarını bir kez indirir. Bu açıkken kendi Anime4K ve gölgelendirici seçimleriniz beklemede kalır.",

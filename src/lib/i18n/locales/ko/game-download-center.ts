@@ -8,12 +8,12 @@ export default {
   "games.download.relink.review": "파일 검토",
   "games.download.relink.saved": "저장됨: {size}",
   "games.download.relink.note":
-    "Harbor는 새 데이터를 추가하기 전에 저장된 부분을 다시 다운로드하여 비교합니다.",
+    "Pier는 새 데이터를 추가하기 전에 저장된 부분을 다시 다운로드하여 비교합니다.",
   "games.download.relink.apply": "링크 갱신 후 재개",
   "games.download.relink.working": "링크 갱신 중…",
   "games.download.relink.checking": "저장된 데이터 확인 중",
   "games.download.relink.single": "이 다운로드 링크를 교체할 파일 하나를 선택하세요.",
-  "games.download.relink.native": "이 링크를 갱신하려면 최신 빌드의 Harbor를 다시 시작하세요.",
+  "games.download.relink.native": "이 링크를 갱신하려면 최신 빌드의 Pier를 다시 시작하세요.",
   "games.download.transfer_relink_mismatch":
     "다운로드를 계속하려면 이름과 크기가 같은 원래 파일을 선택하세요.",
   "games.download.center.content.patch": "게임 업데이트",

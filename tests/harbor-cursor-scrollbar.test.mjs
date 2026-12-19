@@ -13,12 +13,12 @@ const chromium = process.env.HARBOR_SCROLLBAR_CHROME;
 const appCss = new URL("../src/index.css", import.meta.url);
 const disclosureCss = new URL("../src/components/music/music-artist-overview.css", import.meta.url);
 const pageZoom = 1.6;
-const title = "Harbor scrollbar regression";
+const title = "Pier scrollbar regression";
 
 // Opt in with HARBOR_SCROLLBAR_CHROME pointing at a Windows Chromium executable.
 // CDP exercises CSS and scroll input in an isolated page. Read the actual Windows cursor separately.
 test(
-  "the Harbor anchor keeps native disclosure and Settings scrollbar behavior",
+  "the Pier anchor keeps native disclosure and Settings scrollbar behavior",
   {
     skip: process.platform !== "win32" || !chromium,
     timeout: 20_000,

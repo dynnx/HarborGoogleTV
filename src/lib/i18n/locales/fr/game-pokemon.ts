@@ -22,12 +22,12 @@ export default {
     "Impossible de rechercher les sauvegardes. Actualisez la liste ou choisissez un fichier.",
   "games.pokemon.noDetectedSaves":
     "Aucune sauvegarde trouvée. Sauvegardez dans le jeu ou choisissez un fichier de votre émulateur.",
-  "games.pokemon.saveOrigin.harbor": "Enregistrée dans Harbor",
+  "games.pokemon.saveOrigin.harbor": "Enregistrée dans Pier",
   "games.pokemon.saveOrigin.adjacent": "À côté de votre ROM",
   "games.pokemon.error.pokemon_hack_export":
     "L’exportation de ce ROM hack vers la banque n’est pas encore prête : ses données Pokémon supplémentaires ne peuvent pas encore être conservées. Vous pouvez consulter et modifier cette sauvegarde.",
   "games.pokemon.error.pokemon_save_running":
-    "Fermez ce jeu dans Harbor avant d’enregistrer vos modifications. Votre aperçu est conservé.",
+    "Fermez ce jeu dans Pier avant d’enregistrer vos modifications. Votre aperçu est conservé.",
   "games.pokemon.title": "Votre aventure Pokémon",
   "games.pokemon.intro":
     "Trouvez votre prochaine route. Formez votre équipe. Gardez vos Pokémon avec vous.",
@@ -96,7 +96,7 @@ export default {
   "games.pokemon.openSave": "Ouvrir une sauvegarde",
   "games.pokemon.importPokemon": "Importer un fichier Pokémon",
   "games.pokemon.engineMissing":
-    "Le moteur Pokémon n’est pas encore installé dans cette version de Harbor.",
+    "Le moteur Pokémon n’est pas encore installé dans cette version de Pier.",
   "games.pokemon.bankError": "Cette action n’a pas pu être effectuée.",
   "games.pokemon.bankBrowse": "Parcourir vos Pokémon",
   "games.pokemon.gameSave": "Sauvegarde du jeu",
@@ -150,14 +150,14 @@ export default {
   "games.pokemon.training": "Valeurs individuelles et points d’effort",
   "games.pokemon.previewEdits": "Vérifier les modifications",
   "games.pokemon.error.pokemon_engine_missing":
-    "Le moteur Pokémon n’est pas encore installé dans cette version de Harbor.",
+    "Le moteur Pokémon n’est pas encore installé dans cette version de Pier.",
   "games.pokemon.error.pokemon_engine_start": "Le moteur Pokémon n’a pas pu démarrer.",
   "games.pokemon.error.pokemon_engine_timeout":
     "Le moteur a mis trop de temps. Votre sauvegarde n’a pas été modifiée.",
   "games.pokemon.error.pokemon_read": "Impossible de lire le fichier sélectionné.",
   "games.pokemon.error.pokemon_file": "Choisissez une sauvegarde ou un fichier Pokémon compatible.",
   "games.pokemon.error.pokemon_save_changed":
-    "La sauvegarde a changé en dehors de Harbor. Rouvrez-la avant de continuer.",
+    "La sauvegarde a changé en dehors de Pier. Rouvrez-la avant de continuer.",
   "games.pokemon.error.pokemon_review_changed":
     "Cet aperçu n’est plus à jour. Vérifiez de nouveau les modifications.",
   "games.pokemon.error.pokemon_write":

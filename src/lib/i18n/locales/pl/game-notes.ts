@@ -27,6 +27,6 @@ export default {
   "games.notes.import": "Importuj JSON",
   "games.notes.export": "Eksportuj kopię",
   "games.notes.unsaved": "Niezapisane zmiany",
-  "games.notes.local": "Zapisane w tym profilu Harbor",
+  "games.notes.local": "Zapisane w tym profilu Pier",
   "games.notes.importGuide": "Kopiuj do moich notatek",
 };

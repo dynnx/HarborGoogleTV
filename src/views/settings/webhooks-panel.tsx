@@ -130,7 +130,7 @@ export function WebhooksPanel() {
     const service =
       kind === "discord" ? "Discord" : kind === "telegram" ? "Telegram" : "your desktop";
     const testPayload: WebhookPayload = {
-      text: t("Harbor test message ({service}). If you can read this, it's wired up.", {
+      text: t("Pier test message ({service}). If you can read this, it's wired up.", {
         service,
       }),
       items: [],
@@ -165,7 +165,7 @@ export function WebhooksPanel() {
         <Section
           title={t("Where alerts go")}
           subtitle={t(
-            "Connect Discord or Telegram, or turn on desktop notifications, and Harbor alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.",
+            "Connect Discord or Telegram, or turn on desktop notifications, and Pier alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.",
           )}
         >
           <DesktopNotifyField
@@ -239,7 +239,7 @@ export function WebhooksPanel() {
             <ToggleRow
               label={t("New manga chapters")}
               sub={t(
-                "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.",
+                "Get a notification on this computer when a title you read or saved has a new chapter. Pier looks every three hours.",
               )}
               value={settings.mangaChapterAlerts}
               onChange={(v) => void setMangaAlerts(v)}

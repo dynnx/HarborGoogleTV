@@ -42,7 +42,7 @@ test("the retry is offered on the row, and only while it is stood down", () => {
   assert.match(
     ROW,
     /const retryable = plugin\.state === "auto-paused" && !masterOff;/,
-    "a retry is pointless with every plugin paused, and wrong for a state Harbor did not set",
+    "a retry is pointless with every plugin paused, and wrong for a state Pier did not set",
   );
   assert.match(
     ROW,

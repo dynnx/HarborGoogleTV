@@ -85,7 +85,7 @@ export function DmNotificationsPanel() {
   return (
     <Section
       title={t("Direct message alerts")}
-      subtitle={t("Choose how Harbor alerts you when a new direct message arrives.")}
+      subtitle={t("Choose how Pier alerts you when a new direct message arrives.")}
     >
       <div className="hset-row items-center">
         <span className="hset-row-text flex min-w-0 flex-1 flex-col gap-1">

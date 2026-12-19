@@ -166,7 +166,7 @@ const it: Record<string, string> = {
   "games.download.storage.estimate":
     "Alcuni file esistenti non sono ancora stati controllati. Lo spazio necessario potrebbe essere inferiore.",
   "games.download.storage.unknown": "Dimensione sconosciuta: {count} file",
-  "games.download.storage.other": "{size} riservati da altre operazioni Harbor",
+  "games.download.storage.other": "{size} riservati da altre operazioni Pier",
   "games.download.storage.shortfall": "Servono altri {size} di spazio",
   "games.download.state.retrying": "Nuovo tentativo di connessione",
   "games.download.queueOrder": "Posizione in coda: {position}",
@@ -359,7 +359,7 @@ const it: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Condividi torrent",
   "games.torrent.share.note":
-    "Condividi file verificati con i peer. Si ferma al raggiungimento di un limite o alla chiusura di Harbor. Interrompi la condivisione prima di modificare i file.",
+    "Condividi file verificati con i peer. Si ferma al raggiungimento di un limite o alla chiusura di Pier. Interrompi la condivisione prima di modificare i file.",
   "games.torrent.share.upload": "Limite invio (KB/s)",
   "games.torrent.share.ratio": "Rapporto (1–10)",
   "games.torrent.share.minutes": "Limite di tempo (minuti)",
@@ -391,16 +391,16 @@ const it: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Sincronizzazione Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "Sincronizza la cronologia di visione e le modifiche alla lista da guardare di Harbor con Refract.",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "Sincronizza la cronologia di visione e le modifiche alla lista da guardare di Pier con Refract.",
   "Refract personal API key": "Chiave API personale di Refract",
   "Verifying...": "Verifica in corso…",
   "Connect Refract": "Collega Refract",
-  "Refract key saved in Harbor's secret store":
-    "Chiave Refract salvata nell'archivio sicuro di Harbor",
+  "Refract key saved in Pier's secret store":
+    "Chiave Refract salvata nell'archivio sicuro di Pier",
   "Sync watched history and watchlist": "Sincronizza cronologia di visione e lista da guardare",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Invia la cronologia di visione e le modifiche alla lista da guardare da Harbor a Refract. Viene sincronizzato solo il profilo principale di Harbor.",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Invia la cronologia di visione e le modifiche alla lista da guardare da Pier a Refract. Viene sincronizzato solo il profilo principale di Pier.",
   "Retry pending watches": "Riprova a inviare le visioni in sospeso",
   "Disconnect Refract": "Scollega Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -413,9 +413,9 @@ const it: Record<string, string> = {
   "Automatic watch threshold": "Soglia di registrazione automatica delle visioni",
   "After {count} minutes": "Dopo {count} minuti",
   "{count}% (default)": "{count}% (predefinito)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Registra un film o un episodio in Refract quando la riproduzione raggiunge il tempo o la percentuale selezionati. Anche avanzare oltre la soglia è valido. La registrazione anticipata indica un contenuto visto, non parzialmente visto. La soglia di completamento di Harbor rimane invariata.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: da guardare",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "Registra un film o un episodio in Refract quando la riproduzione raggiunge il tempo o la percentuale selezionati. Anche avanzare oltre la soglia è valido. La registrazione anticipata indica un contenuto visto, non parzialmente visto. La soglia di completamento di Pier rimane invariata.",
+  "Pier → Refract Plan to Watch": "Pier → Refract: da guardare",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Le aggiunte e le rimozioni dalla lista da guardare vengono inviate automaticamente quando la sincronizzazione è attiva. È necessaria l'autorizzazione library:write; se necessario, ricollegati con una chiave aggiornata. La cronologia Refract esistente e gli altri stati della libreria vengono conservati.",
   "{sent} sent · {pending} pending · {failed} unmatched":

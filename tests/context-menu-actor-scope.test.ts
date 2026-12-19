@@ -170,7 +170,7 @@ async function fixture({
     "@/lib/media-context-actions": {
       setContextWatched: async (meta: unknown, on: boolean, options: any) => {
         watchedWrites.push({ meta, on, options });
-        return { outcomes: [{ provider: "Harbor", status: "updated" }] };
+        return { outcomes: [{ provider: "Pier", status: "updated" }] };
       },
       requireMediaActionSuccess: empty,
     },
@@ -178,7 +178,7 @@ async function fixture({
       optimisticMovieWatchedState: (state: unknown) => state,
       setMovieWatchedWithConfirmation: async (meta: unknown, on: boolean, options: any) => {
         watchedWrites.push({ meta, on, options });
-        return { outcomes: [{ provider: "Harbor", status: "updated" }] };
+        return { outcomes: [{ provider: "Pier", status: "updated" }] };
       },
     },
     "@/lib/context-watched-state": {

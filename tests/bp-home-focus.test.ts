@@ -77,7 +77,7 @@ test("the tabs hold the remote while their cards are on the way, and let go when
   assert.equal(go("max", "down"), "p1");
 });
 
-test("Harbor classic keeps landing on the first card", () => {
+test("Pier classic keeps landing on the first card", () => {
   screen(track("s0:48:270 s1:332:270"), false);
   assert.equal(go("cw3", "down"), "s0");
 });

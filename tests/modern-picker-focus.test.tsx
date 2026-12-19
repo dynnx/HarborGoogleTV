@@ -151,7 +151,7 @@ test("Show all leaves the focus where the list went on", () =>
 test("the way back from a sort leaves the focus on the heading it was", () =>
   shown(films(4), async () => {
     await act(() => button("Size").click());
-    const back = button("Back to Harbor ranking");
+    const back = button("Back to Pier ranking");
     await act(() => back.focus());
     await act(() => back.click());
     assert.equal(back.isConnected, false);

@@ -24,6 +24,6 @@ export default {
   "games.match.remove": "Usuń dopasowanie",
   "games.match.source": "Grafiki i informacje z IGDB",
   "games.match.note":
-    "Wybierz wydanie pasujące do pliku. Harbor zachowa oryginalny plik i jego nazwę.",
+    "Wybierz wydanie pasujące do pliku. Pier zachowa oryginalny plik i jego nazwę.",
   "games.match.empty": "Spróbuj tytułu bez oznaczeń regionu lub rewizji.",
 };

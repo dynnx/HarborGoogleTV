@@ -82,7 +82,7 @@ export function MangaUpdatesRunner() {
         const rest = found.length - NOTIFIED_AT_ONCE;
         if (rest > 0)
           await sendDesktopNotification(
-            "Harbor",
+            "Pier",
             say("{n} more titles have new chapters", { n: rest }),
           );
       } finally {

@@ -21,7 +21,7 @@ function mediaOf(src: PlayerSrc): { id: string; title: string } {
   const { episode } = src;
   const season = episode?.imdbSeason ?? episode?.season;
   const number = episode?.imdbEpisode ?? episode?.episode;
-  const name = src.meta.name || src.title || "Harbor";
+  const name = src.meta.name || src.title || "Pier";
   if (!episode) return { id: src.meta.id, title: name };
   return { id: `${src.meta.id}:${season}:${number}`, title: `${name} S${season} E${number}` };
 }

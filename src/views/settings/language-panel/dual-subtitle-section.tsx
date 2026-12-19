@@ -53,7 +53,7 @@ export function DualSubtitleSection() {
         label={t("Second subtitle language")}
         desc={t("Shown at the same time as your main subtitle.")}
         tip={t(
-          "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.",
+          "Pier loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.",
         )}
       >
         <div className="flex w-full flex-wrap items-center gap-2.5">

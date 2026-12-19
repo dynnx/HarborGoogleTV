@@ -150,7 +150,7 @@ test("a TV show TMDB ID must not be treated as a movie", async () => {
   }
 });
 
-test("nonprimary Harbor profiles never upload another profile's history", async () => {
+test("nonprimary Pier profiles never upload another profile's history", async () => {
   const h = harness();
   try {
     h.setPrimary(false);

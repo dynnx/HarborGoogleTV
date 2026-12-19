@@ -41,12 +41,12 @@ export default {
   "games.achievementManager.error.uncertain":
     "Steam n’a pas confirmé le résultat. Actualisez avant toute autre modification.",
   "games.achievementManager.error.platform":
-    "La gestion des succès est actuellement disponible dans Harbor sous Windows x64.",
+    "La gestion des succès est actuellement disponible dans Pier sous Windows x64.",
   "games.achievementManager.error.invalid": "Sélectionnez jusqu’à 2 000 modifications à la fois.",
   "games.achievementManager.error.stale":
     "Ces succès ont changé dans Steam. Actualisez avant de modifier.",
   "games.achievementManager.error.protected":
-    "Le jeu gère ce succès. Harbor ne peut pas le modifier.",
+    "Le jeu gère ce succès. Pier ne peut pas le modifier.",
   "games.achievementManager.error.expired":
     "Cette vérification a expiré. Actualisez avant d’appliquer les modifications.",
   "games.achievementManager.error.busy": "Une autre demande de succès Steam est en cours.",
@@ -64,12 +64,12 @@ export default {
   "games.achievementManager.consentBody":
     "Débloquez ou reverrouillez les succès de votre compte Steam connecté. Vos choix restent un brouillon jusqu’à leur application.",
   "games.achievementManager.consentRules":
-    "Harbor utilise l’interface de succès de Steam sans injection dans les jeux. Les règles et conditions de récompense de chaque jeu restent applicables.",
+    "Pier utilise l’interface de succès de Steam sans injection dans les jeux. Les règles et conditions de récompense de chaque jeu restent applicables.",
   "games.achievementManager.consentSam": "Inspiré de la gestion des succès de SAM",
-  "games.achievementManager.consentOnce": "Affiché une seule fois pour ce profil Harbor.",
+  "games.achievementManager.consentOnce": "Affiché une seule fois pour ce profil Pier.",
   "games.achievementManager.consentAccept": "J’ai compris",
   "games.achievementManager.desktopOnly":
-    "Utilisez Harbor sous Windows avec Steam ouvert pour modifier les succès.",
+    "Utilisez Pier sous Windows avec Steam ouvert pour modifier les succès.",
   "games.achievementManager.all": "Tous",
   "games.achievementManager.filter": "Filtrer les succès",
   "games.achievementManager.rewards": "Objets à gagner",
@@ -127,7 +127,7 @@ export default {
   "games.achievementManager.pickTitle": "Choisir un jeu",
   "games.achievementManager.pickSearch": "Rechercher dans vos jeux",
   "games.achievementManager.pickNote":
-    "Harbor peut modifier les succès d’un jeu une fois que Steam les a mis en cache sur cet ordinateur.",
+    "Pier peut modifier les succès d’un jeu une fois que Steam les a mis en cache sur cet ordinateur.",
   "games.achievementManager.pickInstalled": "Installé",
   "games.achievementManager.pickEmpty": "Aucun jeu ne correspond à votre recherche.",
   "games.achievementManager.pickUnavailable":

@@ -62,7 +62,7 @@ test("layout ordering: custom ordering explicitly saved by user is strictly pres
   ]);
 });
 
-test("severityColorStyle: monochrome theme (Harbor default) matches in-player toast styles", () => {
+test("severityColorStyle: monochrome theme (Pier default) matches in-player toast styles", () => {
   const severe = severityColorStyle("Severe", "monochrome");
   assert.match(severe.textClass, /text-white\/90/);
   assert.equal(severe.barClass, "bg-white/90");

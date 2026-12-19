@@ -116,7 +116,7 @@ test("tryViewMyProfile requests the normalized current handle once", () => {
   }
 });
 
-test("Harbor bridge exposes the immediate profile helper", () => {
+test("Pier bridge exposes the immediate profile helper", () => {
   assert.equal(harborExposesShorthandProperty("tryViewMyProfile"), true);
 });
 
@@ -225,7 +225,7 @@ function mountElegantFin(api?: ImmediateApi, collapsed = false) {
     </div></header>
     <div data-harbor-shell>
       <aside data-harbor-sidebar data-collapsed="${collapsed}" aria-hidden="false">
-        <div>Harbor</div><nav><button data-harbor-nav="home">Home</button></nav>
+        <div>Pier</div><nav><button data-harbor-nav="home">Home</button></nav>
         <div><div><button data-harbor-sidebar-toggle><svg><path></path></svg></button></div>
           <div class="relative"><div class="h-12 w-12 rounded-full"><img src="/avatar.png"></div></div>
         </div>
@@ -333,7 +333,7 @@ test("ElegantFin observes a collapse setting change while the drawer is open", (
   harness.cleanup();
 });
 
-test("ElegantFin Games list collapse and expand never open the Harbor drawer", () => {
+test("ElegantFin Games list collapse and expand never open the Pier drawer", () => {
   const harness = mountElegantFin({});
   const shell = harness.document.querySelector("[data-harbor-shell]")!;
   shell.setAttribute("data-games-library", "");

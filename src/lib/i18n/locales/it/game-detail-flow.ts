@@ -1,7 +1,7 @@
 export default {
   "games.details.broadcastPause": "Metti in pausa la diretta",
   "games.details.broadcastResume": "Riproduci la diretta",
-  "games.details.broadcastPlay": "Guarda in Harbor",
+  "games.details.broadcastPlay": "Guarda in Pier",
   "games.details.watchRun": "Guarda la run",
   "games.details.viewRun": "Vedi la run",
   "games.details.runVideo": "Video della run",

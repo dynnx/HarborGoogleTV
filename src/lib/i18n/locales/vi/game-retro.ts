@@ -18,7 +18,7 @@ export default {
   "games.retro.controls": "Điều khiển",
   "games.retro.saveExit": "Lưu và thoát",
   "games.retro.popout": "Cửa sổ riêng",
-  "games.retro.dock": "Trở về Harbor",
+  "games.retro.dock": "Trở về Pier",
   "games.retro.mute": "Tắt tiếng",
   "games.retro.unmute": "Bật tiếng",
   "games.retro.volume": "Âm lượng",
@@ -27,7 +27,7 @@ export default {
   "games.retro.smooth": "Mượt",
   "games.retro.fullscreen": "Toàn màn hình",
   "games.retro.exitFullscreen": "Thoát toàn màn hình",
-  "games.retro.playInside": "Chơi trong Harbor",
+  "games.retro.playInside": "Chơi trong Pier",
   "games.retro.setup":
     "Cài trình phát {system} một lần để chơi tại đây. Trò chơi vẫn ở trên thiết bị này.",
   "games.retro.install": "Cài đặt và chơi · {size} MB",

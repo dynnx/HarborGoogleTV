@@ -24,7 +24,7 @@ function renderCursor(art: HTMLImageElement, pixels: number): string {
   canvas.width = canvas.height = pixels;
   try {
     const context = canvas.getContext("2d");
-    if (!context) throw new Error("Could not render the Harbor cursor");
+    if (!context) throw new Error("Could not render the Pier cursor");
     context.drawImage(art, 0, 0, pixels, pixels);
     return canvas.toDataURL();
   } finally {

@@ -187,7 +187,7 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   plugins: {
     label: "Plugins",
-    sub: "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.",
+    sub: "Small scripts that find streams, manga and books on sites Pier does not know about, installed from repositories you choose.",
   },
   trakt: {
     label: "Trakt",
@@ -207,17 +207,17 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   letterboxd: {
     label: "Letterboxd",
-    sub: "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor via the Stremboxd bridge.",
+    sub: "Bring your Letterboxd watchlist, diary, liked films and lists into Pier via the Stremboxd bridge.",
   },
   relay: {
-    label: "Harbor Relay",
+    label: "Pier Relay",
     sub: IS_WEB
-      ? "Watch Together rooms are routed through Harbor's hosted relay."
+      ? "Watch Together rooms are routed through Pier's hosted relay."
       : "A Cloudflare Worker on your own account that hosts your Watch Together rooms.",
   },
   streaming: {
     label: "Streaming sources",
-    sub: "How Harbor finds and resolves playable streams. Debrid keys and addon installs live here.",
+    sub: "How Pier finds and resolves playable streams. Debrid keys and addon installs live here.",
   },
   streamFilters: {
     label: "Stream filters",
@@ -225,11 +225,11 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   p2p: {
     label: "P2P & servers",
-    sub: "Harbor's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.",
+    sub: "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.",
   },
   language: {
     label: "Languages",
-    sub: "What language Harbor speaks, and which audio tracks it reaches for first.",
+    sub: "What language Pier speaks, and which audio tracks it reaches for first.",
   },
   subtitles: {
     label: "Subtitles",
@@ -249,7 +249,7 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   shaders: {
     label: "Shaders",
-    sub: "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Harbor applies them in the mpv engine.",
+    sub: "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Pier applies them in the mpv engine.",
   },
   playerLayout: {
     label: "Player layout",
@@ -257,15 +257,15 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   hotkeys: {
     label: "Hotkeys",
-    sub: "Every shortcut Harbor responds to. Click a binding to rebind it.",
+    sub: "Every shortcut Pier responds to. Click a binding to rebind it.",
   },
   controllers: {
     label: "Controllers",
-    sub: "Use a game controller to browse Harbor and control playback. Tune the sticks and see the button map.",
+    sub: "Use a game controller to browse Pier and control playback. Tune the sticks and see the button map.",
   },
   theme: {
     label: "Theme & appearance",
-    sub: "Color presets, custom backgrounds, and the font pair Harbor renders in.",
+    sub: "Color presets, custom backgrounds, and the font pair Pier renders in.",
   },
   badges: {
     label: "Stream badges",
@@ -273,7 +273,7 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   awardIcons: {
     label: "Award icons",
-    sub: "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.",
+    sub: "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Pier.",
   },
   webhooks: {
     label: "Webhooks",
@@ -281,7 +281,7 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   dmNotifications: {
     label: "Direct messages",
-    sub: "Choose how Harbor alerts you about incoming direct messages.",
+    sub: "Choose how Pier alerts you about incoming direct messages.",
   },
   bug: {
     label: "Report a bug",
@@ -289,7 +289,7 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   support: {
     label: "Support Harbor",
-    sub: "Who keeps the lights on, what Harbor is built on, and where to put money if you want to.",
+    sub: "Who keeps the lights on, what Pier is built on, and where to put money if you want to.",
   },
   licenses: {
     label: "Licenses & attribution",
@@ -297,11 +297,11 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   icons: {
     label: "Icons & animation",
-    sub: "Every icon and animation drawn for Harbor, who drew them, and how to take one with you.",
+    sub: "Every icon and animation drawn for Pier, who drew them, and how to take one with you.",
   },
   remotes: {
     label: "Remotes",
-    sub: "Harbor on your other devices: the web app, the phone remote, and the manga reader remote.",
+    sub: "Pier on your other devices: the web app, the phone remote, and the manga reader remote.",
   },
   tv: {
     label: "TV Settings",
@@ -309,11 +309,11 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   bigPicture: {
     label: "Big Picture",
-    sub: "A full screen, couch friendly Harbor for TVs, handhelds and big monitors. How it launches, the top-bar button, the interface sounds, and how it fills your screen.",
+    sub: "A full screen, couch friendly Pier for TVs, handhelds and big monitors. How it launches, the top-bar button, the interface sounds, and how it fills your screen.",
   },
   storage: {
     label: "Storage",
-    sub: "See what Harbor stores on this computer and clear caches when you want the space back.",
+    sub: "See what Pier stores on this computer and clear caches when you want the space back.",
   },
   trackers: {
     label: "Trackers",

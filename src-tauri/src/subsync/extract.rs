@@ -76,7 +76,7 @@ pub async fn speech_intervals(
     // FFmpeg rejects HTTP-only options when reading a local WAV cache clip.
     if url.starts_with("http://") || url.starts_with("https://") {
         cmd.arg("-user_agent")
-            .arg(ua.unwrap_or_else(|| "Harbor".into()));
+            .arg(ua.unwrap_or_else(|| "Pier".into()));
         let blob = super::url_guard::safe_header_blob(headers);
         if !blob.is_empty() {
             cmd.arg("-headers").arg(blob);

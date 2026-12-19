@@ -14,8 +14,8 @@ const castStudio: Record<string, string> = {
   "If the TV shows nothing or stops:": "如果电视没有画面或停止播放:",
   "Keep the TV and this computer on the same Wi-Fi or router.":
     "让电视和这台电脑连接同一个 Wi-Fi 或路由器。",
-  "Allow Harbor through the Windows firewall on private networks.":
-    "在专用网络上允许 Harbor 通过 Windows 防火墙。",
+  "Allow Pier through the Windows firewall on private networks.":
+    "在专用网络上允许 Pier 通过 Windows 防火墙。",
   "Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.":
     "旧电视的推流方式选 MPEG-TS,电视盒子选 HLS。",
   "Turn on Force conversion if the picture or sound is missing.":
@@ -85,7 +85,7 @@ const castStudio: Record<string, string> = {
   "Applying…": "正在应用…",
   "Converting {speed}×": "正在转换 {speed}×",
   Direct: "直接",
-  "The TV stopped answering. Harbor keeps looking for it.": "电视停止响应。Harbor 会继续寻找它。",
+  "The TV stopped answering. Pier keeps looking for it.": "电视停止响应。Pier 会继续寻找它。",
   "Playback stopped on the TV.": "电视上的播放已停止。",
   "Resume on TV": "在电视上继续",
   "Not responding": "无响应",

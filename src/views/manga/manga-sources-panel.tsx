@@ -380,7 +380,7 @@ export function MangaSourcesView({
         </h1>
         <p className="max-w-xl text-[15.5px] leading-relaxed text-ink-muted">
           {t(
-            "Harbor does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.",
+            "Pier does not host any manga or any sources. Connect your own server or open a folder you already have, and mix as many as you like.",
           )}
         </p>
       </div>

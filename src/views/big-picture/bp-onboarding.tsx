@@ -116,7 +116,7 @@ function BpOnboardLeave({
           </h2>
           <p className="text-[clamp(17px,2.2vh,22px)] leading-relaxed text-ink-subtle">
             {t(
-              "Nothing you have already set is lost. Harbor picks this back up where you left it.",
+              "Nothing you have already set is lost. Pier picks this back up where you left it.",
             )}
           </p>
         </div>
@@ -341,7 +341,7 @@ export function BpOnboarding({
       ref={setModalNode}
       role="dialog"
       aria-modal="true"
-      aria-label={t("Set up Harbor")}
+      aria-label={t("Set up Pier")}
       data-bp-dialog
       // No entry animation on the layer itself. An [animation] class here loses
       // to the [dir=rtl] [role=dialog] rule in bp-tokens, which would translate

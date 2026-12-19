@@ -51,10 +51,10 @@ export function castNetworkScan(env: CastEnv): boolean {
 /** Said in the cast menu where the device scan cannot run, or where it misses devices. */
 export function castMenuNote(env: CastEnv, hasVideoElement: boolean): string | null {
   if (env.web) {
-    return "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Harbor app on a computer for every kind of TV.";
+    return "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.";
   }
   if (env.android) {
-    return "Google TV can't cast to Chromecast, Roku or DLNA TVs: Harbor's casting engine is in the desktop app only. Play on another Harbor still works.";
+    return "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.";
   }
   if (env.macos && !hasVideoElement) {
     return "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.";
@@ -66,7 +66,7 @@ export function castMenuNote(env: CastEnv, hasVideoElement: boolean): string | n
 export function harborsNote(env: CastEnv, linkAvailable: boolean): string | null {
   if (linkAvailable) return null;
   if (env.web) {
-    return "A browser can't look for other Harbors on your Wi-Fi. To play on an Apple TV or Google TV Harbor, send it from the Harbor app on your iPhone or computer.";
+    return "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.";
   }
   return null;
 }
@@ -92,7 +92,7 @@ export function castButtonState(
   if (env.android) {
     return {
       enabled: false,
-      reason: "Google TV can't cast to other TVs. Use Play on another Harbor.",
+      reason: "Google TV can't cast to other TVs. Use Play on another Pier.",
     };
   }
   if (env.web) {

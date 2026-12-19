@@ -155,7 +155,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       return t("Studio");
     },
     get blurb() {
-      return t("Near black and quiet. Harbor's default look.");
+      return t("Near black and quiet. Pier's default look.");
     },
     swatch: ["#0c0d10", "#1d1f25", "#f5f6f8"],
     tokens: {
@@ -203,8 +203,8 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
   },
   "cool-grey": {
     id: "cool-grey",
-    name: "Harbor classic",
-    blurb: "Harbor's original look.",
+    name: "Pier classic",
+    blurb: "Pier's original look.",
     previewImage: harborPreview,
     swatch: ["#2c2e36", "#3a3d47", "#dcdde4"],
     tokens: {
@@ -401,7 +401,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
 const elegantFinCss = `@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 
 /* ==========================================================================
-   ElegantFin for Harbor  (after lscambo13's ElegantFin Jellyfin theme)
+   ElegantFin for Pier  (after lscambo13's ElegantFin Jellyfin theme)
    Dark navy glass, one purple accent, 1em rounded cards, white shine-sweep,
    Inter 425 body / 600 headings, calm 125ms motion, hairline + blur structure.
    Injected raw into <style id="harbor-theme-css"> so !important + any selector wins.
@@ -1455,7 +1455,7 @@ function buildElegantFinJs(): string {
 }
 
 const feishinCss = `/* ===== FEISHIN THEME FOR HARBOR ===== */
-/* Retoken Harbor's @theme palette to Feishin's near-black ladder + electric blue */
+/* Retoken Pier's @theme palette to Feishin's near-black ladder + electric blue */
 :root {
   --color-canvas: #0C0C0C;
   --color-surface: #141414;
@@ -1615,7 +1615,7 @@ html[data-theme-layout="custom"]:not([data-chrome-hidden]) main {
 html:not([data-theme-layout="custom"]) .fsh-rail,
 html[data-chrome-hidden] .fsh-rail { display: none !important; }
 
-/* Hide Harbor's floating-back + retint window controls (rail carries nav) */
+/* Hide Pier's floating-back + retint window controls (rail carries nav) */
 html[data-theme-layout="custom"]:not([data-chrome-hidden]) .harbor-win-control,
 html[data-theme-layout="custom"]:not([data-chrome-hidden]) .harbor-win-close {
   background: #141414 !important;
@@ -2010,7 +2010,7 @@ export const FONT_PAIRS: Record<FontPairId, FontPair> = {
   "fraunces-inter": {
     id: "fraunces-inter",
     name: "Fraunces + Inter",
-    blurb: "Classic. Was Harbor's original pair.",
+    blurb: "Classic. Was Pier's original pair.",
     display: '"Fraunces", "Iowan Old Style", "Georgia", serif',
     sans: '"Inter", system-ui, sans-serif',
   },

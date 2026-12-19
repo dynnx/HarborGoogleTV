@@ -12,7 +12,7 @@ import {
   recoverSettingsFile,
 } from "../src/lib/settings/profile-store.ts";
 
-test("the Harbor mouse cursor is off by default and requires a boolean opt-in", () => {
+test("the Pier mouse cursor is off by default and requires a boolean opt-in", () => {
   assert.equal(parseStoredSettings(null).settings.harborCursor, false);
   assert.equal(parseStoredSettings('{"uiScale":1.2}').settings.harborCursor, false);
   for (const value of ["true", 1, null, {}, [], false]) {
@@ -49,7 +49,7 @@ test("the manual cursor scale defaults to 100% and accepts only supported slider
   }
 });
 
-test("the Harbor mouse cursor survives theme changes and uses the active profile's settings", () => {
+test("the Pier mouse cursor survives theme changes and uses the active profile's settings", () => {
   localStorage.clear();
   try {
     persistEffective({ ...DEFAULT, harborCursor: true, harborCursorScale: 1.4 }, "default", true);

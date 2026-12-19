@@ -138,7 +138,7 @@ export function EBookLocalDetailsEditor({ ebook, onClose, onSaved }: Props) {
           className="min-h-0 space-y-5 overflow-y-auto p-6"
         >
           <p className="text-xs text-ink-muted">
-            These changes affect your local Harbor library only. The original PDF or EPUB is not
+            These changes affect your local Pier library only. The original PDF or EPUB is not
             modified.
           </p>
           <div className="grid gap-5 sm:grid-cols-[120px_1fr]">

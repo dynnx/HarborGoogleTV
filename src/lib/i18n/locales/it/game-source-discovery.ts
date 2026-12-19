@@ -14,7 +14,7 @@ export default {
   "games.sources.batch.failedFile": "Impossibile preparare {file}.",
 
   "games.sources.batch.restart":
-    "Riavvia Harbor dopo l'aggiornamento per scaricare insieme i file selezionati.",
+    "Riavvia Pier dopo l'aggiornamento per scaricare insieme i file selezionati.",
 
   "games.torrent.start": "Scarica file",
 
@@ -23,7 +23,7 @@ export default {
   "games.sources.verification.action": "Verifica fonte",
 
   "games.sources.verification.waiting":
-    "Completa la verifica nella finestra della fonte. Harbor controllerà poi il catalogo.",
+    "Completa la verifica nella finestra della fonte. Pier controllerà poi il catalogo.",
 
   "games.sources.source_verify_busy":
     "Un’altra fonte è in fase di verifica. Termina o chiudi prima quella finestra.",
@@ -35,38 +35,38 @@ export default {
     "Tempo scaduto per la verifica. Riprova quando sei pronto.",
 
   "games.sources.source_verify_unavailable":
-    "Aggiorna e riavvia Harbor per verificare questa fonte.",
+    "Aggiorna e riavvia Pier per verificare questa fonte.",
 
   "games.sources.browser.direct": "Download diretto",
 
   "games.sources.site.title": "Apri un sito",
   "games.sources.site.note":
-    "Incolla una pagina di download da qualsiasi sito. Harbor la apre in una finestra dedicata, scegli il file lì e arriva in Harbor.",
+    "Incolla una pagina di download da qualsiasi sito. Pier la apre in una finestra dedicata, scegli il file lì e arriva in Pier.",
   "games.sources.site.url": "Link della pagina",
   "games.sources.site.open": "Apri sito",
   "games.sources.site.invalid": "Deve essere un link https pubblico.",
   "games.sources.browser.intro":
-    "Non serve un account debrid. Scegli un file su {host}, poi dove salvarlo in Harbor.",
+    "Non serve un account debrid. Scegli un file su {host}, poi dove salvarlo in Pier.",
   "games.sources.browser.fallback":
-    "Se il download non parte da solo, usa il link alternativo che {host} mostra nella pagina. Harbor prende comunque il file.",
+    "Se il download non parte da solo, usa il link alternativo che {host} mostra nella pagina. Pier prende comunque il file.",
 
   "games.sources.browser.choose": "Scegli file su {host}",
 
   "games.sources.browser.waiting":
-    "Scegli il file nella finestra di {host}. Harbor ti chiederà dove salvarlo.",
+    "Scegli il file nella finestra di {host}. Pier ti chiederà dove salvarlo.",
 
-  "games.sources.browser.selected": "Pronto da scaricare in Harbor",
+  "games.sources.browser.selected": "Pronto da scaricare in Pier",
 
   "games.sources.browser.another": "Scegli un altro file",
 
   "games.sources.browser.failed":
-    "{host} non ha potuto passare il file a Harbor. Riprova o aprilo su {host}.",
+    "{host} non ha potuto passare il file a Pier. Riprova o aprilo su {host}.",
 
   "games.sources.browser.timeout":
     "Il tempo per scegliere il file è scaduto. Riapri {host} per scegliere un file.",
 
   "games.sources.browser.restart":
-    "Riavvia Harbor dopo l’aggiornamento per scaricare direttamente da {host}.",
+    "Riavvia Pier dopo l’aggiornamento per scaricare direttamente da {host}.",
 
   "games.sources.retrySavedCatalog": "Riprova il catalogo salvato",
 
@@ -123,7 +123,7 @@ export default {
   "games.sources.platform.other": "Versione {platform} · non nativa su {host}",
 
   "games.sources.platform.otherNote":
-    "Scegli una versione per il tuo sistema operativo. Harbor non può installare o eseguire questo pacchetto in modo nativo su questo dispositivo.",
+    "Scegli una versione per il tuo sistema operativo. Pier non può installare o eseguire questo pacchetto in modo nativo su questo dispositivo.",
 
   "games.sources.platform.unknown": "Piattaforma non specificata",
 
@@ -131,7 +131,7 @@ export default {
     "La fonte non indica il sistema operativo del pacchetto. Consulta l’editore prima di scaricare.",
 
   "games.sources.platform.browseNote":
-    "Usa Harbor desktop per scaricare e gestire i file dei giochi locali.",
+    "Usa Pier desktop per scaricare e gestire i file dei giochi locali.",
 
   "games.sources.platform.browse": "Versione per {platform}",
 
@@ -141,9 +141,9 @@ export default {
 
   "games.sources.art.torrent": "Download torrent",
 
-  "games.sources.art.engine": "Motore torrent di Harbor",
+  "games.sources.art.engine": "Motore torrent di Pier",
 
-  "games.sources.art.reviewTorrent": "Scarica in Harbor",
+  "games.sources.art.reviewTorrent": "Scarica in Pier",
 
   "games.sources.ad.note": "Prepara questo file con AllDebrid, poi scegli dove salvarlo.",
 
@@ -197,7 +197,7 @@ export default {
 
   "games.sources.discovery.change": "Cambia link",
 
-  "games.sources.discovery.harbor": "Catalogo Harbor",
+  "games.sources.discovery.harbor": "Catalogo Pier",
 
   "games.sources.discovery.community": "Catalogo compatibile con Hydra",
 
@@ -207,7 +207,7 @@ export default {
     "Vengono salvate solo le voci del catalogo. I file vengono scaricati quando li scegli.",
 
   "games.sources.source_no_catalog":
-    "Questo sito non pubblica un link al catalogo leggibile da Harbor. Incolla il link al suo catalogo JSON.",
+    "Questo sito non pubblica un link al catalogo leggibile da Pier. Incolla il link al suo catalogo JSON.",
 
   "games.sources.source_url":
     "Inserisci un indirizzo web, un URL HTTP(S) del catalogo o un link di installazione di Hydra.",
@@ -265,7 +265,7 @@ export default {
   "games.sources.links.account":
     "Il servizio ha rifiutato la connessione. Controlla la chiave nelle impostazioni delle fonti.",
 
-  "games.sources.links.rate": "Il servizio ha chiesto a Harbor di attendere. Riprova tra poco.",
+  "games.sources.links.rate": "Il servizio ha chiesto a Pier di attendere. Riprova tra poco.",
 
   "games.sources.links.limit": "Il servizio ha restituito troppi file da esaminare insieme.",
 
@@ -279,7 +279,7 @@ export default {
 
   "games.sources.links.destination": "Scegli destinazione",
 
-  "games.sources.links.desktop": "Apri Harbor per desktop per scaricare file.",
+  "games.sources.links.desktop": "Apri Pier per desktop per scaricare file.",
 
   "games.sources.web.web": "Download web",
 
@@ -309,7 +309,7 @@ export default {
   "games.sources.web.again": "Avvia un’altra attività",
 
   "games.sources.web.storage":
-    "Harbor non ha potuto salvare l’attività. Non verrà inviata di nuovo automaticamente.",
+    "Pier non ha potuto salvare l’attività. Non verrà inviata di nuovo automaticamente.",
 
   "games.sources.web.preparing": "Preparazione in TorBox",
 
@@ -400,7 +400,7 @@ export default {
   "games.sources.pm.select": "Usa questo trasferimento",
 
   "games.sources.pm.review":
-    "Seleziona il trasferimento che hai inviato. Harbor non può identificarne automaticamente la fonte.",
+    "Seleziona il trasferimento che hai inviato. Pier non può identificarne automaticamente la fonte.",
 
   "games.sources.pm.retry": "Riprova trasferimento",
 

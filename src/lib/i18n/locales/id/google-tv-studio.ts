@@ -1,11 +1,11 @@
 // Studio look on Google TV: theme names and the new empty and error pages.
 const googleTvStudio: Record<string, string> = {
-  "Harbor classic": "Harbor klasik",
-  "Near black and quiet. Harbor's default look.":
-    "Hampir hitam dan tenang. Tampilan bawaan Harbor.",
+  "Pier classic": "Pier klasik",
+  "Near black and quiet. Pier's default look.":
+    "Hampir hitam dan tenang. Tampilan bawaan Pier.",
   "Studio grey": "Studio abu-abu",
   "The softer grey Studio had at first.": "Abu-abu lebih lembut yang dipakai Studio pada awalnya.",
-  "Harbor's original look.": "Tampilan asli Harbor.",
+  "Pier's original look.": "Tampilan asli Pier.",
   "Studio's typeface. One quiet sans everywhere.":
     "Huruf khas Studio. Satu sans sederhana di semua tempat.",
   "Nothing saved yet": "Belum ada yang disimpan",

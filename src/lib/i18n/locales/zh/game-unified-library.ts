@@ -1,7 +1,7 @@
 export default {
   "games.battlenet.changed": "Battle.net 账户已更改。请重新登录以替换此个人资料中导入的条目。",
   "games.battlenet.connect": "登录",
-  "games.battlenet.intro": "登录 Battle.net 以导入游戏。此连接属于你当前的 Harbor 个人资料。",
+  "games.battlenet.intro": "登录 Battle.net 以导入游戏。此连接属于你当前的 Pier 个人资料。",
   "games.battlenet.installed": "显示已安装的游戏",
   "games.battlenet.uninstalled": "显示账户中尚未安装的游戏",
   "games.battlenet.partial": "部分账户数据未能刷新。之前导入的游戏仍会显示。",
@@ -9,7 +9,7 @@ export default {
   "games.battlenet.expired": "Battle.net 会话已过期。请重新登录；已导入的游戏仍会保留。",
   "games.battlenet.timeout": "Battle.net 未及时响应。请重试。",
   "games.battlenet.busy": "已有一项 Battle.net 账户操作正在进行。",
-  "games.battlenet.update": "请重启更新后的 Harbor 桌面应用以连接 Battle.net。",
+  "games.battlenet.update": "请重启更新后的 Pier 桌面应用以连接 Battle.net。",
   "games.battlenet.error": "无法更新 Battle.net。最近导入的游戏库仍会保留。",
   "games.battlenet.disconnect": "断开 Battle.net 连接",
   "games.battlenet.removeNote":
@@ -20,7 +20,7 @@ export default {
   "games.launcherSession.waiting": "正在等待游戏",
   "games.launcherSession.unconfirmed": "正在检查游戏状态",
   "games.launcherSession.notStarted": "游戏未启动",
-  "games.launcherSession.error": "无法记录游戏活动。请重新打开 Harbor 后重试。",
+  "games.launcherSession.error": "无法记录游戏活动。请重新打开 Pier 后重试。",
 
   "games.steamImport.importedTitle": "已导入的游戏",
   "games.steamImport.excluded": "已按导入设置忽略",
@@ -31,7 +31,7 @@ export default {
   "games.steamImport.ignoreSave": "保存忽略的 ID",
   "games.steamImport.ignoreSaved": "已保存忽略的 ID。",
   "games.steamImport.title": "导入 Steam 游戏",
-  "games.steamImport.note": "在此 Harbor 资料中保存游戏记录。所有权和安装状态会单独检查。",
+  "games.steamImport.note": "在此 Pier 资料中保存游戏记录。所有权和安装状态会单独检查。",
   "games.steamImport.input": "Steam 应用 ID 或商店网址",
   "games.steamImport.profile": "选择 Depressurizer 资料",
   "games.steamImport.count": "已选择 {selected} 项 · 共 {total} 项",
@@ -70,7 +70,7 @@ export default {
   "games.libraryStatus.onHold": "暂时搁置",
   "games.libraryStatus.stopped": "已弃玩",
   "games.libraryStatus.note":
-    "你对这个副本的选择会保存在当前 Harbor 个人资料中。游玩时间和成就不会自动更改此选择。",
+    "你对这个副本的选择会保存在当前 Pier 个人资料中。游玩时间和成就不会自动更改此选择。",
 
   "games.unified.playtime": "游玩时间",
   "games.unified.playtime.all": "所有游玩时间",
@@ -85,7 +85,7 @@ export default {
   "games.unified.playtime.zeroHarbor": "Harbor中无已记录的游玩时间",
   "games.unified.playtime.unknownHint": "Steam账户的游玩时间不可用，或此来源不提供游玩时间。",
   "games.unified.playtime.note":
-    "使用Steam总时长和Harbor中记录的时长，包括你的修正。不可用的游玩时间会单独区分。",
+    "使用Steam总时长和Pier中记录的时长，包括你的修正。不可用的游玩时间会单独区分。",
   "games.unified.note": "在同一视图中查看你的Steam游戏库、PC游戏和已导入的ROM。",
   "games.unified.allSources": "所有来源",
   "games.unified.availability": "可用状态",

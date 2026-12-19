@@ -143,7 +143,7 @@ test("with Cached only on the modern look has no entry that only opens a web pag
   assert.match(memo, /\}, \[[^\]]*\bmodern\b[^\]]*\]\);/, "the list follows the look");
 });
 
-test("Cached only needs no debrid in Harbor in the modern look, and one in the others, as before", () => {
+test("Cached only needs no debrid in Pier in the modern look, and one in the others, as before", () => {
   const lists = [[notice, ready, other], [notice, other], [other], [ready], []];
   for (const list of lists) {
     const names = list.map((s) => s.name);
@@ -234,7 +234,7 @@ test("everything the page draws under Back and Refresh stands beside the left co
   }
 });
 
-test("the bar and the look ask one hook whether Harbor's own title bar is drawn", () => {
+test("the bar and the look ask one hook whether Pier's own title bar is drawn", () => {
   const bar = read("src/chrome/hybrid-title-bar.tsx");
   assert.match(
     bar,

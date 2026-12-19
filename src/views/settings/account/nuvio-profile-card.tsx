@@ -44,7 +44,7 @@ export function NuvioProfileMappingCard() {
       icon={<Users size={18} strokeWidth={2} />}
       label={t("Sync with Nuvio Profile")}
       desc={t(
-        "Link this Harbor profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.",
+        "Link this Pier profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.",
         { name: activeProfile?.name || "Primary" },
       )}
     >

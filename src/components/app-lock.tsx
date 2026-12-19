@@ -68,7 +68,7 @@ export function AppLock() {
       return;
     }
     asking.current = true;
-    void invoke<boolean>("unlock_ask", { reason: t("open Harbor") })
+    void invoke<boolean>("unlock_ask", { reason: t("open Pier") })
       .then((ok) => {
         if (ok) setLocked(false);
       })
@@ -110,7 +110,7 @@ export function AppLock() {
         <span className="flex h-16 w-16 items-center justify-center rounded-full border border-edge-soft bg-elevated/60 text-ink-muted">
           <Lock size={26} strokeWidth={1.8} aria-hidden />
         </span>
-        <p className="text-[16px] text-ink-muted">{t("Harbor is locked")}</p>
+        <p className="text-[16px] text-ink-muted">{t("Pier is locked")}</p>
         <div className="flex gap-3">
           {system && (
             <button type="button" autoFocus onClick={ask} className={`${button} bg-ink text-canvas`}>
@@ -140,7 +140,7 @@ export function AppLock() {
             },
           }}
           verify={unlock}
-          reason={t("Harbor is locked")}
+          reason={t("Pier is locked")}
           onTop
         />
       )}

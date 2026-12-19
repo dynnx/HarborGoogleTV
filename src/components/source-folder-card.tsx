@@ -240,7 +240,7 @@ export function SourceFolderCard({
                 </p>
                 <p className="mb-6 text-[15px] leading-relaxed">
                   {t(
-                    "You must install this addon in your Stremio account first so Harbor can fetch its works.",
+                    "You must install this addon in your Stremio account first so Pier can fetch its works.",
                   )}
                 </p>
                 <button

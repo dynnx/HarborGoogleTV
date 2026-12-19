@@ -151,7 +151,7 @@ export function useRemoteClient(initialHost?: string) {
       ws.onerror = () => {
         if (wsRef.current !== ws || ignoreClose.current.has(ws) || parkedRef.current) return;
         readyRef.current = false;
-        setError("Could not reach Harbor remote WebSocket.");
+        setError("Could not reach Pier remote WebSocket.");
         setStatus("error");
       };
 

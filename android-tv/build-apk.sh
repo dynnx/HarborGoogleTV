@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds Harbor for Google TV into build/android-tv.
+# Builds Pier for Google TV into build/android-tv.
 #   android-tv/build-apk.sh            both files of a release
 #   android-tv/build-apk.sh armv7      only the one nearly every TV takes
 #   android-tv/build-apk.sh aarch64    only the 64-bit one
@@ -19,6 +19,17 @@ tools=$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tai
 # The frontend build runs out of memory with Node's usual limit.
 : "${NODE_OPTIONS:=--max-old-space-size=10240}"
 export ANDROID_HOME NDK_HOME NODE_OPTIONS
+
+# Another pnpm than the one in package.json may refuse this project, so that one is fetched for this build.
+want=$(sed -n 's/.*"packageManager": "\([^"+]*\).*/\1/p' package.json)
+if [ "pnpm@$(pnpm -v 2>/dev/null)" != "$want" ]; then
+  bin=$(mktemp -d)
+  trap 'rm -rf "$bin"' EXIT
+  printf '#!/bin/sh\nexec npx --yes %s "$@"\n' "$want" > "$bin/pnpm"
+  chmod +x "$bin/pnpm"
+  PATH=$bin:$PATH
+  export PATH
+fi
 
 [ -d src-tauri/gen/android ] || pnpm android:init --ci
 node android-tv/apply.mjs
@@ -45,6 +56,6 @@ sign() {
   "$tools/apksigner" verify "$out/$2"
   echo "Built $out/$2"
 }
-sign "$apks/arm/release/app-arm-release.apk" HarborGoogleTV.apk
-sign "$apks/arm64/release/app-arm64-release.apk" HarborGoogleTV-64bit.apk
+sign "$apks/arm/release/app-arm-release.apk" Pier-GoogleTV.apk
+sign "$apks/arm64/release/app-arm64-release.apk" Pier-GoogleTV-64bit.apk
 [ -n "$(ls "$out")" ] || stop "The build left no APK behind."

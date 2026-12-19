@@ -13,7 +13,7 @@ export function SubtitlesLanguageTab() {
     <>
       <Section
         title={t("Subtitle languages")}
-        subtitle={t("Harbor looks for subtitles in this order. Put your preferred language first.")}
+        subtitle={t("Pier looks for subtitles in this order. Put your preferred language first.")}
       >
         <LanguagesPicker
           value={settings.preferredSubLangs}
@@ -37,7 +37,7 @@ export function SubtitlesLanguageTab() {
         <ToggleRow
           label={t("Subling's line keys come first")}
           sub={t(
-            "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
+            "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Pier.",
           )}
           value={settings.sublingKeysFirst}
           onChange={(sublingKeysFirst) => update({ sublingKeysFirst })}
@@ -64,7 +64,7 @@ export function SubtitlesLanguageTab() {
 
       <Section
         title={t("Choosing a track")}
-        subtitle={t("Which subtitle Harbor lands on when more than one is available.")}
+        subtitle={t("Which subtitle Pier lands on when more than one is available.")}
       >
         <ToggleRow
           label={t("Prefer embedded subtitles")}

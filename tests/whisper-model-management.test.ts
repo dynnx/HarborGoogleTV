@@ -6,7 +6,7 @@ import test from "node:test";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("Windows Harbor builds enable Whisper without changing Linux build flags", () => {
+test("Windows Pier builds enable Whisper without changing Linux build flags", () => {
   const modules = read("scripts/build-shipyard-modules.ps1");
   const modularMusic = read("scripts/build-shipyard-modular-music.ps1");
   const shipyard = read("scripts/build-shipyard.ps1");

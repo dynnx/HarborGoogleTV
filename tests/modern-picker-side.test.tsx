@@ -351,7 +351,7 @@ test("in a low window the description goes, with the left column beside the list
   }
 });
 
-test("the left column shows with Harbor's own thin scrollbar that it goes on", async () => {
+test("the left column shows with Pier's own thin scrollbar that it goes on", async () => {
   const view = await renderModern({ streams: episodeSources(), meta: SHOW, episode: EPISODE });
   try {
     const classes = [...document.querySelector("section")!.classList];

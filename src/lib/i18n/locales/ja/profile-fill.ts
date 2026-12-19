@@ -58,8 +58,8 @@ const profileFill: Record<string, string> = {
   "Could not remove your rating": "評価を削除できませんでした",
   "Couldn't reach Harbor, check your connection":
     "Harborに接続できませんでした。接続を確認してください",
-  "Harbor is having trouble, try again in a moment":
-    "Harborで問題が発生しています。しばらくしてからもう一度お試しください",
+  "Pier is having trouble, try again in a moment":
+    "Pierで問題が発生しています。しばらくしてからもう一度お試しください",
   Ratings: "評価",
   "Move or hide your cards": "カードを並べ替え・非表示",
   "Watch time": "視聴時間",
@@ -120,10 +120,10 @@ const profileFill: Record<string, string> = {
   Added: "追加済み",
   "Unlike list": "リストのいいねを取り消す",
   "Like list": "リストにいいね",
-  "Harbor list": "Harborリスト",
+  "Pier list": "Pierリスト",
   "Share list": "リストを共有",
   "List link": "リストのリンク",
-  "{title} on Harbor": "Harborの{title}",
+  "{title} on Pier": "Pierの{title}",
   "No location": "場所なし",
   "Could not save. Try again.": "保存できませんでした。もう一度お試しください。",
   "Featured lists": "注目のリスト",

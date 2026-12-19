@@ -72,7 +72,7 @@ export function ExternalPlayerSection() {
         label={t("Play in my own mpv")}
         badge={<Tag text={t("Experimental")} />}
         sub={t(
-          "Opens videos in your installed mpv with your own mpv.conf, scripts and keys. Harbor follows it to save your progress and mark episodes watched.",
+          "Opens videos in your installed mpv with your own mpv.conf, scripts and keys. Pier follows it to save your progress and mark episodes watched.",
         )}
         value={settings.playerExternalMpv}
         onChange={(v) => update({ playerExternalMpv: v })}

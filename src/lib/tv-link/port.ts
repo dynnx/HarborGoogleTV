@@ -60,7 +60,7 @@ export function tellDevice(
 export type LinkStatus = "off" | "starting" | "on" | "failed";
 
 let status: LinkStatus = "off";
-let name = "Harbor TV";
+let name = "Pier TV";
 const listeners = new Set<() => void>();
 
 function setStatus(next: LinkStatus): void {

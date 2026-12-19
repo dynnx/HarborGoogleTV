@@ -38,12 +38,12 @@ export default {
   "games.achievementManager.error.uncertain":
     "Steam에서 결과를 확인하지 않았습니다. 더 변경하기 전에 새로고침하여 확인하세요.",
   "games.achievementManager.error.platform":
-    "도전 과제 관리는 현재 Windows x64용 Harbor에서 지원됩니다.",
+    "도전 과제 관리는 현재 Windows x64용 Pier에서 지원됩니다.",
   "games.achievementManager.error.invalid": "한 번에 최대 2,000개의 변경 사항을 선택하세요.",
   "games.achievementManager.error.stale":
     "Steam에서 이 도전 과제들이 변경되었습니다. 편집하기 전에 새로고침하세요.",
   "games.achievementManager.error.protected":
-    "이 도전 과제는 게임에서 관리합니다. Harbor에서 편집할 수 없습니다.",
+    "이 도전 과제는 게임에서 관리합니다. Pier에서 편집할 수 없습니다.",
   "games.achievementManager.error.expired":
     "이 검토가 만료되었습니다. 변경 사항을 적용하기 전에 새로고침하세요.",
   "games.achievementManager.error.busy": "다른 Steam 도전 과제 요청이 진행 중입니다.",
@@ -60,12 +60,12 @@ export default {
   "games.achievementManager.consentBody":
     "로그인한 Steam 계정의 도전 과제를 해제하거나 다시 잠급니다. 적용하기 전까지 선택한 내용은 초안으로 유지됩니다.",
   "games.achievementManager.consentRules":
-    "Harbor는 게임에 코드를 주입하지 않고 Steam 도전 과제 인터페이스를 사용합니다. 각 게임의 규칙과 보상 조건은 그대로 적용됩니다.",
+    "Pier는 게임에 코드를 주입하지 않고 Steam 도전 과제 인터페이스를 사용합니다. 각 게임의 규칙과 보상 조건은 그대로 적용됩니다.",
   "games.achievementManager.consentSam": "SAM의 도전 과제 관리 방식에서 영감을 받았습니다",
-  "games.achievementManager.consentOnce": "이 Harbor 프로필에서 한 번만 표시됩니다.",
+  "games.achievementManager.consentOnce": "이 Pier 프로필에서 한 번만 표시됩니다.",
   "games.achievementManager.consentAccept": "이해했습니다",
   "games.achievementManager.desktopOnly":
-    "도전 과제를 변경하려면 Steam이 실행 중인 Windows에서 Harbor를 사용하세요.",
+    "도전 과제를 변경하려면 Steam이 실행 중인 Windows에서 Pier를 사용하세요.",
   "games.achievementManager.all": "전체",
   "games.achievementManager.filter": "도전 과제 필터",
   "games.achievementManager.rewards": "아이템 보상",
@@ -124,7 +124,7 @@ export default {
   "games.achievementManager.pickTitle": "게임 선택",
   "games.achievementManager.pickSearch": "내 게임 검색",
   "games.achievementManager.pickNote":
-    "Steam이 이 컴퓨터에 게임의 도전 과제를 캐시하면 Harbor에서 편집할 수 있습니다.",
+    "Steam이 이 컴퓨터에 게임의 도전 과제를 캐시하면 Pier에서 편집할 수 있습니다.",
   "games.achievementManager.pickInstalled": "설치됨",
   "games.achievementManager.pickEmpty": "검색과 일치하는 게임이 없습니다.",
   "games.achievementManager.pickUnavailable":

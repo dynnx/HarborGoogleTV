@@ -219,13 +219,13 @@ export function PlaylistForm({
           type="text"
           value={userAgent}
           onChange={(e) => setUserAgent(e.target.value)}
-          placeholder={t("Harbor's own")}
+          placeholder={t("Pier's own")}
           autoComplete="off"
           spellCheck={false}
           className="h-10 rounded-lg border border-edge-soft/70 bg-canvas px-3 font-mono text-[11.5px] text-ink placeholder:text-ink-subtle focus:border-edge focus:outline-none"
         />
         <span className="text-[11px] leading-snug text-ink-subtle">
-          {t("The name Harbor gives your provider. Only fill this in if they asked for one.")}
+          {t("The name Pier gives your provider. Only fill this in if they asked for one.")}
         </span>
       </Field>
 

@@ -103,8 +103,8 @@ const social: Record<string, string> = {
   "Show cursors": "İmleçleri göster",
   "Show remaining time": "Kalan süreyi göster",
   "Show streams": "Yayınları göster",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "AniList listelerinizi Anime sayfasında şeritler hâlinde gösterin, bölümleri bitirdikçe izleme ilerlemenizi senkronize edin ve AniList avatarınızı Harbor profil fotoğrafınız olarak kullanın. anilist.co adresinde ücretsizdir.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Pier photo. Free at anilist.co.":
+    "AniList listelerinizi Anime sayfasında şeritler hâlinde gösterin, bölümleri bitirdikçe izleme ilerlemenizi senkronize edin ve AniList avatarınızı Pier profil fotoğrafınız olarak kullanın. anilist.co adresinde ücretsizdir.",
   "Sign in to": "Oturum açılacak hizmet",
   "Sign in to Stremio or connect Trakt to see what you've been watching here.":
     "Burada izlediklerinizi görmek için Stremio'da oturum açın veya Trakt'ı bağlayın.",
@@ -117,8 +117,8 @@ const social: Record<string, string> = {
   "Start a new room": "Yeni bir oda başlat",
   "Start a room first.": "Önce bir oda başlatın.",
   "Starting…": "Başlatılıyor…",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Kullandığınız tüm hizmetlerde filmleri, dizileri ve animeleri senkronize edip takip edin. Harbor, bitirdiğiniz içerikleri Simkl'da izlendi olarak işaretler ve izleme planı listenizi güncel tutar. simkl.com adresinde ücretsizdir.",
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    "Kullandığınız tüm hizmetlerde filmleri, dizileri ve animeleri senkronize edip takip edin. Pier, bitirdiğiniz içerikleri Simkl'da izlendi olarak işaretler ve izleme planı listenizi güncel tutar. simkl.com adresinde ücretsizdir.",
   "Sync subtitles via text": "Altyazıları metinle eşitle",
   "Sync unavailable": "Senkronizasyon kullanılamıyor",
   "Sync via text": "Metinle eşitle",

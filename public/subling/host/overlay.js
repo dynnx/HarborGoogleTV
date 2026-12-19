@@ -108,7 +108,7 @@
       };
       const rows = SL.Player.prototype.madeRows;
       SL.Player.prototype.madeRows = function () {
-        return rows.call(this).replace(" on " + location.hostname.replace(/^www\./, "") + " has none", " in Harbor has none");
+        return rows.call(this).replace(" on " + location.hostname.replace(/^www\./, "") + " has none", " in Pier has none");
       };
     }
   }

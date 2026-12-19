@@ -86,7 +86,7 @@ test("an add-on is only asked about titles that suit it", () => {
   assert.equal(foreignSkip({ format: "provider-script" }, { title: "" }, []), null);
 });
 
-test("the anime entry comes only from an id Harbor can stand by", () => {
+test("the anime entry comes only from an id Pier can stand by", () => {
   assert.deepEqual(animeRefOf({ ids: ["tt1", "kitsu:45857:3"] } as any), { scheme: "kitsu", id: 45857, episode: 3 });
   assert.equal(animeRefOf({ ids: ["tt1:2:3"] } as any), null);
   assert.equal(animeRefOf({ ids: ["kitsu:45857:3"], animeIdUnverified: true } as any), null);

@@ -417,7 +417,7 @@ export function MidnightTopNav() {
               )}
               {themePreset?.id === "crunch" && (
                 <span className="font-display text-[20px] font-bold leading-none text-ink">
-                  Harbor
+                  Pier
                 </span>
               )}
             </button>

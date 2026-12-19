@@ -28,7 +28,7 @@ export function AnilistPanel() {
             service="AniList"
             logo={anilistLogo}
             description={t(
-              "Browse your anime lists in Harbor and update your episode progress as you watch. Sign in to AniList to connect.",
+              "Browse your anime lists in Pier and update your episode progress as you watch. Sign in to AniList to connect.",
             )}
             onConnect={() => setModalOpen(true)}
             website="https://anilist.co"
@@ -38,7 +38,7 @@ export function AnilistPanel() {
         <Section
           title={t("Your AniList account")}
           subtitle={t(
-            "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.",
+            "Pier shows your AniList lists on the Anime page and keeps your progress in sync.",
           )}
         >
           <TrackerIdentity
@@ -75,8 +75,8 @@ export function AnilistPanel() {
               newId="anilist:count-rewatches"
             />
             <ToggleRow
-              label={t("Use my AniList avatar as my Harbor avatar")}
-              sub={t("Show your AniList profile picture as your Harbor avatar.")}
+              label={t("Use my AniList avatar as my Pier avatar")}
+              sub={t("Show your AniList profile picture as your Pier avatar.")}
               value={settings.useAnilistAvatar}
               onChange={(v) => update({ useAnilistAvatar: v })}
             />

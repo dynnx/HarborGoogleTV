@@ -21,7 +21,7 @@ export async function confirmStranger(t: T, addresses: string[]): Promise<boolea
   if (!addresses.length) return true;
   return confirmDialog(
     t(
-      "Add from this address?\n\n{addresses}\n\nHarbor did not make it and has not checked it. Only go on if you trust the people behind it.",
+      "Add from this address?\n\n{addresses}\n\nPier did not make it and has not checked it. Only go on if you trust the people behind it.",
       { addresses: addresses.join("\n") },
     ),
   );

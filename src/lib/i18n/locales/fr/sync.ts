@@ -77,8 +77,8 @@ const sync: Record<string, string> = {
   "Say hi.": "Dites bonjour.",
   "Second anchor": "Deuxième point d’ancrage",
   "Show cursors": "Afficher les pointeurs",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "Affichez vos listes AniList sous forme de rangées sur la page Anime, synchronisez votre progression à la fin de chaque épisode et utilisez votre avatar AniList comme photo Harbor. Gratuit sur anilist.co.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Pier photo. Free at anilist.co.":
+    "Affichez vos listes AniList sous forme de rangées sur la page Anime, synchronisez votre progression à la fin de chaque épisode et utilisez votre avatar AniList comme photo Pier. Gratuit sur anilist.co.",
   "Sign in to": "Se connecter à",
   "Sign in to filter by your library": "Connectez-vous pour filtrer selon votre médiathèque",
   "Sign in to see your library calendar":
@@ -92,8 +92,8 @@ const sync: Record<string, string> = {
   "Start a new room": "Créer une salle",
   "Start a room first.": "Créez d’abord une salle.",
   "Starting…": "Démarrage…",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Synchronisez et suivez vos films, séries et anime sur tous vos appareils et services. Harbor marque sur Simkl comme vus les contenus que vous terminez et tient à jour votre liste À voir. Gratuit sur simkl.com.",
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    "Synchronisez et suivez vos films, séries et anime sur tous vos appareils et services. Pier marque sur Simkl comme vus les contenus que vous terminez et tient à jour votre liste À voir. Gratuit sur simkl.com.",
   "Sync subtitles via text": "Synchroniser les sous-titres via le texte",
   "Sync unavailable": "Synchronisation indisponible",
   "Sync via text": "Synchroniser via le texte",

@@ -54,7 +54,7 @@ export function WebBuildBanner() {
             className={`${BANNER_BTN} bg-ink text-canvas`}
           >
             <Download size={16} strokeWidth={2.4} />
-            {t("Get Harbor for desktop")}
+            {t("Get Pier for desktop")}
           </button>
           <button
             type="button"

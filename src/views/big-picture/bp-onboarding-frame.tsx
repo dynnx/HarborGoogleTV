@@ -222,14 +222,7 @@ export function BpOnboardFrame({
             studio ? undefined : { fontFamily: '"Fraunces", "Iowan Old Style", "Georgia", serif' }
           }
         >
-          Harb
-          <span
-            className="inline-block"
-            style={studio ? undefined : { transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
-          >
-            o
-          </span>
-          r
+          Pier
         </span>
       </div>
       <header className="flex shrink-0 flex-col gap-[clamp(12px,1.6vh,24px)] px-[var(--bp-gutter)] pt-[calc(var(--bp-safe-y,0px)+clamp(26px,4.4vh,72px))]">

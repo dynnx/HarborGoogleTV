@@ -176,7 +176,7 @@ async fn ensure_pip_window(app: &AppHandle) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
         let url = WebviewUrl::App("index.html?harbor-video-pip=1".into());
         let builder = WebviewWindowBuilder::new(&app_clone, PIP_LABEL, url)
-            .title("Harbor")
+            .title("Pier")
             .inner_size(480.0, 270.0)
             .min_inner_size(240.0, 135.0)
             .resizable(true)

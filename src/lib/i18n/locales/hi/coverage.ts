@@ -48,8 +48,8 @@ const coverage: Record<string, string> = {
   'A document needs to be "notarised". You take it to someone who will:':
     'किसी दस्तावेज़ को "नोटरीकृत" कराना है। आप उसे ऐसे व्यक्ति के पास ले जाते हैं जो:',
   "A fixed amount every month": "हर महीने एक तय राशि",
-  "A full screen, couch friendly Harbor for TVs, handhelds and big monitors.":
-    "TV, हैंडहेल्ड और बड़े मॉनिटर के लिए फ़ुल-स्क्रीन, सोफ़े से आसानी से इस्तेमाल होने वाला Harbor।",
+  "A full screen, couch friendly Pier for TVs, handhelds and big monitors.":
+    "TV, हैंडहेल्ड और बड़े मॉनिटर के लिए फ़ुल-स्क्रीन, सोफ़े से आसानी से इस्तेमाल होने वाला Pier।",
   'A job offer\'s compensation is described as "competitive". That tells you:':
     'नौकरी के ऑफ़र में वेतन-पैकेज को "प्रतिस्पर्धी" बताया गया है। इससे आपको पता चलता है:',
   'A laid-off employee receives "severance". That\'s:':
@@ -87,8 +87,8 @@ const coverage: Record<string, string> = {
   "Addon not installed": "ऐडऑन इंस्टॉल नहीं है",
   "Addons ({n})": "ऐडऑन ({n})",
   "Addons you could install": "ऐडऑन जिन्हें आप इंस्टॉल कर सकते हैं",
-  "Adds a Big Picture button to Harbor's navigation. Turn this off to keep it out of the way.":
-    "Harbor के नेविगेशन में Big Picture बटन जोड़ता है। इसे छिपाए रखने के लिए बंद करें।",
+  "Adds a Big Picture button to Pier's navigation. Turn this off to keep it out of the way.":
+    "Pier के नेविगेशन में Big Picture बटन जोड़ता है। इसे छिपाए रखने के लिए बंद करें।",
   Adventure: "रोमांच",
   "Air Date": "प्रसारण तिथि",
   Airing: "प्रसारण जारी है",
@@ -101,8 +101,8 @@ const coverage: Record<string, string> = {
   "All-time body of work, not who is trending. Trending and Top on TMDB are the live tabs.":
     "पूरे करियर का काम, न कि अभी कौन ट्रेंड कर रहा है. TMDB पर ट्रेंडिंग और टॉप लाइव टैब हैं.",
   "Almost done": "लगभग पूरा हो गया",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to Pier's Discord server, so the bot can send your Backup keys privately.":
+    "Linking your Discord account also joins you to Pier's Discord server, so the bot can send your Backup keys privately.",
   "An agreement between landlord and tenant": "मकान मालिक और किरायेदार के बीच समझौता",
   "An unexpected error occurred": "एक अनपेक्षित त्रुटि हुई",
   "AniList Comments": "AniList टिप्पणियाँ",
@@ -112,8 +112,8 @@ const coverage: Record<string, string> = {
   Anime4K: "Anime4K",
   Announcement: "घोषणा",
   Anonymous: "अनाम",
-  "Another program already holds this port, usually a Stremio server that is running on this machine. Harbor tried its spare ports too. Stop that server, or leave it running and point Harbor at it in Remote streaming server below.":
-    "यह पोर्ट पहले से किसी दूसरे प्रोग्राम के पास है, आमतौर पर इस मशीन पर चल रहा Stremio सर्वर। Harbor ने अपने अतिरिक्त पोर्ट भी आज़माए। उस सर्वर को बंद करें या उसे चलता रहने दें और नीचे रिमोट स्ट्रीमिंग सर्वर में Harbor को उससे कनेक्ट करें।",
+  "Another program already holds this port, usually a Stremio server that is running on this machine. Pier tried its spare ports too. Stop that server, or leave it running and point Pier at it in Remote streaming server below.":
+    "यह पोर्ट पहले से किसी दूसरे प्रोग्राम के पास है, आमतौर पर इस मशीन पर चल रहा Stremio सर्वर। Pier ने अपने अतिरिक्त पोर्ट भी आज़माए। उस सर्वर को बंद करें या उसे चलता रहने दें और नीचे रिमोट स्ट्रीमिंग सर्वर में Pier को उससे कनेक्ट करें।",
   "Apply and reload": "लागू करें और फिर से लोड करें",
   "Approve the will in court": "वसीयत को अदालत से मंज़ूर कराएँ",
   Arabic: "अरबी",
@@ -164,8 +164,8 @@ const coverage: Record<string, string> = {
   Cast: "कलाकार",
   Catalog: "कैटलॉग",
   "Change handle": "हैंडल बदलें",
-  "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
-    "मेटाडेटा की भाषा बदलने पर Harbor फिर से लोड होता है, ताकि नई भाषा लागू हो सके। ऊपर दिए गए विकल्प पूरे करने के बाद लागू करें।",
+  "Changing the metadata language reloads Pier so the new language takes effect. Apply when you're done with the options above.":
+    "मेटाडेटा की भाषा बदलने पर Pier फिर से लोड होता है, ताकि नई भाषा लागू हो सके। ऊपर दिए गए विकल्प पूरे करने के बाद लागू करें।",
   Channel: "चैनल",
   Characters: "किरदार",
   "Charge a one-time fee only": "सिर्फ़ एक बार शुल्क लें",
@@ -177,8 +177,8 @@ const coverage: Record<string, string> = {
   "Chinese (Simplified)": "चीनी (सरलीकृत)",
   "Chinese Cinema": "चीनी सिनेमा",
   Choose: "चुनें",
-  "Choose one season package. Harbor will match and download every available episode from it.":
-    "एक सीज़न पैकेज चुनें। Harbor उसमें उपलब्ध हर एपिसोड का मिलान करके उसे डाउनलोड करेगा।",
+  "Choose one season package. Pier will match and download every available episode from it.":
+    "एक सीज़न पैकेज चुनें। Pier उसमें उपलब्ध हर एपिसोड का मिलान करके उसे डाउनलोड करेगा।",
   "Choose source": "स्रोत चुनें",
   "Choose where subtitle timing feedback appears and how large it is.":
     "चुनें कि सबटाइटल टाइमिंग का फ़ीडबैक कहाँ दिखे और कितना बड़ा हो।",
@@ -186,8 +186,8 @@ const coverage: Record<string, string> = {
     "चुनें कि आपकी प्रोफ़ाइल पर आपके दोस्तों को कौन देख सकता है",
   "Choose your username": "अपना यूज़रनेम चुनें",
   Cinematography: "सिनेमैटोग्राफ़ी",
-  "Claim one so people can find you across Harbor.":
-    "एक हैंडल अपने नाम करें, ताकि लोग आपको पूरे Harbor में खोज सकें।",
+  "Claim one so people can find you across Pier.":
+    "एक हैंडल अपने नाम करें, ताकि लोग आपको पूरे Pier में खोज सकें।",
   "Clear filters": "फ़िल्टर हटाएँ",
   "Clear recent searches": "हाल की खोजें मिटाएँ",
   "Clear the balance in equal monthly steps": "बकाया राशि को बराबर मासिक किस्तों में चुकाएँ",
@@ -282,8 +282,8 @@ const coverage: Record<string, string> = {
     "अपडेट पूरा करने के लिए इंस्टॉलर डाउनलोड करके चलाएँ। अगर यह बार-बार विफल हो, तो इसे एक बार एडमिनिस्ट्रेटर के रूप में चलाएँ।",
   "Download episode by episode": "हर एपिसोड अलग-अलग डाउनलोड करें",
   "Download installer": "इंस्टॉलर डाउनलोड करें",
-  "Downloaded subtitles can arrive after playback starts. Harbor switches from a temporary track when a stronger release match becomes available.":
-    "डाउनलोड किए गए सबटाइटल प्लेबैक शुरू होने के बाद आ सकते हैं। रिलीज़ से बेहतर मेल खाने वाला सबटाइटल उपलब्ध होने पर Harbor अस्थायी ट्रैक से उस पर स्विच कर देता है।",
+  "Downloaded subtitles can arrive after playback starts. Pier switches from a temporary track when a stronger release match becomes available.":
+    "डाउनलोड किए गए सबटाइटल प्लेबैक शुरू होने के बाद आ सकते हैं। रिलीज़ से बेहतर मेल खाने वाला सबटाइटल उपलब्ध होने पर Pier अस्थायी ट्रैक से उस पर स्विच कर देता है।",
   Drama: "ड्रामा",
   "Drift fixed": "ड्रिफ्ट ठीक किया गया",
   "Drifting poster wall behind the interface. Turn off on low power devices.":
@@ -315,8 +315,8 @@ const coverage: Record<string, string> = {
     "आप जो कुछ चुनते हैं, वह एक फ़ाइल में सेव हो जाता है। बाद में उसे रीस्टोर करने पर सिर्फ़ फ़ाइल में शामिल चीज़ें ही बदली जाती हैं। आपके Stremio साइन-इन की जानकारी कभी शामिल नहीं होती।",
   Exit: "बाहर निकलें",
   Explore: "एक्सप्लोर करें",
-  "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
-    "अपने Harbor सेटअप को एक फ़ाइल में एक्सपोर्ट करें: उसमें क्या जाएगा, यह ठीक-ठीक चुनें। रीस्टोर करने पर केवल फ़ाइल में मौजूद चीज़ें वापस आती हैं। आपका Stremio साइन-इन हमेशा बाहर रखा जाता है।",
+  "Export your Pier setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
+    "अपने Pier सेटअप को एक फ़ाइल में एक्सपोर्ट करें: उसमें क्या जाएगा, यह ठीक-ठीक चुनें। रीस्टोर करने पर केवल फ़ाइल में मौजूद चीज़ें वापस आती हैं। आपका Stremio साइन-इन हमेशा बाहर रखा जाता है।",
   "Export your setup": "अपना सेटअप एक्सपोर्ट करें",
   "Export {n} sections": "{n} सेक्शन एक्सपोर्ट करें",
   External: "बाहरी",
@@ -342,7 +342,7 @@ const coverage: Record<string, string> = {
   "Filter by name or title": "नाम या शीर्षक के अनुसार फ़िल्टर करें",
   Filtered: "फ़िल्टर किया गया",
   "Finish creating my account": "मेरा अकाउंट बनाना पूरा करें",
-  "Finish updating Harbor": "Harbor का अपडेट पूरा करें",
+  "Finish updating Pier": "Pier का अपडेट पूरा करें",
   "Flip the switch above and the addresses and scan codes appear here.":
     "ऊपर का स्विच चालू करें और पते व स्कैन कोड यहाँ दिखाई देंगे।",
   "Focus GIF URL": "फ़ोकस GIF URL",
@@ -380,21 +380,21 @@ const coverage: Record<string, string> = {
   HI: "HI",
   "Hall of Fame": "हॉल ऑफ़ फ़ेम",
   Handle: "हैंडल",
-  Harbor: "Harbor",
-  "Harbor Rank": "Harbor रैंक",
-  "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
-    "Harbor कैटलॉग सर्वर से कनेक्ट नहीं कर पाया। कनेक्शन जाँचें और Big Picture फिर से खोलें।",
-  "Harbor found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
-    "Harbor को {season} के लिए एपिसोड के स्रोत मिले, लेकिन उनमें से कोई भी एक ही डाउनलोड करने योग्य पैकेज में नहीं है। फिर भी यह एपिसोड एक-एक करके ला सकता है।",
-  "Harbor found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
-    "Harbor को एपिसोड स्रोत मिले, लेकिन उनमें से कोई भी {season} के लिए डाउनलोड योग्य पैकेज नहीं था। कोई दूसरा ऐडऑन आज़माएँ या स्रोतों को रिफ़्रेश करें।",
-  "Harbor in a browser": "ब्राउज़र में Harbor",
-  "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "Harbor बंद हो रहा है। Harbor Shipyard प्रक्रिया पूरी करके इसे फिर से खोलेगा।",
-  "Harbor {version} downloaded but did not install on its own.":
-    "Harbor {version} डाउनलोड हो गया, लेकिन अपने आप इंस्टॉल नहीं हुआ।",
-  "Harbor's full video engine. Plays anything you throw at it.":
-    "Harbor का पूरा वीडियो इंजन। इसमें जो भी चलाएँ, यह चला देता है।",
+  Pier: "Pier",
+  "Pier Rank": "Pier रैंक",
+  "Pier couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
+    "Pier कैटलॉग सर्वर से कनेक्ट नहीं कर पाया। कनेक्शन जाँचें और Big Picture फिर से खोलें।",
+  "Pier found episode sources for {season}, but none of them is a single downloadable package. It can still fetch the episodes one at a time.":
+    "Pier को {season} के लिए एपिसोड के स्रोत मिले, लेकिन उनमें से कोई भी एक ही डाउनलोड करने योग्य पैकेज में नहीं है। फिर भी यह एपिसोड एक-एक करके ला सकता है।",
+  "Pier found episode sources, but none was a downloadable package for {season}. Try another addon or refresh the sources.":
+    "Pier को एपिसोड स्रोत मिले, लेकिन उनमें से कोई भी {season} के लिए डाउनलोड योग्य पैकेज नहीं था। कोई दूसरा ऐडऑन आज़माएँ या स्रोतों को रिफ़्रेश करें।",
+  "Pier in a browser": "ब्राउज़र में Pier",
+  "Pier is closing. Pier Shipyard will finish and reopen it.":
+    "Pier बंद हो रहा है। Pier Shipyard प्रक्रिया पूरी करके इसे फिर से खोलेगा।",
+  "Pier {version} downloaded but did not install on its own.":
+    "Pier {version} डाउनलोड हो गया, लेकिन अपने आप इंस्टॉल नहीं हुआ।",
+  "Pier's full video engine. Plays anything you throw at it.":
+    "Pier का पूरा वीडियो इंजन। इसमें जो भी चलाएँ, यह चला देता है।",
   "Harvey Award Winners": "हार्वे पुरस्कार विजेता",
   "Harvey Winner": "हार्वे विजेता",
   "Have the policy cancelled automatically": "पॉलिसी अपने-आप रद्द हो जाए",
@@ -410,11 +410,11 @@ const coverage: Record<string, string> = {
   Horror: "हॉरर",
   Host: "होस्ट",
   "Hours you worked this week": "इस सप्ताह आपके काम के घंटे",
-  "How Harbor Rank works": "Harbor रैंक कैसे काम करती है",
+  "How Pier Rank works": "Pier रैंक कैसे काम करती है",
   "How many months the loan lasts": "लोन कितने महीनों तक चलेगा",
-  "How people find you across Harbor.": "लोग Harbor पर आपको कैसे ढूँढते हैं।",
-  "How quickly the Harbor cursor moves with the right stick.":
-    "दाईं स्टिक से Harbor कर्सर कितनी तेज़ी से चलता है।",
+  "How people find you across Pier.": "लोग Pier पर आपको कैसे ढूँढते हैं।",
+  "How quickly the Pier cursor moves with the right stick.":
+    "दाईं स्टिक से Pier कर्सर कितनी तेज़ी से चलता है।",
   "How this is ranked": "इसकी रैंकिंग कैसे होती है",
   ID: "ID",
   IMDb: "IMDb",
@@ -466,9 +466,9 @@ const coverage: Record<string, string> = {
   Latest: "नवीनतम",
   "Latest chapter": "नवीनतम अध्याय",
   "Latest chapters": "नवीनतम अध्याय",
-  "Launch straight into Big Picture when Harbor starts": "Harbor शुरू होते ही सीधे बिग पिक्चर खोलें",
-  "Launch straight into Big Picture when Harbor starts. Press Esc at any time to leave.":
-    "Harbor शुरू होते ही सीधे बिग पिक्चर खोलें। बाहर निकलने के लिए कभी भी Esc दबाएँ।",
+  "Launch straight into Big Picture when Pier starts": "Pier शुरू होते ही सीधे बिग पिक्चर खोलें",
+  "Launch straight into Big Picture when Pier starts. Press Esc at any time to leave.":
+    "Pier शुरू होते ही सीधे बिग पिक्चर खोलें। बाहर निकलने के लिए कभी भी Esc दबाएँ।",
   "Lease it and return it after a while": "इसे किराए पर लें और कुछ समय बाद लौटा दें",
   Leave: "छोड़ें",
   "Leave Big Picture": "बिग पिक्चर से बाहर निकलें",
@@ -562,8 +562,8 @@ const coverage: Record<string, string> = {
   "No threads for this title yet.": "इस शीर्षक के लिए अभी कोई थ्रेड नहीं।",
   "No trailer available for {name}": "{name} का कोई ट्रेलर उपलब्ध नहीं है",
   Nominee: "नामांकित",
-  "None of your addons returned a downloadable package for {season}. Harbor can still fetch the episodes one at a time, or you can refresh the sources.":
-    "आपके किसी भी ऐडऑन ने {season} के लिए डाउनलोड करने योग्य पैकेज नहीं दिया। Harbor फिर भी एपिसोड एक-एक करके ला सकता है, या आप स्रोतों को रीफ़्रेश कर सकते हैं।",
+  "None of your addons returned a downloadable package for {season}. Pier can still fetch the episodes one at a time, or you can refresh the sources.":
+    "आपके किसी भी ऐडऑन ने {season} के लिए डाउनलोड करने योग्य पैकेज नहीं दिया। Pier फिर भी एपिसोड एक-एक करके ला सकता है, या आप स्रोतों को रीफ़्रेश कर सकते हैं।",
   "None of your addons returned a downloadable package for {season}. Refresh the sources or check your source settings.":
     "आपके किसी भी ऐडऑन ने {season} के लिए डाउनलोड करने योग्य पैकेज नहीं दिया। स्रोतों को रीफ़्रेश करें या अपनी स्रोत सेटिंग जाँचें।",
   "Not enough rated work yet": "अभी पर्याप्त कृतियों को रेटिंग नहीं मिली है",
@@ -592,17 +592,17 @@ const coverage: Record<string, string> = {
   "On the poster": "पोस्टर पर",
   "On-screen keyboard": "ऑन-स्क्रीन कीबोर्ड",
   "One free account for your handle, themes, and sync.": "आपके हैंडल, थीम और सिंक के लिए एक मुफ़्त अकाउंट।",
-  "One switch serves Harbor on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
-    "एक स्विच आपके नेटवर्क पर Harbor उपलब्ध कराता है। नीचे दिया गया कोड अपने फ़ोन से स्कैन करें या उसी Wi-Fi नेटवर्क से जुड़े किसी भी डिवाइस पर दिया गया पता खोलें।",
+  "One switch serves Pier on your network. Scan a code below with your phone, or open an address on any device on the same Wi-Fi.":
+    "एक स्विच आपके नेटवर्क पर Pier उपलब्ध कराता है। नीचे दिया गया कोड अपने फ़ोन से स्कैन करें या उसी Wi-Fi नेटवर्क से जुड़े किसी भी डिवाइस पर दिया गया पता खोलें।",
   Ongoing: "जारी",
   Online: "ऑनलाइन",
   "Only embedded subtitles are available right now.": "अभी केवल एम्बेडेड सबटाइटल उपलब्ध हैं।",
   "Only me": "केवल मैं",
   "Only the cash you withdrew": "केवल वह नकद राशि जो आपने निकाली",
   "Only the original sum borrowed": "केवल उधार ली गई मूल राशि",
-  "Open Harbor on desktop to link Discord.": "Discord को लिंक करने के लिए डेस्कटॉप पर Harbor खोलें।",
-  "Open Harbor on desktop to verify ownership in your browser.":
-    "अपने ब्राउज़र में स्वामित्व सत्यापित करने के लिए डेस्कटॉप पर Harbor खोलें।",
+  "Open Pier on desktop to link Discord.": "Discord को लिंक करने के लिए डेस्कटॉप पर Pier खोलें।",
+  "Open Pier on desktop to verify ownership in your browser.":
+    "अपने ब्राउज़र में स्वामित्व सत्यापित करने के लिए डेस्कटॉप पर Pier खोलें।",
   "Open here": "यहाँ खोलें",
   "Open in Big Picture": "बिग पिक्चर में खोलें",
   "Open on AniList": "AniList पर खोलें",
@@ -610,8 +610,8 @@ const coverage: Record<string, string> = {
   "Open settings": "सेटिंग्स खोलें",
   "Open {name}, ranked {rank}": "{name} खोलें, रैंक {rank}",
   "Open {title}": "{title} खोलें",
-  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
-    "Stremio को आपके ब्राउज़र में खोलता है। ईमेल, Facebook और Apple के साथ काम करता है। Harbor को आपका पासवर्ड कभी दिखाई नहीं देता।",
+  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Pier never sees your password.":
+    "Stremio को आपके ब्राउज़र में खोलता है। ईमेल, Facebook और Apple के साथ काम करता है। Pier को आपका पासवर्ड कभी दिखाई नहीं देता।",
   "Our all-time ranking of a body of work, fully explained.":
     "कृतियों के इस पूरे समूह की हमारी सर्वकालिक रैंकिंग, पूरे स्पष्टीकरण के साथ।",
   "Override their existing will": "उनकी मौजूदा वसीयत को निष्प्रभावी करें",
@@ -619,8 +619,8 @@ const coverage: Record<string, string> = {
   "Owe more, because interest keeps building on the rest":
     "ज़्यादा रकम बकाया होगी, क्योंकि बाकी रकम पर ब्याज बढ़ता रहता है",
   "Ownership verified": "मालिकाना हक़ सत्यापित",
-  "PNG, WEBP, SVG or GIF. Harbor shrinks it to 128px so it stays small on disk.":
-    "PNG, WEBP, SVG या GIF। Harbor इसे घटाकर 128px कर देता है, ताकि यह डिस्क पर कम जगह ले।",
+  "PNG, WEBP, SVG or GIF. Pier shrinks it to 128px so it stays small on disk.":
+    "PNG, WEBP, SVG या GIF। Pier इसे घटाकर 128px कर देता है, ताकि यह डिस्क पर कम जगह ले।",
   "Page background": "पेज का बैकग्राउंड",
   Paid: "सशुल्क",
   Paste: "पेस्ट करें",
@@ -681,8 +681,8 @@ const coverage: Record<string, string> = {
   Queue: "क्यू",
   Queued: "क्यू में जोड़ा गया",
   "Queued {queued} of {total} episodes.": "{total} में से {queued} एपिसोड क्यू में जोड़े गए।",
-  "Queued {queued} of {total} episodes. Harbor could not match every episode in this package.":
-    "{total} में से {queued} एपिसोड क्यू में जोड़े गए। Harbor इस पैकेज के हर एपिसोड का मिलान नहीं कर सका।",
+  "Queued {queued} of {total} episodes. Pier could not match every episode in this package.":
+    "{total} में से {queued} एपिसोड क्यू में जोड़े गए। Pier इस पैकेज के हर एपिसोड का मिलान नहीं कर सका।",
   "Quick panel": "क्विक पैनल",
   Quiet: "शांत",
   REC: "REC",
@@ -754,8 +754,8 @@ const coverage: Record<string, string> = {
   "Saved on your device, but it couldn't be uploaded for others to see. Try again.":
     "आपके डिवाइस पर सेव किया गया, लेकिन दूसरों को दिखाने के लिए इसे अपलोड नहीं किया जा सका। फिर कोशिश करें।",
   "Saved to your collections": "आपके कलेक्शन में सेव किया गया",
-  "Saved {when} from Harbor {app}. Your Stremio sign-in stays as is.":
-    "Harbor {app} से {when} सेव किया गया। आपका Stremio साइन-इन वैसा ही रहेगा।",
+  "Saved {when} from Pier {app}. Your Stremio sign-in stays as is.":
+    "Pier {app} से {when} सेव किया गया। आपका Stremio साइन-इन वैसा ही रहेगा।",
   "Scan with your phone camera, or type the address above.":
     "अपने फ़ोन के कैमरे से स्कैन करें या ऊपर दिया गया पता टाइप करें।",
   Scanning: "स्कैन हो रहा है",
@@ -765,7 +765,7 @@ const coverage: Record<string, string> = {
   "Scroll awards left": "अवार्ड सूची को बाईं ओर स्क्रॉल करें",
   "Scroll awards right": "अवार्ड सूची को दाईं ओर स्क्रॉल करें",
   Search: "खोजें",
-  "Search Harbor": "Harbor में खोजें",
+  "Search Pier": "Pier में खोजें",
   "Search all sources again": "सभी स्रोतों में फिर से खोजें",
   "Search movies, shows, and manga to add": "जोड़ने के लिए फ़िल्में, शो और मंगा खोजें",
   Searching: "खोज जारी है",
@@ -777,8 +777,8 @@ const coverage: Record<string, string> = {
   Servers: "सर्वर",
   "Settle the estate's affairs": "मृतक की संपत्ति के मामलों का निपटारा करें",
   Share: "साझा करें",
-  "Shared collections from across Harbor will show up here soon.":
-    "पूरे Harbor से साझा किए गए कलेक्शन जल्द ही यहाँ दिखाई देंगे।",
+  "Shared collections from across Pier will show up here soon.":
+    "पूरे Pier से साझा किए गए कलेक्शन जल्द ही यहाँ दिखाई देंगे।",
   "Shift + Arrows": "Shift + Arrows",
   "Short {word} {n} seconds": "छोटा {word} {n} सेकंड",
   "Show 1 reply": "1 जवाब दिखाएँ",
@@ -890,8 +890,8 @@ const coverage: Record<string, string> = {
   'The economy has "inflation". What\'s happening?': 'अर्थव्यवस्था में "महँगाई" है। क्या हो रहा है?',
   "The full annual amount upfront": "पूरी सालाना राशि का अग्रिम भुगतान",
   "The hourly rate": "प्रति घंटे की दर",
-  "The pointer your right stick moves around Harbor. Pick a shape or use your own image.":
-    "वह पॉइंटर जिसे आपकी दाईं स्टिक Harbor में इधर-उधर ले जाती है। कोई आकार चुनें या अपनी इमेज इस्तेमाल करें।",
+  "The pointer your right stick moves around Pier. Pick a shape or use your own image.":
+    "वह पॉइंटर जिसे आपकी दाईं स्टिक Pier में इधर-उधर ले जाती है। कोई आकार चुनें या अपनी इमेज इस्तेमाल करें।",
   "The price drops by half": "कीमत आधी हो जाती है",
   "The same as gross": "सकल राशि के समान",
   "The signing bonus from year one": "पहले वर्ष का साइनिंग बोनस",
@@ -967,8 +967,8 @@ const coverage: Record<string, string> = {
   "Update ready": "अपडेट तैयार है",
   Uploads: "अपलोड",
   "Use a different Stremio account": "किसी दूसरे Stremio अकाउंट का इस्तेमाल करें",
-  "Use a gamepad or remote to move around Harbor":
-    "Harbor में नेविगेट करने के लिए गेमपैड या रिमोट इस्तेमाल करें",
+  "Use a gamepad or remote to move around Pier":
+    "Pier में नेविगेट करने के लिए गेमपैड या रिमोट इस्तेमाल करें",
   "Use color to distinguish severity, or keep every advisory monochrome.":
     "गंभीरता के स्तर अलग दिखाने के लिए रंग इस्तेमाल करें, या हर चेतावनी को एक ही रंग में रखें।",
   Verified: "सत्यापित",
@@ -1008,8 +1008,8 @@ const coverage: Record<string, string> = {
   "Whatever's left at year-end": "साल के अंत में जो भी बचा हो",
   "When a movie or episode starts, briefly show its Common Sense Media parental guide (violence, nudity, profanity, substances) with severity. Fades on its own.":
     "कोई फ़िल्म या एपिसोड शुरू होने पर, उसकी Common Sense Media अभिभावक गाइड (हिंसा, नग्नता, अभद्र भाषा, नशीले पदार्थ) गंभीरता के स्तर सहित कुछ देर दिखाएँ। यह अपने-आप गायब हो जाती है।",
-  "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own.":
-    "जब कोई सबटाइटल समय से पहले या देर से चलता है, तो Harbor बोली का विश्लेषण करके उसकी टाइमिंग अपने-आप ठीक करता है।",
+  "When a subtitle runs early or late, Pier measures the speech and corrects the timing on its own.":
+    "जब कोई सबटाइटल समय से पहले या देर से चलता है, तो Pier बोली का विश्लेषण करके उसकी टाइमिंग अपने-आप ठीक करता है।",
   "When people share a collection it shows up here. Build one you love and share it, that is how it starts.":
     "जब लोग कोई कलेक्शन शेयर करते हैं, तो वह यहाँ दिखाई देता है। अपनी पसंद का कलेक्शन बनाएँ और शेयर करें, शुरुआत ऐसे ही होती है।",
   "Who is breaking out this week. Live, with weekly movement.":
@@ -1038,8 +1038,8 @@ const coverage: Record<string, string> = {
   "You hit the savings ceiling": "आप बचत की अधिकतम सीमा तक पहुँच गए हैं",
   "You make an insurance claim. Before the insurer pays out, you usually:":
     "आप बीमा क्लेम करते हैं। बीमा कंपनी के भुगतान करने से पहले, आप आमतौर पर:",
-  "You must install this addon in your Stremio account first so Harbor can fetch its works.":
-    "आपको पहले यह ऐडऑन अपने Stremio अकाउंट में इंस्टॉल करना होगा, ताकि Harbor इससे कंटेंट ला सके।",
+  "You must install this addon in your Stremio account first so Pier can fetch its works.":
+    "आपको पहले यह ऐडऑन अपने Stremio अकाउंट में इंस्टॉल करना होगा, ताकि Pier इससे कंटेंट ला सके।",
   "You only ever pay the minimum on a credit card each month. Over time you:":
     "आप हर महीने क्रेडिट कार्ड पर केवल न्यूनतम राशि चुकाते हैं। समय के साथ आप:",
   'You sign an "NDA" with a company. You\'re agreeing to:':
@@ -1086,7 +1086,7 @@ const coverage: Record<string, string> = {
   categories: "श्रेणियाँ",
   category: "श्रेणी",
   "chrome.backToTop": "सबसे ऊपर जाएँ",
-  "chrome.harborHome": "Harbor होम",
+  "chrome.harborHome": "Pier होम",
   "chrome.locked": "लॉक है",
   "chrome.lockedRequiresPin": "{label} (लॉक है, PIN ज़रूरी है)",
   "chrome.lockedShort": "{label} · लॉक है",
@@ -1121,8 +1121,8 @@ const coverage: Record<string, string> = {
   finished: "समाप्त",
   hr: "घं",
   "lead roles": "मुख्य भूमिकाएँ",
-  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Harbor.":
-    "libmpv लोड नहीं हुआ, इसलिए प्लेबैक के लिए HTML5 का इस्तेमाल होगा और MKV जैसे फ़ॉर्मैट शायद न चलें। Linux पर अपने डिस्ट्रिब्यूशन का libmpv पैकेज इंस्टॉल करें, फिर Harbor को रीस्टार्ट करें।",
+  "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Pier.":
+    "libmpv लोड नहीं हुआ, इसलिए प्लेबैक के लिए HTML5 का इस्तेमाल होगा और MKV जैसे फ़ॉर्मैट शायद न चलें। Linux पर अपने डिस्ट्रिब्यूशन का libmpv पैकेज इंस्टॉल करें, फिर Pier को रीस्टार्ट करें।",
   local: "लोकल",
   "m:ss": "m:ss",
   "major awards": "प्रमुख पुरस्कार",
@@ -1198,19 +1198,19 @@ const coverage: Record<string, string> = {
   "update.errorServer": "अपडेट सर्वर से कनेक्ट करने में गड़बड़ी हुई.",
   "update.failed": "अपडेट विफल हुआ",
   "update.fetching": "नवीनतम वर्ज़न प्राप्त किया जा रहा है",
-  "update.harborVersion": "Harbor {version}",
+  "update.harborVersion": "Pier {version}",
   "update.installRestart": "इंस्टॉल करके रीस्टार्ट करें",
   "update.installing": "अपडेट इंस्टॉल हो रहा है",
-  "update.keepUsing": "डाउनलोड के दौरान Harbor का इस्तेमाल जारी रखें",
+  "update.keepUsing": "डाउनलोड के दौरान Pier का इस्तेमाल जारी रखें",
   "update.later": "बाद में",
   "update.of": "{total} में से {downloaded}",
   "update.ready": "अपडेट इंस्टॉल करने के लिए तैयार है",
-  "update.restartAuto": "Harbor अपने-आप रीस्टार्ट होगा.",
+  "update.restartAuto": "Pier अपने-आप रीस्टार्ट होगा.",
   "update.tryAgain": "फिर कोशिश करें",
   watched: "देखा गया",
   "welcome.dismiss": "शुरू करें",
   "welcome.subtitle": "इंटरफ़ेस अब अरबी में है। आप सेटिंग्स से कभी भी पिछली भाषा पर वापस जा सकते हैं।",
-  "welcome.title": "Harbor में आपका स्वागत है",
+  "welcome.title": "Pier में आपका स्वागत है",
   yourhandle: "yourhandle",
   yourname: "yourname",
   "{avg} avg · {n} rated": "{avg} औसत · {n} को रेट किया",
@@ -1243,22 +1243,22 @@ const coverage: Record<string, string> = {
   "A local folder": "लोकल फ़ोल्डर",
   "Advanced: build a plugin": "उन्नत: प्लगइन बनाएँ",
   "Also Known As": "अन्य नाम",
-  "Back in Harbor: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
-    "Harbor में वापस जाएँ: मंगा > स्रोत सेट अप करें > आपका सर्वर, और अपने सर्वर का पता पेस्ट करें (जैसे {localUrl}, या अगर सर्वर किसी दूसरे कंप्यूटर पर चल रहा है तो उसका LAN IP, जैसे {lanUrl})।",
+  "Back in Pier: Manga > Set up a source > Your server, and paste your server address (for example {localUrl}, or your LAN IP if it runs on another machine, e.g. {lanUrl}).":
+    "Pier में वापस जाएँ: मंगा > स्रोत सेट अप करें > आपका सर्वर, और अपने सर्वर का पता पेस्ट करें (जैसे {localUrl}, या अगर सर्वर किसी दूसरे कंप्यूटर पर चल रहा है तो उसका LAN IP, जैसे {lanUrl})।",
   "Controller preview": "कंट्रोलर का प्रीव्यू",
   "Couldn't save that font. It may be invalid, or storage is full.":
     "उस फ़ॉन्ट को सेव नहीं किया जा सका। वह अमान्य हो सकता है या स्टोरेज भर गया है।",
   "Download and run Suwayomi Server:": "Suwayomi Server डाउनलोड करके चलाएँ:",
-  "Every source you enable in Suwayomi then shows up in Harbor. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
-    "Suwayomi में चालू किया गया हर स्रोत फिर Harbor में दिखाई देता है। किसी साइट में बदलाव होने पर Suwayomi उसके एक्सटेंशन को अपडेट रखता है, इसलिए वे काम करते रहते हैं।",
+  "Every source you enable in Suwayomi then shows up in Pier. Suwayomi keeps its extensions updated when a site changes, so they keep working.":
+    "Suwayomi में चालू किया गया हर स्रोत फिर Pier में दिखाई देता है। किसी साइट में बदलाव होने पर Suwayomi उसके एक्सटेंशन को अपडेट रखता है, इसलिए वे काम करते रहते हैं।",
   "Everything else, through your own server (Suwayomi)":
     "बाकी सभी स्रोत, अपने सर्वर (Suwayomi) के ज़रिए",
   "Expand {title} image": "{title} की तस्वीर बड़ी करें",
-  "Getting manga sources into Harbor": "Harbor में मंगा स्रोत जोड़ना",
-  "Harbor also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Harbor में प्रयोगात्मक प्लगइन रनटाइम भी है। अगर आप स्रोत प्लगइन लिखना चाहते हैं, तो Harbor रिपॉज़िटरी में {path} देखें। केवल भरोसेमंद रिपॉज़िटरी के प्लगइन ही इंस्टॉल करें।",
-  "Harbor ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Harbor. There are two ways to add sources.":
-    "Harbor मंगा या स्क्रैपर उपलब्ध नहीं कराता। यह केवल रीडर है। स्रोत आप जोड़ते हैं और उनमें मौजूद सामग्री उन्हें चलाने वालों की है, Harbor की नहीं। स्रोत जोड़ने के दो तरीके हैं।",
+  "Getting manga sources into Pier": "Pier में मंगा स्रोत जोड़ना",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
+    "Pier में प्रयोगात्मक प्लगइन रनटाइम भी है। अगर आप स्रोत प्लगइन लिखना चाहते हैं, तो Harbor रिपॉज़िटरी में {path} देखें। केवल भरोसेमंद रिपॉज़िटरी के प्लगइन ही इंस्टॉल करें।",
+  "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
+    "Pier मंगा या स्क्रैपर उपलब्ध नहीं कराता। यह केवल रीडर है। स्रोत आप जोड़ते हैं और उनमें मौजूद सामग्री उन्हें चलाने वालों की है, Pier की नहीं। स्रोत जोड़ने के दो तरीके हैं।",
   "Import failed": "इम्पोर्ट विफल रहा",
   "It serves a web UI at {url}": "इसकी वेब UI {url} पर उपलब्ध है",
   "Manga > Set up a source > Local folder, and choose a folder of manga you already own (CBZ files or folders of images).":
@@ -1311,9 +1311,9 @@ const coverage: Record<string, string> = {
     "यह P2P स्रोत तैयार नहीं हो सका। हो सकता है कोई पहुँच योग्य पीयर न हो। फिर कोशिश करें या दूसरा स्रोत चुनें।",
   "Direct torrent streaming is turned off. Turn it on in Settings > P2P & servers to stream torrents without a debrid.":
     "डायरेक्ट टॉरेंट स्ट्रीमिंग बंद है। डीब्रिड के बिना टॉरेंट स्ट्रीम करने के लिए इसे सेटिंग्स > P2P और सर्वर में चालू करें।",
-  "Harbor could not open your browser.": "Harbor आपका ब्राउज़र नहीं खोल सका।",
-  "Harbor's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
-    "Harbor का पीयर-टू-पीयर इंजन तैयार हो रहा है। यह कुछ सेकंड में अपने-आप ठीक हो जाएगा, फिर Play काम करेगा।",
+  "Pier could not open your browser.": "Pier आपका ब्राउज़र नहीं खोल सका।",
+  "Pier's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.":
+    "Pier का पीयर-टू-पीयर इंजन तैयार हो रहा है। यह कुछ सेकंड में अपने-आप ठीक हो जाएगा, फिर Play काम करेगा।",
   Minus: "घटाएँ",
   "None of your debrid services could deliver a working file. Pick another stream.":
     "आपकी किसी भी डीब्रिड सेवा से काम करने वाली फ़ाइल नहीं मिली। कोई दूसरी स्ट्रीम चुनें।",
@@ -1341,8 +1341,8 @@ const coverage: Record<string, string> = {
     "यह एक रॉ NZB फ़ाइल है। चलाने से पहले इसे SABnzbd या NZBGet से डाउनलोड करना होगा।",
   "This source isn't ready on your debrid yet. Try it again in a moment or pick another.":
     "यह स्रोत अभी आपके डीब्रिड पर तैयार नहीं है। थोड़ी देर में फिर कोशिश करें या दूसरा स्रोत चुनें।",
-  "This source only opens in an external browser, not in Harbor's player.":
-    "यह स्रोत केवल बाहरी ब्राउज़र में खुलता है, Harbor के प्लेयर में नहीं।",
+  "This source only opens in an external browser, not in Pier's player.":
+    "यह स्रोत केवल बाहरी ब्राउज़र में खुलता है, Pier के प्लेयर में नहीं।",
   "This stream has no playable source.": "इस स्ट्रीम में चलाने योग्य कोई स्रोत नहीं है।",
   "This stream isn't cached on your debrid yet. Try a different one from the list.":
     "यह स्ट्रीम अभी आपके डीब्रिड पर कैश नहीं है। सूची से कोई दूसरी स्ट्रीम आज़माएँ।",
@@ -1357,15 +1357,15 @@ const coverage: Record<string, string> = {
     "आपकी डीब्रिड कुंजी अस्वीकार कर दी गई। इसे सेटिंग्स में जाँचें।",
   "Your debrid served a placeholder/error video instead of the real file. Pick another stream.":
     "आपके डीब्रिड ने असली फ़ाइल की जगह प्लेसहोल्डर या गड़बड़ी वाला वीडियो दिया। कोई दूसरी स्ट्रीम चुनें।",
-  "Your debrid service doesn't support queueing torrents from Harbor yet.":
-    "आपकी डीब्रिड सेवा अभी Harbor से टॉरेंट कतार में लगाने की सुविधा नहीं देती।",
+  "Your debrid service doesn't support queueing torrents from Pier yet.":
+    "आपकी डीब्रिड सेवा अभी Pier से टॉरेंट कतार में लगाने की सुविधा नहीं देती।",
   "Your debrid subscription has expired.": "आपकी डीब्रिड सदस्यता समाप्त हो गई है।",
   "Your debrid took too long to respond. Hit Play again, or try another stream.":
     "आपके डीब्रिड ने जवाब देने में बहुत देर की। फिर Play दबाएँ या कोई दूसरी स्ट्रीम आज़माएँ।",
   "Your {name} subscription looks expired.": "आपकी {name} सदस्यता शायद समाप्त हो गई है।",
   "{name} is over its traffic or fair-use limit right now.":
     "{name} ने अभी अपनी ट्रैफ़िक या उचित-उपयोग सीमा पार कर ली है।",
-  "{name} is rate-limiting Harbor right now.": "{name} अभी Harbor के अनुरोधों की दर सीमित कर रहा है।",
+  "{name} is rate-limiting Pier right now.": "{name} अभी Pier के अनुरोधों की दर सीमित कर रहा है।",
   "{name} is temporarily unavailable (server error).": "{name} अभी उपलब्ध नहीं है (सर्वर गड़बड़ी)।",
   "{name} rejected your API key.": "{name} ने आपकी API कुंजी अस्वीकार कर दी।",
   "{name} returned an error ({code}).": "{name} ने एक गड़बड़ी लौटाई ({code})।",
@@ -1395,8 +1395,8 @@ const coverage: Record<string, string> = {
   "Connect Jellyfin, Emby, or Plex in Streaming sources.":
     "स्ट्रीमिंग स्रोतों में Jellyfin, Emby या Plex कनेक्ट करें।",
   "Connect and sync": "कनेक्ट करके सिंक करें",
-  "Connect books you own, reading sources, and metadata services. Harbor keeps the shelf coherent while every source stays under your control.":
-    "अपनी किताबें, पढ़ने के स्रोत और मेटाडेटा सेवाएँ कनेक्ट करें। हर स्रोत आपके नियंत्रण में रहता है और Harbor शेल्फ़ को व्यवस्थित रखता है।",
+  "Connect books you own, reading sources, and metadata services. Pier keeps the shelf coherent while every source stays under your control.":
+    "अपनी किताबें, पढ़ने के स्रोत और मेटाडेटा सेवाएँ कनेक्ट करें। हर स्रोत आपके नियंत्रण में रहता है और Pier शेल्फ़ को व्यवस्थित रखता है।",
   "Connect home server": "होम सर्वर कनेक्ट करें",
   "Connect now": "अभी कनेक्ट करें",
   "Connect server": "सर्वर कनेक्ट करें",
@@ -1408,18 +1408,18 @@ const coverage: Record<string, string> = {
   Disable: "बंद करें",
   "Download media": "मीडिया डाउनलोड करें",
   "Download selected ({n})": "चुने गए डाउनलोड करें ({n})",
-  "Edge voices need the Harbor desktop app. Reading with the device voice.":
-    "Edge आवाज़ों के लिए Harbor डेस्कटॉप ऐप चाहिए। अभी डिवाइस की आवाज़ से पढ़ा जा रहा है।",
+  "Edge voices need the Pier desktop app. Reading with the device voice.":
+    "Edge आवाज़ों के लिए Pier डेस्कटॉप ऐप चाहिए। अभी डिवाइस की आवाज़ से पढ़ा जा रहा है।",
   "Edit home server": "होम सर्वर संपादित करें",
   Enrichment: "अतिरिक्त जानकारी",
   "Every…": "हर…",
   "Featured book": "चुनिंदा किताब",
-  "Harbor does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Harbor open it.":
-    "Harbor किसी किताब को होस्ट नहीं करता। इस डिवाइस पर कोई फ़ोल्डर खोलें, स्रोत एक्सटेंशन इंस्टॉल करें या अपना सर्वर कनेक्ट करें। मेटाडेटा किताब का विवरण दे सकता है, लेकिन उसे Harbor में खोलने के लिए स्रोत ज़रूरी है।",
-  "Harbor opens Plex in your browser. Your Plex password is never entered in Harbor.":
-    "Harbor आपके ब्राउज़र में Plex खोलता है। आपका Plex पासवर्ड कभी Harbor में दर्ज नहीं होता।",
-  "Harbor tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
-    "Harbor HTTP, HTTPS, रिवर्स प्रॉक्सी और प्रदाता का डिफ़ॉल्ट पोर्ट आज़माता है। क्रेडेंशियल अलग से सुरक्षित रखे जाते हैं।",
+  "Pier does not host any books. Open a folder on this device, install a source extension, or connect your own server. Metadata can describe a book, but a source is what lets Pier open it.":
+    "Pier किसी किताब को होस्ट नहीं करता। इस डिवाइस पर कोई फ़ोल्डर खोलें, स्रोत एक्सटेंशन इंस्टॉल करें या अपना सर्वर कनेक्ट करें। मेटाडेटा किताब का विवरण दे सकता है, लेकिन उसे Pier में खोलने के लिए स्रोत ज़रूरी है।",
+  "Pier opens Plex in your browser. Your Plex password is never entered in Pier.":
+    "Pier आपके ब्राउज़र में Plex खोलता है। आपका Plex पासवर्ड कभी Pier में दर्ज नहीं होता।",
+  "Pier tries HTTP, HTTPS, reverse proxies, and the provider’s default port. Credentials are stored separately.":
+    "Pier HTTP, HTTPS, रिवर्स प्रॉक्सी और प्रदाता का डिफ़ॉल्ट पोर्ट आज़माता है। क्रेडेंशियल अलग से सुरक्षित रखे जाते हैं।",
   "Home server": "होम सर्वर",
   "Home server quality": "होम सर्वर क्वालिटी",
   "Home servers": "होम सर्वर",
@@ -1445,7 +1445,7 @@ const coverage: Record<string, string> = {
   "Prefer this device": "इस डिवाइस को प्राथमिकता दें",
   "Preferred home server": "पसंदीदा होम सर्वर",
   "Preparing narration audio": "वाचन ऑडियो तैयार किया जा रहा है",
-  "Read eBooks in Harbor": "Harbor में eBook पढ़ें",
+  "Read eBooks in Pier": "Pier में eBook पढ़ें",
   "Refresh interval in days": "रीफ़्रेश अंतराल, दिनों में",
   "Refresh policy": "रीफ़्रेश नीति",
   "Remove folder?": "फ़ोल्डर हटाएँ?",
@@ -1491,14 +1491,14 @@ const coverage: Record<string, string> = {
   "Direct/debrid only": "केवल सीधा/debrid",
   "Match subtitles across languages (experimental)":
     "अलग-अलग भाषाओं के उपशीर्षकों का मिलान करें (प्रायोगिक)",
-  "When the audio and subtitle use different languages, Harbor compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
-    "जब ऑडियो और उपशीर्षक अलग भाषाओं में हों, Harbor ऑडियो की भाषा में उसी रिलीज़ से मेल खाने वाले उपशीर्षक की तुलना करता है। सभी सुरक्षा जाँच मापे जाने तक यह केवल सुधार का सुझाव देता है।",
+  "When the audio and subtitle use different languages, Pier compares a release-matched subtitle in the audio language. It only offers a fix unless every safety check is measured.":
+    "जब ऑडियो और उपशीर्षक अलग भाषाओं में हों, Pier ऑडियो की भाषा में उसी रिलीज़ से मेल खाने वाले उपशीर्षक की तुलना करता है। सभी सुरक्षा जाँच मापे जाने तक यह केवल सुधार का सुझाव देता है।",
   "New York Times": "New York Times",
   "Bestseller lists in the eBook section.": "eBook अनुभाग में बेस्टसेलर सूचियाँ।",
   "New York Times · bestseller lists": "New York Times · बेस्टसेलर सूचियाँ",
   "NYT Books API key": "NYT Books API कुंजी",
-  "Choose whether Harbor prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
-    "चुनें कि Harbor सीधे और debrid स्रोतों, peer-to-peer टोरेंट को प्राथमिकता दे या दोनों दिखाए।",
+  "Choose whether Pier prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
+    "चुनें कि Pier सीधे और debrid स्रोतों, peer-to-peer टोरेंट को प्राथमिकता दे या दोनों दिखाए।",
   "Largest first": "सबसे बड़े पहले",
   "Smallest first": "सबसे छोटे पहले",
   "Default order": "डिफ़ॉल्ट क्रम",
@@ -1517,8 +1517,8 @@ const coverage: Record<string, string> = {
   "Save to library": "Save to library",
   "In library": "In library",
   "In your library": "In your library",
-  'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.':
-    'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.',
+  'Right-click any title in Pier or hit "Save to library" on its detail page to add it here.':
+    'Right-click any title in Pier or hit "Save to library" on its detail page to add it here.',
   "Add to all trackers": "Add to all trackers",
   "Remove from all trackers": "Remove from all trackers",
   "Remove from all trackers?": "Remove from all trackers?",

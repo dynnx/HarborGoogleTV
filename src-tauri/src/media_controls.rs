@@ -334,7 +334,7 @@ mod linux {
 
         #[zbus(property)]
         fn identity(&self) -> &str {
-            "Harbor"
+            "Pier"
         }
 
         #[zbus(property)]

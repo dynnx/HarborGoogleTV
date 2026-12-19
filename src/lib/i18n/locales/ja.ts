@@ -188,7 +188,7 @@ const ja: Record<string, string> = {
   "games.download.storage.estimate":
     "まだ確認していない既存ファイルがあります。実際に必要な空き容量は少ない場合があります。",
   "games.download.storage.unknown": "サイズ不明：{count}ファイル",
-  "games.download.storage.other": "他のHarborの処理用に{size}を確保",
+  "games.download.storage.other": "他のPierの処理用に{size}を確保",
   "games.download.storage.shortfall": "あと{size}の空き容量が必要",
   "games.download.state.retrying": "接続を再試行中",
   "games.download.queueOrder": "キューの順番：{position}",
@@ -402,7 +402,7 @@ const ja: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "トレントを共有",
   "games.torrent.share.note":
-    "検証済みファイルをピアと共有します。いずれかの上限に達するかHarborを閉じると停止します。ファイルを変更する前に共有を停止してください。",
+    "検証済みファイルをピアと共有します。いずれかの上限に達するかPierを閉じると停止します。ファイルを変更する前に共有を停止してください。",
   "games.torrent.share.upload": "アップロード上限（KB/秒）",
   "games.torrent.share.ratio": "共有比率（1～10）",
   "games.torrent.share.minutes": "制限時間（分）",
@@ -434,16 +434,16 @@ const ja: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract 同期",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "視聴履歴と Harbor のウォッチリストの変更を Refract と同期します。",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "視聴履歴と Pier のウォッチリストの変更を Refract と同期します。",
   "Refract personal API key": "Refract 個人用 API キー",
   "Verifying...": "確認中…",
   "Connect Refract": "Refract に接続",
-  "Refract key saved in Harbor's secret store":
-    "Refract のキーは Harbor の安全なストレージに保存されています",
+  "Refract key saved in Pier's secret store":
+    "Refract のキーは Pier の安全なストレージに保存されています",
   "Sync watched history and watchlist": "視聴履歴とウォッチリストを同期",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Harbor の視聴履歴とウォッチリストの変更を Refract に送信します。Harbor のメインプロフィールのみ同期されます。",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Pier の視聴履歴とウォッチリストの変更を Refract に送信します。Pier のメインプロフィールのみ同期されます。",
   "Retry pending watches": "保留中の視聴記録を再送信",
   "Disconnect Refract": "Refract の接続を解除",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -456,9 +456,9 @@ const ja: Record<string, string> = {
   "Automatic watch threshold": "自動視聴記録のしきい値",
   "After {count} minutes": "{count} 分後",
   "{count}% (default)": "{count}%（既定）",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "再生が指定した時間または割合に達すると、映画やエピソードを Refract に記録します。シークでしきい値を超えた場合も対象です。早期の記録は部分視聴ではなく視聴済みとして扱われます。Harbor 自体の視聴完了のしきい値は変わりません。",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract 視聴予定",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "再生が指定した時間または割合に達すると、映画やエピソードを Refract に記録します。シークでしきい値を超えた場合も対象です。早期の記録は部分視聴ではなく視聴済みとして扱われます。Pier 自体の視聴完了のしきい値は変わりません。",
+  "Pier → Refract Plan to Watch": "Pier → Refract 視聴予定",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "同期が有効な間、ウォッチリストへの追加や削除が自動的に送信されます。library:write が必要です。必要に応じて更新したキーで再接続してください。既存の Refract の履歴や他のライブラリの状態は保持されます。",
   "{sent} sent · {pending} pending · {failed} unmatched":

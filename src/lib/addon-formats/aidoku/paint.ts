@@ -16,7 +16,7 @@ function surface(width: number, height: number): Surface {
     height > MAX_SIDE ||
     width * height > MAX_AREA
   )
-    throw new Error("The page image has a size Harbor can't draw");
+    throw new Error("The page image has a size Pier can't draw");
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(width);
   canvas.height = Math.round(height);

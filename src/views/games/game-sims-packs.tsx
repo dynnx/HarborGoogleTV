@@ -370,7 +370,7 @@ export function SimsPackLaunchInfo({ report }: { report: SimsPackReport }) {
           <small>
             {t("games.sims.packsLaunchChecked", {
               source:
-                value.source === "custom" ? "Harbor" : value.source === "ea" ? "EA app" : "Steam",
+                value.source === "custom" ? "Pier" : value.source === "ea" ? "EA app" : "Steam",
             })}
           </small>
           <small>

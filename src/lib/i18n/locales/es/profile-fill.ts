@@ -9,7 +9,7 @@ const profileFill: Record<string, string> = {
   "{name} on Harbor": "{name} en Harbor",
   "{name}'s ratings": "Calificaciones de {name}",
   "{selected}/{max} selected": "{selected}/{max} seleccionados",
-  "{title} on Harbor": "{title} en Harbor",
+  "{title} on Pier": "{title} en Pier",
   "@handle or name": "@handle o nombre",
   "1 friend in common": "1 amigo en común",
   "Accept request": "Aceptar solicitud",
@@ -94,9 +94,9 @@ const profileFill: Record<string, string> = {
   "Featured lists": "Listas destacadas",
   "Game search needs an API key before it can run.":
     "La búsqueda de juegos necesita una clave de API para funcionar.",
-  "Harbor is having trouble, try again in a moment":
-    "Harbor está teniendo problemas. Inténtalo de nuevo en un momento.",
-  "Harbor list": "Lista de Harbor",
+  "Pier is having trouble, try again in a moment":
+    "Pier está teniendo problemas. Inténtalo de nuevo en un momento.",
+  "Pier list": "Lista de Pier",
   "Hero stats": "Estadísticas destacadas",
   "Hidden language": "Idioma oculto",
   "In a watch party": "En una sesión grupal",

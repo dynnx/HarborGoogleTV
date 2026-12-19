@@ -86,9 +86,9 @@ export function problemText(
     case "unreachable":
       return "Could not reach this server. Check the address and that the server is on.";
     case "not-listed":
-      return "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.";
+      return "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.";
     case "moved":
-      return "This address sends Harbor somewhere else. Use the address your browser ends up on.";
+      return "This address sends Pier somewhere else. Use the address your browser ends up on.";
     case "wrong-login":
       if (auth === "none") return "This server asks for a username and password";
       if (auth === "saved") return "Your sign-in has ended. Sign in again in Settings.";

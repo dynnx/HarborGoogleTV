@@ -92,7 +92,7 @@ test("a truncated end reloaded in place still scrobbles the real end", async () 
     "./config": {
       SIMKL_API_BASE: "https://simkl.example",
       SIMKL_CLIENT_ID: "fake",
-      SIMKL_APP_NAME: "Harbor",
+      SIMKL_APP_NAME: "Pier",
       SIMKL_APP_VERSION: "1",
       SIMKL_USER_AGENT: "test",
       SIMKL_WATCHED_RATIO: 0.9,

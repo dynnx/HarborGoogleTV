@@ -247,7 +247,7 @@ export function HomeServersTab() {
                   key={`${connection.id}-quality`}
                   label={t("Streaming quality")}
                   desc={t(
-                    "Caps what Harbor asks {name} to send. Original streams the file exactly as it is stored.",
+                    "Caps what Pier asks {name} to send. Original streams the file exactly as it is stored.",
                     { name: connection.name },
                   )}
                 >
@@ -272,7 +272,7 @@ export function HomeServersTab() {
                   key={`${connection.id}-refresh`}
                   label={t("Refresh this library")}
                   desc={t(
-                    "How often Harbor re-reads the library index from {name}. Manual only refreshes when you press Sync now.",
+                    "How often Pier re-reads the library index from {name}. Manual only refreshes when you press Sync now.",
                     { name: connection.name },
                   )}
                 >
@@ -303,7 +303,7 @@ export function HomeServersTab() {
                       <SettingRow
                         key={`${connection.id}-interval`}
                         label={t("Refresh every")}
-                        desc={t("How often Harbor re-reads this library automatically.")}
+                        desc={t("How often Pier re-reads this library automatically.")}
                       >
                         <div className="flex items-center gap-2.5">
                           <RefreshDaysField
@@ -768,7 +768,7 @@ function ConnectionEditor({
       width={640}
       title={existing ? t("Edit home server") : t("Connect home server")}
       sub={t(
-        "Harbor tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.",
+        "Pier tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.",
       )}
       actions={
         <>
@@ -816,7 +816,7 @@ function ConnectionEditor({
             <p className={ROW_TITLE}>{t("Recommended: sign in with Plex")}</p>
             <p className={`max-w-[66ch] ${ROW_DESC}`}>
               {t(
-                "Harbor opens Plex in your browser. Your Plex password is never entered in Harbor.",
+                "Pier opens Plex in your browser. Your Plex password is never entered in Pier.",
               )}
             </p>
           </div>

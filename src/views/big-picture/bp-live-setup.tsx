@@ -203,7 +203,7 @@ export function BpLiveSetup({
           {suggestions.length > 0 ? t("Or bring your own") : t("Set up Live TV")}
         </h2>
         <p className={studio ? STUDIO_INTRO : INTRO}>
-          {t("Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.")}
+          {t("Pier plays IPTV from your own provider. Add a playlist and the guide fills in.")}
         </p>
       </div>
 
@@ -319,7 +319,7 @@ export function BpLiveSetup({
           </button>
         )}
         <span className="text-[clamp(15px,1.9vh,18px)] font-medium text-ink-subtle">
-          {t("Press OK on a field to type, or use the Harbor remote on your phone.")}
+          {t("Press OK on a field to type, or use the Pier remote on your phone.")}
         </span>
       </div>
     </div>

@@ -308,7 +308,7 @@ function BpTenFoot(props: BpTenFootProps) {
           <BpPlayerSlot
             area="panel"
             id="harbor"
-            label={t("Play on another Harbor")}
+            label={t("Play on another Pier")}
             icon={<MonitorSmartphone size={21} strokeWidth={2.2} />}
             shellNav
           >

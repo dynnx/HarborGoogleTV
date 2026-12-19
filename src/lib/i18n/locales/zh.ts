@@ -166,7 +166,7 @@ const zh: Record<string, string> = {
   "games.download.storage.remaining": "额外空间：{size}",
   "games.download.storage.estimate": "部分现有文件尚未检查。实际所需空间可能更少。",
   "games.download.storage.unknown": "大小未知：{count} 个文件",
-  "games.download.storage.other": "其他 Harbor 任务已预留 {size}",
+  "games.download.storage.other": "其他 Pier 任务已预留 {size}",
   "games.download.storage.shortfall": "还需要 {size} 空间",
   "games.download.state.retrying": "正在重新连接",
   "games.download.queueOrder": "队列顺序：{position}",
@@ -356,7 +356,7 @@ const zh: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "分享种子",
   "games.torrent.share.note":
-    "与其他节点分享已验证的文件。达到任一限制或关闭 Harbor 时停止。修改文件前请停止分享。",
+    "与其他节点分享已验证的文件。达到任一限制或关闭 Pier 时停止。修改文件前请停止分享。",
   "games.torrent.share.upload": "上传限速（KB/秒）",
   "games.torrent.share.ratio": "分享率（1–10）",
   "games.torrent.share.minutes": "时间限制（分钟）",
@@ -387,15 +387,15 @@ const zh: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract 同步",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "将观看记录和 Harbor 待看列表的变更同步到 Refract。",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "将观看记录和 Pier 待看列表的变更同步到 Refract。",
   "Refract personal API key": "Refract 个人 API 密钥",
   "Verifying...": "正在验证…",
   "Connect Refract": "连接 Refract",
-  "Refract key saved in Harbor's secret store": "Refract 密钥已保存在 Harbor 的安全凭据存储中",
+  "Refract key saved in Pier's secret store": "Refract 密钥已保存在 Pier 的安全凭据存储中",
   "Sync watched history and watchlist": "同步观看记录和待看列表",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "将 Harbor 的观看记录和待看列表变更发送到 Refract。仅同步 Harbor 的主用户档案。",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "将 Pier 的观看记录和待看列表变更发送到 Refract。仅同步 Pier 的主用户档案。",
   "Retry pending watches": "重试待发送的观看记录",
   "Disconnect Refract": "断开 Refract 连接",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -408,9 +408,9 @@ const zh: Record<string, string> = {
   "Automatic watch threshold": "自动记录观看的阈值",
   "After {count} minutes": "{count} 分钟后",
   "{count}% (default)": "{count}%（默认）",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "播放达到所选时长或百分比时，将电影或剧集记录到 Refract。跳转至阈值之后也会触发记录。提前记录会在 Refract 中标记为已观看，而非部分观看。Harbor 自身的观看完成阈值保持不变。",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract 待看列表",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "播放达到所选时长或百分比时，将电影或剧集记录到 Refract。跳转至阈值之后也会触发记录。提前记录会在 Refract 中标记为已观看，而非部分观看。Pier 自身的观看完成阈值保持不变。",
+  "Pier → Refract Plan to Watch": "Pier → Refract 待看列表",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "启用同步后，待看列表中的新增和移除操作会自动发送。需要 library:write 权限；如有必要，请使用更新后的密钥重新连接。现有 Refract 历史记录和其他媒体库状态将保留。",
   "{sent} sent · {pending} pending · {failed} unmatched":

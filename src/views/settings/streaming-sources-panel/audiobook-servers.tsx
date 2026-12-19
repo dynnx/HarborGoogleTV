@@ -182,7 +182,7 @@ function Editor({ value, onClose }: { value?: OwnServer; onClose: () => void }) 
       onClose={onClose}
       width={640}
       title={value ? t("Edit Audiobookshelf") : t("Connect Audiobookshelf")}
-      sub={t("Your password is only used to sign in. Harbor does not keep it.")}
+      sub={t("Your password is only used to sign in. Pier does not keep it.")}
       actions={
         <>
           <SButton onClick={onClose}>{t("Cancel")}</SButton>

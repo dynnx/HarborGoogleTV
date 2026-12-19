@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "Il n'y a pas de flux de livres ou de BD à cette adresse",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Ce compte n'a pas le droit de faire cela. Demandez à la personne qui gère le serveur.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Cette adresse renvoie Harbor ailleurs. Utilisez l'adresse sur laquelle votre navigateur arrive.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Cette adresse renvoie Pier ailleurs. Utilisez l'adresse sur laquelle votre navigateur arrive.",
   "This feed needs no sign-in":
     "Ce flux n'a pas besoin de connexion",
   "This library is empty.":
     "Cette bibliothèque est vide.",
   "This server asks for a username and password":
     "Ce serveur demande un nom d'utilisateur et un mot de passe",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Pour utiliser un serveur chez vous, ajoutez {address} à HARBOR_ALLOW_HOSTS dans les paramètres de Harbor Server, puis redémarrez-le.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Pour utiliser un serveur chez vous, ajoutez {address} à HARBOR_ALLOW_HOSTS dans les paramètres de Pier Server, puis redémarrez-le.",
   "Use a username and password instead":
     "Utiliser plutôt un nom d'utilisateur et un mot de passe",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Votre clé se trouve dans Kavita, sous Paramètres, Clé API.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Vos mangas et BD apparaissent dans Manga et vos livres dans eBooks",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Votre mot de passe sert uniquement à vous connecter. Harbor ne le conserve pas.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Votre mot de passe sert uniquement à vous connecter. Pier ne le conserve pas.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Votre connexion a pris fin. Reconnectez-vous dans Paramètres.",
 };

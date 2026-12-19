@@ -24,8 +24,8 @@ const smartPicture: Record<string, string> = {
     "軽量なニューラルアップスケーラー。ほとんどのグラフィックカードで動作します。",
   "The full chain. Needs a strong graphics card.":
     "フルチェーン。高性能なグラフィックカードが必要です。",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
-    "Harborが動画ごとにシェーダーを自動で選びます。アニメ用と映画・シリーズ用のセットを、動画の解像度に合わせて使い分けます。",
+  "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+    "Pierが動画ごとにシェーダーを自動で選びます。アニメ用と映画・シリーズ用のセットを、動画の解像度に合わせて使い分けます。",
   "Enable Smart picture": "スマートピクチャーを有効にする",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":
     "必要なシェーダーファイルを一度だけダウンロードします。オンの間は、自分で選んだAnime4Kとシェーダーの設定は休止します。",

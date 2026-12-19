@@ -198,7 +198,7 @@ export function GroupEditor({
               />
             </label>
             <p className="text-[12px] leading-relaxed text-ink-subtle">
-              {t("Leave the image empty to use the Harbor logo.")}
+              {t("Leave the image empty to use the Pier logo.")}
             </p>
           </div>
           <div className="flex flex-col divide-y divide-edge-soft rounded-xl border border-edge-soft bg-canvas/40 px-4">

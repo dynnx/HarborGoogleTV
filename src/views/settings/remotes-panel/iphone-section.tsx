@@ -24,13 +24,13 @@ export function IphoneSection() {
 
   return (
     <Section
-      title={t("Harbor on iPhone")}
+      title={t("Pier on iPhone")}
       subtitle={t(
-        "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step. Other Harbors at home can play things here too.",
+        "Control this computer from the Pier iPhone app: play, pause, send titles, and keep manga in step. Other Pier apps at home can play things here too.",
       )}
     >
       <ToggleRow
-        label={t("Let iPhones and other Harbors find this computer")}
+        label={t("Let iPhones and other Pier apps find this computer")}
         sub={t("Only on your own Wi-Fi, and only after typing the code this computer shows once.")}
         value={enabled}
         onChange={setLinkEnabled}

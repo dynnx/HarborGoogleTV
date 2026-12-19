@@ -46,7 +46,7 @@ export default {
     "Не удалось сохранить настройки рекомендаций на этом устройстве. Попробуйте ещё раз.",
   "games.recommend.influences": "Что влияет на рекомендации",
   "games.recommend.influencesNote":
-    "Выберите игры, которые Harbor учитывает. Ваша библиотека останется без изменений.",
+    "Выберите игры, которые Pier учитывает. Ваша библиотека останется без изменений.",
   "games.recommend.exclude": "Не учитывать {name}",
   "games.recommend.excluded": "Исключённые основы ({count})",
   "games.recommend.useAgain": "Снова учитывать {name}",

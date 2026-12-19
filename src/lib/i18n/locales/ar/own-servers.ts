@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "لا توجد خلاصة كتب أو قصص مصورة في هذا العنوان",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "هذا الحساب غير مسموح له بذلك. اسأل من يدير الخادم.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "هذا العنوان يحوّل Harbor إلى مكان آخر. استخدم العنوان الذي ينتهي إليه متصفحك.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "هذا العنوان يحوّل Pier إلى مكان آخر. استخدم العنوان الذي ينتهي إليه متصفحك.",
   "This feed needs no sign-in":
     "هذه الخلاصة لا تحتاج إلى تسجيل دخول",
   "This library is empty.":
     "هذه المكتبة فارغة.",
   "This server asks for a username and password":
     "يطلب هذا الخادم اسم مستخدم وكلمة مرور",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "لاستخدام خادم في منزلك، أضف {address} إلى HARBOR_ALLOW_HOSTS في إعدادات Harbor Server ثم أعد تشغيله.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "لاستخدام خادم في منزلك، أضف {address} إلى HARBOR_ALLOW_HOSTS في إعدادات Pier Server ثم أعد تشغيله.",
   "Use a username and password instead":
     "استخدم اسم مستخدم وكلمة مرور بدلًا من ذلك",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "مفتاحك موجود في Kavita ضمن الإعدادات، مفتاح API.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "ستظهر المانغا والقصص المصورة في المانغا وكتبك في الكتب الإلكترونية",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "تُستخدم كلمة المرور لتسجيل الدخول فقط. Harbor لا يحتفظ بها.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "تُستخدم كلمة المرور لتسجيل الدخول فقط. Pier لا يحتفظ بها.",
   "Your sign-in has ended. Sign in again in Settings.":
     "انتهى تسجيل دخولك. سجّل الدخول مرة أخرى من الإعدادات.",
 };

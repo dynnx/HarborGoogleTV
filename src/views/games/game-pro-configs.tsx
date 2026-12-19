@@ -317,7 +317,7 @@ function ConfigExport({ text, name }: { text: string; name: string }) {
         onClick={async () => {
           setBusy(true);
           try {
-            await downloadText(`${safe}.txt`, text, ["txt"], "Harbor");
+            await downloadText(`${safe}.txt`, text, ["txt"], "Pier");
           } finally {
             setBusy(false);
           }

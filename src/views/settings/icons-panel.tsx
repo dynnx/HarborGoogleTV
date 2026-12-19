@@ -100,7 +100,7 @@ const NAMES: Record<string, string> = {
   "addons-boat-dark": "Addons boat (dark)",
   "addons-boat-white": "Addons boat (light)",
   "install-boat-white": "Install boat",
-  "harbor-loader": "Harbor loader",
+  "harbor-loader": "Pier loader",
   "flame-streak": "Flame streak",
   "voyage-boat": "Voyage boat",
   "mark-unwatched": "Mark unwatched",
@@ -476,9 +476,9 @@ export function IconsPanel() {
       </Section>
 
       <Section
-        title={t("Harbor and the installer")}
+        title={t("Pier and the installer")}
         subtitle={t(
-          "The Big Picture opener and the boat that builds itself while Harbor installs.",
+          "The Big Picture opener and the boat that builds itself while Pier installs.",
         )}
       >
         <AnimationSet glob={LOTTIE_APP} download={download} />

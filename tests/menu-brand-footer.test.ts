@@ -71,10 +71,13 @@ test("root branding uses the real mark, preserves custom assets, and adds no com
     assert.notEqual(
       dom.window.getComputedStyle(document.querySelector("#other svg")!).color,
       "rgb(235, 160, 24)",
-      "the shared Harbor mark outside a menu is not recolored",
+      "the shared Pier mark outside a menu is not recolored",
     );
     assert.equal(footer.getAttribute("aria-hidden"), "true");
-    assert.equal(footer.querySelector("svg")?.getAttribute("viewBox"), "0 0 700 642.88");
+    assert.equal(
+      footer.querySelector("svg")?.getAttribute("viewBox"),
+      document.querySelector("#other svg")!.getAttribute("viewBox"),
+    );
     assert.equal(footer.textContent, "");
     assert.equal(footer.querySelector("button,a,[tabindex],[role^='menuitem']"), null);
     logo = {

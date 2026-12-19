@@ -432,7 +432,7 @@ export function MenuBody(props: SubtitleMenuProps & { onClose: () => void }) {
               <span className="min-w-0 flex-1">
                 {externalMpv
                   ? tr(
-                      "Harbor sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
+                      "Pier sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
                     )
                   : totalEmbedded > 0
                     ? tr("Only embedded subtitles are available right now.")

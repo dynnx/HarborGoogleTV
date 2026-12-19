@@ -130,7 +130,7 @@ async fn authenticate(socket: &mut Socket) -> Result<(), String> {
     match decided {
         Ok(Ok(())) => Ok(()),
         Ok(Err(error)) => Err(error),
-        Err(_) => Err("Pair Harbor Soloist from the official Spotify app before playing.".into()),
+        Err(_) => Err("Pair Pier Soloist from the official Spotify app before playing.".into()),
     }
 }
 /// Reuse a private native control connection instead of establishing a new

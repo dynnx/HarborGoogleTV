@@ -7,12 +7,12 @@ const videoSites: Record<string, string> = {
     "प्रकार",
   "The site did not answer.":
     "साइट ने जवाब नहीं दिया।",
-  "The plugin tried to reach an address it did not list, so Harbor stopped it.":
-    "प्लगइन ने ऐसे पते तक पहुँचने की कोशिश की जो उसने बताया नहीं था, इसलिए Harbor ने उसे रोक दिया।",
-  "The site wants you to sign in for this. Harbor can't sign in to video sites.":
-    "इसके लिए साइट आपसे साइन इन करवाना चाहती है। Harbor वीडियो साइट में साइन इन नहीं कर सकता।",
-  "The site wants to check that you are a person. Harbor can't do that check.":
-    "साइट जाँचना चाहती है कि आप इंसान हैं। Harbor यह जाँच नहीं कर सकता।",
+  "The plugin tried to reach an address it did not list, so Pier stopped it.":
+    "प्लगइन ने ऐसे पते तक पहुँचने की कोशिश की जो उसने बताया नहीं था, इसलिए Pier ने उसे रोक दिया।",
+  "The site wants you to sign in for this. Pier can't sign in to video sites.":
+    "इसके लिए साइट आपसे साइन इन करवाना चाहती है। Pier वीडियो साइट में साइन इन नहीं कर सकता।",
+  "The site wants to check that you are a person. Pier can't do that check.":
+    "साइट जाँचना चाहती है कि आप इंसान हैं। Pier यह जाँच नहीं कर सकता।",
   "The site has an age limit on this and wants you to sign in.":
     "इस पर साइट ने उम्र की सीमा रखी है और साइन इन करवाना चाहती है।",
   "The site says this is not available.":
@@ -21,8 +21,8 @@ const videoSites: Record<string, string> = {
     "यह प्लगइन ऐसा नहीं कर सकता।",
   "This list has been open for a while. Load it again to go on.":
     "यह सूची काफ़ी देर से खुली है। आगे बढ़ने के लिए इसे फिर से लोड करें।",
-  "The plugin took too long, so Harbor stopped it.":
-    "प्लगइन ने बहुत देर लगाई, इसलिए Harbor ने उसे रोक दिया।",
+  "The plugin took too long, so Pier stopped it.":
+    "प्लगइन ने बहुत देर लगाई, इसलिए Pier ने उसे रोक दिया।",
   "The plugin stopped working. Try again, or check for an update.":
     "प्लगइन चलना बंद हो गया। फिर कोशिश करें, या अपडेट देखें।",
   "The plugin could not read the site. The site may have changed or blocked it.":
@@ -35,18 +35,18 @@ const videoSites: Record<string, string> = {
     "उस पते से कोई काम की चीज़ नहीं आई।",
   "That address is not a Grayjay plugin or a list of them.":
     "वह पता Grayjay प्लगइन या उनकी सूची नहीं है।",
-  "The plugin does not match its signature. Someone may have changed it, so Harbor did not add it.":
-    "प्लगइन अपने सिग्नेचर से मेल नहीं खाता। हो सकता है किसी ने उसे बदला हो, इसलिए Harbor ने उसे नहीं जोड़ा।",
-  "This plugin needs something Harbor does not have: {name}.":
-    "इस प्लगइन को ऐसी चीज़ चाहिए जो Harbor के पास नहीं है: {name}।",
+  "The plugin does not match its signature. Someone may have changed it, so Pier did not add it.":
+    "प्लगइन अपने सिग्नेचर से मेल नहीं खाता। हो सकता है किसी ने उसे बदला हो, इसलिए Pier ने उसे नहीं जोड़ा।",
+  "This plugin needs something Pier does not have: {name}.":
+    "इस प्लगइन को ऐसी चीज़ चाहिए जो Pier के पास नहीं है: {name}।",
   "{name} is already added from someone else. Remove it first if you want this one.":
     "{name} पहले से किसी और स्रोत से जुड़ा है। अगर आप यह वाला चाहते हैं, तो पहले उसे हटाएँ।",
-  "This site only plays in a real web browser, so Harbor can't play it.":
-    "यह साइट सिर्फ़ असली वेब ब्राउज़र में चलती है, इसलिए Harbor इसे नहीं चला सकता।",
-  "This video is copy protected, so Harbor can't play it.":
-    "यह वीडियो कॉपी-सुरक्षित है, इसलिए Harbor इसे नहीं चला सकता।",
-  "This video comes in a form Harbor's player can't open yet.":
-    "यह वीडियो ऐसे रूप में है जिसे Harbor का प्लेयर अभी नहीं खोल सकता।",
+  "This site only plays in a real web browser, so Pier can't play it.":
+    "यह साइट सिर्फ़ असली वेब ब्राउज़र में चलती है, इसलिए Pier इसे नहीं चला सकता।",
+  "This video is copy protected, so Pier can't play it.":
+    "यह वीडियो कॉपी-सुरक्षित है, इसलिए Pier इसे नहीं चला सकता।",
+  "This video comes in a form Pier's player can't open yet.":
+    "यह वीडियो ऐसे रूप में है जिसे Pier का प्लेयर अभी नहीं खोल सकता।",
   "The site gave no video to play here.":
     "साइट ने यहाँ चलाने के लिए कोई वीडियो नहीं दिया।",
   "Shorts":
@@ -55,16 +55,16 @@ const videoSites: Record<string, string> = {
     "{name} अप टू डेट है।",
   "Added {name}. It is under Video sites in the menu.":
     "{name} जुड़ गया। यह मेन्यू में वीडियो साइट के अंतर्गत है।",
-  "Remove {name} from Harbor?":
-    "{name} को Harbor से हटाएँ?",
+  "Remove {name} from Pier?":
+    "{name} को Pier से हटाएँ?",
   "Add a video site":
     "वीडियो साइट जोड़ें",
-  "Paste the link of a Grayjay plugin, or of a list of them. Harbor shows you what it may do and adds nothing until you say yes.":
-    "किसी Grayjay प्लगइन का या उनकी सूची का लिंक चिपकाएँ। Harbor आपको दिखाता है कि वह क्या कर सकता है, और आपके हाँ कहने तक कुछ नहीं जोड़ता।",
+  "Paste the link of a Grayjay plugin, or of a list of them. Pier shows you what it may do and adds nothing until you say yes.":
+    "किसी Grayjay प्लगइन का या उनकी सूची का लिंक चिपकाएँ। Pier आपको दिखाता है कि वह क्या कर सकता है, और आपके हाँ कहने तक कुछ नहीं जोड़ता।",
   "Plugin link":
     "प्लगइन लिंक",
-  "Harbor comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
-    "Harbor के साथ अपनी कोई साइट नहीं आती। यहाँ किसी साइट में साइन इन करना काम नहीं करता, इसलिए सिर्फ़ वही दिखता है जो बिना खाते के सब देख सकते हैं।",
+  "Pier comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
+    "Pier के साथ अपनी कोई साइट नहीं आती। यहाँ किसी साइट में साइन इन करना काम नहीं करता, इसलिए सिर्फ़ वही दिखता है जो बिना खाते के सब देख सकते हैं।",
   "In that list":
     "उस सूची में",
   "You already have everything in it.":
@@ -91,22 +91,22 @@ const videoSites: Record<string, string> = {
     "{host} और उसके नीचे का सब कुछ",
   "The plugin is signed, and the signature fits.":
     "प्लगइन साइन किया हुआ है, और सिग्नेचर सही है।",
-  "The plugin is not signed, so Harbor can't tell if someone changed it.":
-    "प्लगइन साइन किया हुआ नहीं है, इसलिए Harbor नहीं बता सकता कि किसी ने इसे बदला या नहीं।",
+  "The plugin is not signed, so Pier can't tell if someone changed it.":
+    "प्लगइन साइन किया हुआ नहीं है, इसलिए Pier नहीं बता सकता कि किसी ने इसे बदला या नहीं।",
   "It can run code it gets from those addresses. That code stays locked in with the plugin.":
     "यह उन पतों से मिला कोड चला सकता है। वह कोड प्लगइन के अंदर ही बंद रहता है।",
-  "It can't see your files, your accounts or the rest of Harbor.":
-    "यह आपकी फ़ाइलें, आपके खाते या Harbor का बाकी हिस्सा नहीं देख सकता।",
-  "Harbor can't sign in to video sites, so parts that need an account won't work.":
-    "Harbor वीडियो साइट में साइन इन नहीं कर सकता, इसलिए जिन हिस्सों में खाता चाहिए वे काम नहीं करेंगे।",
-  "The site may ask to check that you are a person. Harbor can't do that check, so it stops there.":
-    "साइट आपसे जाँच करवा सकती है कि आप इंसान हैं। Harbor यह जाँच नहीं कर सकता, इसलिए वहीं रुक जाता है।",
+  "It can't see your files, your accounts or the rest of Pier.":
+    "यह आपकी फ़ाइलें, आपके खाते या Pier का बाकी हिस्सा नहीं देख सकता।",
+  "Pier can't sign in to video sites, so parts that need an account won't work.":
+    "Pier वीडियो साइट में साइन इन नहीं कर सकता, इसलिए जिन हिस्सों में खाता चाहिए वे काम नहीं करेंगे।",
+  "The site may ask to check that you are a person. Pier can't do that check, so it stops there.":
+    "साइट आपसे जाँच करवा सकती है कि आप इंसान हैं। Pier यह जाँच नहीं कर सकता, इसलिए वहीं रुक जाता है।",
   "Update {name}?":
     "{name} अपडेट करें?",
   "Add {name}?":
     "{name} जोड़ें?",
-  "Harbor did not make it and has not checked it. Only go on if you trust the people behind it.":
-    "इसे Harbor ने नहीं बनाया और जाँचा भी नहीं है। आगे तभी बढ़ें जब आप इसे बनाने वालों पर भरोसा करते हों।",
+  "Pier did not make it and has not checked it. Only go on if you trust the people behind it.":
+    "इसे Pier ने नहीं बनाया और जाँचा भी नहीं है। आगे तभी बढ़ें जब आप इसे बनाने वालों पर भरोसा करते हों।",
   "Made by":
     "बनाने वाले",
   "It does not say":

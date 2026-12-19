@@ -85,7 +85,7 @@ export function TrailersTab() {
       <ToggleRow
         label={t("Skip sponsor segments in YouTube videos")}
         sub={t(
-          "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Harbor plays itself: trailers and sports video cards. YouTube players that Harbor only embeds cannot be skipped.",
+          "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Pier plays itself: trailers and sports video cards. YouTube players that Pier only embeds cannot be skipped.",
         )}
         value={sponsorBlock}
         onChange={setSponsorBlockEnabled}

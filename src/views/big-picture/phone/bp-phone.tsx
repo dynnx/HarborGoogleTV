@@ -31,7 +31,7 @@ export function BpPhone() {
   const available = linkAvailable();
 
   const note = !available
-    ? t("Only Harbor installed on a TV can be found by the iPhone app.")
+    ? t("Only Pier installed on a TV can be found by the iPhone app.")
     : !enabled
       ? t("Off. iPhones can't find this TV.")
       : status === "failed"
@@ -64,7 +64,7 @@ export function BpPhone() {
           <BpActionRow
             index={1}
             restoreKey="phone:app"
-            name={t("Harbor on iPhone")}
+            name={t("Pier on iPhone")}
             note={note}
             action={available ? (enabled ? t("Turn off") : t("Turn on")) : ""}
             busy={!available}

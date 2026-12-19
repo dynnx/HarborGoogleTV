@@ -388,7 +388,7 @@ export function CastSessionBar({
           <AlertTriangle size={14} className="shrink-0" />
           <span>
             {trouble === "unreachable"
-              ? t("The TV stopped answering. Harbor keeps looking for it.")
+              ? t("The TV stopped answering. Pier keeps looking for it.")
               : t("Playback stopped on the TV.")}
           </span>
           {onRestart && (

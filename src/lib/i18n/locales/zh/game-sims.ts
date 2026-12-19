@@ -1,6 +1,6 @@
 export default {
   "games.sims.catalogUpdateRequired":
-    "更新并重启 Harbor，即可浏览《模拟人生 2》和《模拟人生 3》的下载内容。",
+    "更新并重启 Pier，即可浏览《模拟人生 2》和《模拟人生 3》的下载内容。",
   "games.sims.creatorNotesTitle": "作者链接 · {count}",
   "games.sims.creatorNotesNote": "来自作者说明中的链接。打开页面查看操作说明。",
   "games.sims.ccBuildTitle": "此建筑使用的内容",
@@ -91,7 +91,7 @@ export default {
   "games.sims.mtsCatMisc": "其他",
   "games.sims.mtsCatTools": "工具",
   "games.sims.mtsIntro":
-    "将模组或自定义内容导入 Harbor。粘贴其《模拟人生4》下载页面，然后选择所需文件。",
+    "将模组或自定义内容导入 Pier。粘贴其《模拟人生4》下载页面，然后选择所需文件。",
   "games.sims.mtsPage": "下载页面",
   "games.sims.mtsLoad": "查找文件",
   "games.sims.mtsBrowse": "浏览 Mod The Sims",
@@ -154,8 +154,8 @@ export default {
 
   "games.sims.creatorExisting": "现有安装",
   "games.sims.creatorManage": "检查现有文件",
-  "games.sims.creatorAdoptNote": "先将这些文件交由 Harbor 管理，再选择作者发布的版本进行更新。",
-  "games.sims.creatorLinkNote": "检查此组的更新。Harbor 会保留之前的文件和你的设置。",
+  "games.sims.creatorAdoptNote": "先将这些文件交由 Pier 管理，再选择作者发布的版本进行更新。",
+  "games.sims.creatorLinkNote": "检查此组的更新。Pier 会保留之前的文件和你的设置。",
   "games.sims.creatorTarget":
     "此组包含不属于所选版本的模组文件。请先将它们分到另一组，再更新 MCCC。",
   "games.sims.creatorExistingError": "MCCC 文件已存在。请先管理这些文件，再添加作者发布的版本。",
@@ -182,7 +182,7 @@ export default {
   "games.sims.trayImport": "导入建筑或家庭",
   "games.sims.trayRemove": "从资料库移除",
   "games.sims.trayRestore": "恢复到资料库",
-  "games.sims.trayNote": "导入下载的地段、房间或家庭。Harbor 会将相关文件一起保存在 Tray 中。",
+  "games.sims.trayNote": "导入下载的地段、房间或家庭。Pier 会将相关文件一起保存在 Tray 中。",
   "games.sims.trayReviewNote":
     "Tray 文件直接放入资料库文件夹。附带的自定义内容会成为单独管理的模组组。",
   "games.sims.trayRemoveNote": "移除导入的资料库文件并保留恢复副本。附带的自定义内容仍保持安装。",
@@ -234,11 +234,11 @@ export default {
 
   "games.sims.adopt": "管理现有模组",
   "games.sims.adoptNote":
-    "请先关闭 The Sims 4。从同一个文件夹选择一个模组或相关自定义内容，并包含其设置文件。所列文件将移入一个 Harbor 分组，其他文件保持原位。",
+    "请先关闭 The Sims 4。从同一个文件夹选择一个模组或相关自定义内容，并包含其设置文件。所列文件将移入一个 Pier 分组，其他文件保持原位。",
   "games.sims.adoptFrom": "当前文件夹",
   "games.sims.adoptTo": "移至",
   "games.sims.adoptFolder": "请从 Mods 内的同一个文件夹选择相关文件。",
-  "games.sims.adoptManaged": "请选择 Harbor 管理文件夹以外的文件，并将 Resource.cfg 留在原处。",
+  "games.sims.adoptManaged": "请选择 Pier 管理文件夹以外的文件，并将 Resource.cfg 留在原处。",
   "games.sims.adoptScan": "部分模组文件夹无法扫描。请先解决此问题，再管理这些文件。",
 
   "games.sims.sets": "模组组合",
@@ -265,7 +265,7 @@ export default {
   "games.sims.setUnchanged": "此组合已与当前配置一致。",
   "games.sims.setScan": "无法扫描部分模组文件夹。请先解决问题再切换组合。",
   "games.sims.savesLabelHint": "添加新模组前",
-  "games.sims.savesRunning": "备份或恢复存档前请关闭《模拟人生4》。Harbor 必须能够确认游戏已退出。",
+  "games.sims.savesRunning": "备份或恢复存档前请关闭《模拟人生4》。Pier 必须能够确认游戏已退出。",
   "games.sims.savesIntro":
     "更改模组前先备份存档，并关闭《模拟人生4》。备份不包含模组或 Tray 文件夹中的家庭。",
   "games.sims.title": "你的模组与自定义内容",
@@ -287,7 +287,7 @@ export default {
     "请先退出《模拟人生4》。移除自定义内容后保存游戏可能会改变家庭或建筑。移除的文件会保留在备份中，禁用的文件会移到Mods外。",
   "games.sims.recovery": "之前的更改中断了。请先恢复之前的配置，再进行其他更改。",
   "games.sims.success": "模组文件已更新。",
-  "games.sims.applying": "正在应用更改，请保持Harbor开启…",
+  "games.sims.applying": "正在应用更改，请保持Pier开启…",
   "games.sims.checking": "正在检查文件…",
   "games.sims.skipped": "已跳过的文档和图片 · {count}",
   "games.sims.preview": "此文件内嵌的预览图",
@@ -323,7 +323,7 @@ export default {
   "games.sims.emptyManaged": "导入已下载的模组，即可在这里管理。",
   "games.sims.emptyBackups": "更新或移除后，之前的版本会显示在这里。",
   "games.sims.emptyFiles": "Mods中未找到支持的文件。",
-  "games.sims.desktop": "模组管理需要Windows版Harbor桌面应用的最新版本。",
+  "games.sims.desktop": "模组管理需要Windows版Pier桌面应用的最新版本。",
   "games.sims.folderError":
     "请选择《模拟人生4》的真实用户数据文件夹，不要选择快捷方式或链接文件夹。必须包含Mods、saves、GameVersion.txt和Options.ini。",
   "games.sims.readError": "无法读取这些文件。请检查文件夹访问权限后重试。",
@@ -331,7 +331,7 @@ export default {
     "此文件不是支持的《模拟人生4》模组，或压缩包已损坏。这里不能导入可执行文件、嵌套压缩包和Tray文件。",
   "games.sims.layoutError":
     "压缩包包含独立的模组文件夹或重复文件名。请逐个导入模组，以保持各自的文件完整。",
-  "games.sims.running": "更改模组文件前请退出《模拟人生4》。Harbor必须能够确认游戏已经关闭。",
+  "games.sims.running": "更改模组文件前请退出《模拟人生4》。Pier必须能够确认游戏已经关闭。",
   "games.sims.duplicate":
     "其他Mods文件夹中已有同名模组文件。导入或启用这组内容前，请先解决重复问题。",
   "games.sims.recordError": "无法验证本地模组记录。你的文件已保留。更改配置前请恢复原始记录。",

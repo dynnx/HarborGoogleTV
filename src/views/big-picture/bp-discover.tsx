@@ -203,7 +203,7 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
             wins: awards.wins.toLocaleString(),
             span: awards.span,
           })
-        : t("Every winner Harbor ships, browsable offline by year and category."),
+        : t("Every winner Pier ships, browsable offline by year and category."),
     node: named(
       t("Awards"),
       <BpAwardsBand

@@ -4,12 +4,12 @@ export default {
   "games.searchUi.aiPlaceholder": "Describe un juego, un ambiente o qué te apetece jugar…",
   "games.searchUi.guide": "Busca por título y afina los resultados con filtros.",
   "games.searchUi.aiGuide":
-    "Describe lo que buscas. Harbor comprueba las sugerencias de IA en el catálogo de Steam.",
+    "Describe lo que buscas. Pier comprueba las sugerencias de IA en el catálogo de Steam.",
   "games.searchUi.web": "Contexto web",
   "games.searchUi.settings": "Ajustes de IA",
   "games.searchUi.setup": "Conecta tu proveedor de IA",
   "games.searchUi.setupNote":
-    "Usa la misma cuenta y modelo de OpenRouter o Groq que utilizas en Harbor.",
+    "Usa la misma cuenta y modelo de OpenRouter o Groq que utilizas en Pier.",
   "games.searchUi.aiHint":
     "Pulsa Intro cuando quieras. Tus filtros también se aplican a los resultados de IA.",
   "games.searchUi.thinking": "Buscando juegos y comprobando Steam…",

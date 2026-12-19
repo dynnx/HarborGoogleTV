@@ -298,7 +298,7 @@ export function BpManga() {
                     </span>
                     <span className="text-[clamp(12px,1.7vh,20px)] text-ink-subtle group-data-[bp-focus=true]:text-ink [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)]">
                       {t(
-                        "Harbor lists the titles. Extensions such as {names} bring the chapters.",
+                        "Pier lists the titles. Extensions such as {names} bring the chapters.",
                         {
                           names: RECOMMENDED_EXTENSIONS.map((e) => e.name).join(", "),
                         },

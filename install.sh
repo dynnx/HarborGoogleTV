@@ -1,11 +1,11 @@
 #!/bin/bash
-# Puts Harbor on a Google TV or Android TV from a Mac or Linux computer, or updates it.
-#   ./install.sh               find the TV, download the newest Harbor, install it, open it
+# Puts Pier on a Google TV or Android TV from a Mac or Linux computer, or updates it.
+#   ./install.sh               find the TV, download the newest Pier, install it, open it
 #   ./install.sh 192.168.1.20:41234   use this address instead of searching
 #   ./install.sh --apk FILE    install this file instead of downloading
 # Nothing is built here, so it also runs on its own:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/dynnx/HarborGoogleTV/google-tv/install.sh)"
-RELEASE=https://github.com/dynnx/HarborGoogleTV/releases/latest/download
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/dynnx/pier-google-tv/google-tv/install.sh)"
+RELEASE=https://github.com/dynnx/pier-google-tv/releases/latest/download
 PACKAGE=app.harbor
 say() { printf '\033[33m==>\033[0m %s\n' "$1"; }
 stop() { printf '\n\033[31m%s\033[0m\n' "$1" >&2; shift; for line in "$@"; do printf '  %s\n' "$line" >&2; done; exit 1; }
@@ -102,12 +102,12 @@ if [ "$(printf '%s\n' "$tvs" | wc -l)" -gt 1 ]; then
   [ -n "$tv" ] || stop "That isn't one of the numbers."
 fi
 
-# 3. Harbor
+# 3. Pier
 if [ -z "$apk" ]; then
-  file=HarborGoogleTV.apk
+  file=Pier-GoogleTV.apk
   # Nearly every TV runs 32-bit apps; the few that don't need the other file.
-  "$ADB" -s "$tv" shell getprop ro.product.cpu.abilist </dev/null | grep -q armeabi-v7a || file=HarborGoogleTV-64bit.apk
-  say "Downloading Harbor (about 110 MB)"
+  "$ADB" -s "$tv" shell getprop ro.product.cpu.abilist </dev/null | grep -q armeabi-v7a || file=Pier-GoogleTV-64bit.apk
+  say "Downloading Pier (about 110 MB)"
   apk=$work/$file
   curl -fL --progress-bar -o "$apk" "$RELEASE/$file" || stop "The download failed." "Check the internet connection and try again."
 fi
@@ -117,14 +117,14 @@ result=$("$ADB" -s "$tv" install -r "$apk" 2>&1 </dev/null)
 case "$result" in
   *Success*) ;;
   *INSTALL_FAILED_UPDATE_INCOMPATIBLE*|*signatures\ do\ not\ match*)
-    stop "The TV has a Harbor from somewhere else, and Android won't replace it." \
+    stop "The TV has a Pier or Harbor from somewhere else, and Android won't replace it." \
       "Uninstall that one on the TV, then run this again. Its settings go with it." ;;
   *INSUFFICIENT_STORAGE*) stop "The TV is out of space." "Remove an app you don't use, then run this again." ;;
-  *NO_MATCHING_ABIS*) stop "Harbor doesn't run on this TV's chip." ;;
+  *NO_MATCHING_ABIS*) stop "Pier doesn't run on this TV's chip." ;;
   *) stop "Couldn't install." "$(printf '%s' "$result" | tail -1)" ;;
 esac
 if "$ADB" -s "$tv" shell monkey -p $PACKAGE -c android.intent.category.LEANBACK_LAUNCHER 1 </dev/null >/dev/null 2>&1; then
-  say "Done. Harbor is open on your TV."
+  say "Done. Pier is open on your TV."
 else
-  say "Done. Harbor is with the other apps on your TV."
+  say "Done. Pier is with the other apps on your TV."
 fi

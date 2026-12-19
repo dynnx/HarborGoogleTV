@@ -239,7 +239,7 @@ export function CommunityCollectionCard({
                         "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.",
                       )
                     : t(
-                        "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
+                        "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
                       )}
               </p>
               {deleteError && (

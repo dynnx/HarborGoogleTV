@@ -168,7 +168,7 @@ export function ErrorView() {
           )
         : error.code === "NativePanic"
           ? t(
-              "Sorry, Harbor crashed the last time it was running. You can review the details and choose whether to send a report.",
+              "Sorry, Pier crashed the last time it was running. You can review the details and choose whether to send a report.",
             )
           : error.message;
 
@@ -186,14 +186,7 @@ export function ErrorView() {
           className="font-display text-[24px] font-medium leading-none tracking-tight sm:text-[28px]"
           style={{ transform: "translateY(1px)" }}
         >
-          Harb
-          <span
-            className="inline-block"
-            style={{ transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
-          >
-            o
-          </span>
-          r
+          Pier
         </span>
       </div>
 

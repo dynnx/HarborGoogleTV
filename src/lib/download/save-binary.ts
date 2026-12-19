@@ -32,7 +32,7 @@ export async function saveBinaryToDisk(
     try {
       path = await save({
         defaultPath: filename,
-        filters: [{ name: "Harbor", extensions: [ext] }],
+        filters: [{ name: "Pier", extensions: [ext] }],
       });
     } catch (cause) {
       throw new Error("Could not open the file save dialog. Try again.", { cause });

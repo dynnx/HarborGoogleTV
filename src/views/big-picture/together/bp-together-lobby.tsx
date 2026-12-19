@@ -20,7 +20,7 @@ export function BpTogetherLobby({ onCode, onRelay }: { onCode: () => void; onRel
     <TogetherPage
       title={t("Watch together")}
       body={t(
-        "Everyone plays the title on their own device and Harbor keeps the picture in step. Play, pause and seek are shared with the room.",
+        "Everyone plays the title on their own device and Pier keeps the picture in step. Play, pause and seek are shared with the room.",
       )}
       aside={<HowItWorks />}
     >

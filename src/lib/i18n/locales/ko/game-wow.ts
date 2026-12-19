@@ -10,22 +10,22 @@ export default {
   "games.wow.manager.errorIdentity":
     "설치된 폴더가 제작자의 애드온 패키지와 일치하지 않습니다. 다시 스캔하고 출처를 확인하세요.",
   "games.wow.manager.importInstalled": "설치된 애드온 가져오기",
-  "games.wow.manager.import": "Harbor로 관리",
+  "games.wow.manager.import": "Pier로 관리",
   "games.wow.manager.importScope":
     "WoWInterface 식별 정보가 있는 설치된 애드온입니다. 다른 애드온은 설치 목록에 남습니다.",
   "games.wow.manager.importNote":
-    "설치된 파일을 유지합니다. Harbor는 제작자의 패키지를 확인하고 향후 업데이트나 제거 전에 이전 버전을 저장합니다.",
+    "설치된 파일을 유지합니다. Pier는 제작자의 패키지를 확인하고 향후 업데이트나 제거 전에 이전 버전을 저장합니다.",
   "games.wow.manager.keepVersion": "설치된 버전 {version} 유지",
   "games.wow.manager.keep": "유지",
-  "games.wow.manager.importSuccess": "이 애드온은 이제 Harbor에서 관리합니다.",
+  "games.wow.manager.importSuccess": "이 애드온은 이제 Pier에서 관리합니다.",
 
   "games.wow.manager.browse": "애드온 찾기",
-  "games.wow.manager.managed": "Harbor에서 관리",
+  "games.wow.manager.managed": "Pier에서 관리",
   "games.wow.manager.backups": "백업",
   "games.wow.manager.catalogNote":
     "WoWInterface를 둘러보세요. 변경 적용 전 설치된 WoW와의 호환성을 확인합니다.",
   "games.wow.manager.managedNote":
-    "여기서는 Harbor로 설치한 애드온만 변경할 수 있습니다. 다른 애드온은 설치 목록에 남습니다.",
+    "여기서는 Pier로 설치한 애드온만 변경할 수 있습니다. 다른 애드온은 설치 목록에 남습니다.",
   "games.wow.manager.category": "카테고리",
   "games.wow.manager.allCategories": "모든 카테고리",
   "games.wow.manager.popular": "월간 다운로드",
@@ -39,7 +39,7 @@ export default {
     "카테고리를 사용할 수 없습니다. 전체 애드온 검색은 가능합니다.",
   "games.wow.manager.partial":
     "일부 제공자 데이터를 가져오지 못했습니다. 결과가 불완전할 수 있습니다.",
-  "games.wow.manager.emptyManaged": "Harbor가 관리하는 애드온이 아직 없습니다.",
+  "games.wow.manager.emptyManaged": "Pier가 관리하는 애드온이 아직 없습니다.",
   "games.wow.manager.emptyBackups": "저장된 이전 버전이 없습니다.",
   "games.wow.manager.reviewNote":
     "먼저 패키지와 폴더 변경을 검토하세요. 검토하거나 적용하기 전에 WoW를 종료하세요.",
@@ -60,12 +60,12 @@ export default {
   "games.wow.manager.errorCompatibility":
     "이 패키지는 설치된 WoW 에디션 또는 버전과 맞지 않습니다.",
   "games.wow.manager.errorUnmanaged":
-    "이 폴더는 Harbor 외부에서 설치되어 여기서 덮어쓸 수 없습니다.",
+    "이 폴더는 Pier 외부에서 설치되어 여기서 덮어쓸 수 없습니다.",
   "games.wow.manager.errorChanged": "파일이 변경되었거나 확인이 필요합니다. 다시 스캔하세요.",
   "games.wow.manager.errorDependency": "필수 종속성이 없거나 다른 애드온에서 이 파일을 사용합니다.",
   "games.wow.manager.errorExpired": "검토가 만료되었습니다. 변경을 다시 검토하세요.",
   "games.wow.manager.errorDesktop":
-    "애드온 관리에는 최신 Windows용 Harbor 데스크톱 앱이 필요합니다.",
+    "애드온 관리에는 최신 Windows용 Pier 데스크톱 앱이 필요합니다.",
 
   "games.wow.addons.screenshots": "제작자 스크린샷",
   "games.wow.addons.screenshotsUnavailable": "제작자 스크린샷을 불러오지 못했습니다.",

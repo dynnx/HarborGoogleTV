@@ -73,7 +73,7 @@ test("universe matching searches installed sources instead of only the library",
   assert.match(universes, /searchMangaEverywhere\(u\.query\)/);
 });
 
-test("Harbor favorites mirror the Suwayomi library state", () => {
+test("Pier favorites mirror the Suwayomi library state", () => {
   const favorites = source("../src/lib/manga-favorites.tsx");
   const rest = source("../src/lib/manga/sources/suwayomi/rest.ts");
   const graphql = source("../src/lib/manga/sources/suwayomi/graphql.ts");

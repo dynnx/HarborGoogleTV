@@ -264,7 +264,7 @@ export function IdentityTab() {
           wide
           icon={<ImagePlus size={18} strokeWidth={2} />}
           label={t("Avatar")}
-          desc={t("Upload a picture of your own, or pick one from the Harbor catalog.")}
+          desc={t("Upload a picture of your own, or pick one from the Pier catalog.")}
         >
           <div className="flex w-full flex-wrap items-center gap-2.5">
             <input

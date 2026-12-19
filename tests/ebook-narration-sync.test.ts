@@ -12,5 +12,5 @@ test("narration word counting handles Arabic without diacritics", () => {
 });
 
 test("narration word counting keeps English contractions intact", () => {
-  assert.equal(narrationWordCount("It doesn't break Harbor's tracker.", "en-US"), 5);
+  assert.equal(narrationWordCount("It doesn't break Pier's tracker.", "en-US"), 5);
 });

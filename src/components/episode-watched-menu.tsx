@@ -133,7 +133,7 @@ export function EpisodeWatchedMenu({
     if (
       !watched &&
       result.outcomes.some(
-        (outcome) => outcome.provider === "Harbor" && outcome.status === "updated",
+        (outcome) => outcome.provider === "Pier" && outcome.status === "updated",
       )
     )
       clearResume(metaId, target.season, target.episode);

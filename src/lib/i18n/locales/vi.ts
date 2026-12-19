@@ -187,7 +187,7 @@ const vi: Record<string, string> = {
   "games.download.storage.estimate":
     "Một số tệp hiện có chưa được kiểm tra. Dung lượng cần thiết có thể thấp hơn.",
   "games.download.storage.unknown": "Chưa rõ kích thước: {count} tệp",
-  "games.download.storage.other": "Đã dành {size} cho tác vụ Harbor khác",
+  "games.download.storage.other": "Đã dành {size} cho tác vụ Pier khác",
   "games.download.storage.shortfall": "Cần thêm {size} dung lượng",
   "games.download.state.retrying": "Đang thử kết nối lại",
   "games.download.queueOrder": "Thứ tự hàng đợi: {position}",
@@ -402,7 +402,7 @@ const vi: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Chia sẻ torrent",
   "games.torrent.share.note":
-    "Chia sẻ tệp đã xác minh với các máy ngang hàng. Dừng khi đạt một giới hạn hoặc đóng Harbor. Dừng chia sẻ trước khi thay đổi tệp.",
+    "Chia sẻ tệp đã xác minh với các máy ngang hàng. Dừng khi đạt một giới hạn hoặc đóng Pier. Dừng chia sẻ trước khi thay đổi tệp.",
   "games.torrent.share.upload": "Giới hạn tải lên (KB/giây)",
   "games.torrent.share.ratio": "Tỷ lệ chia sẻ (1–10)",
   "games.torrent.share.minutes": "Giới hạn thời gian (phút)",
@@ -434,16 +434,16 @@ const vi: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Đồng bộ Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "Đồng bộ lịch sử xem và các thay đổi trong danh sách muốn xem của Harbor với Refract.",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "Đồng bộ lịch sử xem và các thay đổi trong danh sách muốn xem của Pier với Refract.",
   "Refract personal API key": "Khóa API cá nhân của Refract",
   "Verifying...": "Đang xác minh…",
   "Connect Refract": "Kết nối Refract",
-  "Refract key saved in Harbor's secret store":
-    "Khóa Refract đã được lưu trong kho bảo mật của Harbor",
+  "Refract key saved in Pier's secret store":
+    "Khóa Refract đã được lưu trong kho bảo mật của Pier",
   "Sync watched history and watchlist": "Đồng bộ lịch sử xem và danh sách muốn xem",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Gửi lịch sử xem và các thay đổi trong danh sách muốn xem từ Harbor đến Refract. Chỉ hồ sơ chính của Harbor được đồng bộ.",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Gửi lịch sử xem và các thay đổi trong danh sách muốn xem từ Pier đến Refract. Chỉ hồ sơ chính của Pier được đồng bộ.",
   "Retry pending watches": "Thử gửi lại các lượt xem đang chờ",
   "Disconnect Refract": "Ngắt kết nối Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -456,9 +456,9 @@ const vi: Record<string, string> = {
   "Automatic watch threshold": "Ngưỡng tự động ghi nhận lượt xem",
   "After {count} minutes": "Sau {count} phút",
   "{count}% (default)": "{count}% (mặc định)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Ghi nhận phim hoặc tập phim trong Refract khi phát đến thời lượng hoặc tỷ lệ đã chọn. Tua qua ngưỡng cũng được tính. Ghi nhận sớm sẽ đánh dấu nội dung là đã xem, không phải xem một phần. Ngưỡng hoàn thành của Harbor không thay đổi.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: dự định xem",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "Ghi nhận phim hoặc tập phim trong Refract khi phát đến thời lượng hoặc tỷ lệ đã chọn. Tua qua ngưỡng cũng được tính. Ghi nhận sớm sẽ đánh dấu nội dung là đã xem, không phải xem một phần. Ngưỡng hoàn thành của Pier không thay đổi.",
+  "Pier → Refract Plan to Watch": "Pier → Refract: dự định xem",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Các mục thêm vào hoặc xóa khỏi danh sách muốn xem sẽ được gửi tự động khi bật đồng bộ. Cần quyền library:write; hãy kết nối lại bằng khóa mới nếu cần. Lịch sử Refract hiện có và các trạng thái thư viện khác được giữ nguyên.",
   "{sent} sent · {pending} pending · {failed} unmatched":

@@ -3,7 +3,7 @@ export default {
     "La cuenta de Battle.net ha cambiado. Inicia sesión de nuevo para reemplazar las importaciones de este perfil.",
   "games.battlenet.connect": "Iniciar sesión",
   "games.battlenet.intro":
-    "Inicia sesión en Battle.net para importar tus juegos. Esta conexión pertenece a tu perfil actual de Harbor.",
+    "Inicia sesión en Battle.net para importar tus juegos. Esta conexión pertenece a tu perfil actual de Pier.",
   "games.battlenet.installed": "Mostrar juegos instalados",
   "games.battlenet.uninstalled": "Mostrar juegos de la cuenta que no están instalados",
   "games.battlenet.partial":
@@ -15,7 +15,7 @@ export default {
   "games.battlenet.timeout": "Battle.net no respondió a tiempo. Inténtalo de nuevo.",
   "games.battlenet.busy": "Ya hay una acción de la cuenta de Battle.net en curso.",
   "games.battlenet.update":
-    "Reinicia la aplicación de escritorio actualizada de Harbor para conectar Battle.net.",
+    "Reinicia la aplicación de escritorio actualizada de Pier para conectar Battle.net.",
   "games.battlenet.error":
     "No se pudo actualizar Battle.net. Se conserva la última biblioteca importada.",
   "games.battlenet.disconnect": "Desconectar Battle.net",
@@ -28,7 +28,7 @@ export default {
   "games.launcherSession.unconfirmed": "Comprobando el estado del juego",
   "games.launcherSession.notStarted": "El juego no se inició",
   "games.launcherSession.error":
-    "No se pudo registrar la actividad del juego. Vuelve a abrir Harbor para reintentarlo.",
+    "No se pudo registrar la actividad del juego. Vuelve a abrir Pier para reintentarlo.",
 
   "games.steamImport.importedTitle": "Juegos importados",
   "games.steamImport.excluded": "Ignorado por tus ajustes de importación",
@@ -40,7 +40,7 @@ export default {
   "games.steamImport.ignoreSaved": "ID ignorados guardados.",
   "games.steamImport.title": "Importar juegos de Steam",
   "games.steamImport.note":
-    "Guarda registros de juegos en este perfil de Harbor. La propiedad y la instalación se comprueban por separado.",
+    "Guarda registros de juegos en este perfil de Pier. La propiedad y la instalación se comprueban por separado.",
   "games.steamImport.input": "ID de aplicaciones de Steam o URL de la tienda",
   "games.steamImport.profile": "Elegir perfil de Depressurizer",
   "games.steamImport.count": "{selected} seleccionados · {total} entradas",
@@ -82,7 +82,7 @@ export default {
   "games.libraryStatus.onHold": "En pausa",
   "games.libraryStatus.stopped": "Dejé de jugar",
   "games.libraryStatus.note":
-    "Tu elección para esta copia se guarda en este perfil de Harbor. El tiempo de juego y los logros nunca la cambian.",
+    "Tu elección para esta copia se guarda en este perfil de Pier. El tiempo de juego y los logros nunca la cambian.",
 
   "games.unified.playtime": "Tiempo de juego",
   "games.unified.playtime.all": "Cualquier tiempo de juego",
@@ -98,7 +98,7 @@ export default {
   "games.unified.playtime.unknownHint":
     "El tiempo de juego de la cuenta de Steam no está disponible o esta fuente no lo proporciona.",
   "games.unified.playtime.note":
-    "Usa los totales de Steam y el tiempo registrado en Harbor, incluidas tus correcciones. Los tiempos no disponibles se mantienen separados.",
+    "Usa los totales de Steam y el tiempo registrado en Pier, incluidas tus correcciones. Los tiempos no disponibles se mantienen separados.",
   "games.unified.note":
     "Tu biblioteca de Steam, tus juegos de PC y tus ROM importadas en una sola vista.",
   "games.unified.allSources": "Todas las fuentes",

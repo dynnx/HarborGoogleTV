@@ -96,7 +96,7 @@ test("the desktop's layouts survive the way to Big Picture and back", () => {
   ]);
 });
 
-test("the layout button goes through every layout and back to Harbor's choice", () => {
+test("the layout button goes through every layout and back to Pier's choice", () => {
   for (const automatic of ["paged", "strip"] as const) {
     const seen = [undefined as ReturnType<typeof nextPick>];
     for (let i = 0; i < 4; i += 1) seen.push(nextPick(seen[seen.length - 1], automatic));
@@ -106,7 +106,7 @@ test("the layout button goes through every layout and back to Harbor's choice", 
   }
 });
 
-test("Harbor chooses the layout only for readers who never picked one", () => {
+test("Pier chooses the layout only for readers who never picked one", () => {
   assert.equal(reader.loadPrefs().autoLayout, true);
   values.set(reader.PREFS_KEY, JSON.stringify({ privateReading: true }));
   assert.equal(reader.loadPrefs().autoLayout, true);

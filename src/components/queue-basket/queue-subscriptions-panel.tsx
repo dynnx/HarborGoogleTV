@@ -36,7 +36,7 @@ export function QueueSubscriptionsPanel() {
     <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 py-3">
       <p className="text-xs leading-relaxed text-ink-subtle">
         {t(
-          "New episodes are added while Harbor is open. Removing a show here keeps episodes already in your queue.",
+          "New episodes are added while Pier is open. Removing a show here keeps episodes already in your queue.",
         )}
       </p>
       <input

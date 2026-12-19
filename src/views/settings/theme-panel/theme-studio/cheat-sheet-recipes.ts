@@ -43,7 +43,7 @@ export const RECIPES: Recipe[] = [
 </div>
 <style>[data-harbor-unread][data-empty] { display: none; }</style>`;
     },
-    why: "Drop this in any custom top bar or sidebar. The attributes do everything: the bell opens the real notification center, the badge stays live, and the account button opens Harbor's real dropdown (profiles, View my profile, Notifications, sign in/out) anchored under it. Zero JS, and new menu items appear in your theme automatically with every Harbor update.",
+    why: "Drop this in any custom top bar or sidebar. The attributes do everything: the bell opens the real notification center, the badge stays live, and the account button opens Pier's real dropdown (profiles, View my profile, Notifications, sign in/out) anchored under it. Zero JS, and new menu items appear in your theme automatically with every Pier update.",
   },
   {
     title: "Tint the cinema badge",
@@ -81,7 +81,7 @@ export const RECIPES: Recipe[] = [
               width:220px; display:flex; flex-direction:column; gap:18px;
               padding:26px 16px; background:var(--color-surface);
               border-right:1px solid var(--color-edge); z-index:60;">
-  <div style="font:600 26px var(--font-display); color:var(--color-ink);">Harbor</div>
+  <div style="font:600 26px var(--font-display); color:var(--color-ink);">Pier</div>
   <button onclick="window.harbor.navigate('home')">Home</button>
   <button onclick="window.harbor.navigate('movies')">Movies</button>
   <button onclick="window.harbor.navigate('shows')">Shows</button>
@@ -122,7 +122,7 @@ export const RECIPES: Recipe[] = [
     code: `window.addEventListener('harbor:scroll-top', (e) => {
   console.info('now viewing', e.detail.view);
 });`,
-    why: "Harbor dispatches lifecycle events on window. Listen from your theme JS.",
+    why: "Pier dispatches lifecycle events on window. Listen from your theme JS.",
   },
 ];
 
@@ -193,7 +193,7 @@ html[data-theme-layout="custom"]:not([data-chrome-hidden]) main { padding-left: 
 
 @html
 <aside class="rail">
-  <div style="font:600 26px var(--font-display); color:var(--color-ink); padding:2px 10px;">Harbor</div>
+  <div style="font:600 26px var(--font-display); color:var(--color-ink); padding:2px 10px;">Pier</div>
   <button onclick="window.harbor.navigate('home')">Home</button>
   <button onclick="window.harbor.navigate('movies')">Movies</button>
   <button onclick="window.harbor.navigate('shows')">Shows</button>

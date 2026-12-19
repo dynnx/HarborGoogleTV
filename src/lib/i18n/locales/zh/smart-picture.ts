@@ -22,8 +22,8 @@ const smartPicture: Record<string, string> = {
   "A lighter neural upscaler. Runs on most graphics cards.":
     "较轻的神经网络放大器。可在大多数显卡上运行。",
   "The full chain. Needs a strong graphics card.": "完整链。需要性能强劲的显卡。",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
-    "Harbor 会自动为每个视频选择着色器：动漫一套，电影和剧集一套，并与视频分辨率相匹配。",
+  "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+    "Pier 会自动为每个视频选择着色器：动漫一套，电影和剧集一套，并与视频分辨率相匹配。",
   "Enable Smart picture": "启用智能画质",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":
     "只需下载一次所需的着色器文件。开启期间，你自己的 Anime4K 和着色器选择会暂停。",

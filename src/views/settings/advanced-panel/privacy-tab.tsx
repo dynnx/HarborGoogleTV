@@ -22,7 +22,7 @@ export function PrivacyTab() {
       {isTauri && (
         <Section
           title={t("Discord Rich Presence")}
-          subtitle={t("Control what appears on your Discord profile while you use Harbor.")}
+          subtitle={t("Control what appears on your Discord profile while you use Pier.")}
         >
           <DiscordPresenceRow />
         </Section>
@@ -70,7 +70,7 @@ function DiscordPresenceRow() {
           />
           <ToggleRow
             label={t("Show while browsing")}
-            sub={t("Display 'Browsing Harbor' when nothing is playing.")}
+            sub={t("Display 'Browsing Pier' when nothing is playing.")}
             value={settings.discordShowWhenBrowsing}
             onChange={(discordShowWhenBrowsing) => update({ discordShowWhenBrowsing })}
           />
@@ -94,7 +94,7 @@ function DiscordPresenceRow() {
             <ToggleRow
               label={t("Show what you are listening to")}
               sub={t(
-                "Share the track, artist and album art while music plays, with a Listen in Harbor button.",
+                "Share the track, artist and album art while music plays, with a Listen in Pier button.",
               )}
               value={settings.discordMusicPresence}
               onChange={(discordMusicPresence) => update({ discordMusicPresence })}

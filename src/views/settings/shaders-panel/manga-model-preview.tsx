@@ -22,7 +22,7 @@ export function MangaModelPreview({ monoQuality }: { monoQuality: "fast" | "best
       demo={{
         before: root + sample + "-before.webp",
         after: root + sample + "-" + variant + ".webp",
-        credit: "Harbor",
+        credit: "Pier",
         afterLabel: t(label[model]),
         description: t(
           "Original test illustration, compared with the actual 2× model output at the same framing. Previewing a model does not change your reading settings.",

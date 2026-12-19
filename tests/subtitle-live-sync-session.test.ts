@@ -332,7 +332,7 @@ test("previews keep official unique files and metadata, and resetting restores t
     assert.equal(f.added.length, 2);
     assert.notEqual(f.added[0][0], f.added[1][0]);
     assert.match(f.added[0][0], /preview-[0-9a-f-]+\.srt$/);
-    assert.deepEqual(f.added[0][4], { provider: "Harbor Live Sync", providerDerived: false });
+    assert.deepEqual(f.added[0][4], { provider: "Pier Live Sync", providerDerived: false });
     await React.act(async () => f.api.reset());
     assert.equal(f.selectedId, "a");
     assert.equal(f.api.syncMode, "active");

@@ -161,7 +161,7 @@ const hi: Record<string, string> = {
   "games.download.storage.remaining": "अतिरिक्त जगह: {size}",
   "games.download.storage.estimate": "कुछ मौजूदा फ़ाइलें अभी जाँची नहीं गई हैं। ज़रूरी जगह कम हो सकती है।",
   "games.download.storage.unknown": "अज्ञात आकार: {count} फ़ाइलें",
-  "games.download.storage.other": "Harbor की अन्य प्रक्रियाओं के लिए {size} आरक्षित",
+  "games.download.storage.other": "Pier की अन्य प्रक्रियाओं के लिए {size} आरक्षित",
   "games.download.storage.shortfall": "{size} और जगह चाहिए",
   "games.download.state.retrying": "कनेक्शन दोबारा आज़माया जा रहा है",
   "games.download.queueOrder": "कतार में क्रम: {position}",
@@ -349,7 +349,7 @@ const hi: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "टोरेंट साझा करें",
   "games.torrent.share.note":
-    "सत्यापित फ़ाइलें अन्य पीयर से साझा करें। किसी सीमा पर पहुँचने या Harbor बंद होने पर रुकता है। फ़ाइलें बदलने से पहले साझाकरण रोकें।",
+    "सत्यापित फ़ाइलें अन्य पीयर से साझा करें। किसी सीमा पर पहुँचने या Pier बंद होने पर रुकता है। फ़ाइलें बदलने से पहले साझाकरण रोकें।",
   "games.torrent.share.upload": "अपलोड सीमा (KB/s)",
   "games.torrent.share.ratio": "साझाकरण अनुपात (1–10)",
   "games.torrent.share.minutes": "समय सीमा (मिनट)",
@@ -380,15 +380,15 @@ const hi: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract सिंक",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "देखने के इतिहास और Harbor की वॉचलिस्ट में किए गए बदलावों को Refract के साथ सिंक करें।",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "देखने के इतिहास और Pier की वॉचलिस्ट में किए गए बदलावों को Refract के साथ सिंक करें।",
   "Refract personal API key": "Refract की निजी API कुंजी",
   "Verifying...": "सत्यापित किया जा रहा है…",
   "Connect Refract": "Refract कनेक्ट करें",
-  "Refract key saved in Harbor's secret store": "Refract की कुंजी Harbor के सुरक्षित स्टोर में सहेजी गई है",
+  "Refract key saved in Pier's secret store": "Refract की कुंजी Pier के सुरक्षित स्टोर में सहेजी गई है",
   "Sync watched history and watchlist": "देखने का इतिहास और वॉचलिस्ट सिंक करें",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Harbor से देखने का इतिहास और वॉचलिस्ट में किए गए बदलाव Refract पर भेजें। केवल Harbor की मुख्य प्रोफ़ाइल सिंक होती है।",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Pier से देखने का इतिहास और वॉचलिस्ट में किए गए बदलाव Refract पर भेजें। केवल Pier की मुख्य प्रोफ़ाइल सिंक होती है।",
   "Retry pending watches": "लंबित देखने के रिकॉर्ड फिर से भेजें",
   "Disconnect Refract": "Refract डिस्कनेक्ट करें",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -401,9 +401,9 @@ const hi: Record<string, string> = {
   "Automatic watch threshold": "स्वचालित देखने के रिकॉर्ड की सीमा",
   "After {count} minutes": "{count} मिनट बाद",
   "{count}% (default)": "{count}% (डिफ़ॉल्ट)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "प्लेबैक चुने गए समय या प्रतिशत तक पहुँचने पर फ़िल्म या एपिसोड को Refract में दर्ज करें। सीमा से आगे स्किप करना भी मान्य है। जल्दी दर्ज करने पर सामग्री को देखा हुआ माना जाता है, आंशिक रूप से देखा हुआ नहीं। Harbor की अपनी देखने की पूर्णता सीमा नहीं बदलती।",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: देखने की योजना",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "प्लेबैक चुने गए समय या प्रतिशत तक पहुँचने पर फ़िल्म या एपिसोड को Refract में दर्ज करें। सीमा से आगे स्किप करना भी मान्य है। जल्दी दर्ज करने पर सामग्री को देखा हुआ माना जाता है, आंशिक रूप से देखा हुआ नहीं। Pier की अपनी देखने की पूर्णता सीमा नहीं बदलती।",
+  "Pier → Refract Plan to Watch": "Pier → Refract: देखने की योजना",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "सिंक चालू होने पर वॉचलिस्ट में जोड़ी और हटाई गई सामग्री अपने आप भेजी जाती है। library:write अनुमति आवश्यक है; ज़रूरत पड़ने पर अपडेट की गई कुंजी से फिर कनेक्ट करें। Refract का मौजूदा इतिहास और लाइब्रेरी की अन्य स्थितियाँ सुरक्षित रहती हैं।",
   "{sent} sent · {pending} pending · {failed} unmatched":

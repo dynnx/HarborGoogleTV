@@ -3,12 +3,12 @@ const social: Record<string, string> = {
   "Pick it from the home view to follow.": "在首页中选择即可关注。",
   "Next and Previous follow this show": "“下一项”和“上一项”将按本剧顺序跳转",
   "The TMDB community score.": "TMDB 社区评分。",
-  "Watch Together rooms are routed through Harbor's hosted relay.":
-    "“共同观看”房间通过 Harbor 托管的中继连接。",
+  "Watch Together rooms are routed through Pier's hosted relay.":
+    "“共同观看”房间通过 Pier 托管的中继连接。",
   "Living-room focus, floating glass chrome.": "专为客厅操控优化的悬浮玻璃质感界面。",
   "Copied. Paste it to your friend.": "已复制，请粘贴给好友。",
-  "The Harbor relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Harbor server.":
-    "Harbor Relay 是一个 Cloudflare Worker，为“一起看”功能托管 WebSocket 房间。每位用户都运行自己的实例，不存在中央 Harbor 服务器。",
+  "The Pier relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Pier server.":
+    "Pier Relay 是一个 Cloudflare Worker，为“一起看”功能托管 WebSocket 房间。每位用户都运行自己的实例，不存在中央 Pier 服务器。",
   "The test calls {code} and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "测试会调用 {code}，确认 Worker 可访问且运行的是当前版本。测试通过表示“一起看”房间可以连接。",
   "If the Watch Together popover shows an outdated-relay banner, redeploying with the steps above is the fix. The banner clears automatically the next time you connect once the relay reports the current version.":
@@ -29,8 +29,8 @@ const social: Record<string, string> = {
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "请重新部署以获取最新的“一起看”修复。新版本上线后，应用内横幅会自动消失。",
   "Running the latest Watch Together protocol.": "正在运行最新的“一起看”协议。",
-  "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
-    "连接 Discord 或 Telegram 后，你关注的内容即将上线时，Harbor 会发送消息。请先点击“测试”给自己发送一条示例消息。",
+  "Connect Discord or Telegram and Pier posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
+    "连接 Discord 或 Telegram 后，你关注的内容即将上线时，Pier 会发送消息。请先点击“测试”给自己发送一条示例消息。",
   "and confirms the worker is reachable and running a current version. A passing test means Watch Together rooms will connect.":
     "并确认 Worker 可访问且运行的是当前版本。测试通过即表示“一起看”房间可以连接。",
   "A relay URL is shareable. Anyone with the URL can join Watch Together rooms hosted on your relay. The unique":
@@ -45,12 +45,12 @@ const social: Record<string, string> = {
   "Downloaded from community": "从社区下载",
   "Choose how Watch Together and the minimize, maximize, and close buttons look. Liquid glass replaces the clean transparent controls.":
     "选择“一起看”以及最小化、最大化和关闭按钮的样式。“液态玻璃”会取代“简洁透明”控件。",
-  "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
-    "Harbor 的后端运行在 ElfHosted 上。他们免费为社区运行我们的服务器。",
-  "Keeping Harbor's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Harbor stays funded at the same time.":
-    "维持 Harbor 后端在线需要真金白银，而 ElfHosted 承担了这笔费用，社区无需付费。订阅 ElfHosted 是让这一切持续下去的最佳方式，而且这不是捐款。你自己的部署可以获得完善的基础设施，同时 Harbor 也能继续获得资金支持。",
-  "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
-    "Harbor 使用 Stremio 的插件协议，整个插件生态都源自他们的工作。Stremio 由社区资助，提供支持的用户可以抢先体验实验性功能。如果你有余力，也请支持他们。",
+  "Pier's backend runs on ElfHosted. They run our servers at no cost to the community.":
+    "Pier 的后端运行在 ElfHosted 上。他们免费为社区运行我们的服务器。",
+  "Keeping Pier's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Pier stays funded at the same time.":
+    "维持 Pier 后端在线需要真金白银，而 ElfHosted 承担了这笔费用，社区无需付费。订阅 ElfHosted 是让这一切持续下去的最佳方式，而且这不是捐款。你自己的部署可以获得完善的基础设施，同时 Pier 也能继续获得资金支持。",
+  "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
+    "Pier 使用 Stremio 的插件协议，整个插件生态都源自他们的工作。Stremio 由社区资助，提供支持的用户可以抢先体验实验性功能。如果你有余力，也请支持他们。",
   "Add a review": "添加短评",
   "Edit your review": "编辑你的短评",
   "Write a review": "撰写短评",
@@ -132,8 +132,8 @@ const social: Record<string, string> = {
   "Thanks. Sent for review.": "谢谢。已提交审核。",
   "Know a good one? Add a name, its API or site URL, and an icon if you have one. We review every suggestion before it goes live.":
     "知道合适的来源？请添加名称、API 或网站 URL，如果有图标也可一并添加。每条建议都会在上线前经过审核。",
-  "Only add repositories you trust. Harbor cannot vouch for third-party plugins.":
-    "仅添加您信任的仓库。Harbor 无法为第三方插件担保。",
+  "Only add repositories you trust. Pier cannot vouch for third-party plugins.":
+    "仅添加您信任的仓库。Pier 无法为第三方插件担保。",
   "We review every source. Yours will be reviewed and approved shortly if it checks out.":
     "我们会审核每个来源。如果您的来源通过检查，很快就会获批。",
   "Could not respond to that invite.": "无法处理该邀请。",
@@ -235,8 +235,8 @@ const social: Record<string, string> = {
   "Ranked by the {site} community from their public index.": "根据{site}社区的公开指数排名。",
   "Verified Harbor Staff": "已认证的 Harbor 员工",
   "Share diagnostics": "分享诊断信息",
-  "Sorry, Harbor crashed the last time it was running. You can review the details and choose whether to send a report.":
-    "抱歉，Harbor 上次运行时崩溃了。你可以查看详情并选择是否发送报告。",
+  "Sorry, Pier crashed the last time it was running. You can review the details and choose whether to send a report.":
+    "抱歉，Pier 上次运行时崩溃了。你可以查看详情并选择是否发送报告。",
   "Got one a friend shared? Drop it in.": "有朋友分享的主题？拖到这里即可。",
   "Update in review": "更新审核中",
   "Push updates, flip visibility, and track where each one is in review.":

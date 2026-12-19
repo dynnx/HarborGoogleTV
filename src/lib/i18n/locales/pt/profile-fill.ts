@@ -59,8 +59,8 @@ const profileFill: Record<string, string> = {
   "Could not remove your rating": "Não foi possível remover sua avaliação",
   "Couldn't reach Harbor, check your connection":
     "Não foi possível conectar ao Harbor, verifique sua conexão",
-  "Harbor is having trouble, try again in a moment":
-    "O Harbor está com problemas, tente novamente em um momento",
+  "Pier is having trouble, try again in a moment":
+    "O Pier está com problemas, tente novamente em um momento",
   Ratings: "Avaliações",
   "Move or hide your cards": "Mova ou oculte seus cartões",
   "Watch time": "Tempo assistido",
@@ -121,10 +121,10 @@ const profileFill: Record<string, string> = {
   Added: "Adicionado",
   "Unlike list": "Descurtir lista",
   "Like list": "Curtir lista",
-  "Harbor list": "Lista do Harbor",
+  "Pier list": "Lista do Pier",
   "Share list": "Compartilhar lista",
   "List link": "Link da lista",
-  "{title} on Harbor": "{title} no Harbor",
+  "{title} on Pier": "{title} no Pier",
   "No location": "Sem localização",
   "Could not save. Try again.": "Não foi possível salvar. Tente novamente.",
   "Featured lists": "Listas em destaque",

@@ -50,7 +50,7 @@ test("a row that comes from an addon carries that addon's name", () => {
   assert.equal(rows[1].addonName, "Example Catalogs");
 });
 
-test("a row Harbor builds itself carries no addon name", () => {
+test("a row Pier builds itself carries no addon name", () => {
   const rows = mergeRows([builtIn], [addonRow]);
   assert.equal(rows[0].addonName, undefined);
 });

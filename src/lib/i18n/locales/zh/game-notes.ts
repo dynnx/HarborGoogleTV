@@ -27,6 +27,6 @@ export default {
   "games.notes.import": "导入JSON",
   "games.notes.export": "导出备份",
   "games.notes.unsaved": "未保存的更改",
-  "games.notes.local": "保存在此Harbor个人资料中",
+  "games.notes.local": "保存在此Pier个人资料中",
   "games.notes.importGuide": "复制到我的笔记",
 };

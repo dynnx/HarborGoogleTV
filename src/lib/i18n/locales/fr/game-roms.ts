@@ -73,7 +73,7 @@ const gameRoms: Record<string, string> = {
   "games.roms.reset": "Réinitialiser les filtres",
   "games.roms.empty": "Essayez un autre titre ou élargissez les filtres pour cette console.",
   "games.roms.source":
-    "Métadonnées et liens entre jeux fournis par IGDB. Importez vos fichiers locaux pour jouer aux jeux compatibles dans Harbor.",
+    "Métadonnées et liens entre jeux fournis par IGDB. Importez vos fichiers locaux pour jouer aux jeux compatibles dans Pier.",
   "games.roms.playerScore": "Note des joueurs IGDB · {count} évaluations",
   "games.roms.combinedScore": "Note combinée IGDB · {count} évaluations",
   "games.roms.sort.discussed": "Les plus évalués",

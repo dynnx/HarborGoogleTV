@@ -79,7 +79,7 @@ function BpAnimeBody({ onSelect, onRetry }: { onSelect: (m: Meta) => void; onRet
 
   if (settings.hideContent.anime) {
     const title = t("Anime is hidden");
-    const body = t("Turn anime back on in Harbor's content settings to browse it here.");
+    const body = t("Turn anime back on in Pier's content settings to browse it here.");
     if (!studio) return <BpPageMessage title={title} body={body} />;
     return (
       <div className="flex h-full">
@@ -104,7 +104,7 @@ function BpAnimeBody({ onSelect, onRetry }: { onSelect: (m: Meta) => void; onRet
   if (data.failed) {
     const title = t("Couldn't load anime");
     const body = t(
-      "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.",
+      "Pier couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.",
     );
     if (!studio) return <BpPageMessage title={title} body={body} />;
     return (

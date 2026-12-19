@@ -159,7 +159,7 @@ test("selected native validation is bounded, drains on cancellation and writes n
   assert.equal(active, 0);
   assert.equal(storage.size, 0);
 });
-test("exact provenance/path dedup preserves Harbor settings and separate installations", () => {
+test("exact provenance/path dedup preserves Pier settings and separate installations", () => {
   const initial = mergeHydraGames(emptyCustomLibrary(), [plan()]).store;
   initial.games[0].name = "My title";
   initial.games[0].pinned = false;
@@ -191,7 +191,7 @@ test("exact provenance/path dedup preserves Harbor settings and separate install
   ]);
   assert.equal(separate.added, 1);
 });
-test("imported history is separate from Harbor measurements and survives configuration repair", () => {
+test("imported history is separate from Pier measurements and survives configuration repair", () => {
   let store = mergeHydraGames(emptyCustomLibrary(), [plan(game(), true)], Date.now()).store;
   let imported = store.games[0];
   assert.equal(imported.measuredSeconds, 0);

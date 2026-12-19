@@ -50,7 +50,7 @@ const game = {
   platforms: ["Windows"],
   importedArtwork: choice,
 };
-test("artwork import defaults preserve Harbor fallback and normalize damaged settings", () => {
+test("artwork import defaults preserve Pier fallback and normalize damaged settings", () => {
   assert.deepEqual(policy, { selection: "first", screenshots: true, coverIcon: false });
   assert.deepEqual(
     artworkImportPolicy({

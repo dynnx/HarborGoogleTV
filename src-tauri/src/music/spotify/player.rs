@@ -211,7 +211,7 @@ fn spawn_events(
                         "music://event",
                         json!({
                             "event": "player-failure",
-                            "reason": "Spotify could not load audio for this track. Try a different song; check Harbor logs for audio-key or network errors.",
+                            "reason": "Spotify could not load audio for this track. Try a different song; check Pier logs for audio-key or network errors.",
                             "trackId": context.track.id,
                             "connectorId": "spotify"
                         }),

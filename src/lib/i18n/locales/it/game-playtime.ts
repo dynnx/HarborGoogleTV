@@ -1,7 +1,7 @@
 export default {
   "games.playtime.title": "Tempo di gioco",
   "games.playtime.total": "Il tuo totale",
-  "games.playtime.tracked": "Registrato da Harbor",
+  "games.playtime.tracked": "Registrato da Pier",
   "games.playtime.adjusted": "Modificato da te",
   "games.playtime.changed": "Modificato il {date}",
   "games.playtime.edit": "Modifica il tempo di gioco",
@@ -10,9 +10,9 @@ export default {
   "games.playtime.duration": "{hours} h {minutes} min",
   "games.playtime.card": "Tempo giocato: {time}",
   "games.playtime.note":
-    "Aggiungi il tempo giocato altrove o correggi il totale. Harbor conserva le sessioni registrate e aggiunge quelle future a questo totale.",
+    "Aggiungi il tempo giocato altrove o correggi il totale. Pier conserva le sessioni registrate e aggiunge quelle future a questo totale.",
   "games.playtime.localNote":
-    "Si applica a questa copia locale nel tuo profilo Harbor. Steam e gli altri account restano invariati.",
+    "Si applica a questa copia locale nel tuo profilo Pier. Steam e gli altri account restano invariati.",
   "games.playtime.running": "Chiudi questo gioco prima di modificarne il tempo di gioco.",
   "games.playtime.save": "Salva il tempo di gioco",
   "games.playtime.finishEdit":
@@ -20,7 +20,7 @@ export default {
   "games.playtime.reset": "Usa il tempo registrato",
   "games.playtime.invalid": "Inserisci ore intere da 0 a 999.999 e minuti da 0 a 59.",
   "games.playtime.saved": "Tempo di gioco salvato.",
-  "games.playtime.resetDone": "È in uso il tempo registrato da Harbor.",
+  "games.playtime.resetDone": "È in uso il tempo registrato da Pier.",
   "games.custom.launch_playtime":
     "Non è stato possibile salvare questo tempo di gioco. Controlla le ore e i minuti e riprova.",
 } satisfies Record<string, string>;

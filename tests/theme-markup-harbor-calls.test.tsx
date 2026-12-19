@@ -341,7 +341,7 @@ test("the click is honoured as late as a real handler would run, and not once it
   }
 });
 
-test("a Harbor slot on the same element keeps its own behaviour", async () => {
+test("a Pier slot on the same element keeps its own behaviour", async () => {
   const f = await fixture(`
     <div id="harbor-custom-overlay">
       <button id="bp" data-harbor-bigpicture onclick="window.harbor.navigate('home')">Big Picture</button>
@@ -357,7 +357,7 @@ test("a Harbor slot on the same element keeps its own behaviour", async () => {
 const onclicks = (markup: string) =>
   [...markup.matchAll(/onclick="([^"]*)"/g)].map((match) => match[1]);
 
-test("every onclick Harbor itself hands to theme authors is one the bridge reads", async () => {
+test("every onclick Pier itself hands to theme authors is one the bridge reads", async () => {
   const fromBuilder = [
     ...onclicks(buildChrome({ ...DEFAULT_CHROME, position: "topbar" }).html),
     ...onclicks(buildChrome({ ...DEFAULT_CHROME, position: "sidebar" }).html),

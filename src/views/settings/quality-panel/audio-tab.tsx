@@ -44,7 +44,7 @@ export function AudioTab() {
       <ToggleRow
         label={t("Send Dolby and DTS sound untouched")}
         sub={t(
-          "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.",
+          "For a receiver or soundbar that unpacks surround sound itself. Pier's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.",
         )}
         value={settings.audioPassthrough}
         onChange={(v) => update({ audioPassthrough: v })}

@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "Pod tym adresem nie ma kanału z książkami ani komiksami",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "To konto nie ma uprawnień do tego. Zapytaj osobę, która zarządza serwerem.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Ten adres przekierowuje Harbor w inne miejsce. Użyj adresu, na którym ostatecznie ląduje przeglądarka.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Ten adres przekierowuje Pier w inne miejsce. Użyj adresu, na którym ostatecznie ląduje przeglądarka.",
   "This feed needs no sign-in":
     "Ten kanał nie wymaga logowania",
   "This library is empty.":
     "Ta biblioteka jest pusta.",
   "This server asks for a username and password":
     "Ten serwer wymaga nazwy użytkownika i hasła",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Aby używać serwera w domu, dodaj {address} do HARBOR_ALLOW_HOSTS w ustawieniach Harbor Server i uruchom go ponownie.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Aby używać serwera w domu, dodaj {address} do HARBOR_ALLOW_HOSTS w ustawieniach Pier Server i uruchom go ponownie.",
   "Use a username and password instead":
     "Użyj nazwy użytkownika i hasła",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Twój klucz jest w Kavita w Settings, API Key.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Twoja manga i komiksy pojawią się w Mandze, a książki w eBookach",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Hasło służy tylko do zalogowania. Harbor go nie zapisuje.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Hasło służy tylko do zalogowania. Pier go nie zapisuje.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Logowanie wygasło. Zaloguj się ponownie w Ustawieniach.",
 };

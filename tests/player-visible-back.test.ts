@@ -68,7 +68,7 @@ function visibleCloseBinding(
   )(closePlayer, requestClosePlayer, backFromPlayer);
 }
 
-test("visible shell Back and room Leave keep Harbor's direct cleanup binding without a new warning", async () => {
+test("visible shell Back and room Leave keep Pier's direct cleanup binding without a new warning", async () => {
   const dom = new JSDOM("<body><div id='app'></div>", { url: "http://localhost/" });
   Object.assign(globalThis, {
     window: dom.window,

@@ -9,9 +9,9 @@ export default {
   "games.cleanup.completedNote": "आर्काइव वाला फ़ोल्डर कूड़ेदान में है। ज़रूरत हो तो वहीं से वापस लाएँ।",
   "games.cleanup.restoredNote": "आर्काइव के भाग अपने मूल फ़ोल्डर में लौट आए हैं।",
   "games.cleanup.uncertainNote":
-    "Harbor परिणाम की पुष्टि नहीं कर सका। आगे बढ़ने से पहले मूल फ़ोल्डर और कूड़ेदान जाँचें।",
+    "Pier परिणाम की पुष्टि नहीं कर सका। आगे बढ़ने से पहले मूल फ़ोल्डर और कूड़ेदान जाँचें।",
   "games.cleanup.recoveryNote":
-    "कुछ भाग Harbor के अस्थायी फ़ोल्डर में हो सकते हैं। सफ़ाई जारी रखें या मौजूदा फ़ाइलें बदले बिना उन्हें वापस लाएँ।",
+    "कुछ भाग Pier के अस्थायी फ़ोल्डर में हो सकते हैं। सफ़ाई जारी रखें या मौजूदा फ़ाइलें बदले बिना उन्हें वापस लाएँ।",
   "games.cleanup.working": "आर्काइव फ़ाइलों की जाँच हो रही है",
   "games.cleanup.restore": "रखी गई फ़ाइलें वापस लाएँ",
   "games.cleanup.resume": "सफ़ाई जारी रखें",
@@ -71,7 +71,7 @@ export default {
   "games.setupShortcuts.error": "शॉर्टकट अपडेट नहीं हो सके। फिर कोशिश करें।",
 
   "games.archive.archive_decoder":
-    "Harbor इस आर्काइव को अपनी सीमाओं के भीतर डिकोड नहीं कर सका। कोई दूसरा एक्सट्रैक्शन टूल आज़माएँ।",
+    "Pier इस आर्काइव को अपनी सीमाओं के भीतर डिकोड नहीं कर सका। कोई दूसरा एक्सट्रैक्शन टूल आज़माएँ।",
   "games.archive.archive_password_or_checksum":
     "पासवर्ड गलत हो सकता है या आर्काइव क्षतिग्रस्त हो सकता है। पासवर्ड जाँचें या आर्काइव फिर से डाउनलोड करें।",
   "games.archive.password": "आर्काइव का पासवर्ड",
@@ -83,7 +83,7 @@ export default {
   "games.archive.eyebrow": "डाउनलोड से आपकी लाइब्रेरी तक",
   "games.archive.title": "गेम की फ़ाइलें निकालें",
   "games.archive.intro":
-    "ZIP / 7z / RAR / TAR / TAR.GZ / ISO आर्काइव की समीक्षा करें और चुनें कि फ़ाइलें कहाँ रखनी हैं। Harbor नया फ़ोल्डर बनाता है और मूल आर्काइव सुरक्षित रखता है।",
+    "ZIP / 7z / RAR / TAR / TAR.GZ / ISO आर्काइव की समीक्षा करें और चुनें कि फ़ाइलें कहाँ रखनी हैं। Pier नया फ़ोल्डर बनाता है और मूल आर्काइव सुरक्षित रखता है।",
   "games.archive.source": "आर्काइव",
   "games.archive.chooseSource": "आर्काइव चुनें",
   "games.archive.chooseParent": "गंतव्य फ़ोल्डर चुनें",
@@ -112,23 +112,23 @@ export default {
   "games.archive.openFolder": "फ़ोल्डर दिखाएँ",
   "games.archive.localLibrary": "लोकल गेम",
   "games.archive.archive_profile":
-    "इस Harbor प्रोफ़ाइल की पहचान नहीं हो सकी। गेम अनुभाग दोबारा खोलें और फिर कोशिश करें।",
+    "इस Pier प्रोफ़ाइल की पहचान नहीं हो सकी। गेम अनुभाग दोबारा खोलें और फिर कोशिश करें।",
   "games.archive.archive_busy": "आर्काइव की दूसरी प्रक्रिया पहले से चल रही है। पहले उसे पूरा या रद्द करें।",
   "games.archive.archive_canceled": "फ़ाइलें निकालना रद्द किया गया। मूल आर्काइव अभी भी मौजूद है।",
   "games.archive.archive_read":
     "आर्काइव पढ़ा नहीं जा सका। जाँचें कि फ़ाइल अभी भी उपलब्ध है और दोबारा कोशिश करें।",
   "games.archive.archive_links":
     "इस आर्काइव में लिंक या विशेष फ़ाइलें हैं। इसके बजाय प्रोजेक्ट के इंस्टॉलेशन निर्देशों का पालन करें।",
-  "games.archive.archive_limit": "यह आर्काइव Harbor की मौजूदा एक्सट्रैक्शन सीमा से अधिक है।",
+  "games.archive.archive_limit": "यह आर्काइव Pier की मौजूदा एक्सट्रैक्शन सीमा से अधिक है।",
   "games.archive.archive_changed":
     "समीक्षा के बाद आर्काइव बदल गया। फ़ाइलें निकालने से पहले दोबारा समीक्षा करें।",
   "games.archive.archive_path":
-    "आर्काइव में ऐसा पाथ है जिसे Harbor सुरक्षित रूप से नहीं निकाल सकता। गेम की कोई फ़ाइल नहीं बदली गई।",
+    "आर्काइव में ऐसा पाथ है जिसे Pier सुरक्षित रूप से नहीं निकाल सकता। गेम की कोई फ़ाइल नहीं बदली गई।",
   "games.archive.archive_format":
     "यह समर्थित ZIP / 7z / RAR / TAR / TAR.GZ / ISO आर्काइव नहीं है या इसकी डायरेक्टरी खराब है।",
   "games.archive.archive_encrypted": "जारी रखने के लिए इस आर्काइव का पासवर्ड डालें।",
   "games.archive.archive_compression":
-    "यह ZIP / 7z / RAR / TAR / TAR.GZ / ISO ऐसी कम्प्रेशन विधि इस्तेमाल करता है जो अभी Harbor में समर्थित नहीं है।",
+    "यह ZIP / 7z / RAR / TAR / TAR.GZ / ISO ऐसी कम्प्रेशन विधि इस्तेमाल करता है जो अभी Pier में समर्थित नहीं है।",
   "games.archive.archive_collision":
     "आर्काइव की कुछ प्रविष्टियाँ एक-दूसरे के ऊपर लिखी जातीं। कोई फ़ाइल नहीं निकाली गई।",
   "games.archive.archive_destination": "उपलब्ध फ़ोल्डर और नए फ़ोल्डर के लिए मान्य नाम चुनें।",
@@ -145,11 +145,11 @@ export default {
   "games.archive.space.checking": "गंतव्य पर जगह जाँची जा रही है…",
   "games.archive.space.free": "{size} उपलब्ध",
   "games.archive.space.required": "निकालने के लिए {size}",
-  "games.archive.space.reserved": "Harbor की अन्य प्रक्रियाओं के लिए {size} आरक्षित",
+  "games.archive.space.reserved": "Pier की अन्य प्रक्रियाओं के लिए {size} आरक्षित",
   "games.archive.space.after": "निकालने के बाद {size} उपलब्ध",
   "games.archive.space.shortfall": "{size} और जगह चाहिए",
   "games.archive.space.unknown":
-    "खाली जगह पढ़ी नहीं जा सकी। फ़ाइलें निकालना शुरू होने पर Harbor दोबारा जाँच करेगा।",
+    "खाली जगह पढ़ी नहीं जा सकी। फ़ाइलें निकालना शुरू होने पर Pier दोबारा जाँच करेगा।",
   "games.archive.space.error": "गंतव्य पर जगह जाँची नहीं जा सकी।",
   "games.archive.space.refresh": "जगह दोबारा जाँचें",
   "games.archive.space.note":
@@ -167,24 +167,24 @@ export default {
   "games.archive.retry": "समीक्षा करके फिर कोशिश करें",
   "games.archive.showPartial": "अधूरी फ़ाइलें दिखाएँ",
   "games.archive.partialNote":
-    "Harbor ने अधूरा फ़ोल्डर सुरक्षित रखा है। हटाने से पहले उसकी समीक्षा करें; फिर कोशिश करने पर एक्सट्रैक्शन नए सिरे से शुरू होगा।",
+    "Pier ने अधूरा फ़ोल्डर सुरक्षित रखा है। हटाने से पहले उसकी समीक्षा करें; फिर कोशिश करने पर एक्सट्रैक्शन नए सिरे से शुरू होगा।",
   "games.archive.progressFiles": "{total} में से {count} फ़ाइलें",
   "games.archive.archive_store":
-    "Harbor एक्सट्रैक्शन की प्रगति नहीं सहेज सका। आपकी फ़ाइलें समीक्षा के लिए सुरक्षित रखी गई हैं।",
+    "Pier एक्सट्रैक्शन की प्रगति नहीं सहेज सका। आपकी फ़ाइलें समीक्षा के लिए सुरक्षित रखी गई हैं।",
   "games.archive.archive_start": "एक्सट्रैक्शन शुरू नहीं हो सका। फिर कोशिश करें।",
   "games.archive.archive_history":
     "एक्सट्रैक्शन का इतिहास भर गया है। आगे बढ़ने के लिए कोई पुराना रिकॉर्ड हटाएँ; उसकी फ़ाइलें बनी रहेंगी।",
   "games.archive.archive_interrupted":
-    "एक्सट्रैक्शन पूरा होने से पहले Harbor बंद हो गया। सहेजे गए स्थान की जाँच करें और फिर कोशिश करें।",
+    "एक्सट्रैक्शन पूरा होने से पहले Pier बंद हो गया। सहेजे गए स्थान की जाँच करें और फिर कोशिश करें।",
   "games.archive.archive_parts": "ये भाग एक ही संग्रह के नहीं हैं। जाँचें कि सभी भाग एक ही डाउनलोड से हैं।",
   "games.archive.archive_tool": "इस बिल्ड में अतिरिक्त आर्काइव फ़ॉर्मैट का समर्थन उपलब्ध नहीं है।",
   "games.archive.unavailable": "बैकग्राउंड में एक्सट्रैक्ट करने के लिए डेस्कटॉप ऐप अपडेट करें।",
   "games.archive.continueSetup": "गेम सेट अप करें",
   "games.archive.dismissRecord": "रिकॉर्ड हटाएँ · फ़ाइलें रखें",
   "games.archive.archive_multipart":
-    "यह विभाजित संग्रह फ़ॉर्मेट अभी समर्थित नहीं है। इसे किसी संग्रह ऐप से निकालें, फिर निकाला गया फ़ोल्डर Harbor में खोलें।",
+    "यह विभाजित संग्रह फ़ॉर्मेट अभी समर्थित नहीं है। इसे किसी संग्रह ऐप से निकालें, फिर निकाला गया फ़ोल्डर Pier में खोलें।",
   "games.archive.partsCount": "संग्रह के {count} भाग",
-  "games.archive.partsNote": "सभी भाग एक ही फ़ोल्डर में रखें। Harbor उन्हें एक साथ निकालेगा।",
+  "games.archive.partsNote": "सभी भाग एक ही फ़ोल्डर में रखें। Pier उन्हें एक साथ निकालेगा।",
   "games.archive.partsMore": "और भाग दिखाएँ",
   "games.archive.setHash": "संग्रह समूह का SHA-256",
   "games.archive.archive_missing_part":

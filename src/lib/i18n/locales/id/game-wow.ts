@@ -10,22 +10,22 @@ export default {
   "games.wow.manager.errorIdentity":
     "Folder terpasang tidak cocok dengan paket pembuat addon. Pindai ulang dan periksa sumbernya.",
   "games.wow.manager.importInstalled": "Impor addon terpasang",
-  "games.wow.manager.import": "Kelola dengan Harbor",
+  "games.wow.manager.import": "Kelola dengan Pier",
   "games.wow.manager.importScope":
     "Addon terpasang dengan identitas WoWInterface. Addon lain tetap dalam daftar terpasang.",
   "games.wow.manager.importNote":
-    "Pertahankan file terpasang. Harbor memeriksa paket pembuat dan menyimpan versi sebelumnya sebelum pembaruan atau penghapusan berikutnya.",
+    "Pertahankan file terpasang. Pier memeriksa paket pembuat dan menyimpan versi sebelumnya sebelum pembaruan atau penghapusan berikutnya.",
   "games.wow.manager.keepVersion": "Pertahankan versi terpasang {version}",
   "games.wow.manager.keep": "Pertahankan",
-  "games.wow.manager.importSuccess": "Addon ini kini dikelola oleh Harbor.",
+  "games.wow.manager.importSuccess": "Addon ini kini dikelola oleh Pier.",
 
   "games.wow.manager.browse": "Cari addon",
-  "games.wow.manager.managed": "Dikelola Harbor",
+  "games.wow.manager.managed": "Dikelola Pier",
   "games.wow.manager.backups": "Cadangan",
   "games.wow.manager.catalogNote":
     "Jelajahi WoWInterface. Kompatibilitas dengan WoW terpasang diperiksa sebelum perubahan diterapkan.",
   "games.wow.manager.managedNote":
-    "Hanya addon yang dipasang melalui Harbor yang dapat diubah di sini. Addon lain tetap ada dalam daftar terpasang.",
+    "Hanya addon yang dipasang melalui Pier yang dapat diubah di sini. Addon lain tetap ada dalam daftar terpasang.",
   "games.wow.manager.category": "Kategori",
   "games.wow.manager.allCategories": "Semua kategori",
   "games.wow.manager.popular": "Unduhan bulanan",
@@ -39,7 +39,7 @@ export default {
     "Kategori tidak tersedia. Anda tetap dapat mencari semua addon.",
   "games.wow.manager.partial":
     "Sebagian data penyedia tidak tersedia. Hasil mungkin tidak lengkap.",
-  "games.wow.manager.emptyManaged": "Belum ada addon yang dikelola Harbor.",
+  "games.wow.manager.emptyManaged": "Belum ada addon yang dikelola Pier.",
   "games.wow.manager.emptyBackups": "Belum ada versi sebelumnya yang disimpan.",
   "games.wow.manager.reviewNote":
     "Tinjau paket dan perubahan folder terlebih dahulu. Tutup WoW sebelum meninjau atau menerapkan perubahan.",
@@ -61,14 +61,14 @@ export default {
   "games.wow.manager.errorCompatibility":
     "Paket ini tidak cocok dengan edisi atau versi WoW terpasang.",
   "games.wow.manager.errorUnmanaged":
-    "Folder ini dipasang di luar Harbor dan tidak dapat ditimpa di sini.",
+    "Folder ini dipasang di luar Pier dan tidak dapat ditimpa di sini.",
   "games.wow.manager.errorChanged":
     "File berubah atau perlu diperiksa. Pindai ulang sebelum mencoba lagi.",
   "games.wow.manager.errorDependency":
     "Dependensi wajib tidak ada atau addon lain membutuhkan file ini.",
   "games.wow.manager.errorExpired": "Tinjauan telah kedaluwarsa. Tinjau kembali perubahannya.",
   "games.wow.manager.errorDesktop":
-    "Pengelolaan addon memerlukan aplikasi desktop Harbor terbaru di Windows.",
+    "Pengelolaan addon memerlukan aplikasi desktop Pier terbaru di Windows.",
 
   "games.wow.addons.screenshots": "Tangkapan layar pembuat",
   "games.wow.addons.screenshotsUnavailable": "Tangkapan layar pembuat tidak dapat dimuat.",

@@ -9,12 +9,12 @@ const videoSites: Record<string, string> = {
     "Тип",
   "The site did not answer.":
     "Сайт не ответил.",
-  "The plugin tried to reach an address it did not list, so Harbor stopped it.":
-    "Плагин попытался обратиться к адресу, которого нет в его списке, поэтому Harbor его остановил.",
-  "The site wants you to sign in for this. Harbor can't sign in to video sites.":
-    "Сайт требует войти для этого. Harbor не может входить на видеосайты.",
-  "The site wants to check that you are a person. Harbor can't do that check.":
-    "Сайт хочет проверить, что вы человек. Harbor не может пройти такую проверку.",
+  "The plugin tried to reach an address it did not list, so Pier stopped it.":
+    "Плагин попытался обратиться к адресу, которого нет в его списке, поэтому Pier его остановил.",
+  "The site wants you to sign in for this. Pier can't sign in to video sites.":
+    "Сайт требует войти для этого. Pier не может входить на видеосайты.",
+  "The site wants to check that you are a person. Pier can't do that check.":
+    "Сайт хочет проверить, что вы человек. Pier не может пройти такую проверку.",
   "The site has an age limit on this and wants you to sign in.":
     "У сайта возрастное ограничение на это, и он требует войти.",
   "The site says this is not available.":
@@ -23,8 +23,8 @@ const videoSites: Record<string, string> = {
     "Этот плагин так не умеет.",
   "This list has been open for a while. Load it again to go on.":
     "Этот список давно открыт. Загрузите его заново, чтобы продолжить.",
-  "The plugin took too long, so Harbor stopped it.":
-    "Плагин работал слишком долго, поэтому Harbor его остановил.",
+  "The plugin took too long, so Pier stopped it.":
+    "Плагин работал слишком долго, поэтому Pier его остановил.",
   "The plugin stopped working. Try again, or check for an update.":
     "Плагин перестал работать. Повторите попытку или проверьте обновления.",
   "The plugin could not read the site. The site may have changed or blocked it.":
@@ -37,18 +37,18 @@ const videoSites: Record<string, string> = {
     "По этому адресу не пришло ничего подходящего.",
   "That address is not a Grayjay plugin or a list of them.":
     "Этот адрес не является плагином Grayjay или списком плагинов.",
-  "The plugin does not match its signature. Someone may have changed it, so Harbor did not add it.":
-    "Плагин не соответствует своей подписи. Возможно, его кто-то изменил, поэтому Harbor его не добавил.",
-  "This plugin needs something Harbor does not have: {name}.":
-    "Этому плагину нужно то, чего нет в Harbor: {name}.",
+  "The plugin does not match its signature. Someone may have changed it, so Pier did not add it.":
+    "Плагин не соответствует своей подписи. Возможно, его кто-то изменил, поэтому Pier его не добавил.",
+  "This plugin needs something Pier does not have: {name}.":
+    "Этому плагину нужно то, чего нет в Pier: {name}.",
   "{name} is already added from someone else. Remove it first if you want this one.":
     "{name} уже добавлен из другого источника. Сначала удалите его, если хотите добавить этот.",
-  "This site only plays in a real web browser, so Harbor can't play it.":
-    "Этот сайт воспроизводится только в настоящем браузере, поэтому Harbor не может его проиграть.",
-  "This video is copy protected, so Harbor can't play it.":
-    "Это видео защищено от копирования, поэтому Harbor не может его проиграть.",
-  "This video comes in a form Harbor's player can't open yet.":
-    "Это видео в формате, который плеер Harbor пока не умеет открывать.",
+  "This site only plays in a real web browser, so Pier can't play it.":
+    "Этот сайт воспроизводится только в настоящем браузере, поэтому Pier не может его проиграть.",
+  "This video is copy protected, so Pier can't play it.":
+    "Это видео защищено от копирования, поэтому Pier не может его проиграть.",
+  "This video comes in a form Pier's player can't open yet.":
+    "Это видео в формате, который плеер Pier пока не умеет открывать.",
   "The site gave no video to play here.":
     "Сайт не дал видео для воспроизведения.",
   "Shorts":
@@ -57,16 +57,16 @@ const videoSites: Record<string, string> = {
     "{name} обновлён до последней версии.",
   "Added {name}. It is under Video sites in the menu.":
     "{name} добавлен. Он в меню, в разделе «Видеосайты».",
-  "Remove {name} from Harbor?":
-    "Удалить {name} из Harbor?",
+  "Remove {name} from Pier?":
+    "Удалить {name} из Pier?",
   "Add a video site":
     "Добавить видеосайт",
-  "Paste the link of a Grayjay plugin, or of a list of them. Harbor shows you what it may do and adds nothing until you say yes.":
-    "Вставьте ссылку на плагин Grayjay или на список плагинов. Harbor покажет, что он может делать, и ничего не добавит, пока вы не согласитесь.",
+  "Paste the link of a Grayjay plugin, or of a list of them. Pier shows you what it may do and adds nothing until you say yes.":
+    "Вставьте ссылку на плагин Grayjay или на список плагинов. Pier покажет, что он может делать, и ничего не добавит, пока вы не согласитесь.",
   "Plugin link":
     "Ссылка на плагин",
-  "Harbor comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
-    "В Harbor нет собственных сайтов. Вход на сайты здесь не работает, поэтому показывается только то, что доступно всем без аккаунта.",
+  "Pier comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
+    "В Pier нет собственных сайтов. Вход на сайты здесь не работает, поэтому показывается только то, что доступно всем без аккаунта.",
   "In that list":
     "В этом списке",
   "You already have everything in it.":
@@ -93,22 +93,22 @@ const videoSites: Record<string, string> = {
     "{host} и всё, что под ним",
   "The plugin is signed, and the signature fits.":
     "Плагин подписан, подпись верна.",
-  "The plugin is not signed, so Harbor can't tell if someone changed it.":
-    "Плагин не подписан, поэтому Harbor не может определить, меняли ли его.",
+  "The plugin is not signed, so Pier can't tell if someone changed it.":
+    "Плагин не подписан, поэтому Pier не может определить, меняли ли его.",
   "It can run code it gets from those addresses. That code stays locked in with the plugin.":
     "Он может запускать код, полученный с этих адресов. Этот код остаётся запертым внутри плагина.",
-  "It can't see your files, your accounts or the rest of Harbor.":
-    "Он не видит ваши файлы, ваши аккаунты и остальную часть Harbor.",
-  "Harbor can't sign in to video sites, so parts that need an account won't work.":
-    "Harbor не может входить на видеосайты, поэтому части, которым нужен аккаунт, не будут работать.",
-  "The site may ask to check that you are a person. Harbor can't do that check, so it stops there.":
-    "Сайт может запросить проверку, что вы человек. Harbor не может её пройти, поэтому на этом всё остановится.",
+  "It can't see your files, your accounts or the rest of Pier.":
+    "Он не видит ваши файлы, ваши аккаунты и остальную часть Pier.",
+  "Pier can't sign in to video sites, so parts that need an account won't work.":
+    "Pier не может входить на видеосайты, поэтому части, которым нужен аккаунт, не будут работать.",
+  "The site may ask to check that you are a person. Pier can't do that check, so it stops there.":
+    "Сайт может запросить проверку, что вы человек. Pier не может её пройти, поэтому на этом всё остановится.",
   "Update {name}?":
     "Обновить {name}?",
   "Add {name}?":
     "Добавить {name}?",
-  "Harbor did not make it and has not checked it. Only go on if you trust the people behind it.":
-    "Harbor не создавал это и не проверял. Продолжайте, только если доверяете авторам.",
+  "Pier did not make it and has not checked it. Only go on if you trust the people behind it.":
+    "Pier не создавал это и не проверял. Продолжайте, только если доверяете авторам.",
   "Made by":
     "Автор",
   "It does not say":

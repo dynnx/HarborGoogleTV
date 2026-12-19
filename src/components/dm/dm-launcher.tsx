@@ -158,7 +158,7 @@ function createPreviewEvent(body: string): DmIncoming {
       other: {
         id: "dm-preview-harbor",
         handle: "harbor",
-        displayName: "Harbor",
+        displayName: "Pier",
         avatarUrl: harborMarkUrl,
       },
       unread: 1,

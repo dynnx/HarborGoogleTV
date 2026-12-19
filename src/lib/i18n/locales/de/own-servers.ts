@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "Unter dieser Adresse gibt es keinen Buch- oder Comic-Feed",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Dieses Konto darf das nicht. Frag die Person, die den Server betreibt.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Diese Adresse leitet Harbor woandershin. Nimm die Adresse, bei der dein Browser landet.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Diese Adresse leitet Pier woandershin. Nimm die Adresse, bei der dein Browser landet.",
   "This feed needs no sign-in":
     "Dieser Feed braucht keine Anmeldung",
   "This library is empty.":
     "Diese Bibliothek ist leer.",
   "This server asks for a username and password":
     "Dieser Server verlangt einen Benutzernamen und ein Passwort",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Um einen Server bei dir zu Hause zu verwenden, füge {address} in den Einstellungen von Harbor Server zu HARBOR_ALLOW_HOSTS hinzu und starte ihn neu.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Um einen Server bei dir zu Hause zu verwenden, füge {address} in den Einstellungen von Pier Server zu HARBOR_ALLOW_HOSTS hinzu und starte ihn neu.",
   "Use a username and password instead":
     "Stattdessen Benutzername und Passwort verwenden",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Deinen Schlüssel findest du in Kavita unter Einstellungen, API-Schlüssel.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Deine Manga und Comics erscheinen unter Manga und deine Bücher unter eBooks",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Dein Passwort wird nur zum Anmelden verwendet. Harbor speichert es nicht.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Dein Passwort wird nur zum Anmelden verwendet. Pier speichert es nicht.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Deine Anmeldung ist abgelaufen. Melde dich in den Einstellungen erneut an.",
 };

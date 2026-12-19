@@ -53,7 +53,7 @@ export default {
     "Noch keine Aktivität. Wähle Favoriten oder verbinde Steam in den Spieleinstellungen.",
   "games.pick.manualOnly": "Nur deine Favoriten und gewählten Filter bestimmen diese Auswahl.",
   "games.pick.addedNote":
-    "„Neu hinzugefügt“ bedeutet nach dem ersten Import in Harbor entdeckt, kein Kaufdatum.",
+    "„Neu hinzugefügt“ bedeutet nach dem ersten Import in Pier entdeckt, kein Kaufdatum.",
   "games.pick.because": "Weil du {name} magst",
   "games.pick.matches": "Passt zu deiner Auswahl",
   "games.pick.steamCatalog": "Steam-Katalog",

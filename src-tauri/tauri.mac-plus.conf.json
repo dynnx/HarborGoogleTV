@@ -15,7 +15,7 @@
   },
   "plugins": {
     "updater": {
-      "endpoints": ["https://github.com/dynnx/HarborMac/releases/latest/download/latest.json"]
+      "endpoints": ["https://github.com/dynnx/pier-mac/releases/latest/download/latest.json"]
     }
   }
 }

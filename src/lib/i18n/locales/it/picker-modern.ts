@@ -14,14 +14,14 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "Nessuna fonte corrisponde a questi filtri.",
   "None of the {n} sources match these filters.":
     "Nessuna delle {n} fonti corrisponde a questi filtri.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "La scelta di Harbor è {name} in {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "Con questi filtri, la scelta di Harbor è {name} in {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "La scelta di Harbor viene da {addon}, in {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Con questi filtri, la scelta di Harbor viene da {addon}, in {resolution}, {size}.",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "La scelta di Pier è {name} in {resolution}, {size}.",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "Con questi filtri, la scelta di Pier è {name} in {resolution}, {size}.",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "La scelta di Pier viene da {addon}, in {resolution}, {size}.",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Con questi filtri, la scelta di Pier viene da {addon}, in {resolution}, {size}.",
   "unknown quality": "qualità sconosciuta",
   "size unknown": "dimensioni sconosciute",
   "Played last time.": "Riprodotta l'ultima volta.",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Un pacchetto.",
   "With {first} and {second}.": "Con {first} e {second}.",
   "With {format}.": "Con {format}.",
-  "In Harbor ranking order.": "Nell'ordine della classifica Harbor.",
+  "In Pier ranking order.": "Nell'ordine della classifica Pier.",
   "In addon order.": "Nell'ordine degli Add-on.",
   "In Watch Together order, the host's source first.":
     "Nell'ordine di Guarda insieme, con la fonte dell'host per prima.",
@@ -51,20 +51,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Ordinato per seeder, dal numero più basso.",
   "Sorted by size, largest first.": "Ordinato per dimensioni, dalla più grande.",
   "Sorted by size, smallest first.": "Ordinato per dimensioni, dalla più piccola.",
-  "Back to Harbor ranking": "Torna alla classifica Harbor",
+  "Back to Pier ranking": "Torna alla classifica Pier",
   "Back to addon order": "Torna all'ordine degli Add-on",
   "Back to Watch Together order": "Torna all'ordine di Guarda insieme",
   "The list has changed.": "L'elenco è cambiato.",
   Seeders: "Seeder",
-  "Harbor's pick": "Scelta di Harbor",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern mette l'immagine e i filtri di lato e tutte le fonti in un unico elenco che ordini dalle intestazioni delle colonne.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "In Harbor Modern mostra i nomi dei file per intero e, dove non c'è un nome di file, l'intera descrizione dell'Add-on.",
+  "Pier's pick": "Scelta di Pier",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "Pier Modern mette l'immagine e i filtri di lato e tutte le fonti in un unico elenco che ordini dalle intestazioni delle colonne.",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "In Pier Modern mostra i nomi dei file per intero e, dove non c'è un nome di file, l'intera descrizione dell'Add-on.",
   "Artwork behind the picker": "Immagine dietro il selettore",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "Fa comparire in dissolvenza l'immagine del titolo dietro l'intero selettore. Solo in Harbor Modern.",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "Fa comparire in dissolvenza l'immagine del titolo dietro l'intero selettore. Solo in Pier Modern.",
 };
 
 export default pickerModern;

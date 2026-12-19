@@ -4,7 +4,7 @@ const fonts=new Map();
 const mounts=new WeakMap();
 async function loadFonts(records){await Promise.all(records.map(async record=>{const key=JSON.stringify(record);if(!fonts.has(key)){const font=new FontFace(record.family,record.source,record.descriptors);fonts.set(key,font.load().then(value=>document.fonts.add(value)).catch(()=>null))}await fonts.get(key)}))}
 export async function mountSpooktober({root,scroller,onIntent}){
- if(!(root instanceof ShadowRoot)||!(scroller instanceof HTMLElement)||typeof onIntent!=='function')throw new Error('Spooktober requires a shadow root, its Harbor scroller, and an intent callback.');
+ if(!(root instanceof ShadowRoot)||!(scroller instanceof HTMLElement)||typeof onIntent!=='function')throw new Error('Spooktober requires a shadow root, its Pier scroller, and an intent callback.');
  mounts.get(root)?.dispose?.();const mount={};mounts.set(root,mount);
  const base=new URL('.',import.meta.url);
  const [layout,styles,fontRecords]=await Promise.all([fetch(new URL('native-layout.html',base)).then(r=>{if(!r.ok)throw Error('Spooktober layout unavailable');return r.text()}),fetch(new URL('native-styles.css',base)).then(r=>{if(!r.ok)throw Error('Spooktober styles unavailable');return r.text()}),fetch(new URL('native-fonts.json',base)).then(r=>r.json())]);

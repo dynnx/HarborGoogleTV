@@ -24,6 +24,6 @@ export default {
   "games.match.remove": "Remover associação",
   "games.match.source": "Imagens e detalhes do IGDB",
   "games.match.note":
-    "Escolha a edição correspondente ao arquivo. O Harbor mantém o arquivo e o nome originais.",
+    "Escolha a edição correspondente ao arquivo. O Pier mantém o arquivo e o nome originais.",
   "games.match.empty": "Tente o título sem indicações de região ou revisão.",
 };

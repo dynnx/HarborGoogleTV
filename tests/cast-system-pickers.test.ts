@@ -31,7 +31,7 @@ test("the pickers follow what the element offers", () => {
   assert.equal(systemPickers({ remote, disableRemotePlayback: true }).googleCast, false);
 });
 
-test("Harbor's own device scan runs only where its desktop backend is", () => {
+test("Pier's own device scan runs only where its desktop backend is", () => {
   assert.equal(castNetworkScan(desktop), true);
   assert.equal(castNetworkScan(mac), true);
   assert.equal(castNetworkScan(web), false);

@@ -222,7 +222,7 @@ async function fixture(
   };
 }
 
-test("Harbor dialog defaults to sign in, labels the dialog and closes after real login", async () => {
+test("Pier dialog defaults to sign in, labels the dialog and closes after real login", async () => {
   const f = await fixture();
   try {
     const dialog = document.querySelector("[role='dialog']")!;
@@ -359,7 +359,7 @@ for (const useObserver of [true, false]) {
   });
 }
 
-test("an unsaved Harbor session stays on the login form with an actionable storage error", async () => {
+test("an unsaved Pier session stays on the login form with an actionable storage error", async () => {
   const f = await fixture(false, false, false, undefined, true);
   try {
     await f.input("Username", "captain");
@@ -427,7 +427,7 @@ for (const method of ["Escape", "backdrop", "Close"]) {
   });
 }
 
-test("Tab and outside focus stay within the active Harbor dialog", async () => {
+test("Tab and outside focus stay within the active Pier dialog", async () => {
   const f = await fixture();
   try {
     const dialog = document.querySelector("[role='dialog']")!;

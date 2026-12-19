@@ -128,7 +128,7 @@ test("an unconfirmed episode shows its own message instead of the raw code", () 
   assert.deepEqual(error, { kind: "play", code: "episode-unconfirmed" });
   assert.equal(
     translatePickerError((key) => key, error),
-    "Harbor couldn't find this episode's file in this source. Pick another source.",
+    "Pier couldn't find this episode's file in this source. Pick another source.",
   );
 });
 

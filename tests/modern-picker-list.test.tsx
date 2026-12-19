@@ -60,7 +60,7 @@ const update = (view: Rendered, streams: ScoredStream[]) =>
 
 test("the list opens in the page's order and says which one that is", async () => {
   for (const [orderName, says, back] of [
-    ["harbor", "In Harbor ranking order.", "Back to Harbor ranking"],
+    ["harbor", "In Pier ranking order.", "Back to Pier ranking"],
     ["addon", "In addon order.", "Back to addon order"],
     [
       "together",
@@ -128,7 +128,7 @@ test("a screen reader is told the order when it changes, and not the hint beside
   const view = await render({ streams: four() });
   try {
     const told = () => document.querySelector('[data-order] [aria-live="polite"]')?.textContent;
-    assert.equal(told(), "In Harbor ranking order.");
+    assert.equal(told(), "In Pier ranking order.");
     await act(() => heading("Size").click());
     assert.equal(told(), "Sorted by size, largest first.");
   } finally {
@@ -145,7 +145,7 @@ test("the heading in use is marked, and the link above the list goes back", asyn
     assert.deepEqual(names(), ["CHARLIE", "ALPHA", "BRAVO", "DELTA"], "the remembered sort");
     assert.equal(heading("Size").getAttribute("aria-pressed"), "true");
     assert.equal(heading("Seeders").getAttribute("aria-pressed"), "false");
-    await act(() => button("Back to Harbor ranking")!.click());
+    await act(() => button("Back to Pier ranking")!.click());
     assert.deepEqual(names(), ["ALPHA", "BRAVO", "CHARLIE", "DELTA"]);
     assert.equal(view.settings().pickerModernSort, null);
     assert.equal(heading("Size").getAttribute("aria-pressed"), "false");
@@ -192,7 +192,7 @@ test("a stored sort that is not valid opens the page's order", async () => {
   );
   try {
     assert.deepEqual(names(), ["ALPHA", "BRAVO", "CHARLIE", "DELTA"]);
-    assert.match(orderLine()!, /^In Harbor ranking order/);
+    assert.match(orderLine()!, /^In Pier ranking order/);
   } finally {
     await view.unmount();
   }
@@ -609,7 +609,7 @@ test("a source that waits for a held list does not change the order that is name
     await pointer("enter", rowsArea());
     await update(view, [...streams, film("A.Film.2020.1080p-ECHO.mkv")]);
     assert.equal(changedLine(), "The list has changed. Update");
-    assert.equal(orderLine(), "In Harbor ranking order.");
+    assert.equal(orderLine(), "In Pier ranking order.");
     await act(() => heading("Seeders").click());
     assert.equal(orderLine(), "Sorted by seeders, most first.");
     await update(view, [...streams, film("A.Film.2020.1080p-FOX.mkv", { seeders: 900 })]);
@@ -851,7 +851,7 @@ test("links to outside pages are told apart though an add-on says the same of th
     });
     try {
       const says = (what: string) => rows().map((row) => row.textContent!.includes(what));
-      assert.deepEqual(says("Harbor's pick"), [false, true]);
+      assert.deepEqual(says("Pier's pick"), [false, true]);
       assert.deepEqual(says("Unavailable"), [true, false]);
     } finally {
       await view.unmount();
@@ -1238,14 +1238,14 @@ test("the marks of a row: the pick, played last, batch, edition and the host's s
   });
   try {
     const marks = rows().map((row) => row.querySelector("[data-release]")!.textContent!);
-    assert.match(marks[0], /Harbor's pick/);
+    assert.match(marks[0], /Pier's pick/);
     assert.match(marks[0], /Batch/);
     assert.match(marks[0], /Extended/);
     assert.match(marks[0], /Same file/);
     assert.doesNotMatch(marks[0], /Played last/);
     assert.match(marks[1], /Played last/);
     assert.match(marks[1], /Close match/);
-    assert.doesNotMatch(marks[1], /Harbor's pick|Batch/);
+    assert.doesNotMatch(marks[1], /Pier's pick|Batch/);
   } finally {
     await view.unmount();
   }
@@ -1266,7 +1266,7 @@ test("played last and the pick are found on fresh objects too", async () => {
   try {
     await view.rerender({ streams: streams.map((s) => ({ ...s })) });
     assert.match(rows()[2].textContent!, /Played last/);
-    assert.match(rows()[0].textContent!, /Harbor's pick/);
+    assert.match(rows()[0].textContent!, /Pier's pick/);
   } finally {
     await view.unmount();
   }
@@ -1311,7 +1311,7 @@ test("a source that failed says so and steps back, and can be tried again", asyn
   }
 });
 
-test("the state of a source is said in Harbor's words", async () => {
+test("the state of a source is said in Pier's words", async () => {
   const cases: [Partial<ScoredStream>, Partial<ModernListProps>, string][] = [
     [{ inLibrary: { rd: true }, cached: { rd: true } }, {}, "In your Real-Debrid library"],
     [{ cached: { rd: true, tb: true } }, {}, "Cached on Real-Debrid + TorBox"],
@@ -1470,7 +1470,7 @@ test("no control stands inside another, and every one of them can be reached", a
       assert.equal(row.querySelectorAll("button[data-play]").length, 1);
       assert.ok(
         playOf(row).classList.contains("no-press"),
-        "Harbor's press effect scales a button, and a scaled one no longer covers its row",
+        "Pier's press effect scales a button, and a scaled one no longer covers its row",
       );
       const copy = [...row.querySelectorAll('[role="button"]')];
       assert.equal(copy.length, 1, "copy link");

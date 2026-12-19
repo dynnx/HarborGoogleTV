@@ -3,7 +3,7 @@ export const SPOTIFY_STARTUP_TIMEOUT_MS = 35_000;
 
 export const SPOTIFY_STARTUP_TIMEOUT_MESSAGE =
   "The song was accepted, but playback did not start within 35 seconds. " +
-  "Try another track or source; check the Harbor logs for playback or network errors.";
+  "Try another track or source; check the Pier logs for playback or network errors.";
 
 type TrackIdentity = { id: string; connectorId?: string | null };
 

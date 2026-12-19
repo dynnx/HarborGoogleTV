@@ -36,11 +36,11 @@ function HarborList(props: SendToHarborOptions) {
 
   return (
     <section
-      aria-label={t("Play on another Harbor")}
+      aria-label={t("Play on another Pier")}
       className="mb-2 flex flex-col gap-1 border-b border-edge-soft pb-2"
     >
       <div className="flex items-center justify-between">
-        <span className="text-[12.5px] font-semibold text-ink">{t("Play on another Harbor")}</span>
+        <span className="text-[12.5px] font-semibold text-ink">{t("Play on another Pier")}</span>
         {!asksCode && (
           <button
             type="button"
@@ -113,15 +113,15 @@ function HarborList(props: SendToHarborOptions) {
       )}
       {problem && (
         <p role="alert" className="px-1 text-[12px] leading-snug text-rose-200">
-          {t(problem, { name: target?.name ?? "Harbor" })}
+          {t(problem, { name: target?.name ?? "Pier" })}
         </p>
       )}
       {!asksCode && harbors.length === 0 && (
         <p role="status" className="px-1 pb-1 text-[12px] leading-snug text-ink-muted">
           {looking
-            ? t("Looking for other Harbors…")
+            ? t("Looking for other Pier apps…")
             : t(
-                "No other Harbor is open on this Wi-Fi. Open Harbor on the other device. On a computer, also let other devices find it in Settings, Remotes.",
+                "No other Pier is open on this Wi-Fi. Open Pier on the other device. On a computer, also let other devices find it in Settings, Remotes.",
               )}
         </p>
       )}

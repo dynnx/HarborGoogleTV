@@ -19,11 +19,11 @@ export const BELL_CATEGORIES = [
   { id: "theme_comments", label: "Commented on your theme", group: "Themes" },
   { id: "theme_downloads", label: "Theme download milestones", group: "Themes" },
   { id: "theme_ratings", label: "Theme rating milestones", group: "Themes" },
-  { id: "badges", label: "Earned a badge", group: "Harbor" },
-  { id: "game_sources", label: "Game source availability", group: "Harbor" },
-  { id: "diagnostics", label: "Diagnostics requests", group: "Harbor" },
-  { id: "system", label: "Messages from Harbor", group: "Harbor" },
-  { id: "other", label: "Other notifications", group: "Harbor" },
+  { id: "badges", label: "Earned a badge", group: "Pier" },
+  { id: "game_sources", label: "Game source availability", group: "Pier" },
+  { id: "diagnostics", label: "Diagnostics requests", group: "Pier" },
+  { id: "system", label: "Messages from Harbor", group: "Pier" },
+  { id: "other", label: "Other notifications", group: "Pier" },
 ] as const;
 export type BellCategory = (typeof BELL_CATEGORIES)[number]["id"];
 export type BellPreferences = Record<BellCategory, boolean>;

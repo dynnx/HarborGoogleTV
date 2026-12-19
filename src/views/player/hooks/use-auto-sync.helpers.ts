@@ -90,10 +90,10 @@ export function liveSyncFailureReason(input: {
     return "There aren't enough subtitle lines in this playback excerpt. Seek to a dialogue-heavy scene and try again.";
   }
   if (input.cacheAudioReady) {
-    return "Harbor decoded the cached audio, but couldn't confirm a reliable subtitle offset. Try another scene or Manual offset.";
+    return "Pier decoded the cached audio, but couldn't confirm a reliable subtitle offset. Try another scene or Manual offset.";
   }
   if (/cache-audio|ffmpeg|timeout/i.test(error)) {
-    return "Harbor couldn't extract usable audio from this playback cache. Try another source or a downloaded file.";
+    return "Pier couldn't extract usable audio from this playback cache. Try another source or a downloaded file.";
   }
   return "Playback audio was unavailable for subtitle syncing. Try another source or Manual offset.";
 }

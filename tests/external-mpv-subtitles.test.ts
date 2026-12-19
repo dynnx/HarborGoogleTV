@@ -263,7 +263,7 @@ test("each video starts with a fresh list, so its subtitles are not taken for co
   );
 });
 
-test("videos go to your own mpv only when it is turned on and Harbor runs on desktop", () => {
+test("videos go to your own mpv only when it is turned on and Pier runs on desktop", () => {
   assert.equal(harness().module.externalMpvEnabled({ playerExternalMpv: true }), true);
   assert.equal(harness().module.externalMpvEnabled({ playerExternalMpv: false }), false);
   assert.equal(harness(false).module.externalMpvEnabled({ playerExternalMpv: true }), false);

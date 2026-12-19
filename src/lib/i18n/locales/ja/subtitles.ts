@@ -3,8 +3,8 @@ const subtitles: Record<string, string> = {
   "Change font only": "フォントのみ変更",
   "Styled (ASS) subs keep their colors, size, and sign placement, but use your font.":
     "スタイル付き（ASS）字幕の色、サイズ、看板文字の位置はそのままで、指定したフォントを使用します。",
-  "Harbor sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.":
-    "Harbor は字幕をお使いの mpv に送ります。mpv の字幕メニューから選んでください。",
+  "Pier sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.":
+    "Pier は字幕をお使いの mpv に送ります。mpv の字幕メニューから選んでください。",
   "Keeps the file's colors, size, and sign placement, but swaps in your font.":
     "スタイル付き（ASS）字幕の色、サイズ、看板文字の位置はそのままで、指定したフォントを使用します。",
   "{count} hidden by Subtitle languages in Settings": "設定の「字幕言語」により{count}件非表示",

@@ -10,8 +10,8 @@ const settingsFill: Record<string, string> = {
     "Une source communautaire de sous-titres. Désactivée tant que vous n’avez pas ajouté votre clé API Subsource.",
   "Search the Wyzie community subtitle index. Requires an API key.":
     "Recherchez dans l’index communautaire de sous-titres Wyzie. Nécessite une clé API.",
-  "A good correction only has to be found once. Harbor can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
-    "Une bonne correction ne doit être trouvée qu’une seule fois. Harbor peut partager les correctifs vérifiés afin que la prochaine personne utilisant le même fichier et les mêmes sous-titres obtienne un résultat instantané. Les enregistrements sont associés à des empreintes salées, jamais à vos fichiers ni à des données personnelles.",
+  "A good correction only has to be found once. Pier can share verified fixes so the next person with the same file and subtitle gets an instant result. Records are keyed by salted fingerprints, never your files or anything personal.":
+    "Une bonne correction ne doit être trouvée qu’une seule fois. Pier peut partager les correctifs vérifiés afin que la prochaine personne utilisant le même fichier et les mêmes sous-titres obtienne un résultat instantané. Les enregistrements sont associés à des empreintes salées, jamais à vos fichiers ni à des données personnelles.",
   "A large multi-language subtitle database. Off until you add your free SUBDL API key.":
     "Une vaste base de données multilingue de sous-titres. Désactivée tant que vous n’avez pas ajouté votre clé API SUBDL gratuite.",
   "A richer glass treatment. May look better while using more graphics resources.":
@@ -42,8 +42,8 @@ const settingsFill: Record<string, string> = {
   "Amazon-style X-Ray: open the cast while you watch and tap anyone for their bio and everything they have been in. On-device face matching to show who is on screen is coming next. Off by default.":
     "X-Ray façon Amazon : affichez la distribution pendant le visionnage et touchez une personne pour consulter sa biographie et toute sa filmographie. La reconnaissance faciale sur l’appareil, qui permettra d’indiquer qui est à l’écran, arrive prochainement. Désactivé par défaut.",
   "Ambient screensaver": "Économiseur d’écran d’ambiance",
-  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Harbor only stores the URLs you install, never the images.":
-    "Un pack de récompenses se compose d’un seul fichier JSON et des images vers lesquelles il pointe. Hébergez les deux sur n’importe quel espace public (votre propre serveur, un dépôt GitHub, etc.) et partagez l’URL du fichier JSON. Harbor ne stocke que les URL que vous installez, jamais les images.",
+  "An award pack is a single JSON file plus the images it points to. Host both anywhere public (your own server, a GitHub repo, etc.) and share the JSON URL. Pier only stores the URLs you install, never the images.":
+    "Un pack de récompenses se compose d’un seul fichier JSON et des images vers lesquelles il pointe. Hébergez les deux sur n’importe quel espace public (votre propre serveur, un dépôt GitHub, etc.) et partagez l’URL du fichier JSON. Pier ne stocke que les URL que vous installez, jamais les images.",
   "Any model id from console.groq.com/docs/models works here.":
     "Tout identifiant de modèle provenant de console.groq.com/docs/models fonctionne ici.",
   "Any model id from openrouter.ai/models works here, including :free variants.":
@@ -76,8 +76,8 @@ const settingsFill: Record<string, string> = {
     "Recherche et traitement du cancer pédiatrique. Les familles ne paient jamais les soins, les déplacements, l’hébergement ni les repas.",
   "Choose how Watch Together and the minimize, maximize, and close buttons look. Liquid glass replaces the clean transparent controls.":
     "Choisissez l’apparence de Regarder ensemble et des boutons Réduire, Agrandir et Fermer. L’effet verre liquide remplace les commandes transparentes épurées.",
-  "Choose where you can grab Harbor to drag it around your screen.":
-    "Choisissez les zones par lesquelles vous pouvez saisir Harbor pour le déplacer à l’écran.",
+  "Choose where you can grab Pier to drag it around your screen.":
+    "Choisissez les zones par lesquelles vous pouvez saisir Pier pour le déplacer à l’écran.",
   Classic: "Classique",
   "Clean transparent": "Transparent épuré",
   "Clear caches": "Vider les caches",
@@ -123,14 +123,14 @@ const settingsFill: Record<string, string> = {
     "Mettez en valeur la carte sélectionnée sur toute la page tout en assombrissant et en floutant légèrement les autres cartes.",
   "Enable X-Ray": "Activer X-Ray",
   "Enhanced liquid glass": "Verre liquide amélioré",
-  "Everything Harbor saves lives on this computer. If space runs low, clear a cache below; Harbor rebuilds them as you browse.":
-    "Tout ce que Harbor enregistre reste sur cet ordinateur. Si l’espace vient à manquer, videz un cache ci-dessous ; Harbor le reconstituera au fil de votre navigation.",
+  "Everything Pier saves lives on this computer. If space runs low, clear a cache below; Pier rebuilds them as you browse.":
+    "Tout ce que Pier enregistre reste sur cet ordinateur. Si l’espace vient à manquer, videz un cache ci-dessous ; Pier le reconstituera au fil de votre navigation.",
   "Expand poster cards during keyboard or remote navigation across poster rows, using preloaded wide artwork.":
     "Agrandir les cartes d’affiche lors de la navigation au clavier ou à la télécommande dans les rangées d’affiches, à l’aide d’illustrations larges préchargées.",
   "Expanding Cards": "Cartes extensibles",
   "Featured source": "Source à la une",
   Filled: "Rempli",
-  "Finish setting up Harbor": "Terminer la configuration de Harbor",
+  "Finish setting up Pier": "Terminer la configuration de Pier",
   "Flip the switch above and the phone remote and manga reader remote addresses appear here.":
     "Activez l’interrupteur ci-dessus pour afficher ici les adresses de la télécommande mobile et de celle du lecteur de mangas.",
   "Focused Card": "Carte sélectionnée",
@@ -139,8 +139,8 @@ const settingsFill: Record<string, string> = {
   "For donating to a charity.": "Pour un don à une association caritative.",
   "For giving more than $100 to charity.":
     "Pour un don de plus de 100 $ à une association caritative.",
-  "For the hardest files and the Try again button, Harbor transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
-    "Pour les fichiers les plus difficiles et le bouton Réessayer, Harbor transcrit un court extrait de dialogue sur votre appareil et synchronise les sous-titres avec les mots réellement prononcés. Nécessite une version compilée avec la fonctionnalité asr-whisper et télécharge un petit modèle lors de la première utilisation.",
+  "For the hardest files and the Try again button, Pier transcribes a little speech on your device and lines the subtitle up to the actual words. Needs a build with the asr-whisper feature and downloads a small model the first time you use it.":
+    "Pour les fichiers les plus difficiles et le bouton Réessayer, Pier transcrit un court extrait de dialogue sur votre appareil et synchronise les sous-titres avec les mots réellement prononcés. Nécessite une version compilée avec la fonctionnalité asr-whisper et télécharge un petit modèle lors de la première utilisation.",
   "Frost the top bar on scroll": "Flouter la barre supérieure lors du défilement",
   "Fullscreen clock": "Horloge en plein écran",
   "Funds research into less toxic, more targeted treatments for childhood cancer.":
@@ -162,34 +162,34 @@ const settingsFill: Record<string, string> = {
   "Glass tint": "Teinte du verre",
   "Groq runs open-source models on its LPU hardware with a generous free tier; every model listed below runs on the free tier.":
     "Groq exécute des modèles open source sur son matériel LPU et propose une offre gratuite généreuse ; tous les modèles ci-dessous sont disponibles avec cette offre.",
-  Harbor: "Harbor",
-  "Harbor loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
-    "Harbor le charge automatiquement lorsqu’une piste existe dans cette langue. Vous pouvez aussi définir ou supprimer la seconde piste pour une vidéo depuis le menu des sous-titres du lecteur.",
-  "Harbor needs a TMDB key for artwork, rows and collections. It is free.":
-    "Harbor a besoin d’une clé TMDB pour les illustrations, les rangées et les collections. Elle est gratuite.",
-  "Harbor normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
-    "En temps normal, Harbor démarre son moteur P2P au lancement pour accélérer la connexion au premier flux P2P. Un nœud DHT reste ainsi actif et communique avec le réseau même quand vous ne regardez rien. Activez cette option si votre connexion est facturée à l’usage ou limitée : le moteur ne démarrera alors que lorsque vous lancerez réellement un flux P2P. Prend effet au prochain lancement.",
-  "Harbor on other devices": "Harbor sur d’autres appareils",
-  "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
-    "Harbor lit l’IPTV de votre propre fournisseur. Ajoutez une playlist et le guide se remplira.",
-  "Harbor ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
-    "Le classement Harbor place en tête les sources ayant le meilleur score. L’ordre des extensions conserve les résultats de chaque extension dans l’ordre où il les a renvoyés, comme dans les applications Stremio et Vidi. La priorité des flux ci-dessous détermine quel extension passe en premier dans les deux modes.",
-  "Harbor searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
-    "Harbor interroge simultanément toutes les sources activées, puis fusionne les résultats et supprime les doublons pour obtenir une seule liste claire. Désactivez une source pour ne plus l’interroger.",
-  "Harbor ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Harbor.":
-    "Harbor fournit un trophée neutre pour chaque récompense. Installez un pack d’icônes ou importez votre propre image pour chaque récompense afin de les personnaliser. Les packs sont hébergés par leurs créateurs : leurs illustrations leur appartiennent et ne sont pas intégrées à Harbor.",
-  "Harbor speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
-    "Harbor utilise le protocole d’extensions de Stremio, et tout l’écosystème d’extensions découle de leur travail. Stremio est financé par sa communauté, et les personnes qui contribuent bénéficient d’un accès anticipé aux fonctionnalités expérimentales. Si vous en avez les moyens, pensez aussi à les soutenir.",
-  "Harbor times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
-    "Harbor resynchronise les sous-titres décalés avec l’audio, pour tous les sous-titres externes. Cette fonction est compatible avec le lecteur mpv et ne modifie pas les pistes intégrées, puisqu’elles sont déjà synchronisées.",
-  "Harbor would not be possible without Stremio. It is the foundation everything here is built on.":
-    "Harbor n’existerait pas sans Stremio. C’est la base sur laquelle tout repose ici.",
-  "Harbor's backend runs on ElfHosted. They run our servers at no cost to the community.":
-    "L’infrastructure de Harbor est hébergée par ElfHosted, qui exploite gratuitement nos serveurs pour la communauté.",
-  "Harbor's backend runs on ElfHosted. They took it on without being asked, and Harbor has never charged for anything.":
-    "L’infrastructure de Harbor est hébergée par ElfHosted. Leur équipe a pris cette initiative spontanément, et Harbor n’a jamais rien fait payer.",
-  "Harbor's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
-    "La recherche OpenSubtitles intégrée à Harbor est activée par défaut. Si vous installez une extension OpenSubtitles, elle se désactive automatiquement afin que vos résultats ne soient jamais en double.",
+  Pier: "Pier",
+  "Pier loads it automatically when a track in that language exists. You can also set or clear the second track for one video from the subtitle menu in the player.":
+    "Pier le charge automatiquement lorsqu’une piste existe dans cette langue. Vous pouvez aussi définir ou supprimer la seconde piste pour une vidéo depuis le menu des sous-titres du lecteur.",
+  "Pier needs a TMDB key for artwork, rows and collections. It is free.":
+    "Pier a besoin d’une clé TMDB pour les illustrations, les rangées et les collections. Elle est gratuite.",
+  "Pier normally starts its P2P engine at launch so the first P2P stream connects faster. That keeps a DHT node running and talking to the network even when you are not watching anything. Turn this on if you are on a metered or limited connection: the engine then starts the first time you actually play a P2P stream. Takes effect next launch.":
+    "En temps normal, Pier démarre son moteur P2P au lancement pour accélérer la connexion au premier flux P2P. Un nœud DHT reste ainsi actif et communique avec le réseau même quand vous ne regardez rien. Activez cette option si votre connexion est facturée à l’usage ou limitée : le moteur ne démarrera alors que lorsque vous lancerez réellement un flux P2P. Prend effet au prochain lancement.",
+  "Pier on other devices": "Pier sur d’autres appareils",
+  "Pier plays IPTV from your own provider. Add a playlist and the guide fills in.":
+    "Pier lit l’IPTV de votre propre fournisseur. Ajoutez une playlist et le guide se remplira.",
+  "Pier ranking puts the best-scoring sources first. Addon order keeps each addon's results in the order it returned them, like the Stremio and Vidi apps. Stream priority below decides which addon leads, in both modes.":
+    "Le classement Pier place en tête les sources ayant le meilleur score. L’ordre des extensions conserve les résultats de chaque extension dans l’ordre où il les a renvoyés, comme dans les applications Stremio et Vidi. La priorité des flux ci-dessous détermine quel extension passe en premier dans les deux modes.",
+  "Pier searches every source you enable at the same time, then merges and de-duplicates the results into one clean list. Turn a source off to stop pulling from it.":
+    "Pier interroge simultanément toutes les sources activées, puis fusionne les résultats et supprime les doublons pour obtenir une seule liste claire. Désactivez une source pour ne plus l’interroger.",
+  "Pier ships a neutral trophy for every award. Install an icon pack or upload your own image per award to make them yours. Packs are hosted by whoever makes them, so the artwork is theirs, not bundled with Pier.":
+    "Pier fournit un trophée neutre pour chaque récompense. Installez un pack d’icônes ou importez votre propre image pour chaque récompense afin de les personnaliser. Les packs sont hébergés par leurs créateurs : leurs illustrations leur appartiennent et ne sont pas intégrées à Pier.",
+  "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
+    "Pier utilise le protocole d’extensions de Stremio, et tout l’écosystème d’extensions découle de leur travail. Stremio est financé par sa communauté, et les personnes qui contribuent bénéficient d’un accès anticipé aux fonctionnalités expérimentales. Si vous en avez les moyens, pensez aussi à les soutenir.",
+  "Pier times out-of-sync subtitles to the audio for you, on any external subtitle. It works on the mpv player and leaves embedded tracks alone, since those are already in sync.":
+    "Pier resynchronise les sous-titres décalés avec l’audio, pour tous les sous-titres externes. Cette fonction est compatible avec le lecteur mpv et ne modifie pas les pistes intégrées, puisqu’elles sont déjà synchronisées.",
+  "Pier would not be possible without Stremio. It is the foundation everything here is built on.":
+    "Pier n’existerait pas sans Stremio. C’est la base sur laquelle tout repose ici.",
+  "Pier's backend runs on ElfHosted. They run our servers at no cost to the community.":
+    "L’infrastructure de Pier est hébergée par ElfHosted, qui exploite gratuitement nos serveurs pour la communauté.",
+  "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
+    "L’infrastructure de Pier est hébergée par ElfHosted. Leur équipe a pris cette initiative spontanément, et Pier n’a jamais rien fait payer.",
+  "Pier's built-in OpenSubtitles search, on by default. If you install an OpenSubtitles addon, this steps aside automatically so your results are never duplicated.":
+    "La recherche OpenSubtitles intégrée à Pier est activée par défaut. Si vous installez une extension OpenSubtitles, elle se désactive automatiquement afin que vos résultats ne soient jamais en double.",
   "Hide and skip episodes": "Masquer et ignorer des épisodes",
   "Hide this": "Masquer ceci",
   "High-contrast panel for busy scenes.": "Panneau très contrasté pour les scènes chargées.",
@@ -205,8 +205,8 @@ const settingsFill: Record<string, string> = {
     "Les correspondances d’identité issues du hachage du contenu et de la base de données communautaire s’appliquent toujours automatiquement. La synchronisation calculée uniquement à partir de l’audio ne propose qu’une correction tant qu’elle n’est pas jugée fiable. Activez cette option pour appliquer aussi automatiquement ces corrections issues de l’audio.",
   "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream. Off by default.":
     "Si la lecture d’un flux ne démarre pas à temps (source inactive ou extension indisponible), essayer automatiquement le prochain flux disponible. Désactivé par défaut.",
-  "If you want to put money somewhere and you use Harbor, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Harbor depends on stay paid for.":
-    "Si vous souhaitez faire un don et utilisez Harbor, un abonnement ElfHosted est la solution la plus utile. Vous bénéficiez d’une instance gérée et contribuez au financement des serveurs dont Harbor dépend.",
+  "If you want to put money somewhere and you use Pier, an ElfHosted subscription is the most useful place for it. You get a managed instance, and the servers Pier depends on stay paid for.":
+    "Si vous souhaitez faire un don et utilisez Pier, un abonnement ElfHosted est la solution la plus utile. Vous bénéficiez d’une instance gérée et contribuez au financement des serveurs dont Pier dépend.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Si vous comptiez faire un don, faites-le à ElfHosted ci-dessus pour contribuer au financement des serveurs, ou à l’une des associations caritatives ci-dessous. Dans les deux cas, votre argent sera plus utile.",
   "If you were going to send something, send it to ElfHosted or Stremio above, or to one of the charities below. They all do more good with it.":
@@ -223,10 +223,10 @@ const settingsFill: Record<string, string> = {
     "Garder Continuer à regarder privé pour chaque profil",
   "Keep your local time visible during fullscreen playback and choose how it looks.":
     "Afficher votre heure locale pendant la lecture en plein écran et choisir son apparence.",
-  "Keeping Harbor's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Harbor stays funded at the same time.":
-    "Maintenir l’infrastructure de Harbor en ligne coûte réellement de l’argent, et ElfHosted prend ces frais en charge pour éviter qu’ils ne reposent sur la communauté. Devenir abonné est le meilleur moyen de pérenniser ce fonctionnement, et ce n’est pas un don. Vous bénéficiez d’une véritable infrastructure pour votre propre installation, tout en contribuant au financement de Harbor.",
-  "Keeps the web's memory alive. Harbor would be poorer without it.":
-    "Préserve la mémoire du Web. Harbor serait bien plus pauvre sans elle.",
+  "Keeping Pier's backend online costs real money, and ElfHosted covers it so the community does not have to. Becoming a subscriber is the best way to keep that going, and it is not a donation. You get proper infrastructure for your own setup, and Pier stays funded at the same time.":
+    "Maintenir l’infrastructure de Pier en ligne coûte réellement de l’argent, et ElfHosted prend ces frais en charge pour éviter qu’ils ne reposent sur la communauté. Devenir abonné est le meilleur moyen de pérenniser ce fonctionnement, et ce n’est pas un don. Vous bénéficiez d’une véritable infrastructure pour votre propre installation, tout en contribuant au financement de Pier.",
+  "Keeps the web's memory alive. Pier would be poorer without it.":
+    "Préserve la mémoire du Web. Pier serait bien plus pauvre sans elle.",
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "Poursuit la surveillance pendant la lecture et réajuste doucement la synchronisation si les sous-titres se décalent en cours de route.",
   "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
@@ -234,13 +234,13 @@ const settingsFill: Record<string, string> = {
   "Let structural tiers auto-apply": "Appliquer automatiquement les niveaux structurels",
   "Liquid Glass": "Verre liquide",
   "Liquid glass": "Verre liquide",
-  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Harbor slows down or your device gets hot.":
-    "L’analyse faciale en temps réel charge des modèles d’IA sur l’appareil et peut augmenter considérablement l’utilisation de la RAM, du CPU et du GPU pendant la lecture. Désactivez-la si Harbor ralentit ou si votre appareil chauffe.",
+  "Live face scanning loads on-device AI models and can significantly increase RAM, CPU, and GPU usage while playback is active. Turn it off if Pier slows down or your device gets hot.":
+    "L’analyse faciale en temps réel charge des modèles d’IA sur l’appareil et peut augmenter considérablement l’utilisation de la RAM, du CPU et du GPU pendant la lecture. Désactivez-la si Pier ralentit ou si votre appareil chauffe.",
   "Live TV caches": "Caches de TV en direct",
   "Live TV playlists": "Playlists de TV en direct",
   "Look any of them up on Charity Navigator": "Recherchez-les sur Charity Navigator",
-  "Looking for Harbor in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
-    "Vous cherchez Harbor dans votre navigateur, la télécommande sur téléphone ou la télécommande du lecteur de mangas ? Elles se trouvent désormais sur la page Télécommandes.",
+  "Looking for Pier in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
+    "Vous cherchez Pier dans votre navigateur, la télécommande sur téléphone ou la télécommande du lecteur de mangas ? Elles se trouvent désormais sur la page Télécommandes.",
   "Manage subtitle addons in Streaming sources":
     "Gérer les extensions de sous-titres dans Sources de streaming",
   "Managed Plex, Emby, or Jellyfin, running in minutes with no hardware and no Docker.":
@@ -253,19 +253,19 @@ const settingsFill: Record<string, string> = {
   "Month to month, cancel anytime, and you can try the whole thing for $1 for a week.":
     "Abonnement mensuel, résiliable à tout moment, avec accès à l’intégralité du service pendant une semaine pour 1 $.",
   "More picture shaders": "Plus de shaders d’image",
-  "Move Harbor by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
-    "Déplacez Harbor en faisant glisser n’importe quel espace vide d’une page, pas seulement la barre supérieure. Désactivez cette option pour éviter que les clics dans les pages ne déplacent légèrement la fenêtre.",
+  "Move Pier by dragging any empty space on a page, not just the top bar. Leave this off to keep clicks inside pages from nudging the window.":
+    "Déplacez Pier en faisant glisser n’importe quel espace vide d’une page, pas seulement la barre supérieure. Désactivez cette option pour éviter que les clics dans les pages ne déplacent légèrement la fenêtre.",
   "Moved {name} to position {n} of {total}": "{name} déplacé à la position {n} sur {total}",
   "Moving the window": "Déplacement de la fenêtre",
-  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Harbor matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
-    "Nommez chaque fichier image d’après l’identifiant de sa récompense et placez-les dans un fichier .zip, puis utilisez « Importer un pack .zip » ci-dessus. Aucun JSON ni hébergement n’est nécessaire. Harbor associe chaque fichier à sa récompense, le stocke localement, le redimensionne et ignore tout ce qu’il ne reconnaît pas.",
+  'Name each image file after its award ID and put them in a .zip, then use "Import a .zip pack" above. No JSON, no hosting needed. Pier matches each file to its award, stores it locally, resizes it, and skips anything it doesn\'t recognize.':
+    "Nommez chaque fichier image d’après l’identifiant de sa récompense et placez-les dans un fichier .zip, puis utilisez « Importer un pack .zip » ci-dessus. Aucun JSON ni hébergement n’est nécessaire. Pier associe chaque fichier à sa récompense, le stocke localement, le redimensionne et ignore tout ce qu’il ne reconnaît pas.",
   "Native-style hybrid bar": "Barre hybride de style natif",
-  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Harbor. Download the ones you want; Harbor chains them in the right order and applies them in the player.":
-    "Outils neuronaux de mise à l’échelle, d’accentuation et de mappage tonal HDR adaptés à mpv. Chacun est hébergé par son auteur et non intégré à Harbor. Téléchargez ceux que vous souhaitez, Harbor les enchaîne dans le bon ordre et les applique dans le lecteur.",
+  "Neural upscalers, sharpeners, and HDR tone-mapping ported for mpv. Each is hosted by its author, not bundled with Pier. Download the ones you want; Pier chains them in the right order and applies them in the player.":
+    "Outils neuronaux de mise à l’échelle, d’accentuation et de mappage tonal HDR adaptés à mpv. Chacun est hébergé par son auteur et non intégré à Pier. Téléchargez ceux que vous souhaitez, Pier les enchaîne dans le bon ordre et les applique dans le lecteur.",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "Ne jamais communiquer avec le serveur communautaire, dans un sens comme dans l’autre. Aucune recherche n’est effectuée et aucune donnée n’est transmise depuis cet appareil.",
-  "No affiliation, no referral links, and Harbor gets nothing from these. They are just places where money goes further than it does here.":
-    "Aucune affiliation, aucun lien de parrainage, et Harbor n’en tire aucun bénéfice. Ce sont simplement des endroits où votre argent est plus utile qu’ici.",
+  "No affiliation, no referral links, and Pier gets nothing from these. They are just places where money goes further than it does here.":
+    "Aucune affiliation, aucun lien de parrainage, et Pier n’en tire aucun bénéfice. Ce sont simplement des endroits où votre argent est plus utile qu’ici.",
   "No cast photos are available for this title.":
     "Aucune photo de la distribution n’est disponible pour ce titre.",
   "No Docker, no server, nothing to configure.":
@@ -301,14 +301,14 @@ const settingsFill: Record<string, string> = {
     "Compare périodiquement les visages de l’image actuelle à ceux de la distribution pour indiquer qui est à l’écran. Tout se fait sur l’appareil, aucune donnée ne quitte votre machine. Utilise un peu plus de CPU pendant la lecture.",
   "Phone remote": "Télécommande sur téléphone",
   "Phone setup is off": "La configuration par téléphone est désactivée",
-  "Picture shaders run on the bundled mpv engine in the Harbor desktop app. They have no effect in the browser.":
-    "Les shaders d’image fonctionnent avec le moteur mpv intégré à l’application de bureau Harbor. Ils n’ont aucun effet dans le navigateur.",
+  "Picture shaders run on the bundled mpv engine in the Pier desktop app. They have no effect in the browser.":
+    "Les shaders d’image fonctionnent avec le moteur mpv intégré à l’application de bureau Pier. Ils n’ont aucun effet dans le navigateur.",
   "Poster dock magnification": "Agrandissement des affiches du dock",
   "Poster shine on hover": "Reflet sur l’affiche au survol",
   'Posters, logos, and title art load in the first available language from this list, falling back down the order. "Original" uses the title\'s own language. Put your main language first. Needs a TMDB key.':
     "Les affiches, logos et visuels de titre sont chargés dans la première langue disponible de cette liste, en suivant l’ordre défini. « Original » utilise la langue d’origine du titre. Placez votre langue principale en premier. Nécessite une clé TMDB.",
-  "Press OK on a field to type, or use the Harbor remote on your phone.":
-    "Appuyez sur OK dans un champ pour saisir du texte, ou utilisez la télécommande Harbor sur votre téléphone.",
+  "Press OK on a field to type, or use the Pier remote on your phone.":
+    "Appuyez sur OK dans un champ pour saisir du texte, ou utilisez la télécommande Pier sur votre téléphone.",
   "Priority applies once you have two or more stream addons.":
     "La priorité s’applique dès que vous avez au moins deux extensions de streaming.",
   "Private mode": "Mode privé",
@@ -320,8 +320,8 @@ const settingsFill: Record<string, string> = {
   "Rather not set any of this up?": "Vous préférez ne rien configurer ?",
   "Remembered source lists per title. Clears stale results after changing addons or debrid.":
     "Listes de sources mémorisées pour chaque titre. Efface les résultats obsolètes après une modification des extensions ou du service de débridage.",
-  "Remotes are served by the desktop app. Open these settings on your computer's Harbor to get the links.":
-    "Les accès à distance sont fournis par l’application pour ordinateur. Ouvrez ces paramètres dans Harbor sur votre ordinateur pour obtenir les liens.",
+  "Remotes are served by the desktop app. Open these settings on your computer's Pier to get the links.":
+    "Les accès à distance sont fournis par l’application pour ordinateur. Ouvrez ces paramètres dans Pier sur votre ordinateur pour obtenir les liens.",
   "Remove pack": "Supprimer le pack",
   "Replace the saved key": "Remplacer la clé enregistrée",
   "Resolution posters are decoded at. High is sized to your screen with headroom and looks identical to full res while using far less memory; Balanced saves the most; Maximum keeps original resolution.":
@@ -341,7 +341,7 @@ const settingsFill: Record<string, string> = {
   "Second line size": "Taille de la deuxième ligne",
   "Second subtitle language": "Deuxième langue des sous-titres",
   "See what you get": "Voir ce que vous obtenez",
-  "Serve Harbor on your network": "Diffuser Harbor sur votre réseau",
+  "Serve Pier on your network": "Diffuser Pier sur votre réseau",
   "Set up Live TV": "Configurer la TV en direct",
   "Settings storage": "Stockage des paramètres",
   Setup: "Configuration",
@@ -362,12 +362,12 @@ const settingsFill: Record<string, string> = {
     "Les extensions lentes et les sources P2P ont souvent besoin de plus de 10 secondes pour démarrer. Augmentez ce délai si des flux sont ignorés avant d’avoir vraiment eu le temps de démarrer.",
   "Smart resync with speech recognition":
     "Resynchronisation intelligente par reconnaissance vocale",
-  "Smooth motion runs on the bundled mpv engine in the Harbor desktop app. It has no effect in the browser.":
-    "La fluidité des mouvements repose sur le moteur mpv intégré à l’application de bureau Harbor. Elle n’a aucun effet dans le navigateur.",
+  "Smooth motion runs on the bundled mpv engine in the Pier desktop app. It has no effect in the browser.":
+    "La fluidité des mouvements repose sur le moteur mpv intégré à l’application de bureau Pier. Elle n’a aucun effet dans le navigateur.",
   "Soft blur with a floating pill.": "Flou doux avec une pastille flottante.",
   Solid: "Uni",
-  "Sources Harbor flagged as broken. Clear to give them another chance.":
-    "Sources signalées comme défectueuses par Harbor. Effacez la liste pour leur donner une nouvelle chance.",
+  "Sources Pier flagged as broken. Clear to give them another chance.":
+    "Sources signalées comme défectueuses par Pier. Effacez la liste pour leur donner une nouvelle chance.",
   "Start after": "Démarrer après",
   "Storage overview": "Vue d’ensemble du stockage",
   "Stream picker cache": "Cache du sélecteur de flux",
@@ -384,15 +384,15 @@ const settingsFill: Record<string, string> = {
   "Support Harbor": "Soutenir Harbor",
   "Support Stremio": "Soutenir Stremio",
   "Sure?": "Vous êtes sûr ?",
-  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Harbor.":
-    'Les fichiers de SVP sont présents, mais son moteur VapourSynth ne se charge pas ({err}). Cela indique généralement une entrée VapourSynth obsolète ou l’absence de l’environnement d’exécution Microsoft VC++. Réinstallez SVP ou installez la dernière version de "Visual C++ Redistributable (x64)" de Microsoft, puis rouvrez Harbor.',
+  "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Pier.":
+    'Les fichiers de SVP sont présents, mais son moteur VapourSynth ne se charge pas ({err}). Cela indique généralement une entrée VapourSynth obsolète ou l’absence de l’environnement d’exécution Microsoft VC++. Réinstallez SVP ou installez la dernière version de "Visual C++ Redistributable (x64)" de Microsoft, puis rouvrez Pier.',
   "Sync, themes and friends": "Synchronisation, thèmes et amis",
   "The clock appears with the player controls.":
     "L’horloge s’affiche avec les commandes du lecteur.",
   "The languages above all obey your preferred subtitle language order, which lives in the Languages page.":
     "Toutes les langues ci-dessus respectent l’ordre de préférence de vos langues de sous-titres, défini sur la page Langues.",
-  "The operating system draws native window controls, so Harbor cannot change their appearance.":
-    "Le système d’exploitation affiche les commandes de fenêtre natives, Harbor ne peut donc pas modifier leur apparence.",
+  "The operating system draws native window controls, so Pier cannot change their appearance.":
+    "Le système d’exploitation affiche les commandes de fenêtre natives, Pier ne peut donc pas modifier leur apparence.",
   "Time only, with a subtle shadow.": "Heure uniquement, avec une ombre discrète.",
   "TMDB API key": "Clé API TMDB",
   "TMDB did not accept that key.": "TMDB n’a pas accepté cette clé.",
@@ -407,13 +407,13 @@ const settingsFill: Record<string, string> = {
   "True fullscreen covers the whole screen and hides the taskbar. Maximize fills the screen but keeps the taskbar and title bar, so you can still switch apps.":
     "Le plein écran réel couvre tout l’écran et masque la barre des tâches. L’agrandissement remplit l’écran, mais conserve la barre des tâches et la barre de titre pour vous permettre de changer d’application.",
   "Try it for ${n}": "Essayez pendant ${n}",
-  "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Harbor while feeling like your system's own title bar.":
-    "Intégrez discrètement des boutons de fenêtre sobres et natifs dans le coin supérieur, avec des libellés au survol. Sur macOS, ils prennent la forme de pastilles tricolores. Ils se fondent dans Harbor tout en donnant l’impression d’appartenir à la barre de titre de votre système.",
-  "Turn off the native window title bar above to use Harbor's hybrid bar instead.":
-    "Désactivez la barre de titre native ci-dessus pour utiliser à la place la barre hybride de Harbor.",
+  "Tuck clean, native-looking window buttons into the top corner, with hover labels. On macOS they become traffic-light dots. Blends into Pier while feeling like your system's own title bar.":
+    "Intégrez discrètement des boutons de fenêtre sobres et natifs dans le coin supérieur, avec des libellés au survol. Sur macOS, ils prennent la forme de pastilles tricolores. Ils se fondent dans Pier tout en donnant l’impression d’appartenir à la barre de titre de votre système.",
+  "Turn off the native window title bar above to use Pier's hybrid bar instead.":
+    "Désactivez la barre de titre native ci-dessus pour utiliser à la place la barre hybride de Pier.",
   "Turn on phone setup": "Activer la configuration par téléphone",
-  "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Harbor's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":
-    "Transforme le bouton de saison en panneau complet : onglets d’ordre (Diffusion, DVD, Absolu et tous ceux proposés par la série), ainsi qu’un tableau des saisons avec les plages de dates de diffusion et le nombre d’épisodes. Activé par défaut pour les anime via le service TVDB de Harbor, sans clé nécessaire. Ajoutez votre propre clé TVDB pour l’utiliser aussi avec les séries classiques.",
+  "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Pier's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.":
+    "Transforme le bouton de saison en panneau complet : onglets d’ordre (Diffusion, DVD, Absolu et tous ceux proposés par la série), ainsi qu’un tableau des saisons avec les plages de dates de diffusion et le nombre d’épisodes. Activé par défaut pour les anime via le service TVDB de Pier, sans clé nécessaire. Ajoutez votre propre clé TVDB pour l’utiliser aussi avec les séries classiques.",
   "Turns your phone into a remote for this computer: play, pause, seek, volume, and casting, all from the couch. Open the Wi-Fi address on your phone's browser.":
     "Transforme votre téléphone en télécommande pour cet ordinateur : lecture, pause, navigation, volume et diffusion, le tout depuis votre canapé. Ouvrez l’adresse Wi-Fi dans le navigateur de votre téléphone.",
   "Type a key on this TV": "Appuyez sur une touche de ce téléviseur",
@@ -423,27 +423,27 @@ const settingsFill: Record<string, string> = {
   "Use addon order": "Respecter l’ordre des extensions",
   "Use community corrections": "Utiliser les corrections de la communauté",
   "Use liquid glass": "Utiliser le verre liquide",
-  "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Harbor.":
-    "Utilisez le verre liquide pour la pastille de recherche et les flèches de défilement des lignes. Les réglages d’apparence ci-dessous s’appliquent à toutes les surfaces en verre de Harbor.",
+  "Use liquid glass for the search pill and row scroll arrows. The appearance settings below are shared by glass surfaces across Pier.":
+    "Utilisez le verre liquide pour la pastille de recherche et les flèches de défilement des lignes. Les réglages d’apparence ci-dessous s’appliquent à toutes les surfaces en verre de Pier.",
   "Use model": "Utiliser le modèle",
   "Uses your theme's accent color.": "Utilise la couleur d’accentuation de votre thème.",
   "View community award packs": "Afficher les packs de récompenses de la communauté",
   "View community badge packs": "Afficher les packs de badges de la communauté",
   "Watched badge": "Badge Vu",
-  "What fills the hero. Trending is a fresh top list from Harbor, refreshed through the day. Classic uses your own Home rows.":
-    "Ce qui remplit la bannière principale. Tendances affiche un classement récent de Harbor, actualisé tout au long de la journée. Classique utilise vos propres rangées de l’Accueil.",
+  "What fills the hero. Trending is a fresh top list from Pier, refreshed through the day. Classic uses your own Home rows.":
+    "Ce qui remplit la bannière principale. Tendances affiche un classement récent de Pier, actualisé tout au long de la journée. Classique utilise vos propres rangées de l’Accueil.",
   "What fullscreen does": "Action du mode plein écran",
-  "When a subtitle runs early or late, Harbor measures the speech and corrects the timing on its own. Off by default.":
-    "Lorsqu’un sous-titre est en avance ou en retard, Harbor analyse les dialogues et corrige automatiquement la synchronisation. Désactivé par défaut.",
+  "When a subtitle runs early or late, Pier measures the speech and corrects the timing on its own. Off by default.":
+    "Lorsqu’un sous-titre est en avance ou en retard, Pier analyse les dialogues et corrige automatiquement la synchronisation. Désactivé par défaut.",
   'When Esc would close the player, show a quick confirm first. You can tick "Don\'t ask me again" in that prompt to always leave on Esc.':
     "Lorsque la touche Esc doit fermer le lecteur, affiche d’abord une brève demande de confirmation. Vous pouvez cocher « Ne plus me demander » dans cette fenêtre pour toujours quitter avec Esc.",
-  "When Harbor sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.":
-    "Lorsque Harbor reste inactif au premier plan, il fait défiler des décors cinématographiques avec une horloge et les tendances du moment. Un mouvement ou l’appui sur une touche vous ramène à l’écran précédent. Désactivé par défaut.",
+  "When Pier sits idle in the foreground, it drifts through cinematic backdrops with a clock and what's trending. Any movement or key brings you back. Off by default.":
+    "Lorsque Pier reste inactif au premier plan, il fait défiler des décors cinématographiques avec une horloge et les tendances du moment. Un mouvement ou l’appui sur une touche vous ramène à l’écran précédent. Désactivé par défaut.",
   "When you reopen a show you were already browsing, jump straight back to your spot (usually the episode list) instead of starting at the top. The jump happens before the page shows, so there is no flash.":
     "Lorsque vous rouvrez une série que vous aviez déjà parcourue, revenez directement là où vous en étiez (généralement la liste des épisodes) au lieu de repartir du haut. Le repositionnement s’effectue avant l’affichage de la page, sans aucun clignotement.",
   "Where it shows": "Où cela s’affiche",
-  "Who keeps the lights on, what Harbor is built on, and where to put money if you want to.":
-    "Qui fait vivre Harbor, les technologies sur lesquelles il repose et où faire un don si vous le souhaitez.",
+  "Who keeps the lights on, what Pier is built on, and where to put money if you want to.":
+    "Qui fait vivre Pier, les technologies sur lesquelles il repose et où faire un don si vous le souhaitez.",
   "Who keeps this running": "Qui fait tourner tout ça",
   "Who pays for the servers, and where to put money if you want to.":
     "Qui finance les serveurs et où faire un don si vous le souhaitez.",

@@ -23,15 +23,15 @@ const gameHub: Record<string, string> = {
   "games.hub.communityMade": "커뮤니티 제작",
   "games.hub.title": "ROM 핵",
   "games.hub.note":
-    "새로운 모험과 재해석한 명작. 핵을 찾아 저장하고, 패치를 적용한 내 사본을 Harbor에서 즐기세요.",
+    "새로운 모험과 재해석한 명작. 핵을 찾아 저장하고, 패치를 적용한 내 사본을 Pier에서 즐기세요.",
   "games.hub.hacksFor": "{name} 핵",
   "games.hub.baseNote": "이 게임을 바탕으로 커뮤니티가 만든 작품을 만나보세요.",
   "games.hub.how": "ROM 핵 플레이 방법",
   "games.hub.stepFind": "핵 상세 정보를 열어 프로젝트 웹사이트와 필요한 원작을 확인하세요.",
   "games.hub.stepPatch":
-    "원본 ROM과 BPS 또는 IPS 패치를 선택하세요. Harbor가 확인하고 별도 사본으로 저장합니다.",
+    "원본 ROM과 BPS 또는 IPS 패치를 선택하세요. Pier가 확인하고 별도 사본으로 저장합니다.",
   "games.hub.stepPlay":
-    "사본을 라이브러리에 추가하세요. 지원 시스템은 Harbor에서, 나머지는 설정한 에뮬레이터에서 즐기세요.",
+    "사본을 라이브러리에 추가하세요. 지원 시스템은 Pier에서, 나머지는 설정한 에뮬레이터에서 즐기세요.",
   "games.hub.byOriginal": "원본 게임별 핵",
   "games.hub.allHacks": "모든 핵 보기",
   "games.hub.baseUnlisted": "원작 정보 없음",

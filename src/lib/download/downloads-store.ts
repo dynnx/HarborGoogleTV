@@ -607,7 +607,7 @@ export async function completedDownloadById(id: string): Promise<DownloadItem> {
   if (!item || item.status !== "done" || removing.has(id))
     throw new Error("This download is no longer available.");
   if (isPrintReceipt(item))
-    throw new Error("This item opened a PDF print dialog; Harbor has no saved file to open.");
+    throw new Error("This item opened a PDF print dialog; Pier has no saved file to open.");
   const file = await inspectFile(item.path);
   if (!file.exists) throw new Error("The downloaded file is missing or no longer exists.");
   if (!file.isFile) throw new Error("The download path is not a regular file.");

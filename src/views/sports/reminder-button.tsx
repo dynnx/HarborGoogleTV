@@ -88,7 +88,7 @@ export function SportsReminderButton({ game }: { game: SportsGame }) {
           })}{" "}
           · {existing.channels.map((channel) => channelName[channel]).join(" + ")}
           {existing.failed.length > 0 &&
-            ` · ${t("Delivery failed. Retrying while Harbor is open.")}`}
+            ` · ${t("Delivery failed. Retrying while Pier is open.")}`}
         </small>
       )}
       {open && (
@@ -127,7 +127,7 @@ export function SportsReminderButton({ game }: { game: SportsGame }) {
           <p>
             {chosen.map((channel) => channelName[channel]).join(" + ")}
             {chosen.length > 0 && " · "}
-            {t("Keep Harbor open to deliver reminders.")}
+            {t("Keep Pier open to deliver reminders.")}
           </p>
           <button className="sh-button primary" disabled={!chosen.length} onClick={save}>
             {t("Save reminder")}
@@ -145,7 +145,7 @@ export function SportsReminderButton({ game }: { game: SportsGame }) {
           )}
           {denied && (
             <p role="alert">
-              {t("Allow notifications for Harbor in your system settings to receive these.")}
+              {t("Allow notifications for Pier in your system settings to receive these.")}
             </p>
           )}
           {existing && (

@@ -18,27 +18,27 @@ export function OpeningSection() {
     void systemUnlockAvailable().then(setSystem);
   }, []);
   return (
-    <Section title={t("When Harbor opens")}>
+    <Section title={t("When Pier opens")}>
       <SRow
-        title={t("Open Harbor on")}
+        title={t("Open Pier on")}
         description={t("The page you see first.")}
         trailing={
           <Dropdown
             className="w-48 max-w-full"
             value={startPageOf(settings.startPage)}
             onChange={(page) => update({ startPage: page as StartPage })}
-            ariaLabel={t("Open Harbor on")}
+            ariaLabel={t("Open Pier on")}
             options={START_PAGES.map((page) => ({ value: page.key, label: t(page.label) }))}
           />
         }
       />
       <ToggleRow
-        label={t("Lock Harbor")}
+        label={t("Lock Pier")}
         sub={
           system
-            ? t("Asks for Touch ID, your password or your profile's PIN when Harbor opens.")
+            ? t("Asks for Touch ID, your password or your profile's PIN when Pier opens.")
             : hasPin
-              ? t("Asks for your profile's PIN when Harbor opens.")
+              ? t("Asks for your profile's PIN when Pier opens.")
               : t("Give your profile a PIN first.")
         }
         value={settings.appLock && (system || hasPin)}

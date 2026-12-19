@@ -84,7 +84,7 @@ export default {
   "games.league.patchDifference":
     "Estadísticas de build de {patch}; datos de objetos y habilidades de {assets}.",
   "games.league.attribution":
-    "Harbor is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    "Pier is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
   "games.league.tierList": "Lista de niveles",
   "games.league.tierScope": "Clasificatoria solo/dúo · Esmeralda+ · Global",
   "games.league.patchFilter": "Elegir parche",

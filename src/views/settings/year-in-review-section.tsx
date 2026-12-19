@@ -22,12 +22,12 @@ export function YearInReviewSection() {
   return (
     <Section
       title={t("Year in review")}
-      subtitle={t("Counted only on this computer from what you play in Harbor. Nothing is uploaded.")}
+      subtitle={t("Counted only on this computer from what you play in Pier. Nothing is uploaded.")}
     >
       {review.totalMs <= 0 ? (
         <SRow
           title={t("Nothing counted yet")}
-          description={t("Watch something and it will show up here. Harbor starts counting from now.")}
+          description={t("Watch something and it will show up here. Pier starts counting from now.")}
         />
       ) : (
         <>

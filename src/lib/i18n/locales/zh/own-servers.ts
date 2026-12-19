@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "这个地址没有图书或漫画订阅源",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "这个账号无权执行此操作。请联系服务器的管理者。",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "这个地址会把 Harbor 带到别处。请使用浏览器最终打开的地址。",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "这个地址会把 Pier 带到别处。请使用浏览器最终打开的地址。",
   "This feed needs no sign-in":
     "这个订阅源无需登录",
   "This library is empty.":
     "这个库是空的。",
   "This server asks for a username and password":
     "这个服务器需要用户名和密码",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "要使用家里的服务器，请在 Harbor Server 的设置中把 {address} 添加到 HARBOR_ALLOW_HOSTS，然后重新启动。",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "要使用家里的服务器，请在 Pier Server 的设置中把 {address} 添加到 HARBOR_ALLOW_HOSTS，然后重新启动。",
   "Use a username and password instead":
     "改用用户名和密码",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "你的密钥在 Kavita 的“设置”，API Key 中。",
   "Your manga and comics show up in Manga and your books in eBooks":
     "你的漫画会显示在“漫画”中，你的书会显示在“电子书”中",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "你的密码只用于登录，Harbor 不会保存。",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "你的密码只用于登录，Pier 不会保存。",
   "Your sign-in has ended. Sign in again in Settings.":
     "你的登录已失效。请在“设置”中重新登录。",
 };

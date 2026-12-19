@@ -216,7 +216,7 @@ async function request(
     case "hello":
       return;
     default:
-      throw new Error(`Not available in Harbor: ${r.op}`);
+      throw new Error(`Not available in Pier: ${r.op}`);
   }
 }
 

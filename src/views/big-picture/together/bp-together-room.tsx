@@ -87,7 +87,7 @@ export function BpTogetherRoom() {
       {relayOutdated && (
         <p className={NOTE}>
           {t(
-            "This relay is out of date. Deploy it again from Harbor on your computer to keep everyone in step.",
+            "This relay is out of date. Deploy it again from Pier on your computer to keep everyone in step.",
           )}
         </p>
       )}
@@ -183,7 +183,7 @@ export function BpTogetherRoom() {
       {participants.length === 1 && state === "joined" && (
         <p className={NOTE}>
           {t(
-            "Share the code so others can join. They can type it in Harbor on a TV, a phone or a computer. If you expected someone here, check the code.",
+            "Share the code so others can join. They can type it in Pier on a TV, a phone or a computer. If you expected someone here, check the code.",
           )}
         </p>
       )}

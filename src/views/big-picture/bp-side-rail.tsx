@@ -79,14 +79,7 @@ export function RailBrand({ mark }: { mark?: string | null }) {
           transform: "translateY(2px)",
         }}
       >
-        Harb
-        <span
-          className="inline-block"
-          style={{ transform: "rotate(7deg)", transformOrigin: "50% 65%" }}
-        >
-          o
-        </span>
-        r
+        Pier
       </span>
     </div>
   );

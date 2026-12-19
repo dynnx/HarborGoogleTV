@@ -14,14 +14,14 @@ const pickerModern: Record<string, string> = {
   "{ready} ready to start at once": "Gotowe do natychmiastowego startu: {ready}",
   "No source matches these filters.": "Żadne źródło nie pasuje do tych filtrów.",
   "None of the {n} sources match these filters.": "Żadne z {n} źródeł nie pasuje do tych filtrów.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "Wybór Harbor to {name} w {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "Przy tych filtrach wybór Harbor to {name} w {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Wybór Harbor pochodzi z {addon}, w {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Przy tych filtrach wybór Harbor pochodzi z {addon}, w {resolution}, {size}.",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "Wybór Pier to {name} w {resolution}, {size}.",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "Przy tych filtrach wybór Pier to {name} w {resolution}, {size}.",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Wybór Pier pochodzi z {addon}, w {resolution}, {size}.",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Przy tych filtrach wybór Pier pochodzi z {addon}, w {resolution}, {size}.",
   "unknown quality": "nieznanej jakości",
   "size unknown": "rozmiar nieznany",
   "Played last time.": "Odtwarzane ostatnim razem.",
@@ -38,7 +38,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Paczka.",
   "With {first} and {second}.": "Z {first} i {second}.",
   "With {format}.": "Z {format}.",
-  "In Harbor ranking order.": "W kolejności rankingu Harbor.",
+  "In Pier ranking order.": "W kolejności rankingu Pier.",
   "In addon order.": "W kolejności dodatków.",
   "In Watch Together order, the host's source first.":
     "W kolejności Watch Together, źródło gospodarza jako pierwsze.",
@@ -51,20 +51,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Posortowano według seedów, od najmniejszej liczby.",
   "Sorted by size, largest first.": "Posortowano według rozmiaru, od największego.",
   "Sorted by size, smallest first.": "Posortowano według rozmiaru, od najmniejszego.",
-  "Back to Harbor ranking": "Wróć do rankingu Harbor",
+  "Back to Pier ranking": "Wróć do rankingu Pier",
   "Back to addon order": "Wróć do kolejności dodatków",
   "Back to Watch Together order": "Wróć do kolejności Watch Together",
   "The list has changed.": "Lista się zmieniła.",
   Seeders: "Seedy",
-  "Harbor's pick": "Wybór Harbor",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern umieszcza obraz i filtry z boku, a wszystkie źródła na jednej liście, którą sortujesz nagłówkami kolumn.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "W Harbor Modern pokazuje pełne nazwy plików, a tam, gdzie nie ma nazwy pliku, cały opis dodatku.",
+  "Pier's pick": "Wybór Pier",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "Pier Modern umieszcza obraz i filtry z boku, a wszystkie źródła na jednej liście, którą sortujesz nagłówkami kolumn.",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "W Pier Modern pokazuje pełne nazwy plików, a tam, gdzie nie ma nazwy pliku, cały opis dodatku.",
   "Artwork behind the picker": "Grafika za selektorem",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "Płynnie wyświetla grafikę tytułu za całym selektorem. Tylko w Harbor Modern.",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "Płynnie wyświetla grafikę tytułu za całym selektorem. Tylko w Pier Modern.",
 };
 
 export default pickerModern;

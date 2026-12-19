@@ -82,7 +82,7 @@ export function TraktPanel() {
       ) : (
         <Section
           title={t("Your Trakt account")}
-          subtitle={t("Harbor scrobbles your playback to Trakt and keeps your watchlist in sync.")}
+          subtitle={t("Pier scrobbles your playback to Trakt and keeps your watchlist in sync.")}
         >
           <TrackerIdentity
             logo={traktLogo}
@@ -97,8 +97,8 @@ export function TraktPanel() {
           />
           {traktAvatar && (
             <ToggleRow
-              label={t("Use my Trakt avatar as my Harbor avatar")}
-              sub={t("Wear your Trakt profile picture across Harbor instead of the default.")}
+              label={t("Use my Trakt avatar as my Pier avatar")}
+              sub={t("Wear your Trakt profile picture across Pier instead of the default.")}
               value={settings.useTraktAvatar}
               onChange={toggleTraktAvatar}
             />
@@ -141,7 +141,7 @@ export function TraktPanel() {
         <Section
           title={t("Move your watchlist")}
           subtitle={t(
-            "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor.",
+            "Copy your Pier watchlist over to Trakt, or pull your Trakt watchlist into Pier.",
           )}
         >
           <WatchlistSync />

@@ -216,7 +216,7 @@ export function BpStudioRail({
         {floats ? (
           <div data-bp-menu-brand>
             {mark ? <img src={mark} alt="" draggable={false} /> : <HarborMark />}
-            Harbor
+            Pier
           </div>
         ) : (
           <RailBrand mark={mark} />

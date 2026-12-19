@@ -32,13 +32,13 @@ import java.security.MessageDigest
 import java.util.concurrent.Executors
 
 /**
- * Updates Harbor from its own GitHub releases (src/lib/tv-update decides which).
+ * Updates Pier from its own GitHub releases (src/lib/tv-update decides which).
  * Downloads one APK into app storage, checks it is this app signed with this
  * app's key, then hands it to PackageInstaller. The stick's storage is slow, so
  * every write is held to [RATE] bytes a second and done in small pieces.
  *
  * Only the app's own origin may talk to it, and it only ever fetches from
- * dynnx/HarborGoogleTV's release files.
+ * dynnx/pier-google-tv's release files.
  */
 class HarborUpdate(private val activity: Activity, web: WebView) {
   private val app = activity.applicationContext
@@ -104,7 +104,7 @@ class HarborUpdate(private val activity: Activity, web: WebView) {
         if (busy) return send(failed("busy", "An update is already downloading."))
         val tag = m.getString("tag")
         val asset = m.getString("asset")
-        if (!TAG.matches(tag) || asset !in ASSETS) return send(failed("bad-request", "Not a Harbor release."))
+        if (!TAG.matches(tag) || asset !in ASSETS) return send(failed("bad-request", "Not a Pier release."))
         busy = true
         cancelled = false
         verified = null
@@ -167,7 +167,7 @@ class HarborUpdate(private val activity: Activity, web: WebView) {
     if (dir.usableSpace < need) return send(failed("space", "Not enough free space on this TV."))
     val file = File(dir, asset)
     val digest = MessageDigest.getInstance("SHA-256")
-    val url = URL("https://github.com/dynnx/HarborGoogleTV/releases/download/$tag/$asset")
+    val url = URL("https://github.com/dynnx/pier-google-tv/releases/download/$tag/$asset")
     val conn = url.openConnection() as HttpURLConnection
     try {
       conn.connectTimeout = 20_000
@@ -227,11 +227,11 @@ class HarborUpdate(private val activity: Activity, web: WebView) {
       ?: return "The download is not an Android app."
     if (apk.packageName != app.packageName) return "The download is a different app."
     val me = installed()
-    if (versionCode(apk) < versionCode(me)) return "The download is older than this Harbor."
+    if (versionCode(apk) < versionCode(me)) return "The download is older than this Pier."
     val mine = currentCerts(me)
     val theirs = allCerts(apk)
     if (mine.isEmpty() || theirs.isEmpty() || !theirs.containsAll(mine)) {
-      return "The download is signed with a different key than this Harbor. Install it by hand."
+      return "The download is signed with a different key than this Pier. Install it by hand."
     }
     return null
   }
@@ -306,9 +306,10 @@ class HarborUpdate(private val activity: Activity, web: WebView) {
   }
 
   companion object {
-    private const val ASSET_32 = "HarborGoogleTV.apk"
-    private const val ASSET_64 = "HarborGoogleTV-64bit.apk"
-    private val ASSETS = setOf(ASSET_32, ASSET_64)
+    private const val ASSET_32 = "Pier-GoogleTV.apk"
+    private const val ASSET_64 = "Pier-GoogleTV-64bit.apk"
+    // Releases up to 1.3.2 have only the last two; the page picks a Pier file when there is one.
+    private val ASSETS = setOf(ASSET_32, ASSET_64, "HarborGoogleTV.apk", "HarborGoogleTV-64bit.apk")
     private val TAG = Regex("^v\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}(-beta\\.\\d{1,4})?$")
     private const val RATE = 4L * 1024 * 1024
     private const val CHUNK = 64 * 1024

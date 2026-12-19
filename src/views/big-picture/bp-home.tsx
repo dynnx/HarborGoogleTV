@@ -175,7 +175,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
           icon={<WifiOff size={28} strokeWidth={1.8} />}
           title={t("Couldn't load your catalogs")}
           description={t(
-            "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
+            "Pier couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
           )}
           action={
             <BpsButton tone="primary" autofocus onSelect={() => goBigPictureTab("settings")}>
@@ -191,7 +191,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
         </h2>
         <p className="max-w-md text-[clamp(13px,1.85vh,21px)] text-ink-muted">
           {t(
-            "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
+            "Pier couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
           )}
         </p>
       </div>

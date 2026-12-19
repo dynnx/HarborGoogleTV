@@ -70,7 +70,7 @@ function harness(initialKey = "rfk_original_fixture") {
   };
 }
 
-test("bulk watched lookup skips Refract after an account replacement, preserving Harbor state", async () => {
+test("bulk watched lookup skips Refract after an account replacement, preserving Pier state", async () => {
   const h = harness();
   const marking = h.mark();
   h.setKey("rfk_replacement_fixture");

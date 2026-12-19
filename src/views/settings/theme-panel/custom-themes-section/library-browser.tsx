@@ -167,7 +167,7 @@ export function LibraryBrowser({
                   </BrowserSection>
                 )}
                 {builtIn.length > 0 && (
-                  <BrowserSection title="Built-in" subtitle="Ships with Harbor. Always available.">
+                  <BrowserSection title="Built-in" subtitle="Ships with Pier. Always available.">
                     <BrowserGrid
                       entries={builtIn}
                       activeId={activeId}

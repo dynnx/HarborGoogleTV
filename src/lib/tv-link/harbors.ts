@@ -45,7 +45,7 @@ export function readHarbors(rows: unknown, ownId: string): Harbor[] {
     if (!id || !host || id === ownId || !Number.isInteger(port) || port < 1 || port > 65535)
       continue;
     const kind = kindOf(r?.kind);
-    found.set(id, { id, name: cleanText(r?.name, 60) ?? "Harbor", kind, host, port });
+    found.set(id, { id, name: cleanText(r?.name, 60) ?? "Pier", kind, host, port });
   }
   return [...found.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -88,7 +88,7 @@ const network: Network = {
   save: (value) => setSecret(TOKENS_KEY, value),
 };
 
-const OFFLINE = "{name} isn't answering. Check that Harbor is open there.";
+const OFFLINE = "{name} isn't answering. Check that Pier is open there.";
 
 const PROBLEMS: Record<string, string> = {
   busy: "Another device is being paired with {name} right now. Try again in a moment.",
@@ -101,7 +101,7 @@ const PROBLEMS: Record<string, string> = {
 
 /** Finds other Harbors at home, pairs with one once, and sends titles to it. */
 export class HarborSender {
-  private name = "Harbor";
+  private name = "Pier";
   private readonly net: Network;
 
   constructor(net: Network = network) {

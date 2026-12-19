@@ -23,7 +23,7 @@ export function downloadConfirmation(
       ? t("Cancel {count} downloads? Partial files are kept.\n\n{scope}", { count, scope })
       : receiptOnly
         ? t(
-            "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.",
+            "Remove {count} PDF print records from Downloads? Pier did not save these PDF files.",
             { count },
           )
         : t(

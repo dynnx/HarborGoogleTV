@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "Tidak ada feed buku atau komik di alamat ini",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Akun ini tidak diizinkan melakukannya. Tanyakan kepada pengelola server.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Alamat ini mengarahkan Harbor ke tempat lain. Gunakan alamat tujuan akhir di browser Anda.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Alamat ini mengarahkan Pier ke tempat lain. Gunakan alamat tujuan akhir di browser Anda.",
   "This feed needs no sign-in":
     "Feed ini tidak memerlukan login",
   "This library is empty.":
     "Perpustakaan ini kosong.",
   "This server asks for a username and password":
     "Server ini meminta nama pengguna dan kata sandi",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Untuk memakai server di rumah Anda, tambahkan {address} ke HARBOR_ALLOW_HOSTS di pengaturan Harbor Server lalu mulai ulang.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Untuk memakai server di rumah Anda, tambahkan {address} ke HARBOR_ALLOW_HOSTS di pengaturan Pier Server lalu mulai ulang.",
   "Use a username and password instead":
     "Gunakan nama pengguna dan kata sandi saja",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Kunci Anda ada di Kavita, di Pengaturan, API Key.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Manga dan komik Anda muncul di Manga dan buku Anda di eBook",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Kata sandi Anda hanya dipakai untuk masuk. Harbor tidak menyimpannya.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Kata sandi Anda hanya dipakai untuk masuk. Pier tidak menyimpannya.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Login Anda sudah berakhir. Masuk lagi di Pengaturan.",
 };

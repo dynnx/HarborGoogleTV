@@ -10,7 +10,7 @@ import {
   parseReleaseBody,
 } from "../src/lib/updater/github-release-format.ts";
 
-const BETA_BODY = `# Harbor v1.0.1 Beta
+const BETA_BODY = `# Pier v1.0.1 Beta
 
 This release adds a redesigned Season Explorer with TVDB anime support.
 
@@ -31,11 +31,11 @@ This release adds a redesigned Season Explorer with TVDB anime support.
 * **Chapter &amp; Timeline:** Improved \`mpv\` handling with <br> chapter markers.
 `;
 
-const STABLE_BODY = `# Harbor has set sail once again! We are happy to have you aboard.
+const STABLE_BODY = `# Pier has set sail once again! We are happy to have you aboard.
 
 ### Mac and linux builds will come soon, as will fixes.
 
-## Harbor Patch Notes
+## Pier Patch Notes
 
 ### 🎵 Music & Spotify Integration
 
@@ -51,8 +51,8 @@ test("maps a GitHub release tag to an app version and channel", () => {
 });
 
 test("turns release markdown into rich note sections", () => {
-  const note = parseReleaseBody(BETA_BODY, "Harbor v1.0.1 Beta");
-  assert.equal(note.title, "Harbor v1.0.1 Beta");
+  const note = parseReleaseBody(BETA_BODY, "Pier v1.0.1 Beta");
+  assert.equal(note.title, "Pier v1.0.1 Beta");
   assert.equal(
     note.intro,
     "This release adds a redesigned Season Explorer with TVDB anime support.",
@@ -68,7 +68,7 @@ test("turns release markdown into rich note sections", () => {
 });
 
 test("flattens nested bullets and removes inline markdown", () => {
-  const note = parseReleaseBody(BETA_BODY, "Harbor v1.0.1 Beta");
+  const note = parseReleaseBody(BETA_BODY, "Pier v1.0.1 Beta");
   assert.deepEqual(note.sections?.[1].items, [
     '"More Like This" End Screen: Recommendations appear near the end of playback.',
     "Corner Mini-Player: Your video shrinks into a corner mini-player.",
@@ -82,7 +82,7 @@ test("keeps prose from empty headings and drops generic headings", () => {
   assert.equal(note.title, "1.0.0 Preliminary Beta");
   assert.equal(
     note.intro,
-    "Harbor has set sail once again! We are happy to have you aboard. Mac and linux builds will come soon, as will fixes.",
+    "Pier has set sail once again! We are happy to have you aboard. Mac and linux builds will come soon, as will fixes.",
   );
   assert.deepEqual(
     note.sections?.map((section) => section.heading),
@@ -96,7 +96,7 @@ test("keeps prose from empty headings and drops generic headings", () => {
 test("builds a version entry with installers from release assets", () => {
   const parsed = parseGithubRelease({
     tag_name: "v1.0.1-beta",
-    name: "Harbor v1.0.1 Beta",
+    name: "Pier v1.0.1 Beta",
     body: BETA_BODY,
     published_at: "2026-10-21T20:50:02Z",
     prerelease: false,
@@ -127,13 +127,13 @@ test("builds a version entry with installers from release assets", () => {
     parsed?.summary,
     "This release adds a redesigned Season Explorer with TVDB anime support.",
   );
-  assert.equal(parsed?.note.title, "Harbor v1.0.1 Beta");
+  assert.equal(parsed?.note.title, "Pier v1.0.1 Beta");
 });
 
 test("Modify selects the installed version, never a newer release", () => {
   const beta = parseGithubRelease({
     tag_name: "v1.0.1-beta",
-    name: "Harbor v1.0.1 Beta",
+    name: "Pier v1.0.1 Beta",
     body: BETA_BODY,
     assets: [
       {
@@ -148,7 +148,7 @@ test("Modify selects the installed version, never a newer release", () => {
   });
   const stable = parseGithubRelease({
     tag_name: "v1.0.0",
-    name: "Harbor 1.0.0",
+    name: "Pier 1.0.0",
     body: STABLE_BODY,
     assets: [
       {
@@ -159,7 +159,7 @@ test("Modify selects the installed version, never a newer release", () => {
   });
   const stable101 = parseGithubRelease({
     tag_name: "v1.0.1",
-    name: "Harbor 1.0.1",
+    name: "Pier 1.0.1",
     body: BETA_BODY,
     assets: [
       {
@@ -187,21 +187,21 @@ test("ignores utility releases and keeps the newest release per version", () => 
   const releases = [
     parseGithubRelease({
       tag_name: "v1.0.1-beta",
-      name: "Harbor v1.0.1 Beta",
+      name: "Pier v1.0.1 Beta",
       body: BETA_BODY,
       published_at: "2026-10-20T00:00:00Z",
       assets: [],
     }),
     parseGithubRelease({
       tag_name: "v1.0.1",
-      name: "Harbor 1.0.1",
+      name: "Pier 1.0.1",
       body: BETA_BODY,
       published_at: "2026-10-22T00:00:00Z",
       assets: [],
     }),
     parseGithubRelease({
       tag_name: "v1.0.0",
-      name: "Harbor 1.0.0",
+      name: "Pier 1.0.0",
       body: STABLE_BODY,
       published_at: "2026-10-19T00:00:00Z",
       assets: [],

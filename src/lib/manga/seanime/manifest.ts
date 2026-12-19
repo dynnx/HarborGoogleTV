@@ -87,13 +87,13 @@ export function parseSeanimeManifest(raw: unknown, manifestUrl: string): Seanime
 
 /** Why this extension can't run here, or null when it can. Shown as it is. */
 export function seanimeProblem(manifest: SeanimeManifest): string | null {
-  if (manifest.type !== "manga-provider") return "Harbor runs manga extensions only.";
+  if (manifest.type !== "manga-provider") return "Pier runs manga extensions only.";
   if (manifest.language !== "javascript" && manifest.language !== "typescript")
-    return "This extension is written in a language Harbor can't run.";
+    return "This extension is written in a language Pier can't run.";
   if (manifest.development) return "This is a development copy, which can't be installed.";
   if (!VALID_ID.test(manifest.id)) return "The extension's manifest has an invalid id.";
   if (manifest.requiresConfig && manifest.fields.some((field) => !field.default))
-    return "This extension needs settings of its own, which Harbor can't enter yet.";
+    return "This extension needs settings of its own, which Pier can't enter yet.";
   return null;
 }
 

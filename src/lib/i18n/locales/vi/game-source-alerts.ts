@@ -4,12 +4,12 @@ export default {
   "games.sourceAlerts.on": "Đã bật thông báo",
   "games.sourceAlerts.found": "Đã tìm thấy bản phát hành",
   "games.sourceAlerts.note":
-    "Kiểm tra nguồn đã bật mỗi 30 phút khi Harbor đang mở. Cảnh báo xuất hiện trong Thông báo.",
+    "Kiểm tra nguồn đã bật mỗi 30 phút khi Pier đang mở. Cảnh báo xuất hiện trong Thông báo.",
   "games.sourceAlerts.noSources":
     "Thêm hoặc bật một nguồn để bắt đầu kiểm tra. Cảnh báo của bạn vẫn được lưu.",
   "games.sourceAlerts.foundNote":
     "Đã tìm thấy bản phát hành khớp. Xem phiên bản và tệp trong Các bản phát hành có sẵn.",
-  "games.sourceAlerts.retryNote": "Không thể kiểm tra một số nguồn. Harbor sẽ tự động thử lại.",
+  "games.sourceAlerts.retryNote": "Không thể kiểm tra một số nguồn. Pier sẽ tự động thử lại.",
   "games.sourceAlerts.storage":
     "Không thể lưu hoặc đọc cảnh báo này. Kiểm tra bộ nhớ cục bộ và thử lại.",
   "games.sourceAlerts.limit":

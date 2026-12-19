@@ -71,8 +71,8 @@ function SignedOut() {
         </div>
         <p className={ROW_DESC}>
           {copied
-            ? t("Copied. Paste it on GitHub; Harbor goes on by itself.")
-            : t("Harbor goes on by itself once GitHub has said yes.")}
+            ? t("Copied. Paste it on GitHub; Pier goes on by itself.")
+            : t("Pier goes on by itself once GitHub has said yes.")}
         </p>
       </div>
     );
@@ -110,7 +110,7 @@ function SignedOut() {
       <p className={`max-w-[62ch] ${ROW_DESC}`}>
         {reachable
           ? `${t("Everything is kept in a secret gist of your own GitHub account.")} ${t(KEYS_LOCKED)}`
-          : t("Signing in works in the Harbor app, not on this web page.")}
+          : t("Signing in works in the Pier app, not on this web page.")}
       </p>
     </div>
   );

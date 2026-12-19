@@ -5,8 +5,8 @@ const queueSubscriptions: Record<string, string> = {
   "Auto-added shows": "مسلسلات الإضافة التلقائية",
   "{count} shows": "{count} مسلسلات",
   "Could not save your changes. Try again.": "تعذر حفظ تغييراتك. حاول مجددًا.",
-  "New episodes are added while Harbor is open. Removing a show here keeps episodes already in your queue.":
-    "تُضاف الحلقات الجديدة أثناء تشغيل Harbor. إزالة مسلسل هنا لا تحذف الحلقات الموجودة في قائمة الانتظار.",
+  "New episodes are added while Pier is open. Removing a show here keeps episodes already in your queue.":
+    "تُضاف الحلقات الجديدة أثناء تشغيل Pier. إزالة مسلسل هنا لا تحذف الحلقات الموجودة في قائمة الانتظار.",
   "Search auto-added shows": "البحث في مسلسلات الإضافة التلقائية",
   "Select visible": "تحديد النتائج الظاهرة",
   "Remove selected": "إزالة المحدد",

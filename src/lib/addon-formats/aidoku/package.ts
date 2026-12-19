@@ -92,12 +92,12 @@ export function packageProblem(source: AidokuPackage, shape: ModuleShape): strin
   if (REQUIRED.some((e) => !shape.exports.includes(e)))
     return `${name} is made for an older version of Aidoku and can't run here.`;
   if (shape.imports.some((i) => i.startsWith("js.webview")))
-    return `${name} needs a hidden web browser to read its site, which Harbor doesn't give to add-ons.`;
+    return `${name} needs a hidden web browser to read its site, which Pier doesn't give to add-ons.`;
   if (source.config.requiresAuth === true)
-    return `${name} only works after signing in to its site, which Harbor can't do yet.`;
+    return `${name} only works after signing in to its site, which Pier can't do yet.`;
   const drawing = ["canvas.fill", "canvas.stroke", "canvas.draw_text"];
   if (shape.imports.some((i) => drawing.includes(i)))
-    return `${name} draws its own pages, which Harbor can't do yet.`;
+    return `${name} draws its own pages, which Pier can't do yet.`;
   return null;
 }
 

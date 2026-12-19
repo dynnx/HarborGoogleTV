@@ -14,11 +14,11 @@ export function PairedComputersSection() {
   return (
     <Section
       title={t("Paired computers")}
-      subtitle={t("These computers paired with this Harbor and can send it titles with Play on.")}
+      subtitle={t("These computers paired with this Pier and can send it titles with Play on.")}
     >
       {peers.length === 0 ? (
         <p className={`max-w-[70ch] ${ROW_DESC}`}>
-          {t("No computer has paired with this Harbor yet.")}
+          {t("No computer has paired with this Pier yet.")}
         </p>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -32,7 +32,7 @@ export function PairedComputersSection() {
                   {peer.name || t("Another computer")}
                 </p>
                 <p className="truncate text-[13px] text-ink-subtle">
-                  {[platformLabel(peer.platform), peer.version ? `Harbor ${peer.version}` : ""]
+                  {[platformLabel(peer.platform), peer.version ? `Pier ${peer.version}` : ""]
                     .filter(Boolean)
                     .join(" / ")}
                 </p>

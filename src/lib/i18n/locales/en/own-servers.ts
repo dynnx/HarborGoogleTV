@@ -32,13 +32,13 @@ const ownServers: Record<string, string> = {
     "There is no book or comic feed at this address",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "This account is not allowed to do that. Ask whoever runs the server.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "This address sends Harbor somewhere else. Use the address your browser ends up on.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "This address sends Pier somewhere else. Use the address your browser ends up on.",
   "This feed needs no sign-in": "This feed needs no sign-in",
   "This library is empty.": "This library is empty.",
   "This server asks for a username and password": "This server asks for a username and password",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.",
   "Use a username and password instead": "Use a username and password instead",
   "Use an API key instead": "Use an API key instead",
   "Where you stopped listening is kept on your server.":
@@ -53,8 +53,8 @@ const ownServers: Record<string, string> = {
     "Your key is in Kavita under Settings, API Key.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Your manga and comics show up in Manga and your books in eBooks",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Your password is only used to sign in. Harbor does not keep it.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Your password is only used to sign in. Pier does not keep it.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Your sign-in has ended. Sign in again in Settings.",
 };

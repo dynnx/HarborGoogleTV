@@ -32,7 +32,7 @@ export function BootRecovery({
         role="alert"
         className="w-full max-w-md rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl"
       >
-        <h1 className="text-lg font-semibold">Harbor could not finish starting</h1>
+        <h1 className="text-lg font-semibold">Pier could not finish starting</h1>
         <p className="mt-2 text-sm leading-6 text-white/70">
           Your account data is still loading. Retry in a moment.
         </p>
@@ -43,7 +43,7 @@ export function BootRecovery({
         >
           Retry
         </button>
-        <p className="mt-4 text-xs text-white/40">If this keeps happening, restart Harbor.</p>
+        <p className="mt-4 text-xs text-white/40">If this keeps happening, restart Pier.</p>
       </div>
     </div>
   );

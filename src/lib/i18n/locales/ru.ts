@@ -194,7 +194,7 @@ const ru: Record<string, string> = {
   "games.download.storage.estimate":
     "Некоторые существующие файлы ещё не проверены. Необходимый объём места может быть меньше.",
   "games.download.storage.unknown": "Размер неизвестен: {count} файлов",
-  "games.download.storage.other": "Зарезервировано другими операциями Harbor: {size}",
+  "games.download.storage.other": "Зарезервировано другими операциями Pier: {size}",
   "games.download.storage.shortfall": "Нужно ещё {size} места",
   "games.download.state.retrying": "Повторное подключение",
   "games.download.queueOrder": "Место в очереди: {position}",
@@ -414,7 +414,7 @@ const ru: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Раздавать торрент",
   "games.torrent.share.note":
-    "Раздавайте проверенные файлы другим участникам. Остановка при достижении любого лимита или закрытии Harbor. Остановите раздачу перед изменением файлов.",
+    "Раздавайте проверенные файлы другим участникам. Остановка при достижении любого лимита или закрытии Pier. Остановите раздачу перед изменением файлов.",
   "games.torrent.share.upload": "Лимит отдачи (КБ/с)",
   "games.torrent.share.ratio": "Коэффициент отдачи (1–10)",
   "games.torrent.share.minutes": "Лимит времени (минуты)",
@@ -446,16 +446,16 @@ const ru: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Синхронизация с Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "Синхронизируйте историю просмотров и изменения списка «Хочу посмотреть» в Harbor с Refract.",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "Синхронизируйте историю просмотров и изменения списка «Хочу посмотреть» в Pier с Refract.",
   "Refract personal API key": "Личный API-ключ Refract",
   "Verifying...": "Проверка…",
   "Connect Refract": "Подключить Refract",
-  "Refract key saved in Harbor's secret store":
-    "Ключ Refract сохранён в защищённом хранилище Harbor",
+  "Refract key saved in Pier's secret store":
+    "Ключ Refract сохранён в защищённом хранилище Pier",
   "Sync watched history and watchlist": "Синхронизировать историю просмотров и список просмотра",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Отправляйте историю просмотров и изменения списка просмотра из Harbor в Refract. Синхронизируется только основной профиль Harbor.",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Отправляйте историю просмотров и изменения списка просмотра из Pier в Refract. Синхронизируется только основной профиль Pier.",
   "Retry pending watches": "Повторить отправку ожидающих записей о просмотрах",
   "Disconnect Refract": "Отключить Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -468,9 +468,9 @@ const ru: Record<string, string> = {
   "Automatic watch threshold": "Порог автоматической записи просмотра",
   "After {count} minutes": "Через {count} мин.",
   "{count}% (default)": "{count}% (по умолчанию)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Записывайте фильм или эпизод в Refract, когда воспроизведение достигнет выбранного времени или процента. Перемотка за порог также учитывается. Ранняя запись отмечает контент как просмотренный, а не частично просмотренный. Порог завершения просмотра в Harbor не изменяется.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: хочу посмотреть",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "Записывайте фильм или эпизод в Refract, когда воспроизведение достигнет выбранного времени или процента. Перемотка за порог также учитывается. Ранняя запись отмечает контент как просмотренный, а не частично просмотренный. Порог завершения просмотра в Pier не изменяется.",
+  "Pier → Refract Plan to Watch": "Pier → Refract: хочу посмотреть",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Добавление и удаление элементов списка просмотра отправляется автоматически, пока синхронизация включена. Требуется разрешение library:write; при необходимости подключитесь заново с обновлённым ключом. Существующая история Refract и другие статусы библиотеки сохраняются.",
   "{sent} sent · {pending} pending · {failed} unmatched":

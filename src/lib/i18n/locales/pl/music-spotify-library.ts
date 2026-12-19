@@ -4,19 +4,19 @@ const musicSpotifyLibrary: Record<string, string> = {
   "music.spotifyLibrary.connect": "Połącz Spotify",
   "music.spotifyLibrary.liked": "Polubione utwory",
   "music.spotifyLibrary.playlists": "Playlisty Spotify",
-  "music.spotifyLibrary.harbor": "Playlisty Harbor",
+  "music.spotifyLibrary.harbor": "Playlisty Pier",
   "music.spotifyLibrary.back": "Wróć do biblioteki Spotify",
-  "music.spotifyLibrary.import": "Importuj do Harbor",
+  "music.spotifyLibrary.import": "Importuj do Pier",
   "music.spotifyLibrary.importBody":
-    "Zapisz kopię tej listy w Harbor. Utwory nadal będą odtwarzane ze swojego źródła muzyki.",
+    "Zapisz kopię tej listy w Pier. Utwory nadal będą odtwarzane ze swojego źródła muzyki.",
   "music.spotifyLibrary.importing": "Odczytywanie utworów: {count}…",
   "music.spotifyLibrary.imported": "Zaimportowano {count} utworów do {name}.",
   "music.spotifyLibrary.skipped":
-    "Pominięto {count} pozycji, których Harbor nie może zaimportować.",
+    "Pominięto {count} pozycji, których Pier nie może zaimportować.",
   "music.spotifyLibrary.loaded": "{count} z {total}",
   "music.spotifyLibrary.empty": "Ta kolekcja Spotify jest jeszcze pusta.",
   "music.spotifyLibrary.noImportable":
-    "Ta kolekcja nie zawiera utworów, które Harbor może zaimportować.",
+    "Ta kolekcja nie zawiera utworów, które Pier może zaimportować.",
   "music.spotifyLibrary.error":
     "Spotify nie udało się zrealizować żądania. Sprawdź połączenie i spróbuj ponownie.",
   "music.spotifyLibrary.permission": "Połącz Spotify ponownie, aby zezwolić na zmiany playlist.",

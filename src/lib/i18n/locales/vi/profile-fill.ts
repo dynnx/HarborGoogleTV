@@ -50,8 +50,8 @@ const profileFill: Record<string, string> = {
   "Could not remove your rating": "Không thể xóa điểm đánh giá",
   "Couldn't reach Harbor, check your connection":
     "Không thể kết nối với Harbor, hãy kiểm tra kết nối",
-  "Harbor is having trouble, try again in a moment":
-    "Harbor đang gặp sự cố, hãy thử lại sau giây lát",
+  "Pier is having trouble, try again in a moment":
+    "Pier đang gặp sự cố, hãy thử lại sau giây lát",
   "Move or hide your cards": "Di chuyển hoặc ẩn các thẻ",
   "Watch time": "Thời gian xem",
   Lists: "Danh sách",
@@ -98,10 +98,10 @@ const profileFill: Record<string, string> = {
     "Tìm theo tên định danh hoặc tên để thêm người vào nhóm này.",
   "Unlike list": "Bỏ thích danh sách",
   "Like list": "Thích danh sách",
-  "Harbor list": "Danh sách Harbor",
+  "Pier list": "Danh sách Pier",
   "Share list": "Chia sẻ danh sách",
   "List link": "Liên kết danh sách",
-  "{title} on Harbor": "{title} trên Harbor",
+  "{title} on Pier": "{title} trên Pier",
   "No location": "Không có vị trí",
   "Could not save. Try again.": "Không thể lưu. Hãy thử lại.",
   "Featured lists": "Danh sách nổi bật",

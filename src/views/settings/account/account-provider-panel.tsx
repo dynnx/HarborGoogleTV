@@ -170,7 +170,7 @@ export function AccountProviderPanel() {
                     : "bg-canvas/60 text-ink-subtle ring-1 ring-edge-soft"
                 }`}
               >
-                {t("Harbor local profiles")}
+                {t("Pier local profiles")}
               </span>
             </div>
           </div>

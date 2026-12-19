@@ -34,7 +34,7 @@ export function FontGrid({
                 className="text-[28px] font-medium leading-none tracking-tight text-ink"
                 style={{ fontFamily: p.display }}
               >
-                Harbor
+                Pier
               </span>
               <span
                 className="text-[15.5px] leading-[22px] text-ink-muted"

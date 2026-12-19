@@ -25,7 +25,7 @@ function StudioExitConfirm({ onConfirm, onCancel }: Props) {
   return (
     <BpsDialog
       title={t("Back to the window?")}
-      description={t("Big Picture closes. Harbor keeps running behind it.")}
+      description={t("Big Picture closes. Pier keeps running behind it.")}
       onClose={onCancel}
       actions={
         <>
@@ -118,7 +118,7 @@ function ClassicExitConfirm({ onConfirm, onCancel }: Props) {
               lineHeight: 1.45,
             }}
           >
-            {t("Big Picture closes. Harbor keeps running behind it.")}
+            {t("Big Picture closes. Pier keeps running behind it.")}
           </p>
         </div>
 

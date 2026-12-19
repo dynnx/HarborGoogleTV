@@ -49,21 +49,21 @@ test("a restricted device can never be chosen as a target", () => {
   );
 });
 
-test("the managed Harbor Soloist device is not an independent remote output", () => {
+test("the managed Pier Soloist device is not an independent remote output", () => {
   const { api } = load();
   const options = [
-    device({ id: "managed", name: "Harbor Soloist" }),
+    device({ id: "managed", name: "Pier Soloist" }),
     device({ id: "other", name: "Bedroom Speaker" }),
     device({ id: "another", name: "Other Soloist" }),
   ];
   assert.deepEqual(
-    api.selectableSpotifyDevices(options, "Harbor Soloist").map((entry) => entry.id),
+    api.selectableSpotifyDevices(options, "Pier Soloist").map((entry) => entry.id),
     ["other", "another"],
   );
   assert.equal(api.selectableSpotifyDevices(options).length, 3);
 });
 
-test("clearing the target sends null, so playback returns to Harbor", async () => {
+test("clearing the target sends null, so playback returns to Pier", async () => {
   const { api, calls } = load();
   await api.setSpotifyPlaybackTarget(null);
   assert.deepEqual(calls, [{ command: "music_spotify_set_device", args: { device: null } }]);

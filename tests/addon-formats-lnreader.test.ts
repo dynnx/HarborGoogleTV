@@ -89,7 +89,7 @@ test("the plugin list is read, with short language codes and usable links", () =
 });
 
 for (const [where, open] of [
-  ["Harbor's sandbox", inSandbox],
+  ["Pier's sandbox", inSandbox],
   ["only the JavaScript language and harbor", inBareContext],
 ] as const)
   test(`a plugin browses, opens a book and reads a chapter in ${where}`, async () => {

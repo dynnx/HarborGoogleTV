@@ -115,7 +115,7 @@ export function BpDebrid({ onBack }: { onBack: () => void }) {
   };
 
   const intro = t(
-    "A debrid service downloads torrents on its own servers and hands Harbor a normal video link. Pick yours and add its key.",
+    "A debrid service downloads torrents on its own servers and hands Pier a normal video link. Pick yours and add its key.",
   );
 
   const openService = (service: Service) => {
@@ -271,7 +271,7 @@ function BpDebridKey({
       ? t("{name} did not accept this key.", { name: service.name })
       : check?.kind === "unreachable"
         ? t("Could not reach {name}.", { name: service.name })
-        : t("Press OK on the field to type, or use the Harbor remote on your phone.");
+        : t("Press OK on the field to type, or use the Pier remote on your phone.");
 
   const howTo = t("On your phone or computer, sign in and copy the key from {page}", {
     page: service.page,

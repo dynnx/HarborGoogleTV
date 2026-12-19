@@ -94,8 +94,8 @@ const sync: Record<string, string> = {
   "Say hi.": "Sag hallo.",
   "Second anchor": "Zweiter Anker",
   "Show cursors": "Cursor anzeigen",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "Zeige deine AniList-Listen als Reihen auf der Anime-Seite, synchronisiere deinen Wiedergabefortschritt nach abgeschlossenen Folgen und verwende deinen AniList-Avatar als Harbor-Profilbild. Kostenlos auf anilist.co.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Pier photo. Free at anilist.co.":
+    "Zeige deine AniList-Listen als Reihen auf der Anime-Seite, synchronisiere deinen Wiedergabefortschritt nach abgeschlossenen Folgen und verwende deinen AniList-Avatar als Pier-Profilbild. Kostenlos auf anilist.co.",
   "Sign in to": "Anmelden bei",
   "Sign in to Stremio or connect Trakt to see what you've been watching here.":
     "Melde dich bei Stremio an oder verbinde Trakt, um hier zu sehen, was du angesehen hast.",
@@ -108,8 +108,8 @@ const sync: Record<string, string> = {
   "Start a new room": "Neuen Raum erstellen",
   "Start a room first.": "Starte zuerst einen Raum.",
   "Starting…": "Wird gestartet…",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Synchronisiere und verwalte Filme, Serien und Anime über alle von dir genutzten Dienste hinweg. Harbor markiert abgeschlossene Titel auf Simkl als angesehen und hält deine Merkliste synchron. Kostenlos auf simkl.com.",
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    "Synchronisiere und verwalte Filme, Serien und Anime über alle von dir genutzten Dienste hinweg. Pier markiert abgeschlossene Titel auf Simkl als angesehen und hält deine Merkliste synchron. Kostenlos auf simkl.com.",
   "Sync subtitles via text": "Untertitel anhand von Text synchronisieren",
   "Sync unavailable": "Synchronisierung nicht verfügbar",
   "Sync via text": "Anhand von Text synchronisieren",

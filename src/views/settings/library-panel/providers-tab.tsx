@@ -52,7 +52,7 @@ export function ProvidersTab(props: ProviderKeysArgs) {
       <Section
         title={t("Metadata providers")}
         subtitle={t(
-          "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Harbor with Cinemeta without adding a key.",
+          "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Pier with Cinemeta without adding a key.",
         )}
       >
         <SettingGroup>
@@ -76,7 +76,7 @@ export function ProvidersTab(props: ProviderKeysArgs) {
             label={t("Disable built-in metadata")}
             badge={<Tag text={t("Experimental")} accent />}
             sub={t(
-              "Use installed addons and providers you configured. Disable Harbor's keyless built-in metadata and fallbacks. Restart Harbor after changing this option.",
+              "Use installed addons and providers you configured. Disable Pier's keyless built-in metadata and fallbacks. Restart Pier after changing this option.",
             )}
             value={settings.addonOnlyMetadata}
             onChange={(v) => {
@@ -121,7 +121,7 @@ export function ProvidersTab(props: ProviderKeysArgs) {
             warn={
               !settings.addonOnlyMetadata && !settings.cinemetaEnabled && !hasMetaAddon
                 ? t(
-                    "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.",
+                    "No metadata addon detected. Pier is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.",
                   )
                 : undefined
             }

@@ -2172,7 +2172,7 @@ function DetailContent({
     }
     if (
       !result.outcomes.some(
-        (outcome) => outcome.provider === "Harbor" && outcome.status === "updated",
+        (outcome) => outcome.provider === "Pier" && outcome.status === "updated",
       )
     )
       revert();

@@ -1,6 +1,6 @@
 export default {
   "floatingPlayer.playbackSettings": "Ajustes de reproducción",
-  "floatingPlayer.restoreVideo": "Volver a Harbor",
+  "floatingPlayer.restoreVideo": "Volver a Pier",
   "floatingPlayer.closeVideo": "Detener y cerrar",
   "floatingPlayer.chapters": "Capítulos",
   "floatingPlayer.subtitleDelay": "Retraso de subtítulos",

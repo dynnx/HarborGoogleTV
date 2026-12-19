@@ -120,7 +120,7 @@ fn capture_loopback(seconds: u32) -> Result<(Vec<u8>, u32, u16, u16), String> {
     if got < target_bytes.min(bytes_per_sec * 4) {
         let secs = got as f32 / bytes_per_sec as f32;
         return Err(format!(
-            "Harbor only captured {secs:.1}s before your playback device went quiet. Keep the scene playing while Harbor listens."
+            "Pier only captured {secs:.1}s before your playback device went quiet. Keep the scene playing while Pier listens."
         ));
     }
 
@@ -158,7 +158,7 @@ fn capture_loopback(seconds: u32) -> Result<(Vec<u8>, u32, u16, u16), String> {
 
     let mut mainloop = Mainloop::new().ok_or("Couldn't start PulseAudio")?;
     let mut context =
-        Context::new(&mainloop, "Harbor song id").ok_or("Couldn't reach PulseAudio")?;
+        Context::new(&mainloop, "Pier song id").ok_or("Couldn't reach PulseAudio")?;
     context
         .connect(None, ContextFlags::NOFLAGS, None)
         .map_err(|e| format!("Couldn't connect to PulseAudio: {e}"))?;
@@ -210,7 +210,7 @@ fn capture_loopback(seconds: u32) -> Result<(Vec<u8>, u32, u16, u16), String> {
         drain(&mut mainloop, &op, "list playback streams", &timed_out)?;
     }
     let (index, sink_index) = picked.get().ok_or(
-        "Harbor isn't playing anything right now. Start the scene with sound, then try again.",
+        "Pier isn't playing anything right now. Start the scene with sound, then try again.",
     )?;
 
     // set_monitor_stream only isolates the sink input once the recording stream
@@ -230,18 +230,18 @@ fn capture_loopback(seconds: u32) -> Result<(Vec<u8>, u32, u16, u16), String> {
     let monitor = monitor
         .borrow_mut()
         .take()
-        .ok_or("Harbor's audio output has no monitor source to record from")?;
+        .ok_or("Pier's audio output has no monitor source to record from")?;
 
     let spec = Spec {
         format: Format::S16le,
         rate: sample_rate,
         channels: channels as u8,
     };
-    let mut stream = Stream::new(&mut context, "Harbor song id", &spec, None)
+    let mut stream = Stream::new(&mut context, "Pier song id", &spec, None)
         .ok_or("Couldn't open a PulseAudio stream")?;
     stream
         .set_monitor_stream(index)
-        .map_err(|e| format!("Couldn't attach to Harbor's audio: {e}"))?;
+        .map_err(|e| format!("Couldn't attach to Pier's audio: {e}"))?;
     // Small fragments, otherwise the server hands the data over in chunks of a
     // couple of seconds and the clip ends up late and lopsided.
     let attr = BufferAttr {
@@ -253,7 +253,7 @@ fn capture_loopback(seconds: u32) -> Result<(Vec<u8>, u32, u16, u16), String> {
     };
     stream
         .connect_record(Some(&monitor), Some(&attr), StreamFlags::ADJUST_LATENCY)
-        .map_err(|e| format!("Couldn't start recording Harbor's audio: {e}"))?;
+        .map_err(|e| format!("Couldn't start recording Pier's audio: {e}"))?;
     loop {
         match stream.get_state() {
             StreamState::Ready => break,
@@ -269,7 +269,7 @@ fn capture_loopback(seconds: u32) -> Result<(Vec<u8>, u32, u16, u16), String> {
     while pcm.len() < target_bytes && !timed_out() {
         pump(&mut mainloop)?;
         // PAErr has its own to_string() returning Option<String>, hence format!.
-        let read_failed = |e| format!("Couldn't read Harbor's audio: {e}");
+        let read_failed = |e| format!("Couldn't read Pier's audio: {e}");
         loop {
             match stream.peek().map_err(read_failed)? {
                 PeekResult::Empty => break,
@@ -288,7 +288,7 @@ fn capture_loopback(seconds: u32) -> Result<(Vec<u8>, u32, u16, u16), String> {
     if got < target_bytes.min(bytes_per_sec * 4) {
         let secs = got as f32 / bytes_per_sec as f32;
         return Err(format!(
-            "Harbor only heard {secs:.1}s of its own audio before playback stopped. Keep the scene playing while Harbor listens."
+            "Pier only heard {secs:.1}s of its own audio before playback stopped. Keep the scene playing while Pier listens."
         ));
     }
     pcm.truncate(target_bytes);
@@ -346,10 +346,10 @@ fn pump(mainloop: &mut libpulse_binding::mainloop::standard::Mainloop) -> Result
 }
 
 #[cfg(windows)]
-const SILENCE_HINT: &str = "Harbor heard silence on your default playback device. Play the scene with sound, and make sure Windows is playing it through the device set as default.";
+const SILENCE_HINT: &str = "Pier heard silence on your default playback device. Play the scene with sound, and make sure Windows is playing it through the device set as default.";
 #[cfg(target_os = "linux")]
 const SILENCE_HINT: &str =
-    "Harbor heard silence from its own player. Play the scene with sound, and make sure Harbor isn't muted.";
+    "Pier heard silence from its own player. Play the scene with sound, and make sure Pier isn't muted.";
 
 #[cfg(any(windows, target_os = "linux"))]
 fn ensure_audible(pcm: &[u8]) -> Result<(), String> {

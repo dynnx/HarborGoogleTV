@@ -111,7 +111,7 @@ export function BpStudioBar({
     <header data-bp-top-bar data-bp-studio-bar className="h-[var(--bp-bar-h)]">
       <div data-bp-nav-brand>
         {mark ? <img src={mark} alt="" draggable={false} /> : <HarborMark />}
-        {icons && <span data-bp-nav-name>Harbor</span>}
+        {icons && <span data-bp-nav-name>Pier</span>}
       </div>
       <nav ref={navRef} data-bp-row>
         <div ref={trackRef} data-bp-bar-track>

@@ -141,21 +141,21 @@ const sync: Record<string, string> = {
   "Bring your lists with you": "اصطحب قوائمك معك",
 
   "Connect your AniList account": "ربط حسابك على AniList",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "اعرض قوائم AniList الخاصة بك كصفوف في صفحة الأنمي، واحتفظ بمزامنة تقدم المشاهدة عند إكمالك للحلقات، واستخدم صورتك الشخصية على AniList كصورة في Harbor. مجانًا على anilist.co.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Pier photo. Free at anilist.co.":
+    "اعرض قوائم AniList الخاصة بك كصفوف في صفحة الأنمي، واحتفظ بمزامنة تقدم المشاهدة عند إكمالك للحلقات، واستخدم صورتك الشخصية على AniList كصورة في Pier. مجانًا على anilist.co.",
   "Connect AniList": "ربط AniList",
   "About AniList": "حول AniList",
   Connected: "متصل",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
-    "يعرض Harbor قوائم AniList الخاصة بك في صفحة الأنمي ويُبقي تقدمك متزامنًا.",
+  "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
+    "يعرض Pier قوائم AniList الخاصة بك في صفحة الأنمي ويُبقي تقدمك متزامنًا.",
   Authorized: "مُصرّح",
   "Open profile": "فتح الملف الشخصي",
   "Sync watch progress": "مزامنة تقدم المشاهدة",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "إكمال حلقة أنمي يحدّث تقدمك على AniList. للتقدم فقط: لا يُنقص أبدًا عددًا لديك بالفعل.",
-  "Use my AniList avatar as my Harbor avatar": "استخدام صورتي في AniList كصورتي في Harbor",
-  "Show your AniList profile picture as your Harbor avatar.":
-    "عرض صورتك الشخصية على AniList كصورتك في Harbor.",
+  "Use my AniList avatar as my Pier avatar": "استخدام صورتي في AniList كصورتي في Pier",
+  "Show your AniList profile picture as your Pier avatar.":
+    "عرض صورتك الشخصية على AniList كصورتك في Pier.",
   "Disconnect from AniList": "إلغاء الارتباط بـ AniList",
   "Disconnect AniList? Your lists will stop showing on the Anime page until you reconnect.":
     "هل تريد إلغاء ربط AniList؟ ستتوقف قوائمك عن الظهور في صفحة الأنمي حتى تقوم بإعادة الربط.",
@@ -168,16 +168,16 @@ const sync: Record<string, string> = {
   "{count} months ago": "قبل {count} أشهر",
 
   "Connect your Simkl account": "ربط حسابك على Simkl",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    'زامن وتتبع الأفلام والمسلسلات والأنمي عبر كل ما تستخدمه. يقوم Harbor بتعليم ما تكمله كمُشاهَد في Simkl ويُبقي قائمة "أنوي مشاهدتها" محدثة. مجانًا على simkl.com.',
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    'زامن وتتبع الأفلام والمسلسلات والأنمي عبر كل ما تستخدمه. يقوم Pier بتعليم ما تكمله كمُشاهَد في Simkl ويُبقي قائمة "أنوي مشاهدتها" محدثة. مجانًا على simkl.com.',
   "Connect Simkl": "ربط Simkl",
   "About Simkl": "حول Simkl",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
-    'سيقوم Harbor بتعليم ما تكمله كمُشاهَد في Simkl ومزامنة قائمة "أنوي مشاهدتها" الخاصة بك.',
+  "Pier will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+    'سيقوم Pier بتعليم ما تكمله كمُشاهَد في Simkl ومزامنة قائمة "أنوي مشاهدتها" الخاصة بك.',
   "Authorized on this device": "مُصرّح على هذا الجهاز",
-  "Use my Simkl avatar as my Harbor avatar": "استخدام صورتي في Simkl كصورتي في Harbor",
-  "Wear your Simkl profile picture across Harbor instead of the default.":
-    "استخدم صورتك الشخصية على Simkl عبر Harbor بدلًا من الصورة الافتراضية.",
+  "Use my Simkl avatar as my Pier avatar": "استخدام صورتي في Simkl كصورتي في Pier",
+  "Wear your Simkl profile picture across Pier instead of the default.":
+    "استخدم صورتك الشخصية على Simkl عبر Pier بدلًا من الصورة الافتراضية.",
   "Disconnect from Simkl": "إلغاء الارتباط بـ Simkl",
   "Disconnect Simkl? Syncing will stop until you reconnect.":
     "هل تريد إلغاء ربط Simkl؟ ستتوقف المزامنة حتى تقوم بإعادة الربط.",

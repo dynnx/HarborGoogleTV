@@ -100,7 +100,7 @@ function ratingsHarness() {
   };
 }
 
-test("OMDb ratings arrive independently of an unavailable Harbor endpoint", async () => {
+test("OMDb ratings arrive independently of an unavailable Pier endpoint", async () => {
   const h = ratingsHarness();
   h.render("tt5071412", 3);
   h.requests[0].resolve(

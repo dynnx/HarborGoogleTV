@@ -14,8 +14,8 @@ const castStudio: Record<string, string> = {
   "If the TV shows nothing or stops:": "Wenn der Fernseher nichts zeigt oder stoppt:",
   "Keep the TV and this computer on the same Wi-Fi or router.":
     "Fernseher und Computer müssen im selben WLAN oder am selben Router sein.",
-  "Allow Harbor through the Windows firewall on private networks.":
-    "Erlaube Harbor in der Windows-Firewall für private Netzwerke.",
+  "Allow Pier through the Windows firewall on private networks.":
+    "Erlaube Pier in der Windows-Firewall für private Netzwerke.",
   "Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.":
     "Wähle beim Streaming MPEG-TS für ältere Fernseher oder HLS für TV-Boxen.",
   "Turn on Force conversion if the picture or sound is missing.":
@@ -88,8 +88,8 @@ const castStudio: Record<string, string> = {
   "Applying…": "Wird angewendet…",
   "Converting {speed}×": "Umwandlung {speed}×",
   Direct: "Direkt",
-  "The TV stopped answering. Harbor keeps looking for it.":
-    "Der Fernseher antwortet nicht mehr. Harbor sucht weiter nach ihm.",
+  "The TV stopped answering. Pier keeps looking for it.":
+    "Der Fernseher antwortet nicht mehr. Pier sucht weiter nach ihm.",
   "Playback stopped on the TV.": "Die Wiedergabe auf dem Fernseher wurde beendet.",
   "Resume on TV": "Auf dem Fernseher fortsetzen",
   "Not responding": "Reagiert nicht",

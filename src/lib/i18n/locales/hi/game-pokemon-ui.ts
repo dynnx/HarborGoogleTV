@@ -29,7 +29,7 @@ export default {
     "टीम संपादित करने के लिए एमुलेटर का सेव खोलें या अलग पोकेमॉन अपनी संग्रह में आयात करें।",
   "games.pokemon.guideSourceNote": "मूल गाइड पढ़ें या स्रोत उपलब्ध होने पर यहीं खोलें।",
   "games.pokemon.readGuide": "Bulbapedia पर पढ़ें",
-  "games.pokemon.readInside": "Harbor में पढ़ें",
+  "games.pokemon.readInside": "Pier में पढ़ें",
   "games.pokemon.closeReader": "रीडर बंद करें",
   "games.pokemon.downloadImage": "{name} की तस्वीर डाउनलोड करें",
   "games.pokemon.imageSaved": "{name} की तस्वीर सेव हुई",
@@ -38,7 +38,7 @@ export default {
   "games.pokemon.emulatorSave": "गेम के अपने मेनू से सेव करने पर एमुलेटर एक सेव फ़ाइल बनाता है।",
   "games.pokemon.saveStep1": "गेम खोलें और उसके मेनू में सेव चुनें।",
   "games.pokemon.saveStep2": "गेम बंद करें, फिर बैटरी सेव (.sav, .srm या .dsv) खोजें या निर्यात करें।",
-  "games.pokemon.saveStep3": "Harbor में संपादन के लिए ऊपर गेम सेव खोलें चुनें।",
+  "games.pokemon.saveStep3": "Pier में संपादन के लिए ऊपर गेम सेव खोलें चुनें।",
   "games.pokemon.findSave": "मेरा सेव कहाँ है?",
   "games.pokemon.saveLocations":
     "ROM के पास या एमुलेटर के सेव फ़ोल्डर में देखें। केवल सेव स्टेट हो तो उसे एमुलेटर में लोड करें, फिर गेम के मेनू से सेव करें।",

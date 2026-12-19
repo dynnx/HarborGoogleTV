@@ -12,8 +12,8 @@ const googleTvAddons: Record<string, string> = {
     "This also removes the {count} extensions you installed from it.",
   "You can add it again at any time.":
     "You can add it again at any time.",
-  "Extensions find films, shows, manga and books on websites Harbor does not know. Harbor comes with none. They are made by other people and run here apart from the rest of Harbor.":
-    "Extensions find films, shows, manga and books on websites Harbor does not know. Harbor comes with none. They are made by other people and run here apart from the rest of Harbor.",
+  "Extensions find films, shows, manga and books on websites Pier does not know. Pier comes with none. They are made by other people and run here apart from the rest of Pier.":
+    "Extensions find films, shows, manga and books on websites Pier does not know. Pier comes with none. They are made by other people and run here apart from the rest of Pier.",
   "Ask extensions for streams":
     "Ask extensions for streams",
   "Off pauses them all without removing anything.":
@@ -22,12 +22,12 @@ const googleTvAddons: Record<string, string> = {
     "Nothing installed yet. Add a list by link, then pick what you want from it.",
   "Pick a box, press OK, then type with the remote or your phone.":
     "Pick a box, press OK, then type with the remote or your phone.",
-  "Links made for Harbor, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.":
-    "Links made for Harbor, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.",
+  "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.":
+    "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.",
   "Add from this address?":
     "Add from this address?",
-  "{addresses}\n\nHarbor did not make it and has not checked it. Only go on if you trust the people behind it.":
-    "{addresses}\n\nHarbor did not make it and has not checked it. Only go on if you trust the people behind it.",
+  "{addresses}\n\nPier did not make it and has not checked it. Only go on if you trust the people behind it.":
+    "{addresses}\n\nPier did not make it and has not checked it. Only go on if you trust the people behind it.",
   "Connect {name}":
     "Connect {name}",
   "No sign-in":
@@ -42,8 +42,8 @@ const googleTvAddons: Record<string, string> = {
     "Found {count} sites in that list.",
   "Manage video sites":
     "Manage video sites",
-  "Watch videos from other sites with Grayjay plugins. Harbor comes with no sites of its own and can't sign in to them, so only what anyone can see shows up.":
-    "Watch videos from other sites with Grayjay plugins. Harbor comes with no sites of its own and can't sign in to them, so only what anyone can see shows up.",
+  "Watch videos from other sites with Grayjay plugins. Pier comes with no sites of its own and can't sign in to them, so only what anyone can see shows up.":
+    "Watch videos from other sites with Grayjay plugins. Pier comes with no sites of its own and can't sign in to them, so only what anyone can see shows up.",
   "Listen to the books and podcasts on your own Audiobookshelf server. They stay on the server, and so does the place where you stopped.":
     "Listen to the books and podcasts on your own Audiobookshelf server. They stay on the server, and so does the place where you stopped.",
   "You need the address of your server and the name and password you use there.":

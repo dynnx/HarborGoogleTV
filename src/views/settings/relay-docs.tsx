@@ -48,11 +48,11 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
             {t("Self-host")}
           </p>
           <h2 className="font-display text-[32px] font-medium leading-tight tracking-tight text-ink">
-            {t("Run your own Harbor Relay")}
+            {t("Run your own Pier Relay")}
           </h2>
           <p className="max-w-[66ch] text-[15.5px] leading-[22px] text-ink-muted">
             {t(
-              "Two paths: Harbor handles the deploy for you, or you do it yourself with wrangler.",
+              "Two paths: Pier handles the deploy for you, or you do it yourself with wrangler.",
             )}
           </p>
         </header>
@@ -61,7 +61,7 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
           <DocsH2>{t("Overview")}</DocsH2>
           <DocsP>
             {t(
-              "The Harbor relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Harbor server.",
+              "The Pier relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Pier server.",
             )}
           </DocsP>
           <DocsP>
@@ -85,14 +85,14 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
         </DocsBlock>
 
         <DocsBlock>
-          <DocsH2>{t("Auto-deploy from Harbor")}</DocsH2>
+          <DocsH2>{t("Auto-deploy from Pier")}</DocsH2>
           <DocsP>
             {t(
-              "Easiest path. Harbor uploads the worker, creates the Durable Object namespace, and stores the resulting URL.",
+              "Easiest path. Pier uploads the worker, creates the Durable Object namespace, and stores the resulting URL.",
             )}
           </DocsP>
           <DocsOl>
-            <li>{t("Open Settings, then Harbor Relay.")}</li>
+            <li>{t("Open Settings, then Pier Relay.")}</li>
             <li>
               {t("Click")} <DocsKbd>{t("Deploy a relay")}</DocsKbd>.
             </li>
@@ -100,12 +100,12 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
               {t("Generate a Cloudflare API token with")} <DocsCode>Workers Scripts: Edit</DocsCode>{" "}
               {t("and")} <DocsCode>Account: Read</DocsCode> {t("permissions at")}{" "}
               <DocsCode>dash.cloudflare.com/profile/api-tokens</DocsCode>.{" "}
-              {t("Paste it into Harbor.")}
+              {t("Paste it into Pier.")}
             </li>
             <li>{t("Pick the Cloudflare account to deploy under.")}</li>
             <li>
               {t("Wait for the upload to finish. The relay URL gets written to")}{" "}
-              <DocsCode>togetherRelayUrl</DocsCode> {t("in Harbor settings.")}
+              <DocsCode>togetherRelayUrl</DocsCode> {t("in Pier settings.")}
             </li>
           </DocsOl>
         </DocsBlock>
@@ -137,7 +137,7 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
               <DocsCode>https://harbor-together-relay.&lt;subdomain&gt;.workers.dev</DocsCode>.
             </li>
             <li>
-              {t("In Harbor: Settings, Harbor Relay, then")}{" "}
+              {t("In Pier: Settings, Pier Relay, then")}{" "}
               <DocsKbd>{t("Use a different URL")}</DocsKbd>. {t("Paste the URL with")}{" "}
               <DocsCode>wss://</DocsCode> {t("as the scheme instead of")}{" "}
               <DocsCode>https://</DocsCode>.
@@ -148,7 +148,7 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
         <DocsBlock>
           <DocsH2>{t("Verify it works")}</DocsH2>
           <DocsP>
-            {t("Settings, Harbor Relay, then")} <DocsKbd>{t("Run test")}</DocsKbd>.
+            {t("Settings, Pier Relay, then")} <DocsKbd>{t("Run test")}</DocsKbd>.
           </DocsP>
           <DocsP>
             {t("The test calls")} <DocsCode>/health</DocsCode>{" "}
@@ -175,7 +175,7 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
           <DocsP>
             {t("To run a public relay, post the")} <DocsCode>wss://</DocsCode>{" "}
             {t(
-              "URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay,",
+              "URL on r/Stremio or wherever your community lives. Other Pier users paste it into Settings, Pier Relay,",
             )}{" "}
             <DocsKbd>{t("Use a different URL")}</DocsKbd>.
           </DocsP>

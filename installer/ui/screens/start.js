@@ -50,8 +50,8 @@ const LINKS = [
   {
     icon: "chat",
     lead: "Community",
-    value: "discord.gg/EgdAV5yd88",
-    url: "https://discord.gg/EgdAV5yd88",
+    value: "discord.gg/XyCFpTjRcE",
+    url: "https://discord.gg/XyCFpTjRcE",
   },
 ];
 

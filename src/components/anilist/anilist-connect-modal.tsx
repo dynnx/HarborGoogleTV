@@ -40,7 +40,7 @@ export function AnilistConnectModal({ onClose }: { onClose: () => void }) {
       ? t("Connected")
       : connectState.kind === "verifying"
         ? t("Verifying")
-        : t("Authorize Harbor on AniList");
+        : t("Authorize Pier on AniList");
 
   return (
     <ModalShell closing={closing} onDismiss={onCancel}>
@@ -73,7 +73,7 @@ export function AnilistConnectModal({ onClose }: { onClose: () => void }) {
           <>
             <p className="text-[13px] leading-relaxed text-ink-muted">
               {t(
-                "A browser tab opened on AniList. Approve Harbor there, then copy the text it shows and paste it below.",
+                "A browser tab opened on AniList. Approve Pier there, then copy the text it shows and paste it below.",
               )}
             </p>
             <textarea

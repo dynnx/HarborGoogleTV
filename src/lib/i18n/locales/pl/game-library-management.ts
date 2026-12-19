@@ -12,26 +12,26 @@ export default {
   "games.manage.restore": "Pokaż na pasku bocznym",
   "games.manage.uninstall": "Odinstaluj…",
   "games.manage.uninstallOptions": "Opcje odinstalowania…",
-  "games.manage.remove": "Usuń z Harbor…",
+  "games.manage.remove": "Usuń z Pier…",
   "games.manage.manage": "Zarządzaj",
   "games.manage.failed":
     "Nie udało się wykonać działania. Sprawdź, czy gra i program uruchamiający są dostępne, i spróbuj ponownie.",
-  "games.manage.removed": "Usunięto z Harbor",
+  "games.manage.removed": "Usunięto z Pier",
   "games.manage.sent": "Kontynuuj w {source}",
   "games.manage.removeTitle": "Usunąć ten wpis?",
   "games.manage.uninstallTitle": "Odinstalować tę grę?",
   "games.manage.optionsTitle": "Odinstaluj przez {source}",
   "games.manage.removedNote": "Wpis został usunięty. Pliki gry pozostają na komputerze.",
   "games.manage.sentNote":
-    "Otwarto {source}. Dokończ tam; Harbor odświeży stan instalacji po powrocie.",
+    "Otwarto {source}. Dokończ tam; Pier odświeży stan instalacji po powrocie.",
   "games.manage.removeNote":
-    "Usuwa {name} i historię gry w Harbor z tego profilu. Nie odinstalowuje gry ani nie usuwa jej plików.",
+    "Usuwa {name} i historię gry w Pier z tego profilu. Nie odinstalowuje gry ani nie usuwa jej plików.",
   "games.manage.steamNote":
     "Steam zajmie się odinstalowaniem {name}. Może wymagać ponownego potwierdzenia. Najpierw zachowaj kopię lokalnych zapisów i modów.",
   "games.manage.launcherNote":
-    "Otwórz {source}, wybierz {name}, a następnie Zarządzaj lub Odinstaluj. Usuwaniem zajmuje się program uruchamiający; Harbor nie usuwa folderu.",
+    "Otwórz {source}, wybierz {name}, a następnie Zarządzaj lub Odinstaluj. Usuwaniem zajmuje się program uruchamiający; Pier nie usuwa folderu.",
   "games.manage.windowsNote":
-    "Znajdź {name} w Zainstalowanych aplikacjach Windows i wybierz Odinstaluj. Dla gier przenośnych postępuj według ich instrukcji. Harbor nie usunie folderu.",
+    "Znajdź {name} w Zainstalowanych aplikacjach Windows i wybierz Odinstaluj. Dla gier przenośnych postępuj według ich instrukcji. Pier nie usunie folderu.",
   "games.manage.opening": "Otwieranie…",
   "games.manage.confirmUninstall": "Przejdź do Steam",
   "games.manage.openSource": "Otwórz {source}",

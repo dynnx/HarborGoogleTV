@@ -80,7 +80,7 @@ function receiver(gate: LinkGate = "open") {
 
 const FILM: HarborPlay = { type: "movie", id: "tt0133093", name: "A Film", position: 1830 };
 
-test("another Harbor plays a film only after its code was typed, from the same place", async () => {
+test("another Pier plays a film only after its code was typed, from the same place", async () => {
   const den = receiver();
   assert.deepEqual(await den.sender.find(), [DEN]);
   assert.equal(den.sender.paired(DEN), false);

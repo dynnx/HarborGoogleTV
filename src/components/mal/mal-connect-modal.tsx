@@ -40,7 +40,7 @@ export function MalConnectModal({ onClose }: { onClose: () => void }) {
       ? t("Connected")
       : connectState.kind === "verifying"
         ? t("Verifying")
-        : t("Authorize Harbor on MyAnimeList");
+        : t("Authorize Pier on MyAnimeList");
 
   return (
     <ModalShell closing={closing} onDismiss={onCancel}>
@@ -73,7 +73,7 @@ export function MalConnectModal({ onClose }: { onClose: () => void }) {
           <>
             <p className="text-[13px] leading-relaxed text-ink-muted">
               {t(
-                "Approve Harbor in your browser, then return here. If Harbor does not open automatically, use Open Harbor on the confirmation page or paste the code below.",
+                "Approve Pier in your browser, then return here. If Pier does not open automatically, use Open Pier on the confirmation page or paste the code below.",
               )}
             </p>
             <textarea

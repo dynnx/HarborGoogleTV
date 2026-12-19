@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "Não há feed de livros ou quadrinhos neste endereço",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Esta conta não tem permissão para isso. Pergunte a quem cuida do servidor.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Este endereço leva o Harbor para outro lugar. Use o endereço em que seu navegador acaba.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Este endereço leva o Pier para outro lugar. Use o endereço em que seu navegador acaba.",
   "This feed needs no sign-in":
     "Este feed não precisa de login",
   "This library is empty.":
     "Esta biblioteca está vazia.",
   "This server asks for a username and password":
     "Este servidor pede nome de usuário e senha",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Para usar um servidor da sua casa, adicione {address} a HARBOR_ALLOW_HOSTS nas configurações do Harbor Server e reinicie-o.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Para usar um servidor da sua casa, adicione {address} a HARBOR_ALLOW_HOSTS nas configurações do Pier Server e reinicie-o.",
   "Use a username and password instead":
     "Use nome de usuário e senha",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Sua chave está no Kavita, em Configurações, API Key.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Seus mangás e quadrinhos aparecem em Mangá e seus livros em eBooks",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Sua senha é usada só para entrar. O Harbor não a guarda.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Sua senha é usada só para entrar. O Pier não a guarda.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Seu login expirou. Entre de novo em Configurações.",
 };

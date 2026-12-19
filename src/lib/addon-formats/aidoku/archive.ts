@@ -12,7 +12,7 @@ const MAX_JSON = 4 * 1024 * 1024;
 const MAX_FILES = 2_000;
 
 const damaged = () => new Error("This file isn't an Aidoku source, or it is damaged");
-const tooBig = () => new Error("This source unpacks to more than Harbor allows");
+const tooBig = () => new Error("This source unpacks to more than Pier allows");
 
 type Entry = { method: number; packed: number; size: number; at: number };
 

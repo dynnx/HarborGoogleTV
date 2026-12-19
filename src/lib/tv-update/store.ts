@@ -1,4 +1,4 @@
-// Harbor for Google TV updates itself from dynnx/HarborGoogleTV's GitHub releases.
+// Harbor for Google TV updates itself from dynnx/pier-google-tv's GitHub releases.
 // This is the only updater on the television: src/lib/updater is the desktop one,
 // points at upstream Harbor, and is never imported by the TV entry.
 
@@ -8,12 +8,13 @@ import {
   autoCheckDue,
   formatVersion,
   parseReleases,
+  pickAsset,
   pickUpdate,
   type Release,
   type UpdateChannel,
 } from "./version";
 
-export const TV_UPDATE_REPO = "dynnx/HarborGoogleTV";
+export const TV_UPDATE_REPO = "dynnx/pier-google-tv";
 const FEED = `https://api.github.com/repos/${TV_UPDATE_REPO}/releases?per_page=20`;
 const SAVED = "harbor.tvUpdate.v1";
 const DOWNLOAD_FAILURES = new Set(["network", "corrupt", "signature", "space", "cancelled"]);
@@ -221,7 +222,7 @@ export function startTvUpdate(): void {
     installNow();
     return;
   }
-  const asset = update.assets.find((a) => a.name === state.asset);
+  const asset = pickAsset(update.assets, state.asset);
   if (!state.native || !asset) {
     set({
       install: { kind: "failed", reason: state.native ? "no-file" : "no-native", message: "" },

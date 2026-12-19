@@ -67,7 +67,7 @@ export function BpTogetherRelay({
     <TogetherPage
       title={t("Watch together")}
       body={t(
-        "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Harbor on your computer.",
+        "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Pier on your computer.",
       )}
       aside={<HowItWorks />}
     >

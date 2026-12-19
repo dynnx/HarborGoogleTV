@@ -168,11 +168,11 @@ export async function setLibraryMembership(
 ): Promise<LibraryActionResult> {
   const base = await setContextWatchlist(input, on, policy);
   const localUpdated = base.outcomes.some(
-    (outcome) => outcome.provider === "Harbor" && outcome.status === "updated",
+    (outcome) => outcome.provider === "Pier" && outcome.status === "updated",
   );
   if (!on && localUpdated) clearWatchlistAggregate(input);
   const localFailed = base.outcomes.some(
-    (outcome) => outcome.provider === "Harbor" && outcome.status === "failed",
+    (outcome) => outcome.provider === "Pier" && outcome.status === "failed",
   );
   const extras =
     !localFailed && scope === "all" && isAnimeInput(input)

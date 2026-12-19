@@ -28,8 +28,8 @@ const settingsRefinements: Record<string, string> = {
   "Activity from adult addons is never shown on Discord.":
     "L’attività dei componenti aggiuntivi per adulti non viene mai mostrata su Discord.",
   "Ad skipping": "Salto degli annunci",
-  "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Harbor with Cinemeta without adding a key.":
-    "Aggiungi TMDB per avere più cataloghi e immagini. Gli altri fornitori offrono le funzioni elencate sotto. Puoi usare Harbor con Cinemeta senza aggiungere una chiave.",
+  "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Pier with Cinemeta without adding a key.":
+    "Aggiungi TMDB per avere più cataloghi e immagini. Gli altri fornitori offrono le funzioni elencate sotto. Puoi usare Pier con Cinemeta senza aggiungere una chiave.",
   "Add a timer beside Downloads. Pause playback after a set time or number of episodes.":
     "Aggiungi un timer accanto a Download. Metti in pausa dopo un tempo o un numero di episodi prestabilito.",
   "Add an API key to use this source.": "Aggiungi una chiave API per usare questa fonte.",
@@ -88,14 +88,14 @@ const settingsRefinements: Record<string, string> = {
     "Bilancia qualità d’immagine e prestazioni. Le modifiche si applicano al prossimo video riprodotto.",
   "Between episodes": "Tra gli episodi",
   "Between episodes on the TV": "Tra gli episodi sulla TV",
-  "Bring your anime list into Harbor and update your episode count as you watch. Your existing progress is kept.":
-    "Porta la tua lista anime in Harbor e aggiorna gli episodi visti mentre guardi. I progressi esistenti vengono mantenuti.",
+  "Bring your anime list into Pier and update your episode count as you watch. Your existing progress is kept.":
+    "Porta la tua lista anime in Pier e aggiorna gli episodi visti mentre guardi. I progressi esistenti vengono mantenuti.",
   "Bringing your Stremio library?": "Vuoi portare la tua libreria Stremio?",
   "Browse by story arc on supported shows, such as One Piece. Requires a TMDB key.":
     "Sfoglia per arco narrativo le serie supportate, come One Piece. Richiede una chiave TMDB.",
   "Browse pages": "Sfoglia le pagine",
-  "Browse your anime lists in Harbor and update your episode progress as you watch. Sign in to AniList to connect.":
-    "Sfoglia le tue liste anime in Harbor e aggiorna i progressi mentre guardi. Accedi ad AniList per collegarlo.",
+  "Browse your anime lists in Pier and update your episode progress as you watch. Sign in to AniList to connect.":
+    "Sfoglia le tue liste anime in Pier e aggiorna i progressi mentre guardi. Accedi ad AniList per collegarlo.",
   "Browser details": "Dettagli del browser",
   "Build a named filter once, then apply it in the source picker to trim a noisy stream list down to exactly what you want.":
     "Crea un filtro con nome, poi applicalo nel selettore delle fonti per ridurre la lista ai flussi che cerchi.",
@@ -117,8 +117,8 @@ const settingsRefinements: Record<string, string> = {
   "Check whether this device can reach the saved server address.":
     "Verifica se questo dispositivo può raggiungere l’indirizzo salvato del server.",
   "Checking SVP installation…": "Verifica dell’installazione di SVP…",
-  "Choose a Harbor backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
-    "Scegli un backup di Harbor e controllane il contenuto prima di ripristinarlo. L’accesso a Stremio resta su questo dispositivo.",
+  "Choose a Pier backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
+    "Scegli un backup di Pier e controllane il contenuto prima di ripristinarlo. L’accesso a Stremio resta su questo dispositivo.",
   "Choose a look or adjust each setting. Reset picture restores the original values.":
     "Scegli uno stile o regola ogni impostazione. Ripristina immagine riporta i valori originali.",
   "Choose a name, then select the resolutions, sources, codecs and audio you prefer.":
@@ -140,14 +140,14 @@ const settingsRefinements: Record<string, string> = {
   "Choose the services you want to see while browsing on your TV.":
     "Scegli i servizi da vedere mentre navighi sulla TV.",
   "Choose the streams you prefer.": "Scegli i flussi che preferisci.",
-  "Choose what happens when you close, minimize, or switch away from Harbor.":
-    "Scegli cosa succede quando chiudi, riduci a icona o passi da Harbor a un’altra finestra.",
-  "Choose when Harbor asks you to pick a profile. Timed prompts appear when you return to Harbor.":
-    "Scegli quando Harbor ti chiede di selezionare un profilo. Le richieste programmate appaiono quando torni a Harbor.",
-  "Choose when the next episode starts and when Harbor checks that you are still watching.":
-    "Scegli quando parte il prossimo episodio e quando Harbor verifica se stai ancora guardando.",
-  "Choose where Harbor searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
-    "Scegli dove Harbor cerca i sottotitoli. I risultati delle fonti attive appaiono insieme, senza duplicati.",
+  "Choose what happens when you close, minimize, or switch away from Pier.":
+    "Scegli cosa succede quando chiudi, riduci a icona o passi da Pier a un’altra finestra.",
+  "Choose when Pier asks you to pick a profile. Timed prompts appear when you return to Pier.":
+    "Scegli quando Pier ti chiede di selezionare un profilo. Le richieste programmate appaiono quando torni a Pier.",
+  "Choose when the next episode starts and when Pier checks that you are still watching.":
+    "Scegli quando parte il prossimo episodio e quando Pier verifica se stai ancora guardando.",
+  "Choose where Pier searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
+    "Scegli dove Pier cerca i sottotitoli. I risultati delle fonti attive appaiono insieme, senza duplicati.",
   "Choose where videos and eBooks are saved, and how their folders are organized.":
     "Scegli dove salvare video ed eBook e come organizzare le cartelle.",
   "Choose whether to block requests to known advertising, analytics, and tracking services.":
@@ -185,8 +185,8 @@ const settingsRefinements: Record<string, string> = {
     "Collega il tuo account MyAnimeList per sincronizzare i progressi e sfogliare la tua lista.",
   "Connect {service}": "Collega {service}",
   "Contact & credit": "Contatti e riconoscimenti",
-  "Control what appears on your Discord profile while you use Harbor.":
-    "Controlla cosa appare sul tuo profilo Discord mentre usi Harbor.",
+  "Control what appears on your Discord profile while you use Pier.":
+    "Controlla cosa appare sul tuo profilo Discord mentre usi Pier.",
   "Controls how bright highlights are reduced to fit your display. The diagrams illustrate each curve.":
     "Controlla la riduzione delle alte luci per adattarle allo schermo. I diagrammi illustrano ogni curva.",
   "Converts video to 8-bit color for compatibility with older graphics cards. This disables HDR.":
@@ -220,20 +220,20 @@ const settingsRefinements: Record<string, string> = {
   "Create a theme or share one you've made with the Harbor community.":
     "Crea un tema o condividine uno che hai realizzato con la comunità di Harbor.",
   "Create my account": "Crea il mio account",
-  "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.":
-    "Crea profili per chi usa Harbor. Ognuno può avere il proprio aspetto, le proprie impostazioni e un PIN.",
+  "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
+    "Crea profili per chi usa Pier. Ognuno può avere il proprio aspetto, le proprie impostazioni e un PIN.",
   "Create your Harbor account": "Crea il tuo account Harbor",
   "Create your first filter with the stream quality you prefer.":
     "Crea il tuo primo filtro con la qualità dei flussi che preferisci.",
   "Custom color": "Colore personalizzato",
-  "Customize Harbor with your own CSS, JavaScript, and HTML. Changes apply as you type.":
-    "Personalizza Harbor con il tuo CSS, JavaScript e HTML. Le modifiche si applicano mentre scrivi.",
+  "Customize Pier with your own CSS, JavaScript, and HTML. Changes apply as you type.":
+    "Personalizza Pier con il tuo CSS, JavaScript e HTML. Le modifiche si applicano mentre scrivi.",
   "Default Downloads folder": "Cartella Download predefinita",
   "Delete this rule?": "Eliminare questa regola?",
   "Describe the problem in one sentence.": "Descrivi il problema in una frase.",
   "Describe the result you were after.": "Descrivi il risultato che ti aspettavi.",
-  "Describe what Harbor did instead, including any message on screen.":
-    "Descrivi cosa ha fatto invece Harbor, includendo i messaggi sullo schermo.",
+  "Describe what Pier did instead, including any message on screen.":
+    "Descrivi cosa ha fatto invece Pier, includendo i messaggi sullo schermo.",
   "Device compatibility": "Compatibilità del dispositivo",
   "Discovery languages": "Lingue per la scoperta",
   "Down the river": "Lungo il fiume",
@@ -256,8 +256,8 @@ const settingsRefinements: Record<string, string> = {
   "Enter all 4 digits to save this PIN.": "Inserisci tutte le 4 cifre per salvare questo PIN.",
   "Enter one mpv option per line, such as brightness=5. These override the video settings on other pages. Incorrect options can affect playback. Restart playback to apply changes.":
     "Inserisci un’opzione mpv per riga, come brightness=5. Sostituiscono le impostazioni video delle altre pagine. Opzioni errate possono compromettere la riproduzione. Riavviala per applicare le modifiche.",
-  "Every icon and animation drawn for Harbor, who drew them, and how to take one with you.":
-    "Tutte le icone e animazioni create per Harbor, i loro autori e come scaricarle.",
+  "Every icon and animation drawn for Pier, who drew them, and how to take one with you.":
+    "Tutte le icone e animazioni create per Pier, i loro autori e come scaricarle.",
   "Example scores with your settings.": "Esempi di punteggi con le tue impostazioni.",
   "Excludes streams with fewer seeders or no seeder count. Leave blank or enter 0 for any.":
     "Esclude i flussi con meno seeder o senza un conteggio. Lascia vuoto o inserisci 0 per accettarli tutti.",
@@ -277,8 +277,8 @@ const settingsRefinements: Record<string, string> = {
     "Completa la configurazione del motore SVP qui sopra prima di attivarlo.",
   "Forget remote streaming server": "Dimentica il server di streaming remoto",
   "Forgot password?": "Password dimenticata?",
-  "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Harbor applies them in the mpv engine.":
-    "Shader GPU che trasformano l’immagine durante la riproduzione: ingrandimento Anime4K, mappatura tonale HDR, ingranditori neurali e filtri di nitidezza. Scarica quelli che vuoi e Harbor li applica in mpv.",
+  "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Pier applies them in the mpv engine.":
+    "Shader GPU che trasformano l’immagine durante la riproduzione: ingrandimento Anime4K, mappatura tonale HDR, ingranditori neurali e filtri di nitidezza. Scarica quelli che vuoi e Pier li applica in mpv.",
   "Get SVP": "Ottieni SVP",
   "Get release alerts in Discord or Telegram. Connect a destination, then choose the sources and rules for your alerts.":
     "Ricevi avvisi sulle uscite su Discord o Telegram. Collega una destinazione, poi scegli fonti e regole degli avvisi.",
@@ -295,28 +295,28 @@ const settingsRefinements: Record<string, string> = {
     "Gli handle non possono iniziare o finire con un trattino.",
   "Handles need at least 3 characters.": "Gli handle devono avere almeno 3 caratteri.",
   "Handles need at least one letter.": "Gli handle devono contenere almeno una lettera.",
-  "Harbor Discover showing Steamboat Willie and The General":
-    "Harbor Discover con Steamboat Willie e The General",
-  "Harbor checks the receiving device and uses ffmpeg when the stream needs conversion.":
-    "Harbor verifica il dispositivo ricevente e usa ffmpeg se il flusso richiede una conversione.",
-  "Harbor could not apply the P2P setting. Reopen Harbor to try again.":
-    "Harbor non ha potuto applicare l’impostazione P2P. Riapri Harbor per riprovare.",
-  "Harbor couldn't check the SVP installation. Try again.":
-    "Harbor non ha potuto verificare l’installazione di SVP. Riprova.",
-  "Harbor looks for subtitles in this order. Put your preferred language first.":
-    "Harbor cerca i sottotitoli in questo ordine. Metti per prima la lingua che preferisci.",
-  "Harbor on your other devices: the web app, the phone remote, and the manga reader remote.":
-    "Harbor sugli altri dispositivi: app web, telecomando sul telefono e telecomando del lettore manga.",
+  "Pier Discover showing Steamboat Willie and The General":
+    "Pier Discover con Steamboat Willie e The General",
+  "Pier checks the receiving device and uses ffmpeg when the stream needs conversion.":
+    "Pier verifica il dispositivo ricevente e usa ffmpeg se il flusso richiede una conversione.",
+  "Pier could not apply the P2P setting. Reopen Pier to try again.":
+    "Pier non ha potuto applicare l’impostazione P2P. Riapri Pier per riprovare.",
+  "Pier couldn't check the SVP installation. Try again.":
+    "Pier non ha potuto verificare l’installazione di SVP. Riprova.",
+  "Pier looks for subtitles in this order. Put your preferred language first.":
+    "Pier cerca i sottotitoli in questo ordine. Metti per prima la lingua che preferisci.",
+  "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
+    "Pier sugli altri dispositivi: app web, telecomando sul telefono e telecomando del lettore manga.",
   "Harbor profile showing watch statistics": "Profilo Harbor con statistiche di visione",
   "Harbor uses its own community server. You can point it at a server you run yourself.":
     "Harbor usa il proprio server della comunità. Puoi configurarlo per usare un server gestito da te.",
-  "Harbor's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
-    "Il motore peer-to-peer integrato di Harbor, il suo autotest e i server di streaming che configuri.",
+  "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
+    "Il motore peer-to-peer integrato di Pier, il suo autotest e i server di streaming che configuri.",
   "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
     "La licenza di Harbor, i progetti su cui si basa e le persone e i servizi che lo rendono possibile.",
-  "Harbor's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
-    "Il server remoto di Harbor non risponde sulla porta {WEB_PORT}. Verifica che il server sul computer sia attivo oppure disattiva e riattiva questa impostazione per riavviarlo.",
-  "Harbor, with a few classics.": "Harbor, con qualche classico.",
+  "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
+    "Il server remoto di Pier non risponde sulla porta {WEB_PORT}. Verifica che il server sul computer sia attivo oppure disattiva e riattiva questa impostazione per riavviarlo.",
+  "Pier, with a few classics.": "Pier, con qualche classico.",
   "Help & about": "Aiuto e informazioni",
   "Hex color": "Colore esadecimale",
   "Hide suspicious files, mismatched releases, likely camera recordings and trailers. Also check file sizes and season packs.":
@@ -324,9 +324,9 @@ const settingsRefinements: Record<string, string> = {
   "Hide {name} from navigation": "Nascondi {name} dalla navigazione",
   "High loads sharper artwork. Choose Balanced if browsing feels slow. This does not affect video quality.":
     "Alta carica immagini più nitide. Scegli Bilanciata se la navigazione è lenta. Non influisce sulla qualità video.",
-  "How long Harbor waits for each addon to return results.":
-    "Quanto attende Harbor i risultati di ogni componente aggiuntivo.",
-  "How much does this affect your use of Harbor?": "Quanto influisce sul tuo utilizzo di Harbor?",
+  "How long Pier waits for each addon to return results.":
+    "Quanto attende Pier i risultati di ogni componente aggiuntivo.",
+  "How much does this affect your use of Pier?": "Quanto influisce sul tuo utilizzo di Pier?",
   "How to connect Discord": "Come collegare Discord",
   "How to connect Telegram": "Come collegare Telegram",
   "How video plays, how it looks, and what happens between episodes.":
@@ -347,18 +347,18 @@ const settingsRefinements: Record<string, string> = {
     "Inclusi nella segnalazione: dettagli dell’app e del dispositivo, numero di servizi attivi, verifica del lettore e messaggi di errore recenti.",
   "Install SVP and check again before enabling it.":
     "Installa SVP e verifica di nuovo prima di attivarlo.",
-  "Install SVP with its VapourSynth components, then check again so Harbor can find them.":
-    "Installa SVP con i componenti VapourSynth, poi verifica di nuovo affinché Harbor li trovi.",
-  "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.":
-    "Installa pacchetti di icone o carica un’immagine per ogni premio. I pacchetti sono ospitati dai creatori e non inclusi in Harbor.",
+  "Install SVP with its VapourSynth components, then check again so Pier can find them.":
+    "Installa SVP con i componenti VapourSynth, poi verifica di nuovo affinché Pier li trovi.",
+  "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Pier.":
+    "Installa pacchetti di icone o carica un’immagine per ogni premio. I pacchetti sono ospitati dai creatori e non inclusi in Pier.",
   "Install updates, try beta builds, and keep a copy of your setup.":
     "Installa aggiornamenti, prova versioni beta e conserva una copia della configurazione.",
   "Instant starts the best-ranked stream straight away. Pick a source opens the stream list every time, so you choose the release, quality and provider yourself.":
     "Istantaneo avvia subito il flusso meglio classificato. Scegli una fonte apre ogni volta la lista per scegliere versione, qualità e fornitore.",
   "Jump past openings automatically the moment one starts. Seeking back into an intro replays it without skipping again. The Skip button follows the setting above.":
     "Salta le sigle appena iniziano. Tornando indietro in una sigla, viene riprodotta senza saltarla di nuovo. Il pulsante Salta segue l’impostazione sopra.",
-  "Keep Harbor fullscreen when you close the player.":
-    "Mantieni Harbor a schermo intero quando chiudi il lettore.",
+  "Keep Pier fullscreen when you close the player.":
+    "Mantieni Pier a schermo intero quando chiudi il lettore.",
   "Keep code": "Conserva codice",
   "Keep my shortcuts": "Conserva le mie scorciatoie",
   "Keep rule": "Mantieni regola",
@@ -380,15 +380,15 @@ const settingsRefinements: Record<string, string> = {
   "Language preference order": "Ordine di preferenza delle lingue",
   "Larger artwork with the song title below it.":
     "Immagine più grande con il titolo del brano sotto.",
-  "Leave this on Automatic unless Harbor's interface flickers or stutters. This controls the app window, not video playback.":
-    "Lascia Automatico, salvo sfarfallii o scatti nell’interfaccia di Harbor. Controlla la finestra dell’app, non la riproduzione video.",
-  "Let Harbor stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
-    "Consenti a Harbor di trasmettere in P2P da questo dispositivo se non è disponibile un link debrid. Disattiva per impedire la riproduzione P2P locale. Un server remoto configurato potrà ancora trasmetterli.",
+  "Leave this on Automatic unless Pier's interface flickers or stutters. This controls the app window, not video playback.":
+    "Lascia Automatico, salvo sfarfallii o scatti nell’interfaccia di Pier. Controlla la finestra dell’app, non la riproduzione video.",
+  "Let Pier stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
+    "Consenti a Pier di trasmettere in P2P da questo dispositivo se non è disponibile un link debrid. Disattiva per impedire la riproduzione P2P locale. Un server remoto configurato potrà ancora trasmetterli.",
   Licence: "Licenza",
   "Licenses & attribution": "Licenze e attribuzioni",
   "Lightens or darkens the whole picture.": "Schiarisce o scurisce l’intera immagine.",
-  "List the steps that lead to the problem, starting from when you open Harbor.":
-    "Elenca i passaggi che portano al problema, partendo dall’apertura di Harbor.",
+  "List the steps that lead to the problem, starting from when you open Pier.":
+    "Elenca i passaggi che portano al problema, partendo dall’apertura di Pier.",
   "Load failed. Retry": "Caricamento non riuscito. Riprova",
   "Loading {name}…": "Caricamento di {name}…",
   "Local address for this computer. Connect to a local network to get an address for your other devices.":
@@ -413,8 +413,8 @@ const settingsRefinements: Record<string, string> = {
   "Move {language} earlier": "Sposta {language} prima",
   "Move {name} down": "Sposta {name} in basso",
   "Move {name} up": "Sposta {name} in alto",
-  "No custom options. Harbor uses your video settings.":
-    "Nessuna opzione personalizzata. Harbor usa le tue impostazioni video.",
+  "No custom options. Pier uses your video settings.":
+    "Nessuna opzione personalizzata. Pier usa le tue impostazioni video.",
   "No default profile": "Nessun profilo predefinito",
   "No preferences selected. Edit this filter to choose the streams you prefer.":
     "Nessuna preferenza selezionata. Modifica il filtro per scegliere i flussi che preferisci.",
@@ -437,8 +437,8 @@ const settingsRefinements: Record<string, string> = {
   "Open this profile at launch. Timed prompts can still appear later. Profiles with a PIN cannot be a default.":
     "Apri questo profilo all’avvio. Le richieste programmate possono comunque apparire in seguito. I profili con PIN non possono essere predefiniti.",
   "Open {label} address": "Apri indirizzo di {label}",
-  "Optional video effects downloaded from their authors. Harbor applies enabled shaders in the order shown below.":
-    "Effetti video facoltativi scaricati dai rispettivi autori. Harbor applica gli shader attivi nell’ordine mostrato sotto.",
+  "Optional video effects downloaded from their authors. Pier applies enabled shaders in the order shown below.":
+    "Effetti video facoltativi scaricati dai rispettivi autori. Pier applica gli shader attivi nell’ordine mostrato sotto.",
   "Optional. Leave your contact details if we may follow up, and choose whether you want public credit.":
     "Facoltativo. Lascia i recapiti se possiamo ricontattarti e scegli se vuoi un riconoscimento pubblico.",
   "Optional. Used to allow more watch time. Without a PIN, switch profiles when time is up.":
@@ -506,13 +506,13 @@ const settingsRefinements: Record<string, string> = {
     "Proprio al centro dell’immagine, difficile da non notare.",
   "Rule name": "Nome della regola",
   "SVP interpolation": "Interpolazione SVP",
-  "SVP is handling motion smoothing. Turn it off on the SVP page to use Harbor's smoothing instead.":
-    "SVP gestisce la fluidificazione del movimento. Disattivalo nella pagina SVP per usare quella di Harbor.",
+  "SVP is handling motion smoothing. Turn it off on the SVP page to use Pier's smoothing instead.":
+    "SVP gestisce la fluidificazione del movimento. Disattivalo nella pagina SVP per usare quella di Pier.",
   "Same coverage, but still a window, so alt-tab stays instant.":
     "Occupa la stessa area, ma resta una finestra, quindi alt-tab risponde subito.",
   "Saturation {s}%, brightness {v}%": "Saturazione {s}%, luminosità {v}%",
-  "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Harbor uses the next best available source.":
-    "Salva la qualità dei flussi che preferisci. I flussi devono corrispondere a tutte le categorie impostate; lascia una categoria vuota per accettare qualsiasi valore. Senza corrispondenze, Harbor usa la migliore alternativa disponibile.",
+  "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Pier uses the next best available source.":
+    "Salva la qualità dei flussi che preferisci. I flussi devono corrispondere a tutte le categorie impostate; lascia una categoria vuota per accettare qualsiasi valore. Senza corrispondenze, Pier usa la migliore alternativa disponibile.",
   "Save {name} as JSON": "Salva {name} come JSON",
   "Save {name} as SVG": "Salva {name} come SVG",
   "Saved {name}.": "{name} salvato.",
@@ -529,8 +529,8 @@ const settingsRefinements: Record<string, string> = {
   "Secondary copy sits here": "Il testo secondario va qui",
   "See the resolution, HDR format and audio while you watch.":
     "Visualizza risoluzione, formato HDR e audio mentre guardi.",
-  "See what Harbor stores on this computer and clear caches when you want the space back.":
-    "Scopri cosa memorizza Harbor su questo computer e svuota le cache quando ti serve spazio.",
+  "See what Pier stores on this computer and clear caches when you want the space back.":
+    "Scopri cosa memorizza Pier su questo computer e svuota le cache quando ti serve spazio.",
   "Send audio to specific speakers, headphones or a receiver. System default follows your system's audio output.":
     "Invia l’audio a casse, cuffie o un ricevitore specifico. Predefinito di sistema segue l’uscita audio del sistema.",
   "Services that record what you watch. Connect the ones you use and tune what each one sends.":
@@ -583,8 +583,8 @@ const settingsRefinements: Record<string, string> = {
     "Piccole etichette arrotondate con bordo che scorrono sotto il titolo.",
   "Smooth motion and where SVP fits in. Frame interpolation for anime lives here; picture shaders moved to their own tab.":
     "Movimento fluido e integrazione di SVP. Qui trovi l’interpolazione dei fotogrammi per anime; gli shader d’immagine hanno una scheda dedicata.",
-  "Smooths camera movement using Harbor's player. Works best when your screen refreshes faster than the video's frame rate.":
-    "Rende fluidi i movimenti della telecamera con il lettore Harbor. Funziona meglio se la frequenza dello schermo supera quella dei fotogrammi del video.",
+  "Smooths camera movement using Pier's player. Works best when your screen refreshes faster than the video's frame rate.":
+    "Rende fluidi i movimenti della telecamera con il lettore Pier. Funziona meglio se la frequenza dello schermo supera quella dei fotogrammi del video.",
   "Smooths motion using SVP. Restart playback to apply; turn this off if video will not play.":
     "Rende fluido il movimento con SVP. Riavvia la riproduzione per applicare; disattiva se il video non parte.",
   "Soften the artwork behind the stream picker.":
@@ -593,8 +593,8 @@ const settingsRefinements: Record<string, string> = {
     "Alcune impostazioni TV non si sincronizzano in questa versione. Le modifiche restano salvate su questo computer.",
   "Someone released that handle recently. It frees up 14 days after they dropped it.":
     "Qualcuno ha rilasciato questo handle di recente. Torna disponibile 14 giorni dopo il rilascio.",
-  "Something behaves unexpectedly, but you can keep using Harbor.":
-    "Qualcosa si comporta in modo imprevisto, ma puoi continuare a usare Harbor.",
+  "Something behaves unexpectedly, but you can keep using Pier.":
+    "Qualcosa si comporta in modo imprevisto, ma puoi continuare a usare Pier.",
   "Something looks wrong, but the feature still works.":
     "Qualcosa appare sbagliato, ma la funzione continua a funzionare.",
   "Something went wrong. Try again.": "Si è verificato un errore. Riprova.",
@@ -665,12 +665,12 @@ const settingsRefinements: Record<string, string> = {
     "Le poche impostazioni che di solito si configurano una sola volta.",
   "The handful of settings most people set once. Sign in, choose how Play behaves, and pick your look.":
     "Le poche impostazioni che di solito si configurano una volta. Accedi, scegli come funziona Riproduci e personalizza l’aspetto.",
-  "The language of Harbor's menus, buttons, and labels. Audio, subtitles, and title information have their own language settings.":
-    "La lingua di menu, pulsanti ed etichette di Harbor. Audio, sottotitoli e informazioni sui titoli hanno impostazioni di lingua separate.",
+  "The language of Pier's menus, buttons, and labels. Audio, subtitles, and title information have their own language settings.":
+    "La lingua di menu, pulsanti ed etichette di Pier. Audio, sottotitoli e informazioni sui titoli hanno impostazioni di lingua separate.",
   "The same slow camera pan, with motion smoothing off and on.":
     "La stessa panoramica lenta, con la fluidificazione del movimento disattivata e attivata.",
-  "The saved JavaScript will be removed. Restart Harbor to clear any effects from scripts that already ran.":
-    "Il JavaScript salvato verrà rimosso. Riavvia Harbor per eliminare gli effetti degli script già eseguiti.",
+  "The saved JavaScript will be removed. Restart Pier to clear any effects from scripts that already ran.":
+    "Il JavaScript salvato verrà rimosso. Riavvia Pier per eliminare gli effetti degli script già eseguiti.",
   "The saved {name} will be removed and its changes will stop applying.":
     "{name} salvato verrà rimosso e le sue modifiche non saranno più applicate.",
   "The server responded in {ms} ms.": "Il server ha risposto in {ms} ms.",
@@ -678,15 +678,15 @@ const settingsRefinements: Record<string, string> = {
     "Le sei voci più grandi delle impostazioni locali, incluse preferenze e dati di ricerca.",
   "{count} entries": "{count} voci",
   "The volume pop-up is hidden.": "L’indicatore del volume è nascosto.",
-  "Theme, the player's own layout, artwork, and what Harbor shows on a card.":
-    "Tema, layout del lettore, immagini e contenuto delle schede di Harbor.",
+  "Theme, the player's own layout, artwork, and what Pier shows on a card.":
+    "Tema, layout del lettore, immagini e contenuto delle schede di Pier.",
   "This account has been suspended. Reach out to support if you think that's wrong.":
     "Questo account è stato sospeso. Contatta l’assistenza se pensi che sia un errore.",
   "This backup contained nothing restorable.": "Questo backup non contiene nulla da ripristinare.",
   "This backup has no data in it.": "Questo backup non contiene dati.",
   "This is how your subtitles": "Ecco come appariranno i tuoi sottotitoli",
   "This is how your subtitles will look.": "Ecco come appariranno i tuoi sottotitoli.",
-  "This is not a Harbor backup file.": "Questo non è un file di backup di Harbor.",
+  "This is not a Pier backup file.": "Questo non è un file di backup di Pier.",
   "To stream from this computer on another device, copy its local network address and enter it in Remote streaming server on that device.":
     "Per trasmettere da questo computer a un altro dispositivo, copia l’indirizzo di rete locale e inseriscilo in Server di streaming remoto su quel dispositivo.",
   "Too many attempts in a row. Wait a minute, then try again.":
@@ -712,8 +712,8 @@ const settingsRefinements: Record<string, string> = {
   "Untranslated text stays in English. Choose a language, then select Apply and reload.":
     "Il testo non tradotto resta in inglese. Scegli una lingua, poi seleziona Applica e ricarica.",
   "Unwatched episodes": "Episodi non visti",
-  "Upload a picture of your own, or pick one from the Harbor catalog.":
-    "Carica una tua immagine o scegline una dal catalogo di Harbor.",
+  "Upload a picture of your own, or pick one from the Pier catalog.":
+    "Carica una tua immagine o scegline una dal catalogo di Pier.",
   "Use letters, numbers, and single hyphens only.":
     "Usa solo lettere, numeri e trattini non consecutivi.",
   "Use no saved stream filter": "Non usare filtri dei flussi salvati",
@@ -722,8 +722,8 @@ const settingsRefinements: Record<string, string> = {
   "Use {name}": "Usa {name}",
   "Used only if we need one more detail to reproduce the bug.":
     "Usato solo se serve un ulteriore dettaglio per riprodurre il problema.",
-  "Uses SVP to smooth motion inside Harbor's player. Install SVP once; Harbor uses its engine and opens SVP Manager when needed.":
-    "Usa SVP per rendere fluido il movimento nel lettore Harbor. Installa SVP una volta; Harbor ne usa il motore e apre SVP Manager quando serve.",
+  "Uses SVP to smooth motion inside Pier's player. Install SVP once; Pier uses its engine and opens SVP Manager when needed.":
+    "Usa SVP per rendere fluido il movimento nel lettore Pier. Installa SVP una volta; Pier ne usa il motore e apre SVP Manager quando serve.",
   "Uses SVP's motion engine through VapourSynth. Restart playback to apply.":
     "Usa il motore di movimento di SVP tramite VapourSynth. Riavvia la riproduzione per applicare.",
   "Uses the graphics card when supported, with a processor fallback. Recommended for most computers.":
@@ -734,17 +734,17 @@ const settingsRefinements: Record<string, string> = {
     "Usa il renderer GPU precedente per le schede grafiche con problemi con quello moderno.",
   "Uses the processor to decode video. Try this if hardware decoding causes picture problems.":
     "Usa il processore per decodificare il video. Prova se la decodifica hardware causa problemi d’immagine.",
-  "Uses your Linux SVP and VapourSynth installation to smooth motion inside Harbor's player.":
-    "Usa l’installazione Linux di SVP e VapourSynth per rendere fluido il movimento nel lettore Harbor.",
+  "Uses your Linux SVP and VapourSynth installation to smooth motion inside Pier's player.":
+    "Usa l’installazione Linux di SVP e VapourSynth per rendere fluido il movimento nel lettore Pier.",
   "Video quality": "Qualità video",
   "View generated mpv options": "Visualizza le opzioni mpv generate",
   "Volume pop-up": "Indicatore del volume",
   "We tag this account on the issue so you see the fix land.":
     "Menzioniamo questo account nella segnalazione per farti sapere quando arriva la correzione.",
-  "What language Harbor speaks, and how subtitles behave.":
-    "La lingua di Harbor e il comportamento dei sottotitoli.",
-  "What language Harbor speaks, and which audio tracks it reaches for first.":
-    "La lingua di Harbor e le tracce audio che privilegia.",
+  "What language Pier speaks, and how subtitles behave.":
+    "La lingua di Pier e il comportamento dei sottotitoli.",
+  "What language Pier speaks, and which audio tracks it reaches for first.":
+    "La lingua di Pier e le tracce audio che privilegia.",
   "Where streams come from, how they are filtered, and the metadata behind them.":
     "L’origine dei flussi, come vengono filtrati e i metadati associati.",
   "Where the laurel tab sits relative to the score chips on the poster.":
@@ -757,7 +757,7 @@ const settingsRefinements: Record<string, string> = {
   "Window behavior": "Comportamento della finestra",
   "You can also turn off Rule is active to pause it without deleting it.":
     "Puoi anche disattivare Regola attiva per sospenderla senza eliminarla.",
-  "You cannot use Harbor.": "Non puoi usare Harbor.",
+  "You cannot use Pier.": "Non puoi usare Pier.",
   "You changed your handle recently. You can change it again after the cooldown.":
     "Hai cambiato handle di recente. Potrai cambiarlo di nuovo al termine del periodo di attesa.",
   "You have unsaved changes that will be lost when switching player styles. Continue?":
@@ -839,23 +839,23 @@ const settingsRefinements: Record<string, string> = {
   "Speed pop-up position": "Posizione dell'indicatore della velocità",
   "Show the playback speed when you change it with a shortcut or the speed menu.":
     "Mostra la velocità di riproduzione quando la cambi con una scorciatoia o il menu della velocità.",
-  "Refresh the Harbor remote page to update the reader controls.":
-    "Ricarica la pagina del telecomando Harbor per aggiornare i controlli del lettore.",
-  "This remote isn't paired. Scan the QR code in Harbor's settings on your computer again.":
-    "Questo telecomando non è associato. Scansiona di nuovo il codice QR nelle impostazioni di Harbor sul tuo computer.",
-  "Pair {name} with this Harbor?": "Associare {name} a questo Harbor?",
+  "Refresh the Pier remote page to update the reader controls.":
+    "Ricarica la pagina del telecomando Pier per aggiornare i controlli del lettore.",
+  "This remote isn't paired. Scan the QR code in Pier's settings on your computer again.":
+    "Questo telecomando non è associato. Scansiona di nuovo il codice QR nelle impostazioni di Pier sul tuo computer.",
+  "Pair {name} with this Pier?": "Associare {name} a questo Pier?",
   "Type this code on that computer. Only pair computers you trust.":
     "Digita questo codice su quel computer. Associa solo computer di cui ti fidi.",
   "Another computer": "Un altro computer",
   "Paired computers": "Computer associati",
-  "These computers paired with this Harbor and can send it titles with Play on.":
-    "Questi computer sono associati a questo Harbor e possono inviargli titoli con Play on.",
-  "No computer has paired with this Harbor yet.":
-    "Nessun computer è ancora associato a questo Harbor.",
+  "These computers paired with this Pier and can send it titles with Play on.":
+    "Questi computer sono associati a questo Pier e possono inviargli titoli con Play on.",
+  "No computer has paired with this Pier yet.":
+    "Nessun computer è ancora associato a questo Pier.",
   "This theme's script is turned off": "Lo script di questo tema è disattivato",
   "This theme's script is running": "Lo script di questo tema è in esecuzione",
-  "Theme scripts get full access to Harbor and your files. Only run a script from a theme you trust.":
-    "Gli script dei temi hanno pieno accesso a Harbor e ai tuoi file. Esegui solo lo script di un tema di cui ti fidi.",
+  "Theme scripts get full access to Pier and your files. Only run a script from a theme you trust.":
+    "Gli script dei temi hanno pieno accesso a Pier e ai tuoi file. Esegui solo lo script di un tema di cui ti fidi.",
   "Run this theme's script": "Esegui lo script di questo tema",
   "Turn off script": "Disattiva script",
   "Previous channel (Live TV)": "Canale precedente (TV in diretta)",
@@ -895,13 +895,13 @@ const settingsRefinements: Record<string, string> = {
   "Hold this modifier and press 1-9 to open that sidebar room. When changing it, press any digit with the modifier you want, or Delete to turn it off. Off while the player is open.":
     "Tieni premuto questo modificatore e premi 1-9 per aprire quella sezione della barra laterale. Per cambiarlo, premi una cifra con il modificatore desiderato, o Canc per disattivarlo. Disattivo con il player aperto.",
   "Toggle window fullscreen": "Attiva/disattiva schermo intero della finestra",
-  "Make Harbor's window fill the screen, or restore it.":
-    "Fa riempire lo schermo alla finestra di Harbor, o la ripristina.",
+  "Make Pier's window fill the screen, or restore it.":
+    "Fa riempire lo schermo alla finestra di Pier, o la ripristina.",
   "Toggle memory monitor": "Mostra/nascondi monitor memoria",
   "Show or hide the memory and cache monitor.": "Mostra o nasconde il monitor di memoria e cache.",
   "Show test error page": "Mostra pagina di errore di prova",
-  "Open Harbor's error page with a sample error, to check how it looks.":
-    "Apre la pagina di errore di Harbor con un errore di esempio per vederne l’aspetto.",
+  "Open Pier's error page with a sample error, to check how it looks.":
+    "Apre la pagina di errore di Pier con un errore di esempio per vederne l’aspetto.",
   "Jump through video 0-9": "Salta nel video 0-9",
   "Press 0-9 to jump to that tenth of the video (0 is the start, 5 the middle). When changing it, press any digit with the modifier you want, or Delete to turn it off.":
     "Premi 0-9 per saltare a quel decimo del video (0 è l’inizio, 5 la metà). Per cambiarlo, premi una cifra con il modificatore desiderato, o Canc per disattivarlo.",
@@ -917,31 +917,31 @@ const settingsRefinements: Record<string, string> = {
   "Start set": "Inizio impostato",
   "End set": "Fine impostata",
   "Checking GitHub for a newer build.": "Ricerca di una build più recente su GitHub.",
-  "Harbor checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
-    "Harbor cerca nuove versioni su GitHub e le installa direttamente. Non viene installato nulla finché non decidi tu e un aggiornamento ignorato non ti verrà più proposto.",
-  "Harbor offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
-    "Harbor proporrà di nuovo la build più recente al prossimo controllo. Ignora quell'aggiornamento per restare sulla build precedente.",
+  "Pier checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
+    "Pier cerca nuove versioni su GitHub e le installa direttamente. Non viene installato nulla finché non decidi tu e un aggiornamento ignorato non ti verrà più proposto.",
+  "Pier offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
+    "Pier proporrà di nuovo la build più recente al prossimo controllo. Ignora quell'aggiornamento per restare sulla build precedente.",
   "Disk cache": "Cache su disco",
   "Buffer streams in a folder on disk instead of memory. Useful on low-memory computers or for big remuxes. Off keeps buffering in memory.":
     "Memorizza i flussi in una cartella sul disco invece che in memoria. Utile sui computer con poca memoria o per remux di grandi dimensioni. Se disattivato, il buffer resta in memoria.",
   "Cache streams on disk": "Memorizza i flussi su disco",
-  "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Harbor closes and removed when you turn this off. Applies when playback restarts.":
-    "mpv scrive il video bufferizzato nella cartella della cache, fino al limite di dimensione. La cartella viene svuotata alla chiusura di Harbor e rimossa quando disattivi questa opzione. Si applica al riavvio della riproduzione.",
+  "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Pier closes and removed when you turn this off. Applies when playback restarts.":
+    "mpv scrive il video bufferizzato nella cartella della cache, fino al limite di dimensione. La cartella viene svuotata alla chiusura di Pier e rimossa quando disattivi questa opzione. Si applica al riavvio della riproduzione.",
   "Cache size limit": "Limite di dimensione della cache",
   "Maximum disk space used for one video's cache, ahead and behind.":
     "Spazio massimo su disco per la cache di un video, avanti e indietro.",
-  "Pick a drive with room to spare. Harbor only writes inside its own subfolder.":
-    "Scegli un'unità con spazio sufficiente. Harbor scrive solo nella propria sottocartella.",
+  "Pick a drive with room to spare. Pier only writes inside its own subfolder.":
+    "Scegli un'unità con spazio sufficiente. Pier scrive solo nella propria sottocartella.",
   "Disk cache folder": "Cartella della cache su disco",
   "Local subtitles": "Sottotitoli locali",
   "Choose a folder to automatically load matching subtitles for movies and episodes.":
     "Scegli una cartella per caricare automaticamente i sottotitoli corrispondenti a film ed episodi.",
   "Subtitle folder": "Cartella dei sottotitoli",
   "No folder selected": "Nessuna cartella selezionata",
-  "Harbor can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
-    "Harbor non riesce a leggere questa cartella, quindi non verranno caricati sottotitoli da essa. Sceglila di nuovo o scegli un'altra cartella.",
-  "Harbor couldn't find this episode's file in this source. Pick another source.":
-    "Harbor non ha trovato il file di questo episodio in questa fonte. Scegli un'altra fonte.",
+  "Pier can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
+    "Pier non riesce a leggere questa cartella, quindi non verranno caricati sottotitoli da essa. Sceglila di nuovo o scegli un'altra cartella.",
+  "Pier couldn't find this episode's file in this source. Pick another source.":
+    "Pier non ha trovato il file di questo episodio in questa fonte. Scegli un'altra fonte.",
   "Your debrid couldn't serve the selected file from this source. Pick another source.":
     "Il tuo servizio debrid non è riuscito a fornire il file selezionato da questa fonte. Scegli un'altra fonte.",
   "Send anyway": "Invia comunque",

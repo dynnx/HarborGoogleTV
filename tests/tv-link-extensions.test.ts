@@ -24,7 +24,7 @@ function device(start: SharedExtension[] = []) {
   return { state, line, book: emptyBook() };
 }
 
-test("the same extension has the same key in every Harbor", () => {
+test("the same extension has the same key in every Pier", () => {
   // CloudSelfTest.swift checks these very keys.
   assert.equal(extensionKey(chikari), "key|ext|aa19a3abb0bf3c35");
   assert.equal(extensionKey({ ...chikari, id: "Chikari" }), extensionKey(chikari));

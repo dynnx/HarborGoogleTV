@@ -683,7 +683,7 @@ export function CastSettingsPanel(props: CastSettingsPanelProps) {
               <p>{t("If the TV shows nothing or stops:")}</p>
               <ul className="list-disc ps-5">
                 <li>{t("Keep the TV and this computer on the same Wi-Fi or router.")}</li>
-                <li>{t("Allow Harbor through the Windows firewall on private networks.")}</li>
+                <li>{t("Allow Pier through the Windows firewall on private networks.")}</li>
                 <li>{t("Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.")}</li>
                 <li>{t("Turn on Force conversion if the picture or sound is missing.")}</li>
                 <li>{t("Lower the quality to 720p on a slow Wi-Fi.")}</li>

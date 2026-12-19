@@ -21,7 +21,7 @@ export function StreamLimitsSection() {
     <Section
       title={t("Quality and size")}
       subtitle={t(
-        "Simple limits for every list of sources. If a quality, size or season limit would leave nothing, Harbor shows what there is. The picker always says what was hidden and why.",
+        "Simple limits for every list of sources. If a quality, size or season limit would leave nothing, Pier shows what there is. The picker always says what was hidden and why.",
       )}
     >
       <Choice
@@ -48,7 +48,7 @@ export function StreamLimitsSection() {
       />
       <Choice
         label={t("Whole seasons in one file")}
-        desc={t("Some sources hold a full season. Harbor plays the right episode out of them.")}
+        desc={t("Some sources hold a full season. Pier plays the right episode out of them.")}
         value={settings.streamSeasonPacks}
         options={SEASON_PACK_CHOICES.map((v) => ({ value: v, label: seasonPackLabel(t, v) }))}
         onChange={(value) => update({ streamSeasonPacks: value as SeasonPackChoice })}

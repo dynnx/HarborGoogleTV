@@ -203,7 +203,7 @@ test("account changes during list preparation prevent writes and discard cached 
   });
 });
 
-test("default list preferences are scoped to the active Harbor profile", async () => {
+test("default list preferences are scoped to the active Pier profile", async () => {
   await fixture(async () => {
     setPmdbDefaultListId("primary-list");
     localStorage.setItem("harbor.profiles.v1", JSON.stringify({ activeId: "second" }));

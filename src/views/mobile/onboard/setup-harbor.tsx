@@ -88,14 +88,14 @@ export function SetupHarbor({
       setPassword("");
       const s = readSession();
       if (!s) {
-        setError(t("Harbor accepted that but returned no session. Try again."));
+        setError(t("Pier accepted that but returned no session. Try again."));
         return;
       }
       onDeliver(s);
     } catch (e) {
       setError(
         reachFailed(e)
-          ? t("Could not reach Harbor. Check your phone's connection and try again.")
+          ? t("Could not reach Pier. Check your phone's connection and try again.")
           : ((e as { message?: string })?.message ?? t("That did not work. Check your details.")),
       );
     } finally {

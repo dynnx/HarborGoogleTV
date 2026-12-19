@@ -177,7 +177,7 @@ test("Book Mode cannot stay stuck on the preparing screen", async () => {
   assert.match(reader, /This chapter could not be loaded\./);
 });
 
-test("returning from Book Mode remounts and restores the Harbor line tracker", async () => {
+test("returning from Book Mode remounts and restores the Pier line tracker", async () => {
   const reader = await readFile(
     new URL("../src/views/ebook/harbor-reader.tsx", import.meta.url),
     "utf8",

@@ -126,7 +126,7 @@ export function BpAddonManager() {
             <h1 className={TITLE}>{t("Add-ons")}</h1>
             <p className={`${BODY} max-w-[72ch] text-ink-subtle`}>
               {t(
-                "Add-ons bring catalogs, streams and subtitles. Harbor asks them in the order below, so keep the ones you trust at the top.",
+                "Add-ons bring catalogs, streams and subtitles. Pier asks them in the order below, so keep the ones you trust at the top.",
               )}
             </p>
             <p

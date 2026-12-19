@@ -149,7 +149,7 @@ export function UpNextTab() {
           <SettingRow
             wide
             label={t("Still watching check-in")}
-            desc={t("How many episodes auto-play back to back before Harbor pauses to ask.")}
+            desc={t("How many episodes auto-play back to back before Pier pauses to ask.")}
           >
             <Segmented
               value={String(settings.stillWatchingAfter)}
@@ -237,7 +237,7 @@ export function UpNextTab() {
                 <SettingRow
                   wide
                   label={t("Countdown length")}
-                  desc={t("How long Harbor waits before acting on the countdown.")}
+                  desc={t("How long Pier waits before acting on the countdown.")}
                 >
                   <Segmented
                     value={String(settings.endScreenCountdownSec)}

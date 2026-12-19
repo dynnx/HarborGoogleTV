@@ -178,7 +178,7 @@ function computeBase(): Base {
     const buttons = joinUrl
       ? [{ label: "Listen Along", url: joinUrl }, ...STATIC_BUTTONS]
       : music.trackUrl
-        ? [{ label: "Listen in Harbor", url: music.trackUrl }, ...STATIC_BUTTONS]
+        ? [{ label: "Listen in Pier", url: music.trackUrl }, ...STATIC_BUTTONS]
         : STATIC_BUTTONS;
     const details = combinedDetails(title, music.title);
     const state = clipPresence(
@@ -246,7 +246,7 @@ function computeBase(): Base {
     const buttons = joinUrl
       ? [{ label: "Listen Along", url: joinUrl }, ...STATIC_BUTTONS]
       : music.trackUrl
-        ? [{ label: "Listen in Harbor", url: music.trackUrl }, ...STATIC_BUTTONS]
+        ? [{ label: "Listen in Pier", url: music.trackUrl }, ...STATIC_BUTTONS]
         : STATIC_BUTTONS;
     return {
       payload: {
@@ -297,13 +297,13 @@ function computeBase(): Base {
   if (browse && config.showWhenBrowsing) {
     if (config.hideTitle)
       return {
-        payload: { details: "Browsing Harbor" },
+        payload: { details: "Browsing Pier" },
         key: "browse:hide",
       };
     const isManga = browse.kind === "manga";
     const details = isManga
-      ? stripColorTag(browse.details ?? "Browsing Harbor")
-      : (browse.details ?? "Browsing Harbor");
+      ? stripColorTag(browse.details ?? "Browsing Pier")
+      : (browse.details ?? "Browsing Pier");
     const largeText = isManga
       ? stripColorTag(browse.largeText ?? browse.details ?? "")
       : (browse.largeText ?? browse.details);
@@ -336,7 +336,7 @@ function compute(): Computed {
     const headcount = Math.max(1, party.size);
     const payload: Record<string, unknown> = base ? { ...base.payload } : {};
     let context = base && !config.hideTitle ? (payload.details as string | undefined) : undefined;
-    if (context && context.startsWith("Browsing Harbor")) context = undefined;
+    if (context && context.startsWith("Browsing Pier")) context = undefined;
     if (context && playback && !config.hideTitle) {
       const sub = payload.state as string | undefined;
       if (sub) context = `${context} · ${sub}`;

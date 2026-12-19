@@ -109,10 +109,10 @@ async function perform(
     try {
       assertCurrent();
       await local();
-      result.outcomes.push({ provider: "Harbor", status: "updated" });
+      result.outcomes.push({ provider: "Pier", status: "updated" });
     } catch {
       result.outcomes.push({
-        provider: "Harbor",
+        provider: "Pier",
         status: "failed",
         reason: "Local changes could not be fully saved.",
       });
@@ -270,7 +270,7 @@ export async function setContextWatchlist(
       clearWatchlistAggregate(input);
     } catch {
       result.outcomes.push({
-        provider: "Harbor watchlist cache",
+        provider: "Pier watchlist cache",
         status: "failed",
         reason: "The saved watchlist view could not be updated.",
       });

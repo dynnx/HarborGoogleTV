@@ -5,6 +5,7 @@ import { Check, RotateCw } from "../icons";
 import { useEffect, useState } from "react";
 import { IS_BETA_BUILD } from "@/lib/build-info";
 import { useT } from "@/lib/i18n";
+import { JoinDiscordCard } from "@/views/account/join-discord-card";
 import { readBetaReturnContext } from "@/lib/updater/beta-return";
 import { ROW_DESC, Section } from "../shared";
 import { SettingRow } from "../kit";
@@ -24,6 +25,7 @@ export function AboutTab() {
 
       <Section title={t("About")} subtitle={t("Build identity. Useful when filing a bug report.")}>
         <AboutRow />
+        <JoinDiscordCard />
         <ExperimentalChangelog />
       </Section>
 
@@ -67,7 +69,7 @@ function LegalDisclaimer() {
   return (
     <Section title={t("Legal")}>
       <p className={`max-w-[70ch] ${ROW_DESC}`}>
-        {t("{app} is an independent, open-source desktop and web client.", { app: "Harbor" })}{" "}
+        {t("{app} is an independent, open-source desktop and web client.", { app: "Pier" })}{" "}
         <span className="font-semibold text-ink">
           {t(
             "It is not affiliated with, endorsed by, sponsored by, or in any way associated with {company}.",
@@ -86,7 +88,7 @@ function LegalDisclaimer() {
       <p className={`max-w-[70ch] ${ROW_DESC}`}>
         {t(
           "{app} itself does not host, distribute, or index any media. All streams come from third-party addons, debrid services, or your own {service} account that you configure yourself. You are responsible for what you choose to play and for complying with the laws of your jurisdiction.",
-          { app: "Harbor", service: "Stremio" },
+          { app: "Pier", service: "Stremio" },
         )}
       </p>
     </Section>

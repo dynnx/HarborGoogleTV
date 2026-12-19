@@ -374,7 +374,7 @@ export async function downloadBackup(selected?: BackupSectionKey[]): Promise<boo
   const backup = await buildBackup(selected);
   const text = JSON.stringify(backup, null, 2);
   const stamp = new Date().toISOString().slice(0, 10);
-  return downloadText(`harbor-backup-${stamp}.harbx`, text, ["harbx"], "Harbor backup");
+  return downloadText(`harbor-backup-${stamp}.harbx`, text, ["harbx"], "Pier backup");
 }
 
 /**
@@ -388,7 +388,7 @@ export async function pickBackupFile(): Promise<string | null> {
   const path = await open({
     multiple: false,
     directory: false,
-    filters: [{ name: "Harbor backup", extensions: ["harbx", "json"] }],
+    filters: [{ name: "Pier backup", extensions: ["harbx", "json"] }],
   });
   if (typeof path !== "string") return null;
   const { readTextFile } = await import("@tauri-apps/plugin-fs");
@@ -398,7 +398,7 @@ export async function pickBackupFile(): Promise<string | null> {
 export type BackupValidationError =
   | "That file is not valid JSON."
   | "Unrecognized file."
-  | "This is not a Harbor backup file."
+  | "This is not a Pier backup file."
   | "This backup has no data in it."
   | "This backup contained nothing restorable.";
 
@@ -418,7 +418,7 @@ export function parseBackup(text: string): ParsedBackup {
   }
   const b = json as Partial<Backup>;
   if (b.format !== FORMAT) {
-    return { ok: false, error: "This is not a Harbor backup file." };
+    return { ok: false, error: "This is not a Pier backup file." };
   }
   if (!b.data || typeof b.data !== "object") {
     return { ok: false, error: "This backup has no data in it." };

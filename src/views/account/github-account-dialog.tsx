@@ -13,7 +13,7 @@ export function GitHubAccountDialog({
   const t = useT();
   useEffect(() => () => void (returnFocus?.isConnected && returnFocus.focus()), [returnFocus]);
   return (
-    <SettingsModal open onClose={onClose} title={t("Your Harbor account")} width={560}>
+    <SettingsModal open onClose={onClose} title={t("Your Pier account")} width={560}>
       <GitHubAccount />
     </SettingsModal>
   );

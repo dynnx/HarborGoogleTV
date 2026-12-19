@@ -48,7 +48,7 @@ export function BpSearchField({
   typing,
   onStartTyping,
   inputRef,
-  placeholder = "Search Harbor",
+  placeholder = "Search Pier",
   phone = true,
 }: {
   query: string;

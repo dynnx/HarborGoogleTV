@@ -137,7 +137,7 @@ export function BuildFeedback() {
           )}
         </span>
       }
-      desc={t("Does Harbor {version} feel better or worse than the version you had before?", {
+      desc={t("Does Pier {version} feel better or worse than the version you had before?", {
         version: APP_VERSION,
       })}
     >

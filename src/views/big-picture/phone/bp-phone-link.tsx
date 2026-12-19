@@ -210,7 +210,7 @@ function BpPhoneLinkHost({ sync }: { sync: LinkSync }) {
         });
       },
       key: async () => (await linkIdentity()).publicKey,
-      paired: (name) => setNotice(live.current.t("{name} can now control Harbor", { name })),
+      paired: (name) => setNotice(live.current.t("{name} can now control Pier", { name })),
     });
 
     /** Waits for what the phone sent to be on screen; `ready` says when it is. */

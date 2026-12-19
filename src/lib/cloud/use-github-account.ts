@@ -65,9 +65,9 @@ export function cloudLine(
   if (state.trouble === "signin") return t("GitHub wants you to sign in again.");
   if (state.trouble === "damaged")
     return t("The sync file on GitHub can't be read, so it is left alone.");
-  if (state.trouble === "busy") return t("GitHub asks for a break. Harbor tries again by itself.");
+  if (state.trouble === "busy") return t("GitHub asks for a break. Pier tries again by itself.");
   if (state.trouble === "failed")
-    return t("The last sync didn't work. Harbor tries again by itself.");
+    return t("The last sync didn't work. Pier tries again by itself.");
   if (isNuvioProviderActive())
     return t("Only profiles are synced while Nuvio is your account provider.");
   if (state.working && !state.syncedAt) return t("Syncing…");
@@ -87,7 +87,7 @@ export function useSealState(): SealState {
 /** One line on the sync passphrase on this device, in the words of `t`. */
 export function sealLine(state: SealState, t: (text: string) => string): string {
   if (state.trouble === "unavailable")
-    return t("This page can't lock keys. Use the Harbor app, or open this page over https.");
+    return t("This page can't lock keys. Use the Pier app, or open this page over https.");
   if (state.unlocking) return t("Checking the passphrase…");
   if (state.trouble === "offline")
     return t("GitHub can't be reached. Check the connection and try again.");

@@ -28,9 +28,9 @@ pub(super) const SCOPES: &[&str] = &[
     "playlist-modify-public",
 ];
 const CALLBACK_HTML: &str = r#"<!doctype html>
-<html><head><meta charset="utf-8"><title>Harbor Music connected</title>
+<html><head><meta charset="utf-8"><title>Pier Music connected</title>
 <style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0d10;color:#f5f3ec;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}h1{font-weight:500;margin:0 0 .5rem;font-size:1.25rem}p{opacity:.6;margin:0;font-size:.875rem}</style></head>
-<body><main><h1>Connected to Harbor Music</h1><p>You can close this tab.</p></main></body></html>"#;
+<body><main><h1>Connected to Pier Music</h1><p>You can close this tab.</p></main></body></html>"#;
 
 pub struct Authorization {
     pub access_token: String,
@@ -130,7 +130,7 @@ async fn ensure_port_free() -> Result<(), String> {
         }
     }
     Err(format!(
-        "Spotify sign in needs port {REDIRECT_PORT}. Close whatever is using it, or restart Harbor, and try again."
+        "Spotify sign in needs port {REDIRECT_PORT}. Close whatever is using it, or restart Pier, and try again."
     ))
 }
 

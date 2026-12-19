@@ -14,17 +14,17 @@ export function OwnAppIdRow({ service }: { service: AppIdService }) {
         desc={
           service === "anilist"
             ? t(
-                "Optional. Use an app you made at anilist.co/settings/developer, with https://anilist.co/api/v2/oauth/pin as its redirect. It is used the next time you connect; leave it empty for Harbor's.",
+                "Optional. Use an app you made at anilist.co/settings/developer, with https://anilist.co/api/v2/oauth/pin as its redirect. It is used the next time you connect; leave it empty for Pier's.",
               )
             : t(
-                "Optional. Use an app you made at myanimelist.net/apiconfig, of type Other. After signing in, paste the address of the page you land on. It is used the next time you connect; leave it empty for Harbor's.",
+                "Optional. Use an app you made at myanimelist.net/apiconfig, of type Other. After signing in, paste the address of the page you land on. It is used the next time you connect; leave it empty for Pier's.",
               )
         }
       >
         <input
           value={id}
           aria-label={t("App ID")}
-          placeholder={t("Harbor's own")}
+          placeholder={t("Pier's own")}
           spellCheck={false}
           autoComplete="off"
           onChange={(event) => {

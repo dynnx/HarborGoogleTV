@@ -51,7 +51,7 @@ export default {
     "Nessuna attività da usare. Scegli preferiti o collega Steam nelle impostazioni Giochi.",
   "games.pick.manualOnly": "Solo i preferiti e i filtri selezionati guideranno questi consigli.",
   "games.pick.addedNote":
-    "«Aggiunto di recente» indica la prima comparsa in Harbor dopo l’importazione iniziale, non la data d’acquisto.",
+    "«Aggiunto di recente» indica la prima comparsa in Pier dopo l’importazione iniziale, non la data d’acquisto.",
   "games.pick.because": "Perché ti piace {name}",
   "games.pick.matches": "Corrisponde alle tue scelte",
   "games.pick.steamCatalog": "Catalogo Steam",

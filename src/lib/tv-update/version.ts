@@ -47,6 +47,19 @@ export type Release = {
   assets: ReleaseAsset[];
 };
 
+/** Releases up to 1.3.2 have only these files. */
+const OLD_ASSET_NAMES: Record<string, string> = {
+  "Pier-GoogleTV.apk": "HarborGoogleTV.apk",
+  "Pier-GoogleTV-64bit.apk": "HarborGoogleTV-64bit.apk",
+};
+
+/** The file called `name`, or the same build under its 1.3.2 name; never the other chip's file. */
+export function pickAsset(assets: readonly ReleaseAsset[], name: string | null): ReleaseAsset | null {
+  if (!name) return null;
+  const old = OLD_ASSET_NAMES[name];
+  return assets.find((a) => a.name === name) ?? assets.find((a) => a.name === old) ?? null;
+}
+
 type RawRelease = {
   tag_name?: unknown;
   draft?: unknown;

@@ -28,7 +28,7 @@ test("Subling gets the chosen subtitle and one in each of its languages", () => 
   );
 });
 
-test("Subtitles off in Harbor means none for Subling", () => {
+test("Subtitles off in Pier means none for Subling", () => {
   assert.deepEqual(tracksForSubling([track("en", "en")], languages), []);
 });
 

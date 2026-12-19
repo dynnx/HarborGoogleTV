@@ -29,7 +29,7 @@ function load(overrides = {}, local = storage()) {
     malConnected: false,
     aniEntry: null,
     malEntry: null,
-    base: { outcomes: [{ provider: "Harbor", status: "updated" }] },
+    base: { outcomes: [{ provider: "Pier", status: "updated" }] },
   };
   const defaults = {
     react: { useSyncExternalStore: () => "library" },
@@ -166,7 +166,7 @@ test("non-anime all scope does not touch anime trackers", async () => {
 test("a failed local write prevents anime extras", async () => {
   const f = load();
   f.state.aniConnected = true;
-  f.state.base = { outcomes: [{ provider: "Harbor", status: "failed" }] };
+  f.state.base = { outcomes: [{ provider: "Pier", status: "failed" }] };
   await f.mod.setLibraryMembership(anime, true, "all");
   assert.deepEqual(f.calls.aniSave, []);
 });

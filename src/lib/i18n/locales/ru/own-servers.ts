@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "По этому адресу нет ленты книг или комиксов",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "У этой учётной записи нет прав на это действие. Обратитесь к тому, кто управляет сервером.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Этот адрес перенаправляет Harbor в другое место. Используйте адрес, на котором оказывается ваш браузер.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Этот адрес перенаправляет Pier в другое место. Используйте адрес, на котором оказывается ваш браузер.",
   "This feed needs no sign-in":
     "Для этой ленты вход не нужен",
   "This library is empty.":
     "Эта библиотека пуста.",
   "This server asks for a username and password":
     "Этот сервер запрашивает имя пользователя и пароль",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Чтобы использовать сервер у вас дома, добавьте {address} в HARBOR_ALLOW_HOSTS в настройках Harbor Server и перезапустите его.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Чтобы использовать сервер у вас дома, добавьте {address} в HARBOR_ALLOW_HOSTS в настройках Pier Server и перезапустите его.",
   "Use a username and password instead":
     "Использовать имя пользователя и пароль",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Ваш ключ находится в Kavita в разделе Settings, API Key.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Ваша манга и комиксы появятся в «Манге», а книги в «Электронных книгах»",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Пароль используется только для входа. Harbor его не хранит.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Пароль используется только для входа. Pier его не хранит.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Вход завершён. Войдите снова в Настройках.",
 };

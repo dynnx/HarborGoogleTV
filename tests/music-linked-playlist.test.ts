@@ -23,7 +23,7 @@ const playlist: MusicPlaylist = {
   source: { connectorId: "youtube", sourceId: "PLw-VjHDlEOgtH-Ce-dJzPOtIm5xTVC4t2", syncedAt: "2" },
 };
 
-test("linked playlist confirmations use Harbor's in-app prompt instead of native dialogs", async () => {
+test("linked playlist confirmations use Pier's in-app prompt instead of native dialogs", async () => {
   const previous = globalThis.window;
   const calls: string[] = [];
   Object.defineProperty(globalThis, "window", {

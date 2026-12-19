@@ -88,7 +88,7 @@ export function ExtensionLink() {
         </span>
       </div>
       <p className="text-[13px] leading-relaxed text-ink-subtle">
-        {t("Works with manga extensions made for Seanime. Harbor runs them apart from your files.")}
+        {t("Works with manga extensions made for Seanime. Pier runs them apart from your files.")}
       </p>
       <div className="flex gap-2.5">
         <input

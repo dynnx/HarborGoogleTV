@@ -345,7 +345,7 @@ test("verified live scrobble updates AniList and MAL by native cour while retain
   h.unmount();
 });
 
-test("Refract early logging is opt-in, once per playback, and independent of Harbor completion", () => {
+test("Refract early logging is opt-in, once per playback, and independent of Pier completion", () => {
   const h = resumeAutosaveHarness();
   h.enableRefract(180);
   const p = playbackParams();

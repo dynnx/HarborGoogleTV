@@ -43,7 +43,7 @@ export function BpStudioDetailEmpty({ onBack }: { onBack: () => void }) {
         icon={<Film size={34} strokeWidth={1.7} />}
         title={t("Couldn't load this title.")}
         description={t(
-          "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
+          "Pier couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
         )}
         action={
           <BpsButton tone="primary" onSelect={onBack} autofocus>

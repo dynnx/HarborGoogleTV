@@ -12,14 +12,14 @@ const pickerModern: Record<string, string> = {
   "{ready} ready to start at once": "{ready} तुरंत शुरू होने को तैयार",
   "No source matches these filters.": "कोई भी स्रोत इन फ़िल्टरों से मेल नहीं खाता।",
   "None of the {n} sources match these filters.": "{n} स्रोतों में से कोई भी इन फ़िल्टरों से मेल नहीं खाता।",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "Harbor की पसंद {name} है, {resolution} में, {size}।",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "इन फ़िल्टरों के साथ Harbor की पसंद {name} है, {resolution} में, {size}।",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Harbor की पसंद {addon} से है, {resolution} में, {size}।",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "इन फ़िल्टरों के साथ Harbor की पसंद {addon} से है, {resolution} में, {size}।",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "Pier की पसंद {name} है, {resolution} में, {size}।",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "इन फ़िल्टरों के साथ Pier की पसंद {name} है, {resolution} में, {size}।",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Pier की पसंद {addon} से है, {resolution} में, {size}।",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "इन फ़िल्टरों के साथ Pier की पसंद {addon} से है, {resolution} में, {size}।",
   "unknown quality": "अज्ञात क्वालिटी",
   "size unknown": "आकार अज्ञात",
   "Played last time.": "पिछली बार यही चलाया गया था।",
@@ -35,7 +35,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "एक बैच।",
   "With {first} and {second}.": "{first} और {second} के साथ।",
   "With {format}.": "{format} के साथ।",
-  "In Harbor ranking order.": "Harbor रैंकिंग के क्रम में।",
+  "In Pier ranking order.": "Pier रैंकिंग के क्रम में।",
   "In addon order.": "ऐडऑन क्रम में।",
   "In Watch Together order, the host's source first.": "साथ में देखें के क्रम में, होस्ट का स्रोत सबसे पहले।",
   "Click a heading to sort by it.": "किसी कॉलम के शीर्षक पर क्लिक करके उसके अनुसार क्रमबद्ध करें।",
@@ -47,20 +47,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "सीडर के अनुसार क्रमबद्ध, सबसे कम पहले।",
   "Sorted by size, largest first.": "आकार के अनुसार क्रमबद्ध, सबसे बड़ा पहले।",
   "Sorted by size, smallest first.": "आकार के अनुसार क्रमबद्ध, सबसे छोटा पहले।",
-  "Back to Harbor ranking": "Harbor रैंकिंग पर वापस जाएँ",
+  "Back to Pier ranking": "Pier रैंकिंग पर वापस जाएँ",
   "Back to addon order": "ऐडऑन क्रम पर वापस जाएँ",
   "Back to Watch Together order": "साथ में देखें के क्रम पर वापस जाएँ",
   "The list has changed.": "सूची बदल गई है।",
   Seeders: "सीडर",
-  "Harbor's pick": "Harbor की पसंद",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern में तस्वीर और फ़िल्टर किनारे पर होते हैं और सभी स्रोत एक ही सूची में, जिसे आप कॉलम के शीर्षकों से क्रमबद्ध करते हैं।",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "Harbor Modern में यह फ़ाइलों के पूरे नाम दिखाता है, और जहाँ फ़ाइल का नाम नहीं है वहाँ ऐडऑन का पूरा विवरण।",
+  "Pier's pick": "Pier की पसंद",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "Pier Modern में तस्वीर और फ़िल्टर किनारे पर होते हैं और सभी स्रोत एक ही सूची में, जिसे आप कॉलम के शीर्षकों से क्रमबद्ध करते हैं।",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "Pier Modern में यह फ़ाइलों के पूरे नाम दिखाता है, और जहाँ फ़ाइल का नाम नहीं है वहाँ ऐडऑन का पूरा विवरण।",
   "Artwork behind the picker": "पिकर के पीछे आर्टवर्क",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "शीर्षक के आर्टवर्क को पूरे पिकर के पीछे धीरे-धीरे उभारता है। केवल Harbor Modern में।",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "शीर्षक के आर्टवर्क को पूरे पिकर के पीछे धीरे-धीरे उभारता है। केवल Pier Modern में।",
 };
 
 export default pickerModern;

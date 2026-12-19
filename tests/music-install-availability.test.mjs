@@ -72,7 +72,7 @@ test("Music and eBooks stay off when native installation lookup is unavailable",
   unsubscribe();
 });
 
-test("Harbor Plus is built without Music and eBooks", () => {
+test("Pier is built without Music and eBooks", () => {
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
   assert.match(read("src-tauri/Cargo.toml"), /^default = \["games", "plugins"\]$/m);
   const native = read("src-tauri/src/install_features.rs");

@@ -72,7 +72,7 @@ async function click(f, element, detail = 1) {
   });
 }
 
-test("DM images open the Harbor viewer and close when the conversation is hidden", async () => {
+test("DM images open the Pier viewer and close when the conversation is hidden", async () => {
   const f = await fixture();
   const { DmImage } = load("../src/components/dm/dm-image.tsx", {
     react: React,
@@ -149,7 +149,7 @@ test("DM title replies show a mini poster, the title and IMDb, and hide deleted 
   }
 });
 
-test("DM text preserves mixed languages, emoji and line breaks while opening web links through Harbor", async () => {
+test("DM text preserves mixed languages, emoji and line breaks while opening web links through Pier", async () => {
   const f = await fixture();
   try {
     const text =

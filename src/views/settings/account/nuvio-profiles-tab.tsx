@@ -85,7 +85,7 @@ export function NuvioProfilesTab() {
       <Section
         title={t("Profiles")}
         subtitle={t(
-          "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.",
+          "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.",
         )}
       >
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-edge-soft p-12 text-center">
@@ -127,10 +127,10 @@ export function NuvioProfilesTab() {
     <Section
       title={t("Profiles")}
       subtitle={t(
-        "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.",
+        "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.",
       )}
     >
-      <SettingGroup label={t("Everyone on this Harbor")}>
+      <SettingGroup label={t("Everyone on this Pier")}>
         <div className="flex items-center justify-between">
           <p className={`max-w-[70ch] ${ROW_DESC}`}>
             {isPrimary

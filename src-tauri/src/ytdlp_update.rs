@@ -357,7 +357,7 @@ fn extraction_error(stderr: &[u8]) -> String {
             .to_string();
     }
     if message.contains("javascript runtime") || message.contains("challenge solving failed") {
-        return "YouTube extraction needs a supported JavaScript runtime. Install Deno or Node.js 22 or newer, restart Harbor, and retry.".to_string();
+        return "YouTube extraction needs a supported JavaScript runtime. Install Deno or Node.js 22 or newer, restart Pier, and retry.".to_string();
     }
     if message.contains("private video") || message.contains("sign in to confirm your age") {
         return "This YouTube video requires account access. Open it on YouTube.".to_string();

@@ -150,7 +150,7 @@ export function MobileRemoteProvider({ children }: { children: ReactNode }) {
           role="alert"
           className="fixed inset-x-4 top-4 z-[100] flex items-center justify-between gap-3 rounded-xl bg-danger px-4 py-3 text-sm text-white"
         >
-          <span>{t("Refresh the Harbor remote page to update the reader controls.")}</span>
+          <span>{t("Refresh the Pier remote page to update the reader controls.")}</span>
           <button type="button" className="underline" onClick={() => location.reload()}>
             {t("Refresh")}
           </button>
@@ -165,7 +165,7 @@ export function MobileRemoteProvider({ children }: { children: ReactNode }) {
           <div className="flex max-w-[420px] items-center gap-2.5 rounded-2xl bg-danger/90 px-4 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_28px_-8px_rgba(0,0,0,0.6)] backdrop-blur-xl">
             <QrCode size={18} strokeWidth={2.4} className="shrink-0" />
             {t(
-              "This remote isn't paired. Scan the QR code in Harbor's settings on your computer again.",
+              "This remote isn't paired. Scan the QR code in Pier's settings on your computer again.",
             )}
           </div>
         </div>

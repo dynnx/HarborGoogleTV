@@ -46,7 +46,7 @@ export function AvatarPackHelp({ onClose }: { onClose: () => void }) {
       icon: ShieldCheck,
       title: t("You own the content"),
       body: t(
-        "Nothing is uploaded and nothing ships with Harbor. Everything stays on this device and you are responsible for the images you add.",
+        "Nothing is uploaded and nothing ships with Pier. Everything stays on this device and you are responsible for the images you add.",
       ),
     },
   ];

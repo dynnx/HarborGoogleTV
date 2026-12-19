@@ -99,7 +99,7 @@ export function LocalSubtitlesSection({
       {available && folder && unreadableFolder === folder && (
         <p role="alert" className="px-4 pb-3 text-[15px] text-danger">
           {t(
-            "Harbor can't read this folder, so no subtitles load from it. Choose it again or pick another folder.",
+            "Pier can't read this folder, so no subtitles load from it. Choose it again or pick another folder.",
           )}
         </p>
       )}

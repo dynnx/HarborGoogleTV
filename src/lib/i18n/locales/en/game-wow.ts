@@ -10,22 +10,22 @@ export default {
   "games.wow.manager.errorIdentity":
     "The installed folders do not match the author’s addon bundle. Rescan and check the addon’s source.",
   "games.wow.manager.importInstalled": "Import installed addons",
-  "games.wow.manager.import": "Manage with Harbor",
+  "games.wow.manager.import": "Manage with Pier",
   "games.wow.manager.importScope":
     "Installed addons with a WoWInterface identity. Other addons remain in the installed list.",
   "games.wow.manager.importNote":
-    "Keep your installed files. Harbor checks the author’s bundle and saves the previous version before future updates or removal.",
+    "Keep your installed files. Pier checks the author’s bundle and saves the previous version before future updates or removal.",
   "games.wow.manager.keepVersion": "Keep installed version {version}",
   "games.wow.manager.keep": "Keep",
-  "games.wow.manager.importSuccess": "This addon is now managed by Harbor.",
+  "games.wow.manager.importSuccess": "This addon is now managed by Pier.",
 
   "games.wow.manager.browse": "Find addons",
-  "games.wow.manager.managed": "Managed by Harbor",
+  "games.wow.manager.managed": "Managed by Pier",
   "games.wow.manager.backups": "Backups",
   "games.wow.manager.catalogNote":
     "Browse WoWInterface. Compatibility is checked against your installed WoW before applying changes.",
   "games.wow.manager.managedNote":
-    "Only addons installed through Harbor can be changed here. Your other addons remain in the installed list.",
+    "Only addons installed through Pier can be changed here. Your other addons remain in the installed list.",
   "games.wow.manager.category": "Category",
   "games.wow.manager.allCategories": "All categories",
   "games.wow.manager.popular": "Monthly downloads",
@@ -38,7 +38,7 @@ export default {
   "games.wow.manager.categoriesError":
     "Categories are unavailable. You can still search all addons.",
   "games.wow.manager.partial": "Some provider records were unavailable. Results may be incomplete.",
-  "games.wow.manager.emptyManaged": "No addons managed by Harbor yet.",
+  "games.wow.manager.emptyManaged": "No addons managed by Pier yet.",
   "games.wow.manager.emptyBackups": "No previous versions saved yet.",
   "games.wow.manager.reviewNote":
     "Review the package and folder changes first. Close WoW before reviewing or applying changes.",
@@ -60,14 +60,14 @@ export default {
   "games.wow.manager.errorCompatibility":
     "This package does not match your installed WoW edition or version.",
   "games.wow.manager.errorUnmanaged":
-    "These folders were installed outside Harbor. They cannot be overwritten here.",
+    "These folders were installed outside Pier. They cannot be overwritten here.",
   "games.wow.manager.errorChanged":
     "Files have changed or need attention. Rescan before trying again.",
   "games.wow.manager.errorDependency":
     "Required dependencies are missing or another addon needs these files.",
   "games.wow.manager.errorExpired": "This review has expired. Review the changes again.",
   "games.wow.manager.errorDesktop":
-    "Addon management requires the current Harbor desktop app on Windows.",
+    "Addon management requires the current Pier desktop app on Windows.",
 
   "games.wow.addons.screenshots": "Author screenshots",
   "games.wow.addons.screenshotsUnavailable": "Couldn’t load the author’s screenshots.",

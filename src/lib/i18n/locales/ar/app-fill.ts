@@ -1,8 +1,8 @@
 const appFill: Record<string, string> = {
   "Only turn this off if you already have a metadata addon installed, such as AIOMetadata or AIOStreams. Without one, titles and collections can open completely blank. Cinemeta can go stale and show released episodes as TBA, which is the reason to replace it.":
     "\u0644\u0627 \u062a\u0639\u0637\u0644 \u0647\u0630\u0627 \u0627\u0644\u062e\u064a\u0627\u0631 \u0625\u0644\u0627 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0644\u062f\u064a\u0643 \u0625\u0636\u0627\u0641\u0629 \u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0635\u0641\u064a\u0629 \u0645\u062b\u0628\u062a\u0629 \u0628\u0627\u0644\u0641\u0639\u0644 \u0645\u062b\u0644 AIOMetadata \u0623\u0648 AIOStreams. \u0628\u062f\u0648\u0646\u0647\u0627 \u0642\u062f \u062a\u0641\u062a\u062d \u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u0648\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0627\u062a \u0641\u0627\u0631\u063a\u0629 \u062a\u0645\u0627\u0645\u0627. \u0642\u062f \u062a\u062a\u0642\u0627\u062f\u0645 Cinemeta \u0648\u062a\u0639\u0631\u0636 \u0627\u0644\u062d\u0644\u0642\u0627\u062a \u0627\u0644\u0635\u0627\u062f\u0631\u0629 \u0639\u0644\u0649 \u0623\u0646\u0647\u0627 TBA\u060c \u0648\u0647\u0630\u0627 \u0633\u0628\u0628 \u0627\u0633\u062a\u0628\u062f\u0627\u0644\u0647\u0627.",
-  "No metadata addon detected. Harbor is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
-    "\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0625\u0636\u0627\u0641\u0629 \u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0635\u0641\u064a\u0629. \u064a\u0639\u0648\u062f Harbor \u0625\u0644\u0649 Cinemeta \u062d\u062a\u0649 \u062a\u0638\u0644 \u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u062a\u064f\u062d\u0645\u0651\u0644\u060c \u0644\u0643\u0646 \u0623\u0639\u062f \u062a\u0641\u0639\u064a\u0644 \u0647\u0630\u0627 \u0627\u0644\u062e\u064a\u0627\u0631 \u0645\u0627 \u0644\u0645 \u062a\u0643\u0646 \u0628\u0635\u062f\u062f \u062a\u062b\u0628\u064a\u062a \u0625\u0636\u0627\u0641\u0629.",
+  "No metadata addon detected. Pier is falling back to Cinemeta so titles still load, but turn this back on unless you are installing one.":
+    "\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0625\u0636\u0627\u0641\u0629 \u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0635\u0641\u064a\u0629. \u064a\u0639\u0648\u062f Pier \u0625\u0644\u0649 Cinemeta \u062d\u062a\u0649 \u062a\u0638\u0644 \u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u062a\u064f\u062d\u0645\u0651\u0644\u060c \u0644\u0643\u0646 \u0623\u0639\u062f \u062a\u0641\u0639\u064a\u0644 \u0647\u0630\u0627 \u0627\u0644\u062e\u064a\u0627\u0631 \u0645\u0627 \u0644\u0645 \u062a\u0643\u0646 \u0628\u0635\u062f\u062f \u062a\u062b\u0628\u064a\u062a \u0625\u0636\u0627\u0641\u0629.",
   "Ad {n}": "إعلان {n}",
   "Starts at": "يبدأ عند",
   "Ends at": "ينتهي عند",
@@ -73,10 +73,10 @@ const appFill: Record<string, string> = {
     "{count} تقييم من المجتمع على stremio-addons.net",
   "Added to stremio-addons.net in the last 14 days": "أُضيف إلى stremio-addons.net في آخر 14 يومًا",
   Verifying: "جارٍ التحقق",
-  "Authorize Harbor on AniList": "تفويض Harbor على AniList",
+  "Authorize Pier on AniList": "تفويض Pier على AniList",
   "Opening AniList...": "جارٍ فتح AniList...",
-  "A browser tab opened on AniList. Approve Harbor there, then copy the text it shows and paste it below.":
-    "فُتحت علامة تبويب في المتصفح على AniList. وافق على Harbor هناك، ثم انسخ النص الظاهر والصقه في الأسفل.",
+  "A browser tab opened on AniList. Approve Pier there, then copy the text it shows and paste it below.":
+    "فُتحت علامة تبويب في المتصفح على AniList. وافق على Pier هناك، ثم انسخ النص الظاهر والصقه في الأسفل.",
   "Paste the text from AniList": "الصق النص من AniList",
   "Open AniList again": "افتح AniList مرة أخرى",
   "Checking with AniList...": "جارٍ التحقق مع AniList...",
@@ -201,13 +201,13 @@ const appFill: Record<string, string> = {
   "Scroll cast left": "تمرير طاقم التمثيل إلى اليسار",
   "Scroll cast right": "تمرير طاقم التمثيل إلى اليمين",
   "Time's up!": "انتهى الوقت!",
-  "The ship is sailing away. Thanks for watching with Harbor, it's time to listen to your grown-ups.":
-    "السفينة تبحر مبتعدة. شكرًا لمشاهدتك مع Harbor، حان وقت الإصغاء إلى الكبار.",
+  "The ship is sailing away. Thanks for watching with Pier, it's time to listen to your grown-ups.":
+    "السفينة تبحر مبتعدة. شكرًا لمشاهدتك مع Pier، حان وقت الإصغاء إلى الكبار.",
   "A grown-up can enter the parent PIN to keep watching.":
     "يمكن لشخص بالغ إدخال رمز PIN الأبوي لمواصلة المشاهدة.",
   "Ask a grown-up to switch profiles.": "اطلب من شخص بالغ تبديل الملفات الشخصية.",
   "Switch profile": "تبديل الملف الشخصي",
-  "Use your Harbor color": "استخدم لون Harbor الخاص بك",
+  "Use your Pier color": "استخدم لون Pier الخاص بك",
   "{n} in your library": "{n} في مكتبتك",
   "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
     "هذه الصور الرمزية من إبداع Harbor. تُخزَّن الحزم المستوردة على هذا الجهاز فقط: أنت من يختار ما يوضع فيها، وأنت المسؤول عن ذلك المحتوى.",
@@ -221,8 +221,8 @@ const appFill: Record<string, string> = {
   "Avatars display as squares, so square images fill the tile cleanly. Others are center-cropped.":
     "تظهر الصور الرمزية على هيئة مربعات، لذا تملأ الصور المربعة الخانة بالكامل. أما الصور الأخرى فتُقتَص من المنتصف.",
   "You own the content": "المحتوى ملكك",
-  "Nothing is uploaded and nothing ships with Harbor. Everything stays on this device and you are responsible for the images you add.":
-    "لا يُرفَع أي شيء ولا يأتي أي شيء مضمَّنًا مع Harbor. يبقى كل شيء على هذا الجهاز، وأنت المسؤول عن الصور التي تضيفها.",
+  "Nothing is uploaded and nothing ships with Pier. Everything stays on this device and you are responsible for the images you add.":
+    "لا يُرفَع أي شيء ولا يأتي أي شيء مضمَّنًا مع Pier. يبقى كل شيء على هذا الجهاز، وأنت المسؤول عن الصور التي تضيفها.",
   "About avatar packs": "حول حزم الصور الرمزية",
   "Bring your own avatars into the library.": "أضِف صورك الرمزية الخاصة إلى المكتبة.",
   "Preparing your images": "جارٍ تحضير صورك",
@@ -289,7 +289,7 @@ const appFill: Record<string, string> = {
   'No matches for "{query}"': 'لا توجد نتائج لـ "{query}"',
   'Try a different spelling, a person\'s name, a year like "1972", or a genre like "Horror".':
     'جرّب تهجئة مختلفة، أو اسم شخص، أو سنة مثل "1972"، أو نوعًا مثل "رعب".',
-  "Authorize Harbor on Simkl": "تفويض Harbor على Simkl",
+  "Authorize Pier on Simkl": "تفويض Pier على Simkl",
   "Requesting code from Simkl…": "جارٍ طلب رمز من Simkl…",
   "Step 1 · Open Simkl": "الخطوة 1 · افتح Simkl",
   "Step 2 · Enter this code": "الخطوة 2 · أدخل هذا الرمز",
@@ -302,7 +302,7 @@ const appFill: Record<string, string> = {
   "Pick your source": "اختر مصدرك",
   "{name} started watching": "بدأ {name} المشاهدة",
   Choose: "اختر",
-  "Authorize Harbor on Trakt": "تفويض Harbor على Trakt",
+  "Authorize Pier on Trakt": "تفويض Pier على Trakt",
   "Requesting code from Trakt…": "جارٍ طلب رمز من Trakt…",
   "Step 1 · Open Trakt": "الخطوة 1 · افتح Trakt",
   "Waiting for you to authorize on trakt.tv…": "في انتظار تفويضك على trakt.tv…",
@@ -336,8 +336,8 @@ const appFill: Record<string, string> = {
   "Remind me about": "ذكّرني بشأن",
   Tone: "النغمة",
   "Set reminder": "ضبط التذكير",
-  "Harbor checks a few times a day while it's open and lets you know here.":
-    "يتحقق Harbor عدة مرات يوميًا ما دام مفتوحًا ويُعلمك هنا.",
+  "Pier checks a few times a day while it's open and lets you know here.":
+    "يتحقق Pier عدة مرات يوميًا ما دام مفتوحًا ويُعلمك هنا.",
   "Reminder on": "التذكير مُفعّل",
   "Remind me": "ذكّرني",
   "Edit reminder": "تعديل التذكير",
@@ -382,18 +382,18 @@ const appFill: Record<string, string> = {
   "Updated {when}": "تم التحديث {when}",
   "Add {title} to MyAnimeList": "إضافة {title} إلى MyAnimeList",
   "Add to MAL": "إضافة إلى MAL",
-  "Authorize Harbor on MyAnimeList": "تفويض Harbor على MyAnimeList",
+  "Authorize Pier on MyAnimeList": "تفويض Pier على MyAnimeList",
   "Opening MyAnimeList...": "جارٍ فتح MyAnimeList...",
-  "A browser tab opened on MyAnimeList. Approve Harbor there, then copy the code or the page URL and paste it below.":
-    "فُتحت علامة تبويب في المتصفح على MyAnimeList. وافق على Harbor هناك، ثم انسخ الرمز أو رابط URL الصفحة والصقه أدناه.",
+  "A browser tab opened on MyAnimeList. Approve Pier there, then copy the code or the page URL and paste it below.":
+    "فُتحت علامة تبويب في المتصفح على MyAnimeList. وافق على Pier هناك، ثم انسخ الرمز أو رابط URL الصفحة والصقه أدناه.",
   "Paste the code or page URL": "الصق الرمز أو رابط URL الصفحة",
   "Open MyAnimeList again": "افتح MyAnimeList مرة أخرى",
   "Checking with MyAnimeList...": "جارٍ التحقق مع MyAnimeList...",
   "Connected to MyAnimeList": "تم الاتصال بـ MyAnimeList",
   "Couldn't connect to MyAnimeList": "تعذّر الاتصال بـ MyAnimeList",
   "Pick a few you love": "اختر بعضًا مما تحب",
-  "Choose up to 5 movies or shows you already like. Harbor uses them to tune your featured picks and recommendations. Totally optional.":
-    "اختر حتى 5 أفلام أو مسلسلات تحبها بالفعل. يستخدمها Harbor لضبط مختاراتك المميزة وتوصياتك. اختياري تمامًا.",
+  "Choose up to 5 movies or shows you already like. Pier uses them to tune your featured picks and recommendations. Totally optional.":
+    "اختر حتى 5 أفلام أو مسلسلات تحبها بالفعل. يستخدمها Pier لضبط مختاراتك المميزة وتوصياتك. اختياري تمامًا.",
   Verify: "تحقّق",
   Quiet: "هادئ",
   "Grown-ups only": "للكبار فقط",
@@ -416,7 +416,7 @@ const appFill: Record<string, string> = {
     "أفاد Trakt بأنه تم رفض التفويض. حاول مرة أخرى إن لم يكن ذلك مقصودًا.",
   "Couldn't reach Trakt": "تعذّر الوصول إلى Trakt",
   "Open Voyages": "افتح الرحلات",
-  "Harbor Voyages": "رحلات Harbor",
+  "Pier Voyages": "رحلات Pier",
   "Set a course": "حدّد مسارًا",
   "Pick up where you left off.": "تابِع من حيث توقّفت.",
   "A short run of films you'll actually finish. You pick every stop.":
@@ -652,7 +652,7 @@ const appFill: Record<string, string> = {
   "View my profile": "عرض ملفي الشخصي",
   "Manage profiles": "إدارة الملفات الشخصية",
   Reload: "إعادة تحميل",
-  "Quit Harbor": "إنهاء Harbor",
+  "Quit Pier": "إنهاء Pier",
   View: "عرض",
   "Toggle Fullscreen": "تبديل ملء الشاشة",
   "Zoom In": "تكبير",
@@ -676,7 +676,7 @@ const appFill: Record<string, string> = {
   "More episodes": "حلقات أكثر",
   "Playback pauses when the timer runs out. Works for movies too: one movie counts as one episode.":
     "يتوقف التشغيل مؤقتًا عند انتهاء المؤقّت. يعمل مع الأفلام أيضًا: يُحتسب الفيلم الواحد كحلقة واحدة.",
-  "Close Harbor?": "إغلاق Harbor؟",
+  "Close Pier?": "إغلاق Pier؟",
   "Ask a grown-up before you close.": "اسأل أحد الكبار قبل الإغلاق.",
   Stay: "البقاء",
   "An error occurred": "حدث خطأ",
@@ -850,8 +850,8 @@ const appFill: Record<string, string> = {
   "Search by episode number or title": "ابحث برقم الحلقة أو العنوان",
   "Nothing found here": "لم يتم العثور على شيء هنا",
   "That does not look like a repository URL": "لا يبدو هذا كعنوان URL لمستودع",
-  "This server is too old to add repos from Harbor":
-    "هذا الخادم قديم جدًا لإضافة المستودعات عبر Harbor",
+  "This server is too old to add repos from Pier":
+    "هذا الخادم قديم جدًا لإضافة المستودعات عبر Pier",
   "The server could not load that repository": "تعذّر على الخادم تحميل ذلك المستودع",
   "Extension repositories": "مستودعات الإضافات",
   "Action failed": "فشل الإجراء",
@@ -877,8 +877,8 @@ const appFill: Record<string, string> = {
   "Add server": "إضافة خادم",
   authenticated: "تمت المصادقة",
   "Connect a Suwayomi server": "ربط خادم Suwayomi",
-  "Point Harbor at your self-hosted library to browse and install sources":
-    "وجّه Harbor إلى مكتبتك المستضافة ذاتيًا لتصفّح المصادر وتثبيتها",
+  "Point Pier at your self-hosted library to browse and install sources":
+    "وجّه Pier إلى مكتبتك المستضافة ذاتيًا لتصفّح المصادر وتثبيتها",
   Servers: "الخوادم",
   "{n} / {max} lists": "{n} / {max} قائمة",
   "Create your first list": "أنشئ قائمتك الأولى",
@@ -925,8 +925,8 @@ const appFill: Record<string, string> = {
   'Add titles with the search above, or hit "Add to list" on any movie or show\'s page.':
     'أضف عناوين باستخدام البحث أعلاه، أو انقر على "إضافة إلى القائمة" في صفحة أي فيلم أو مسلسل.',
   "Your folders": "مجلداتك",
-  "Folders Harbor imported your movies and shows from. Rescan to pick up new files.":
-    "المجلدات التي استورد منها Harbor أفلامك ومسلسلاتك. أعد الفحص لاكتشاف الملفات الجديدة.",
+  "Folders Pier imported your movies and shows from. Rescan to pick up new files.":
+    "المجلدات التي استورد منها Pier أفلامك ومسلسلاتك. أعد الفحص لاكتشاف الملفات الجديدة.",
   "1 file": "ملف واحد",
   "{n} files": "{n} ملف",
   "Remove folder": "إزالة المجلد",
@@ -1003,8 +1003,8 @@ const appFill: Record<string, string> = {
   "Two columns": "عمودان",
   "Stremio didn't confirm the move. Your collection may be unchanged. Reload to see the current state.":
     "لم يؤكّد Stremio النقل. قد تكون مجموعتك دون تغيير. أعد التحميل لعرض الحالة الحالية.",
-  "Moved, but Harbor couldn't confirm the result. Reload to see the current state.":
-    "تم النقل، لكن تعذّر على Harbor تأكيد النتيجة. أعد التحميل لعرض الحالة الحالية.",
+  "Moved, but Pier couldn't confirm the result. Reload to see the current state.":
+    "تم النقل، لكن تعذّر على Pier تأكيد النتيجة. أعد التحميل لعرض الحالة الحالية.",
   "Everything here is already in your account.": "كل شيء هنا موجود بالفعل في حسابك.",
   "Moved 1 addon to your Stremio account. It now syncs everywhere you sign in.":
     "تم نقل إضافة واحدة إلى حساب Stremio الخاص بك. وهي تتزامن الآن أينما سجّلت الدخول.",
@@ -1029,28 +1029,28 @@ const appFill: Record<string, string> = {
   "No sources match your filter": "لا توجد مصادر تطابق عامل التصفية",
   "Install an extension above to get sources": "ثبّت إضافة أعلاه للحصول على المصادر",
   "Add a manga source": "إضافة مصدر مانغا",
-  "Harbor does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
-    "لا يستضيف Harbor أي مانغا أو أي مصادر. اتصل بخادم ذاتي الاستضافة تُشغّله بنفسك، أو ثبّت مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو افتح مجلدًا تملكه بالفعل.",
+  "Pier does not host any manga or any sources. Connect a self-hosted server you run, install a source plugin from a repository you trust, or open a folder you already have.":
+    "لا يستضيف Pier أي مانغا أو أي مصادر. اتصل بخادم ذاتي الاستضافة تُشغّله بنفسك، أو ثبّت مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو افتح مجلدًا تملكه بالفعل.",
   "Set up a source": "إعداد مصدر",
   "Browse manga": "تصفح المانغا",
-  "Read manga in Harbor": "اقرأ المانغا في Harbor",
-  "Harbor does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
-    "لا يستضيف Harbor أي مانغا. أضف مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو اتصل بخادمك الخاص، أو افتح مجلدًا محليًا. يمكنك إيقاف هذا في أي وقت من الإعدادات.",
+  "Read manga in Pier": "اقرأ المانغا في Pier",
+  "Pier does not host any manga. Add a source plugin from a repository you trust, connect your own server, or open a local folder. You can turn this off anytime in Settings.":
+    "لا يستضيف Pier أي مانغا. أضف مكوّنًا إضافيًا للمصدر من مستودع تثق به، أو اتصل بخادمك الخاص، أو افتح مجلدًا محليًا. يمكنك إيقاف هذا في أي وقت من الإعدادات.",
   "Enable manga sources": "تفعيل مصادر المانغا",
   Directing: "الإخراج",
   Writing: "الكتابة",
   Producing: "الإنتاج",
   "Says “cached” but won’t play?": "يقول “مُخزّن مؤقتًا” لكنه لا يعمل؟",
-  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Harbor problem: pick another source, or give it a minute to finish caching and try again.":
-    "“مُخزّن مؤقتًا” تعني فقط أن الإضافة تعتقد أن هذا الملف محفوظ بالفعل على debrid لديك، وجاهز للتشغيل فورًا. هذه العلامة ليست صحيحة دائمًا: أحيانًا لا يكون الملف موجودًا فعليًا بعد. عندما يحدث ذلك لا يبدأ المصدر، أو يشغّل مقطعًا قصيرًا معطوبًا. هذه ليست مشكلة من Harbor: اختر مصدرًا آخر، أو امنحه دقيقة لإنهاء التخزين المؤقت ثم حاول مجددًا.",
+  "“Cached” just means your addon thinks that file is already saved on your debrid, ready to play instantly. That flag isn’t always right: sometimes the file isn’t actually there yet. When that happens the source won’t start, or it plays a short broken clip. It’s not a Pier problem: pick another source, or give it a minute to finish caching and try again.":
+    "“مُخزّن مؤقتًا” تعني فقط أن الإضافة تعتقد أن هذا الملف محفوظ بالفعل على debrid لديك، وجاهز للتشغيل فورًا. هذه العلامة ليست صحيحة دائمًا: أحيانًا لا يكون الملف موجودًا فعليًا بعد. عندما يحدث ذلك لا يبدأ المصدر، أو يشغّل مقطعًا قصيرًا معطوبًا. هذه ليست مشكلة من Pier: اختر مصدرًا آخر، أو امنحه دقيقة لإنهاء التخزين المؤقت ثم حاول مجددًا.",
   "On your disk": "على قرصك",
   "Choose subtitles": "اختيار الترجمة",
   "No subtitles": "بدون ترجمة",
   "Couldn't load subtitles. You can start anyway and add one later in the player.":
     "تعذّر تحميل الترجمة. يمكنك البدء على أي حال وإضافة واحدة لاحقًا في المشغّل.",
-  "No subtitles found. Start anyway, Harbor keeps looking while you watch.":
-    "لم يُعثر على ترجمة. ابدأ على أي حال، وسيواصل Harbor البحث أثناء المشاهدة.",
-  "Skip, let Harbor choose": "تخطّي، دع Harbor يختار",
+  "No subtitles found. Start anyway, Pier keeps looking while you watch.":
+    "لم يُعثر على ترجمة. ابدأ على أي حال، وسيواصل Pier البحث أثناء المشاهدة.",
+  "Skip, let Pier choose": "تخطّي، دع Pier يختار",
   "Start playback": "بدء التشغيل",
   "Best match": "أفضل تطابق",
   "Finding subtitles…": "جارٍ البحث عن الترجمة…",
@@ -1107,24 +1107,24 @@ const appFill: Record<string, string> = {
   Horizontal: "أفقي",
   "Chapter finished": "انتهى الفصل",
   "Hidden sections": "الأقسام المخفية",
-  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Harbor can't import them.":
-    "هذا مستودع Mangayomi، لكن مصادره تستخدم Dart أو ليست مانغا، لذا لا يستطيع Harbor استيرادها.",
-  "This is a Mangayomi repo. Harbor runs its JavaScript sources natively. Import them to add these sources to your manga library.":
-    "هذا مستودع Mangayomi. يشغّل Harbor مصادر JavaScript الخاصة به بشكل أصلي. استوردها لإضافة هذه المصادر إلى مكتبة المانغا لديك.",
+  "This is a Mangayomi repo, but its sources use Dart or are not manga, so Pier can't import them.":
+    "هذا مستودع Mangayomi، لكن مصادره تستخدم Dart أو ليست مانغا، لذا لا يستطيع Pier استيرادها.",
+  "This is a Mangayomi repo. Pier runs its JavaScript sources natively. Import them to add these sources to your manga library.":
+    "هذا مستودع Mangayomi. يشغّل Pier مصادر JavaScript الخاصة به بشكل أصلي. استوردها لإضافة هذه المصادر إلى مكتبة المانغا لديك.",
   "Imported {n} sources, {f} could not load": "تم استيراد {n} مصدر، وتعذّر تحميل {f}",
   "Imported {n} sources": "تم استيراد {n} مصدر",
   "Import failed, try again": "فشل الاستيراد، حاول مرة أخرى",
   "Importing {done} of {total}": "جارٍ استيراد {done} من {total}",
   "Import {n} JavaScript sources": "استيراد {n} مصدر JavaScript",
   "Import JavaScript sources": "استيراد مصادر JavaScript",
-  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Harbor can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "هذا مستودع Tachiyomi / Mihon. هذه إضافات Android (APK)، لذا لا يستطيع Harbor تشغيلها مباشرةً. لاستخدام هذه المصادر على سطح المكتب، شغّل خادم Suwayomi واربط Harbor به من قسم الخوادم.",
-  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Harbor to it from the Servers section.":
-    "هذا مستودع Mangayomi. الاستيراد الأصلي غير مدعوم بعد. للحصول على أكبر كتالوج متاح اليوم، شغّل خادم Suwayomi واربط Harbor به من قسم الخوادم.",
-  "This is a Paperback (iOS) repo, which Harbor can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
-    "هذا مستودع Paperback (iOS)، وهو ما لا يستطيع Harbor استخدامه. للحصول على مصادر لسطح المكتب، اربط خادم Suwayomi من قسم الخوادم.",
-  "This doesn't look like a Harbor plugin repo. Harbor expects a JSON file shaped { name, plugins: [ ... ] }.":
-    "لا يبدو أن هذا مستودع إضافات Harbor. يتوقّع Harbor ملف JSON بالشكل { name, plugins: [ ... ] }.",
+  "This is a Tachiyomi / Mihon repo. Those are Android (APK) extensions, so Pier can't run them directly. To use these sources on desktop, run a Suwayomi server and connect Pier to it from the Servers section.":
+    "هذا مستودع Tachiyomi / Mihon. هذه إضافات Android (APK)، لذا لا يستطيع Pier تشغيلها مباشرةً. لاستخدام هذه المصادر على سطح المكتب، شغّل خادم Suwayomi واربط Pier به من قسم الخوادم.",
+  "This is a Mangayomi repo. Native import isn't supported yet. For the largest catalog today, run a Suwayomi server and connect Pier to it from the Servers section.":
+    "هذا مستودع Mangayomi. الاستيراد الأصلي غير مدعوم بعد. للحصول على أكبر كتالوج متاح اليوم، شغّل خادم Suwayomi واربط Pier به من قسم الخوادم.",
+  "This is a Paperback (iOS) repo, which Pier can't use. For desktop sources, connect a Suwayomi server from the Servers section.":
+    "هذا مستودع Paperback (iOS)، وهو ما لا يستطيع Pier استخدامه. للحصول على مصادر لسطح المكتب، اربط خادم Suwayomi من قسم الخوادم.",
+  "This doesn't look like a Pier plugin repo. Pier expects a JSON file shaped { name, plugins: [ ... ] }.":
+    "لا يبدو أن هذا مستودع إضافات Pier. يتوقّع Pier ملف JSON بالشكل { name, plugins: [ ... ] }.",
   "Tap again to remove all {n} extensions": "انقر مرة أخرى لإزالة جميع الإضافات الـ {n}",
   "Remove all extensions ({n})": "إزالة جميع الإضافات ({n})",
   "https:// API or site URL": "https:// عنوان URL لـ API أو موقع",
@@ -1238,9 +1238,9 @@ const appFill: Record<string, string> = {
     "لا توجد ترجمات جديدة غير المدرجة بالفعل.",
   "{time} left": "متبقٍ {time}",
   "Loading your library…": "جارٍ تحميل مكتبتك…",
-  "Keep controlling Harbor in the background": "مواصلة التحكم في هاربر في الخلفية",
-  "Off by default, so your controller only drives Harbor while it is the focused window. Leave it off if you play games with the same controller.":
-    "معطّل افتراضيًا، ليتحكم ذراع التحكم في هاربر فقط عندما تكون نافذته نشطة. اتركه معطّلًا إذا كنت تلعب بنفس ذراع التحكم.",
+  "Keep controlling Pier in the background": "مواصلة التحكم في Pier في الخلفية",
+  "Off by default, so your controller only drives Pier while it is the focused window. Leave it off if you play games with the same controller.":
+    "معطّل افتراضيًا، ليتحكم ذراع التحكم في Pier فقط عندما تكون نافذته نشطة. اتركه معطّلًا إذا كنت تلعب بنفس ذراع التحكم.",
   "Use Cinemeta for title metadata": "استخدام Cinemeta لبيانات العناوين",
   "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
     "عطّل هذا لإزالة Cinemeta تمامًا واستخدام إضافات البيانات الخاصة بك فقط، مثل AIOMetadata أو AIOStreams. قد تصبح بيانات Cinemeta قديمة وتعرض حلقات صدرت بالفعل على أنها قريبًا. اتركه مفعّلًا ما لم تكن لديك إضافة بيانات مثبتة، وإلا فلن تظهر تفاصيل العناوين.",
@@ -1265,7 +1265,7 @@ const appFill: Record<string, string> = {
   "Signed in as {username}": "تم تسجيل الدخول ك{username}",
   "Signed in to your Harbor account": "تم تسجيل الدخول لحسابك في Harbor",
   "Claim your @handle": "احجز @المعرّف",
-  "A name people can find you by across Harbor.": "اسم يمكن للآخرين العثور عليك به عبر Harbor.",
+  "A name people can find you by across Pier.": "اسم يمكن للآخرين العثور عليك به عبر Pier.",
   "Sync everywhere": "مزامنة في كل مكان",
   "Your themes, lists, and profile follow you to any device.":
     "تتم مزامنة السمات والقوائم وملفك الشخصي على جميع أجهزتك.",
@@ -1289,9 +1289,9 @@ const appFill: Record<string, string> = {
   "so pick one you'll keep.": "لذا اختر معرفًا ستحتفظ به.",
   "after you claim it.": "بعد حجزه.",
   Handle: "المعرّف",
-  "How people find you across Harbor.": "هكذا يعثر عليك الآخرون عبر Harbor.",
-  "Claim one so people can find you across Harbor.":
-    "احجز معرفًا ليتمكن الآخرون من العثور عليك عبر Harbor.",
+  "How people find you across Pier.": "هكذا يعثر عليك الآخرون عبر Pier.",
+  "Claim one so people can find you across Pier.":
+    "احجز معرفًا ليتمكن الآخرون من العثور عليك عبر Pier.",
   "Checking availability": "جارٍ التحقق من التوفر",
   "That handle is yours to claim.": "هذا المعرّف متاح للحجز.",
   "Sign in to Harbor to check availability.": "سجل الدخول إلى Harbor للتحقق من توفر المعرّف.",
@@ -1306,11 +1306,11 @@ const appFill: Record<string, string> = {
   "Prove you own a real Stremio account.": "أثبت أنك تملك حساب Stremio حقيقيًا.",
   "Verifying...": "جارٍ التحقق...",
   "Verify with Stremio": "التحقق عبر Stremio",
-  "Open Harbor on desktop to verify ownership in your browser.":
-    "افتح Harbor على سطح المكتب للتحقق من الملكية عبر المتصفح.",
+  "Open Pier on desktop to verify ownership in your browser.":
+    "افتح Pier على سطح المكتب للتحقق من الملكية عبر المتصفح.",
   "Use a different Stremio account": "استخدام حساب Stremio آخر",
-  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Harbor never sees your password.":
-    "يفتح Stremio في متصفحك. يدعم تسجيل الدخول بالبريد الإلكتروني وFacebook وApple. لا يرى Harbor كلمة مرورك أبدًا.",
+  "Opens Stremio in your browser. Works with email, Facebook, and Apple. Pier never sees your password.":
+    "يفتح Stremio في متصفحك. يدعم تسجيل الدخول بالبريد الإلكتروني وFacebook وApple. لا يرى Pier كلمة مرورك أبدًا.",
   "Subtitles already aligned": "الترجمة متزامنة بالفعل",
   "Not enough dialogue to sync": "لا يوجد حوار كافٍ للمزامنة",
   "Variable timing corrected": "تم تصحيح التوقيت المتغيّر",
@@ -1318,31 +1318,31 @@ const appFill: Record<string, string> = {
   "Timing rate": "معدل التوقيت",
   "No timing change was needed. This subtitle already matches the audio.":
     "لم يلزم تغيير التوقيت. هذه الترجمة متوافقة مع الصوت بالفعل.",
-  "Harbor couldn't analyze the audio for this source. Try again or adjust it manually.":
-    "تعذّر على Harbor تحليل صوت هذا المصدر. حاول مجددًا أو اضبطه يدويًا.",
+  "Pier couldn't analyze the audio for this source. Try again or adjust it manually.":
+    "تعذّر على Pier تحليل صوت هذا المصدر. حاول مجددًا أو اضبطه يدويًا.",
   "There isn't enough readable dialogue in this subtitle to measure its timing.":
     "لا يوجد حوار مقروء كافٍ في هذه الترجمة لقياس توقيتها.",
   "This subtitle appears to be for a different cut. Try another match.":
     "يبدو أن هذه الترجمة تخص نسخة مختلفة. جرّب تطابقًا آخر.",
-  "The timing checks disagreed, so Harbor left the subtitle unchanged.":
-    "اختلفت نتائج فحوص التوقيت، لذلك ترك Harbor الترجمة دون تغيير.",
+  "The timing checks disagreed, so Pier left the subtitle unchanged.":
+    "اختلفت نتائج فحوص التوقيت، لذلك ترك Pier الترجمة دون تغيير.",
   "The timing difference was too large to correct safely. Try another subtitle.":
     "كان فرق التوقيت كبيرًا جدًا لتصحيحه بأمان. جرّب ترجمة أخرى.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "لم يوجد حوار متطابق كافٍ لإجراء تصحيح آمن.",
-  "Harbor couldn't find a reliable timing correction for this subtitle.":
-    "لم يتمكن Harbor من إيجاد تصحيح توقيت موثوق لهذه الترجمة.",
+  "Pier couldn't find a reliable timing correction for this subtitle.":
+    "لم يتمكن Pier من إيجاد تصحيح توقيت موثوق لهذه الترجمة.",
   "Sequels & Prequels": "الأجزاء اللاحقة والسابقة",
-  "This one also replaces Harbor's bundled players and tools, so it installs through Harbor Shipyard. Harbor closes, the installer finishes, then Harbor reopens.":
-    "يستبدل هذا التحديث أيضًا المشغّلات والأدوات المضمّنة في Harbor، لذلك يُثبّت عبر Harbor Shipyard. سيُغلق Harbor، ويُنهي المثبّت عمله، ثم يُفتح Harbor من جديد.",
-  "This one installs through Harbor Shipyard, but the update manifest carries no signature for it. Harbor will not run an installer it cannot verify. Download it and run it yourself.":
-    "يُثبّت هذا التحديث عبر Harbor Shipyard، لكن بيان التحديث لا يحمل توقيعًا له. لن يشغّل Harbor مثبّتًا لا يستطيع التحقق منه. نزّله وشغّله بنفسك.",
+  "This one also replaces Pier's bundled players and tools, so it installs through Pier Shipyard. Pier closes, the installer finishes, then Pier reopens.":
+    "يستبدل هذا التحديث أيضًا المشغّلات والأدوات المضمّنة في Pier، لذلك يُثبّت عبر Pier Shipyard. سيُغلق Pier، ويُنهي المثبّت عمله، ثم يُفتح Pier من جديد.",
+  "This one installs through Pier Shipyard, but the update manifest carries no signature for it. Pier will not run an installer it cannot verify. Download it and run it yourself.":
+    "يُثبّت هذا التحديث عبر Pier Shipyard، لكن بيان التحديث لا يحمل توقيعًا له. لن يشغّل Pier مثبّتًا لا يستطيع التحقق منه. نزّله وشغّله بنفسك.",
   "Download installer": "تنزيل المثبّت",
   "Install and reopen": "التثبيت وإعادة الفتح",
-  "Harbor is closing. Harbor Shipyard will finish and reopen it.":
-    "يجري إغلاق Harbor. سيُنهي Harbor Shipyard التثبيت ثم يعيد فتحه.",
-  "Harbor Shipyard did not finish updating Harbor. Nothing was changed.":
-    "لم يُكمل Harbor Shipyard تحديث Harbor. لم يتغيّر شيء.",
+  "Pier is closing. Pier Shipyard will finish and reopen it.":
+    "يجري إغلاق Pier. سيُنهي Pier Shipyard التثبيت ثم يعيد فتحه.",
+  "Pier Shipyard did not finish updating Pier. Nothing was changed.":
+    "لم يُكمل Pier Shipyard تحديث Pier. لم يتغيّر شيء.",
   Dismiss: "تجاهل",
 };
 

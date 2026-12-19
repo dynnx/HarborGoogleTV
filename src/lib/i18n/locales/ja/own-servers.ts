@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "このアドレスには本やコミックのフィードがありません",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "このアカウントにはその操作が許可されていません。サーバーの管理者に聞いてください。",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "このアドレスはHarborを別の場所に転送します。ブラウザーが最終的に表示するアドレスを使ってください。",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "このアドレスはPierを別の場所に転送します。ブラウザーが最終的に表示するアドレスを使ってください。",
   "This feed needs no sign-in":
     "このフィードにサインインは不要です",
   "This library is empty.":
     "このライブラリは空です。",
   "This server asks for a username and password":
     "このサーバーはユーザー名とパスワードを求めています",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "自宅のサーバーを使うには、Harbor Serverの設定でHARBOR_ALLOW_HOSTSに{address}を追加し、再起動してください。",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "自宅のサーバーを使うには、Pier Serverの設定でHARBOR_ALLOW_HOSTSに{address}を追加し、再起動してください。",
   "Use a username and password instead":
     "代わりにユーザー名とパスワードを使う",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "キーはKavitaの設定のAPI Keyにあります。",
   "Your manga and comics show up in Manga and your books in eBooks":
     "マンガとコミックはマンガに、本は電子書籍に表示されます",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "パスワードはサインインにだけ使われます。Harborは保存しません。",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "パスワードはサインインにだけ使われます。Pierは保存しません。",
   "Your sign-in has ended. Sign in again in Settings.":
     "サインインの有効期限が切れました。設定でもう一度サインインしてください。",
 };

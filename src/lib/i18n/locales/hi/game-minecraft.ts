@@ -3,13 +3,13 @@ export default {
   "games.minecraft.discovery.searchCurseForge": "CurseForge में खोजें",
   "games.minecraft.discovery.downloads": "डाउनलोड",
   "games.minecraft.discovery.curseForgeBlocked":
-    "CurseForge अभी Harbor को यह कैटलॉग लोड करने नहीं दे रहा है। दोबारा प्रयास करें या स्रोत खोलें।",
+    "CurseForge अभी Pier को यह कैटलॉग लोड करने नहीं दे रहा है। दोबारा प्रयास करें या स्रोत खोलें।",
   "games.minecraft.discovery.unavailable": "यह निर्देशिका लोड नहीं हो सकी। दोबारा प्रयास करें।",
   "games.minecraft.discovery.openSource": "स्रोत वेबसाइट खोलें",
   "games.minecraft.discovery.loadMore": "और लोड करें",
   "games.minecraft.discovery.servers": "सर्वर",
   "games.minecraft.discovery.serverNote":
-    "स्वतंत्र निर्देशिकाएँ। Harbor इन साइटों या सर्वरों से संबद्ध नहीं है। आँकड़े संबंधित निर्देशिका देती है।",
+    "स्वतंत्र निर्देशिकाएँ। Pier इन साइटों या सर्वरों से संबद्ध नहीं है। आँकड़े संबंधित निर्देशिका देती है।",
   "games.minecraft.discovery.searchServers": "लोड किए गए सर्वर खोजें",
   "games.minecraft.discovery.directory": "निर्देशिका",
   "games.minecraft.discovery.mode": "गेम मोड",
@@ -95,7 +95,7 @@ export default {
   "games.minecraft.update.chooseFile": ".mrpack फ़ाइल चुनें",
   "games.minecraft.update.restoreVersion": "{version} बहाल करें",
   "games.minecraft.update.reviewNote":
-    "लागू करने से पहले हर फ़ाइल का बदलाव देखें। Harbor पिछले इंस्टेंस की अलग कॉपी रखता है।",
+    "लागू करने से पहले हर फ़ाइल का बदलाव देखें। Pier पिछले इंस्टेंस की अलग कॉपी रखता है।",
   "games.minecraft.update.changeVersion": "संस्करण बदलें",
   "games.minecraft.update.download": "डाउनलोड",
   "games.minecraft.update.recoveryCopy": "रिकवरी कॉपी",
@@ -187,7 +187,7 @@ export default {
   "games.minecraft.launch.limitError": "दूसरा Minecraft इंस्टेंस शुरू करने से पहले चल रहा इंस्टेंस बंद करें।",
   "games.minecraft.java.title": "इस इंस्टेंस के लिए Java",
   "games.minecraft.java.note": "Minecraft के इस वर्ज़न को Java {version} चाहिए।",
-  "games.minecraft.java.managed": "Harbor से इंस्टॉल करें",
+  "games.minecraft.java.managed": "Pier से इंस्टॉल करें",
   "games.minecraft.java.installed": "इंस्टॉल किया हुआ Java इस्तेमाल करें",
   "games.minecraft.java.manage": "Java प्रबंधित करें",
 
@@ -205,7 +205,7 @@ export default {
   "games.minecraft.java.versionError": "अपने सिस्टम के लिए Java {version} चुनें।",
   "games.minecraft.java.invalidError": "इस Java इंस्टॉलेशन की जाँच नहीं हो सकी।",
   "games.minecraft.java.metadataError": "संगत Java डाउनलोड की जाँच नहीं हो सकी। फिर कोशिश करें।",
-  "games.minecraft.java.managedNote": "Harbor यह वर्ज़न आपकी Minecraft लाइब्रेरी में रखता है।",
+  "games.minecraft.java.managedNote": "Pier यह वर्ज़न आपकी Minecraft लाइब्रेरी में रखता है।",
   "games.minecraft.runtime.setup": "गेम सेटअप",
   "games.minecraft.runtime.note":
     "इस इंस्टेंस के लिए आधिकारिक गेम फ़ाइलें इंस्टॉल करें। आपकी दुनिया और मॉड सुरक्षित रहेंगे।",
@@ -226,7 +226,7 @@ export default {
   "games.minecraft.runtime.verify": "फ़ाइलें सत्यापित करें",
   "games.minecraft.runtime.metadataError": "इन गेम फ़ाइलों की जाँच नहीं हो सकी। बाद में फिर कोशिश करें।",
   "games.minecraft.runtime.legacyError":
-    "यह संस्करण ऐसा सेटअप या लॉन्च फ़ॉर्मैट इस्तेमाल करता है जिसे Harbor अभी समर्थित नहीं करता।",
+    "यह संस्करण ऐसा सेटअप या लॉन्च फ़ॉर्मैट इस्तेमाल करता है जिसे Pier अभी समर्थित नहीं करता।",
   "games.minecraft.runtime.loaderError": "इस लोडर का सेटअप फ़ॉर्मैट अभी समर्थित नहीं है।",
   "games.minecraft.runtime.platformError": "इस सिस्टम पर गेम सेटअप अभी समर्थित नहीं है।",
   "games.minecraft.runtime.versionError": "यह Minecraft वर्ज़न आधिकारिक कैटलॉग में नहीं मिला।",
@@ -235,7 +235,7 @@ export default {
   "games.minecraft.instances.note": "हर सेटअप के लिए अलग दुनिया, मॉड और सेटिंग।",
   "games.minecraft.instances.import": "पैक आयात करें",
   "games.minecraft.instances.create": "इंस्टेंस बनाएँ",
-  "games.minecraft.instances.desktop": "स्थानीय इंस्टेंस बनाने और संभालने के लिए Harbor डेस्कटॉप खोलें।",
+  "games.minecraft.instances.desktop": "स्थानीय इंस्टेंस बनाने और संभालने के लिए Pier डेस्कटॉप खोलें।",
   "games.minecraft.instances.search": "अपने इंस्टेंस खोजें",
   "games.minecraft.instances.storage": "स्टोरेज फ़ोल्डर",
   "games.minecraft.instances.chooseFolder": "स्टोरेज फ़ोल्डर चुनें",
@@ -269,7 +269,7 @@ export default {
   "games.minecraft.instances.loadingVersions": "Minecraft संस्करण लोड हो रहे हैं…",
   "games.minecraft.instances.added": "आपके इंस्टेंस में जोड़ा गया",
   "games.minecraft.instances.storageNote":
-    "Minecraft इंस्टेंस रखने की जगह चुनें। यहाँ हर Harbor प्रोफ़ाइल का अपना फ़ोल्डर होगा।",
+    "Minecraft इंस्टेंस रखने की जगह चुनें। यहाँ हर Pier प्रोफ़ाइल का अपना फ़ोल्डर होगा।",
   "games.minecraft.instances.isolated": "नए, अलग इंस्टेंस में इंस्टॉल होता है।",
   "games.minecraft.instances.cancelling": "रद्द किया जा रहा है…",
   "games.minecraft.instances.install": "पैक फ़ाइलें इंस्टॉल करें",
@@ -281,7 +281,7 @@ export default {
   "games.minecraft.instances.phase.files": "फ़ाइलें इंस्टॉल हो रही हैं…",
   "games.minecraft.instances.phase.overrides": "पैक कॉन्फ़िगरेशन लागू हो रहा है…",
   "games.minecraft.instances.phase.done": "फ़ाइलें इंस्टॉल हो गईं",
-  "games.minecraft.instances.folderError": "इस Harbor प्रोफ़ाइल के लिए सुलभ स्थानीय फ़ोल्डर चुनें।",
+  "games.minecraft.instances.folderError": "इस Pier प्रोफ़ाइल के लिए सुलभ स्थानीय फ़ोल्डर चुनें।",
   "games.minecraft.instances.writeError": "इंस्टेंस लिखा नहीं जा सका। फ़ोल्डर की अनुमतियाँ और खाली जगह जाँचें।",
   "games.minecraft.instances.readError":
     "यह इंस्टेंस पढ़ा नहीं जा सका। जाँचें कि ड्राइव जुड़ी है और फ़ाइलें उपलब्ध हैं।",
@@ -295,7 +295,7 @@ export default {
   "games.minecraft.instances.formatError": "यह समर्थित, मान्य .mrpack आर्काइव नहीं है।",
   "games.minecraft.instances.loaderError": "यह पैक अज्ञात या टकराने वाले गेम लोडर का इस्तेमाल करता है।",
   "games.minecraft.instances.sourceError":
-    "इस पैक को ऐसे डाउनलोड स्रोत की ज़रूरत है जिसका Harbor समर्थन नहीं करता।",
+    "इस पैक को ऐसे डाउनलोड स्रोत की ज़रूरत है जिसका Pier समर्थन नहीं करता।",
   "games.minecraft.instances.limitError": "यह पैक या लाइब्रेरी समर्थित आकार सीमा से अधिक है।",
   "games.minecraft.instances.busyError":
     "पैक का एक और काम चल रहा है। उसके पूरा होने का इंतज़ार करें या उसे रद्द करें।",
@@ -346,9 +346,9 @@ export default {
   "games.minecraft.account.title": "आपका Minecraft खाता",
   "games.minecraft.account.intro":
     "अपनी Minecraft स्किन और केप देखने और अपने डिज़ाइन लागू करने के लिए Microsoft जोड़ें।",
-  "games.minecraft.account.desktop": "Minecraft खाता जोड़ने के लिए Harbor डेस्कटॉप खोलें।",
+  "games.minecraft.account.desktop": "Minecraft खाता जोड़ने के लिए Pier डेस्कटॉप खोलें।",
   "games.minecraft.account.setup":
-    "इस Harbor बिल्ड में Microsoft साइन इन अभी सेट नहीं है। आप स्किन स्थानीय रूप से संपादित कर सकते हैं।",
+    "इस Pier बिल्ड में Microsoft साइन इन अभी सेट नहीं है। आप स्किन स्थानीय रूप से संपादित कर सकते हैं।",
   "games.minecraft.account.codeNote": "Microsoft के साइन इन पेज पर यह कोड डालें।",
   "games.minecraft.account.copy": "कोड कॉपी करें",
   "games.minecraft.account.openMicrosoft": "Microsoft पर आगे बढ़ें",
@@ -374,7 +374,7 @@ export default {
   "games.minecraft.account.restricted":
     "Microsoft या Xbox सेटिंग साइन इन रोक रही है। खाते की उम्र, परिवार या क्षेत्र की सेटिंग जाँचें।",
   "games.minecraft.account.skinError": "यह स्किन या केप लागू नहीं हो सकी। खाता रीफ़्रेश करके फिर कोशिश करें।",
-  "games.minecraft.account.storeError": "Harbor इस डिवाइस पर खाता सुरक्षित रूप से नहीं सहेज सका।",
+  "games.minecraft.account.storeError": "Pier इस डिवाइस पर खाता सुरक्षित रूप से नहीं सहेज सका।",
   "games.minecraft.account.error": "खाते का अनुरोध विफल रहा। फिर कोशिश करें।",
   "games.minecraft.studio": "स्किन स्टूडियो",
   "games.minecraft.skinTitle": "अपना अंदाज़ बनाएँ।",
@@ -407,7 +407,7 @@ export default {
   "games.minecraft.previewHint": "घुमाने के लिए खींचें · ज़ूम के लिए स्क्रॉल करें",
   "games.minecraft.editHint": "तीर कुंजियों से पिक्सेल बदलें। Enter से रंगें। Ctrl / ⌘ Z से पूर्ववत करें।",
   "games.minecraft.library": "आपकी स्किन",
-  "games.minecraft.localNote": "इस Harbor प्रोफ़ाइल के लिए इस डिवाइस पर सहेजी गई।",
+  "games.minecraft.localNote": "इस Pier प्रोफ़ाइल के लिए इस डिवाइस पर सहेजी गई।",
   "games.minecraft.new": "नई स्किन",
   "games.minecraft.empty": "स्किन आयात करें या रंगना शुरू करें। बदलाव अपने आप सहेजे जाते हैं।",
   "games.minecraft.delete": "{name} हटाएँ",

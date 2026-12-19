@@ -1,7 +1,7 @@
 export default {
   "games.details.broadcastPause": "Übertragung pausieren",
   "games.details.broadcastResume": "Übertragung abspielen",
-  "games.details.broadcastPlay": "In Harbor ansehen",
+  "games.details.broadcastPlay": "In Pier ansehen",
   "games.details.watchRun": "Run ansehen",
   "games.details.viewRun": "Run anzeigen",
   "games.details.runVideo": "Run-Video",

@@ -512,7 +512,7 @@ export const COMMUNITY_PACKS: CommunityPack[] = [
   {
     id: "harbor-light",
     kind: "nuvio",
-    name: "Harbor Light",
+    name: "Pier Light",
     author: "Harbor",
     description:
       "Premium light set spanning resolutions, audio, HDR, release tiers, torrent groups, quality ranks and languages.",
@@ -527,7 +527,7 @@ export const COMMUNITY_PACKS: CommunityPack[] = [
   {
     id: "harbor-color",
     kind: "nuvio",
-    name: "Harbor Color",
+    name: "Pier Color",
     author: "Harbor",
     description:
       "Full-color edition of the premium set: vivid resolution, audio, HDR, release tier and streaming marks.",
@@ -608,7 +608,7 @@ export const COMMUNITY_PACKS: CommunityPack[] = [
     name: "BetterFormatter Colored",
     author: "9mousaa",
     description:
-      "Swaps Harbor's built-in badge art for BetterFormatter's colored set. No rules, pure art remap.",
+      "Swaps Pier's built-in badge art for BetterFormatter's colored set. No rules, pure art remap.",
     count: "21 remaps",
     previews: [`${BF}/colored-remux.png`, `${BF}/4k.png`, `${BF}/vision.png`],
     art: {

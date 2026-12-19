@@ -265,18 +265,18 @@ export function pushConfigToPairedHarbors(config: PlayOnConfig): Promise<PlayOnC
 }
 
 export function failureText(reason: string): string {
-  if (reason === "remote-off") return "Remote control is off on that Harbor";
-  if (reason === "off") return "Remote control is switched off on that Harbor";
-  if (reason === "not-paired") return "Pair with that Harbor before you can drive it";
+  if (reason === "remote-off") return "Remote control is off on that Pier";
+  if (reason === "off") return "Remote control is switched off on that Pier";
+  if (reason === "not-paired") return "Pair with that Pier before you can drive it";
   if (reason === "untrusted")
-    return "That Harbor does not trust this computer. Pair with it again.";
-  if (reason === "expired") return "That Harbor forgot this computer. Pair with it again.";
-  if (reason === "no-response") return "That Harbor did not answer";
-  if (reason === "no-ack") return "That Harbor answered but never confirmed the command";
-  if (reason === "busy") return "That Harbor is busy with another device";
-  if (reason === "refused") return "That Harbor refused the command";
-  if (reason === "closed") return "That Harbor closed the connection";
-  return "Could not reach that Harbor";
+    return "That Pier does not trust this computer. Pair with it again.";
+  if (reason === "expired") return "That Pier forgot this computer. Pair with it again.";
+  if (reason === "no-response") return "That Pier did not answer";
+  if (reason === "no-ack") return "That Pier answered but never confirmed the command";
+  if (reason === "busy") return "That Pier is busy with another device";
+  if (reason === "refused") return "That Pier refused the command";
+  if (reason === "closed") return "That Pier closed the connection";
+  return "Could not reach that Pier";
 }
 
 export function needsPairing(reason: string): boolean {

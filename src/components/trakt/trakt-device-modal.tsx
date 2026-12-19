@@ -55,7 +55,7 @@ export function TraktDeviceModal({ onClose }: { onClose: () => void }) {
             {t("Connect Trakt")}
           </span>
           <h2 className="text-[17px] font-semibold tracking-tight text-ink">
-            {connectState.kind === "success" ? t("Connected") : t("Authorize Harbor on Trakt")}
+            {connectState.kind === "success" ? t("Connected") : t("Authorize Pier on Trakt")}
           </h2>
         </div>
         <button

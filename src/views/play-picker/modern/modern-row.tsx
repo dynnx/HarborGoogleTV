@@ -148,7 +148,7 @@ export const ModernRow = memo(function ModernRow({
             )
           )}
           {isPick && (
-            <span className="text-[12.5px] font-semibold text-accent">{t("Harbor's pick")}</span>
+            <span className="text-[12.5px] font-semibold text-accent">{t("Pier's pick")}</span>
           )}
           {playedLast && <PlayedLastBadge />}
           <HostMatchChip match={match} />

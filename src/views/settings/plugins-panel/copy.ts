@@ -9,7 +9,7 @@ const RUNTIME_GONE = /java runtime|HARBOR_JAVA|extension runtime is missing|exte
 
 function runtimeMissingText(t: T): string {
   return t(
-    "Harbor could not start the runtime that Android extensions need. Reinstall Harbor, or install Java 17 or newer, then try again.",
+    "Pier could not start the runtime that Android extensions need. Reinstall Pier, or install Java 17 or newer, then try again.",
   );
 }
 
@@ -32,7 +32,7 @@ export function errorText(t: T, e: unknown): string {
     case "not-a-repo":
     case "ebook-repo":
       return t(
-        "This does not look like a plugin repository. Harbor reads its own plugin manifests, provider-script manifests and Android extension repositories.",
+        "This does not look like a plugin repository. Pier reads its own plugin manifests, provider-script manifests and Android extension repositories.",
       );
     case "manga-repo":
       return t("This is a manga repository. Add it from the Manga page.");
@@ -64,8 +64,8 @@ export function errorText(t: T, e: unknown): string {
 /** Said once about a list, so nobody looks for an extension that was left out of it. */
 export function skippedText(t: T, count: number): string {
   return count === 1
-    ? t("1 more in that list is made in a way Harbor can't run.")
-    : t("{count} more in that list are made in a way Harbor can't run.", { count });
+    ? t("1 more in that list is made in a way Pier can't run.")
+    : t("{count} more in that list are made in a way Pier can't run.", { count });
 }
 
 const FORMAT_LABELS: Record<string, string> = {
@@ -120,7 +120,7 @@ export function stateCopy(t: T, p: PluginView): StateCopy {
         desc: null,
         warn: null,
         lock: (p.error ?? "").startsWith("min:")
-          ? t("Needs Harbor {version} or newer.", { version: (p.error ?? "").slice(4) })
+          ? t("Needs Pier {version} or newer.", { version: (p.error ?? "").slice(4) })
           : t("This file is not a stream plugin."),
       };
     case "repo-disabled":

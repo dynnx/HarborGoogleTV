@@ -22,7 +22,7 @@ export function bpUpdateStatus(s: TvUpdateState, t: BpT): string | null {
   }
   if (i.kind === "waiting") return t("Ready. It installs when playback stops.");
   if (i.kind === "permission") {
-    return t("Allow Harbor to install apps on the screen that opened, then come back.");
+    return t("Allow Pier to install apps on the screen that opened, then come back.");
   }
   if (i.kind === "installing") return t("Getting the update ready to install…");
   if (i.kind === "confirm") return t("Confirm the update on the screen Android shows.");
@@ -41,11 +41,11 @@ export function bpUpdateStatus(s: TvUpdateState, t: BpT): string | null {
   }
   if (s.check.kind === "checking") return t("Checking for updates…");
   if (s.check.kind === "failed") return t("Could not reach GitHub. Try again later.");
-  if (s.check.kind === "current") return t("Harbor is up to date.");
+  if (s.check.kind === "current") return t("Pier is up to date.");
   if (s.check.kind === "found" && s.update) {
     return s.update.prerelease
       ? t("Beta {version} is available.", { version: bpUpdateVersion(s) })
-      : t("Harbor {version} is available.", { version: bpUpdateVersion(s) });
+      : t("Pier {version} is available.", { version: bpUpdateVersion(s) });
   }
   return null;
 }

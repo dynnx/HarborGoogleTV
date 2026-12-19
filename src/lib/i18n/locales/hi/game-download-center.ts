@@ -8,12 +8,12 @@ export default {
   "games.download.relink.review": "फ़ाइल की समीक्षा करें",
   "games.download.relink.saved": "सहेजा गया: {size}",
   "games.download.relink.note":
-    "नया डेटा जोड़ने से पहले Harbor सहेजे गए हिस्से को दोबारा डाउनलोड करके उसकी तुलना करेगा।",
+    "नया डेटा जोड़ने से पहले Pier सहेजे गए हिस्से को दोबारा डाउनलोड करके उसकी तुलना करेगा।",
   "games.download.relink.apply": "लिंक अपडेट करके फिर शुरू करें",
   "games.download.relink.working": "लिंक अपडेट हो रहा है…",
   "games.download.relink.checking": "सहेजे गए डेटा की जाँच हो रही है",
   "games.download.relink.single": "इस डाउनलोड लिंक को बदलने के लिए एक फ़ाइल चुनें।",
-  "games.download.relink.native": "यह लिंक अपडेट करने के लिए Harbor के नवीनतम संस्करण को फिर शुरू करें।",
+  "games.download.relink.native": "यह लिंक अपडेट करने के लिए Pier के नवीनतम संस्करण को फिर शुरू करें।",
   "games.download.transfer_relink_mismatch":
     "यह डाउनलोड जारी रखने के लिए समान नाम और आकार वाली वही फ़ाइल चुनें।",
   "games.download.center.content.patch": "गेम अपडेट",

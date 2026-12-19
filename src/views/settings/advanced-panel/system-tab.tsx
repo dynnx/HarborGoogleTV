@@ -36,7 +36,7 @@ export function SystemTab() {
       {isTauri && (
         <Section
           title={t("Window behavior")}
-          subtitle={t("Choose what happens when you close, minimize, or switch away from Harbor.")}
+          subtitle={t("Choose what happens when you close, minimize, or switch away from Pier.")}
         >
           <TrayRow />
         </Section>
@@ -45,7 +45,7 @@ export function SystemTab() {
         <Section
           title={t("Graphics")}
           subtitle={t(
-            "Leave this on Automatic unless Harbor's interface flickers or stutters. This controls the app window, not video playback.",
+            "Leave this on Automatic unless Pier's interface flickers or stutters. This controls the app window, not video playback.",
           )}
         >
           <Segmented<GfxBackend>
@@ -59,7 +59,7 @@ export function SystemTab() {
             ]}
             onChange={(uiGraphicsBackend) => update({ uiGraphicsBackend })}
             label={t("Rendering backend")}
-            sub={t("Takes effect the next time Harbor starts.")}
+            sub={t("Takes effect the next time Pier starts.")}
           />
         </Section>
       )}

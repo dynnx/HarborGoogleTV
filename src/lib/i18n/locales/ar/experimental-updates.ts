@@ -9,8 +9,8 @@ export default {
   "Beta version": "إصدار بيتا",
   "Choose a tested beta": "اختر إصدار بيتا مختبَرًا",
   "Beta {version}": "بيتا {version}",
-  "Harbor saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
-    "يحفظ Harbor نسخة استرداد محلية قبل التثبيت. قد تحتوي على بيانات حسابات. لا تُستعاد النسخ القديمة تلقائيًا، وتستهلك ملفات الاسترداد مساحة إضافية.",
+  "Pier saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
+    "يحفظ Pier نسخة استرداد محلية قبل التثبيت. قد تحتوي على بيانات حسابات. لا تُستعاد النسخ القديمة تلقائيًا، وتستهلك ملفات الاسترداد مساحة إضافية.",
   "Install beta {version} and restart? This replaces the experimental app, not your current settings.":
     "هل تريد تثبيت بيتا {version} وإعادة التشغيل؟ سيُستبدل التطبيق التجريبي المبكر، وليس إعداداتك الحالية.",
   "Install beta {version} and restart": "تثبيت بيتا {version} وإعادة التشغيل",
@@ -28,7 +28,7 @@ export default {
   "Continue the return to beta in Experimental builds below.":
     "تابع العودة إلى بيتا في قسم الإصدارات التجريبية المبكرة أدناه.",
   "Experimental installation currently requires a managed Windows installation with a tested return to beta.":
-    "يتطلب التثبيت التجريبي المبكر حاليًا تثبيت Windows مُدارًا عبر مثبّت Harbor مع عودة مختبَرة إلى بيتا.",
+    "يتطلب التثبيت التجريبي المبكر حاليًا تثبيت Windows مُدارًا عبر مثبّت Pier مع عودة مختبَرة إلى بيتا.",
   "Experimental builds": "الإصدارات التجريبية المبكرة",
   Experimental: "تجريبي مبكر",
   Beta: "بيتا",
@@ -41,9 +41,9 @@ export default {
     "يتطلب الوصول إلى الإصدارات التجريبية حساب Harbor يحمل شارة المختبِر أو المشرف أو المسؤول أو المطوّر.",
   "Public test builds for anyone who wants to try upcoming fixes. No invitation or special account is needed.":
     "إصدارات اختبار عامة لكل من يريد تجربة الإصلاحات القادمة. لا تحتاج إلى دعوة أو حساب خاص.",
-  "These builds may crash or change your settings. Back up Harbor before installing. Downloads and installation still require your approval.":
-    "قد تتعطل هذه الإصدارات أو تغيّر إعداداتك. احفظ نسخة احتياطية من Harbor قبل التثبيت. لن يبدأ التنزيل أو التثبيت إلا بموافقتك.",
-  "Installed: Harbor {version}": "المثبّت: Harbor {version}",
+  "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.":
+    "قد تتعطل هذه الإصدارات أو تغيّر إعداداتك. احفظ نسخة احتياطية من Pier قبل التثبيت. لن يبدأ التنزيل أو التثبيت إلا بموافقتك.",
+  "Installed: Pier {version}": "المثبّت: Pier {version}",
   "Update channel: {channel}": "قناة التحديث: {channel}",
   "Experimental in-app updates are available only in the Windows and macOS desktop apps.":
     "التحديثات التجريبية المبكرة داخل التطبيق متاحة فقط في تطبيقي Windows وmacOS لسطح المكتب.",
@@ -77,6 +77,6 @@ export default {
     "تعذّر التحقق من الإصدارات التجريبية المبكرة. تحقّق من اتصالك وحاول مجددًا.",
   "Couldn't verify your Harbor account access. Check your connection and try again.":
     "تعذّر التحقق من صلاحية حساب Harbor. تحقّق من اتصالك وحاول مجددًا.",
-  "Harbor Shipyard did not finish updating Harbor. Check for updates to try again.":
-    "لم يُكمل مثبّت Harbor التحديث. تحقّق من التحديثات للمحاولة مجددًا.",
+  "Pier Shipyard did not finish updating Pier. Check for updates to try again.":
+    "لم يُكمل مثبّت Pier التحديث. تحقّق من التحديثات للمحاولة مجددًا.",
 };

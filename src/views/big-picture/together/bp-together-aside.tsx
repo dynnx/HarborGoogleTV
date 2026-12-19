@@ -50,7 +50,7 @@ export function RoomInvite({ relayUrl, code }: { relayUrl: string; code: string 
         {t("Scan to join from a phone or a computer")}
       </p>
       <p className={NOTE}>
-        {t("Or type {code} in Harbor, under Watch together. The room runs on {host}.", {
+        {t("Or type {code} in Pier, under Watch together. The room runs on {host}.", {
           code,
           host: relayHost(relayUrl),
         })}

@@ -130,7 +130,7 @@ test("a saved single long cue survives bounded local read and decoding without p
   const fixture = await mkdtemp(path.join(tmpdir(), "harbor-subtitle-read-test-"));
   const savedPath = path.join(fixture, "synced.srt");
   // Same bytes as the controlled Live sync native save: +0.1 baked into a 357s cue.
-  const savedText = "1\n00:00:02,100 --> 00:05:59,100\nHarbor synthetic subtitle track\n";
+  const savedText = "1\n00:00:02,100 --> 00:05:59,100\nPier synthetic subtitle track\n";
   const cues = parseSubtitle(savedText);
   let embeddedExtractions = 0;
   const checkPath = (value: string) => {

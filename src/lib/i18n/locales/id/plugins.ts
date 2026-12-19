@@ -3,11 +3,11 @@ const plugins: Record<string, string> = {
   Repositories: "Repositori",
   "Installed plugins": "Plugin terpasang",
   "Plugin repositories": "Repositori plugin",
-  "Plugins run in the desktop app. Open Harbor on your computer to add and manage them.":
-    "Plugin berjalan di aplikasi desktop. Buka Harbor di komputer Anda untuk menambah dan mengelolanya.",
+  "Plugins run in the desktop app. Open Pier on your computer to add and manage them.":
+    "Plugin berjalan di aplikasi desktop. Buka Pier di komputer Anda untuk menambah dan mengelolanya.",
   "Use plugins": "Gunakan plugin",
-  "Plugins are small scripts that look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.":
-    "Plugin adalah skrip kecil yang mencari stream di situs yang tidak dikenal Harbor. Semua yang ada di sini Anda pasang sendiri, dari repositori yang Anda pilih.",
+  "Plugins are small scripts that look for streams on sites Pier does not know about. Everything here was installed by you, from repositories you chose.":
+    "Plugin adalah skrip kecil yang mencari stream di situs yang tidak dikenal Pier. Semua yang ada di sini Anda pasang sendiri, dari repositori yang Anda pilih.",
   "Ask every enabled plugin for streams when you press Play. Turn this off to pause them all without removing anything.":
     "Minta stream dari setiap plugin yang aktif saat Anda menekan Putar. Matikan untuk menjeda semuanya tanpa menghapus apa pun.",
   "Group by repository": "Kelompokkan per repositori",
@@ -34,7 +34,7 @@ const plugins: Record<string, string> = {
   "v{version} available": "v{version} tersedia",
   "Paused after {n} failures. Turn it back on to try again.":
     "Dijeda setelah {n} kegagalan. Nyalakan lagi untuk mencoba kembali.",
-  "Needs Harbor {version} or newer.": "Membutuhkan Harbor {version} atau lebih baru.",
+  "Needs Pier {version} or newer.": "Membutuhkan Pier {version} atau lebih baru.",
   "This file is not a stream plugin.": "File ini bukan plugin stream.",
   "Turned off by its repository.": "Dimatikan oleh repositorinya.",
   "Plugin files changed on disk. Reinstall it from its repository.":
@@ -75,15 +75,15 @@ const plugins: Record<string, string> = {
   "Removed {name}.": "{name} dihapus.",
   "Updated {name} to v{version}.": "{name} diperbarui ke v{version}.",
   "Reverted {name} to v{version}.": "{name} dikembalikan ke v{version}.",
-  "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
-    "Tempel tautan manifest dari repositori yang Anda percaya. Harbor membaca repositori plugin miliknya dan repositori skrip penyedia apa adanya, dan tidak memasang apa pun sampai Anda memilihnya.",
+  "Paste the manifest link of a repository you trust. Pier reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
+    "Tempel tautan manifest dari repositori yang Anda percaya. Pier membaca repositori plugin miliknya dan repositori skrip penyedia apa adanya, dan tidak memasang apa pun sampai Anda memilihnya.",
   "Repository link": "Tautan repositori",
-  "Any GitHub link works, raw or not. Harbor adds /manifest.json when it is missing. Paste several to add them all.":
-    "Tautan GitHub apa pun bisa, raw atau bukan. Harbor menambahkan /manifest.json jika tidak ada. Tempel beberapa untuk menambahkan semuanya.",
+  "Any GitHub link works, raw or not. Pier adds /manifest.json when it is missing. Paste several to add them all.":
+    "Tautan GitHub apa pun bisa, raw atau bukan. Pier menambahkan /manifest.json jika tidak ada. Tempel beberapa untuk menambahkan semuanya.",
   "Only https links are accepted.": "Hanya tautan https yang diterima.",
   "That link did not answer.": "Tautan itu tidak merespons.",
-  "This does not look like a plugin repository. Harbor expects { name, plugins } or a provider-script manifest with scrapers.":
-    "Ini tidak tampak seperti repositori plugin. Harbor mengharapkan { name, plugins } atau manifest skrip penyedia dengan scrapers.",
+  "This does not look like a plugin repository. Pier expects { name, plugins } or a provider-script manifest with scrapers.":
+    "Ini tidak tampak seperti repositori plugin. Pier mengharapkan { name, plugins } atau manifest skrip penyedia dengan scrapers.",
   "This is a manga repository. Add it from the Manga page.":
     "Ini repositori manga. Tambahkan dari halaman Manga.",
   "Already added.": "Sudah ditambahkan.",
@@ -108,10 +108,10 @@ const plugins: Record<string, string> = {
   "Checksum did not match the manifest.": "Checksum tidak cocok dengan manifest.",
   "Checking for updates": "Memeriksa pembaruan",
   "Check repositories daily": "Periksa repositori setiap hari",
-  "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
-    "Sekali sehari, cari versi yang lebih baru dan tampilkan tombol Perbarui di sini. Harbor tidak pernah memasang pembaruan sendiri.",
-  "Settings this plugin asked for. Stored only in this browser and on your Harbor server.":
-    "Pengaturan yang diminta plugin ini. Disimpan hanya di browser ini dan di server Harbor kamu.",
+  "Once a day, look for newer versions and show an Update button here. Pier never installs an update by itself.":
+    "Sekali sehari, cari versi yang lebih baru dan tampilkan tombol Perbarui di sini. Pier tidak pernah memasang pembaruan sendiri.",
+  "Settings this plugin asked for. Stored only in this browser and on your Pier server.":
+    "Pengaturan yang diminta plugin ini. Disimpan hanya di browser ini dan di server Pier kamu.",
   "Settings this plugin asked for. Stored on this computer only.":
     "Pengaturan yang diminta plugin ini. Disimpan hanya di komputer ini.",
   "This plugin's settings form failed to load: {error}":
@@ -119,8 +119,8 @@ const plugins: Record<string, string> = {
   "{n} of {m} answered, {k} failed": "{n} dari {m} menjawab, {k} gagal",
   "Install all": "Pasang semua",
   "Installing {done} of {total}": "Memasang {done} dari {total}",
-  "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
-    "Skrip kecil yang menemukan stream, manga, dan buku di situs yang tidak dikenal Harbor, dipasang dari repositori pilihan Anda.",
+  "Small scripts that find streams, manga and books on sites Pier does not know about, installed from repositories you choose.":
+    "Skrip kecil yang menemukan stream, manga, dan buku di situs yang tidak dikenal Pier, dipasang dari repositori pilihan Anda.",
   "Remove all": "Hapus semua",
   "{count} plugin": "{count} plugin",
   "{count} update available": "{count} pembaruan tersedia",

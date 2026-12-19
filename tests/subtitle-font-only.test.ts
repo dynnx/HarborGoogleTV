@@ -119,7 +119,7 @@ test("Change font only adds the font to the overrides mpv already has", async ()
   assert.deepEqual(h.list(), ["ScaledBorderAndShadow=yes", "FontName=Times New Roman"]);
 });
 
-test("Strip all styling forces Harbor's style over tags hardcoded in the subtitle", async () => {
+test("Strip all styling forces Pier's style over tags hardcoded in the subtitle", async () => {
   const h = styleHarness();
   const props = await h.apply({ subAssOverride: "strip" });
   // force and yes both let an inline \fn or \c tag win; only strip removes it.
@@ -137,7 +137,7 @@ test("leaving Change font only puts mpv's own overrides back exactly", async () 
   assert.deepEqual(h.list(), own);
 });
 
-test("leaving Change font only removes Harbor's font when mpv had no overrides", async () => {
+test("leaving Change font only removes Pier's font when mpv had no overrides", async () => {
   const h = styleHarness();
   await h.apply({ subAssOverride: "font" });
   await h.apply({ subAssOverride: "no" });
@@ -164,7 +164,7 @@ test("a comma in a custom font name stays inside the font name", async () => {
   assert.deepEqual(h.list(), ["FontName=Comic, Neue"]);
 });
 
-test("a new font while Change font only is on replaces Harbor's font, not mpv's list", async () => {
+test("a new font while Change font only is on replaces Pier's font, not mpv's list", async () => {
   const h = styleHarness(["ScaledBorderAndShadow=yes"]);
   await h.apply({ subAssOverride: "font" });
   await h.apply({

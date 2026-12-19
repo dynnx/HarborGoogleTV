@@ -11,9 +11,9 @@ export default {
     "Thư mục giữ tệp nén nằm trong thùng rác. Hãy khôi phục từ đó nếu cần.",
   "games.cleanup.restoredNote": "Các phần tệp nén đã trở lại thư mục ban đầu.",
   "games.cleanup.uncertainNote":
-    "Harbor không thể xác nhận kết quả. Kiểm tra thư mục ban đầu và thùng rác trước khi tiếp tục.",
+    "Pier không thể xác nhận kết quả. Kiểm tra thư mục ban đầu và thùng rác trước khi tiếp tục.",
   "games.cleanup.recoveryNote":
-    "Một số phần có thể nằm trong thư mục tạm của Harbor. Tiếp tục dọn dẹp hoặc khôi phục mà không thay thế tệp hiện có.",
+    "Một số phần có thể nằm trong thư mục tạm của Pier. Tiếp tục dọn dẹp hoặc khôi phục mà không thay thế tệp hiện có.",
   "games.cleanup.working": "Đang kiểm tra tệp nén",
   "games.cleanup.restore": "Khôi phục tệp được giữ",
   "games.cleanup.resume": "Tiếp tục dọn dẹp",
@@ -74,7 +74,7 @@ export default {
   "games.setupShortcuts.error": "Không thể cập nhật lối tắt. Hãy thử lại.",
 
   "games.archive.archive_decoder":
-    "Harbor không thể giải mã tệp nén này trong giới hạn cho phép. Hãy thử công cụ giải nén khác.",
+    "Pier không thể giải mã tệp nén này trong giới hạn cho phép. Hãy thử công cụ giải nén khác.",
   "games.archive.archive_password_or_checksum":
     "Mật khẩu có thể không đúng hoặc tệp nén bị hỏng. Kiểm tra mật khẩu hoặc tải lại tệp nén.",
   "games.archive.password": "Mật khẩu tệp nén",
@@ -85,7 +85,7 @@ export default {
   "games.archive.eyebrow": "Từ bản tải xuống đến thư viện",
   "games.archive.title": "Giải nén tệp trò chơi",
   "games.archive.intro":
-    "Xem xét tệp ZIP / 7z / RAR / TAR / TAR.GZ / ISO và chọn nơi đặt các tệp bên trong. Harbor tạo thư mục mới và giữ nguyên tệp nén gốc.",
+    "Xem xét tệp ZIP / 7z / RAR / TAR / TAR.GZ / ISO và chọn nơi đặt các tệp bên trong. Pier tạo thư mục mới và giữ nguyên tệp nén gốc.",
   "games.archive.source": "Tệp nén",
   "games.archive.chooseSource": "Chọn tệp nén",
   "games.archive.chooseParent": "Chọn thư mục đích",
@@ -114,23 +114,23 @@ export default {
   "games.archive.openFolder": "Mở thư mục",
   "games.archive.localLibrary": "Trò chơi cục bộ",
   "games.archive.archive_profile":
-    "Không thể xác định hồ sơ Harbor này. Mở lại Trò chơi rồi thử lại.",
+    "Không thể xác định hồ sơ Pier này. Mở lại Trò chơi rồi thử lại.",
   "games.archive.archive_busy":
     "Một thao tác tệp nén khác đang chạy. Hãy hoàn tất hoặc hủy thao tác đó trước.",
   "games.archive.archive_canceled": "Đã hủy giải nén. Tệp nén gốc vẫn còn.",
   "games.archive.archive_read": "Không thể đọc tệp nén. Kiểm tra xem tệp còn khả dụng rồi thử lại.",
   "games.archive.archive_links":
     "Tệp nén này chứa liên kết hoặc tệp đặc biệt. Hãy làm theo hướng dẫn cài đặt của dự án.",
-  "games.archive.archive_limit": "Tệp nén này vượt giới hạn giải nén hiện tại của Harbor.",
+  "games.archive.archive_limit": "Tệp nén này vượt giới hạn giải nén hiện tại của Pier.",
   "games.archive.archive_changed":
     "Tệp nén đã thay đổi sau khi xem xét. Xem xét lại trước khi giải nén.",
   "games.archive.archive_path":
-    "Tệp nén chứa đường dẫn mà Harbor không thể giải nén an toàn. Không có tệp trò chơi nào bị thay thế.",
+    "Tệp nén chứa đường dẫn mà Pier không thể giải nén an toàn. Không có tệp trò chơi nào bị thay thế.",
   "games.archive.archive_format":
     "Đây không phải tệp ZIP / 7z / RAR / TAR / TAR.GZ / ISO được hỗ trợ hoặc danh mục của tệp đã hỏng.",
   "games.archive.archive_encrypted": "Nhập mật khẩu của tệp nén này để tiếp tục.",
   "games.archive.archive_compression":
-    "Tệp ZIP / 7z / RAR / TAR / TAR.GZ / ISO này dùng phương pháp nén mà Harbor chưa hỗ trợ.",
+    "Tệp ZIP / 7z / RAR / TAR / TAR.GZ / ISO này dùng phương pháp nén mà Pier chưa hỗ trợ.",
   "games.archive.archive_collision":
     "Một số mục trong tệp nén sẽ ghi đè lên nhau. Chưa giải nén gì.",
   "games.archive.archive_destination": "Chọn thư mục khả dụng và tên hợp lệ cho thư mục mới.",
@@ -148,11 +148,11 @@ export default {
   "games.archive.space.checking": "Đang kiểm tra dung lượng nơi lưu…",
   "games.archive.space.free": "Còn trống {size}",
   "games.archive.space.required": "Cần {size} để giải nén",
-  "games.archive.space.reserved": "Đã dành {size} cho tác vụ Harbor khác",
+  "games.archive.space.reserved": "Đã dành {size} cho tác vụ Pier khác",
   "games.archive.space.after": "Còn trống {size} sau giải nén",
   "games.archive.space.shortfall": "Cần thêm {size} dung lượng",
   "games.archive.space.unknown":
-    "Không thể đọc dung lượng trống. Harbor sẽ kiểm tra lại khi bắt đầu giải nén.",
+    "Không thể đọc dung lượng trống. Pier sẽ kiểm tra lại khi bắt đầu giải nén.",
   "games.archive.space.error": "Không thể kiểm tra dung lượng nơi lưu.",
   "games.archive.space.refresh": "Kiểm tra lại dung lượng",
   "games.archive.space.note":
@@ -171,15 +171,15 @@ export default {
   "games.archive.retry": "Xem lại và thử lại",
   "games.archive.showPartial": "Hiển thị tệp chưa hoàn tất",
   "games.archive.partialNote":
-    "Harbor đã giữ lại thư mục chưa hoàn tất. Hãy xem lại trước khi xóa; thử lại sẽ bắt đầu một lần giải nén mới.",
+    "Pier đã giữ lại thư mục chưa hoàn tất. Hãy xem lại trước khi xóa; thử lại sẽ bắt đầu một lần giải nén mới.",
   "games.archive.progressFiles": "{count} trên {total} tệp",
   "games.archive.archive_store":
-    "Harbor không thể lưu tiến trình giải nén. Các tệp của bạn đã được giữ lại để xem lại.",
+    "Pier không thể lưu tiến trình giải nén. Các tệp của bạn đã được giữ lại để xem lại.",
   "games.archive.archive_start": "Không thể bắt đầu giải nén. Hãy thử lại.",
   "games.archive.archive_history":
     "Lịch sử giải nén đã đầy. Xóa một mục cũ để tiếp tục; các tệp của mục đó vẫn được giữ lại.",
   "games.archive.archive_interrupted":
-    "Harbor đã đóng trước khi giải nén xong. Kiểm tra vị trí đã lưu rồi thử lại.",
+    "Pier đã đóng trước khi giải nén xong. Kiểm tra vị trí đã lưu rồi thử lại.",
   "games.archive.archive_parts":
     "Các phần này không tạo thành một tệp nén. Hãy kiểm tra xem chúng có thuộc cùng một bản tải xuống không.",
   "games.archive.archive_tool": "Bản dựng này không hỗ trợ thêm các định dạng tệp nén khác.",
@@ -187,10 +187,10 @@ export default {
   "games.archive.continueSetup": "Thiết lập trò chơi",
   "games.archive.dismissRecord": "Xóa mục · giữ tệp",
   "games.archive.archive_multipart":
-    "Định dạng tệp nén chia nhỏ này chưa được hỗ trợ. Hãy giải nén bằng ứng dụng khác rồi mở thư mục đã giải nén trong Harbor.",
+    "Định dạng tệp nén chia nhỏ này chưa được hỗ trợ. Hãy giải nén bằng ứng dụng khác rồi mở thư mục đã giải nén trong Pier.",
   "games.archive.partsCount": "{count} phần tệp nén",
   "games.archive.partsNote":
-    "Giữ tất cả các phần trong cùng một thư mục. Harbor sẽ giải nén chúng cùng nhau.",
+    "Giữ tất cả các phần trong cùng một thư mục. Pier sẽ giải nén chúng cùng nhau.",
   "games.archive.partsMore": "Hiện thêm phần",
   "games.archive.setHash": "SHA-256 của bộ tệp nén",
   "games.archive.archive_missing_part":

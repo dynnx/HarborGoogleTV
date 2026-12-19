@@ -135,7 +135,7 @@ export function EpisodeOrderSetting() {
       <ToggleRow
         label={t("Season explorer")}
         sub={t(
-          "Shows a season shelf with posters, names, and synopses above the episode list. Anime uses Harbor's TVDB service without a key. Regular shows use your TVDB key when set, otherwise their TMDB metadata. Turn this off to hide the shelf and stop its metadata requests.",
+          "Shows a season shelf with posters, names, and synopses above the episode list. Anime uses Pier's TVDB service without a key. Regular shows use your TVDB key when set, otherwise their TMDB metadata. Turn this off to hide the shelf and stop its metadata requests.",
         )}
         value={settings.tvdbSeasonExplorer !== false}
         onChange={(v) => update({ tvdbSeasonExplorer: v })}
@@ -146,7 +146,7 @@ export function EpisodeOrderSetting() {
           <ToggleRow
             label={t("Rich season and order panel")}
             sub={t(
-              "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Harbor's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.",
+              "Turns the season button into a full panel: order tabs (Aired, DVD, Absolute, and any the show has) plus a season table with air-date ranges and episode counts. On by default for anime through Pier's TVDB service, no key needed. Add your own TVDB key to use it for regular shows too.",
             )}
             value={settings.tvdbOrderPanel}
             onChange={(v) => update({ tvdbOrderPanel: v })}

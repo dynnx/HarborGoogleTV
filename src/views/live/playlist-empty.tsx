@@ -303,14 +303,14 @@ function Form({
               type="text"
               value={userAgent}
               onChange={(e) => setUserAgent(e.target.value)}
-              placeholder={t("Harbor's own")}
+              placeholder={t("Pier's own")}
               autoComplete="off"
               spellCheck={false}
               onKeyDown={(e) => e.key === "Enter" && submit()}
               className="h-12 w-full rounded-xl border border-edge-soft/70 bg-canvas/70 px-4 font-mono text-[13px] text-ink placeholder:text-ink-subtle/70 transition-colors focus:border-edge focus:outline-none"
             />
             <span className="text-[12.5px] leading-relaxed text-ink-subtle">
-              {t("The name Harbor gives your provider. Only fill this in if they asked for one.")}
+              {t("The name Pier gives your provider. Only fill this in if they asked for one.")}
             </span>
           </Field>
 

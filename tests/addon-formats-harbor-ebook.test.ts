@@ -44,7 +44,7 @@ const web: Web = (url) => {
   return { status: 404, body: "" };
 };
 
-test("a repo of Harbor book extensions is read into entries", () => {
+test("a repo of Pier book extensions is read into entries", () => {
   const url = "https://example.test/repo/index.json";
   const entries = parseHarborEbookListing(
     {

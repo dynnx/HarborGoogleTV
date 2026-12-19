@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "इस पते पर कोई किताब या कॉमिक फ़ीड नहीं है",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "इस खाते को ऐसा करने की अनुमति नहीं है। सर्वर चलाने वाले से पूछें।",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "यह पता Harbor को कहीं और भेज देता है। वह पता इस्तेमाल करें जिस पर आपका ब्राउज़र पहुँचता है।",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "यह पता Pier को कहीं और भेज देता है। वह पता इस्तेमाल करें जिस पर आपका ब्राउज़र पहुँचता है।",
   "This feed needs no sign-in":
     "इस फ़ीड के लिए साइन-इन की ज़रूरत नहीं है",
   "This library is empty.":
     "यह लाइब्रेरी खाली है।",
   "This server asks for a username and password":
     "यह सर्वर यूज़रनेम और पासवर्ड माँगता है",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "अपने घर का सर्वर इस्तेमाल करने के लिए, Harbor Server की सेटिंग्स में HARBOR_ALLOW_HOSTS में {address} जोड़ें और उसे फिर से चालू करें।",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "अपने घर का सर्वर इस्तेमाल करने के लिए, Pier Server की सेटिंग्स में HARBOR_ALLOW_HOSTS में {address} जोड़ें और उसे फिर से चालू करें।",
   "Use a username and password instead":
     "इसके बजाय यूज़रनेम और पासवर्ड इस्तेमाल करें",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "आपकी कुंजी Kavita में सेटिंग्स, API Key में है।",
   "Your manga and comics show up in Manga and your books in eBooks":
     "आपका मंगा और कॉमिक मंगा में और किताबें eBooks में दिखेंगी",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "आपका पासवर्ड सिर्फ़ साइन इन करने के लिए इस्तेमाल होता है। Harbor उसे रखता नहीं।",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "आपका पासवर्ड सिर्फ़ साइन इन करने के लिए इस्तेमाल होता है। Pier उसे रखता नहीं।",
   "Your sign-in has ended. Sign in again in Settings.":
     "आपका साइन-इन खत्म हो गया है। सेटिंग्स में फिर से साइन इन करें।",
 };

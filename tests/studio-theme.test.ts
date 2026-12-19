@@ -35,14 +35,14 @@ test("a profile on the old default moves to Studio once and keeps its other choi
   assert.equal(load({ theme: { preset: "cool-grey", fontPair: "plex" } }).theme.fontPair, "plex");
 });
 
-test("other themes are left alone, and going back to Harbor classic stays", () => {
+test("other themes are left alone, and going back to Pier classic stays", () => {
   assert.equal(load({ theme: { preset: "nord", fontPair: "plex" } }).theme.preset, "nord");
   const moved = load({ theme: { preset: "cool-grey" } });
   const back = { ...moved, theme: { ...moved.theme, preset: "cool-grey" as const } };
   assert.equal(parseStoredSettings(serializeSettings(back)).settings.theme.preset, "cool-grey");
 });
 
-test("Harbor classic gets its old typeface back; a picked typeface is kept", () => {
+test("Pier classic gets its old typeface back; a picked typeface is kept", () => {
   assert.equal(fontPairForTheme("cool-grey", "inter"), "sentient-switzer");
   assert.equal(fontPairForTheme("studio", "sentient-switzer"), "inter");
   assert.equal(fontPairForTheme("cool-grey", "plex"), "plex");
@@ -66,7 +66,7 @@ test("near black and Studio grey are both Studio, and are found by their own ids
   assert.equal(isStudioTheme("cool-grey"), false);
 });
 
-test("a saved theme this version does not know shows Studio, never Harbor classic", () => {
+test("a saved theme this version does not know shows Studio, never Pier classic", () => {
   const { theme } = load({ theme: { preset: "studio-next", fontPair: "plex" } });
   assert.equal(theme.preset, "studio");
   assert.equal(theme.fontPair, "plex");

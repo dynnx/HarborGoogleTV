@@ -157,8 +157,8 @@ export function SpotifySoloistSetup({
       <section className="border-t border-edge-soft bg-elevated/25 px-5 py-4">
         <h4 className="text-[13px] font-semibold leading-6 text-ink">Spotify playback engine</h4>
         <p className="mt-1 max-w-3xl text-[12px] leading-5 text-ink-muted">
-          Choose how Harbor plays Spotify on this device. Changes take effect on the next track. If
-          a remote Spotify Connect device is selected, Harbor asks before changing its output. Your
+          Choose how Pier plays Spotify on this device. Changes take effect on the next track. If
+          a remote Spotify Connect device is selected, Pier asks before changing its output. Your
           Librespot pairing is retained.
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -201,7 +201,7 @@ export function SpotifySoloistSetup({
           )}
         {status?.preferredEngine === "soloist" && (
           <p className="mt-2 text-[12px] leading-5 text-ink-muted">
-            Harbor uses Soloist's single-track mode for local playback so Harbor's queue stays in
+            Pier uses Soloist's single-track mode for local playback so Pier's queue stays in
             control. This playback instance won't appear as a separate Spotify Connect device.
           </p>
         )}
@@ -232,9 +232,9 @@ export function SpotifySoloistSetup({
             </summary>
             <p className="mt-3 max-w-3xl text-[12px] leading-5 text-ink-muted">
               Spotify requires every listener to download Soloist and generate their own API key.
-              Harbor does not ship its executable. Soloist pairing is separate from Spotify account
+              Pier does not ship its executable. Soloist pairing is separate from Spotify account
               authorization and requires a Premium account. Start pairing mode, then select{" "}
-              <strong>Harbor Soloist</strong> from Spotify Connect in the official Spotify app on
+              <strong>Pier Soloist</strong> from Spotify Connect in the official Spotify app on
               the same network. Soloist exits automatically once its session has been saved.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[12px]">
@@ -345,11 +345,11 @@ export function SpotifySoloistSetup({
                   }
                 />
                 {status?.activeInHarbor
-                  ? "Harbor is using Soloist"
+                  ? "Pier is using Soloist"
                   : !status
                     ? "Checking Soloist..."
                     : status.pairingState === "pairing"
-                      ? "Pairing - select Harbor Soloist in the official Spotify app"
+                      ? "Pairing - select Pier Soloist in the official Spotify app"
                       : status.pairingState === "failed"
                         ? "Pairing failed - check the error below"
                         : !status.running && status.pairingState === "paired"
@@ -361,7 +361,7 @@ export function SpotifySoloistSetup({
                               : !status.apiReady
                                 ? "Starting / local API unavailable"
                                 : status.loggedIn
-                                  ? `Authenticated - ${status.deviceName || "Harbor Soloist"}`
+                                  ? `Authenticated - ${status.deviceName || "Pier Soloist"}`
                                   : "Running - waiting for authentication"}
               </p>
               {status?.error && <p className="text-[12px] text-ink-muted">{status.error}</p>}

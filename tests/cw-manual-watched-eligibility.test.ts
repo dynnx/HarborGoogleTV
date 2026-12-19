@@ -69,7 +69,7 @@ test("isCwMember keeps a series whose current episode was just marked watched", 
   assert.equal(api.isCwMember(series()), true);
 });
 
-test("isCwMember still retires a watched series that Harbor never marked", () => {
+test("isCwMember still retires a watched series that Pier never marked", () => {
   // No manual mark and no local progress: the finished episode owns nothing in the
   // tray, so the old retirement behaviour is preserved.
   const api = cwApi(new Set());

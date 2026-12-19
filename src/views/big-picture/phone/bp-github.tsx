@@ -40,7 +40,7 @@ export function BpGitHub() {
       >
         <div className="flex flex-col gap-[clamp(8px,1.1vh,15px)]">
           <div className="flex flex-col gap-[6px] pb-[clamp(8px,1.2vh,16px)]">
-            <h1 className={TITLE}>{t("Your Harbor account")}</h1>
+            <h1 className={TITLE}>{t("Your Pier account")}</h1>
             <p className={`${BODY} max-w-[72ch] text-ink-subtle`}>
               {t(
                 "Your profiles, settings, themes, teams and lists stay the same on all your devices.",
@@ -94,7 +94,7 @@ export function BpGitHub() {
                 index={0}
                 restoreKey="github:cancel"
                 name={t("Waiting for GitHub")}
-                note={t("Harbor goes on by itself once GitHub has said yes.")}
+                note={t("Pier goes on by itself once GitHub has said yes.")}
                 action={t("Cancel")}
                 onPress={cancel}
               />
@@ -107,7 +107,7 @@ export function BpGitHub() {
                 name={t("Sign in with GitHub")}
                 note={
                   !reachable
-                    ? t("Signing in works in the Harbor app, not on this web page.")
+                    ? t("Signing in works in the Pier app, not on this web page.")
                     : step.kind === "failed"
                       ? t(signInWords[step.why])
                       : state.user

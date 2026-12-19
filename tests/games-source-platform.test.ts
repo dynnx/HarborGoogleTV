@@ -86,7 +86,7 @@ test("existing nested platform precedence is unchanged and top-level support is 
   const harbor = (game?: object) =>
     parseSourceManifest({
       schema: SOURCE_SCHEMA,
-      name: "Harbor source",
+      name: "Pier source",
       items: [
         {
           id: "classic",

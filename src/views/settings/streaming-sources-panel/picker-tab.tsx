@@ -19,7 +19,7 @@ export function PickerTab() {
           "Condensed shows a top pick, quality tiles, and a drawer. Stremio is a flat list grouped by addon, no scoring.",
         )} ${bidiIsolate(
           t(
-            "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.",
+            "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.",
           ),
         )}`}
       >
@@ -73,7 +73,7 @@ export function PickerTab() {
             "Show complete addon descriptions in the Stremio picker, downloads, and Big Picture.",
           )} ${bidiIsolate(
             t(
-              "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.",
+              "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.",
             ),
           )}`}
           value={settings.fullStreamDescription}
@@ -81,7 +81,7 @@ export function PickerTab() {
         />
         <ToggleRow
           label={t("Artwork behind the picker")}
-          sub={t("Fades the title's artwork in behind the whole picker. Harbor Modern only.")}
+          sub={t("Fades the title's artwork in behind the whole picker. Pier Modern only.")}
           value={settings.pickerModernBackdrop}
           onChange={(v) => update({ pickerModernBackdrop: v })}
         />
@@ -102,7 +102,7 @@ function PickerLayoutPicker({
   const options = [
     { id: "condensed", label: t("Condensed") },
     { id: "stremio", label: t("Stremio") },
-    { id: "modern", label: t("Harbor Modern") },
+    { id: "modern", label: t("Pier Modern") },
   ] as const;
 
   return (

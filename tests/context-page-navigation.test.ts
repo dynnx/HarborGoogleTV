@@ -15,7 +15,7 @@ test("shared sidebar policy preserves customization while enforcing hidden pages
   const config = {
     order: ["library", "movies", "home", "settings"],
     hidden: [],
-    renamed: { home: "Harbor" },
+    renamed: { home: "Pier" },
   };
   const result = resolveSidebarNavigation(items, config, {
     kid: false,
@@ -32,7 +32,7 @@ test("shared sidebar policy preserves customization while enforcing hidden pages
       ["settings", true],
     ],
   );
-  assert.equal(result[0].item.label, "Harbor");
+  assert.equal(result[0].item.label, "Pier");
   const kid = resolveSidebarNavigation(items, config, {
     kid: true,
     showPlaylistsTab: true,

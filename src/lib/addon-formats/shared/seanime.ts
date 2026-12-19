@@ -48,9 +48,9 @@ export function seanimeEntry(raw: unknown, url: string): AddonEntry | null {
   const config = object(o.userConfig);
   const format = SEANIME_KINDS[type];
   const problem = !format
-    ? "Harbor can't run this kind of Seanime extension. It runs manga, streaming and anime torrent extensions."
+    ? "Pier can't run this kind of Seanime extension. It runs manga, streaming and anime torrent extensions."
     : language !== "javascript" && language !== "typescript"
-      ? "This extension is written in a language Harbor can't run."
+      ? "This extension is written in a language Pier can't run."
       : o.isDevelopment === true
         ? "This is a development copy, which can't be installed."
         : undefined;

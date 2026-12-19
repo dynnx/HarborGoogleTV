@@ -3,11 +3,11 @@ const plugins: Record<string, string> = {
   Repositories: "Repositorios",
   "Installed plugins": "Plugins instalados",
   "Plugin repositories": "Repositorios de plugins",
-  "Plugins run in the desktop app. Open Harbor on your computer to add and manage them.":
-    "Los plugins funcionan en la app de escritorio. Abre Harbor en tu computadora para agregarlos y administrarlos.",
+  "Plugins run in the desktop app. Open Pier on your computer to add and manage them.":
+    "Los plugins funcionan en la app de escritorio. Abre Pier en tu computadora para agregarlos y administrarlos.",
   "Use plugins": "Usar plugins",
-  "Plugins are small scripts that look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.":
-    "Los plugins son pequeños scripts que buscan fuentes en sitios que Harbor no conoce. Todo lo que hay aquí lo instalaste tú, desde repositorios que elegiste.",
+  "Plugins are small scripts that look for streams on sites Pier does not know about. Everything here was installed by you, from repositories you chose.":
+    "Los plugins son pequeños scripts que buscan fuentes en sitios que Pier no conoce. Todo lo que hay aquí lo instalaste tú, desde repositorios que elegiste.",
   "Ask every enabled plugin for streams when you press Play. Turn this off to pause them all without removing anything.":
     "Pide fuentes a cada plugin activado cuando presionas Reproducir. Desactívalo para pausarlos todos sin quitar nada.",
   "Group by repository": "Agrupar por repositorio",
@@ -39,7 +39,7 @@ const plugins: Record<string, string> = {
     "En pausa tras {n} fallos. Vuelve a activarlo para intentarlo de nuevo.",
   "Paused after {n} failures. Turn it back on to try again.#one":
     "En pausa tras {n} fallo. Vuelve a activarlo para intentarlo de nuevo.",
-  "Needs Harbor {version} or newer.": "Necesita Harbor {version} o más reciente.",
+  "Needs Pier {version} or newer.": "Necesita Pier {version} o más reciente.",
   "This file is not a stream plugin.": "Este archivo no es un plugin de fuentes.",
   "Turned off by its repository.": "Desactivado por su repositorio.",
   "Plugin files changed on disk. Reinstall it from its repository.":
@@ -86,15 +86,15 @@ const plugins: Record<string, string> = {
   "Removed {name}.": "{name} quitado.",
   "Updated {name} to v{version}.": "{name} actualizado a v{version}.",
   "Reverted {name} to v{version}.": "{name} restaurado a v{version}.",
-  "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
-    "Pega el enlace del manifiesto de un repositorio en el que confíes. Harbor lee sus propios repositorios de plugins y los repositorios de scripts de proveedor tal como están, y no instala nada hasta que tú lo decidas.",
+  "Paste the manifest link of a repository you trust. Pier reads its own plugin repositories and provider-script repositories as they are, and installs nothing until you choose to.":
+    "Pega el enlace del manifiesto de un repositorio en el que confíes. Pier lee sus propios repositorios de plugins y los repositorios de scripts de proveedor tal como están, y no instala nada hasta que tú lo decidas.",
   "Repository link": "Enlace del repositorio",
-  "Any GitHub link works, raw or not. Harbor adds /manifest.json when it is missing. Paste several to add them all.":
-    "Sirve cualquier enlace de GitHub, raw o no. Harbor agrega /manifest.json si falta. Pega varios para agregarlos todos.",
+  "Any GitHub link works, raw or not. Pier adds /manifest.json when it is missing. Paste several to add them all.":
+    "Sirve cualquier enlace de GitHub, raw o no. Pier agrega /manifest.json si falta. Pega varios para agregarlos todos.",
   "Only https links are accepted.": "Solo se aceptan enlaces https.",
   "That link did not answer.": "Ese enlace no respondió.",
-  "This does not look like a plugin repository. Harbor expects { name, plugins } or a provider-script manifest with scrapers.":
-    "Esto no parece un repositorio de plugins. Harbor espera { name, plugins } o un manifiesto de scripts de proveedor con scrapers.",
+  "This does not look like a plugin repository. Pier expects { name, plugins } or a provider-script manifest with scrapers.":
+    "Esto no parece un repositorio de plugins. Pier espera { name, plugins } o un manifiesto de scripts de proveedor con scrapers.",
   "This is a manga repository. Add it from the Manga page.":
     "Este es un repositorio de manga. Agrégalo desde la página de Manga.",
   "Already added.": "Ya está agregado.",
@@ -123,10 +123,10 @@ const plugins: Record<string, string> = {
   "Checksum did not match the manifest.": "La suma de verificación no coincide con el manifiesto.",
   "Checking for updates": "Buscar actualizaciones",
   "Check repositories daily": "Comprobar los repositorios a diario",
-  "Once a day, look for newer versions and show an Update button here. Harbor never installs an update by itself.":
-    "Una vez al día, busca versiones más recientes y muestra aquí un botón Actualizar. Harbor nunca instala una actualización por su cuenta.",
-  "Settings this plugin asked for. Stored only in this browser and on your Harbor server.":
-    "Configuración que pidió este plugin. Se guarda solo en este navegador y en tu servidor de Harbor.",
+  "Once a day, look for newer versions and show an Update button here. Pier never installs an update by itself.":
+    "Una vez al día, busca versiones más recientes y muestra aquí un botón Actualizar. Pier nunca instala una actualización por su cuenta.",
+  "Settings this plugin asked for. Stored only in this browser and on your Pier server.":
+    "Configuración que pidió este plugin. Se guarda solo en este navegador y en tu servidor de Pier.",
   "Settings this plugin asked for. Stored on this computer only.":
     "Configuración que pidió este plugin. Se guarda solo en esta computadora.",
   "This plugin's settings form failed to load: {error}":
@@ -134,8 +134,8 @@ const plugins: Record<string, string> = {
   "{n} of {m} answered, {k} failed": "{n} de {m} respondieron, {k} fallaron",
   "Install all": "Instalar todo",
   "Installing {done} of {total}": "Instalando {done} de {total}",
-  "Small scripts that find streams, manga and books on sites Harbor does not know about, installed from repositories you choose.":
-    "Pequeños scripts que encuentran fuentes, manga y libros en sitios que Harbor no conoce, instalados desde repositorios que tú eliges.",
+  "Small scripts that find streams, manga and books on sites Pier does not know about, installed from repositories you choose.":
+    "Pequeños scripts que encuentran fuentes, manga y libros en sitios que Pier no conoce, instalados desde repositorios que tú eliges.",
   "Remove all": "Quitar todo",
   "{count} plugin": "{count} plugin",
   "{count} update available": "{count} actualización disponible",

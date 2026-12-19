@@ -64,7 +64,7 @@ pub async fn ytmusic_open(app: AppHandle) -> Result<(), String> {
         #[allow(unused_mut)]
         let mut builder =
             WebviewWindowBuilder::new(&app_for_main, YTM_LABEL, WebviewUrl::External(parsed))
-                .title("Harbor Music")
+                .title("Pier Music")
                 .inner_size(width, height)
                 .position(x, y)
                 .resizable(true)
@@ -241,7 +241,7 @@ async fn probe_window(app: &AppHandle) -> Result<tauri::WebviewWindow, String> {
         };
         let mut builder =
             WebviewWindowBuilder::new(&app_for_main, YTM_PROBE_LABEL, WebviewUrl::External(parsed))
-                .title("Harbor session")
+                .title("Pier session")
                 .visible(false)
                 .skip_taskbar(true)
                 .focused(false)

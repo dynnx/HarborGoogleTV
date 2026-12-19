@@ -7,13 +7,13 @@ export type T = (key: string, vars?: Record<string, string | number>) => string;
 export function siteErrorText(t: T, error: unknown): string {
   if (!(error instanceof SiteError)) return t("The site did not answer.");
   if (/not-allowed/.test(error.message))
-    return t("The plugin tried to reach an address it did not list, so Harbor stopped it.");
+    return t("The plugin tried to reach an address it did not list, so Pier stopped it.");
   switch (error.type) {
     case "ScriptLoginRequiredException":
     case "LoginRequiredException":
-      return t("The site wants you to sign in for this. Harbor can't sign in to video sites.");
+      return t("The site wants you to sign in for this. Pier can't sign in to video sites.");
     case "CaptchaRequiredException":
-      return t("The site wants to check that you are a person. Harbor can't do that check.");
+      return t("The site wants to check that you are a person. Pier can't do that check.");
     case "AgeException":
       return t("The site has an age limit on this and wants you to sign in.");
     case "UnavailableException":
@@ -23,7 +23,7 @@ export function siteErrorText(t: T, error: unknown): string {
     case "Expired":
       return t("This list has been open for a while. Load it again to go on.");
     case "TooSlow":
-      return t("The plugin took too long, so Harbor stopped it.");
+      return t("The plugin took too long, so Pier stopped it.");
     case "Crashed":
       return t("The plugin stopped working. Try again, or check for an update.");
     default:
@@ -41,9 +41,9 @@ export function installErrorText(t: T, error: unknown): string {
     case "not-a-config":
       return t("That address is not a Grayjay plugin or a list of them.");
     case "bad-signature":
-      return t("The plugin does not match its signature. Someone may have changed it, so Harbor did not add it.");
+      return t("The plugin does not match its signature. Someone may have changed it, so Pier did not add it.");
     case "missing-package":
-      return t("This plugin needs something Harbor does not have: {name}.", { name: error.detail });
+      return t("This plugin needs something Pier does not have: {name}.", { name: error.detail });
     case "other-author":
       return t("{name} is already added from someone else. Remove it first if you want this one.", {
         name: error.detail,
@@ -54,11 +54,11 @@ export function installErrorText(t: T, error: unknown): string {
 export function whyNotText(t: T, why: WhyNot): string {
   switch (why) {
     case "browser":
-      return t("This site only plays in a real web browser, so Harbor can't play it.");
+      return t("This site only plays in a real web browser, so Pier can't play it.");
     case "protected":
-      return t("This video is copy protected, so Harbor can't play it.");
+      return t("This video is copy protected, so Pier can't play it.");
     case "format":
-      return t("This video comes in a form Harbor's player can't open yet.");
+      return t("This video comes in a form Pier's player can't open yet.");
     case "nothing":
       return t("The site gave no video to play here.");
   }

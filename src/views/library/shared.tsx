@@ -365,7 +365,7 @@ export function EmptyWatchlist({ connected }: { connected: boolean }) {
       <h2 className="text-[16px] font-semibold text-ink">{t("Your watchlist is empty")}</h2>
       <p className="max-w-md text-[13px] leading-relaxed text-ink-muted">
         {t(
-          'Right-click any title in Harbor or hit "Save to library" on its detail page to add it here.',
+          'Right-click any title in Pier or hit "Save to library" on its detail page to add it here.',
         )}
         {connected
           ? t(" Anything you save also syncs to your Trakt account.")

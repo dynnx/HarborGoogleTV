@@ -9,8 +9,8 @@ export default {
   "Beta version": "Бета-версия",
   "Choose a tested beta": "Выберите проверенную бета-версию",
   "Beta {version}": "Бета {version}",
-  "Harbor saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
-    "Перед установкой Harbor сохраняет локальную резервную копию. Она может содержать данные аккаунтов. Старые копии не восстанавливаются автоматически; файлы восстановления занимают дополнительное место.",
+  "Pier saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
+    "Перед установкой Pier сохраняет локальную резервную копию. Она может содержать данные аккаунтов. Старые копии не восстанавливаются автоматически; файлы восстановления занимают дополнительное место.",
   "Install beta {version} and restart? This replaces the experimental app, not your current settings.":
     "Установить бета-версию {version} и перезапустить? Экспериментальное приложение будет заменено, текущие настройки сохранятся.",
   "Install beta {version} and restart": "Установить бета {version} и перезапустить",
@@ -29,7 +29,7 @@ export default {
   "Continue the return to beta in Experimental builds below.":
     "Продолжите возврат к бета-версии в разделе «Экспериментальные сборки» ниже.",
   "Experimental installation currently requires a managed Windows installation with a tested return to beta.":
-    "Для установки экспериментальных сборок пока требуется управляемая установщиком Harbor версия Windows с проверенным возвратом к бета-версии.",
+    "Для установки экспериментальных сборок пока требуется управляемая установщиком Pier версия Windows с проверенным возвратом к бета-версии.",
   "Experimental builds": "Экспериментальные сборки",
   Experimental: "Экспериментальный",
   Beta: "Бета",
@@ -42,9 +42,9 @@ export default {
     "Для доступа к экспериментальным сборкам нужен аккаунт Harbor со значком Tester, Moderator, Admin или Dev.",
   "Public test builds for anyone who wants to try upcoming fixes. No invitation or special account is needed.":
     "Публичные тестовые сборки для всех, кто хочет попробовать будущие исправления. Приглашение или специальный аккаунт не нужны.",
-  "These builds may crash or change your settings. Back up Harbor before installing. Downloads and installation still require your approval.":
-    "Эти сборки могут аварийно завершаться или менять настройки. Перед установкой создайте резервную копию Harbor. Загрузка и установка по-прежнему требуют вашего подтверждения.",
-  "Installed: Harbor {version}": "Установлен: Harbor {version}",
+  "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.":
+    "Эти сборки могут аварийно завершаться или менять настройки. Перед установкой создайте резервную копию Pier. Загрузка и установка по-прежнему требуют вашего подтверждения.",
+  "Installed: Pier {version}": "Установлен: Pier {version}",
   "Update channel: {channel}": "Канал обновлений: {channel}",
   "Experimental in-app updates are available only in the Windows and macOS desktop apps.":
     "Экспериментальные обновления внутри приложения доступны только в настольных приложениях для Windows и macOS.",
@@ -79,6 +79,6 @@ export default {
     "Не удалось проверить экспериментальные сборки. Проверьте подключение и повторите попытку.",
   "Couldn't verify your Harbor account access. Check your connection and try again.":
     "Не удалось проверить доступ аккаунта Harbor. Проверьте подключение и повторите попытку.",
-  "Harbor Shipyard did not finish updating Harbor. Check for updates to try again.":
-    "Установщик Harbor не завершил обновление. Проверьте обновления, чтобы повторить попытку.",
+  "Pier Shipyard did not finish updating Pier. Check for updates to try again.":
+    "Установщик Pier не завершил обновление. Проверьте обновления, чтобы повторить попытку.",
 };

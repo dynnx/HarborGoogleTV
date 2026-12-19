@@ -69,13 +69,13 @@ fn show_main(app: &AppHandle) -> Result<(), String> {
         .ok_or("main window unavailable")?;
     window
         .show()
-        .map_err(|error| format!("show Harbor: {error}"))?;
+        .map_err(|error| format!("show Pier: {error}"))?;
     window
         .unminimize()
-        .map_err(|error| format!("restore Harbor: {error}"))?;
+        .map_err(|error| format!("restore Pier: {error}"))?;
     window
         .set_focus()
-        .map_err(|error| format!("focus Harbor: {error}"))?;
+        .map_err(|error| format!("focus Pier: {error}"))?;
     #[cfg(windows)]
     crate::force_show_foreground(&window);
     Ok(())
@@ -222,9 +222,9 @@ pub fn tray_set_custom_themes(app: AppHandle, themes: Vec<CustomThemeEntry>) {
 }
 
 pub fn build(app: &AppHandle) -> tauri::Result<()> {
-    let show = MenuItem::with_id(app, "tray_show", "Show Harbor", true, None::<&str>)?;
+    let show = MenuItem::with_id(app, "tray_show", "Show Pier", true, None::<&str>)?;
     let themes: [(&str, &str); 14] = [
-        ("cool-grey", "Harbor default"),
+        ("cool-grey", "Pier default"),
         ("nord", "Nord"),
         ("stremio", "Stremio"),
         ("crunch", "Crunchy"),
@@ -291,7 +291,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         None::<&str>,
     )?;
     let sep = PredefinedMenuItem::separator(app)?;
-    let quit = MenuItem::with_id(app, "tray_quit", "Quit Harbor", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "tray_quit", "Quit Pier", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
         &[
@@ -314,7 +314,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     });
 
     let mut builder = TrayIconBuilder::with_id("harbor-tray")
-        .tooltip("Harbor")
+        .tooltip("Pier")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| {

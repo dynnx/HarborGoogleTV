@@ -336,7 +336,7 @@ function SportsHubView({ active = false }: { active?: boolean }) {
     >
       <header className="sh-masthead">
         <div>
-          <span className="sh-eyebrow">HARBOR SPORTS</span>
+          <span className="sh-eyebrow">PIER SPORTS</span>
           <h1>{t("Every game. Your game.")}</h1>
           <SportsTodayLine games={all} />
         </div>
@@ -744,7 +744,7 @@ function SportsHubView({ active = false }: { active?: boolean }) {
           <span>{t("Coverage varies by league. Streams depend on your available sources.")}</span>
           <span>
             {t(
-              "Use only sources you are authorized to access. Harbor does not bypass subscriptions or access restrictions.",
+              "Use only sources you are authorized to access. Pier does not bypass subscriptions or access restrictions.",
             )}
           </span>
         </footer>

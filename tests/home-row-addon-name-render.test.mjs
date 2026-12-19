@@ -106,7 +106,7 @@ test("Home shows no addon name while the switch is off", async () => {
   );
 });
 
-test("with the switch on, each addon row names its addon and Harbor's own rows do not", async () => {
+test("with the switch on, each addon row names its addon and Pier's own rows do not", async () => {
   const shown = await titles({ addonNames: true });
   assert.deepEqual(
     shown.map((row) => row.addon),

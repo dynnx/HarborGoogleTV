@@ -27,8 +27,8 @@ const settingsRefinements: Record<string, string> = {
   "Activity from adult addons is never shown on Discord.":
     "لا يظهر نشاط إضافات محتوى البالغين مطلقًا على Discord.",
   "Ad skipping": "تخطي الإعلانات",
-  "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Harbor with Cinemeta without adding a key.":
-    "أضف TMDB للحصول على مزيد من الكتالوجات والصور. يضيف المزوّدون الآخرون الميزات الموضّحة أدناه. يمكنك استخدام Harbor مع Cinemeta دون إضافة مفتاح.",
+  "Add TMDB for more catalogs and artwork. Other providers add the features listed below. You can use Pier with Cinemeta without adding a key.":
+    "أضف TMDB للحصول على مزيد من الكتالوجات والصور. يضيف المزوّدون الآخرون الميزات الموضّحة أدناه. يمكنك استخدام Pier مع Cinemeta دون إضافة مفتاح.",
   "Add a timer beside Downloads. Pause playback after a set time or number of episodes.":
     "أضف مؤقتًا بجوار التنزيلات لإيقاف التشغيل مؤقتًا بعد مدة أو عدد حلقات تحدده.",
   "Add an API key to use this source.": "أضف مفتاح API لاستخدام هذا المصدر.",
@@ -51,7 +51,7 @@ const settingsRefinements: Record<string, string> = {
     "يضبط الدرجات المتوسطة لتصبح المشاهد الداكنة أوضح.",
   "Adjusts the difference between dark and light areas.":
     "يضبط الفرق بين المناطق الداكنة والفاتحة.",
-  "All hands on deck": "معًا نبني Harbor",
+  "All hands on deck": "معًا نبني Pier",
   "All languages have been added.": "تمت إضافة جميع اللغات.",
   "All subtitle sources use the same preferred language order.":
     "تستخدم جميع مصادر الترجمة ترتيب اللغات المفضّلة نفسه.",
@@ -85,14 +85,14 @@ const settingsRefinements: Record<string, string> = {
     "وازن بين جودة الصورة والأداء. تسري التغييرات على الفيديو التالي الذي تشغّله.",
   "Between episodes": "بين الحلقات",
   "Between episodes on the TV": "بين الحلقات على التلفاز",
-  "Bring your anime list into Harbor and update your episode count as you watch. Your existing progress is kept.":
-    "أحضر قائمة الأنمي إلى Harbor وحدّث عدد الحلقات أثناء المشاهدة. سيُحفَظ تقدّمك الحالي.",
+  "Bring your anime list into Pier and update your episode count as you watch. Your existing progress is kept.":
+    "أحضر قائمة الأنمي إلى Pier وحدّث عدد الحلقات أثناء المشاهدة. سيُحفَظ تقدّمك الحالي.",
   "Bringing your Stremio library?": "هل تريد نقل مكتبة Stremio؟",
   "Browse by story arc on supported shows, such as One Piece. Requires a TMDB key.":
     "تصفّح حسب الأرك في المسلسلات المدعومة، مثل One Piece. يتطلّب مفتاح TMDB.",
   "Browse pages": "تصفح الصفحات",
-  "Browse your anime lists in Harbor and update your episode progress as you watch. Sign in to AniList to connect.":
-    "تصفّح قوائم الأنمي في Harbor وحدّث تقدّم الحلقات أثناء المشاهدة. سجّل الدخول إلى AniList للربط.",
+  "Browse your anime lists in Pier and update your episode progress as you watch. Sign in to AniList to connect.":
+    "تصفّح قوائم الأنمي في Pier وحدّث تقدّم الحلقات أثناء المشاهدة. سجّل الدخول إلى AniList للربط.",
   "Browser details": "تفاصيل المتصفح",
   "Build a named filter once, then apply it in the source picker to trim a noisy stream list down to exactly what you want.":
     "أنشئ فلترًا باسم، ثم طبّقه في منتقي المصادر لتقتصر قائمة البث على ما تريده.",
@@ -113,8 +113,8 @@ const settingsRefinements: Record<string, string> = {
   "Check whether this device can reach the saved server address.":
     "تحقّق من قدرة هذا الجهاز على الاتصال بعنوان الخادم المحفوظ.",
   "Checking SVP installation…": "جارٍ التحقق من تثبيت SVP…",
-  "Choose a Harbor backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
-    "اختر نسخة Harbor احتياطية وراجع محتوياتها قبل الاستعادة. يبقى تسجيل دخول Stremio على هذا الجهاز.",
+  "Choose a Pier backup and review what it contains before restoring. Your Stremio sign-in stays on this device.":
+    "اختر نسخة Pier احتياطية وراجع محتوياتها قبل الاستعادة. يبقى تسجيل دخول Stremio على هذا الجهاز.",
   "Choose a look or adjust each setting. Reset picture restores the original values.":
     "اختر مظهرًا أو اضبط كل إعداد. يعيد خيار إعادة ضبط الصورة القيم الأصلية.",
   "Choose a name, then select the resolutions, sources, codecs and audio you prefer.":
@@ -135,14 +135,14 @@ const settingsRefinements: Record<string, string> = {
   "Choose the services you want to see while browsing on your TV.":
     "اختر الخدمات التي تريد رؤيتها أثناء التصفح على التلفاز.",
   "Choose the streams you prefer.": "اختر البثوث التي تفضّلها.",
-  "Choose what happens when you close, minimize, or switch away from Harbor.":
-    "اختر ما يحدث عند إغلاق Harbor أو تصغيره أو الانتقال إلى تطبيق آخر.",
-  "Choose when Harbor asks you to pick a profile. Timed prompts appear when you return to Harbor.":
-    "اختر متى يطلب Harbor اختيار ملف شخصي. تظهر المطالبات المؤقّتة عند العودة إلى Harbor.",
-  "Choose when the next episode starts and when Harbor checks that you are still watching.":
-    "اختر متى تبدأ الحلقة التالية ومتى يتحقّق Harbor من استمرار المشاهدة.",
-  "Choose where Harbor searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
-    "اختر أين يبحث Harbor عن الترجمة. تظهر نتائج المصادر المفعّلة معًا بعد إزالة التكرارات.",
+  "Choose what happens when you close, minimize, or switch away from Pier.":
+    "اختر ما يحدث عند إغلاق Pier أو تصغيره أو الانتقال إلى تطبيق آخر.",
+  "Choose when Pier asks you to pick a profile. Timed prompts appear when you return to Pier.":
+    "اختر متى يطلب Pier اختيار ملف شخصي. تظهر المطالبات المؤقّتة عند العودة إلى Pier.",
+  "Choose when the next episode starts and when Pier checks that you are still watching.":
+    "اختر متى تبدأ الحلقة التالية ومتى يتحقّق Pier من استمرار المشاهدة.",
+  "Choose where Pier searches for subtitles. Results from enabled sources appear together, with duplicates removed.":
+    "اختر أين يبحث Pier عن الترجمة. تظهر نتائج المصادر المفعّلة معًا بعد إزالة التكرارات.",
   "Choose where videos and eBooks are saved, and how their folders are organized.":
     "اختر مكان حفظ الفيديوهات والكتب الإلكترونية وطريقة تنظيم مجلداتها.",
   "Choose whether to block requests to known advertising, analytics, and tracking services.":
@@ -178,8 +178,8 @@ const settingsRefinements: Record<string, string> = {
     "اربط حساب MyAnimeList لمزامنة تقدّم المشاهدة وتصفّح قائمتك.",
   "Connect {service}": "ربط {service}",
   "Contact & credit": "التواصل ونسب المساهمة",
-  "Control what appears on your Discord profile while you use Harbor.":
-    "تحكّم فيما يظهر على ملفك في Discord أثناء استخدام Harbor.",
+  "Control what appears on your Discord profile while you use Pier.":
+    "تحكّم فيما يظهر على ملفك في Discord أثناء استخدام Pier.",
   "Controls how bright highlights are reduced to fit your display. The diagrams illustrate each curve.":
     "يتحكّم في تقليل سطوع المناطق شديدة الإضاءة لتناسب شاشتك. توضّح الرسوم كل منحنى.",
   "Converts video to 8-bit color for compatibility with older graphics cards. This disables HDR.":
@@ -210,20 +210,20 @@ const settingsRefinements: Record<string, string> = {
   "Create a theme or share one you've made with the Harbor community.":
     "أنشئ سمة أو شارك سمة صمّمتها مع مجتمع Harbor.",
   "Create my account": "إنشاء حسابي",
-  "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.":
-    "أنشئ ملفات شخصية لمستخدمي Harbor. يمكن أن يكون لكل منها مظهر وإعدادات ورمز PIN خاص.",
+  "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
+    "أنشئ ملفات شخصية لمستخدمي Pier. يمكن أن يكون لكل منها مظهر وإعدادات ورمز PIN خاص.",
   "Create your Harbor account": "إنشاء حساب Harbor",
   "Create your first filter with the stream quality you prefer.":
     "أنشئ أول مرشّح بجودة البث التي تفضّلها.",
   "Custom color": "لون مخصّص",
-  "Customize Harbor with your own CSS, JavaScript, and HTML. Changes apply as you type.":
-    "خصّص Harbor باستخدام CSS وJavaScript وHTML الخاصة بك. تُطبَّق التغييرات أثناء الكتابة.",
+  "Customize Pier with your own CSS, JavaScript, and HTML. Changes apply as you type.":
+    "خصّص Pier باستخدام CSS وJavaScript وHTML الخاصة بك. تُطبَّق التغييرات أثناء الكتابة.",
   "Default Downloads folder": "مجلد التنزيلات الافتراضي",
   "Delete this rule?": "هل تريد حذف هذه القاعدة؟",
   "Describe the problem in one sentence.": "صِف المشكلة في جملة واحدة.",
   "Describe the result you were after.": "صِف النتيجة التي كنت تتوقّعها.",
-  "Describe what Harbor did instead, including any message on screen.":
-    "صِف ما فعله Harbor بدلًا من ذلك، بما في ذلك أي رسالة ظهرت على الشاشة.",
+  "Describe what Pier did instead, including any message on screen.":
+    "صِف ما فعله Pier بدلًا من ذلك، بما في ذلك أي رسالة ظهرت على الشاشة.",
   "Device compatibility": "توافق الجهاز",
   "Discovery languages": "لغات الاستكشاف",
   "Down the river": "مع مجرى النهر",
@@ -246,8 +246,8 @@ const settingsRefinements: Record<string, string> = {
   "Enter all 4 digits to save this PIN.": "أدخل الأرقام الأربعة لحفظ رمز PIN هذا.",
   "Enter one mpv option per line, such as brightness=5. These override the video settings on other pages. Incorrect options can affect playback. Restart playback to apply changes.":
     "أدخل خيار mpv واحدًا في كل سطر، مثل brightness=5. تتجاوز هذه الخيارات إعدادات الفيديو في الصفحات الأخرى. قد تؤثّر الخيارات غير الصحيحة في التشغيل. أعد تشغيل الفيديو لتطبيق التغييرات.",
-  "Every icon and animation drawn for Harbor, who drew them, and how to take one with you.":
-    "كل الأيقونات والرسوم المتحركة المصممة لـ Harbor، ومن صمّمها، وكيفية تنزيلها.",
+  "Every icon and animation drawn for Pier, who drew them, and how to take one with you.":
+    "كل الأيقونات والرسوم المتحركة المصممة لـ Pier، ومن صمّمها، وكيفية تنزيلها.",
   "Example scores with your settings.": "نماذج تقييمات بإعداداتك.",
   "Excludes streams with fewer seeders or no seeder count. Leave blank or enter 0 for any.":
     "يستبعد مصادر البث ذات عدد موزّعين أقل أو غير معروف. اتركه فارغًا أو أدخل 0 لقبول أي عدد.",
@@ -267,8 +267,8 @@ const settingsRefinements: Record<string, string> = {
     "أكمل إعداد محرك SVP أعلاه قبل تفعيله.",
   "Forget remote streaming server": "نسيان خادم البث البعيد",
   "Forgot password?": "نسيت كلمة المرور؟",
-  "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Harbor applies them in the mpv engine.":
-    "مظلّلات GPU تعالج الصورة أثناء التشغيل: رفع الدقة بـ Anime4K، وتحويل درجات HDR، ورفع الدقة العصبي، وزيادة الحدة. نزّل ما تريده وسيطبّقه Harbor في محرك mpv.",
+  "GPU shaders that reshape the picture as it plays: Anime4K upscaling, HDR tone-mapping, neural upscalers, and sharpeners. Download the ones you want and Pier applies them in the mpv engine.":
+    "مظلّلات GPU تعالج الصورة أثناء التشغيل: رفع الدقة بـ Anime4K، وتحويل درجات HDR، ورفع الدقة العصبي، وزيادة الحدة. نزّل ما تريده وسيطبّقه Pier في محرك mpv.",
   "Get SVP": "الحصول على SVP",
   "Get release alerts in Discord or Telegram. Connect a destination, then choose the sources and rules for your alerts.":
     "تلقَّ تنبيهات الإصدارات في Discord أو Telegram. اربط وجهة، ثم اختر مصادر التنبيهات وقواعدها.",
@@ -282,28 +282,28 @@ const settingsRefinements: Record<string, string> = {
   "Handles cannot start or end with a hyphen.": "لا يمكن أن تبدأ المعرّفات بشرطة أو تنتهي بها.",
   "Handles need at least 3 characters.": "يجب ألا يقل طول المعرّف عن 3 أحرف.",
   "Handles need at least one letter.": "يجب أن تحتوي المعرّفات على حرف واحد على الأقل.",
-  "Harbor Discover showing Steamboat Willie and The General":
-    "يعرض Harbor Discover فيلمي Steamboat Willie وThe General",
-  "Harbor checks the receiving device and uses ffmpeg when the stream needs conversion.":
-    "يتحقّق Harbor من الجهاز المستقبِل ويستخدم ffmpeg عندما يحتاج البث إلى تحويل.",
-  "Harbor could not apply the P2P setting. Reopen Harbor to try again.":
-    "تعذّر على Harbor تطبيق إعداد P2P. أعد فتح Harbor للمحاولة مجددًا.",
-  "Harbor couldn't check the SVP installation. Try again.":
-    "تعذّر على Harbor التحقّق من تثبيت SVP. حاول مجددًا.",
-  "Harbor looks for subtitles in this order. Put your preferred language first.":
-    "يبحث Harbor عن الترجمات بهذا الترتيب. ضع لغتك المفضّلة أولًا.",
-  "Harbor on your other devices: the web app, the phone remote, and the manga reader remote.":
-    "Harbor على أجهزتك الأخرى: تطبيق الويب، والتحكم عبر الهاتف، والتحكم بقارئ المانغا.",
+  "Pier Discover showing Steamboat Willie and The General":
+    "يعرض Pier Discover فيلمي Steamboat Willie وThe General",
+  "Pier checks the receiving device and uses ffmpeg when the stream needs conversion.":
+    "يتحقّق Pier من الجهاز المستقبِل ويستخدم ffmpeg عندما يحتاج البث إلى تحويل.",
+  "Pier could not apply the P2P setting. Reopen Pier to try again.":
+    "تعذّر على Pier تطبيق إعداد P2P. أعد فتح Pier للمحاولة مجددًا.",
+  "Pier couldn't check the SVP installation. Try again.":
+    "تعذّر على Pier التحقّق من تثبيت SVP. حاول مجددًا.",
+  "Pier looks for subtitles in this order. Put your preferred language first.":
+    "يبحث Pier عن الترجمات بهذا الترتيب. ضع لغتك المفضّلة أولًا.",
+  "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
+    "Pier على أجهزتك الأخرى: تطبيق الويب، والتحكم عبر الهاتف، والتحكم بقارئ المانغا.",
   "Harbor profile showing watch statistics": "ملف شخصي في Harbor يعرض إحصاءات المشاهدة",
   "Harbor uses its own community server. You can point it at a server you run yourself.":
     "يستخدم Harbor خادم المجتمع الخاص به. يمكنك توجيهه إلى خادم تديره بنفسك.",
-  "Harbor's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
-    "محرك الند للند المدمج في Harbor، واختباره الذاتي، وأي خادم بث تختاره.",
+  "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
+    "محرك الند للند المدمج في Pier، واختباره الذاتي، وأي خادم بث تختاره.",
   "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
     "ترخيص Harbor، والمشاريع التي يعتمد عليها، والأشخاص والخدمات التي تجعله ممكنًا.",
-  "Harbor's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
-    "خادم Harbor البعيد لا يستجيب على المنفذ {WEB_PORT}. تأكّد من تشغيل الخادم على الكمبيوتر، أو أوقف هذا الإعداد ثم فعّله لإعادة تشغيله.",
-  "Harbor, with a few classics.": "Harbor مع بعض الكلاسيكيات.",
+  "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
+    "خادم Pier البعيد لا يستجيب على المنفذ {WEB_PORT}. تأكّد من تشغيل الخادم على الكمبيوتر، أو أوقف هذا الإعداد ثم فعّله لإعادة تشغيله.",
+  "Pier, with a few classics.": "Pier مع بعض الكلاسيكيات.",
   "Help & about": "المساعدة وحول التطبيق",
   "Hex color": "اللون بالنظام الست عشري",
   "Hide suspicious files, mismatched releases, likely camera recordings and trailers. Also check file sizes and season packs.":
@@ -311,8 +311,8 @@ const settingsRefinements: Record<string, string> = {
   "Hide {name} from navigation": "إخفاء {name} من التنقل",
   "High loads sharper artwork. Choose Balanced if browsing feels slow. This does not affect video quality.":
     "يحمّل الخيار العالي صورًا أوضح. اختر المتوازن إذا بدا التصفّح بطيئًا. لا يؤثّر هذا في جودة الفيديو.",
-  "How long Harbor waits for each addon to return results.": "مدة انتظار Harbor لنتائج كل إضافة.",
-  "How much does this affect your use of Harbor?": "إلى أي حد يؤثّر هذا في استخدامك لـ Harbor؟",
+  "How long Pier waits for each addon to return results.": "مدة انتظار Pier لنتائج كل إضافة.",
+  "How much does this affect your use of Pier?": "إلى أي حد يؤثّر هذا في استخدامك لـ Pier؟",
   "How to connect Discord": "كيفية ربط Discord",
   "How to connect Telegram": "كيفية ربط Telegram",
   "How video plays, how it looks, and what happens between episodes.":
@@ -332,18 +332,18 @@ const settingsRefinements: Record<string, string> = {
   "Included with your report: app and device details, enabled-service counts, the player check, and recent error messages.":
     "يتضمّن بلاغك: تفاصيل التطبيق والجهاز، وعدد الخدمات المفعّلة، وفحص المشغّل، ورسائل الخطأ الأخيرة.",
   "Install SVP and check again before enabling it.": "ثبّت SVP وتحقّق مجددًا قبل تفعيله.",
-  "Install SVP with its VapourSynth components, then check again so Harbor can find them.":
-    "ثبّت SVP مع مكوّنات VapourSynth، ثم تحقّق مجددًا ليتمكّن Harbor من العثور عليها.",
-  "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Harbor.":
-    "ثبّت حزم أيقونات أو ارفع صورتك الخاصة لكل جائزة. يستضيف منشئو الحزم ملفاتها، وهي غير مضمّنة مع Harbor.",
+  "Install SVP with its VapourSynth components, then check again so Pier can find them.":
+    "ثبّت SVP مع مكوّنات VapourSynth، ثم تحقّق مجددًا ليتمكّن Pier من العثور عليها.",
+  "Install icon packs or upload your own image for every award. Packs are hosted by their makers, not bundled with Pier.":
+    "ثبّت حزم أيقونات أو ارفع صورتك الخاصة لكل جائزة. يستضيف منشئو الحزم ملفاتها، وهي غير مضمّنة مع Pier.",
   "Install updates, try beta builds, and keep a copy of your setup.":
     "ثبّت التحديثات وجرّب النسخ التجريبية واحتفظ بنسخة من إعداداتك.",
   "Instant starts the best-ranked stream straight away. Pick a source opens the stream list every time, so you choose the release, quality and provider yourself.":
     "يبدأ الخيار الفوري أفضل بث ترتيبًا مباشرة. يفتح خيار اختيار مصدر قائمة البث كل مرة لتختار الإصدار والجودة والمزوّد بنفسك.",
   "Jump past openings automatically the moment one starts. Seeking back into an intro replays it without skipping again. The Skip button follows the setting above.":
     "تجاوز المقدّمات تلقائيًا فور بدئها. الرجوع إلى مقدّمة يعيد تشغيلها دون تجاوزها مجددًا. يتبع زر التجاوز الإعداد أعلاه.",
-  "Keep Harbor fullscreen when you close the player.":
-    "أبقِ Harbor في وضع ملء الشاشة عند إغلاق المشغّل.",
+  "Keep Pier fullscreen when you close the player.":
+    "أبقِ Pier في وضع ملء الشاشة عند إغلاق المشغّل.",
   "Keep code": "الاحتفاظ بالكود",
   "Keep my shortcuts": "الاحتفاظ باختصاراتي",
   "Keep rule": "الاحتفاظ بالقاعدة",
@@ -364,15 +364,15 @@ const settingsRefinements: Record<string, string> = {
   "Kids avatar {number}": "صورة أطفال رمزية {number}",
   "Language preference order": "ترتيب اللغات المفضّلة",
   "Larger artwork with the song title below it.": "صورة أكبر مع عنوان الأغنية أسفلها.",
-  "Leave this on Automatic unless Harbor's interface flickers or stutters. This controls the app window, not video playback.":
-    "اتركه على تلقائي ما لم تومض واجهة Harbor أو تتقطّع. يتحكّم هذا في نافذة التطبيق، لا في تشغيل الفيديو.",
-  "Let Harbor stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
-    "اسمح لـ Harbor بالبث عبر P2P من هذا الجهاز عند عدم توفّر رابط debrid. أوقفه لمنع تشغيل P2P محليًا. يظل بإمكان خادم بعيد مهيّأ بثّها.",
+  "Leave this on Automatic unless Pier's interface flickers or stutters. This controls the app window, not video playback.":
+    "اتركه على تلقائي ما لم تومض واجهة Pier أو تتقطّع. يتحكّم هذا في نافذة التطبيق، لا في تشغيل الفيديو.",
+  "Let Pier stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.":
+    "اسمح لـ Pier بالبث عبر P2P من هذا الجهاز عند عدم توفّر رابط debrid. أوقفه لمنع تشغيل P2P محليًا. يظل بإمكان خادم بعيد مهيّأ بثّها.",
   Licence: "الترخيص",
   "Licenses & attribution": "التراخيص ونسب الأعمال",
   "Lightens or darkens the whole picture.": "يفتح الصورة بأكملها أو يغمّقها.",
-  "List the steps that lead to the problem, starting from when you open Harbor.":
-    "اذكر الخطوات المؤدّية إلى المشكلة، بدءًا من فتح Harbor.",
+  "List the steps that lead to the problem, starting from when you open Pier.":
+    "اذكر الخطوات المؤدّية إلى المشكلة، بدءًا من فتح Pier.",
   "Load failed. Retry": "تعذّر التحميل. أعد المحاولة",
   "Loading {name}…": "جارٍ تحميل {name}…",
   "Local address for this computer. Connect to a local network to get an address for your other devices.":
@@ -397,8 +397,8 @@ const settingsRefinements: Record<string, string> = {
   "Move {language} earlier": "رفع أولوية {language}",
   "Move {name} down": "نقل {name} لأسفل",
   "Move {name} up": "نقل {name} لأعلى",
-  "No custom options. Harbor uses your video settings.":
-    "لا توجد خيارات مخصّصة. يستخدم Harbor إعدادات الفيديو لديك.",
+  "No custom options. Pier uses your video settings.":
+    "لا توجد خيارات مخصّصة. يستخدم Pier إعدادات الفيديو لديك.",
   "No default profile": "لا يوجد ملف شخصي افتراضي",
   "No preferences selected. Edit this filter to choose the streams you prefer.":
     "لم تُحدّد تفضيلات. عدّل هذا الفلتر لاختيار البث الذي تفضّله.",
@@ -421,8 +421,8 @@ const settingsRefinements: Record<string, string> = {
   "Open this profile at launch. Timed prompts can still appear later. Profiles with a PIN cannot be a default.":
     "افتح هذا الملف الشخصي عند بدء التشغيل. قد تظهر المطالبات الموقّتة لاحقًا. لا يمكن تعيين ملف شخصي محمي برمز PIN كملف افتراضي.",
   "Open {label} address": "فتح عنوان {label}",
-  "Optional video effects downloaded from their authors. Harbor applies enabled shaders in the order shown below.":
-    "تأثيرات فيديو اختيارية تُنزّل من مؤلفيها. يطبّق Harbor الشيدرات المفعّلة بالترتيب الموضّح أدناه.",
+  "Optional video effects downloaded from their authors. Pier applies enabled shaders in the order shown below.":
+    "تأثيرات فيديو اختيارية تُنزّل من مؤلفيها. يطبّق Pier الشيدرات المفعّلة بالترتيب الموضّح أدناه.",
   "Optional. Leave your contact details if we may follow up, and choose whether you want public credit.":
     "اختياري. اترك بيانات الاتصال إذا كنت تسمح لنا بالمتابعة، واختر إن كنت تريد ذكر اسمك علنًا.",
   "Optional. Used to allow more watch time. Without a PIN, switch profiles when time is up.":
@@ -488,13 +488,13 @@ const settingsRefinements: Record<string, string> = {
   "Right in the middle of the picture, hard to miss.": "في وسط الصورة تمامًا، ليسهل ملاحظته.",
   "Rule name": "اسم القاعدة",
   "SVP interpolation": "استيفاء الإطارات عبر SVP",
-  "SVP is handling motion smoothing. Turn it off on the SVP page to use Harbor's smoothing instead.":
-    "يتولى SVP تنعيم الحركة حاليًا. أوقفه من صفحة SVP لاستخدام تنعيم Harbor بدلًا منه.",
+  "SVP is handling motion smoothing. Turn it off on the SVP page to use Pier's smoothing instead.":
+    "يتولى SVP تنعيم الحركة حاليًا. أوقفه من صفحة SVP لاستخدام تنعيم Pier بدلًا منه.",
   "Same coverage, but still a window, so alt-tab stays instant.":
     "يغطي المساحة نفسها مع بقائه نافذة، لذا يظل التبديل باستخدام alt-tab فوريًا.",
   "Saturation {s}%, brightness {v}%": "التشبّع {s}%، السطوع {v}%",
-  "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Harbor uses the next best available source.":
-    "احفظ جودة البث التي تفضّلها. يجب أن يطابق البث كل فئة تحدّدها؛ اترك الفئة فارغة لقبول أي قيمة. إذا لم يوجد تطابق، يستخدم Harbor أفضل مصدر متاح يليه.",
+  "Save the stream quality you prefer. Streams must match every category you set; leave a category blank to accept any value. If nothing matches, Pier uses the next best available source.":
+    "احفظ جودة البث التي تفضّلها. يجب أن يطابق البث كل فئة تحدّدها؛ اترك الفئة فارغة لقبول أي قيمة. إذا لم يوجد تطابق، يستخدم Pier أفضل مصدر متاح يليه.",
   "Save {name} as JSON": "حفظ {name} بصيغة JSON",
   "Save {name} as SVG": "حفظ {name} بصيغة SVG",
   "Saved {name}.": "تم حفظ {name}.",
@@ -510,8 +510,8 @@ const settingsRefinements: Record<string, string> = {
   "Secondary copy sits here": "يظهر النص الثانوي هنا",
   "See the resolution, HDR format and audio while you watch.":
     "اعرض الدقة وتنسيق HDR ومعلومات الصوت أثناء المشاهدة.",
-  "See what Harbor stores on this computer and clear caches when you want the space back.":
-    "اطّلع على ما يخزّنه Harbor على هذا الكمبيوتر وامسح ذاكرة التخزين المؤقت عندما تحتاج إلى المساحة.",
+  "See what Pier stores on this computer and clear caches when you want the space back.":
+    "اطّلع على ما يخزّنه Pier على هذا الكمبيوتر وامسح ذاكرة التخزين المؤقت عندما تحتاج إلى المساحة.",
   "Send audio to specific speakers, headphones or a receiver. System default follows your system's audio output.":
     "أرسل الصوت إلى سماعات أو سماعات رأس أو جهاز استقبال محدّد. يتبع الخيار الافتراضي للنظام مخرج الصوت في نظامك.",
   "Services that record what you watch. Connect the ones you use and tune what each one sends.":
@@ -570,8 +570,8 @@ const settingsRefinements: Record<string, string> = {
     "شارات صغيرة مستديرة بإطار تنزلق إلى أسفل العنوان.",
   "Smooth motion and where SVP fits in. Frame interpolation for anime lives here; picture shaders moved to their own tab.":
     "سلاسة الحركة ودور SVP فيها. استيفاء الإطارات للأنمي موجود هنا، وأصبحت مؤثرات الصورة في علامة تبويب مستقلة.",
-  "Smooths camera movement using Harbor's player. Works best when your screen refreshes faster than the video's frame rate.":
-    "يجعل حركة الكاميرا أكثر سلاسة باستخدام مشغّل Harbor. يعمل بأفضل صورة عندما يكون معدل تحديث الشاشة أعلى من معدل إطارات الفيديو.",
+  "Smooths camera movement using Pier's player. Works best when your screen refreshes faster than the video's frame rate.":
+    "يجعل حركة الكاميرا أكثر سلاسة باستخدام مشغّل Pier. يعمل بأفضل صورة عندما يكون معدل تحديث الشاشة أعلى من معدل إطارات الفيديو.",
   "Smooths motion using SVP. Restart playback to apply; turn this off if video will not play.":
     "يجعل الحركة أكثر سلاسة باستخدام SVP. أعد بدء التشغيل لتطبيق التغيير، وأوقف هذا الخيار إذا تعذر تشغيل الفيديو.",
   "Soften the artwork behind the stream picker.": "خفّف وضوح الصورة خلف قائمة اختيار البث.",
@@ -579,8 +579,8 @@ const settingsRefinements: Record<string, string> = {
     "لا يمكن مزامنة بعض إعدادات التلفزيون في هذا الإصدار. ستبقى تغييراتك محفوظة على هذا الكمبيوتر.",
   "Someone released that handle recently. It frees up 14 days after they dropped it.":
     "تخلّى شخص عن هذا المعرّف مؤخرًا. سيصبح متاحًا بعد 14 يومًا من تخلّيه عنه.",
-  "Something behaves unexpectedly, but you can keep using Harbor.":
-    "هناك سلوك غير متوقع، لكن يمكنك الاستمرار في استخدام Harbor.",
+  "Something behaves unexpectedly, but you can keep using Pier.":
+    "هناك سلوك غير متوقع، لكن يمكنك الاستمرار في استخدام Pier.",
   "Something looks wrong, but the feature still works.":
     "هناك خلل في المظهر، لكن الميزة ما زالت تعمل.",
   "Something went wrong. Try again.": "حدث خطأ ما. حاول مجددًا.",
@@ -649,12 +649,12 @@ const settingsRefinements: Record<string, string> = {
     "الإعدادات القليلة التي يضبطها معظم الناس مرة واحدة.",
   "The handful of settings most people set once. Sign in, choose how Play behaves, and pick your look.":
     "الإعدادات القليلة التي يضبطها معظم الناس مرة واحدة. سجّل الدخول، واختر طريقة عمل زر التشغيل، وحدد المظهر الذي تفضله.",
-  "The language of Harbor's menus, buttons, and labels. Audio, subtitles, and title information have their own language settings.":
-    "لغة قوائم Harbor وأزراره وتسمياته. للصوت والترجمة ومعلومات الأعمال إعدادات لغة مستقلة.",
+  "The language of Pier's menus, buttons, and labels. Audio, subtitles, and title information have their own language settings.":
+    "لغة قوائم Pier وأزراره وتسمياته. للصوت والترجمة ومعلومات الأعمال إعدادات لغة مستقلة.",
   "The same slow camera pan, with motion smoothing off and on.":
     "حركة الكاميرا الجانبية البطيئة نفسها، مع تعطيل تنعيم الحركة وتفعيله.",
-  "The saved JavaScript will be removed. Restart Harbor to clear any effects from scripts that already ran.":
-    "ستتم إزالة JavaScript المحفوظ. أعد تشغيل Harbor لإزالة آثار البرامج النصية التي سبق تشغيلها.",
+  "The saved JavaScript will be removed. Restart Pier to clear any effects from scripts that already ran.":
+    "ستتم إزالة JavaScript المحفوظ. أعد تشغيل Pier لإزالة آثار البرامج النصية التي سبق تشغيلها.",
   "The saved {name} will be removed and its changes will stop applying.":
     "ستتم إزالة {name} المحفوظ ولن تُطبّق تغييراته بعد ذلك.",
   "The server responded in {ms} ms.": "استجاب الخادم خلال {ms} مللي ثانية.",
@@ -662,8 +662,8 @@ const settingsRefinements: Record<string, string> = {
     "أكبر ستة إدخالات للإعدادات المحلية، بما فيها التفضيلات وبيانات البحث.",
   "{count} entries": "{count} عنصرًا",
   "The volume pop-up is hidden.": "نافذة مستوى الصوت مخفية.",
-  "Theme, the player's own layout, artwork, and what Harbor shows on a card.":
-    "السمة وتخطيط المشغّل والصور وما يعرضه Harbor على البطاقات.",
+  "Theme, the player's own layout, artwork, and what Pier shows on a card.":
+    "السمة وتخطيط المشغّل والصور وما يعرضه Pier على البطاقات.",
   "This account has been suspended. Reach out to support if you think that's wrong.":
     "تم تعليق هذا الحساب. تواصل مع الدعم إذا كنت تعتقد أن ذلك حدث بالخطأ.",
   "This backup contained nothing restorable.":
@@ -671,7 +671,7 @@ const settingsRefinements: Record<string, string> = {
   "This backup has no data in it.": "لا تحتوي هذه النسخة الاحتياطية على بيانات.",
   "This is how your subtitles": "هكذا ستبدو الترجمة",
   "This is how your subtitles will look.": "هكذا ستبدو الترجمة.",
-  "This is not a Harbor backup file.": "هذا ليس ملف نسخة احتياطية من Harbor.",
+  "This is not a Pier backup file.": "هذا ليس ملف نسخة احتياطية من Pier.",
   "To stream from this computer on another device, copy its local network address and enter it in Remote streaming server on that device.":
     "للبث من هذا الكمبيوتر إلى جهاز آخر، انسخ عنوانه على الشبكة المحلية وأدخله في خادم البث البعيد على ذلك الجهاز.",
   "Too many attempts in a row. Wait a minute, then try again.":
@@ -696,8 +696,8 @@ const settingsRefinements: Record<string, string> = {
   "Untranslated text stays in English. Choose a language, then select Apply and reload.":
     "يبقى النص غير المترجم باللغة الإنجليزية. اختر لغة، ثم اختر تطبيق وإعادة التحميل.",
   "Unwatched episodes": "الحلقات غير المشاهدة",
-  "Upload a picture of your own, or pick one from the Harbor catalog.":
-    "ارفع صورتك الخاصة أو اختر صورة من كتالوج Harbor.",
+  "Upload a picture of your own, or pick one from the Pier catalog.":
+    "ارفع صورتك الخاصة أو اختر صورة من كتالوج Pier.",
   "Use letters, numbers, and single hyphens only.": "استخدم الأحرف والأرقام والشرطات المنفردة فقط.",
   "Use no saved stream filter": "عدم استخدام فلتر بث محفوظ",
   "Use sharper artwork for large cards. Uses more data and may load more slowly.":
@@ -705,8 +705,8 @@ const settingsRefinements: Record<string, string> = {
   "Use {name}": "استخدام {name}",
   "Used only if we need one more detail to reproduce the bug.":
     "تُستخدم فقط إذا احتجنا إلى تفصيل إضافي لإعادة إنتاج الخطأ.",
-  "Uses SVP to smooth motion inside Harbor's player. Install SVP once; Harbor uses its engine and opens SVP Manager when needed.":
-    "يستخدم SVP لتنعيم الحركة داخل مشغّل Harbor. ثبّت SVP مرة واحدة؛ وسيستخدم Harbor محركه ويفتح SVP Manager عند الحاجة.",
+  "Uses SVP to smooth motion inside Pier's player. Install SVP once; Pier uses its engine and opens SVP Manager when needed.":
+    "يستخدم SVP لتنعيم الحركة داخل مشغّل Pier. ثبّت SVP مرة واحدة؛ وسيستخدم Pier محركه ويفتح SVP Manager عند الحاجة.",
   "Uses SVP's motion engine through VapourSynth. Restart playback to apply.":
     "يستخدم محرك الحركة في SVP عبر VapourSynth. أعد بدء التشغيل لتطبيق التغيير.",
   "Uses the graphics card when supported, with a processor fallback. Recommended for most computers.":
@@ -717,16 +717,16 @@ const settingsRefinements: Record<string, string> = {
     "يستخدم عارض GPU الأقدم لبطاقات الرسوميات التي تواجه مشاكل مع العارض الحديث.",
   "Uses the processor to decode video. Try this if hardware decoding causes picture problems.":
     "يستخدم المعالج لفك ترميز الفيديو. جرّبه إذا تسبب فك الترميز العتادي في مشاكل بالصورة.",
-  "Uses your Linux SVP and VapourSynth installation to smooth motion inside Harbor's player.":
-    "يستخدم تثبيت SVP وVapourSynth على Linux لتنعيم الحركة داخل مشغّل Harbor.",
+  "Uses your Linux SVP and VapourSynth installation to smooth motion inside Pier's player.":
+    "يستخدم تثبيت SVP وVapourSynth على Linux لتنعيم الحركة داخل مشغّل Pier.",
   "Video quality": "جودة الفيديو",
   "View generated mpv options": "عرض خيارات mpv المُنشأة",
   "Volume pop-up": "نافذة مستوى الصوت",
   "We tag this account on the issue so you see the fix land.":
     "سنشير إلى هذا الحساب في البلاغ لتعرف عندما يتوفر الإصلاح.",
-  "What language Harbor speaks, and how subtitles behave.": "لغة Harbor وطريقة عمل الترجمة.",
-  "What language Harbor speaks, and which audio tracks it reaches for first.":
-    "لغة Harbor والمسارات الصوتية التي يفضّلها أولًا.",
+  "What language Pier speaks, and how subtitles behave.": "لغة Pier وطريقة عمل الترجمة.",
+  "What language Pier speaks, and which audio tracks it reaches for first.":
+    "لغة Pier والمسارات الصوتية التي يفضّلها أولًا.",
   "Where streams come from, how they are filtered, and the metadata behind them.":
     "مصادر البث وطريقة تصفيتها والبيانات الوصفية المرتبطة بها.",
   "Where the laurel tab sits relative to the score chips on the poster.":
@@ -739,7 +739,7 @@ const settingsRefinements: Record<string, string> = {
   "Window behavior": "سلوك النافذة",
   "You can also turn off Rule is active to pause it without deleting it.":
     "يمكنك أيضًا إيقاف خيار القاعدة نشطة لتعليقها دون حذفها.",
-  "You cannot use Harbor.": "لا يمكنك استخدام Harbor.",
+  "You cannot use Pier.": "لا يمكنك استخدام Pier.",
   "You changed your handle recently. You can change it again after the cooldown.":
     "غيّرت معرّفك مؤخرًا. يمكنك تغييره مجددًا بعد انتهاء فترة الانتظار.",
   "You have unsaved changes that will be lost when switching player styles. Continue?":
@@ -847,22 +847,22 @@ const settingsRefinements: Record<string, string> = {
   "Speed pop-up position": "موضع نافذة السرعة",
   "Show the playback speed when you change it with a shortcut or the speed menu.":
     "اعرض سرعة التشغيل عند تغييرها باختصار أو من قائمة السرعة.",
-  "Refresh the Harbor remote page to update the reader controls.":
-    "حدّث صفحة التحكم عن بُعد في Harbor لتحديث عناصر التحكم في القارئ.",
-  "This remote isn't paired. Scan the QR code in Harbor's settings on your computer again.":
-    "جهاز التحكم هذا غير مقترن. امسح رمز QR في إعدادات Harbor على حاسوبك مرة أخرى.",
-  "Pair {name} with this Harbor?": "هل تريد إقران {name} مع Harbor هذا؟",
+  "Refresh the Pier remote page to update the reader controls.":
+    "حدّث صفحة التحكم عن بُعد في Pier لتحديث عناصر التحكم في القارئ.",
+  "This remote isn't paired. Scan the QR code in Pier's settings on your computer again.":
+    "جهاز التحكم هذا غير مقترن. امسح رمز QR في إعدادات Pier على حاسوبك مرة أخرى.",
+  "Pair {name} with this Pier?": "هل تريد إقران {name} مع Pier هذا؟",
   "Type this code on that computer. Only pair computers you trust.":
     "اكتب هذا الرمز على ذلك الحاسوب. لا تقرن إلا الحواسيب التي تثق بها.",
   "Another computer": "حاسوب آخر",
   "Paired computers": "الحواسيب المقترنة",
-  "These computers paired with this Harbor and can send it titles with Play on.":
-    "اقترنت هذه الحواسيب مع Harbor هذا ويمكنها إرسال عناوين إليه عبر Play on.",
-  "No computer has paired with this Harbor yet.": "لم يقترن أي حاسوب مع Harbor هذا بعد.",
+  "These computers paired with this Pier and can send it titles with Play on.":
+    "اقترنت هذه الحواسيب مع Pier هذا ويمكنها إرسال عناوين إليه عبر Play on.",
+  "No computer has paired with this Pier yet.": "لم يقترن أي حاسوب مع Pier هذا بعد.",
   "This theme's script is turned off": "البرنامج النصي لهذا المظهر متوقف",
   "This theme's script is running": "البرنامج النصي لهذا المظهر يعمل",
-  "Theme scripts get full access to Harbor and your files. Only run a script from a theme you trust.":
-    "تحصل البرامج النصية للمظاهر على وصول كامل إلى Harbor وملفاتك. لا تشغّل إلا برنامجًا نصيًا من مظهر تثق به.",
+  "Theme scripts get full access to Pier and your files. Only run a script from a theme you trust.":
+    "تحصل البرامج النصية للمظاهر على وصول كامل إلى Pier وملفاتك. لا تشغّل إلا برنامجًا نصيًا من مظهر تثق به.",
   "Run this theme's script": "تشغيل البرنامج النصي لهذا المظهر",
   "Turn off script": "إيقاف البرنامج النصي",
   "Previous channel (Live TV)": "القناة السابقة (البث المباشر)",
@@ -900,14 +900,14 @@ const settingsRefinements: Record<string, string> = {
   "Hold this modifier and press 1-9 to open that sidebar room. When changing it, press any digit with the modifier you want, or Delete to turn it off. Off while the player is open.":
     "اضغط مع هذا المفتاح المساعد على 1-9 لفتح ذلك القسم في الشريط الجانبي. عند تغييره، اضغط أي رقم مع المفتاح المساعد الذي تريده، أو Delete لإيقافه. معطّل أثناء فتح المشغّل.",
   "Toggle window fullscreen": "تبديل ملء الشاشة للنافذة",
-  "Make Harbor's window fill the screen, or restore it.":
-    "جعل نافذة Harbor تملأ الشاشة، أو إعادتها.",
+  "Make Pier's window fill the screen, or restore it.":
+    "جعل نافذة Pier تملأ الشاشة، أو إعادتها.",
   "Toggle memory monitor": "تبديل مراقب الذاكرة",
   "Show or hide the memory and cache monitor.":
     "إظهار مراقب الذاكرة وذاكرة التخزين المؤقت أو إخفاؤه.",
   "Show test error page": "عرض صفحة خطأ تجريبية",
-  "Open Harbor's error page with a sample error, to check how it looks.":
-    "فتح صفحة الخطأ في Harbor مع خطأ تجريبي للتحقق من شكلها.",
+  "Open Pier's error page with a sample error, to check how it looks.":
+    "فتح صفحة الخطأ في Pier مع خطأ تجريبي للتحقق من شكلها.",
   "Jump through video 0-9": "التنقل في الفيديو 0-9",
   "Press 0-9 to jump to that tenth of the video (0 is the start, 5 the middle). When changing it, press any digit with the modifier you want, or Delete to turn it off.":
     "اضغط 0-9 للانتقال إلى ذلك العُشر من الفيديو (0 هو البداية و5 المنتصف). عند تغييره، اضغط أي رقم مع المفتاح المساعد الذي تريده، أو Delete لإيقافه.",
@@ -922,31 +922,31 @@ const settingsRefinements: Record<string, string> = {
   "Start set": "تم تعيين البداية",
   "End set": "تم تعيين النهاية",
   "Checking GitHub for a newer build.": "يتحقّق من GitHub بحثًا عن إصدار أحدث.",
-  "Harbor checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
-    "يتحقق Harbor من GitHub للبحث عن إصدارات جديدة ويثبتها في مكانها. لا يتم تثبيت أي شيء حتى تختار ذلك، ولن يزعجك إشعار التحديث المرفوض مرة أخرى.",
-  "Harbor offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
-    "يعرض Harbor أحدث إصدار مجددًا عند فحصه التالي. تجاهل ذلك التحديث للبقاء على الإصدار الأقدم.",
+  "Pier checks its GitHub releases for new versions and installs them in place. Nothing installs until you choose to, and a dismissed update never nags you again.":
+    "يتحقق Pier من GitHub للبحث عن إصدارات جديدة ويثبتها في مكانها. لا يتم تثبيت أي شيء حتى تختار ذلك، ولن يزعجك إشعار التحديث المرفوض مرة أخرى.",
+  "Pier offers the newest build again on its next check. Dismiss that update to stay on the earlier one.":
+    "يعرض Pier أحدث إصدار مجددًا عند فحصه التالي. تجاهل ذلك التحديث للبقاء على الإصدار الأقدم.",
   "Disk cache": "ذاكرة التخزين المؤقت على القرص",
   "Buffer streams in a folder on disk instead of memory. Useful on low-memory computers or for big remuxes. Off keeps buffering in memory.":
     "خزّن البث مؤقتًا في مجلد على القرص بدلًا من الذاكرة. مفيد للحواسيب قليلة الذاكرة أو لملفات الريمكس الكبيرة. عند الإيقاف يبقى التخزين المؤقت في الذاكرة.",
   "Cache streams on disk": "تخزين البث مؤقتًا على القرص",
-  "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Harbor closes and removed when you turn this off. Applies when playback restarts.":
-    "يكتب mpv الفيديو المخزّن مؤقتًا في مجلد التخزين المؤقت حتى حد الحجم. يُفرَّغ المجلد عند إغلاق Harbor ويُحذف عند إيقاف هذا الخيار. يسري عند إعادة بدء التشغيل.",
+  "mpv writes buffered video to the cache folder, up to the size limit. The folder is emptied when Pier closes and removed when you turn this off. Applies when playback restarts.":
+    "يكتب mpv الفيديو المخزّن مؤقتًا في مجلد التخزين المؤقت حتى حد الحجم. يُفرَّغ المجلد عند إغلاق Pier ويُحذف عند إيقاف هذا الخيار. يسري عند إعادة بدء التشغيل.",
   "Cache size limit": "حد حجم التخزين المؤقت",
   "Maximum disk space used for one video's cache, ahead and behind.":
     "أقصى مساحة على القرص لتخزين فيديو واحد مؤقتًا، للأمام وللخلف.",
-  "Pick a drive with room to spare. Harbor only writes inside its own subfolder.":
-    "اختر محركًا فيه مساحة كافية. لا يكتب Harbor إلا داخل مجلده الفرعي الخاص.",
+  "Pick a drive with room to spare. Pier only writes inside its own subfolder.":
+    "اختر محركًا فيه مساحة كافية. لا يكتب Pier إلا داخل مجلده الفرعي الخاص.",
   "Disk cache folder": "مجلد ذاكرة التخزين المؤقت على القرص",
   "Local subtitles": "الترجمات المحلية",
   "Choose a folder to automatically load matching subtitles for movies and episodes.":
     "اختر مجلدًا لتحميل الترجمات المطابقة للأفلام والحلقات تلقائيًا.",
   "Subtitle folder": "مجلد الترجمات",
   "No folder selected": "لم يتم اختيار مجلد",
-  "Harbor can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
-    "لا يستطيع Harbor قراءة هذا المجلد، لذا لن تُحمَّل منه أي ترجمات. اختره مرة أخرى أو اختر مجلدًا آخر.",
-  "Harbor couldn't find this episode's file in this source. Pick another source.":
-    "لم يتمكن Harbor من العثور على ملف هذه الحلقة في هذا المصدر. اختر مصدرًا آخر.",
+  "Pier can't read this folder, so no subtitles load from it. Choose it again or pick another folder.":
+    "لا يستطيع Pier قراءة هذا المجلد، لذا لن تُحمَّل منه أي ترجمات. اختره مرة أخرى أو اختر مجلدًا آخر.",
+  "Pier couldn't find this episode's file in this source. Pick another source.":
+    "لم يتمكن Pier من العثور على ملف هذه الحلقة في هذا المصدر. اختر مصدرًا آخر.",
   "Your debrid couldn't serve the selected file from this source. Pick another source.":
     "لم تتمكن خدمة الديبريد من تقديم الملف المحدد من هذا المصدر. اختر مصدرًا آخر.",
   "Save the last": "حفظ آخر",

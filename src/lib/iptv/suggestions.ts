@@ -23,9 +23,9 @@ const SERVICES =
 const DIRECTORY = "https://iptv-org.github.io/iptv/";
 
 const FROM_SERVICE =
-  "The channels stream from {name}, with its ads. The list is kept up to date by a community project, not by {name} or Harbor.";
+  "The channels stream from {name}, with its ads. The list is kept up to date by a community project, not by {name} or Pier.";
 const FROM_VOLUNTEERS =
-  "These are public streams listed by volunteers at iptv-org. Harbor doesn't check them: some won't play, some may not be licensed where you live, and some connections aren't encrypted.";
+  "These are public streams listed by volunteers at iptv-org. Pier doesn't check them: some won't play, some may not be licensed where you live, and some connections aren't encrypted.";
 
 function countryName(code: string): string {
   try {

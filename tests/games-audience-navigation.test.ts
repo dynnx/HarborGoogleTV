@@ -5,7 +5,7 @@ import identities from "./fixtures/games/xbox-identities.json" with { type: "jso
 import { parseXboxAudience } from "../src/lib/games/xbox-audience.ts";
 import { matchXboxGames, xboxIdentityQuery } from "../src/lib/games/xbox-audience-identity.ts";
 
-test("current Xbox chart resolves to Harbor details by provider identity and exact title", () => {
+test("current Xbox chart resolves to Pier details by provider identity and exact title", () => {
   const games = matchXboxGames(parseXboxAudience(sample), identities);
   assert.equal(games.filter((game) => game.openGame).length, 24);
   assert.equal(games[0].openGame?.id, "igdb:1905");

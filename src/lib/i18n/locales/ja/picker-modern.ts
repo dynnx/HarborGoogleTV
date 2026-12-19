@@ -13,14 +13,14 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "このフィルターに一致するソースはありません。",
   "None of the {n} sources match these filters.":
     "{n}件のソースのうち、このフィルターに一致するものはありません。",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "Harborのおすすめは{name}、{resolution}、{size}です。",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "このフィルターでのHarborのおすすめは{name}、{resolution}、{size}です。",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Harborのおすすめは{addon}のソース、{resolution}、{size}です。",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "このフィルターでのHarborのおすすめは{addon}のソース、{resolution}、{size}です。",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "Pierのおすすめは{name}、{resolution}、{size}です。",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "このフィルターでのPierのおすすめは{name}、{resolution}、{size}です。",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Pierのおすすめは{addon}のソース、{resolution}、{size}です。",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "このフィルターでのPierのおすすめは{addon}のソース、{resolution}、{size}です。",
   "unknown quality": "画質不明",
   "size unknown": "サイズ不明",
   "Played last time.": "前回再生したソースです。",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "複数話のまとめです。",
   "With {first} and {second}.": "{first}と{second}に対応。",
   "With {format}.": "{format}に対応。",
-  "In Harbor ranking order.": "Harborの順位付け順です。",
+  "In Pier ranking order.": "Pierの順位付け順です。",
   "In addon order.": "アドオン順です。",
   "In Watch Together order, the host's source first.": "同時視聴の順で、ホストのソースが先頭です。",
   "Click a heading to sort by it.": "列の見出しをクリックすると、その列で並べ替えます。",
@@ -49,20 +49,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "シーダーの少ない順に並べ替え中。",
   "Sorted by size, largest first.": "サイズの大きい順に並べ替え中。",
   "Sorted by size, smallest first.": "サイズの小さい順に並べ替え中。",
-  "Back to Harbor ranking": "Harborの順位付けに戻す",
+  "Back to Pier ranking": "Pierの順位付けに戻す",
   "Back to addon order": "アドオン順に戻す",
   "Back to Watch Together order": "同時視聴の順に戻す",
   "The list has changed.": "リストに変更があります。",
   Seeders: "シーダー",
-  "Harbor's pick": "Harborのおすすめ",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "「Harbor Modern」では画像とフィルターを横に置き、すべてのソースを列の見出しで並べ替えられる1つのリストにまとめます。",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "「Harbor Modern」ではファイル名を省略せずに表示し、ファイル名がない場合はアドオンの説明を全文表示します。",
+  "Pier's pick": "Pierのおすすめ",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "「Pier Modern」では画像とフィルターを横に置き、すべてのソースを列の見出しで並べ替えられる1つのリストにまとめます。",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "「Pier Modern」ではファイル名を省略せずに表示し、ファイル名がない場合はアドオンの説明を全文表示します。",
   "Artwork behind the picker": "選択画面の背景にアートワークを表示",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "作品のアートワークを選択画面全体の背景にフェードインさせます。「Harbor Modern」のみ。",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "作品のアートワークを選択画面全体の背景にフェードインさせます。「Pier Modern」のみ。",
 };
 
 export default pickerModern;

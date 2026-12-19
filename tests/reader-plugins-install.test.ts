@@ -78,7 +78,7 @@ after(() => {
   globalThis.fetch = realFetch;
 });
 
-test("a pasted list goes to the right part of Harbor", async () => {
+test("a pasted list goes to the right part of Pier", async () => {
   const { detectRepoKind } = await import("../src/lib/plugins/index.ts");
   assert.equal((await detectRepoKind("https://l.test/plugins.min.json")).kind, "ebook");
   assert.equal((await detectRepoKind("https://l.test/index.min.json")).kind, "manga");

@@ -46,14 +46,14 @@ test("a Trakt sign-in from somebody's own app is used under that app's id and ne
   assert.equal(calls[0].headers["trakt-api-key"], "their-app");
   assert.ok(
     !calls.some((call) => call.url === TRAKT_TOKEN_PROXY),
-    "no refresh with Harbor's secret",
+    "no refresh with Pier's secret",
   );
   assert.equal(trakt.getSession()?.accessToken, "a1", "and still signed in");
 
   stores.trakt.set({ ...pair, accessToken: "old", createdAt: now - 10 });
   assert.equal(trakt.getSession()?.accessToken, "a1", "an older pair is spent");
   stores.trakt.set({ ...pair, accessToken: "a2", createdAt: now + 10 });
-  assert.equal(trakt.getSession()?.clientId, undefined, "Harbor's own app again");
+  assert.equal(trakt.getSession()?.clientId, undefined, "Pier's own app again");
   assert.equal(trakt.getSession()?.clientId ?? TRAKT_CLIENT_ID, TRAKT_CLIENT_ID);
   trakt.setSession(null);
 });
@@ -73,7 +73,7 @@ test("a Simkl sign-in from somebody's own app works under its id", () => {
   assert.equal(
     simkl.getSession()?.clientId ?? SIMKL_CLIENT_ID,
     SIMKL_CLIENT_ID,
-    "the same token under Harbor's app",
+    "the same token under Pier's app",
   );
   simkl.setSession(null);
 });

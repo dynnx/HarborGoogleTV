@@ -13,14 +13,14 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "لا يوجد مصدر يطابق هذه المرشّحات.",
   "None of the {n} sources match these filters.":
     "لا شيء من المصادر البالغ عددها {n} يطابق هذه المرشّحات.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "اختيار Harbor هو {name}، {resolution}، {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "مع هذه المرشّحات، اختيار Harbor هو {name}، {resolution}، {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "اختيار Harbor يأتي من {addon}، {resolution}، {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "مع هذه المرشّحات، اختيار Harbor يأتي من {addon}، {resolution}، {size}.",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "اختيار Pier هو {name}، {resolution}، {size}.",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "مع هذه المرشّحات، اختيار Pier هو {name}، {resolution}، {size}.",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "اختيار Pier يأتي من {addon}، {resolution}، {size}.",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "مع هذه المرشّحات، اختيار Pier يأتي من {addon}، {resolution}، {size}.",
   "unknown quality": "جودة غير معروفة",
   "size unknown": "الحجم غير معروف",
   "Played last time.": "شُغِّل في المرة السابقة.",
@@ -36,7 +36,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "حزمة حلقات.",
   "With {first} and {second}.": "مع {first} و{second}.",
   "With {format}.": "مع {format}.",
-  "In Harbor ranking order.": "بترتيب Harbor.",
+  "In Pier ranking order.": "بترتيب Pier.",
   "In addon order.": "بترتيب الإضافات.",
   "In Watch Together order, the host's source first.": "بترتيب المشاهدة معاً، ومصدر المضيف أولًا.",
   "Click a heading to sort by it.": "انقر على عنوان عمود للترتيب حسبه.",
@@ -48,20 +48,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "مرتّبة حسب الموزّعين، الأقل أولًا.",
   "Sorted by size, largest first.": "مرتّبة حسب الحجم، الأكبر أولًا.",
   "Sorted by size, smallest first.": "مرتّبة حسب الحجم، الأصغر أولًا.",
-  "Back to Harbor ranking": "العودة إلى ترتيب Harbor",
+  "Back to Pier ranking": "العودة إلى ترتيب Pier",
   "Back to addon order": "العودة إلى ترتيب الإضافات",
   "Back to Watch Together order": "العودة إلى ترتيب المشاهدة معاً",
   "The list has changed.": "تغيّرت القائمة.",
   Seeders: "الموزّعون",
-  "Harbor's pick": "اختيار Harbor",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern يضع الصورة والمرشّحات على الجانب وكل المصادر في قائمة واحدة ترتّبها من عناوين أعمدتها.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "في Harbor Modern يعرض أسماء الملفات كاملة، ووصف الإضافة كاملًا حيث لا يوجد اسم ملف.",
+  "Pier's pick": "اختيار Pier",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "Pier Modern يضع الصورة والمرشّحات على الجانب وكل المصادر في قائمة واحدة ترتّبها من عناوين أعمدتها.",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "في Pier Modern يعرض أسماء الملفات كاملة، ووصف الإضافة كاملًا حيث لا يوجد اسم ملف.",
   "Artwork behind the picker": "صورة العمل خلف المُنتقي",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "يُظهر صورة العمل تدريجيًا خلف المُنتقي كله. في Harbor Modern فقط.",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "يُظهر صورة العمل تدريجيًا خلف المُنتقي كله. في Pier Modern فقط.",
 };
 
 export default pickerModern;

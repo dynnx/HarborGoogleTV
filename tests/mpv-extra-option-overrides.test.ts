@@ -29,7 +29,7 @@ test("Advanced options parse like mpv.conf lines", () => {
   );
 });
 
-test("subtitle style writes every property Harbor owns by default", () => {
+test("subtitle style writes every property Pier owns by default", () => {
   const settings: Settings = { ...DEFAULT, mpvExtraOptions: "" };
   const props = new Map(subStyleProperties(settings, context));
   assert.equal(props.get("sub-spacing"), 0);
@@ -38,7 +38,7 @@ test("subtitle style writes every property Harbor owns by default", () => {
   assert.equal(props.get("sub-color"), "#FFFFFFFF");
 });
 
-test("explicit mpv.conf subtitle options survive Harbor's style pass", () => {
+test("explicit mpv.conf subtitle options survive Pier's style pass", () => {
   const settings: Settings = {
     ...DEFAULT,
     mpvExtraOptions: "sub-spacing=2\nsub-border-size=3\n--sub-scale=1.2",
@@ -77,7 +77,7 @@ test("non-subtitle options do not disturb the subtitle style pass", () => {
   assert.equal(props.get("sub-border-size"), 0);
 });
 
-test("explicit mpv.conf HDR options survive Harbor's HDR pass", async () => {
+test("explicit mpv.conf HDR options survive Pier's HDR pass", async () => {
   const h = mpvBridgeHarness(
     undefined,
     { anime4k: false, hdrToSdr: true, advancedOptions: "tone-mapping=hable\n# target-trc=pq" },
@@ -96,7 +96,7 @@ test("explicit mpv.conf HDR options survive Harbor's HDR pass", async () => {
   assert.equal(sent.get("target-colorspace-hint"), "yes");
 });
 
-test("mpv_start receives the Advanced text apart from Harbor's merged options", async () => {
+test("mpv_start receives the Advanced text apart from Pier's merged options", async () => {
   const advancedOptions = "hdr-compute-peak=yes\ntarget-peak=400";
   const h = mpvBridgeHarness(undefined, {
     anime4k: false,
@@ -137,7 +137,7 @@ test("requested subtitle preset keeps every supported style property", () => {
   const props = new Map(subStyleProperties({ ...DEFAULT, mpvExtraOptions: options }, context));
   for (const key of keys) {
     if (!key.startsWith("sub-")) continue;
-    assert.equal(props.has(key), false, `${key} was overwritten by Harbor`);
+    assert.equal(props.has(key), false, `${key} was overwritten by Pier`);
   }
   assert.equal(props.has("sub-back-color"), false, "shadow alias must be preserved");
 });

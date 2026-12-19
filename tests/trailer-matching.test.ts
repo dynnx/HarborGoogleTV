@@ -10,7 +10,7 @@ import {
 const sponge = { title: "SpongeBob SquarePants", type: "series" as const, year: "1999" };
 const video = (title: string, id = "0lGyuTtYUJo") => ({ id, title, duration: 90 });
 
-test("rejects the exact video reproduced in Harbor, even on the official channel", () => {
+test("rejects the exact video reproduced in Pier, even on the official channel", () => {
   assert.equal(
     trailerMatch(sponge, {
       ...video("Krabby Patties Ranked By Size! | SpongeBob"),

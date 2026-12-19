@@ -119,7 +119,7 @@ export function BpServerForm({
       }
       note={
         kind === "audiobookshelf"
-          ? t("Your password is only used to sign in. Harbor does not keep it.")
+          ? t("Your password is only used to sign in. Pier does not keep it.")
           : t("Pick a box, press OK, then type with the remote or your phone.")
       }
       status={status}

@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "No hay ningún feed de libros o cómics en esta dirección",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Esta cuenta no tiene permiso para hacer eso. Pregunta a quien administra el servidor.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Esta dirección lleva a Harbor a otro lugar. Usa la dirección a la que llega tu navegador.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Esta dirección lleva a Pier a otro lugar. Usa la dirección a la que llega tu navegador.",
   "This feed needs no sign-in":
     "Este feed no necesita iniciar sesión",
   "This library is empty.":
     "Esta biblioteca está vacía.",
   "This server asks for a username and password":
     "Este servidor pide un nombre de usuario y una contraseña",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Para usar un servidor de tu casa, agrega {address} a HARBOR_ALLOW_HOSTS en la configuración de Harbor Server y reinícialo.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Para usar un servidor de tu casa, agrega {address} a HARBOR_ALLOW_HOSTS en la configuración de Pier Server y reinícialo.",
   "Use a username and password instead":
     "Usar mejor un nombre de usuario y una contraseña",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Tu clave está en Kavita, en Configuración, Clave de API.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Tu manga y tus cómics aparecen en Manga y tus libros en eBooks",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Tu contraseña solo se usa para iniciar sesión. Harbor no la guarda.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Tu contraseña solo se usa para iniciar sesión. Pier no la guarda.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Tu sesión terminó. Vuelve a iniciar sesión en Configuración.",
 };

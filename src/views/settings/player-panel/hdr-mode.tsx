@@ -28,7 +28,7 @@ export function HdrModePicker() {
       id: "default",
       label: t("Default"),
       sub: t(
-        "Runs vanilla mpv color management without Harbor tonemapping or window overrides. Lets custom HDR shaders, 3DLUTs, and mpv.conf take full control.",
+        "Runs vanilla mpv color management without Pier tonemapping or window overrides. Lets custom HDR shaders, 3DLUTs, and mpv.conf take full control.",
       ),
     },
     {
@@ -58,7 +58,7 @@ export function HdrModePicker() {
       id: "hdrEmbedded",
       label: t("True HDR, embedded"),
       sub: t(
-        "Keeps HDR inside Harbor with the controls floating above the video. Subtitles render on the video. If the control bar does not appear, press Esc or use separate window.",
+        "Keeps HDR inside Pier with the controls floating above the video. Subtitles render on the video. If the control bar does not appear, press Esc or use separate window.",
       ),
       experimental: true,
     },

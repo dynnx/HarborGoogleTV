@@ -781,7 +781,7 @@ const CATS = [
           "<[sS][cC][rR][iI][pP][tT]\\b[^>]*\\b[sS][rR][cC]\\s*=\\s*[\\x22']?\\s*(?:(?:[hH][tT][tT][pP]s?:)?//|[dD][aA][tT][aA]:)",
         combineWith: null,
         rationale:
-          "A <script src> pointing at a remote/data URL loads attacker code into Harbor's CSP-null WebView.",
+          "A <script src> pointing at a remote/data URL loads attacker code into Pier's CSP-null WebView.",
       },
       {
         name: "html-inline-script-2",
@@ -829,7 +829,7 @@ const CATS = [
           "\\b[oO][nN][a-zA-Z]+\\s*=\\s*([\\x22'])(?:(?!\\1).)*?(?:fetch\\s*\\(|XMLHttpRequest|new\\s+WebSocket|\\beval\\s*\\(|new\\s+Function|document\\.cookie|sendBeacon\\s*\\()",
         combineWith: null,
         rationale:
-          "An inline event handler whose body invokes a network or code-exec primitive = self-complete exfil/RCE in Harbor's privileged context.",
+          "An inline event handler whose body invokes a network or code-exec primitive = self-complete exfil/RCE in Pier's privileged context.",
       },
       {
         name: "html-inline-handler-exturl",

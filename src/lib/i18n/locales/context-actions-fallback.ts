@@ -131,8 +131,8 @@ const contextActionsFallback: Record<string, string> = {
     "{watched} of {total} released episodes known watched",
   "Could not check watched status: {providers}": "Could not check watched status: {providers}",
   "Delete local copy only": "Delete local copy only",
-  "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
-    "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
+  "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
+    "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
   "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
     "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.",
   "Retry account check": "Retry account check",
@@ -149,7 +149,7 @@ const contextActionsFallback: Record<string, string> = {
     "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.",
   "Updated: {providers}.": "Updated: {providers}.",
   "No changes were made.": "No changes were made.",
-  "Harbor watchlist cache": "Harbor watchlist cache",
+  "Pier watchlist cache": "Pier watchlist cache",
   "Stremio cleared this title's history for the previous account. The active profile or account changed; the current view was kept.":
     "Stremio cleared this title's history for the previous account. The active profile or account changed; the current view was kept.",
   "Simkl removal also deletes watched history. Manage this title in Simkl.":
@@ -384,8 +384,8 @@ const contextActionsFallback: Record<string, string> = {
   "Refresh history": "Refresh history",
   "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}":
     "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}",
-  "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.":
-    "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.",
+  "Remove {count} PDF print records from Downloads? Pier did not save these PDF files.":
+    "Remove {count} PDF print records from Downloads? Pier did not save these PDF files.",
   "Remove @{handle} from your friends?": "Remove @{handle} from your friends?",
   "Remove friend…": "Remove friend…",
   'Remove from "{name}"': 'Remove from "{name}"',
@@ -508,8 +508,8 @@ const contextActionsFallback: Record<string, string> = {
   "This image source is not supported.": "This image source is not supported.",
   "This item is no longer available.": "This item is no longer available.",
   "This item is no longer in the source.": "This item is no longer in the source.",
-  "This item opened a PDF print dialog; Harbor has no saved file to open.":
-    "This item opened a PDF print dialog; Harbor has no saved file to open.",
+  "This item opened a PDF print dialog; Pier has no saved file to open.":
+    "This item opened a PDF print dialog; Pier has no saved file to open.",
   "This page is already refreshing.": "This page is already refreshing.",
   "This page refresh is no longer available.": "This page refresh is no longer available.",
   "This removes the collection and its title memberships.":
@@ -550,8 +550,8 @@ const contextActionsFallback: Record<string, string> = {
   "This home-server copy is no longer available.": "This home-server copy is no longer available.",
   "Open the menu again to continue playback.": "Open the menu again to continue playback.",
   "Playback continuation is already opening.": "Playback continuation is already opening.",
-  "Local playback requires the Harbor desktop application.":
-    "Local playback requires the Harbor desktop application.",
+  "Local playback requires the Pier desktop application.":
+    "Local playback requires the Pier desktop application.",
   "The last video file could not be accessed.": "The last video file could not be accessed.",
   "Last playback changed. Open the menu again.": "Last playback changed. Open the menu again.",
   "This playback has finished. Choose Play from beginning to restart it.":

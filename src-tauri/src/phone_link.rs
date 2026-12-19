@@ -377,7 +377,7 @@ pub async fn harbor_link_ask(
 ) -> Result<HarborReply, String> {
     let address: IpAddr = host.parse().map_err(|_| "Not an address.".to_string())?;
     if !is_local(address) || !path.starts_with("/remote/v1/") {
-        return Err("Only another Harbor at home can be asked.".to_string());
+        return Err("Only another Pier at home can be asked.".to_string());
     }
     let client = reqwest::Client::builder()
         .no_proxy()
@@ -402,7 +402,7 @@ pub async fn harbor_link_ask(
     let mut read = Vec::new();
     while let Some(part) = reply.chunk().await.map_err(|e| e.to_string())? {
         if read.len() + part.len() > MAX_REPLY {
-            return Err("That answer is too long for Harbor.".to_string());
+            return Err("That answer is too long for Pier.".to_string());
         }
         read.extend_from_slice(&part);
     }

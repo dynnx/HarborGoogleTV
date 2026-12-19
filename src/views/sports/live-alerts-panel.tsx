@@ -49,7 +49,7 @@ export function LiveAlertsPanel({ onWatch }: { onWatch: (stream: EsportsStream) 
     toggleLiveAlert(channel, live.get(channel.login));
     setNotice(
       adding && !(await ensureDesktopNotifyPermission())
-        ? t("Allow notifications for Harbor in your system settings to receive these.")
+        ? t("Allow notifications for Pier in your system settings to receive these.")
         : "",
     );
   };
@@ -70,7 +70,7 @@ export function LiveAlertsPanel({ onWatch }: { onWatch: (stream: EsportsStream) 
       <div className="ea-board-heading">
         <div>
           <h3>{t("Live alerts")}</h3>
-          <p>{t("A notification when a Twitch channel goes live, while Harbor is open.")}</p>
+          <p>{t("A notification when a Twitch channel goes live, while Pier is open.")}</p>
         </div>
         <form className="ea-filters" onSubmit={add}>
           <label>

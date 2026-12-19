@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "A questo indirizzo non c'è nessun feed di libri o fumetti",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Questo account non può farlo. Chiedi a chi gestisce il server.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Questo indirizzo porta Harbor altrove. Usa l'indirizzo su cui finisce il tuo browser.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Questo indirizzo porta Pier altrove. Usa l'indirizzo su cui finisce il tuo browser.",
   "This feed needs no sign-in":
     "Questo feed non richiede l'accesso",
   "This library is empty.":
     "Questa libreria è vuota.",
   "This server asks for a username and password":
     "Questo server richiede nome utente e password",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Per usare un server di casa tua, aggiungi {address} a HARBOR_ALLOW_HOSTS nelle impostazioni di Harbor Server e riavvialo.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Per usare un server di casa tua, aggiungi {address} a HARBOR_ALLOW_HOSTS nelle impostazioni di Pier Server e riavvialo.",
   "Use a username and password instead":
     "Usa invece nome utente e password",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "La tua chiave è in Kavita, in Impostazioni, Chiave API.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "I tuoi manga e fumetti compaiono in Manga e i tuoi libri in eBook",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "La tua password serve solo per accedere. Harbor non la conserva.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "La tua password serve solo per accedere. Pier non la conserva.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Il tuo accesso è scaduto. Accedi di nuovo in Impostazioni.",
 };

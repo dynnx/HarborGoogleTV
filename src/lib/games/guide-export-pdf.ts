@@ -129,7 +129,7 @@ export async function createGuidePdf(
   const source = item.source === "pcwiki" ? "PCGamingWiki" : "Steam Community";
   const content: Content[] = [
     {
-      text: `HARBOR  /  ${game}`,
+      text: `PIER  /  ${game}`,
       fontSize: 9,
       bold: true,
       color: "#666c71",
@@ -252,7 +252,7 @@ export async function createGuidePdf(
     pageMargins: [48, 48, 48, 50],
     content,
     defaultStyle: { font: "Roboto", fontSize: 10.5, lineHeight: 1.3, color: "#20272d" },
-    info: { title: article.title, author, subject: game, creator: "Harbor" },
+    info: { title: article.title, author, subject: game, creator: "Pier" },
     header: (page) =>
       page === 1
         ? null
@@ -264,7 +264,7 @@ export async function createGuidePdf(
           },
     footer: (page, count) => ({
       columns: [
-        { text: "HARBOR", width: "*" },
+        { text: "PIER", width: "*" },
         { text: `${page} / ${count}`, alignment: "right" },
       ],
       margin: [48, 18, 48, 0],

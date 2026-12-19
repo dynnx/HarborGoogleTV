@@ -50,7 +50,7 @@ function requirePolicy() {
   };
 }
 
-test("View image recovers from plugin-http 400 through Harbor's bounded image fetch", async () => {
+test("View image recovers from plugin-http 400 through Pier's bounded image fetch", async () => {
   const fixture = setup(400);
   const result = await fixture.loadContextImage({ src: "https://cdn.atsu.moe/cover.jpg" });
   assert.deepEqual(result.bytes, png);

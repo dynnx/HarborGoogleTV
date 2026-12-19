@@ -24,8 +24,8 @@ const smartPicture: Record<string, string> = {
     "Um upscaler neural mais leve. Funciona na maioria das placas de vídeo.",
   "The full chain. Needs a strong graphics card.":
     "A cadeia completa. Precisa de uma placa de vídeo potente.",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
-    "O Harbor escolhe sozinho os shaders para cada vídeo: um conjunto para anime e outro para filmes e séries, de acordo com a resolução do vídeo.",
+  "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+    "O Pier escolhe sozinho os shaders para cada vídeo: um conjunto para anime e outro para filmes e séries, de acordo com a resolução do vídeo.",
   "Enable Smart picture": "Ativar Imagem inteligente",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":
     "Baixa uma única vez os arquivos de shader necessários. Suas escolhas de Anime4K e de shaders ficam em pausa enquanto isto estiver ativado.",

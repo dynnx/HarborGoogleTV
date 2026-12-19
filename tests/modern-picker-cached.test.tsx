@@ -663,7 +663,7 @@ test("a web page is under no choice of Availability, whatever its text says", ()
   const pages = groupsOf(([, stream]) => !!stream.externalUrl);
   const shown = () => pages.filter((group) => rows().map(groupOf).includes(group));
   const signs = sent.filter((_, i) => pages.includes(KINDS[i][0])).map((s) => s.cached);
-  assert.deepEqual(signs, [{}, { tb: true }], "what Harbor reads in their texts");
+  assert.deepEqual(signs, [{}, { tb: true }], "what Pier reads in their texts");
   return inPage(sent, { debrids: KEYS }, async (page) => {
     assert.deepEqual(shown(), pages);
     await act(() => button("More filters")!.click());
@@ -718,7 +718,7 @@ test("the rows, the count, Cached only and the Availability filter mean the same
   }
 });
 
-test("without a debrid in Harbor the same sources are cached", async () => {
+test("without a debrid in Pier the same sources are cached", async () => {
   for (const [what, sent, asked, left, direct = left] of states()) {
     for (const streamMode of MODES) {
       const expected = { both: left, addons: direct, p2p: [] }[streamMode];

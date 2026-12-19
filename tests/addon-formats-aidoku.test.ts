@@ -224,18 +224,18 @@ test("a source that never finishes is stopped, and the next call gets a fresh st
 });
 
 test("archives that are too large are refused before and while they unpack", () => {
-  assert.throws(() => openAix(new Uint8Array(MAX_ARCHIVE + 1)), /more than Harbor allows/);
+  assert.throws(() => openAix(new Uint8Array(MAX_ARCHIVE + 1)), /more than Pier allows/);
   const bomb = aix({
     "source.json": JSON.stringify(SOURCE_JSON),
     "main.wasm": new Uint8Array(40_000_000),
   });
   assert.ok(bomb.length < 100_000);
-  assert.throws(() => openAix(bomb), /more than Harbor allows/);
+  assert.throws(() => openAix(bomb), /more than Pier allows/);
   // The same file claiming to be tiny.
   const view = new DataView(bomb.buffer, bomb.byteOffset);
   for (let i = 0; i < bomb.length - 4; i++)
     if (view.getUint32(i, true) === 0x02014b50) view.setUint32(i + 24, 10, true);
-  assert.throws(() => openAix(bomb), /more than Harbor allows/);
+  assert.throws(() => openAix(bomb), /more than Pier allows/);
 });
 
 test("damaged archives and other files are refused", () => {

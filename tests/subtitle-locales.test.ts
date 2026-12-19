@@ -10,11 +10,11 @@ const TEXTS = [
   ],
   [
     "components/player/subtitle-menu/menu-body.tsx",
-    "Harbor sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
+    "Pier sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
   ],
   [
     "views/big-picture/player/bp-player-subtitles.tsx",
-    "Harbor sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
+    "Pier sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
   ],
 ];
 

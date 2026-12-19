@@ -43,7 +43,7 @@ test("download confirmation binds actor, exact copy and file scope, not progress
   );
   assert.equal(ran, 0);
 });
-test("print receipts cannot claim to delete a PDF Harbor never saved", () => {
+test("print receipts cannot claim to delete a PDF Pier never saved", () => {
   const receipt = downloadConfirmation(
     [{ ...file, kind: "ebook", format: "pdf" }],
     "delete",

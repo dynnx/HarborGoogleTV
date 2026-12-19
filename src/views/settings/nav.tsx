@@ -563,7 +563,7 @@ const NAV_GROUPS: Array<{ heading: string | null; items: NavItem[] }> = [
     items: [
       {
         id: "relay",
-        label: "Harbor Relay",
+        label: "Pier Relay",
         Icon: IconRelay,
         keywords: ["together", "watch party", "p2p", "host", "share"],
       },
@@ -1336,10 +1336,10 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbors on your network",
+    label: "Pier apps on your network",
     section: "tv",
     tab: "devices",
-    anchorTitle: "Harbors on your network",
+    anchorTitle: "Pier apps on your network",
     keywords: [
       "devices",
       "instances",
@@ -2305,9 +2305,9 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbor on other devices (web app)",
+    label: "Pier on other devices (web app)",
     section: "remotes",
-    anchorTitle: "Harbor on other devices",
+    anchorTitle: "Pier on other devices",
     keywords: [
       "harbor in browser",
       "web ui",
@@ -3092,7 +3092,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Watch Together relay",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Pier Relay",
     keywords: [
       "friends",
       "with friends",
@@ -3351,7 +3351,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   },
 
   {
-    label: "Harbor identity (avatar / color)",
+    label: "Pier identity (avatar / color)",
     section: "account",
     tab: "you",
     anchorTitle: "Your profile",
@@ -3599,7 +3599,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["theme", "appearance", "recolor", "fonts", "poster size", "wallpaper", "customize"],
   },
   {
-    label: "Harbor identity",
+    label: "Pier identity",
     section: "account",
     tab: "you",
     anchorTitle: "Your profile",
@@ -4399,7 +4399,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["open profile", "trakt profile", "view profile", "my trakt", "profile page"],
   },
   {
-    label: "Use my Trakt avatar as my Harbor avatar",
+    label: "Use my Trakt avatar as my Pier avatar",
     section: "trackers",
     tab: "trakt",
     anchorTitle: "Your Trakt account",
@@ -4484,7 +4484,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["anilist sync", "episode progress", "auto update", "forward only", "tracking"],
   },
   {
-    label: "Use my AniList avatar as my Harbor avatar",
+    label: "Use my AniList avatar as my Pier avatar",
     section: "trackers",
     tab: "anilist",
     anchorTitle: "Tracking what you watch",
@@ -4593,7 +4593,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["open profile", "simkl profile", "view profile", "profile page", "my simkl"],
   },
   {
-    label: "Use my Simkl avatar as my Harbor avatar",
+    label: "Use my Simkl avatar as my Pier avatar",
     section: "trackers",
     tab: "simkl",
     anchorTitle: "Connected",
@@ -4704,9 +4704,9 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["logout", "disconnect", "sign out letterboxd", "unlink", "full mode"],
   },
   {
-    label: "Harbor Relay",
+    label: "Pier Relay",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Pier Relay",
     keywords: [
       "relay",
       "watch together",
@@ -4744,13 +4744,13 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Enter an existing relay URL:",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Pier Relay",
     keywords: ["relay url", "wss", "workers.dev", "custom relay", "paste url", "save"],
   },
   {
     label: "Test relay connection",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Pier Relay",
     keywords: ["test connection", "run test", "ping", "health", "reachable", "verify relay"],
   },
   {
@@ -4792,7 +4792,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Documentation: run your own relay",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Pier Relay",
     keywords: ["docs", "documentation", "guide", "run your own", "instructions"],
   },
   {
@@ -5214,7 +5214,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbor in your browser",
+    label: "Pier in your browser",
     section: "p2p",
     tab: "server",
     anchorTitle: "Your streaming server address",
@@ -5830,7 +5830,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Embed mpv inside Harbor window",
+    label: "Embed mpv inside Pier window",
     section: "player",
     tab: "engine",
     anchorTitle: "mpv window",
@@ -7575,17 +7575,17 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Harbor cursor",
+    label: "Pier cursor",
     section: "theme",
     tab: "interface",
-    anchorTitle: "Harbor cursor",
+    anchorTitle: "Pier cursor",
     keywords: ["cursor", "mouse", "pointer", "anchor", "مؤشر", "ماوس", "مرساة"],
   },
   {
-    label: "Harbor cursor size",
+    label: "Pier cursor size",
     section: "theme",
     tab: "interface",
-    anchorTitle: "Harbor cursor",
+    anchorTitle: "Pier cursor",
     keywords: ["mouse cursor size", "pointer size", "anchor size", "حجم المؤشر", "حجم الماوس"],
   },
   {
@@ -8245,7 +8245,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["pause on focus loss", "alt tab pause", "unfocused pause", "another window"],
   },
   {
-    label: "Catch stremio:// install links inside Harbor",
+    label: "Catch stremio:// install links inside Pier",
     section: "account",
     tab: "stremio",
     anchorTitle: "Stremio install links",
@@ -8411,7 +8411,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["version", "build info", "bug email", "app version", "desktop or web"],
   },
   {
-    label: "Get Harbor for desktop",
+    label: "Get Pier for desktop",
     section: "advanced",
     tab: "about",
     keywords: ["download desktop app", "desktop version", "web limitations", "install harbor"],
@@ -8557,7 +8557,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Home style (Harbor curated / Classic Stremio)",
+    label: "Home style (Pier curated / Classic Stremio)",
     section: "library",
     tab: "home",
     anchorTitle: "Home layout",
@@ -9144,7 +9144,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Relay version status",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Pier Relay",
     keywords: [
       "relay version",
       "outdated",
@@ -9157,7 +9157,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Download relay documentation",
     section: "relay",
-    anchorTitle: "Harbor Relay",
+    anchorTitle: "Pier Relay",
     keywords: ["download docs", "export documentation", "pdf", "txt", "json", "save docs", "print"],
   },
   {
@@ -10726,7 +10726,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["big picture button", "tv mode button", "hide big picture", "ten foot"],
   },
   {
-    label: "Keep controlling Harbor in the background",
+    label: "Keep controlling Pier in the background",
     section: "controllers",
     tab: "setup",
     anchorTitle: "Controller support",
@@ -10816,9 +10816,9 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["scroll trailer", "trailer on scroll", "autoplay trailer", "hero trailer"],
   },
   {
-    label: "Serve Harbor on your network",
+    label: "Serve Pier on your network",
     section: "remotes",
-    anchorTitle: "Harbor on other devices",
+    anchorTitle: "Pier on other devices",
     keywords: [
       "lan",
       "network",

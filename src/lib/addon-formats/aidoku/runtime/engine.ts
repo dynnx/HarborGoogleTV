@@ -201,7 +201,7 @@ export class AidokuEngine {
     if (trouble) return unanswered(trouble);
     if (host.missing.size)
       return new Error(
-        `This source needs something Harbor doesn't have (${[...host.missing].join(", ")})`,
+        `This source needs something Pier doesn't have (${[...host.missing].join(", ")})`,
       );
     if (e instanceof SourceError) return e.code === -1 && e.message ? new Error(e.message) : e;
     const hint = host.messages[host.messages.length - 1];
@@ -402,8 +402,8 @@ export class AidokuEngine {
     const urls = pages.flatMap((p) => (p.kind === "url" ? [p] : []));
     if (!urls.length && pages.length) {
       if (pages.some((p) => p.kind === "text"))
-        throw new Error("This chapter is text. Harbor's manga reader shows pictures only");
-      throw new Error("This chapter comes as a file Harbor can't open yet");
+        throw new Error("This chapter is text. Pier's manga reader shows pictures only");
+      throw new Error("This chapter comes as a file Pier can't open yet");
     }
     const process = await this.offers("process_page_image");
     const asks = await this.offers("get_image_request");

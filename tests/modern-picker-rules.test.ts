@@ -151,7 +151,7 @@ test("resolutions sort from 4K down to SD, and back", () => {
   ]);
 });
 
-test("a resolution Harbor could not read stays last both ways", () => {
+test("a resolution Pier could not read stays last both ways", () => {
   const unread = read({ name: "Addon", title: "Some Show 04" });
   const missing = mk({ resolution: undefined });
   const low = mk({ resolution: "480p" });
@@ -161,7 +161,7 @@ test("a resolution Harbor could not read stays last both ways", () => {
   assert.deepEqual(sortModern(list, by("resolution", "asc")), [low, high, unread, missing]);
 });
 
-test("a resolution counts as not read exactly where Harbor shows no quality label", () => {
+test("a resolution counts as not read exactly where Pier shows no quality label", () => {
   const sources = [
     read({ name: "Addon", title: "Some Show 04" }),
     read({ name: "Addon", title: "Some.Show.S01E04.DVDRip.XviD-GRP.avi" }),
@@ -237,7 +237,7 @@ test("only a resolution that the label alone says, and only one, stands for one 
   assert.equal(
     knownResolution(read({ name: "Addon 4K", title: "Some.Show.S01E04.1080p.mkv" })),
     "1080p",
-    "what Harbor read stays",
+    "what Pier read stays",
   );
   const page = { ...unread({ name: "Addon 4K" }), url: undefined, externalUrl: "https://a.test" };
   assert.equal(knownResolution(page), null, "a web page has none");
@@ -278,7 +278,7 @@ test("a number elsewhere in the add-on's texts has to be the one that its label 
 
 test("SD is no answer where the add-on's own text names a resolution that nobody read", () => {
   for (const name of ["Addon 1440p", "✨ QHD", "💿 HD", "Addon 2K", "Addon 8K", "Addon 4320p"]) {
-    assert.equal(knownResolution(unread({ name })), null, `${name}: Harbor has no such value`);
+    assert.equal(knownResolution(unread({ name })), null, `${name}: Pier has no such value`);
   }
   const title = "🎥 WEB-DL 🎞️ HEVC";
   assert.equal(knownResolution(unread({ title: `${title}\n🎬 1080p` })), null);
@@ -289,7 +289,7 @@ test("SD is no answer where the add-on's own text names a resolution that nobody
   }
 });
 
-test("SD stays where the add-on names none, or one that Harbor calls SD", () => {
+test("SD stays where the add-on names none, or one that Pier calls SD", () => {
   for (const name of [
     "Addon",
     "Addon SD",
@@ -417,7 +417,7 @@ test("Atmos comes on top of DD+ and TrueHD where one of the source's texts says 
   assert.equal(hasAtmos(read(label)), true);
   const own = { ...label, name: "Atmos Films 4K", addonName: "Atmos Films" };
   assert.equal(hasAtmos(read(own)), false, "the add-on's own name says it of none");
-  assert.equal(hasAtmos(read({ ...own, title: "A.Film.2020.Atmos.mkv" })), true, "Harbor read it");
+  assert.equal(hasAtmos(read({ ...own, title: "A.Film.2020.Atmos.mkv" })), true, "Pier read it");
 });
 
 test("a source with Atmos on top counts under both in the audio codec filter", () => {
@@ -959,7 +959,7 @@ test("most seeders is not said without the lead, or without anyone to lead", () 
   assert.deepEqual(seeding(mk({ url: "u", seeders: 0 }), [mk({ seeders: 0 })]), []);
 });
 
-test("most seeders is not said for a resolution Harbor could not read", () => {
+test("most seeders is not said for a resolution Pier could not read", () => {
   const unread = read({ name: "Addon", title: "Some Show 04\n👤 50" });
   assert.equal(unread.seeders, 50);
   assert.deepEqual(seeding(unread, [read({ name: "Addon", title: "Some Show 04\n👤 5" })]), []);
@@ -1204,7 +1204,7 @@ test("a web address is no group, wherever in the name it stands", async () => {
   }
   const anime = file("[Oploverz.com] Show - 04 [1080p].mkv");
   await enhanceAnimeStreams([anime]);
-  assert.equal(anime.releaseGroup, "Oploverz.com", "what Harbor reads has changed");
+  assert.equal(anime.releaseGroup, "Oploverz.com", "what Pier reads has changed");
   assert.equal(sourceTitle(anime).kind, "file");
 });
 

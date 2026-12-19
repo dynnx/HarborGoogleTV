@@ -34,5 +34,5 @@ export const HARBOR_RELAY_BASE = resolveBase(
 
 export const HARBOR_DISCORD_INVITE = resolveBase(
   import.meta.env.VITE_HARBOR_DISCORD_INVITE,
-  "https://discord.gg/harbor",
+  "https://discord.gg/XyCFpTjRcE",
 );

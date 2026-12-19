@@ -66,7 +66,7 @@ const PAGE_LABELS: Record<string, string> = {
   "webhooks.destinations": "Notification destinations",
   "webhooks.what": "Notification sources",
   "webhooks.rules": "Notification rules",
-  "relay.status": "Harbor Relay",
+  "relay.status": "Pier Relay",
   "relay.manage": "Manage relay",
   "advanced.system": "Startup & system",
   "advanced.repair": "Repair & diagnostics",

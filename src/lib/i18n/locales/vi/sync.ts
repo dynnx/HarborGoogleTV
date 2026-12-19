@@ -125,16 +125,16 @@ const sync: Record<string, string> = {
   "Open Stremio registration": "Mở trang đăng ký Stremio",
   "to bring in your library.": "để nhập thư viện của bạn.",
   "Bring your lists with you": "Mang theo các danh sách của bạn",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "Hiển thị danh sách AniList của bạn dưới dạng các hàng trên trang Anime, đồng bộ tiến độ xem khi bạn xem xong các tập và dùng ảnh đại diện AniList làm ảnh Harbor. Miễn phí tại anilist.co.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Pier photo. Free at anilist.co.":
+    "Hiển thị danh sách AniList của bạn dưới dạng các hàng trên trang Anime, đồng bộ tiến độ xem khi bạn xem xong các tập và dùng ảnh đại diện AniList làm ảnh Pier. Miễn phí tại anilist.co.",
   "Disconnect AniList? Your lists will stop showing on the Anime page until you reconnect.":
     "Ngắt kết nối AniList? Danh sách của bạn sẽ không còn hiển thị trên trang Anime cho đến khi bạn kết nối lại.",
   "1 day ago": "1 ngày trước",
   "{count} days ago": "{count} ngày trước",
   "1 month ago": "1 tháng trước",
   "{count} months ago": "{count} tháng trước",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Đồng bộ và theo dõi phim, phim bộ và anime trên mọi dịch vụ bạn dùng. Harbor đánh dấu nội dung bạn xem xong là đã xem trên Simkl và đồng bộ danh sách dự định xem. Miễn phí tại simkl.com.",
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    "Đồng bộ và theo dõi phim, phim bộ và anime trên mọi dịch vụ bạn dùng. Pier đánh dấu nội dung bạn xem xong là đã xem trên Simkl và đồng bộ danh sách dự định xem. Miễn phí tại simkl.com.",
 };
 
 export default sync;

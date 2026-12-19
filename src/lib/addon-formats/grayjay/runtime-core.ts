@@ -285,7 +285,7 @@ function createRuntime(host, scriptText, meta) {
 
   function spend(budget, count) {
     budget.requests += count;
-    if (budget.requests > maxRequests) throw new Error("This site asked for too many pages at once, so Harbor stopped it.");
+    if (budget.requests > maxRequests) throw new Error("This site asked for too many pages at once, so Pier stopped it.");
   }
 
   function fetchMissing(records, missing, budget) {
@@ -407,7 +407,7 @@ function createRuntime(host, scriptText, meta) {
       if (!done) { w.dead = true; await fetchMissing(session.records, w.missing, budget); }
     }
     while (!done) {
-      if (++budget.rounds > maxRounds) throw new Error("This site asked for too many pages in a row, so Harbor stopped it.");
+      if (++budget.rounds > maxRounds) throw new Error("This site asked for too many pages in a row, so Pier stopped it.");
       w = makeWorld(session.records);
       var steps = session.journal.concat([entry]), value;
       for (var i = 0; i < steps.length; i++) {
@@ -572,7 +572,7 @@ function createRuntime(host, scriptText, meta) {
     return {
       kind: kind, url: url, name: str(s.name), width: num(s.width) || 0, height: num(s.height) || 0, bitrate: num(s.bitrate) || 0, container: str(s.container),
       codec: str(s.codec), duration: num(s.duration) || 0, language: str(s.language), priority: s.priority === true, original: s.original === true, headers: headers,
-      // Harbor's player fetches streams itself, so a source that insists on fetching through the plugin may not play.
+      // Pier's player fetches streams itself, so a source that insists on fetching through the plugin may not play.
       throughPlugin: typeof s.getRequestExecutor === "function" || s.hasRequestExecutor === true,
       // The site only answers a connection that looks exactly like a browser's, which no player here can do.
       needsBrowser: browser

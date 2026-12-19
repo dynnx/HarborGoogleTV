@@ -13,14 +13,14 @@ const pickerModern: Record<string, string> = {
   "No source matches these filters.": "Không có nguồn nào khớp với các bộ lọc này.",
   "None of the {n} sources match these filters.":
     "Không có nguồn nào trong số {n} nguồn khớp với các bộ lọc này.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "Lựa chọn của Harbor là {name}, {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "Với các bộ lọc này, lựa chọn của Harbor là {name}, {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Lựa chọn của Harbor đến từ {addon}, {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Với các bộ lọc này, lựa chọn của Harbor đến từ {addon}, {resolution}, {size}.",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "Lựa chọn của Pier là {name}, {resolution}, {size}.",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "Với các bộ lọc này, lựa chọn của Pier là {name}, {resolution}, {size}.",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Lựa chọn của Pier đến từ {addon}, {resolution}, {size}.",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Với các bộ lọc này, lựa chọn của Pier đến từ {addon}, {resolution}, {size}.",
   "unknown quality": "chất lượng không xác định",
   "size unknown": "kích thước không xác định",
   "Played last time.": "Đã phát lần trước.",
@@ -37,7 +37,7 @@ const pickerModern: Record<string, string> = {
   "A batch.": "Bản trọn bộ.",
   "With {first} and {second}.": "Có {first} và {second}.",
   "With {format}.": "Có {format}.",
-  "In Harbor ranking order.": "Theo thứ tự xếp hạng của Harbor.",
+  "In Pier ranking order.": "Theo thứ tự xếp hạng của Pier.",
   "In addon order.": "Theo thứ tự tiện ích bổ sung.",
   "In Watch Together order, the host's source first.":
     "Theo thứ tự Xem cùng nhau, nguồn của chủ phòng đứng đầu.",
@@ -50,20 +50,20 @@ const pickerModern: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Sắp xếp theo seeder, ít nhất trước.",
   "Sorted by size, largest first.": "Sắp xếp theo kích thước, lớn nhất trước.",
   "Sorted by size, smallest first.": "Sắp xếp theo kích thước, nhỏ nhất trước.",
-  "Back to Harbor ranking": "Quay lại xếp hạng của Harbor",
+  "Back to Pier ranking": "Quay lại xếp hạng của Pier",
   "Back to addon order": "Quay lại thứ tự tiện ích bổ sung",
   "Back to Watch Together order": "Quay lại thứ tự Xem cùng nhau",
   "The list has changed.": "Danh sách đã thay đổi.",
   Seeders: "Seeder",
-  "Harbor's pick": "Lựa chọn của Harbor",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern đặt hình ảnh và bộ lọc ở bên cạnh, còn mọi nguồn nằm trong một danh sách mà bạn sắp xếp bằng tiêu đề cột.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "Trong Harbor Modern, tùy chọn này hiển thị đầy đủ tên tệp, và toàn bộ mô tả của tiện ích ở nơi không có tên tệp.",
+  "Pier's pick": "Lựa chọn của Pier",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "Pier Modern đặt hình ảnh và bộ lọc ở bên cạnh, còn mọi nguồn nằm trong một danh sách mà bạn sắp xếp bằng tiêu đề cột.",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "Trong Pier Modern, tùy chọn này hiển thị đầy đủ tên tệp, và toàn bộ mô tả của tiện ích ở nơi không có tên tệp.",
   "Artwork behind the picker": "Hình nền phía sau trình chọn",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "Làm hình ảnh của tựa phim hiện dần phía sau toàn bộ trình chọn. Chỉ áp dụng cho Harbor Modern.",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "Làm hình ảnh của tựa phim hiện dần phía sau toàn bộ trình chọn. Chỉ áp dụng cho Pier Modern.",
 };
 
 export default pickerModern;

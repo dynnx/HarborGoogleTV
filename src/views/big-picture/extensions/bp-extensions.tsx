@@ -236,7 +236,7 @@ export function BpExtensions() {
       <BpRoom
         title={t("Extensions")}
         note={t(
-          "Extensions find films, shows, manga and books on websites Harbor does not know. Harbor comes with none. They are made by other people and run here apart from the rest of Harbor.",
+          "Extensions find films, shows, manga and books on websites Pier does not know. Pier comes with none. They are made by other people and run here apart from the rest of Pier.",
         )}
         status={work.status}
         hidden={!!listed || !!setting || servers}
@@ -373,7 +373,7 @@ export function BpExtensions() {
             </p>
             <p className={studio ? `${NOTE} mb-[clamp(8px,1.2vh,16px)]` : NOTE}>
               {t(
-                "Links made for Harbor, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.",
+                "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.",
               )}
             </p>
             <BpActionRow
@@ -474,7 +474,7 @@ export function BpExtensions() {
             width="760px"
             title={t("Add from this address?")}
             body={t(
-              "{addresses}\n\nHarbor did not make it and has not checked it. Only go on if you trust the people behind it.",
+              "{addresses}\n\nPier did not make it and has not checked it. Only go on if you trust the people behind it.",
               { addresses: trusting.join("\n") },
             )}
             cancelLabel={t("Cancel")}

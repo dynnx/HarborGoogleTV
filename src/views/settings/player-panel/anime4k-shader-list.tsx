@@ -108,7 +108,7 @@ export function Anime4kShaderList() {
     <SettingGroup label={t("Anime4K presets")}>
       <p className={`max-w-[70ch] ${ROW_DESC}`}>
         {t(
-          "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Harbor handles the shaders.",
+          "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Pier handles the shaders.",
         )}
       </p>
 
@@ -131,7 +131,7 @@ export function Anime4kShaderList() {
         <div className="flex flex-col gap-3">
           <p className={`max-w-[70ch] ${ROW_DESC}`}>
             {t(
-              "One-time setup downloads the shader pack (about 1 MB) into Harbor. No files to hunt down.",
+              "One-time setup downloads the shader pack (about 1 MB) into Pier. No files to hunt down.",
             )}
           </p>
           <button

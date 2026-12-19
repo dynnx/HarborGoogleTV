@@ -551,7 +551,7 @@ export function RemoteHostMount() {
                   sendToRemoteClient(clientId, {
                     t: "error",
                     code: "remote-update-required",
-                    message: "Refresh the Harbor remote page to update the reader controls.",
+                    message: "Refresh the Pier remote page to update the reader controls.",
                   });
                 } else {
                   // The old bundle understands only the pairing alert. Stop its

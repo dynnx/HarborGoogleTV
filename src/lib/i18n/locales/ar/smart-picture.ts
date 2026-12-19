@@ -23,8 +23,8 @@ const smartPicture: Record<string, string> = {
   "A lighter neural upscaler. Runs on most graphics cards.":
     "مُحسِّن دقة عصبي أخف. يعمل على معظم البطاقات الرسومية.",
   "The full chain. Needs a strong graphics card.": "السلسلة الكاملة. تحتاج إلى بطاقة رسومية قوية.",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
-    "يختار Harbor المظللات لكل فيديو بنفسه: مجموعة للأنمي وأخرى للأفلام والمسلسلات، بما يناسب دقة الفيديو.",
+  "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+    "يختار Pier المظللات لكل فيديو بنفسه: مجموعة للأنمي وأخرى للأفلام والمسلسلات، بما يناسب دقة الفيديو.",
   "Enable Smart picture": "تفعيل الصورة الذكية",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":
     "ينزّل ملفات المظللات التي يحتاجها مرة واحدة. تتوقف اختياراتك الخاصة لـ Anime4K والمظللات مؤقتًا ما دام هذا الخيار مفعّلًا.",

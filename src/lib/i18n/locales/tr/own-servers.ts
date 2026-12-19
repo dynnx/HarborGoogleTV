@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "Bu adreste kitap veya çizgi roman akışı yok",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Bu hesabın buna izni yok. Sunucuyu yöneten kişiye sor.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Bu adres Harbor'ı başka bir yere yönlendiriyor. Tarayıcının vardığı adresi kullan.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Bu adres Pier'i başka bir yere yönlendiriyor. Tarayıcının vardığı adresi kullan.",
   "This feed needs no sign-in":
     "Bu akış için giriş gerekmiyor",
   "This library is empty.":
     "Bu kütüphane boş.",
   "This server asks for a username and password":
     "Bu sunucu kullanıcı adı ve parola istiyor",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Evindeki bir sunucuyu kullanmak için {address} adresini Harbor Server ayarlarında HARBOR_ALLOW_HOSTS'a ekle ve yeniden başlat.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Evindeki bir sunucuyu kullanmak için {address} adresini Pier Server ayarlarında HARBOR_ALLOW_HOSTS'a ekle ve yeniden başlat.",
   "Use a username and password instead":
     "Bunun yerine kullanıcı adı ve parola kullan",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Anahtarın Kavita'da Settings, API Key altında.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Mangaların ve çizgi romanların Manga'da, kitapların e-Kitaplar'da görünür",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Parolan yalnızca giriş yapmak için kullanılır. Harbor onu saklamaz.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Parolan yalnızca giriş yapmak için kullanılır. Pier onu saklamaz.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Oturumun sona erdi. Ayarlar'dan tekrar oturum aç.",
 };

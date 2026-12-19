@@ -28,8 +28,8 @@ const FILTER_TYPES = {
 };
 
 const ERROR_TEXT = {
-  Captcha: "The website wants to check that you are a person, so Harbor can't read it",
-  Cloudflare: "The website blocks apps like Harbor",
+  Captcha: "The website wants to check that you are a person, so Pier can't read it",
+  Cloudflare: "The website blocks apps like Pier",
   RateLimited: "The website is asking for a pause. Try again later",
   NotFound: "That page was not found",
   NovelNotFound: "That novel was not found",
@@ -146,7 +146,7 @@ export function makeRequire(web: Web, settings: Record<string, unknown>) {
       return "";
     }
   };
-  const fetchProto = () => Promise.reject(new Error("Harbor can't read this kind of answer"));
+  const fetchProto = () => Promise.reject(new Error("Pier can't read this kind of answer"));
   const modules: Record<string, unknown> = {
     cheerio,
     htmlparser2: { Parser },
@@ -186,6 +186,6 @@ export function makeRequire(web: Web, settings: Record<string, unknown>) {
       .replace(/^@\/lib\//, "@libs/")
       .replace(/\.js$/, "");
     if (Object.prototype.hasOwnProperty.call(modules, key)) return modules[key];
-    throw new Error(`This source needs something Harbor doesn't have (${name})`);
+    throw new Error(`This source needs something Pier doesn't have (${name})`);
   };
 }

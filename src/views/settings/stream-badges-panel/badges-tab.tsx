@@ -147,14 +147,14 @@ export function BadgesTab() {
       <Section
         title={t("Badge art")}
         subtitle={t(
-          "Every format badge Harbor can show on streams. Pick one to swap its art, hide it, or put it back. Changes apply everywhere badges appear.",
+          "Every format badge Pier can show on streams. Pick one to swap its art, hide it, or put it back. Changes apply everywhere badges appear.",
         )}
       >
         {overrideCount > 0 && (
           <SettingRow
             icon={<Palette size={18} strokeWidth={2} />}
             label={t("Badges you have changed")}
-            desc={t("{n} badges use art you picked instead of Harbor's default.", {
+            desc={t("{n} badges use art you picked instead of Pier's default.", {
               n: overrideCount,
             })}
           />

@@ -83,7 +83,7 @@ test("cold-start listening invites survive the watch provider mounting first", (
   assert.deepEqual(listen, [{ relayUrl: "wss://relay.example.test", roomCode: "LTABC234" }]);
 });
 
-test("Listen Along carries the public session ID into Harbor and rejects ambiguous invites", () => {
+test("Listen Along carries the public session ID into Pier and rejects ambiguous invites", () => {
   const sessionId = "5a28e411-6243-4de2-8828-03249824bc9b";
   const relayUrl = "wss://relay.example.test";
   const roomCode = "LTABC234";

@@ -8,7 +8,7 @@ export default {
   "games.download.relink.review": "Review file",
   "games.download.relink.saved": "Saved: {size}",
   "games.download.relink.note":
-    "Harbor will download the saved portion again to compare it before adding new data.",
+    "Pier will download the saved portion again to compare it before adding new data.",
   "games.download.relink.apply": "Update link and resume",
   "games.download.relink.working": "Updating link…",
   "games.download.relink.downloadingAndVerifying": "Downloading and verifying",
@@ -19,7 +19,7 @@ export default {
   "games.download.relink.verifyingFiles":
     "Verifying previously downloaded data ({count} files). Saved download progress is preserved.",
   "games.download.relink.single": "Select one file to replace this download link.",
-  "games.download.relink.native": "Restart Harbor with the latest build to update this link.",
+  "games.download.relink.native": "Restart Pier with the latest build to update this link.",
   "games.download.transfer_relink_mismatch":
     "Choose the same file, with the same name and size, to continue this download.",
   "games.download.center.content.patch": "Game update",

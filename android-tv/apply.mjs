@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Puts Harbor's Android TV parts into the project `pnpm android:init`
+// Puts Pier's Android TV parts into the project `pnpm android:init`
 // generates. src-tauri/gen is not committed, so run this after every init.
 // Safe to run again: each edit is skipped when it is already there.
 import { cpSync, readFileSync, writeFileSync } from "node:fs";
@@ -24,8 +24,18 @@ function edit(file, edits) {
 cpSync(join(here, "java"), join(main, "java/app/harbor"), { recursive: true });
 cpSync(join(here, "res"), join(main, "res"), { recursive: true });
 
+// The name under the icon, also in a project that was generated with another one.
+const strings = join(main, "res/values/strings.xml");
+writeFileSync(
+  strings,
+  readFileSync(strings, "utf8").replace(
+    /(<string name="(?:app_name|main_activity_title)">)[^<]*/g,
+    (_, tag) => tag + "Pier",
+  ),
+);
+
 edit(join(main, "AndroidManifest.xml"), [
-  // HarborUpdate.kt installs Harbor's own updates.
+  // HarborUpdate.kt installs Pier's own updates.
   [
     "REQUEST_INSTALL_PACKAGES",
     "    <application\n",

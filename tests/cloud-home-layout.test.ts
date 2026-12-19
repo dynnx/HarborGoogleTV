@@ -155,7 +155,7 @@ test("two web devices follow each other's edits, and a row of only one keeps its
   assert.equal(b.read(), a.read());
 });
 
-test("hiding one of Harbor's own rows reaches the other devices, and so does showing it again", () => {
+test("hiding one of Pier's own rows reaches the other devices, and so does showing it again", () => {
   const a = webDevice();
   const b = webDevice();
   const round = pair(a, b);

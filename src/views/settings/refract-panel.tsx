@@ -101,7 +101,7 @@ export function RefractPanel() {
   return (
     <Section
       title={t("Refract sync")}
-      subtitle={t("Sync watched history and Harbor watchlist changes with Refract.")}
+      subtitle={t("Sync watched history and Pier watchlist changes with Refract.")}
     >
       {!connected ? (
         <form onSubmit={connect} className="flex max-w-xl flex-col gap-3">
@@ -138,11 +138,11 @@ export function RefractPanel() {
         </form>
       ) : (
         <div className="flex flex-col gap-5">
-          <p className="text-[14px] text-ink">{t("Refract key saved in Harbor's secret store")}</p>
+          <p className="text-[14px] text-ink">{t("Refract key saved in Pier's secret store")}</p>
           <ToggleRow
             label={t("Sync watched history and watchlist")}
             sub={t(
-              "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.",
+              "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.",
             )}
             value={enabled}
             onChange={(value) => {
@@ -183,13 +183,13 @@ export function RefractPanel() {
             </select>
             <p className={ROW_DESC}>
               {t(
-                "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.",
+                "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.",
               )}
             </p>
           </div>
           <div className="flex flex-col gap-1">
             <p className="text-[14px] font-medium text-ink">
-              {t("Harbor → Refract Plan to Watch")}
+              {t("Pier → Refract Plan to Watch")}
             </p>
             <p className={ROW_DESC}>
               {t(

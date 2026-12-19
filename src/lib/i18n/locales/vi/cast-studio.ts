@@ -14,8 +14,8 @@ const castStudio: Record<string, string> = {
   "If the TV shows nothing or stops:": "Nếu TV không hiện gì hoặc dừng lại:",
   "Keep the TV and this computer on the same Wi-Fi or router.":
     "Để TV và máy tính này cùng một Wi-Fi hoặc bộ định tuyến.",
-  "Allow Harbor through the Windows firewall on private networks.":
-    "Cho phép Harbor qua tường lửa Windows trên mạng riêng.",
+  "Allow Pier through the Windows firewall on private networks.":
+    "Cho phép Pier qua tường lửa Windows trên mạng riêng.",
   "Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.":
     "Chọn MPEG-TS cho TV đời cũ, hoặc HLS cho TV box.",
   "Turn on Force conversion if the picture or sound is missing.":
@@ -86,8 +86,8 @@ const castStudio: Record<string, string> = {
   "Applying…": "Đang áp dụng…",
   "Converting {speed}×": "Đang chuyển đổi {speed}×",
   Direct: "Trực tiếp",
-  "The TV stopped answering. Harbor keeps looking for it.":
-    "TV đã ngừng phản hồi. Harbor vẫn đang tìm nó.",
+  "The TV stopped answering. Pier keeps looking for it.":
+    "TV đã ngừng phản hồi. Pier vẫn đang tìm nó.",
   "Playback stopped on the TV.": "Phát trên TV đã dừng.",
   "Resume on TV": "Tiếp tục trên TV",
   "Not responding": "Không phản hồi",

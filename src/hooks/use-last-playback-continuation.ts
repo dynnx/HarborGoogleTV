@@ -102,7 +102,7 @@ export function useLastPlaybackContinuation() {
           },
           localFileExists: async (path) => {
             if (!("__TAURI_INTERNALS__" in window || "__TAURI__" in window)) {
-              throw new Error("Local playback requires the Harbor desktop application.");
+              throw new Error("Local playback requires the Pier desktop application.");
             }
             const { stat } = await import("@tauri-apps/plugin-fs");
             let local = path;

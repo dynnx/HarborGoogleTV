@@ -50,7 +50,7 @@ async function requestedImageUrl(proto, matchProtocol) {
   return requested;
 }
 
-test("vendor's default matchProtocol downgrades HTTPS images on Harbor's HTTP dev origin", async () => {
+test("vendor's default matchProtocol downgrades HTTPS images on Pier's HTTP dev origin", async () => {
   const proto = vendorPrototypeOnHttpOrigin();
   assert.equal(
     await requestedImageUrl(proto, undefined),

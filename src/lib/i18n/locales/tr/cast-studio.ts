@@ -14,8 +14,8 @@ const castStudio: Record<string, string> = {
   "If the TV shows nothing or stops:": "TV hiçbir şey göstermiyor veya duruyorsa:",
   "Keep the TV and this computer on the same Wi-Fi or router.":
     "TV'yi ve bu bilgisayarı aynı Wi-Fi'ye veya modeme bağlayın.",
-  "Allow Harbor through the Windows firewall on private networks.":
-    "Özel ağlarda Windows güvenlik duvarında Harbor'a izin verin.",
+  "Allow Pier through the Windows firewall on private networks.":
+    "Özel ağlarda Windows güvenlik duvarında Pier'e izin verin.",
   "Set Streaming to MPEG-TS for older TVs, or HLS for TV boxes.":
     "Eski TV'ler için Akışı MPEG-TS, TV kutuları için HLS yapın.",
   "Turn on Force conversion if the picture or sound is missing.":
@@ -87,8 +87,8 @@ const castStudio: Record<string, string> = {
   "Applying…": "Uygulanıyor…",
   "Converting {speed}×": "Dönüştürülüyor {speed}×",
   Direct: "Doğrudan",
-  "The TV stopped answering. Harbor keeps looking for it.":
-    "TV yanıt vermiyor. Harbor onu aramaya devam ediyor.",
+  "The TV stopped answering. Pier keeps looking for it.":
+    "TV yanıt vermiyor. Pier onu aramaya devam ediyor.",
   "Playback stopped on the TV.": "TV'de oynatma durdu.",
   "Resume on TV": "TV'de devam et",
   "Not responding": "Yanıt vermiyor",

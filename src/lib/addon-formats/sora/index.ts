@@ -356,10 +356,10 @@ function soraTypes(type: string): { types: string[]; animeOnly: boolean; problem
       types: [],
       animeOnly: false,
       problem: /manga/.test(t)
-        ? "This Sora module is for manga. Harbor runs the ones for anime, films and shows."
+        ? "This Sora module is for manga. Pier runs the ones for anime, films and shows."
         : /novel/.test(t)
-          ? "This Sora module is for novels. Harbor runs the ones for anime, films and shows."
-          : "Harbor can't run this kind of Sora module. It runs the ones for anime, films and shows.",
+          ? "This Sora module is for novels. Pier runs the ones for anime, films and shows."
+          : "Pier can't run this kind of Sora module. It runs the ones for anime, films and shows.",
     };
   return {
     types: [...(movies || anime ? ["movie"] : []), ...(shows || anime ? ["series"] : [])],

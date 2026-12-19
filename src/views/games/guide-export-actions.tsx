@@ -26,7 +26,7 @@ export function GuideExportActions({ value, active }: { value: GuideExport; acti
           guideFilename(value.article.title, "txt"),
           guideAsText(value),
           ["txt"],
-          "Harbor",
+          "Pier",
           { nativeFailure: "throw" },
         );
       else {

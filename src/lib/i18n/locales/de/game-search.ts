@@ -4,12 +4,12 @@ export default {
   "games.searchUi.aiPlaceholder": "Beschreibe ein Spiel, eine Stimmung oder worauf du Lust hast…",
   "games.searchUi.guide": "Suche nach einem Titel und grenze die Ergebnisse mit Filtern ein.",
   "games.searchUi.aiGuide":
-    "Beschreibe deinen Wunsch. Harbor gleicht KI-Vorschläge mit dem Steam-Katalog ab.",
+    "Beschreibe deinen Wunsch. Pier gleicht KI-Vorschläge mit dem Steam-Katalog ab.",
   "games.searchUi.web": "Web-Kontext",
   "games.searchUi.settings": "KI-Einstellungen",
   "games.searchUi.setup": "KI-Anbieter verbinden",
   "games.searchUi.setupNote":
-    "Nutze dasselbe OpenRouter- oder Groq-Konto und Modell wie sonst in Harbor.",
+    "Nutze dasselbe OpenRouter- oder Groq-Konto und Modell wie sonst in Pier.",
   "games.searchUi.aiHint": "Drücke die Eingabetaste. Deine Filter gelten auch für KI-Treffer.",
   "games.searchUi.thinking": "Spiele werden gesucht und auf Steam geprüft…",
   "games.searchUi.verified": "{count} Steam-Treffer · KI-Vorschläge",

@@ -112,7 +112,7 @@ test("MAL writes invalidate cached entry state and preserve strict behavior", as
   );
 });
 
-test("MAL status cache is isolated by both account and Harbor profile", async () => {
+test("MAL status cache is isolated by both account and Pier profile", async () => {
   const h = harness();
   await h.fetch(103);
   h.setAccount("test-account-b");

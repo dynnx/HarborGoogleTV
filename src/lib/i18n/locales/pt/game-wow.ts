@@ -10,22 +10,22 @@ export default {
   "games.wow.manager.errorIdentity":
     "As pastas instaladas não correspondem ao pacote do autor. Analise novamente e verifique a origem.",
   "games.wow.manager.importInstalled": "Importar addons instalados",
-  "games.wow.manager.import": "Gerir com o Harbor",
+  "games.wow.manager.import": "Gerir com o Pier",
   "games.wow.manager.importScope":
     "Addons instalados identificados no WoWInterface. Os restantes continuam na lista de instalados.",
   "games.wow.manager.importNote":
-    "Mantenha os ficheiros instalados. O Harbor verifica o pacote do autor e guarda a versão anterior antes de futuras atualizações ou remoções.",
+    "Mantenha os ficheiros instalados. O Pier verifica o pacote do autor e guarda a versão anterior antes de futuras atualizações ou remoções.",
   "games.wow.manager.keepVersion": "Manter a versão instalada {version}",
   "games.wow.manager.keep": "Manter",
-  "games.wow.manager.importSuccess": "Este addon é agora gerido pelo Harbor.",
+  "games.wow.manager.importSuccess": "Este addon é agora gerido pelo Pier.",
 
   "games.wow.manager.browse": "Encontrar addons",
-  "games.wow.manager.managed": "Geridos pelo Harbor",
+  "games.wow.manager.managed": "Geridos pelo Pier",
   "games.wow.manager.backups": "Cópias de segurança",
   "games.wow.manager.catalogNote":
     "Explore o WoWInterface. A compatibilidade com o WoW instalado é verificada antes de aplicar alterações.",
   "games.wow.manager.managedNote":
-    "Só os addons instalados pelo Harbor podem ser alterados aqui. Os restantes continuam na lista de instalados.",
+    "Só os addons instalados pelo Pier podem ser alterados aqui. Os restantes continuam na lista de instalados.",
   "games.wow.manager.category": "Categoria",
   "games.wow.manager.allCategories": "Todas as categorias",
   "games.wow.manager.popular": "Downloads mensais",
@@ -39,7 +39,7 @@ export default {
     "Categorias indisponíveis. Ainda pode pesquisar todos os addons.",
   "games.wow.manager.partial":
     "Faltam alguns dados do fornecedor. Os resultados podem estar incompletos.",
-  "games.wow.manager.emptyManaged": "Ainda não há addons geridos pelo Harbor.",
+  "games.wow.manager.emptyManaged": "Ainda não há addons geridos pelo Pier.",
   "games.wow.manager.emptyBackups": "Ainda não há versões anteriores guardadas.",
   "games.wow.manager.reviewNote":
     "Reveja primeiro o pacote e as alterações de pastas. Feche o WoW antes de rever ou aplicar alterações.",
@@ -61,14 +61,14 @@ export default {
   "games.wow.manager.errorCompatibility":
     "Este pacote não corresponde à edição ou versão instalada do WoW.",
   "games.wow.manager.errorUnmanaged":
-    "Estas pastas foram instaladas fora do Harbor e não podem ser substituídas aqui.",
+    "Estas pastas foram instaladas fora do Pier e não podem ser substituídas aqui.",
   "games.wow.manager.errorChanged":
     "Os ficheiros mudaram ou precisam de atenção. Analise novamente.",
   "games.wow.manager.errorDependency":
     "Faltam dependências necessárias ou outro addon precisa destes ficheiros.",
   "games.wow.manager.errorExpired": "Esta revisão expirou. Reveja as alterações novamente.",
   "games.wow.manager.errorDesktop":
-    "A gestão de addons requer a aplicação desktop atual do Harbor para Windows.",
+    "A gestão de addons requer a aplicação desktop atual do Pier para Windows.",
 
   "games.wow.addons.screenshots": "Capturas de tela do autor",
   "games.wow.addons.screenshotsUnavailable":

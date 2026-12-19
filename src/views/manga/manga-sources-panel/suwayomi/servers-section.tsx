@@ -100,7 +100,7 @@ function AddServerCard() {
             {t("Connect a Suwayomi server")}
           </span>
           <span className="truncate text-[13px] text-ink-muted">
-            {t("Point Harbor at your self-hosted library to browse and install sources")}
+            {t("Point Pier at your self-hosted library to browse and install sources")}
           </span>
         </span>
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-raised text-ink-muted ring-1 ring-edge-soft">

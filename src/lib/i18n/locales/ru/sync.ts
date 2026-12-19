@@ -137,21 +137,21 @@ const sync: Record<string, string> = {
   "to bring in your library.": "чтобы перенести свою библиотеку.",
   "Bring your lists with you": "Перенесите свои списки",
   "Connect your AniList account": "Подключите аккаунт AniList",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "Показывайте свои списки AniList рядами на странице «Аниме», синхронизируйте прогресс по мере просмотра эпизодов и используйте аватар AniList как фото в Harbor. Бесплатно на anilist.co.",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Pier photo. Free at anilist.co.":
+    "Показывайте свои списки AniList рядами на странице «Аниме», синхронизируйте прогресс по мере просмотра эпизодов и используйте аватар AniList как фото в Pier. Бесплатно на anilist.co.",
   "Connect AniList": "Подключить AniList",
   "About AniList": "Об AniList",
   Connected: "Подключено",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
-    "Harbor показывает ваши списки AniList на странице «Аниме» и синхронизирует прогресс.",
+  "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
+    "Pier показывает ваши списки AniList на странице «Аниме» и синхронизирует прогресс.",
   Authorized: "Авторизовано",
   "Open profile": "Открыть профиль",
   "Sync watch progress": "Синхронизировать прогресс просмотра",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "Досмотренный эпизод аниме обновляет прогресс в AniList. Только вперёд: уже засчитанное количество никогда не уменьшается.",
-  "Use my AniList avatar as my Harbor avatar": "Использовать аватар AniList в Harbor",
-  "Show your AniList profile picture as your Harbor avatar.":
-    "Показывать фото профиля AniList как аватар в Harbor.",
+  "Use my AniList avatar as my Pier avatar": "Использовать аватар AniList в Pier",
+  "Show your AniList profile picture as your Pier avatar.":
+    "Показывать фото профиля AniList как аватар в Pier.",
   "Disconnect from AniList": "Отключить AniList",
   "Disconnect AniList? Your lists will stop showing on the Anime page until you reconnect.":
     "Отключить AniList? Ваши списки исчезнут со страницы «Аниме» до повторного подключения.",
@@ -163,16 +163,16 @@ const sync: Record<string, string> = {
   "1 month ago": "1 месяц назад",
   "{count} months ago": "{count} мес. назад",
   "Connect your Simkl account": "Подключите аккаунт Simkl",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "Синхронизируйте и отслеживайте фильмы, сериалы и аниме во всех сервисах, которыми пользуетесь. Harbor отмечает досмотренное как просмотренное в Simkl и поддерживает список «Запланировано» в актуальном состоянии. Бесплатно на simkl.com.",
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    "Синхронизируйте и отслеживайте фильмы, сериалы и аниме во всех сервисах, которыми пользуетесь. Pier отмечает досмотренное как просмотренное в Simkl и поддерживает список «Запланировано» в актуальном состоянии. Бесплатно на simkl.com.",
   "Connect Simkl": "Подключить Simkl",
   "About Simkl": "О Simkl",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
-    "Harbor будет отмечать досмотренное как просмотренное в Simkl и синхронизировать список «Запланировано».",
+  "Pier will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+    "Pier будет отмечать досмотренное как просмотренное в Simkl и синхронизировать список «Запланировано».",
   "Authorized on this device": "Авторизовано на этом устройстве",
-  "Use my Simkl avatar as my Harbor avatar": "Использовать аватар Simkl в Harbor",
-  "Wear your Simkl profile picture across Harbor instead of the default.":
-    "Показывать фото профиля Simkl по всему Harbor вместо стандартного.",
+  "Use my Simkl avatar as my Pier avatar": "Использовать аватар Simkl в Pier",
+  "Wear your Simkl profile picture across Pier instead of the default.":
+    "Показывать фото профиля Simkl по всему Pier вместо стандартного.",
   "Disconnect from Simkl": "Отключить Simkl",
   "Disconnect Simkl? Syncing will stop until you reconnect.":
     "Отключить Simkl? Синхронизация остановится до повторного подключения.",

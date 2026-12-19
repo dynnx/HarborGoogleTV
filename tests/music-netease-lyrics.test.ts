@@ -73,7 +73,7 @@ const reviewed = {
   providerArtist: candidate.artist,
   providerAlbum: candidate.album,
 };
-test("YRC absolute milliseconds become ordered word times in Harbor", () => {
+test("YRC absolute milliseconds become ordered word times in Pier", () => {
   const { prototype, lyrics } = build();
   const lines = prototype.parseYrc(
     "[10000,2000](10000,750,0)Hello (10750,1250,0)world\n[30000,1000](30000,1000,0)Again",

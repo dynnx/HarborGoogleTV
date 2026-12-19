@@ -8,13 +8,13 @@ export default {
   "games.download.relink.review": "Controlla file",
   "games.download.relink.saved": "Salvato: {size}",
   "games.download.relink.note":
-    "Harbor scaricherà di nuovo la parte salvata per confrontarla prima di aggiungere nuovi dati.",
+    "Pier scaricherà di nuovo la parte salvata per confrontarla prima di aggiungere nuovi dati.",
   "games.download.relink.apply": "Aggiorna link e riprendi",
   "games.download.relink.working": "Aggiornamento del link…",
   "games.download.relink.checking": "Verifica dei dati salvati",
   "games.download.relink.single": "Seleziona un file per sostituire questo link di download.",
   "games.download.relink.native":
-    "Riavvia Harbor con la versione più recente per aggiornare questo link.",
+    "Riavvia Pier con la versione più recente per aggiornare questo link.",
   "games.download.transfer_relink_mismatch":
     "Scegli lo stesso file, con lo stesso nome e la stessa dimensione, per continuare il download.",
   "games.download.center.content.patch": "Aggiornamento del gioco",

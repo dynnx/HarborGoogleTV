@@ -5,12 +5,12 @@ const videoSites: Record<string, string> = {
     "種類",
   "The site did not answer.":
     "サイトから応答がありませんでした。",
-  "The plugin tried to reach an address it did not list, so Harbor stopped it.":
-    "プラグインが申告していないアドレスに接続しようとしたため、Harborが止めました。",
-  "The site wants you to sign in for this. Harbor can't sign in to video sites.":
-    "このサイトはサインインを求めています。Harborは動画サイトにサインインできません。",
-  "The site wants to check that you are a person. Harbor can't do that check.":
-    "このサイトは、あなたが人間かどうかの確認を求めています。Harborはその確認ができません。",
+  "The plugin tried to reach an address it did not list, so Pier stopped it.":
+    "プラグインが申告していないアドレスに接続しようとしたため、Pierが止めました。",
+  "The site wants you to sign in for this. Pier can't sign in to video sites.":
+    "このサイトはサインインを求めています。Pierは動画サイトにサインインできません。",
+  "The site wants to check that you are a person. Pier can't do that check.":
+    "このサイトは、あなたが人間かどうかの確認を求めています。Pierはその確認ができません。",
   "The site has an age limit on this and wants you to sign in.":
     "このサイトでは年齢制限があり、サインインを求められています。",
   "The site says this is not available.":
@@ -19,8 +19,8 @@ const videoSites: Record<string, string> = {
     "このプラグインではそれはできません。",
   "This list has been open for a while. Load it again to go on.":
     "このリストはしばらく開いたままです。続けるには再読み込みしてください。",
-  "The plugin took too long, so Harbor stopped it.":
-    "プラグインの処理に時間がかかりすぎたため、Harborが止めました。",
+  "The plugin took too long, so Pier stopped it.":
+    "プラグインの処理に時間がかかりすぎたため、Pierが止めました。",
   "The plugin stopped working. Try again, or check for an update.":
     "プラグインが動かなくなりました。もう一度試すか、アップデートを確認してください。",
   "The plugin could not read the site. The site may have changed or blocked it.":
@@ -33,18 +33,18 @@ const videoSites: Record<string, string> = {
     "そのアドレスから使えるものが返ってきませんでした。",
   "That address is not a Grayjay plugin or a list of them.":
     "そのアドレスはGrayjayのプラグインでも、そのリストでもありません。",
-  "The plugin does not match its signature. Someone may have changed it, so Harbor did not add it.":
-    "プラグインが署名と一致しません。誰かが変更した可能性があるため、Harborは追加しませんでした。",
-  "This plugin needs something Harbor does not have: {name}.":
-    "このプラグインにはHarborにないものが必要です: {name}。",
+  "The plugin does not match its signature. Someone may have changed it, so Pier did not add it.":
+    "プラグインが署名と一致しません。誰かが変更した可能性があるため、Pierは追加しませんでした。",
+  "This plugin needs something Pier does not have: {name}.":
+    "このプラグインにはPierにないものが必要です: {name}。",
   "{name} is already added from someone else. Remove it first if you want this one.":
     "{name}はすでに別の提供元から追加されています。こちらを使うなら先に削除してください。",
-  "This site only plays in a real web browser, so Harbor can't play it.":
-    "このサイトは本物のウェブブラウザーでしか再生できないため、Harborでは再生できません。",
-  "This video is copy protected, so Harbor can't play it.":
-    "この動画はコピー保護されているため、Harborでは再生できません。",
-  "This video comes in a form Harbor's player can't open yet.":
-    "この動画はHarborのプレイヤーがまだ開けない形式です。",
+  "This site only plays in a real web browser, so Pier can't play it.":
+    "このサイトは本物のウェブブラウザーでしか再生できないため、Pierでは再生できません。",
+  "This video is copy protected, so Pier can't play it.":
+    "この動画はコピー保護されているため、Pierでは再生できません。",
+  "This video comes in a form Pier's player can't open yet.":
+    "この動画はPierのプレイヤーがまだ開けない形式です。",
   "The site gave no video to play here.":
     "サイトから再生できる動画が返ってきませんでした。",
   "Shorts":
@@ -53,16 +53,16 @@ const videoSites: Record<string, string> = {
     "{name}は最新です。",
   "Added {name}. It is under Video sites in the menu.":
     "{name}を追加しました。メニューの動画サイトにあります。",
-  "Remove {name} from Harbor?":
-    "{name}をHarborから削除しますか?",
+  "Remove {name} from Pier?":
+    "{name}をPierから削除しますか?",
   "Add a video site":
     "動画サイトを追加",
-  "Paste the link of a Grayjay plugin, or of a list of them. Harbor shows you what it may do and adds nothing until you say yes.":
-    "Grayjayプラグイン、またはそのリストのリンクを貼り付けてください。Harborができることを表示し、あなたが承認するまで何も追加しません。",
+  "Paste the link of a Grayjay plugin, or of a list of them. Pier shows you what it may do and adds nothing until you say yes.":
+    "Grayjayプラグイン、またはそのリストのリンクを貼り付けてください。Pierができることを表示し、あなたが承認するまで何も追加しません。",
   "Plugin link":
     "プラグインのリンク",
-  "Harbor comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
-    "Harborにはサイトが最初から入っていません。ここではサイトへのサインインができないため、アカウントなしで誰でも見られるものだけが表示されます。",
+  "Pier comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
+    "Pierにはサイトが最初から入っていません。ここではサイトへのサインインができないため、アカウントなしで誰でも見られるものだけが表示されます。",
   "In that list":
     "そのリストの中",
   "You already have everything in it.":
@@ -89,22 +89,22 @@ const videoSites: Record<string, string> = {
     "{host}とその配下すべて",
   "The plugin is signed, and the signature fits.":
     "プラグインは署名されていて、署名も一致しています。",
-  "The plugin is not signed, so Harbor can't tell if someone changed it.":
-    "プラグインは署名されていないため、Harborは誰かが変更したかどうか判断できません。",
+  "The plugin is not signed, so Pier can't tell if someone changed it.":
+    "プラグインは署名されていないため、Pierは誰かが変更したかどうか判断できません。",
   "It can run code it gets from those addresses. That code stays locked in with the plugin.":
     "それらのアドレスから受け取ったコードを実行できます。そのコードはプラグイン内に閉じ込められます。",
-  "It can't see your files, your accounts or the rest of Harbor.":
-    "あなたのファイルやアカウント、Harborのほかの部分は見られません。",
-  "Harbor can't sign in to video sites, so parts that need an account won't work.":
-    "Harborは動画サイトにサインインできないため、アカウントが必要な部分は動きません。",
-  "The site may ask to check that you are a person. Harbor can't do that check, so it stops there.":
-    "サイトが人間かどうかの確認を求めることがあります。Harborはその確認ができないため、そこで止まります。",
+  "It can't see your files, your accounts or the rest of Pier.":
+    "あなたのファイルやアカウント、Pierのほかの部分は見られません。",
+  "Pier can't sign in to video sites, so parts that need an account won't work.":
+    "Pierは動画サイトにサインインできないため、アカウントが必要な部分は動きません。",
+  "The site may ask to check that you are a person. Pier can't do that check, so it stops there.":
+    "サイトが人間かどうかの確認を求めることがあります。Pierはその確認ができないため、そこで止まります。",
   "Update {name}?":
     "{name}をアップデートしますか?",
   "Add {name}?":
     "{name}を追加しますか?",
-  "Harbor did not make it and has not checked it. Only go on if you trust the people behind it.":
-    "Harborが作ったものではなく、確認もしていません。作成元を信頼できる場合のみ進めてください。",
+  "Pier did not make it and has not checked it. Only go on if you trust the people behind it.":
+    "Pierが作ったものではなく、確認もしていません。作成元を信頼できる場合のみ進めてください。",
   "Made by":
     "作成者",
   "It does not say":

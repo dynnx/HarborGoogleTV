@@ -184,7 +184,7 @@ const es: Record<string, string> = {
   "games.download.storage.estimate":
     "Algunos archivos existentes aún no se han comprobado. El espacio necesario puede ser menor.",
   "games.download.storage.unknown": "Tamaño desconocido: {count} archivos",
-  "games.download.storage.other": "{size} reservados por otras operaciones de Harbor",
+  "games.download.storage.other": "{size} reservados por otras operaciones de Pier",
   "games.download.storage.shortfall": "Se necesitan {size} más de espacio",
   "games.download.state.retrying": "Reintentando conexión",
   "games.download.queueOrder": "Posición en la cola: {position}",
@@ -395,7 +395,7 @@ const es: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "Compartir torrent",
   "games.torrent.share.note":
-    "Comparte archivos verificados con otros pares. Se detiene al alcanzar un límite o cerrar Harbor. Detén el envío antes de cambiar los archivos.",
+    "Comparte archivos verificados con otros pares. Se detiene al alcanzar un límite o cerrar Pier. Detén el envío antes de cambiar los archivos.",
   "games.torrent.share.upload": "Límite de subida (KB/s)",
   "games.torrent.share.ratio": "Proporción (1–10)",
   "games.torrent.share.minutes": "Tiempo límite (minutos)",
@@ -428,16 +428,16 @@ const es: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Sincronización de Refract",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "Sincroniza el historial de reproducción y los cambios de la lista de Harbor con Refract.",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "Sincroniza el historial de reproducción y los cambios de la lista de Pier con Refract.",
   "Refract personal API key": "Clave API personal de Refract",
   "Verifying...": "Verificando…",
   "Connect Refract": "Conectar Refract",
-  "Refract key saved in Harbor's secret store":
-    "Clave de Refract guardada en el almacén seguro de Harbor",
+  "Refract key saved in Pier's secret store":
+    "Clave de Refract guardada en el almacén seguro de Pier",
   "Sync watched history and watchlist": "Sincronizar historial y lista de seguimiento",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Envía el historial y los cambios de la lista de Harbor a Refract. Solo se sincroniza el perfil principal de Harbor.",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Envía el historial y los cambios de la lista de Pier a Refract. Solo se sincroniza el perfil principal de Pier.",
   "Retry pending watches": "Reintentar reproducciones pendientes",
   "Disconnect Refract": "Desconectar Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -450,9 +450,9 @@ const es: Record<string, string> = {
   "Automatic watch threshold": "Umbral de visionado automático",
   "After {count} minutes": "Después de {count} minutos",
   "{count}% (default)": "{count} % (predeterminado)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Registra una película o episodio en Refract al alcanzar el tiempo o porcentaje elegido. Adelantar más allá del umbral también cuenta. El registro anticipado marca el contenido como visto, no parcialmente visto. El umbral de finalización de Harbor no cambia.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract: pendientes de ver",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "Registra una película o episodio en Refract al alcanzar el tiempo o porcentaje elegido. Adelantar más allá del umbral también cuenta. El registro anticipado marca el contenido como visto, no parcialmente visto. El umbral de finalización de Pier no cambia.",
+  "Pier → Refract Plan to Watch": "Pier → Refract: pendientes de ver",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "Las adiciones y eliminaciones de la lista se envían automáticamente con la sincronización activada. Requiere library:write; vuelve a conectar con una clave actualizada si es necesario. Se conservan el historial y otros estados de Refract.",
   "{sent} sent · {pending} pending · {failed} unmatched":

@@ -22,7 +22,7 @@ const WINDOWS: InstallerPlatform = { tauri: true, windows: true, mac: false };
 const MAC: InstallerPlatform = { tauri: true, windows: false, mac: true };
 const WEB: InstallerPlatform = { tauri: false, windows: false, mac: false };
 
-test("payload versions match Harbor Shipyard's numeric marker", () => {
+test("payload versions match Pier Shipyard's numeric marker", () => {
   assert.equal(payloadVersionFor("1.0.1"), 1_000_001);
   assert.equal(payloadVersionFor("0.9.128"), 9_128);
   for (const version of ["1.0", "1.0.1-beta", "v1.0.1", "1.0.1000", "__proto__"]) {

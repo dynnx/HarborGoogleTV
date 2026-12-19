@@ -566,7 +566,7 @@ export async function fireWebhook(
           // Do not hide the OS/identity error behind a generic false boolean.
           const imageBytes = await fetchPosterBytes(HARBOR_ICON_PATH);
           await invoke("send_clickable_notification", {
-            title: "Harbor",
+            title: "Pier",
             body: payload.text,
             deepLink: null,
             imageBytes: imageBytes ?? null,
@@ -576,7 +576,7 @@ export async function fireWebhook(
           return { ok: false, status: 0, error: String(error) };
         }
       } else if (
-        await sendDesktopNotification("Harbor", payload.text, undefined, HARBOR_ICON_PATH)
+        await sendDesktopNotification("Pier", payload.text, undefined, HARBOR_ICON_PATH)
       ) {
         delivered = 1;
       }
@@ -597,7 +597,7 @@ export async function fireWebhook(
       }
       if (payload.items.length > DESKTOP_NOTIFY_CAP) {
         attempted++;
-        if (await sendDesktopNotification("Harbor", payload.text)) delivered++;
+        if (await sendDesktopNotification("Pier", payload.text)) delivered++;
       }
     }
     if (delivered === 0) {
@@ -633,7 +633,7 @@ export async function fireWebhook(
         ],
       }));
       const body: Record<string, unknown> = {
-        username: "Harbor",
+        username: "Pier",
         content: payload.text,
       };
       if (embeds.length > 0) body.embeds = embeds;

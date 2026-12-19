@@ -314,7 +314,7 @@ test("a step down always changes the picture: levels that run the same are skipp
   assert.equal(plan({ width: 7680, height: 4320 }).stepDown, 0);
 });
 
-test("Smart picture rests where another part of Harbor owns the picture", () => {
+test("Smart picture rests where another part of Pier owns the picture", () => {
   const settings = { mpvQuality: "balanced", playerExternalMpv: false, playerRtxVsr: false };
   assert.equal(smartRestReason(settings, true), null);
   assert.equal(smartRestReason({ ...settings, mpvQuality: "performance" }, true), "profile");

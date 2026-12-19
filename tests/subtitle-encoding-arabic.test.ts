@@ -28,7 +28,7 @@ test("healthy UTF-8 Arabic is preserved and reported", () => {
 });
 
 test("mixed Arabic and English remains byte-for-byte healthy UTF-8", () => {
-  const mixed = `${ARABIC_SRT}2\n00:00:04,000 --> 00:00:06,000\nHarbor مرحبا 2026\n`;
+  const mixed = `${ARABIC_SRT}2\n00:00:04,000 --> 00:00:06,000\nPier مرحبا 2026\n`;
   const result = decodeSubtitleBytesDetailed(new TextEncoder().encode(mixed), { lang: "ar" });
   assert.equal(result.encoding, "utf-8");
   assert.equal(result.text, mixed);

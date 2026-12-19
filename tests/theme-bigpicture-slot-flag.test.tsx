@@ -301,7 +301,7 @@ test("the scan leaves alone what does not ask the whole page", () => {
   }
 });
 
-test("Harbor's own style sheets ask no :has() question of the whole page", () => {
+test("Pier's own style sheets ask no :has() question of the whole page", () => {
   const sheets: URL[] = [];
   const visit = (dir: URL) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {

@@ -180,7 +180,7 @@ export function AccountStub() {
         {tab === "profiles" && <ProfilesTab />}
         {tab === "harbor" && (
           <>
-            <Section title={t("Your Harbor account")}>
+            <Section title={t("Your Pier account")}>
               <GitHubAccount />
             </Section>
             <HarborAccountPanel />
@@ -241,7 +241,7 @@ function NuvioTab() {
       </Section>
       <Section
         title={t("Synced addons")}
-        subtitle={t("Harbor pulls addons configured in your Nuvio profile.")}
+        subtitle={t("Pier pulls addons configured in your Nuvio profile.")}
       >
         <NuvioSyncedAddonsCard />
       </Section>
@@ -268,10 +268,10 @@ function ProfilesTab() {
     <Section
       title={t("Profiles")}
       subtitle={t(
-        "Create profiles for the people who use Harbor. Each can have its own appearance, settings, and PIN.",
+        "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.",
       )}
     >
-      <SettingGroup label={t("Everyone on this Harbor")}>
+      <SettingGroup label={t("Everyone on this Pier")}>
         <p className={`max-w-[70ch] ${ROW_DESC}`}>
           {isPrimary
             ? t(
@@ -297,7 +297,7 @@ function StremioTab() {
       <Section
         title={t("Stremio install links")}
         subtitle={t(
-          "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.",
+          "Pier catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.",
         )}
       >
         <StremioDeeplinkRow />
@@ -312,7 +312,7 @@ function StremioTab() {
       <Section
         title={t("Synced addons")}
         subtitle={t(
-          "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.",
+          "Pier pulls your addon collection from Stremio. Manage individual addons in Streaming sources.",
         )}
       >
         <SyncedAddonsCard />
@@ -328,9 +328,9 @@ function StremioDeeplinkRow() {
   return (
     <SettingGroup>
       <ToggleRow
-        label={t("Catch stremio:// install links inside Harbor")}
+        label={t("Catch stremio:// install links inside Pier")}
         sub={t(
-          "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).",
+          "Pier's in-app installer animates the manifest install and keeps you in context. Anything Pier installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Pier still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).",
         )}
         leading={<Link2 size={18} strokeWidth={2} />}
         value={on}
@@ -341,10 +341,10 @@ function StremioDeeplinkRow() {
         <p className={`max-w-[66ch] ${ROW_DESC}`}>
           {on
             ? t(
-                "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.",
+                "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Pier to make it stick.",
               )
             : t(
-                "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.",
+                "stremio:// links now open in the Stremio app. Pier will only install when you trigger it from inside Pier.",
               )}
         </p>
       </div>

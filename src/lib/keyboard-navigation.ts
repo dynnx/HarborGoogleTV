@@ -277,8 +277,8 @@ export function isVisible(el: HTMLElement) {
   if (el.matches("button, a")) {
     const label = el.getAttribute("aria-label") ?? "";
     if (
-      label.toLowerCase().includes("harbor home") ||
-      (label.includes("Harbor") && label.includes("الرئيسية")) ||
+      label.toLowerCase().includes("pier home") ||
+      (label.includes("Pier") && label.includes("الرئيسية")) ||
       el.hasAttribute("data-brand-logo") ||
       !!el.querySelector("svg.harbor-logo, img.harbor-logo")
     ) {

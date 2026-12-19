@@ -129,7 +129,7 @@ export async function archiveEpub(ids: string[]): Promise<{ id: string; buffer: 
       if (!response.ok) continue;
       const file = pickArchiveEpub((await response.json()) as never);
       if (!file) {
-        lastError = "That copy is lending-only on Internet Archive, so Harbor does not open it.";
+        lastError = "That copy is lending-only on Internet Archive, so Pier does not open it.";
         continue;
       }
       const download = await safeFetchBytes(

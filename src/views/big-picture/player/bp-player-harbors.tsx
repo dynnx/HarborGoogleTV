@@ -78,7 +78,7 @@ export function BpPlayerHarbors({
       data-bp-dialog
       role="dialog"
       aria-modal="true"
-      aria-label={t("Play on another Harbor")}
+      aria-label={t("Play on another Pier")}
       className={
         studio
           ? S_SCRIM
@@ -101,7 +101,7 @@ export function BpPlayerHarbors({
             }
           >
             {!studio && <MonitorSmartphone size={26} strokeWidth={2} />}
-            {t("Play on another Harbor")}
+            {t("Play on another Pier")}
           </h2>
           <p className={text}>
             {asksCode && target
@@ -117,7 +117,7 @@ export function BpPlayerHarbors({
               studio ? "font-medium text-danger" : "font-semibold text-red-200"
             }`}
           >
-            {t(problem, { name: target?.name ?? "Harbor" })}
+            {t(problem, { name: target?.name ?? "Pier" })}
           </p>
         )}
 
@@ -142,9 +142,9 @@ export function BpPlayerHarbors({
             {harbors.length === 0 && (
               <p role="status" className={text}>
                 {looking
-                  ? t("Looking for other Harbors…")
+                  ? t("Looking for other Pier apps…")
                   : t(
-                      "No other Harbor is open on this Wi-Fi. Open Harbor on the other device. On a computer, also let other devices find it in Settings, Remotes.",
+                      "No other Pier is open on this Wi-Fi. Open Pier on the other device. On a computer, also let other devices find it in Settings, Remotes.",
                     )}
               </p>
             )}

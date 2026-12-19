@@ -191,7 +191,7 @@ export function BpMangaSources() {
           <BpRoomHead
             title={t("Manga sources")}
             note={t(
-              "Harbor lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Harbor.",
+              "Pier lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Pier.",
             )}
             status={busy ? t("Working on it…") : message}
           />
@@ -322,7 +322,7 @@ export function BpMangaSources() {
             <div data-bp-rail-row={row()}>
               <BpChipRow>
                 <BpChip
-                  label={t("Same as Harbor ({language})", {
+                  label={t("Same as Pier ({language})", {
                     language: languageName(getUiLanguage().split("-")[0].toLowerCase()),
                   })}
                   selected={!prefs.language}

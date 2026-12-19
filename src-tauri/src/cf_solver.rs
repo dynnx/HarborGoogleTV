@@ -1000,7 +1000,7 @@ fn open_solver(app: &AppHandle, url: &str, label: &'static str) -> Result<(), St
     app.run_on_main_thread(move || {
         let builder =
             WebviewWindowBuilder::new(&app_main, label, WebviewUrl::External(parsed))
-                .title("Harbor · checking source")
+                .title("Pier · checking source")
                 .incognito(false)
                 .inner_size(480.0, 640.0)
                 .center()
@@ -1242,7 +1242,7 @@ async fn source_session(
                     // Keep sign-in available if the foreground request times out.
                     // The site's persistent cookies remain in the WebView profile.
                     dismiss.1 = false;
-                    let _ = window.set_title("Harbor - sign in to source, then retry if needed");
+                    let _ = window.set_title("Pier - sign in to source, then retry if needed");
                 }
                 let stage = if probe.authentication_required {
                     "sign-in-required"

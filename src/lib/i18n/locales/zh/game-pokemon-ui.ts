@@ -28,7 +28,7 @@ export default {
   "games.pokemon.bankIntro": "打开模拟器存档来编辑队伍，或将单只宝可梦导入收藏。",
   "games.pokemon.guideSourceNote": "阅读原始攻略，或在来源可用时在此打开。",
   "games.pokemon.readGuide": "在Bulbapedia阅读",
-  "games.pokemon.readInside": "在Harbor阅读",
+  "games.pokemon.readInside": "在Pier阅读",
   "games.pokemon.closeReader": "关闭阅读器",
   "games.pokemon.downloadImage": "下载{name}的图片",
   "games.pokemon.imageSaved": "已保存{name}的图片",
@@ -37,7 +37,7 @@ export default {
   "games.pokemon.emulatorSave": "在游戏自带的菜单中保存时，模拟器会创建存档文件。",
   "games.pokemon.saveStep1": "打开游戏，在游戏菜单中选择保存。",
   "games.pokemon.saveStep2": "关闭游戏，然后查找或导出电池存档（.sav、.srm或.dsv）。",
-  "games.pokemon.saveStep3": "点击上方的打开游戏存档，在Harbor中编辑。",
+  "games.pokemon.saveStep3": "点击上方的打开游戏存档，在Pier中编辑。",
   "games.pokemon.findSave": "我的存档在哪里？",
   "games.pokemon.saveLocations":
     "查看ROM所在位置或模拟器的存档文件夹。如果只有即时存档，先在模拟器中读取，再从游戏菜单中保存。",

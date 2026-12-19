@@ -76,7 +76,7 @@ function harness() {
   };
 }
 
-test("a failed durable write rejects Harbor login instead of losing the session on restart", () => {
+test("a failed durable write rejects Pier login instead of losing the session on restart", () => {
   const h = harness();
   h.blockSessionWrites(true);
   assert.throws(() => h.login("author-a"), /Could not save your Harbor sign-in/);

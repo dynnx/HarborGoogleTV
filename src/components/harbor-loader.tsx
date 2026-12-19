@@ -2,8 +2,8 @@ import lottie, { type AnimationItem } from "lottie-web";
 import { useCallback, useEffect, useRef, useState } from "react";
 import whiteBoat from "@/assets/lottie/addons-boat-white.json";
 import darkBoat from "@/assets/lottie/addons-boat-dark.json";
-import harborBoat from "@/assets/lottie/harbor-loader.json";
 import { CustomArtwork } from "./custom-artwork";
+import { HarborMark } from "./icons/harbor-mark";
 import {
   prefetchTopAddonLogos,
   prefetchedTopAddonLogos,
@@ -64,15 +64,21 @@ export function HarborLoader({
   logos?: string[];
   original?: boolean;
 }) {
+  const art =
+    keyed || logos !== undefined ? (
+      <Boat size={size} keyed={keyed} logos={logos} />
+    ) : (
+      <BreathingMark size={size} />
+    );
   return (
     <div className={`flex flex-col items-center justify-center gap-2 ${className}`}>
       {original ? (
-        <Boat size={size} keyed={keyed} logos={logos} />
+        art
       ) : (
         <CustomArtwork
           role="loading"
           className={`harbor-loader-art ${SIZE_CLASS[size]}`}
-          fallback={<Boat size={size} keyed={keyed} logos={logos} />}
+          fallback={art}
         />
       )}
       {caption && (
@@ -84,9 +90,21 @@ export function HarborLoader({
   );
 }
 
+/** The logo, whichever brand/apply-icon.sh put in, fading in and out while something loads. */
+function BreathingMark({ size }: { size: Size }) {
+  return (
+    <div
+      className={`harbor-loader-art grid place-items-center ${SIZE_CLASS[size]}`}
+      aria-hidden
+    >
+      <HarborMark className="h-[56%] w-[56%] animate-pulse motion-reduce:animate-none" />
+    </div>
+  );
+}
+
+/** Add-on logos carried past on a boat, where a list of add-ons is loading. */
 function Boat({ size, keyed, logos }: { size: Size; keyed: boolean; logos?: string[] }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const cargo = keyed || logos !== undefined;
   const fetched = useTopAddonLogos(keyed && logos === undefined);
   const effective = logos ?? fetched;
   const logosRef = useRef<string[]>([]);
@@ -122,7 +140,7 @@ function Boat({ size, keyed, logos }: { size: Size; keyed: boolean; logos?: stri
       renderer: "svg",
       loop: true,
       autoplay: true,
-      animationData: cargo ? (dark ? whiteBoat : darkBoat) : harborBoat,
+      animationData: dark ? whiteBoat : darkBoat,
     });
     const onLoaded = () => {
       cycleRef.current = 0;
@@ -139,7 +157,7 @@ function Boat({ size, keyed, logos }: { size: Size; keyed: boolean; logos?: stri
       anim.removeEventListener("loopComplete", onLoop);
       anim.destroy();
     };
-  }, [dark, paint, cargo]);
+  }, [dark, paint]);
 
   useEffect(() => {
     paint();

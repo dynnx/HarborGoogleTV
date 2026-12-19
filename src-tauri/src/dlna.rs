@@ -628,7 +628,7 @@ pub async fn load(
     is_live: bool,
     seekable_sec: Option<f64>,
 ) -> Result<(), String> {
-    let display_title = title.unwrap_or_else(|| "Harbor".into());
+    let display_title = title.unwrap_or_else(|| "Pier".into());
     let vendor = recall_vendor(&control_url);
     let mime = dlna_mime(&content_type.unwrap_or_else(|| pick_vendor_mime(is_live)));
     let metadata = build_didl(&url, &display_title, &mime, is_live, vendor, seekable_sec);

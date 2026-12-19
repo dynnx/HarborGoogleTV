@@ -34,13 +34,13 @@ export function IntrosTab() {
     <Section
       title={t("Skip intros & credits")}
       subtitle={t(
-        "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.",
+        "Pier finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.",
       )}
     >
       <ToggleRow
         label={t("Show the Skip button")}
         sub={t(
-          "Show a Skip Intro / Skip Credits button when Harbor detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.",
+          "Show a Skip Intro / Skip Credits button when Pier detects one. Turn this off to never show it. The button hides itself when the intro or credits end, or after the delay below.",
         )}
         value={settings.showSkipButton}
         onChange={(v) => update({ showSkipButton: v })}

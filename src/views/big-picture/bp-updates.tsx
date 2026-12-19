@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
+import { HARBOR_DISCORD_INVITE } from "@/lib/config/endpoints";
 import { SFX } from "@/lib/sfx";
 import {
   checkForTvUpdate,
@@ -9,6 +10,7 @@ import {
   tvUpdateBusy,
   useTvUpdate,
 } from "@/lib/tv-update/store";
+import { openExternalUrlStrict } from "@/lib/window";
 import { BODY, TITLE } from "./bp-connect-parts";
 import { useBpT } from "./bp-i18n";
 import { BpChip, BpChipRow } from "./bp-library-chips";
@@ -33,6 +35,12 @@ const TILE_DETAIL =
 const LABEL =
   "pb-[clamp(6px,0.9vh,12px)] text-[clamp(13px,1.7vh,17px)] font-extrabold uppercase tracking-[0.06em] text-ink-subtle";
 
+/** This page is the TV app's "about" page. The credit stays in English, like the licence it names. */
+const BASED_ON =
+  "Pier is based on Harbor by HarborCommunity (MIT license). It is not the official Harbor.";
+
+const DISCORD_ADDRESS = HARBOR_DISCORD_INVITE.replace(/^https:\/\//, "");
+
 /** Settings > Updates on the Google TV app: channel, version, Check now, Install. */
 export function BpUpdates({ onBack }: { onBack: () => void }) {
   const t = useBpT();
@@ -51,6 +59,15 @@ export function BpUpdates({ onBack }: { onBack: () => void }) {
     );
     if (el) setBpFocus(el, { silent: true });
   }, []);
+
+  // Most TVs have no browser, so the address is always on screen too.
+  const [noBrowser, setNoBrowser] = useState(false);
+  const openDiscord = () => {
+    void openExternalUrlStrict(HARBOR_DISCORD_INVITE).catch(() => setNoBrowser(true));
+  };
+  const discordDetail = noBrowser
+    ? t("This TV has no browser. Type the address on your phone.")
+    : t("Release notes, help from other people using Pier, and somewhere to send bugs.");
 
   const pick = (channel: "public" | "beta") => {
     if (channel === s.channel) return;
@@ -72,7 +89,7 @@ export function BpUpdates({ onBack }: { onBack: () => void }) {
         </BpsButtonRow>
         <BpsPageHeader
           title={t("Updates")}
-          subtitle={t("This TV has Harbor {version}.", { version: s.current })}
+          subtitle={t("This TV has Pier {version}.", { version: s.current })}
         />
         <section className="flex flex-col gap-[clamp(8px,1.3vh,14px)]">
           <h3 className="text-[clamp(16px,2.35vh,26px)] font-semibold leading-[1.35] text-ink">
@@ -99,7 +116,7 @@ export function BpUpdates({ onBack }: { onBack: () => void }) {
             title={t("Check now")}
             description={
               <span aria-live="polite">
-                {status ?? t("Harbor also checks by itself when it opens.")}
+                {status ?? t("Pier also checks by itself when it opens.")}
               </span>
             }
             disabled={checking || busy}
@@ -120,7 +137,17 @@ export function BpUpdates({ onBack }: { onBack: () => void }) {
             />
           )}
         </BpsSettingsGroup>
+        <BpsSettingsGroup>
+          <BpsSettingsRow
+            title={t("Pier on Discord")}
+            description={<span aria-live="polite">{discordDetail}</span>}
+            value={DISCORD_ADDRESS}
+            restoreKey="updates:discord"
+            onSelect={openDiscord}
+          />
+        </BpsSettingsGroup>
         {share !== null && <BpsProgress value={share} className="rounded-full" />}
+        <p className="text-[clamp(13px,1.8vh,19px)] leading-[1.45] text-ink-subtle">{BASED_ON}</p>
       </div>
     );
   }
@@ -130,7 +157,7 @@ export function BpUpdates({ onBack }: { onBack: () => void }) {
       <div className="flex flex-col gap-[clamp(4px,0.7vh,9px)]">
         <h2 className={TITLE}>{t("Updates")}</h2>
         <p className={`${BODY} max-w-[70ch] text-ink-subtle`}>
-          {t("This TV has Harbor {version}.", { version: s.current })}{" "}
+          {t("This TV has Pier {version}.", { version: s.current })}{" "}
           {s.channel === "beta"
             ? t("Beta gets new things first, and they may have bugs.")
             : t("Public gets finished releases only.")}
@@ -190,7 +217,7 @@ export function BpUpdates({ onBack }: { onBack: () => void }) {
           >
             <span className={TILE_LABEL}>{t("Check now")}</span>
             <span aria-live="polite" className={TILE_DETAIL}>
-              {status ?? t("Harbor also checks by itself when it opens.")}
+              {status ?? t("Pier also checks by itself when it opens.")}
             </span>
           </button>
         </div>
@@ -221,7 +248,27 @@ export function BpUpdates({ onBack }: { onBack: () => void }) {
             </button>
           </div>
         )}
+        <div data-bp-rail-row="4">
+          <button
+            type="button"
+            data-bp-focusable
+            data-bp-tile="wide"
+            data-bp-restore-key="updates:discord"
+            onClick={() => {
+              SFX.click();
+              openDiscord();
+            }}
+            className={TILE}
+          >
+            <span className={TILE_LABEL}>{t("Pier on Discord")}</span>
+            <span className={TILE_DETAIL}>{DISCORD_ADDRESS}</span>
+            <span aria-live="polite" className={TILE_DETAIL}>
+              {discordDetail}
+            </span>
+          </button>
+        </div>
       </div>
+      <p className="text-[clamp(13px,1.8vh,19px)] leading-[1.45] text-ink-subtle">{BASED_ON}</p>
     </div>
   );
 }

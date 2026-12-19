@@ -47,16 +47,16 @@ const ownServers: Record<string, string> = {
     "Không có nguồn cấp sách hoặc truyện tranh ở địa chỉ này",
   "This account is not allowed to do that. Ask whoever runs the server.":
     "Tài khoản này không được phép làm việc đó. Hãy hỏi người quản lý máy chủ.",
-  "This address sends Harbor somewhere else. Use the address your browser ends up on.":
-    "Địa chỉ này chuyển Harbor sang nơi khác. Hãy dùng địa chỉ mà trình duyệt của bạn đến cuối cùng.",
+  "This address sends Pier somewhere else. Use the address your browser ends up on.":
+    "Địa chỉ này chuyển Pier sang nơi khác. Hãy dùng địa chỉ mà trình duyệt của bạn đến cuối cùng.",
   "This feed needs no sign-in":
     "Nguồn cấp này không cần đăng nhập",
   "This library is empty.":
     "Thư viện này trống.",
   "This server asks for a username and password":
     "Máy chủ này yêu cầu tên người dùng và mật khẩu",
-  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Harbor Server and restart it.":
-    "Để dùng máy chủ trong nhà bạn, hãy thêm {address} vào HARBOR_ALLOW_HOSTS trong phần cài đặt của Harbor Server rồi khởi động lại.",
+  "To use a server in your home, add {address} to HARBOR_ALLOW_HOSTS in the settings of Pier Server and restart it.":
+    "Để dùng máy chủ trong nhà bạn, hãy thêm {address} vào HARBOR_ALLOW_HOSTS trong phần cài đặt của Pier Server rồi khởi động lại.",
   "Use a username and password instead":
     "Dùng tên người dùng và mật khẩu thay thế",
   "Use an API key instead":
@@ -73,8 +73,8 @@ const ownServers: Record<string, string> = {
     "Khóa của bạn nằm trong Kavita, ở Cài đặt, API Key.",
   "Your manga and comics show up in Manga and your books in eBooks":
     "Truyện tranh và manga của bạn hiện trong Manga và sách của bạn hiện trong eBooks",
-  "Your password is only used to sign in. Harbor does not keep it.":
-    "Mật khẩu của bạn chỉ dùng để đăng nhập. Harbor không lưu nó.",
+  "Your password is only used to sign in. Pier does not keep it.":
+    "Mật khẩu của bạn chỉ dùng để đăng nhập. Pier không lưu nó.",
   "Your sign-in has ended. Sign in again in Settings.":
     "Phiên đăng nhập của bạn đã hết hạn. Hãy đăng nhập lại trong Cài đặt.",
 };

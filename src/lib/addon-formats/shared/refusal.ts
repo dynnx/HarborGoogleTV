@@ -11,6 +11,6 @@ export function refused(status: number, headers: Record<string, string>): string
   const guard = Object.entries(headers).some(
     ([k, v]) => k.toLowerCase() === "server" && /cloudflare|ddos/i.test(v),
   );
-  if (guard && (status === 403 || status === 503)) return "it blocks apps like Harbor";
+  if (guard && (status === 403 || status === 503)) return "it blocks apps like Pier";
   return `error ${status}`;
 }

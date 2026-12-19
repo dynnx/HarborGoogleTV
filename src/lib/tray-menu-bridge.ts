@@ -112,13 +112,13 @@ export function startTrayMenuBridge(readSettings: () => Settings): TrayMenuBridg
     solidSurfaces(tokens);
     tokens[TRAY_HOVER_TOKEN] = hoverToken(tokens);
     const labels: TrayLabels = {
-      show: t("Show Harbor"),
+      show: t("Show Pier"),
       theme: t("Theme"),
       alwaysOnTop: label("Always on top", "Always on Top"),
       pauseMinimized: label("Pause when minimized", "Pause When Minimized"),
       pauseUnfocused: label("Pause when unfocused", "Pause When Unfocused"),
       closeToTray: label("Close to the system tray", "Close to Tray"),
-      quit: t("Quit Harbor"),
+      quit: t("Quit Pier"),
       error: t("Could not apply this change. Try again."),
     };
     const themes = getTrayThemes();

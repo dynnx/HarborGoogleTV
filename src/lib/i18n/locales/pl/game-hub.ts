@@ -24,15 +24,15 @@ const gameHub: Record<string, string> = {
   "games.hub.communityMade": "Stworzone przez społeczność",
   "games.hub.title": "ROM hacki",
   "games.hub.note":
-    "Nowe przygody i odmienione klasyki. Znajdź hack, zapisz go i zagraj we własną zmodyfikowaną kopię w Harbor.",
+    "Nowe przygody i odmienione klasyki. Znajdź hack, zapisz go i zagraj we własną zmodyfikowaną kopię w Pier.",
   "games.hub.hacksFor": "Hacki do {name}",
   "games.hub.baseNote": "Zobacz, co społeczność stworzyła na bazie tej gry.",
   "games.hub.how": "Jak zagrać w ROM hack",
   "games.hub.stepFind": "Otwórz hack, aby znaleźć stronę projektu i wymaganą oryginalną grę.",
   "games.hub.stepPatch":
-    "Wybierz oryginalny ROM oraz łatkę BPS lub IPS. Harbor sprawdzi pliki i zapisze osobną kopię.",
+    "Wybierz oryginalny ROM oraz łatkę BPS lub IPS. Pier sprawdzi pliki i zapisze osobną kopię.",
   "games.hub.stepPlay":
-    "Dodaj kopię do biblioteki. Graj na obsługiwanych systemach w Harbor lub użyj skonfigurowanego emulatora.",
+    "Dodaj kopię do biblioteki. Graj na obsługiwanych systemach w Pier lub użyj skonfigurowanego emulatora.",
   "games.hub.byOriginal": "Hacki według oryginalnej gry",
   "games.hub.allHacks": "Wszystkie hacki",
   "games.hub.baseUnlisted": "Nie podano oryginalnej gry",

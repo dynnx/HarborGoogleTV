@@ -338,7 +338,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
               </>
             )}
             {showEmpty && (
-              <Empty message={idleMessage} {...(studio ? { title: t("Search Harbor") } : null)} />
+              <Empty message={idleMessage} {...(studio ? { title: t("Search Pier") } : null)} />
             )}
           </div>
         ) : showEmpty ? (

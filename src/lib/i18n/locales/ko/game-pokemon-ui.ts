@@ -29,7 +29,7 @@ export default {
     "에뮬레이터 저장 파일을 열어 팀을 편집하거나 개별 포켓몬을 컬렉션으로 가져오세요.",
   "games.pokemon.guideSourceNote": "원본 공략을 읽거나 출처에 연결될 때 여기에서 열 수 있습니다.",
   "games.pokemon.readGuide": "Bulbapedia에서 읽기",
-  "games.pokemon.readInside": "Harbor에서 읽기",
+  "games.pokemon.readInside": "Pier에서 읽기",
   "games.pokemon.closeReader": "리더 닫기",
   "games.pokemon.downloadImage": "{name} 이미지 다운로드",
   "games.pokemon.imageSaved": "{name} 이미지 저장됨",
@@ -39,7 +39,7 @@ export default {
   "games.pokemon.saveStep1": "게임을 열고 게임 메뉴에서 저장하세요.",
   "games.pokemon.saveStep2":
     "게임을 닫은 뒤 배터리 저장 파일(.sav, .srm, .dsv)을 찾거나 내보내세요.",
-  "games.pokemon.saveStep3": "위의 게임 저장 파일 열기를 선택해 Harbor에서 편집하세요.",
+  "games.pokemon.saveStep3": "위의 게임 저장 파일 열기를 선택해 Pier에서 편집하세요.",
   "games.pokemon.findSave": "저장 파일은 어디에 있나요?",
   "games.pokemon.saveLocations":
     "ROM 옆이나 에뮬레이터의 저장 폴더를 확인하세요. 상태 저장만 있다면 에뮬레이터에서 불러온 뒤 게임 메뉴에서 저장하세요.",

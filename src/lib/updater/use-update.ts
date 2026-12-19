@@ -775,7 +775,7 @@ async function detectFailedHandoff(pending: {
     version: pending.version ?? null,
     experimentalVersion: pending.experimentalVersion ?? null,
     handoff: plan,
-    error: t("Harbor Shipyard did not finish updating Harbor. Check for updates to try again."),
+    error: t("Pier Shipyard did not finish updating Pier. Check for updates to try again."),
     channel: pending.channel ?? selectedUpdateChannel(),
     panelOpen: true,
   });
@@ -820,7 +820,7 @@ async function detectFailedUpdate(): Promise<boolean> {
     installFailed: true,
     version: pending.version,
     channel: pending.channel ?? selectedUpdateChannel(),
-    error: t("Harbor {version} downloaded but did not install on its own.", {
+    error: t("Pier {version} downloaded but did not install on its own.", {
       version: pending.version,
     }),
     panelOpen: true,

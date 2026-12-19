@@ -132,21 +132,21 @@ const sync: Record<string, string> = {
   "to bring in your library.": "ライブラリを取り込めます。",
   "Bring your lists with you": "リストも一緒に持ち運べます",
   "Connect your AniList account": "AniListアカウントを接続",
-  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Harbor photo. Free at anilist.co.":
-    "AniListのリストを「アニメ」ページに横並びで表示し、エピソードを見終えるたびに視聴進捗を同期できます。AniListのアバターをHarborのプロフィール画像として使用することもできます。anilist.coで無料で利用できます。",
+  "Show your AniList lists as rails on the Anime page, keep your watch progress in sync as you finish episodes, and use your AniList avatar as your Pier photo. Free at anilist.co.":
+    "AniListのリストを「アニメ」ページに横並びで表示し、エピソードを見終えるたびに視聴進捗を同期できます。AniListのアバターをPierのプロフィール画像として使用することもできます。anilist.coで無料で利用できます。",
   "Connect AniList": "AniListを連携",
   "About AniList": "AniListについて",
   Connected: "接続済み",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
-    "Harborでは、「アニメ」ページにAniListのリストを表示し、進捗を同期します。",
+  "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
+    "Pierでは、「アニメ」ページにAniListのリストを表示し、進捗を同期します。",
   Authorized: "認証済み",
   "Open profile": "プロフィールを開く",
   "Sync watch progress": "視聴進捗を同期",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "アニメのエピソードを見終えると、AniListの進捗が更新されます。進捗は増える方向にのみ同期され、すでに登録されている話数が減ることはありません。",
-  "Use my AniList avatar as my Harbor avatar": "AniListのアバターをHarborのアバターとして使用",
-  "Show your AniList profile picture as your Harbor avatar.":
-    "AniListのプロフィール画像をHarborのアバターとして表示します。",
+  "Use my AniList avatar as my Pier avatar": "AniListのアバターをPierのアバターとして使用",
+  "Show your AniList profile picture as your Pier avatar.":
+    "AniListのプロフィール画像をPierのアバターとして表示します。",
   "Disconnect from AniList": "AniListとの接続を解除",
   "Disconnect AniList? Your lists will stop showing on the Anime page until you reconnect.":
     "AniListを接続解除しますか？再接続するまで「アニメ」ページにリストが表示されなくなります。",
@@ -158,16 +158,16 @@ const sync: Record<string, string> = {
   "1 month ago": "1か月前",
   "{count} months ago": "{count}か月前",
   "Connect your Simkl account": "Simklアカウントを接続",
-  "Sync and track movies, shows, and anime across everything you use. Harbor marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
-    "利用中のすべてのサービスで、映画、ドラマ、アニメを同期して記録できます。Harborは見終えた作品をSimklで視聴済みにし、「視聴予定」リストも同期します。simkl.comで無料で利用できます。",
+  "Sync and track movies, shows, and anime across everything you use. Pier marks what you finish as watched on Simkl and keeps your plan-to-watch list in step. Free at simkl.com.":
+    "利用中のすべてのサービスで、映画、ドラマ、アニメを同期して記録できます。Pierは見終えた作品をSimklで視聴済みにし、「視聴予定」リストも同期します。simkl.comで無料で利用できます。",
   "Connect Simkl": "Simklに接続",
   "About Simkl": "Simklについて",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
-    "Harborで見終えた作品をSimklで視聴済みにし、視聴予定リストを同期します。",
+  "Pier will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+    "Pierで見終えた作品をSimklで視聴済みにし、視聴予定リストを同期します。",
   "Authorized on this device": "このデバイスで認証済み",
-  "Use my Simkl avatar as my Harbor avatar": "SimklのアバターをHarborのアバターとして使用",
-  "Wear your Simkl profile picture across Harbor instead of the default.":
-    "デフォルトの代わりに、Harbor全体でSimklのプロフィール画像を使用します。",
+  "Use my Simkl avatar as my Pier avatar": "SimklのアバターをPierのアバターとして使用",
+  "Wear your Simkl profile picture across Pier instead of the default.":
+    "デフォルトの代わりに、Pier全体でSimklのプロフィール画像を使用します。",
   "Disconnect from Simkl": "Simklとの接続を解除",
   "Disconnect Simkl? Syncing will stop until you reconnect.":
     "Simklとの接続を解除しますか？再接続するまで同期は停止します。",

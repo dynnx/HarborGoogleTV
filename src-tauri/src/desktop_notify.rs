@@ -99,7 +99,7 @@ fn windows_app_id(app: &tauri::AppHandle) -> Result<String, String> {
     // An unregistered identity is an error, not notify-rust's PowerShell fallback.
     ensure_windows_enabled(
         windows_notification_setting(&installed_id)
-            .map_err(|e| format!("Windows could not open Harbor's notification identity: {e}"))?,
+            .map_err(|e| format!("Windows could not open Pier's notification identity: {e}"))?,
     )?;
     Ok(installed_id)
 }
@@ -121,7 +121,7 @@ fn ensure_windows_enabled(
     if setting == NotificationSetting::Enabled {
         Ok(())
     } else {
-        Err("Windows notifications are disabled for Harbor. Check Settings > System > Notifications.".into())
+        Err("Windows notifications are disabled for Pier. Check Settings > System > Notifications.".into())
     }
 }
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Harbor Android TV. Permits cleartext HTTP to the on-device torrent engine,
+  Pier Android TV. Permits cleartext HTTP to the on-device torrent engine,
   and to nothing else.
 
   WHY THIS FILE HAS TO EXIST
@@ -22,7 +22,7 @@
   (Verified by extracting the template from the CLI binary this repo has
   installed, not from documentation.)
 
-  Harbor's torrent engine serves http://127.0.0.1:11470. So P2P playback is
+  Pier's torrent engine serves http://127.0.0.1:11470. So P2P playback is
   permitted under `tauri android dev` and forbidden in the shipped release APK.
   It fails in the WebView's network stack, so Rust logs nothing, the engine
   reports healthy, and video simply never starts. That is a

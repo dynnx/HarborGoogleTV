@@ -23,8 +23,8 @@ const uiFallback: Record<string, string> = {
   "Open the playlist menu above and switch one on.": "Open the playlist menu above and switch one on.",
   "Guide only": "Guide only",
   "User-Agent": "User-Agent",
-  "Harbor's own": "Harbor's own",
-  "The name Harbor gives your provider. Only fill this in if they asked for one.": "The name Harbor gives your provider. Only fill this in if they asked for one.",
+  "Pier's own": "Pier's own",
+  "The name Pier gives your provider. Only fill this in if they asked for one.": "The name Pier gives your provider. Only fill this in if they asked for one.",
   "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.": "A guide on its own has no channels. Its listings are added to the playlists you already have, wherever theirs is missing something.",
   "User-Agent (optional)": "User-Agent (optional)",
   "Listings only": "Listings only",
@@ -73,19 +73,19 @@ const uiFallback: Record<string, string> = {
   "Newest first": "Newest first",
   "Oldest first": "Oldest first",
   // Harbor Plus
-  "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step. Other Harbors at home can play things here too.":
-    "Control this computer from the Harbor iPhone app: play, pause, send titles, and keep manga in step. Other Harbors at home can play things here too.",
-  "Let iPhones and other Harbors find this computer":
-    "Let iPhones and other Harbors find this computer",
-  "Play on another Harbor": "Play on another Harbor",
+  "Control this computer from the Pier iPhone app: play, pause, send titles, and keep manga in step. Other Pier apps at home can play things here too.":
+    "Control this computer from the Pier iPhone app: play, pause, send titles, and keep manga in step. Other Pier apps at home can play things here too.",
+  "Let iPhones and other Pier apps find this computer":
+    "Let iPhones and other Pier apps find this computer",
+  "Play on another Pier": "Play on another Pier",
   "It goes on over there from where you are now.": "It goes on over there from where you are now.",
-  "Looking for other Harbors…": "Looking for other Harbors…",
-  "No other Harbor is open on this Wi-Fi. Open Harbor on the other device. On a computer, also let other devices find it in Settings, Remotes.":
-    "No other Harbor is open on this Wi-Fi. Open Harbor on the other device. On a computer, also let other devices find it in Settings, Remotes.",
+  "Looking for other Pier apps…": "Looking for other Pier apps…",
+  "No other Pier is open on this Wi-Fi. Open Pier on the other device. On a computer, also let other devices find it in Settings, Remotes.":
+    "No other Pier is open on this Wi-Fi. Open Pier on the other device. On a computer, also let other devices find it in Settings, Remotes.",
   "asks for a code the first time": "asks for a code the first time",
   "Type the code shown on {name}": "Type the code shown on {name}",
-  "{name} isn't answering. Check that Harbor is open there.":
-    "{name} isn't answering. Check that Harbor is open there.",
+  "{name} isn't answering. Check that Pier is open there.":
+    "{name} isn't answering. Check that Pier is open there.",
   "Another device is being paired with {name} right now. Try again in a moment.":
     "Another device is being paired with {name} right now. Try again in a moment.",
   "Too many tries. Wait a moment, then try again.": "Too many tries. Wait a moment, then try again.",
@@ -109,11 +109,11 @@ const uiFallback: Record<string, string> = {
   "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.":
     "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.",
   "Subling's line keys come first": "Subling's line keys come first",
-  "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.":
-    "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Harbor.",
+  "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Pier.":
+    "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Pier.",
   "Falling snow": "Falling snow",
-  "Drifts over Harbor until 6 January. Never over a video or a book.":
-    "Drifts over Harbor until 6 January. Never over a video or a book.",
+  "Drifts over Pier until 6 January. Never over a video or a book.":
+    "Drifts over Pier until 6 January. Never over a video or a book.",
   "Days until Christmas": "Days until Christmas",
   "A countdown on Home.": "A countdown on Home.",
   "Christmas colors": "Christmas colors",
@@ -158,8 +158,8 @@ const uiFallback: Record<string, string> = {
   "{date}: 1 chapter": "{date}: 1 chapter",
   "{date}: {n} chapters": "{date}: {n} chapters",
   "New manga chapters": "New manga chapters",
-  "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.":
-    "Get a notification on this computer when a title you read or saved has a new chapter. Harbor looks every three hours.",
+  "Get a notification on this computer when a title you read or saved has a new chapter. Pier looks every three hours.":
+    "Get a notification on this computer when a title you read or saved has a new chapter. Pier looks every three hours.",
   "New chapters": "New chapters",
   "Hide these new chapters": "Hide these new chapters",
   "{n} new chapters": "{n} new chapters",
@@ -183,15 +183,15 @@ const uiFallback: Record<string, string> = {
   "Couldn't reach that link. Check your connection.":
     "Couldn't reach that link. Check your connection.",
   "That isn't a web address.": "That isn't a web address.",
-  "This extension needs settings of its own, which Harbor can't enter yet.":
-    "This extension needs settings of its own, which Harbor can't enter yet.",
+  "This extension needs settings of its own, which Pier can't enter yet.":
+    "This extension needs settings of its own, which Pier can't enter yet.",
   "There are no extensions at that link.": "There are no extensions at that link.",
   "There are no manga extensions at that link.": "There are no manga extensions at that link.",
   "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.":
     "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.",
   Extension: "Extension",
-  "Works with manga extensions made for Seanime. Harbor runs them apart from your files.":
-    "Works with manga extensions made for Seanime. Harbor runs them apart from your files.",
+  "Works with manga extensions made for Seanime. Pier runs them apart from your files.":
+    "Works with manga extensions made for Seanime. Pier runs them apart from your files.",
   "music.lyrics.providers": "Lyrics providers",
   "music.lyrics.primary": "Primary lyrics provider",
   "music.lyrics.primaryHelp": "Used first for synchronized and plain lyrics.",
@@ -209,11 +209,11 @@ const uiFallback: Record<string, string> = {
   "Other ratings": "Other ratings",
   "No other ratings yet.": "No other ratings yet.",
   "Review comments are unavailable.": "Review comments are unavailable.",
-  "Harbor cursor": "Harbor cursor",
-  "Harbor cursor size": "Harbor cursor size",
+  "Pier cursor": "Pier cursor",
+  "Pier cursor size": "Pier cursor size",
   "settings.harborCursor.scale": "Cursor size",
-  "Use Harbor's anchor as your mouse pointer.": "Use Harbor's anchor as your mouse pointer.",
-  "Adjust the size of Harbor's mouse pointer.": "Adjust the size of Harbor's mouse pointer.",
+  "Use Pier's anchor as your mouse pointer.": "Use Pier's anchor as your mouse pointer.",
+  "Adjust the size of Pier's mouse pointer.": "Adjust the size of Pier's mouse pointer.",
   "Episode information is unavailable": "Episode information is unavailable",
   "Episode pages": "Episode pages",
   "Go to page": "Go to page",
@@ -224,7 +224,7 @@ const uiFallback: Record<string, string> = {
   "music.linked.import": "Import from link",
   "music.linked.linkLabel": "YouTube Music playlist link or ID",
   "music.linked.importHelp":
-    "Link a public or unlisted YouTube playlist or a generated Mix watch link. Harbor saves a local copy for manual sync. Mixes save only the current queue, not an endless radio playlist. Signing in is not supported.",
+    "Link a public or unlisted YouTube playlist or a generated Mix watch link. Pier saves a local copy for manual sync. Mixes save only the current queue, not an endless radio playlist. Signing in is not supported.",
   "music.linked.loading": "Loading tracks from YouTube Music…",
   "music.linked.mixHelp":
     "This generated Mix saves the current queue as a snapshot. Sync refreshes that snapshot; the lineup may change and does not include endless radio continuations. Local edits are overwritten. Unlink to keep them permanently.",
@@ -295,8 +295,8 @@ const uiFallback: Record<string, string> = {
   "music.linked.editConfirm":
     "This playlist is linked to YouTube Music. Local changes will be overwritten on sync. Continue editing? You can unlink it from the playlist page to keep your changes permanently.",
   "music.playlist.deleteTitle": "Delete playlist?",
-  "Use installed addons for movie and series metadata, artwork, and episodes. Missing addon metadata stays unavailable. TMDB Top Match is controlled separately below. Restart Harbor after changing this option.":
-    "Use installed addons for movie and series metadata, artwork, and episodes. Missing addon metadata stays unavailable. TMDB Top Match is controlled separately below. Restart Harbor after changing this option.",
+  "Use installed addons for movie and series metadata, artwork, and episodes. Missing addon metadata stays unavailable. TMDB Top Match is controlled separately below. Restart Pier after changing this option.":
+    "Use installed addons for movie and series metadata, artwork, and episodes. Missing addon metadata stays unavailable. TMDB Top Match is controlled separately below. Restart Pier after changing this option.",
   "games.collections.open": "Open collection",
   "games.collections.coverUpload": "Change collection picture",
   "games.collections.coverRemove": "Remove collection picture",
@@ -317,8 +317,8 @@ const uiFallback: Record<string, string> = {
     "Use your saved TMDB key for Top Match, even in addon-only mode. If unavailable or turned off, use your highest-priority metadata addon's search results.",
   "Use only addon metadata": "Use only addon metadata",
   "Disable built-in metadata": "Disable built-in metadata",
-  "Use installed addons and providers you configured. Disable Harbor's keyless built-in metadata and fallbacks. Restart Harbor after changing this option.":
-    "Use installed addons and providers you configured. Disable Harbor's keyless built-in metadata and fallbacks. Restart Harbor after changing this option.",
+  "Use installed addons and providers you configured. Disable Pier's keyless built-in metadata and fallbacks. Restart Pier after changing this option.":
+    "Use installed addons and providers you configured. Disable Pier's keyless built-in metadata and fallbacks. Restart Pier after changing this option.",
   "Metadata source priority": "Metadata source priority",
   "Choose which addons and configured providers supply each section. The first source with a value wins.":
     "Choose which addons and configured providers supply each section. The first source with a value wins.",
@@ -355,8 +355,8 @@ const uiFallback: Record<string, string> = {
   Transform: "Transform",
   "Controlled by disabled built-in metadata": "Controlled by disabled built-in metadata",
   "Controlled by addon-only metadata": "Controlled by addon-only metadata",
-  "Use installed addons for movie and series metadata, artwork, and episodes. Disable Harbor's built-in providers and fallbacks. Missing addon metadata stays unavailable. Restart Harbor after changing this option.":
-    "Use installed addons for movie and series metadata, artwork, and episodes. Disable Harbor's built-in providers and fallbacks. Missing addon metadata stays unavailable. Restart Harbor after changing this option.",
+  "Use installed addons for movie and series metadata, artwork, and episodes. Disable Pier's built-in providers and fallbacks. Missing addon metadata stays unavailable. Restart Pier after changing this option.":
+    "Use installed addons for movie and series metadata, artwork, and episodes. Disable Pier's built-in providers and fallbacks. Missing addon metadata stays unavailable. Restart Pier after changing this option.",
   Original: "Original",
   "Hide watched movies": "Hide watched movies",
   "Checking watched movies...": "Checking watched movies...",
@@ -382,12 +382,12 @@ const uiFallback: Record<string, string> = {
     "Magnet submitted to the debrid service. The remote job remains in your account.",
   "games.magnet.remember": "Last-used provider is remembered for this profile.",
   "Season explorer": "Season explorer",
-  "Shows a season shelf with posters, names, and synopses above the episode list. Anime uses Harbor's TVDB service without a key. Regular shows use your TVDB key when set, otherwise their TMDB metadata. Turn this off to hide the shelf and stop its metadata requests.":
-    "Shows a season shelf with posters, names, and synopses above the episode list. Anime uses Harbor's TVDB service without a key. Regular shows use your TVDB key when set, otherwise their TMDB metadata. Turn this off to hide the shelf and stop its metadata requests.",
+  "Shows a season shelf with posters, names, and synopses above the episode list. Anime uses Pier's TVDB service without a key. Regular shows use your TVDB key when set, otherwise their TMDB metadata. Turn this off to hide the shelf and stop its metadata requests.":
+    "Shows a season shelf with posters, names, and synopses above the episode list. Anime uses Pier's TVDB service without a key. Regular shows use your TVDB key when set, otherwise their TMDB metadata. Turn this off to hide the shelf and stop its metadata requests.",
   "Previous seasons": "Previous seasons",
   "More seasons": "More seasons",
   "No season synopsis available.": "No season synopsis available.",
-  "Show Harbor": "Show Harbor",
+  "Show Pier": "Show Pier",
   "Could not apply this change. Try again.": "Could not apply this change. Try again.",
   "Hide watched titles in the featured hero": "Hide watched titles in the featured hero",
   "Hide watched titles": "Hide watched titles",
@@ -420,15 +420,15 @@ const uiFallback: Record<string, string> = {
   "Which monitor Big Picture opens on at startup.":
     "Which monitor Big Picture opens on at startup.",
   "Separate window display": "Separate window display",
-  "Which monitor the separate mpv window opens on. Harbor's own window stays where it is.":
-    "Which monitor the separate mpv window opens on. Harbor's own window stays where it is.",
+  "Which monitor the separate mpv window opens on. Pier's own window stays where it is.":
+    "Which monitor the separate mpv window opens on. Pier's own window stays where it is.",
   "Cover the taskbar": "Cover the taskbar",
   "Span the whole screen including the taskbar. Turn off to keep the taskbar visible on that monitor.":
     "Span the whole screen including the taskbar. Turn off to keep the taskbar visible on that monitor.",
   "True HDR, separate window is selected. That mode always plays in its own window, so mpv cannot be embedded. Choose a different HDR mode to change this.":
     "True HDR, separate window is selected. That mode always plays in its own window, so mpv cannot be embedded. Choose a different HDR mode to change this.",
-  "Follow Harbor": "Follow Harbor",
-  "Open on the same monitor as Harbor": "Open on the same monitor as Harbor",
+  "Follow Pier": "Follow Pier",
+  "Open on the same monitor as Pier": "Open on the same monitor as Pier",
   "Open on {name}": "Open on {name}",
   Primary: "Primary",
   "A source couldn't be reached": "A source couldn't be reached",
@@ -462,8 +462,8 @@ const uiFallback: Record<string, string> = {
   "Show ignore title button": "Show ignore title button",
   "Display a button on the content advisory card to permanently ignore the title.":
     "Display a button on the content advisory card to permanently ignore the title.",
-  "These are compiled Android extensions (.cs3). Harbor runs script plugins only, so they cannot be installed here.":
-    "These are compiled Android extensions (.cs3). Harbor runs script plugins only, so they cannot be installed here.",
+  "These are compiled Android extensions (.cs3). Pier runs script plugins only, so they cannot be installed here.":
+    "These are compiled Android extensions (.cs3). Pier runs script plugins only, so they cannot be installed here.",
   "This is a Stremio addon manifest. Add it from the Addons page instead.":
     "This is a Stremio addon manifest. Add it from the Addons page instead.",
   "Skipped: {reason}": "Skipped: {reason}",
@@ -486,8 +486,8 @@ const uiFallback: Record<string, string> = {
   "Auto-added shows": "Auto-added shows",
   "{count} shows": "{count} shows",
   "Could not save your changes. Try again.": "Could not save your changes. Try again.",
-  "New episodes are added while Harbor is open. Removing a show here keeps episodes already in your queue.":
-    "New episodes are added while Harbor is open. Removing a show here keeps episodes already in your queue.",
+  "New episodes are added while Pier is open. Removing a show here keeps episodes already in your queue.":
+    "New episodes are added while Pier is open. Removing a show here keeps episodes already in your queue.",
   "Search auto-added shows": "Search auto-added shows",
   "Select visible": "Select visible",
   "Remove selected": "Remove selected",
@@ -537,8 +537,8 @@ const uiFallback: Record<string, string> = {
     "Couldn't save the recovery backup. Free some storage and try again.",
   "Return to beta did not finish. Your recovery files have been kept. Try again from Experimental builds.":
     "Return to beta did not finish. Your recovery files have been kept. Try again from Experimental builds.",
-  "Harbor Shipyard did not finish updating Harbor. Check for updates to try again.":
-    "Harbor Shipyard did not finish updating Harbor. Check for updates to try again.",
+  "Pier Shipyard did not finish updating Pier. Check for updates to try again.":
+    "Pier Shipyard did not finish updating Pier. Check for updates to try again.",
   "Couldn't save the update channel. Free some storage and try again.":
     "Couldn't save the update channel. Free some storage and try again.",
   "Leave experimental builds before changing your normal update channel.":
@@ -556,8 +556,8 @@ const uiFallback: Record<string, string> = {
   "Beta version": "Beta version",
   "Choose a tested beta": "Choose a tested beta",
   "Beta {version}": "Beta {version}",
-  "Harbor saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
-    "Harbor saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.",
+  "Pier saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.":
+    "Pier saves a local recovery backup before installing. It can contain account details. Old backups are not restored automatically, and recovery files use extra disk space.",
   "Install beta {version} and restart? This replaces the experimental app, not your current settings.":
     "Install beta {version} and restart? This replaces the experimental app, not your current settings.",
   "Install beta {version} and restart": "Install beta {version} and restart",
@@ -594,9 +594,9 @@ const uiFallback: Record<string, string> = {
   "Test upcoming changes": "Test upcoming changes",
   "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.":
     "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.",
-  "These builds may crash or change your settings. Back up Harbor before installing. Downloads and installation still require your approval.":
-    "These builds may crash or change your settings. Back up Harbor before installing. Downloads and installation still require your approval.",
-  "Installed: Harbor {version}": "Installed: Harbor {version}",
+  "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.":
+    "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.",
+  "Installed: Pier {version}": "Installed: Pier {version}",
   "Update channel: {channel}": "Update channel: {channel}",
   "Experimental installation currently requires a managed Windows installation with a tested return to beta.":
     "Experimental installation currently requires a managed Windows installation with a tested return to beta.",
@@ -619,13 +619,13 @@ const uiFallback: Record<string, string> = {
   "Everything from {name}": "Everything from {name}",
   "Filter, sort and search the full catalogue": "Filter, sort and search the full catalogue",
   Launch: "Launch",
-  "Start Harbor in the couch-friendly Big Picture layout whenever the app opens.":
-    "Start Harbor in the couch-friendly Big Picture layout whenever the app opens.",
+  "Start Pier in the couch-friendly Big Picture layout whenever the app opens.":
+    "Start Pier in the couch-friendly Big Picture layout whenever the app opens.",
   "Animate backdrop art on Big Picture screens.": "Animate backdrop art on Big Picture screens.",
   "Press Esc to stop.": "Press Esc to stop.",
-  "Harbor and the installer": "Harbor and the installer",
-  "The Big Picture opener and the boat that builds itself while Harbor installs.":
-    "The Big Picture opener and the boat that builds itself while Harbor installs.",
+  "Pier and the installer": "Pier and the installer",
+  "The Big Picture opener and the boat that builds itself while Pier installs.":
+    "The Big Picture opener and the boat that builds itself while Pier installs.",
   "The General": "The General",
   "Anime upscalers": "Anime upscalers",
   "Screensaver style": "Screensaver style",
@@ -635,17 +635,17 @@ const uiFallback: Record<string, string> = {
   "Desktop notifications": "Desktop notifications",
   "Get a system notification on this device when something you follow drops.":
     "Get a system notification on this device when something you follow drops.",
-  "Notifications are blocked for Harbor. Enable them in your system settings, then turn this back on.":
-    "Notifications are blocked for Harbor. Enable them in your system settings, then turn this back on.",
+  "Notifications are blocked for Pier. Enable them in your system settings, then turn this back on.":
+    "Notifications are blocked for Pier. Enable them in your system settings, then turn this back on.",
   "Add a Discord or Telegram destination, or turn on Desktop notifications, first. Rules need somewhere to send their alerts.":
     "Add a Discord or Telegram destination, or turn on Desktop notifications, first. Rules need somewhere to send their alerts.",
   "Show a system notification on this device.": "Show a system notification on this device.",
   "Turn on Desktop notifications on the Destinations tab first.":
     "Turn on Desktop notifications on the Destinations tab first.",
-  "Harbor test message ({service}). If you can read this, it's wired up.":
-    "Harbor test message ({service}). If you can read this, it's wired up.",
-  "Connect Discord or Telegram, or turn on desktop notifications, and Harbor alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.":
-    "Connect Discord or Telegram, or turn on desktop notifications, and Harbor alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.",
+  "Pier test message ({service}). If you can read this, it's wired up.":
+    "Pier test message ({service}). If you can read this, it's wired up.",
+  "Connect Discord or Telegram, or turn on desktop notifications, and Pier alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.":
+    "Connect Discord or Telegram, or turn on desktop notifications, and Pier alerts you when something you follow is about to drop. Hit Send test to send yourself a sample first.",
   "Manga sync": "Manga sync",
   "{title} · Chapter {chapter}": "{title} · Chapter {chapter}",
   "Reorder extensions": "Reorder extensions",
@@ -810,10 +810,10 @@ const uiFallback: Record<string, string> = {
   "A list by {owner}.": "A list by {owner}.",
   "A pack file lists your images with names and sets. Point items at files next to the JSON, at http links, or inline them as data URIs. Hover a set you imported and press Export to write one out.":
     "A pack file lists your images with names and sets. Point items at files next to the JSON, at http links, or inline them as data URIs. Hover a set you imported and press Export to write one out.",
-  "A pack swaps Harbor's built-in badge art, or adds whole new badges of its own.":
-    "A pack swaps Harbor's built-in badge art, or adds whole new badges of its own.",
-  "A regular expression Harbor tests against each stream title. Every stream that matches gets this badge.":
-    "A regular expression Harbor tests against each stream title. Every stream that matches gets this badge.",
+  "A pack swaps Pier's built-in badge art, or adds whole new badges of its own.":
+    "A pack swaps Pier's built-in badge art, or adds whole new badges of its own.",
+  "A regular expression Pier tests against each stream title. Every stream that matches gets this badge.":
+    "A regular expression Pier tests against each stream title. Every stream that matches gets this badge.",
   "A rule watches for one kind of release and pings the channels you pick. Each rule fires on its own.":
     "A rule watches for one kind of release and pings the channels you pick. Each rule fires on its own.",
   "Friends’ ratings on posters": "Friends’ ratings on posters",
@@ -850,9 +850,9 @@ const uiFallback: Record<string, string> = {
   "Aggregator addons": "Aggregator addons",
   "All listed rules": "All listed rules",
   "All selected": "All selected",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
-  "Also joins Harbor's Discord server.": "Also joins Harbor's Discord server.",
+  "Linking your Discord account also joins you to Pier's Discord server, so the bot can send your Backup keys privately.":
+    "Linking your Discord account also joins you to Pier's Discord server, so the bot can send your Backup keys privately.",
+  "Also joins Pier's Discord server.": "Also joins Pier's Discord server.",
   "Always use for {league}": "Always use for {league}",
   "An accent line down the side, with each line revealed as it arrives.":
     "An accent line down the side, with each line revealed as it arrives.",
@@ -861,25 +861,25 @@ const uiFallback: Record<string, string> = {
     "Another shortcut in this list now uses the same key. Change one of them.",
   "Any badges.json address works: a raw gist, Pastebin, or a file in a repo. Broken JSON gets repaired automatically.":
     "Any badges.json address works: a raw gist, Pastebin, or a file in a repo. Broken JSON gets repaired automatically.",
-  "Anything TMDB has not translated stays in English. Picking a new language reloads Harbor.":
-    "Anything TMDB has not translated stays in English. Picking a new language reloads Harbor.",
+  "Anything TMDB has not translated stays in English. Picking a new language reloads Pier.":
+    "Anything TMDB has not translated stays in English. Picking a new language reloads Pier.",
   "Appears in the release notes. Use whatever name you want credit under.":
     "Appears in the release notes. Use whatever name you want credit under.",
   "Apply and reload": "Apply and reload",
   "Attach a channel": "Attach a channel",
   "Attach a stream": "Attach a stream",
-  "Auto uses mpv when Harbor can reach it and falls back to the built in player. Pick one yourself if playback misbehaves.":
-    "Auto uses mpv when Harbor can reach it and falls back to the built in player. Pick one yourself if playback misbehaves.",
+  "Auto uses mpv when Pier can reach it and falls back to the built in player. Pick one yourself if playback misbehaves.":
+    "Auto uses mpv when Pier can reach it and falls back to the built in player. Pick one yourself if playback misbehaves.",
   Automatic: "Automatic",
   Avatar: "Avatar",
-  "Badge art packs you installed from the community store. Remove one to put its badges back to Harbor's default.":
-    "Badge art packs you installed from the community store. Remove one to put its badges back to Harbor's default.",
+  "Badge art packs you installed from the community store. Remove one to put its badges back to Pier's default.":
+    "Badge art packs you installed from the community store. Remove one to put its badges back to Pier's default.",
   "Badges you have changed": "Badges you have changed",
   Bench: "Bench",
   "Both shows direct, debrid, and peer-to-peer results together. Direct/debrid keeps torrents out of the way unless nothing else is available. P2P puts torrents first.":
     "Both shows direct, debrid, and peer-to-peer results together. Direct/debrid keeps torrents out of the way unless nothing else is available. P2P puts torrents first.",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor through the Stremboxd bridge.":
-    "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor through the Stremboxd bridge.",
+  "Bring your Letterboxd watchlist, diary, liked films and lists into Pier through the Stremboxd bridge.":
+    "Bring your Letterboxd watchlist, diary, liked films and lists into Pier through the Stremboxd bridge.",
   "Browse community badge packs": "Browse community badge packs",
   "Build a pack in one of these tools, export the JSON, host it as a gist, then paste the raw link below.":
     "Build a pack in one of these tools, export the JSON, host it as a gist, then paste the raw link below.",
@@ -894,16 +894,16 @@ const uiFallback: Record<string, string> = {
   "Came on": "Came on",
   "Caps how many score chips a poster shows. Extras drop off the end of the chip. You have {n} turned on.":
     "Caps how many score chips a poster shows. Extras drop off the end of the chip. You have {n} turned on.",
-  "Caps what Harbor asks {name} to send. Original streams the file exactly as it is stored.":
-    "Caps what Harbor asks {name} to send. Original streams the file exactly as it is stored.",
+  "Caps what Pier asks {name} to send. Original streams the file exactly as it is stored.":
+    "Caps what Pier asks {name} to send. Original streams the file exactly as it is stored.",
   Carousel: "Carousel",
   "Centered along the top edge, clear of the subtitles.":
     "Centered along the top edge, clear of the subtitles.",
   "Change the ratio while watching": "Change the ratio while watching",
   "Change the shortcut for {name}": "Change the shortcut for {name}",
   "Change your picture": "Change your picture",
-  "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.":
-    "Changing the metadata language reloads Harbor so the new language takes effect. Apply when you're done with the options above.",
+  "Changing the metadata language reloads Pier so the new language takes effect. Apply when you're done with the options above.":
+    "Changing the metadata language reloads Pier so the new language takes effect. Apply when you're done with the options above.",
   "Charity Navigator": "Charity Navigator",
   "Checks the username against Stremboxd and turns on the catalogs it finds.":
     "Checks the username against Stremboxd and turns on the catalogs it finds.",
@@ -912,10 +912,10 @@ const uiFallback: Record<string, string> = {
   "Choose source": "Choose source",
   "Choose whether Play asks you, prefers this device, prefers online sources, or goes straight to one of your home servers.":
     "Choose whether Play asks you, prefers this device, prefers online sources, or goes straight to one of your home servers.",
-  "Choose whether your operating system draws the title bar, or Harbor draws its own.":
-    "Choose whether your operating system draws the title bar, or Harbor draws its own.",
-  "Choose which services feed your Continue Watching row. Turn on as many as you like and Harbor merges them, keeping the most recent progress for each title. What you watch is still scrobbled to every connected service regardless of what you pick here.":
-    "Choose which services feed your Continue Watching row. Turn on as many as you like and Harbor merges them, keeping the most recent progress for each title. What you watch is still scrobbled to every connected service regardless of what you pick here.",
+  "Choose whether your operating system draws the title bar, or Pier draws its own.":
+    "Choose whether your operating system draws the title bar, or Pier draws its own.",
+  "Choose which services feed your Continue Watching row. Turn on as many as you like and Pier merges them, keeping the most recent progress for each title. What you watch is still scrobbled to every connected service regardless of what you pick here.":
+    "Choose which services feed your Continue Watching row. Turn on as many as you like and Pier merges them, keeping the most recent progress for each title. What you watch is still scrobbled to every connected service regardless of what you pick here.",
   "Choose your username": "Choose your username",
   "Clear home team": "Clear home team",
   "Clearing these is always safe. Nothing you downloaded on purpose is removed.":
@@ -928,8 +928,8 @@ const uiFallback: Record<string, string> = {
   "Comments and reviews posted by other Trakt members.":
     "Comments and reviews posted by other Trakt members.",
   Compatibility: "Compatibility",
-  "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Send test to send yourself a sample first.":
-    "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Send test to send yourself a sample first.",
+  "Connect Discord or Telegram and Pier posts a message when something you follow is about to drop. Hit Send test to send yourself a sample first.":
+    "Connect Discord or Telegram and Pier posts a message when something you follow is about to drop. Hit Send test to send yourself a sample first.",
   "Connect Jellyfin, Emby, and Plex libraries on this device. Credentials stay in native secret storage. Each server keeps its own refresh schedule, and cached titles stay available while a server is offline.":
     "Connect Jellyfin, Emby, and Plex libraries on this device. Credentials stay in native secret storage. Each server keeps its own refresh schedule, and cached titles stay available while a server is offline.",
   "Connected. {n} catalogs are available.": "Connected. {n} catalogs are available.",
@@ -943,8 +943,8 @@ const uiFallback: Record<string, string> = {
   "Copies your badge art and rules to the clipboard as JSON, ready to paste into a gist and share.":
     "Copies your badge art and rules to the clipboard as JSON, ready to paste into a gist and share.",
   "Copy JSON": "Copy JSON",
-  "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor.":
-    "Copy your Harbor watchlist over to Trakt, or pull your Trakt watchlist into Harbor.",
+  "Copy your Pier watchlist over to Trakt, or pull your Trakt watchlist into Pier.":
+    "Copy your Pier watchlist over to Trakt, or pull your Trakt watchlist into Pier.",
   "Could not reach that page.": "Could not reach that page.",
   "Could not reach the extension list. Check your server connection and try again.":
     "Could not reach the extension list. Check your server connection and try again.",
@@ -964,8 +964,8 @@ const uiFallback: Record<string, string> = {
   "Deep shadows keep their steps, so dark scenes stay readable.":
     "Deep shadows keep their steps, so dark scenes stay readable.",
   "Describe the result you were after.": "Describe the result you were after.",
-  "Describe what Harbor did instead, including any message on screen.":
-    "Describe what Harbor did instead, including any message on screen.",
+  "Describe what Pier did instead, including any message on screen.":
+    "Describe what Pier did instead, including any message on screen.",
   "Didn't get it? Send another code": "Didn't get it? Send another code",
   "Direct media link": "Direct media link",
   Direct3D: "Direct3D",
@@ -998,8 +998,8 @@ const uiFallback: Record<string, string> = {
   Estimated: "Estimated",
   "Every change on this page shows up here first. The art you pick below rides on rows exactly like this one.":
     "Every change on this page shows up here first. The art you pick below rides on rows exactly like this one.",
-  "Every format badge Harbor can show on streams. Pick one to swap its art, hide it, or put it back. Changes apply everywhere badges appear.":
-    "Every format badge Harbor can show on streams. Pick one to swap its art, hide it, or put it back. Changes apply everywhere badges appear.",
+  "Every format badge Pier can show on streams. Pick one to swap its art, hide it, or put it back. Changes apply everywhere badges appear.":
+    "Every format badge Pier can show on streams. Pick one to swap its art, hide it, or put it back. Changes apply everywhere badges appear.",
   "Every saved frame goes. Press again to confirm, or wait to cancel.":
     "Every saved frame goes. Press again to confirm, or wait to cancel.",
   "Every source above follows one language order, and it lives on the Languages page.":
@@ -1015,8 +1015,8 @@ const uiFallback: Record<string, string> = {
   "Export failed: {error}": "Export failed: {error}",
   "Export log": "Export log",
   "Export pack": "Export pack",
-  "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
-    "Export your Harbor setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.",
+  "Export your Pier setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
+    "Export your Pier setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.",
   "Export your setup": "Export your setup",
   "Export {n} sections": "Export {n} sections",
   "Exporting…": "Exporting…",
@@ -1045,8 +1045,8 @@ const uiFallback: Record<string, string> = {
     "Frosts the still image on each unwatched episode in the list.",
   "Full mode is active, so diary, friends activity and your ratings all work.":
     "Full mode is active, so diary, friends activity and your ratings all work.",
-  "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Harbor never stores it.":
-    "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Harbor never stores it.",
+  "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Pier never stores it.":
+    "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Pier never stores it.",
   "Full pack format reference: docs/avatar-packs.md in the Harbor repository.":
     "Full pack format reference: docs/avatar-packs.md in the Harbor repository.",
   "Full time": "Full time",
@@ -1059,47 +1059,47 @@ const uiFallback: Record<string, string> = {
   Graphics: "Graphics",
   "Groups Refresh beside Back at the start of the picker header. Off keeps it at the far end, across from Back.":
     "Groups Refresh beside Back at the start of the picker header. Off keeps it at the far end, across from Back.",
-  "Harbor did not draw its own icons. Two people did, and they are worth hiring.":
-    "Harbor did not draw its own icons. Two people did, and they are worth hiring.",
-  "Harbor hosts no media and indexes no media. The sources and addons available to you are the ones you choose to configure, and their use is subject to the laws of your jurisdiction and the terms of the services concerned.":
-    "Harbor hosts no media and indexes no media. The sources and addons available to you are the ones you choose to configure, and their use is subject to the laws of your jurisdiction and the terms of the services concerned.",
-  "Harbor is an independent client. It is not affiliated with, endorsed by, or sponsored by Stremio, or by any company, addon author, or trademark holder referenced in this application. All trademarks are the property of their respective owners.":
-    "Harbor is an independent client. It is not affiliated with, endorsed by, or sponsored by Stremio, or by any company, addon author, or trademark holder referenced in this application. All trademarks are the property of their respective owners.",
-  "Harbor is authorized on this device and syncing with Simkl.":
-    "Harbor is authorized on this device and syncing with Simkl.",
-  "Harbor is free and open source software, released under the MIT License.":
-    "Harbor is free and open source software, released under the MIT License.",
-  "Harbor is signed in to your MyAnimeList account.":
-    "Harbor is signed in to your MyAnimeList account.",
-  "Harbor is using {used} of the {quota} this computer allows.":
-    "Harbor is using {used} of the {quota} this computer allows.",
-  "Harbor library": "Harbor library",
-  "Harbor opens 4 parallel requests to speed.cloudflare.com, discards the first 1.2 seconds so TCP slow-start does not tank the result, then measures until it has 150 MB or 8 seconds of steady transfer.":
-    "Harbor opens 4 parallel requests to speed.cloudflare.com, discards the first 1.2 seconds so TCP slow-start does not tank the result, then measures until it has 150 MB or 8 seconds of steady transfer.",
-  "Harbor opens only the address you paste here and lists the media it finds in that page's own source. It does not search anywhere else.":
-    "Harbor opens only the address you paste here and lists the media it finds in that page's own source. It does not search anywhere else.",
-  "Harbor picks the best stream it can find and starts playing straight away.":
-    "Harbor picks the best stream it can find and starts playing straight away.",
-  "Harbor picks the size your connection can keep up with.":
-    "Harbor picks the size your connection can keep up with.",
-  "Harbor puts streams, audio tracks and subtitles in these languages first. Leave it empty to accept anything.":
-    "Harbor puts streams, audio tracks and subtitles in these languages first. Leave it empty to accept anything.",
-  "Harbor reads your display and lands between the two.":
-    "Harbor reads your display and lands between the two.",
-  "Harbor scales the prompt to the episode length, so a short episode does not ask this early. The bar shows the last three minutes.":
-    "Harbor scales the prompt to the episode length, so a short episode does not ask this early. The bar shows the last three minutes.",
-  "Harbor scrobbles your playback to Trakt and keeps your watchlist in sync.":
-    "Harbor scrobbles your playback to Trakt and keeps your watchlist in sync.",
-  "Harbor shows the full list of streams every time so you choose one yourself.":
-    "Harbor shows the full list of streams every time so you choose one yourself.",
-  "Harbor shows you a short code to type in at trakt.tv. Scrobbling and watchlist sync begin the moment you approve it.":
-    "Harbor shows you a short code to type in at trakt.tv. Scrobbling and watchlist sync begin the moment you approve it.",
-  "Harbor signs out and stops syncing. Your lists on Simkl are left exactly as they are.":
-    "Harbor signs out and stops syncing. Your lists on Simkl are left exactly as they are.",
-  "Harbor signs out and stops updating your progress. Your list on MyAnimeList is left as it is.":
-    "Harbor signs out and stops updating your progress. Your list on MyAnimeList is left as it is.",
-  "Harbor tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.":
-    "Harbor tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.",
+  "Pier did not draw its own icons. Two people did, and they are worth hiring.":
+    "Pier did not draw its own icons. Two people did, and they are worth hiring.",
+  "Pier hosts no media and indexes no media. The sources and addons available to you are the ones you choose to configure, and their use is subject to the laws of your jurisdiction and the terms of the services concerned.":
+    "Pier hosts no media and indexes no media. The sources and addons available to you are the ones you choose to configure, and their use is subject to the laws of your jurisdiction and the terms of the services concerned.",
+  "Pier is an independent client. It is not affiliated with, endorsed by, or sponsored by Stremio, or by any company, addon author, or trademark holder referenced in this application. All trademarks are the property of their respective owners.":
+    "Pier is an independent client. It is not affiliated with, endorsed by, or sponsored by Stremio, or by any company, addon author, or trademark holder referenced in this application. All trademarks are the property of their respective owners.",
+  "Pier is authorized on this device and syncing with Simkl.":
+    "Pier is authorized on this device and syncing with Simkl.",
+  "Pier is free and open source software, released under the MIT License.":
+    "Pier is free and open source software, released under the MIT License.",
+  "Pier is signed in to your MyAnimeList account.":
+    "Pier is signed in to your MyAnimeList account.",
+  "Pier is using {used} of the {quota} this computer allows.":
+    "Pier is using {used} of the {quota} this computer allows.",
+  "Pier library": "Pier library",
+  "Pier opens 4 parallel requests to speed.cloudflare.com, discards the first 1.2 seconds so TCP slow-start does not tank the result, then measures until it has 150 MB or 8 seconds of steady transfer.":
+    "Pier opens 4 parallel requests to speed.cloudflare.com, discards the first 1.2 seconds so TCP slow-start does not tank the result, then measures until it has 150 MB or 8 seconds of steady transfer.",
+  "Pier opens only the address you paste here and lists the media it finds in that page's own source. It does not search anywhere else.":
+    "Pier opens only the address you paste here and lists the media it finds in that page's own source. It does not search anywhere else.",
+  "Pier picks the best stream it can find and starts playing straight away.":
+    "Pier picks the best stream it can find and starts playing straight away.",
+  "Pier picks the size your connection can keep up with.":
+    "Pier picks the size your connection can keep up with.",
+  "Pier puts streams, audio tracks and subtitles in these languages first. Leave it empty to accept anything.":
+    "Pier puts streams, audio tracks and subtitles in these languages first. Leave it empty to accept anything.",
+  "Pier reads your display and lands between the two.":
+    "Pier reads your display and lands between the two.",
+  "Pier scales the prompt to the episode length, so a short episode does not ask this early. The bar shows the last three minutes.":
+    "Pier scales the prompt to the episode length, so a short episode does not ask this early. The bar shows the last three minutes.",
+  "Pier scrobbles your playback to Trakt and keeps your watchlist in sync.":
+    "Pier scrobbles your playback to Trakt and keeps your watchlist in sync.",
+  "Pier shows the full list of streams every time so you choose one yourself.":
+    "Pier shows the full list of streams every time so you choose one yourself.",
+  "Pier shows you a short code to type in at trakt.tv. Scrobbling and watchlist sync begin the moment you approve it.":
+    "Pier shows you a short code to type in at trakt.tv. Scrobbling and watchlist sync begin the moment you approve it.",
+  "Pier signs out and stops syncing. Your lists on Simkl are left exactly as they are.":
+    "Pier signs out and stops syncing. Your lists on Simkl are left exactly as they are.",
+  "Pier signs out and stops updating your progress. Your list on MyAnimeList is left as it is.":
+    "Pier signs out and stops updating your progress. Your list on MyAnimeList is left as it is.",
+  "Pier tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.":
+    "Pier tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.",
   "Harbor uses its own community server. You can point it at a server you run yourself.":
     "Harbor uses its own community server. You can point it at a server you run yourself.",
   "Head to head": "Head to head",
@@ -1110,34 +1110,34 @@ const uiFallback: Record<string, string> = {
     "Hides the episode name, which often gives the twist away on its own.",
   "Hides the synopsis text under each unwatched episode.":
     "Hides the synopsis text under each unwatched episode.",
-  "Hold Ctrl or Cmd and scroll to resize Harbor's interface smoothly. This one cannot be changed.":
-    "Hold Ctrl or Cmd and scroll to resize Harbor's interface smoothly. This one cannot be changed.",
+  "Hold Ctrl or Cmd and scroll to resize Pier's interface smoothly. This one cannot be changed.":
+    "Hold Ctrl or Cmd and scroll to resize Pier's interface smoothly. This one cannot be changed.",
   "Home team": "Home team",
-  "How Harbor draws its own interface. Leave this on Automatic unless the app itself stutters, flickers or tears while scrolling, which some G-SYNC and high refresh rate setups do. Switching backends usually settles it. This does not affect video playback.":
-    "How Harbor draws its own interface. Leave this on Automatic unless the app itself stutters, flickers or tears while scrolling, which some G-SYNC and high refresh rate setups do. Switching backends usually settles it. This does not affect video playback.",
+  "How Pier draws its own interface. Leave this on Automatic unless the app itself stutters, flickers or tears while scrolling, which some G-SYNC and high refresh rate setups do. Switching backends usually settles it. This does not affect video playback.":
+    "How Pier draws its own interface. Leave this on Automatic unless the app itself stutters, flickers or tears while scrolling, which some G-SYNC and high refresh rate setups do. Switching backends usually settles it. This does not affect video playback.",
   "How big the handle sits on the timeline while you scrub.":
     "How big the handle sits on the timeline while you scrub.",
   "How dark the gradient behind the featured title on Home is. 100% is the classic look.":
     "How dark the gradient behind the featured title on Home is. 100% is the classic look.",
-  "How far ahead of the start time Harbor pings you. It scans your playlist EPG every 30 minutes.":
-    "How far ahead of the start time Harbor pings you. It scans your playlist EPG every 30 minutes.",
+  "How far ahead of the start time Pier pings you. It scans your playlist EPG every 30 minutes.":
+    "How far ahead of the start time Pier pings you. It scans your playlist EPG every 30 minutes.",
   "How heavy the stroke around each letter is.": "How heavy the stroke around each letter is.",
   "How large every poster card is drawn across Home and search.":
     "How large every poster card is drawn across Home and search.",
   "How large subtitles are drawn on the video, at any window size.":
     "How large subtitles are drawn on the video, at any window size.",
-  "How long Harbor fills the buffer before the picture appears.":
-    "How long Harbor fills the buffer before the picture appears.",
+  "How long Pier fills the buffer before the picture appears.":
+    "How long Pier fills the buffer before the picture appears.",
   "How long a poster takes to grow and settle as the pointer passes it.":
     "How long a poster takes to grow and settle as the pointer passes it.",
-  "How many episodes auto-play back to back before Harbor pauses to ask.":
-    "How many episodes auto-play back to back before Harbor pauses to ask.",
-  "How much of the video Harbor downloads in front of where you are watching.":
-    "How much of the video Harbor downloads in front of where you are watching.",
-  "How often Harbor re-reads the library index from {name}. Manual only refreshes when you press Sync now.":
-    "How often Harbor re-reads the library index from {name}. Manual only refreshes when you press Sync now.",
-  "How quickly the Harbor cursor moves with the right stick.":
-    "How quickly the Harbor cursor moves with the right stick.",
+  "How many episodes auto-play back to back before Pier pauses to ask.":
+    "How many episodes auto-play back to back before Pier pauses to ask.",
+  "How much of the video Pier downloads in front of where you are watching.":
+    "How much of the video Pier downloads in front of where you are watching.",
+  "How often Pier re-reads the library index from {name}. Manual only refreshes when you press Sync now.":
+    "How often Pier re-reads the library index from {name}. Manual only refreshes when you press Sync now.",
+  "How quickly the Pier cursor moves with the right stick.":
+    "How quickly the Pier cursor moves with the right stick.",
   "How rounded the corners of every poster card are.":
     "How rounded the corners of every poster card are.",
   "How solid the panel behind the text looks over the video.":
@@ -1201,8 +1201,8 @@ const uiFallback: Record<string, string> = {
     "Low end lifted, for weight on speakers that do not have it.",
   "Low end pulled back, kinder to small speakers and to the neighbours.":
     "Low end pulled back, kinder to small speakers and to the neighbours.",
-  "Low is cosmetic. Normal is annoying. High means a feature is broken. Critical means Harbor is unusable.":
-    "Low is cosmetic. Normal is annoying. High means a feature is broken. Critical means Harbor is unusable.",
+  "Low is cosmetic. Normal is annoying. High means a feature is broken. Critical means Pier is unusable.":
+    "Low is cosmetic. Normal is annoying. High means a feature is broken. Critical means Pier is unusable.",
   "Manage this rule": "Manage this rule",
   "Match details are not available yet.": "Match details are not available yet.",
   "Match preview": "Match preview",
@@ -1266,11 +1266,11 @@ const uiFallback: Record<string, string> = {
     "On shows titles in your metadata language (English by default). Off keeps titles in English.",
   "On the pad, hold {button} to stop.": "On the pad, hold {button} to stop.",
   "On the pitch": "On the pitch",
-  "One account covers football and hockey. The free plan allows 100 requests a day and Harbor paces itself to stay inside it.":
-    "One account covers football and hockey. The free plan allows 100 requests a day and Harbor paces itself to stay inside it.",
+  "One account covers football and hockey. The free plan allows 100 requests a day and Pier paces itself to stay inside it.":
+    "One account covers football and hockey. The free plan allows 100 requests a day and Pier paces itself to stay inside it.",
   "Only the card gets wider. The text stays the same size, so bigger cards mean bigger artwork and fewer of them on screen.":
     "Only the card gets wider. The text stays the same size, so bigger cards mean bigger artwork and fewer of them on screen.",
-  "Open Harbor on desktop to link Discord.": "Open Harbor on desktop to link Discord.",
+  "Open Pier on desktop to link Discord.": "Open Pier on desktop to link Discord.",
   "Open anilist.co": "Open anilist.co",
   "Open myanimelist.net": "Open myanimelist.net",
   "Open simkl.com": "Open simkl.com",
@@ -1280,8 +1280,8 @@ const uiFallback: Record<string, string> = {
     "Opens Stremio's donation page in your browser.",
   "Opens anilist.co in your browser, where you can read what AniList does and make a free account.":
     "Opens anilist.co in your browser, where you can read what AniList does and make a free account.",
-  "Opens stremboxd.com, the community bridge that reads Letterboxd on Harbor's behalf.":
-    "Opens stremboxd.com, the community bridge that reads Letterboxd on Harbor's behalf.",
+  "Opens stremboxd.com, the community bridge that reads Letterboxd on Pier's behalf.":
+    "Opens stremboxd.com, the community bridge that reads Letterboxd on Pier's behalf.",
   "Opens three editors for CSS, JavaScript, and an HTML overlay. Changes apply as you type.":
     "Opens three editors for CSS, JavaScript, and an HTML overlay. Changes apply as you type.",
   "Opens trakt.tv in your browser, where you can read what Trakt does and make a free account.":
@@ -1295,8 +1295,8 @@ const uiFallback: Record<string, string> = {
   "Page metadata": "Page metadata",
   "Page source": "Page source",
   Pages: "Pages",
-  "Paste a link to a png, webp, or svg. Harbor will use it for this badge everywhere streams show format chips.":
-    "Paste a link to a png, webp, or svg. Harbor will use it for this badge everywhere streams show format chips.",
+  "Paste a link to a png, webp, or svg. Pier will use it for this badge everywhere streams show format chips.":
+    "Paste a link to a png, webp, or svg. Pier will use it for this badge everywhere streams show format chips.",
   "Paste a stream": "Paste a stream",
   "Paste from clipboard": "Paste from clipboard",
   "Paste the address of any public Letterboxd list to add it as its own row.":
@@ -1308,8 +1308,8 @@ const uiFallback: Record<string, string> = {
     "Pick a badges.json that is already saved on this computer.",
   "Pick as many as you like. With none picked, every genre counts.":
     "Pick as many as you like. With none picked, every genre counts.",
-  "Pick the cap your connection can sustain. Streams that need more than this rank lower, so Harbor stops offering you files you cannot actually play.":
-    "Pick the cap your connection can sustain. Streams that need more than this rank lower, so Harbor stops offering you files you cannot actually play.",
+  "Pick the cap your connection can sustain. Streams that need more than this rank lower, so Pier stops offering you files you cannot actually play.":
+    "Pick the cap your connection can sustain. Streams that need more than this rank lower, so Pier stops offering you files you cannot actually play.",
   "Pick the clubs you follow and their next fixture and last result stay pinned here.":
     "Pick the clubs you follow and their next fixture and last result stay pinned here.",
   "Pick the countries of origin you follow. With none picked, every country counts.":
@@ -1320,8 +1320,8 @@ const uiFallback: Record<string, string> = {
     "Pick what to save, then everything you choose lands in one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.",
   "Pick which corner of the poster the bookmark sits in.":
     "Pick which corner of the poster the bookmark sits in.",
-  "Pick which languages Harbor looks for first, and which ones it falls back to.":
-    "Pick which languages Harbor looks for first, and which ones it falls back to.",
+  "Pick which languages Pier looks for first, and which ones it falls back to.":
+    "Pick which languages Pier looks for first, and which ones it falls back to.",
   "Pick who this rule watches. With nobody picked, everyone you track counts.":
     "Pick who this rule watches. With nobody picked, everyone you track counts.",
   Picked: "Picked",
@@ -1332,8 +1332,8 @@ const uiFallback: Record<string, string> = {
     "Play starts the best-ranked stream straight away.",
   "Player config": "Player config",
   "Player screen lock": "Player screen lock",
-  "Point Harbor at a hosted pack link, upload your own images, or import a .zip. Harbor stores the link, so the artwork stays with whoever made it.":
-    "Point Harbor at a hosted pack link, upload your own images, or import a .zip. Harbor stores the link, so the artwork stays with whoever made it.",
+  "Point Pier at a hosted pack link, upload your own images, or import a .zip. Pier stores the link, so the artwork stays with whoever made it.":
+    "Point Pier at a hosted pack link, upload your own images, or import a .zip. Pier stores the link, so the artwork stays with whoever made it.",
   "Post the alert to the Discord channel set up on the Destinations tab.":
     "Post the alert to the Discord channel set up on the Destinations tab.",
   "Prefer these sources": "Prefer these sources",
@@ -1343,8 +1343,8 @@ const uiFallback: Record<string, string> = {
     "Probes the server's settings endpoint from this device and reports what came back.",
   "Public mode reads your account with nothing but your username. You get your watchlist, liked films, popular this week and the Top 250, and no password is needed.":
     "Public mode reads your account with nothing but your username. You get your watchlist, liked films, popular this week and the Top 250, and no password is needed.",
-  "Pull every title on your Trakt watchlist into Harbor. Anything already saved is left alone.":
-    "Pull every title on your Trakt watchlist into Harbor. Anything already saved is left alone.",
+  "Pull every title on your Trakt watchlist into Pier. Anything already saved is left alone.":
+    "Pull every title on your Trakt watchlist into Pier. Anything already saved is left alone.",
   "Pulls what you have part-watched on Simkl into the row, marked with the Simkl logo. Requires a connected Simkl account.":
     "Pulls what you have part-watched on Simkl into the row, marked with the Simkl logo. Requires a connected Simkl account.",
   "Pulls what you have part-watched on Trakt into the row, marked with the Trakt logo. Requires a connected Trakt account.":
@@ -1372,8 +1372,8 @@ const uiFallback: Record<string, string> = {
   "Remove this stream": "Remove this stream",
   Renderer: "Renderer",
   "Rendering backend": "Rendering backend",
-  "Renders mpv inline so playback lives in Harbor itself. Turn off to open it in a separate window instead.":
-    "Renders mpv inline so playback lives in Harbor itself. Turn off to open it in a separate window instead.",
+  "Renders mpv inline so playback lives in Pier itself. Turn off to open it in a separate window instead.":
+    "Renders mpv inline so playback lives in Pier itself. Turn off to open it in a separate window instead.",
   "Renders subtitles in a heavier weight. Turn off to use your font's normal weight.":
     "Renders subtitles in a heavier weight. Turn off to use your font's normal weight.",
   "Replace selected data?": "Replace selected data?",
@@ -1387,8 +1387,8 @@ const uiFallback: Record<string, string> = {
   Role: "Role",
   "Rule is active": "Rule is active",
   "Rule name": "Rule name",
-  "Rulesets bring a full badge set with their own matching. Art remaps only swap the pictures on Harbor's built-in badges. Anything shared as a badges.json link imports here too.":
-    "Rulesets bring a full badge set with their own matching. Art remaps only swap the pictures on Harbor's built-in badges. Anything shared as a badges.json link imports here too.",
+  "Rulesets bring a full badge set with their own matching. Art remaps only swap the pictures on Pier's built-in badges. Anything shared as a badges.json link imports here too.":
+    "Rulesets bring a full badge set with their own matching. Art remaps only swap the pictures on Pier's built-in badges. Anything shared as a badges.json link imports here too.",
   "Run your own relay": "Run your own relay",
   "Running version {version} of the Watch Together protocol.":
     "Running version {version} of the Watch Together protocol.",
@@ -1409,25 +1409,25 @@ const uiFallback: Record<string, string> = {
   "Save the rule": "Save the rule",
   "Saved to Downloads as harbor-mpv-log.txt. Attach it above.":
     "Saved to Downloads as harbor-mpv-log.txt. Attach it above.",
-  "Saved {when} from Harbor {app}. Your Stremio sign-in stays as is.":
-    "Saved {when} from Harbor {app}. Your Stremio sign-in stays as is.",
+  "Saved {when} from Pier {app}. Your Stremio sign-in stays as is.":
+    "Saved {when} from Pier {app}. Your Stremio sign-in stays as is.",
   "Saved.": "Saved.",
   "Search channels": "Search channels",
   "Search rules": "Search rules",
   "Search teams": "Search teams",
   "Search your channels": "Search your channels",
-  "Searching works without a key. Adding one lets Harbor line subtitles up with the audio on its own.":
-    "Searching works without a key. Adding one lets Harbor line subtitles up with the audio on its own.",
+  "Searching works without a key. Adding one lets Pier line subtitles up with the audio on its own.":
+    "Searching works without a key. Adding one lets Pier line subtitles up with the audio on its own.",
   "See which fixes are already in review before you start on one.":
     "See which fixes are already in review before you start on one.",
   "Seek dot": "Seek dot",
   "Send code": "Send code",
-  "Send every title in your Harbor watchlist up to Trakt. Safe to run again, Trakt skips anything it already has.":
-    "Send every title in your Harbor watchlist up to Trakt. Safe to run again, Trakt skips anything it already has.",
+  "Send every title in your Pier watchlist up to Trakt. Safe to run again, Trakt skips anything it already has.":
+    "Send every title in your Pier watchlist up to Trakt. Safe to run again, Trakt skips anything it already has.",
   "Send the alert through the Telegram bot set up on the Destinations tab.":
     "Send the alert through the Telegram bot set up on the Destinations tab.",
-  "Sent once to Stremboxd to obtain a sign-in token. Harbor never keeps it.":
-    "Sent once to Stremboxd to obtain a sign-in token. Harbor never keeps it.",
+  "Sent once to Stremboxd to obtain a sign-in token. Pier never keeps it.":
+    "Sent once to Stremboxd to obtain a sign-in token. Pier never keeps it.",
   "Set as home team": "Set as home team",
   "Shader files": "Shader files",
   "Shadow strength": "Shadow strength",
@@ -1452,12 +1452,12 @@ const uiFallback: Record<string, string> = {
     "Shows everything the addon sends in the Stremio picker layout instead of trimming it to a few lines. That matters for AIOStreams and other custom formats. Off gives shorter, tidier rows.",
   "Sidebar icons play a short animation when you hover them. Turn this off to keep them as plain static icons.":
     "Sidebar icons play a short animation when you hover them. Turn this off to keep them as plain static icons.",
-  "Sign in at anilist.co and authorize Harbor. Your anime lists show up on the Anime page as soon as you are back.":
-    "Sign in at anilist.co and authorize Harbor. Your anime lists show up on the Anime page as soon as you are back.",
-  "Sign in once with MyAnimeList. Harbor then updates your episode count as you watch, and never lowers a count you already have.":
-    "Sign in once with MyAnimeList. Harbor then updates your episode count as you watch, and never lowers a count you already have.",
-  "Sign in once with a short device code. Harbor then marks what you finish as watched and keeps your plan-to-watch list in step.":
-    "Sign in once with a short device code. Harbor then marks what you finish as watched and keeps your plan-to-watch list in step.",
+  "Sign in at anilist.co and authorize Pier. Your anime lists show up on the Anime page as soon as you are back.":
+    "Sign in at anilist.co and authorize Pier. Your anime lists show up on the Anime page as soon as you are back.",
+  "Sign in once with MyAnimeList. Pier then updates your episode count as you watch, and never lowers a count you already have.":
+    "Sign in once with MyAnimeList. Pier then updates your episode count as you watch, and never lowers a count you already have.",
+  "Sign in once with a short device code. Pier then marks what you finish as watched and keeps your plan-to-watch list in step.":
+    "Sign in once with a short device code. Pier then marks what you finish as watched and keeps your plan-to-watch list in step.",
   "Sign in to sync your library, add-ons and watch history with Stremio.":
     "Sign in to sync your library, add-ons and watch history with Stremio.",
   "Sign in with Discord": "Sign in with Discord",
@@ -1511,7 +1511,7 @@ const uiFallback: Record<string, string> = {
   T: "T",
   "TMDB, Fanart, TVDB, OMDb and RPDB supply posters, artwork and ratings. Adding your own free keys makes artwork load faster and more completely.":
     "TMDB, Fanart, TVDB, OMDb and RPDB supply posters, artwork and ratings. Adding your own free keys makes artwork load faster and more completely.",
-  "Takes effect the next time Harbor starts.": "Takes effect the next time Harbor starts.",
+  "Takes effect the next time Pier starts.": "Takes effect the next time Pier starts.",
   "Test a stream title": "Test a stream title",
   "That pack could not be imported.": "That pack could not be imported.",
   "That page answered {status} and sent nothing back.":
@@ -1534,26 +1534,26 @@ const uiFallback: Record<string, string> = {
   "The chrome abiyyu drew for the player: transport, subtitles, shaders, and the rest.":
     "The chrome abiyyu drew for the player: transport, subtitles, shaders, and the rest.",
   "The color of the panel behind the text.": "The color of the panel behind the text.",
-  "The controller button glyphs elsewhere in Harbor are not ours. They come from Kenney's Input Prompts, released into the public domain under CC0.":
-    "The controller button glyphs elsewhere in Harbor are not ours. They come from Kenney's Input Prompts, released into the public domain under CC0.",
+  "The controller button glyphs elsewhere in Pier are not ours. They come from Kenney's Input Prompts, released into the public domain under CC0.":
+    "The controller button glyphs elsewhere in Pier are not ours. They come from Kenney's Input Prompts, released into the public domain under CC0.",
   "The darkest steps flatten together, which is how an LCD really behaves.":
     "The darkest steps flatten together, which is how an LCD really behaves.",
   "The entries taking the most room right now. Most of them are caches that rebuild themselves, so this list changes as you browse.":
     "The entries taking the most room right now. Most of them are caches that rebuild themselves, so this list changes as you browse.",
   "The fill color of the subtitle letters themselves.":
     "The fill color of the subtitle letters themselves.",
-  "The filled part of the timeline. Default follows your Harbor accent.":
-    "The filled part of the timeline. Default follows your Harbor accent.",
-  "The full text of every licence covering software distributed with Harbor. Select any entry to save a copy.":
-    "The full text of every licence covering software distributed with Harbor. Select any entry to save a copy.",
+  "The filled part of the timeline. Default follows your Pier accent.":
+    "The filled part of the timeline. Default follows your Pier accent.",
+  "The full text of every licence covering software distributed with Pier. Select any entry to save a copy.":
+    "The full text of every licence covering software distributed with Pier. Select any entry to save a copy.",
   "The handle in your profile address, letterboxd.com/your-name.":
     "The handle in your profile address, letterboxd.com/your-name.",
   "The most memory the head start is allowed to take while a video plays.":
     "The most memory the head start is allowed to take while a video plays.",
-  "The principal open source components Harbor is built from.":
-    "The principal open source components Harbor is built from.",
-  "The release Harbor watches for. Everything else on this page narrows it down.":
-    "The release Harbor watches for. Everything else on this page narrows it down.",
+  "The principal open source components Pier is built from.":
+    "The principal open source components Pier is built from.",
+  "The release Pier watches for. Everything else on this page narrows it down.":
+    "The release Pier watches for. Everything else on this page narrows it down.",
   "The shadow is what keeps the title and buttons readable. Drop it too far and the text starts fighting the artwork.":
     "The shadow is what keeps the title and buttons readable. Drop it too far and the text starts fighting the artwork.",
   "The sidebar set. Click any one to save the SVG.":
@@ -1561,8 +1561,8 @@ const uiFallback: Record<string, string> = {
   "The small on-screen readout that appears while you nudge subtitle timing with Z and X during playback. Automatic syncing lives in the Sync tab.":
     "The small on-screen readout that appears while you nudge subtitle timing with Z and X during playback. Automatic syncing lives in the Sync tab.",
   "The stroke or halo drawn behind the letters.": "The stroke or halo drawn behind the letters.",
-  "The text Harbor prints on the badge, for example REMUX.":
-    "The text Harbor prints on the badge, for example REMUX.",
+  "The text Pier prints on the badge, for example REMUX.":
+    "The text Pier prints on the badge, for example REMUX.",
   "This font is not available to styled (ASS) subtitles. Re-import it as a TTF or OTF file.":
     "This font is not available to styled (ASS) subtitles. Re-import it as a TTF or OTF file.",
   "The typeface subtitles are drawn in. Add your own TTF, OTF or WOFF file if none of these suit.":
@@ -1573,14 +1573,14 @@ const uiFallback: Record<string, string> = {
   "Then notify": "Then notify",
   "These are Harbor's own, drawn for Harbor. Take them for a theme, a fork, a mockup, a personal project. Keep the credit on the artists and do not sell the set on its own.":
     "These are Harbor's own, drawn for Harbor. Take them for a theme, a fork, a mockup, a personal project. Keep the credit on the artists and do not sell the set on its own.",
-  "These organisations provide their services to Harbor at no cost.":
-    "These organisations provide their services to Harbor at no cost.",
+  "These organisations provide their services to Pier at no cost.":
+    "These organisations provide their services to Pier at no cost.",
   "These rows are switched on but hidden from your home page. Choose Show to bring one back.":
     "These rows are switched on but hidden from your home page. Choose Show to bring one back.",
   "This badge is hidden everywhere streams show format chips.":
     "This badge is hidden everywhere streams show format chips.",
-  "This badge uses art you picked instead of Harbor's default.":
-    "This badge uses art you picked instead of Harbor's default.",
+  "This badge uses art you picked instead of Pier's default.":
+    "This badge uses art you picked instead of Pier's default.",
   "This cannot be undone. You would need to deploy a new relay.":
     "This cannot be undone. You would need to deploy a new relay.",
   "This deletes those entries from your library. Playing them again re-adds them.":
@@ -1602,12 +1602,12 @@ const uiFallback: Record<string, string> = {
     "Turn this off and the report ships with no name attached.",
   "Turn this off to keep the rule but stop it sending anything for now.":
     "Turn this off to keep the rule but stop it sending anything for now.",
-  "Turn this on and Harbor watches just the Live TV channels you starred. Off means every channel in your playlists.":
-    "Turn this on and Harbor watches just the Live TV channels you starred. Off means every channel in your playlists.",
+  "Turn this on and Pier watches just the Live TV channels you starred. Off means every channel in your playlists.":
+    "Turn this on and Pier watches just the Live TV channels you starred. Off means every channel in your playlists.",
   "Turning this on adds your Letterboxd catalogs to the home page and a Letterboxd panel to every film page.":
     "Turning this on adds your Letterboxd catalogs to the home page and a Letterboxd panel to every film page.",
-  "Type any release name here to see what Harbor would badge it with.":
-    "Type any release name here to see what Harbor would badge it with.",
+  "Type any release name here to see what Pier would badge it with.":
+    "Type any release name here to see what Pier would badge it with.",
   "Unavailable while Continue Watching is kept private to each profile, because Simkl progress is shared across every profile on this account.":
     "Unavailable while Continue Watching is kept private to each profile, because Simkl progress is shared across every profile on this account.",
   "Unavailable while Continue Watching is kept private to each profile, because Trakt progress is shared across every profile on this account.":
@@ -1618,8 +1618,8 @@ const uiFallback: Record<string, string> = {
   "Unpin this competition": "Unpin this competition",
   "Up to 3840 × 2160 when the source has it. Takes a beat longer to start.":
     "Up to 3840 × 2160 when the source has it. Takes a beat longer to start.",
-  "Upload a picture of your own, or pick one from the Harbor catalog.":
-    "Upload a picture of your own, or pick one from the Harbor catalog.",
+  "Upload a picture of your own, or pick one from the Pier catalog.":
+    "Upload a picture of your own, or pick one from the Pier catalog.",
   "Uploads stay on this computer. Keep the file under 250 KB.":
     "Uploads stay on this computer. Keep the file under 250 KB.",
   "Use color to distinguish severity, or keep every advisory monochrome.":
@@ -1646,8 +1646,8 @@ const uiFallback: Record<string, string> = {
   "What should the backup include?": "What should the backup include?",
   "What the sidebar icons do when you land on them.":
     "What the sidebar icons do when you land on them.",
-  "What this rule is called in your list. Leave it empty and Harbor names it after the trigger.":
-    "What this rule is called in your list. Leave it empty and Harbor names it after the trigger.",
+  "What this rule is called in your list. Leave it empty and Pier names it after the trigger.":
+    "What this rule is called in your list. Leave it empty and Pier names it after the trigger.",
   "When a movie or episode starts, briefly show its Common Sense Media parental guide (violence, nudity, profanity, substances) with severity. Fades on its own.":
     "When a movie or episode starts, briefly show its Common Sense Media parental guide (violence, nudity, profanity, substances) with severity. Fades on its own.",
   "Where Play looks first": "Where Play looks first",
@@ -1662,8 +1662,8 @@ const uiFallback: Record<string, string> = {
   "Writes the last playback session to your Downloads folder so you can attach it above.":
     "Writes the last playback session to your Downloads folder so you can attach it above.",
   "Yellow cards": "Yellow cards",
-  "You have no automations yet. Create one and Harbor will message you the moment something matches.":
-    "You have no automations yet. Create one and Harbor will message you the moment something matches.",
+  "You have no automations yet. Create one and Pier will message you the moment something matches.":
+    "You have no automations yet. Create one and Pier will message you the moment something matches.",
   "You have not added any favourites yet": "You have not added any favourites yet",
   "Your AniList account": "Your AniList account",
   "Your MyAnimeList account": "Your MyAnimeList account",
@@ -1693,8 +1693,8 @@ const uiFallback: Record<string, string> = {
     "{count} installed. Their results are merged in with everything else.",
   "{ms} ms": "{ms} ms",
   "{m} of {n} on": "{m} of {n} on",
-  "{n} badges use art you picked instead of Harbor's default.":
-    "{n} badges use art you picked instead of Harbor's default.",
+  "{n} badges use art you picked instead of Pier's default.":
+    "{n} badges use art you picked instead of Pier's default.",
   "{n} badges, by {name}": "{n} badges, by {name}",
   "{n} films.": "{n} films.",
   "{n} followed": "{n} followed",
@@ -1705,16 +1705,16 @@ const uiFallback: Record<string, string> = {
   "{n} seconds": "{n} seconds",
   "{n}x card width": "{n}x card width",
   "{trigger}. Sends to {channels}.": "{trigger}. Sends to {channels}.",
-  "Harbor on Discord": "Harbor on Discord",
-  "Release notes, help from other people using Harbor, and somewhere to send bugs.":
-    "Release notes, help from other people using Harbor, and somewhere to send bugs.",
+  "Pier on Discord": "Pier on Discord",
+  "Release notes, help from other people using Pier, and somewhere to send bugs.":
+    "Release notes, help from other people using Pier, and somewhere to send bugs.",
   "Player controls in Big Picture": "Player controls in Big Picture",
   "Ten-foot uses large controls built for a remote across the room. Desktop keeps the same player you use in the normal window, which is quicker with a mouse and keyboard.":
     "Ten-foot uses large controls built for a remote across the room. Desktop keeps the same player you use in the normal window, which is quicker with a mouse and keyboard.",
   "Ten-foot": "Ten-foot",
   Desktop: "Desktop",
-  "Downloads the whole torrent into Harbor's stream cache in the background as you watch, even while paused, so big remuxes pre-load. P2P only: debrid and other HTTPS streams stay in memory and are never written to disk. Uses more disk and bandwidth; cleared when you switch or close.":
-    "Downloads the whole torrent into Harbor's stream cache in the background as you watch, even while paused, so big remuxes pre-load. P2P only: debrid and other HTTPS streams stay in memory and are never written to disk. Uses more disk and bandwidth; cleared when you switch or close.",
+  "Downloads the whole torrent into Pier's stream cache in the background as you watch, even while paused, so big remuxes pre-load. P2P only: debrid and other HTTPS streams stay in memory and are never written to disk. Uses more disk and bandwidth; cleared when you switch or close.":
+    "Downloads the whole torrent into Pier's stream cache in the background as you watch, even while paused, so big remuxes pre-load. P2P only: debrid and other HTTPS streams stay in memory and are never written to disk. Uses more disk and bandwidth; cleared when you switch or close.",
   "Sizes the cache from this computer's memory: about 1/16 of RAM, between 256 MB and 1 GB, split 75% ahead and 25% behind. Recommended for most connections.":
     "Sizes the cache from this computer's memory: about 1/16 of RAM, between 256 MB and 1 GB, split 75% ahead and 25% behind. Recommended for most connections.",
   "Maximum memory used for buffered video, ahead and behind.":
@@ -1740,8 +1740,8 @@ const uiFallback: Record<string, string> = {
   "In {h}h {m}m": "In {h}h {m}m",
   "In {n} min": "In {n} min",
   "My Groups": "My Groups",
-  "Approve Harbor in your browser, then return here. If Harbor does not open automatically, use Open Harbor on the confirmation page or paste the code below.":
-    "Approve Harbor in your browser, then return here. If Harbor does not open automatically, use Open Harbor on the confirmation page or paste the code below.",
+  "Approve Pier in your browser, then return here. If Pier does not open automatically, use Open Pier on the confirmation page or paste the code below.":
+    "Approve Pier in your browser, then return here. If Pier does not open automatically, use Open Pier on the confirmation page or paste the code below.",
   "music.connections.streaming": "music.connections.streaming",
   "music.connect.artistsBody": "music.connect.artistsBody",
   "music.connections.server": "music.connections.server",
@@ -1826,8 +1826,8 @@ const uiFallback: Record<string, string> = {
     "The American award for the year's best writing",
   "mpv could not start": "mpv could not start",
   "Playing in your mpv": "Playing in your mpv",
-  "Harbor keeps your progress in sync while it plays. Close mpv to come back here.":
-    "Harbor keeps your progress in sync while it plays. Close mpv to come back here.",
+  "Pier keeps your progress in sync while it plays. Close mpv to come back here.":
+    "Pier keeps your progress in sync while it plays. Close mpv to come back here.",
   "This profile": "This profile",
   "Bringing your Nuvio library?": "Bringing your Nuvio library?",
   "Connect Nuvio to sync your profiles, watchlist, and addons.":
@@ -2422,7 +2422,7 @@ const uiFallback: Record<string, string> = {
   "Group name": "Group name",
   "Group artwork": "Group artwork",
   "Group artwork preview": "Group artwork preview",
-  "Leave the image empty to use the Harbor logo.": "Leave the image empty to use the Harbor logo.",
+  "Leave the image empty to use the Pier logo.": "Leave the image empty to use the Pier logo.",
   "Could not load this list.": "Could not load this list.",
   "Back to group": "Back to group",
   "This list is empty.": "This list is empty.",
@@ -2485,10 +2485,10 @@ const uiFallback: Record<string, string> = {
   "music.pinned.title": "music.pinned.title",
   "music.xxl.title": "music.xxl.title",
   "music.xxl.subtitle": "music.xxl.subtitle",
-  "Harbor could not reach your music sources while searching for {query}.":
-    "Harbor could not reach your music sources while searching for {query}.",
-  "No connected music source has {query}. Harbor also searched {alternatives} and found nothing.":
-    "No connected music source has {query}. Harbor also searched {alternatives} and found nothing.",
+  "Pier could not reach your music sources while searching for {query}.":
+    "Pier could not reach your music sources while searching for {query}.",
+  "No connected music source has {query}. Pier also searched {alternatives} and found nothing.":
+    "No connected music source has {query}. Pier also searched {alternatives} and found nothing.",
   "No connected music source has {query}.": "No connected music source has {query}.",
   "No source has {query}. Showing results for {fallback}.":
     "No source has {query}. Showing results for {fallback}.",
@@ -2569,7 +2569,7 @@ const uiFallback: Record<string, string> = {
     "Use Stremio's cloud backend. Your library, installed streaming addons, and official watch history stay synced with your Stremio account.",
   "Single cloud account": "Single cloud account",
   "Stremio Addon Protocol": "Stremio Addon Protocol",
-  "Harbor local profiles": "Harbor local profiles",
+  "Pier local profiles": "Pier local profiles",
   "Connect Stremio": "Connect Stremio",
   "Select Stremio": "Select Stremio",
   "Use Nuvio's cloud backend. Sync up to 6 cloud profiles, server-side PIN locks, per-profile continue watching, and inherited primary addons.":
@@ -2594,8 +2594,8 @@ const uiFallback: Record<string, string> = {
   "Stops syncing with your Nuvio account on this device.":
     "Stops syncing with your Nuvio account on this device.",
   "Sync with Nuvio Profile": "Sync with Nuvio Profile",
-  "Link this Harbor profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.":
-    "Link this Harbor profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.",
+  "Link this Pier profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.":
+    "Link this Pier profile ({name}) to a specific Nuvio cloud profile slot. Watch progress and Continue Watching will remain isolated to this profile.",
   "Nuvio supports up to 6 cloud profiles with isolated continue watching, synced addons, and PIN locks.":
     "Nuvio supports up to 6 cloud profiles with isolated continue watching, synced addons, and PIN locks.",
   "Connect Nuvio account": "Connect Nuvio account",
@@ -2655,22 +2655,22 @@ const uiFallback: Record<string, string> = {
     "To access administrative account settings, switch to the primary profile or have the primary profile enable permissions in Settings > Profiles > Privileges for secondary profiles.",
   "Connect your Nuvio account to sync watch progress, profile slots, and addons.":
     "Connect your Nuvio account to sync watch progress, profile slots, and addons.",
-  "Harbor pulls addons configured in your Nuvio profile.":
-    "Harbor pulls addons configured in your Nuvio profile.",
+  "Pier pulls addons configured in your Nuvio profile.":
+    "Pier pulls addons configured in your Nuvio profile.",
   "Hide music after pausing": "Hide music after pausing",
   "Clear the music presence a few seconds after pausing instead of leaving 'Paused' visible. It comes back when playback resumes.":
     "Clear the music presence a few seconds after pausing instead of leaving 'Paused' visible. It comes back when playback resumes.",
   "The update service has no installer available right now. Try again later.":
     "The update service has no installer available right now. Try again later.",
-  "Harbor Setup {version} is already on this PC from your last update. Open it to change which features are installed; nothing changes unless you finish the installer.":
-    "Harbor Setup {version} is already on this PC from your last update. Open it to change which features are installed; nothing changes unless you finish the installer.",
-  "Harbor Setup isn't on this PC. Continuing downloads the full installer again and opens it, where you can change which features are installed.":
-    "Harbor Setup isn't on this PC. Continuing downloads the full installer again and opens it, where you can change which features are installed.",
-  "Add or remove optional features — extensions, games, and the Music, eBook and Manga tabs. Changing them opens Harbor Setup.":
-    "Add or remove optional features — extensions, games, and the Music, eBook and Manga tabs. Changing them opens Harbor Setup.",
+  "Pier Setup {version} is already on this PC from your last update. Open it to change which features are installed; nothing changes unless you finish the installer.":
+    "Pier Setup {version} is already on this PC from your last update. Open it to change which features are installed; nothing changes unless you finish the installer.",
+  "Pier Setup isn't on this PC. Continuing downloads the full installer again and opens it, where you can change which features are installed.":
+    "Pier Setup isn't on this PC. Continuing downloads the full installer again and opens it, where you can change which features are installed.",
+  "Add or remove optional features — extensions, games, and the Music, eBook and Manga tabs. Changing them opens Pier Setup.":
+    "Add or remove optional features — extensions, games, and the Music, eBook and Manga tabs. Changing them opens Pier Setup.",
   "Modify installation": "Modify installation",
   "Verifying the download…": "Verifying the download…",
-  "Open Harbor Setup": "Open Harbor Setup",
+  "Open Pier Setup": "Open Pier Setup",
   "Download and open": "Download and open",
   "Smoothed frame rate": "Smoothed frame rate",
   "Doubling is the cleanest: a 24fps film becomes an exact 48, so every frame is evenly spaced. Fixed 60 divides 24 unevenly and is the usual cause of shimmering or torn motion.":
@@ -2696,8 +2696,8 @@ const uiFallback: Record<string, string> = {
   "mpv window": "mpv window",
   "External player": "External player",
   "Play in my own mpv": "Play in my own mpv",
-  "Opens videos in your installed mpv with your own mpv.conf, scripts and keys. Harbor follows it to save your progress and mark episodes watched.":
-    "Opens videos in your installed mpv with your own mpv.conf, scripts and keys. Harbor follows it to save your progress and mark episodes watched.",
+  "Opens videos in your installed mpv with your own mpv.conf, scripts and keys. Pier follows it to save your progress and mark episodes watched.":
+    "Opens videos in your installed mpv with your own mpv.conf, scripts and keys. Pier follows it to save your progress and mark episodes watched.",
   "mpv location": "mpv location",
   "The mpv program to open. Leave empty to use mpv from your PATH.":
     "The mpv program to open. Leave empty to use mpv from your PATH.",
@@ -2706,24 +2706,24 @@ const uiFallback: Record<string, string> = {
     "Extra command line options passed to mpv. Optional.",
   "Picture in picture": "Picture in picture",
   "Picture in picture style": "Picture in picture style",
-  "Resize shrinks the Harbor window itself, so the app goes with it. Detached moves the video into its own floating window and hands Harbor back to you, so you can keep browsing while it plays.":
-    "Resize shrinks the Harbor window itself, so the app goes with it. Detached moves the video into its own floating window and hands Harbor back to you, so you can keep browsing while it plays.",
+  "Resize shrinks the Pier window itself, so the app goes with it. Detached moves the video into its own floating window and hands Pier back to you, so you can keep browsing while it plays.":
+    "Resize shrinks the Pier window itself, so the app goes with it. Detached moves the video into its own floating window and hands Pier back to you, so you can keep browsing while it plays.",
   Resize: "Resize",
   Detached: "Detached",
-  "Harbor could not start the runtime that Android extensions need. Reinstall Harbor, or install Java 17 or newer, then try again.":
-    "Harbor could not start the runtime that Android extensions need. Reinstall Harbor, or install Java 17 or newer, then try again.",
+  "Pier could not start the runtime that Android extensions need. Reinstall Pier, or install Java 17 or newer, then try again.":
+    "Pier could not start the runtime that Android extensions need. Reinstall Pier, or install Java 17 or newer, then try again.",
   "Plugins are disabled for this installation. Use Modify installation in Settings to enable them.":
     "Plugins are disabled for this installation. Use Modify installation in Settings to enable them.",
-  "This does not look like a plugin repository. Harbor reads its own plugin manifests, provider-script manifests and Android extension repositories.":
-    "This does not look like a plugin repository. Harbor reads its own plugin manifests, provider-script manifests and Android extension repositories.",
+  "This does not look like a plugin repository. Pier reads its own plugin manifests, provider-script manifests and Android extension repositories.":
+    "This does not look like a plugin repository. Pier reads its own plugin manifests, provider-script manifests and Android extension repositories.",
   "That is an app link, not a web address. Open the repository in a browser and paste the https link to its JSON file.":
     "That is an app link, not a web address. Open the repository in a browser and paste the https link to its JSON file.",
   "This kind of extension can only be installed in the desktop app.":
     "This kind of extension can only be installed in the desktop app.",
   "Could not install: {error}": "Could not install: {error}",
   "Stopped after {n} failures.": "Stopped after {n} failures.",
-  "Plugins look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.":
-    "Plugins look for streams on sites Harbor does not know about. Everything here was installed by you, from repositories you chose.",
+  "Plugins look for streams on sites Pier does not know about. Everything here was installed by you, from repositories you chose.":
+    "Plugins look for streams on sites Pier does not know about. Everything here was installed by you, from repositories you chose.",
   "Pause or resume every plugin at once, without removing anything. The switch below decides where they are asked.":
     "Pause or resume every plugin at once, without removing anything. The switch below decides where they are asked.",
   "Use plugins outside the Plugins page": "Use plugins outside the Plugins page",
@@ -2732,17 +2732,17 @@ const uiFallback: Record<string, string> = {
   "Let auto-download and the next-episode prefetch ask plugins too. Off keeps plugins out of background work.":
     "Let auto-download and the next-episode prefetch ask plugins too. Off keeps plugins out of background work.",
   "Show languages on plugin posters": "Show languages on plugin posters",
-  "Some plugins name a listing after everything it carries, so its languages are in the title. Harbor reads them back out and badges the poster. Shown only when the plugin provides it.":
-    "Some plugins name a listing after everything it carries, so its languages are in the title. Harbor reads them back out and badges the poster. Shown only when the plugin provides it.",
+  "Some plugins name a listing after everything it carries, so its languages are in the title. Pier reads them back out and badges the poster. Shown only when the plugin provides it.":
+    "Some plugins name a listing after everything it carries, so its languages are in the title. Pier reads them back out and badges the poster. Shown only when the plugin provides it.",
   "Show quality on plugin posters": "Show quality on plugin posters",
   "Badge the resolutions a plugin's listing names, best first, and count the rest. Shown only when the plugin provides it.":
     "Badge the resolutions a plugin's listing names, best first, and count the rest. Shown only when the plugin provides it.",
   "Refresh all": "Refresh all",
-  "Runs every plugin Harbor stood down. One that answers comes back; the others stay paused.":
-    "Runs every plugin Harbor stood down. One that answers comes back; the others stay paused.",
+  "Runs every plugin Pier stood down. One that answers comes back; the others stay paused.":
+    "Runs every plugin Pier stood down. One that answers comes back; the others stay paused.",
   Android: "Android",
-  "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories, provider-script repositories and Android extension repositories as they are, and installs nothing until you choose to.":
-    "Paste the manifest link of a repository you trust. Harbor reads its own plugin repositories, provider-script repositories and Android extension repositories as they are, and installs nothing until you choose to.",
+  "Paste the manifest link of a repository you trust. Pier reads its own plugin repositories, provider-script repositories and Android extension repositories as they are, and installs nothing until you choose to.":
+    "Paste the manifest link of a repository you trust. Pier reads its own plugin repositories, provider-script repositories and Android extension repositories as they are, and installs nothing until you choose to.",
   "Reopen playing broadcasts after changing this setting.":
     "Reopen playing broadcasts after changing this setting.",
   "Please enter your PublicMetaDB API key": "Please enter your PublicMetaDB API key",
@@ -2761,15 +2761,15 @@ const uiFallback: Record<string, string> = {
   "Show key": "Show key",
   "Connect PublicMetaDB": "Connect PublicMetaDB",
   "Get an API key": "Get an API key",
-  "Harbor will scrobble your playback progress and sync watch history with PublicMetaDB.":
-    "Harbor will scrobble your playback progress and sync watch history with PublicMetaDB.",
+  "Pier will scrobble your playback progress and sync watch history with PublicMetaDB.":
+    "Pier will scrobble your playback progress and sync watch history with PublicMetaDB.",
   "Tracking & Scrobble": "Tracking & Scrobble",
   "Scrobble playback progress": "Scrobble playback progress",
   "Automatically save resume points and mark completed items in PublicMetaDB as you watch.":
     "Automatically save resume points and mark completed items in PublicMetaDB as you watch.",
   "Show in Continue Watching": "Show in Continue Watching",
-  "Include PublicMetaDB resume points on Harbor's Home Continue Watching rail.":
-    "Include PublicMetaDB resume points on Harbor's Home Continue Watching rail.",
+  "Include PublicMetaDB resume points on Pier's Home Continue Watching rail.":
+    "Include PublicMetaDB resume points on Pier's Home Continue Watching rail.",
   "Account & Connection": "Account & Connection",
   "PublicMetaDB username": "PublicMetaDB username",
   "Profile linked to publicmetadb.com/u/{username}":
@@ -2798,8 +2798,8 @@ const uiFallback: Record<string, string> = {
   "Act automatically if nothing is chosen before time runs out.":
     "Act automatically if nothing is chosen before time runs out.",
   "Countdown length": "Countdown length",
-  "How long Harbor waits before acting on the countdown.":
-    "How long Harbor waits before acting on the countdown.",
+  "How long Pier waits before acting on the countdown.":
+    "How long Pier waits before acting on the countdown.",
   "{n}s": "{n}s",
   "When the countdown ends": "When the countdown ends",
   "Close the player, or start whichever recommendation is focused.":
@@ -2815,8 +2815,8 @@ const uiFallback: Record<string, string> = {
   "Episode thumbnails and posters, kept up to 30 days within a 2 GB limit. Rebuilds as you browse.":
     "Episode thumbnails and posters, kept up to 30 days within a 2 GB limit. Rebuilds as you browse.",
   "{size} across {n} files": "{size} across {n} files",
-  "How often Harbor re-reads this library automatically.":
-    "How often Harbor re-reads this library automatically.",
+  "How often Pier re-reads this library automatically.":
+    "How often Pier re-reads this library automatically.",
   "If you were going to send something, send it to Stremio above, or to one of the charities below. They all do more good with it.":
     "If you were going to send something, send it to Stremio above, or to one of the charities below. They all do more good with it.",
   "Support Stremio, or give to any charity below, and the badge lands on your profile.":
@@ -2833,10 +2833,10 @@ const uiFallback: Record<string, string> = {
     "The Lord of the Rings: The Fellowship of the Ring",
   "Use the album art as the app icon while music plays":
     "Use the album art as the app icon while music plays",
-  "The taskbar button becomes the cover of the track you are listening to, and goes back to your Harbor icon when music stops. The thumbnail preview always shows the cover either way.":
-    "The taskbar button becomes the cover of the track you are listening to, and goes back to your Harbor icon when music stops. The thumbnail preview always shows the cover either way.",
-  "Sign in to Nuvio first so Harbor knows which watchlist to sync.":
-    "Sign in to Nuvio first so Harbor knows which watchlist to sync.",
+  "The taskbar button becomes the cover of the track you are listening to, and goes back to your Pier icon when music stops. The thumbnail preview always shows the cover either way.":
+    "The taskbar button becomes the cover of the track you are listening to, and goes back to your Pier icon when music stops. The thumbnail preview always shows the cover either way.",
+  "Sign in to Nuvio first so Pier knows which watchlist to sync.":
+    "Sign in to Nuvio first so Pier knows which watchlist to sync.",
   "Prize pool": "Prize pool",
   "Match list only; bracket structure is not available for this title.":
     "Match list only; bracket structure is not available for this title.",
@@ -2932,8 +2932,8 @@ const uiFallback: Record<string, string> = {
   "This action is no longer available.": "This action is no longer available.",
   "Cancel {count} downloads? Partial files are kept.\n\n{scope}":
     "Cancel {count} downloads? Partial files are kept.\n\n{scope}",
-  "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.":
-    "Remove {count} PDF print records from Downloads? Harbor did not save these PDF files.",
+  "Remove {count} PDF print records from Downloads? Pier did not save these PDF files.":
+    "Remove {count} PDF print records from Downloads? Pier did not save these PDF files.",
   "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}":
     "Remove {count} downloads and delete their saved or partial files? Folders are kept.\n\n{details}",
   "Delete file": "Delete file",
@@ -2960,8 +2960,8 @@ const uiFallback: Record<string, string> = {
     "Only your saved copy is deleted. The original remains available.",
   "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
     "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.",
-  "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
-    "Harbor will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
+  "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
+    "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
   "Retry account check": "Retry account check",
   "Deleting…": "Deleting…",
   "Delete local copy only": "Delete local copy only",
@@ -3289,13 +3289,13 @@ const uiFallback: Record<string, string> = {
   "games.download.relink.verificationProgress": "Verifying {size} / {total} saved",
   "games.sources.download.direct": "Direct download",
   "games.sources.download.directNote":
-    "Download directly to your PC using Harbor's download manager.",
+    "Download directly to your PC using Pier's download manager.",
   "games.sources.download.downloadSize": "Download size:",
   "games.sources.download.installedSize": "Installed game size:",
   "games.sources.download.method": "Download method",
-  "games.sources.download.native": "Download in Harbor",
+  "games.sources.download.native": "Download in Pier",
   "games.sources.download.nativeNote":
-    "Use Harbor's native torrent engine to review and download the files.",
+    "Use Pier's native torrent engine to review and download the files.",
   "games.sources.download.repackSize": "Repack / release size:",
   "games.sources.download.sizeNotProvided": "Not provided by source",
   "Group the manga you want to keep close.": "Group the manga you want to keep close.",
@@ -3340,7 +3340,7 @@ const uiFallback: Record<string, string> = {
   "music.spotify.browsingLabel": "Browsing",
   "music.spotifySetup.browseOptional": "Optional",
   "music.spotifySetup.intro":
-    "Pair Spotify to stream music in Harbor. Spotify Premium is required. A separate Developer app is recommended for browsing.",
+    "Pair Spotify to stream music in Pier. Spotify Premium is required. A separate Developer app is recommended for browsing.",
   "music.spotifySetup.repair": "Re-pair this device",
   "music.videos.closeMini": "Close mini player",
   "music.videos.mini": "Mini player",
@@ -3443,8 +3443,8 @@ const uiFallback: Record<string, string> = {
   "to a template to switch between landscape and poster.":
     "to a template to switch between landscape and poster.",
   "Toggle off and on to retry": "Toggle off and on to retry",
-  "Transcribe brief speech samples on your device to synchronize difficult subtitles. Harbor uses an installed model matching your audio track and asks before downloading a missing one.":
-    "Transcribe brief speech samples on your device to synchronize difficult subtitles. Harbor uses an installed model matching your audio track and asks before downloading a missing one.",
+  "Transcribe brief speech samples on your device to synchronize difficult subtitles. Pier uses an installed model matching your audio track and asks before downloading a missing one.":
+    "Transcribe brief speech samples on your device to synchronize difficult subtitles. Pier uses an installed model matching your audio track and asks before downloading a missing one.",
   "Transferring...": "Transferring...",
   "Translate lyrics to": "Translate lyrics to",
   "Turn off pre-download notifications": "Turn off pre-download notifications",
@@ -3467,10 +3467,10 @@ const uiFallback: Record<string, string> = {
     "waifu2x upconv7, 2.1 MB. Licensed MIT, downloaded from Hugging Face. One download, then it works offline.",
   "When a page needs a height you have not downloaded, fetch that MangaJaNai model (64 MB) in the background.":
     "When a page needs a height you have not downloaded, fetch that MangaJaNai model (64 MB) in the background.",
-  "When the languages differ, Harbor can use a subtitle from the same release as a timing reference. With speech recognition enabled and its model installed, Auto sync and Sync from playback can also compare speech and pauses to suggest a timing shift for you to review.":
-    "When the languages differ, Harbor can use a subtitle from the same release as a timing reference. With speech recognition enabled and its model installed, Auto sync and Sync from playback can also compare speech and pauses to suggest a timing shift for you to review.",
-  "Whisper is not included in this build. Install a Windows Harbor build with Whisper support.":
-    "Whisper is not included in this build. Install a Windows Harbor build with Whisper support.",
+  "When the languages differ, Pier can use a subtitle from the same release as a timing reference. With speech recognition enabled and its model installed, Auto sync and Sync from playback can also compare speech and pauses to suggest a timing shift for you to review.":
+    "When the languages differ, Pier can use a subtitle from the same release as a timing reference. With speech recognition enabled and its model installed, Auto sync and Sync from playback can also compare speech and pauses to suggest a timing shift for you to review.",
+  "Whisper is not included in this build. Install a Windows Pier build with Whisper support.":
+    "Whisper is not included in this build. Install a Windows Pier build with Whisper support.",
   "Whisper model download progress": "Whisper model download progress",
   "Whisper Tiny speech model": "Whisper Tiny speech model",
   "You can add up to {count} catalogs. Remove one first.":
@@ -3502,8 +3502,8 @@ const uiFallback: Record<string, string> = {
   "Cancel edit": "Cancel edit",
   "Cancel invitation": "Cancel invitation",
   "Choose an audio file no larger than 1.5 MB.": "Choose an audio file no larger than 1.5 MB.",
-  "Choose how Harbor alerts you when a new direct message arrives.":
-    "Choose how Harbor alerts you when a new direct message arrives.",
+  "Choose how Pier alerts you when a new direct message arrives.":
+    "Choose how Pier alerts you when a new direct message arrives.",
   "Choose who can start a new conversation. Existing conversations stay open, and blocked accounts can never message you.":
     "Choose who can start a new conversation. Existing conversations stay open, and blocked accounts can never message you.",
   "Close messages": "Close messages",
@@ -3746,7 +3746,7 @@ const uiFallback: Record<string, string> = {
   "Theme download milestones": "Theme download milestones",
   "Theme rating milestones": "Theme rating milestones",
   "Earned a badge": "Earned a badge",
-  Harbor: "Harbor",
+  Pier: "Pier",
   "Game source availability": "Game source availability",
   "Diagnostics requests": "Diagnostics requests",
   "Messages from Harbor": "Messages from Harbor",
@@ -3931,15 +3931,15 @@ const uiFallback: Record<string, string> = {
   Caching: "Caching",
   "Toggle P2P stats": "Toggle P2P stats",
   "Refract sync": "Refract sync",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "Sync watched history and Harbor watchlist changes with Refract.",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "Sync watched history and Pier watchlist changes with Refract.",
   "Refract personal API key": "Refract personal API key",
   "Verifying...": "Verifying...",
   "Connect Refract": "Connect Refract",
-  "Refract key saved in Harbor's secret store": "Refract key saved in Harbor's secret store",
+  "Refract key saved in Pier's secret store": "Refract key saved in Pier's secret store",
   "Sync watched history and watchlist": "Sync watched history and watchlist",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.",
   "Retry pending watches": "Retry pending watches",
   "Disconnect Refract": "Disconnect Refract",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -3952,9 +3952,9 @@ const uiFallback: Record<string, string> = {
   "Automatic watch threshold": "Automatic watch threshold",
   "After {count} minutes": "After {count} minutes",
   "{count}% (default)": "{count}% (default)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract Plan to Watch",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.",
+  "Pier → Refract Plan to Watch": "Pier → Refract Plan to Watch",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.",
   "{sent} sent · {pending} pending · {failed} unmatched":
@@ -3989,13 +3989,13 @@ const uiFallback: Record<string, string> = {
   "music.spotify.playbackConnected": "Local playback connected",
   "music.youtubeAccount.signedIn": "Signed in as {account}.",
   "music.youtubeAccount.intro":
-    "Harbor browses YouTube Music anonymously. Sign in inside the YouTube Music window to use your own home, mixes and a signed-in stream.",
+    "Pier browses YouTube Music anonymously. Sign in inside the YouTube Music window to use your own home, mixes and a signed-in stream.",
   "music.youtubeAccount.open": "Open YouTube Music",
   "music.youtubeAccount.signOut": "Sign out",
   "music.youtubeAccount.checking": "Checking the session",
   "music.youtubeAccount.use": "Use this session",
   "music.youtubeAccount.sessionNote":
-    "Harbor borrows the session from that window and keeps it in memory; no password is stored.",
+    "Pier borrows the session from that window and keeps it in memory; no password is stored.",
   "music.youtubeAccount.hint":
     "Sign in inside the YouTube Music window, then choose Use this session.",
   "music.ytLibrary.notSignedIn":
@@ -4102,14 +4102,14 @@ const uiFallback: Record<string, string> = {
   "{ready} ready to start at once": "{ready} ready to start at once",
   "No source matches these filters.": "No source matches these filters.",
   "None of the {n} sources match these filters.": "None of the {n} sources match these filters.",
-  "Harbor's pick is {name} in {resolution}, {size}.":
-    "Harbor's pick is {name} in {resolution}, {size}.",
-  "With these filters, Harbor's pick is {name} in {resolution}, {size}.":
-    "With these filters, Harbor's pick is {name} in {resolution}, {size}.",
-  "Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "Harbor's pick comes from {addon}, in {resolution}, {size}.",
-  "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.":
-    "With these filters, Harbor's pick comes from {addon}, in {resolution}, {size}.",
+  "Pier's pick is {name} in {resolution}, {size}.":
+    "Pier's pick is {name} in {resolution}, {size}.",
+  "With these filters, Pier's pick is {name} in {resolution}, {size}.":
+    "With these filters, Pier's pick is {name} in {resolution}, {size}.",
+  "Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "Pier's pick comes from {addon}, in {resolution}, {size}.",
+  "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.":
+    "With these filters, Pier's pick comes from {addon}, in {resolution}, {size}.",
   "unknown quality": "unknown quality",
   "size unknown": "size unknown",
   "Played last time.": "Played last time.",
@@ -4125,7 +4125,7 @@ const uiFallback: Record<string, string> = {
   "A batch.": "A batch.",
   "With {first} and {second}.": "With {first} and {second}.",
   "With {format}.": "With {format}.",
-  "In Harbor ranking order.": "In Harbor ranking order.",
+  "In Pier ranking order.": "In Pier ranking order.",
   "In addon order.": "In addon order.",
   "In Watch Together order, the host's source first.":
     "In Watch Together order, the host's source first.",
@@ -4138,20 +4138,20 @@ const uiFallback: Record<string, string> = {
   "Sorted by seeders, fewest first.": "Sorted by seeders, fewest first.",
   "Sorted by size, largest first.": "Sorted by size, largest first.",
   "Sorted by size, smallest first.": "Sorted by size, smallest first.",
-  "Back to Harbor ranking": "Back to Harbor ranking",
+  "Back to Pier ranking": "Back to Pier ranking",
   "Back to addon order": "Back to addon order",
   "Back to Watch Together order": "Back to Watch Together order",
   "The list has changed.": "The list has changed.",
   Seeders: "Seeders",
-  "Harbor's pick": "Harbor's pick",
-  "Harbor Modern": "Harbor Modern",
-  "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
-    "Harbor Modern puts the picture and the filters at the side and every source in one list you sort by its headings.",
-  "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.":
-    "In Harbor Modern it shows file names in full, and the addon's whole description where there is no file name.",
+  "Pier's pick": "Pier's pick",
+  "Pier Modern": "Pier Modern",
+  "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
+    "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.",
+  "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.":
+    "In Pier Modern it shows file names in full, and the addon's whole description where there is no file name.",
   "Artwork behind the picker": "Artwork behind the picker",
-  "Fades the title's artwork in behind the whole picker. Harbor Modern only.":
-    "Fades the title's artwork in behind the whole picker. Harbor Modern only.",
+  "Fades the title's artwork in behind the whole picker. Pier Modern only.":
+    "Fades the title's artwork in behind the whole picker. Pier Modern only.",
   "Waiting for the video's size": "Waiting for the video's size",
   "8K video: nothing to add": "8K video: nothing to add",
   "Shader files are missing. Open Settings, Shaders.":
@@ -4175,8 +4175,8 @@ const uiFallback: Record<string, string> = {
   "A lighter neural upscaler. Runs on most graphics cards.":
     "A lighter neural upscaler. Runs on most graphics cards.",
   "The full chain. Needs a strong graphics card.": "The full chain. Needs a strong graphics card.",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
-    "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.",
+  "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+    "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.",
   "Enable Smart picture": "Enable Smart picture",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":
     "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.",
@@ -4257,8 +4257,8 @@ const uiFallback: Record<string, string> = {
   "{n} bindings formatted correctly": "{n} bindings formatted correctly",
   "{n} lines skipped (unrecognized format or command)":
     "{n} lines skipped (unrecognized format or command)",
-  "No custom bindings defined. Harbor uses default hotkeys.":
-    "No custom bindings defined. Harbor uses default hotkeys.",
+  "No custom bindings defined. Pier uses default hotkeys.":
+    "No custom bindings defined. Pier uses default hotkeys.",
   "View generated input options": "View generated input options",
   "GLSL Shaders": "GLSL Shaders",
   "Add and manage custom GLSL shader paths, one per line. Use 'Add Shader' to browse.":
@@ -4269,7 +4269,7 @@ const uiFallback: Record<string, string> = {
   "This shader file could not be found at its saved path. It may have been moved or deleted, causing mpv to fail to load it.":
     "This shader file could not be found at its saved path. It may have been moved or deleted, causing mpv to fail to load it.",
   "Edit shader code": "Edit shader code",
-  "Remove shader from Harbor": "Remove shader from Harbor",
+  "Remove shader from Pier": "Remove shader from Pier",
   "Add Shader": "Add Shader",
   "View generated shader options": "View generated shader options",
   "# No custom shaders enabled": "# No custom shaders enabled",
@@ -4282,17 +4282,17 @@ const uiFallback: Record<string, string> = {
   "This script file could not be found at its saved path. It may have been moved or deleted, causing mpv to fail to load it.":
     "This script file could not be found at its saved path. It may have been moved or deleted, causing mpv to fail to load it.",
   "Edit script code": "Edit script code",
-  "Remove script from Harbor": "Remove script from Harbor",
+  "Remove script from Pier": "Remove script from Pier",
   "Add Script": "Add Script",
   "View generated script options": "View generated script options",
   "# No custom scripts enabled": "# No custom scripts enabled",
-  "Remove from Harbor?": "Remove from Harbor?",
-  "This will remove the file reference from Harbor's settings. The real file on your disk will remain completely untouched.":
-    "This will remove the file reference from Harbor's settings. The real file on your disk will remain completely untouched.",
+  "Remove from Pier?": "Remove from Pier?",
+  "This will remove the file reference from Pier's settings. The real file on your disk will remain completely untouched.":
+    "This will remove the file reference from Pier's settings. The real file on your disk will remain completely untouched.",
   "Failed to read file from disk: {err}": "Failed to read file from disk: {err}",
   "Failed to save changes to disk: {err}": "Failed to save changes to disk: {err}",
   "Copy path": "Copy path",
-  "Remove file from Harbor": "Remove file from Harbor",
+  "Remove file from Pier": "Remove file from Pier",
   "Loading file from disk...": "Loading file from disk...",
   lines: "lines",
   chars: "chars",
@@ -4300,8 +4300,8 @@ const uiFallback: Record<string, string> = {
     "Edits write directly to the real file on disk.",
   "Save (Ctrl+S)": "Save (Ctrl+S)",
   "Engine & Scripts": "Engine & Scripts",
-  "Runs vanilla mpv color management without Harbor tonemapping or window overrides. Lets custom HDR shaders, 3DLUTs, and mpv.conf take full control.":
-    "Runs vanilla mpv color management without Harbor tonemapping or window overrides. Lets custom HDR shaders, 3DLUTs, and mpv.conf take full control.",
+  "Runs vanilla mpv color management without Pier tonemapping or window overrides. Lets custom HDR shaders, 3DLUTs, and mpv.conf take full control.":
+    "Runs vanilla mpv color management without Pier tonemapping or window overrides. Lets custom HDR shaders, 3DLUTs, and mpv.conf take full control.",
   "MPV Playback Statistics": "MPV Playback Statistics",
   "Display detailed playback metrics, GPU shader render timings, demuxer cache, and stream color pipelines when pressing I.":
     "Display detailed playback metrics, GPU shader render timings, demuxer cache, and stream color pipelines when pressing I.",
@@ -4312,10 +4312,10 @@ const uiFallback: Record<string, string> = {
   "Free account: streaming needs premium": "Free account: streaming needs premium",
   "Premium until {date}": "Premium until {date}",
   Premium: "Premium",
-  "A debrid service downloads torrents on its own servers and hands Harbor a normal video link. Pick yours and add its key.":
-    "A debrid service downloads torrents on its own servers and hands Harbor a normal video link. Pick yours and add its key.",
-  "Press OK on the field to type, or use the Harbor remote on your phone.":
-    "Press OK on the field to type, or use the Harbor remote on your phone.",
+  "A debrid service downloads torrents on its own servers and hands Pier a normal video link. Pick yours and add its key.":
+    "A debrid service downloads torrents on its own servers and hands Pier a normal video link. Pick yours and add its key.",
+  "Press OK on the field to type, or use the Pier remote on your phone.":
+    "Press OK on the field to type, or use the Pier remote on your phone.",
   "On your phone or computer, sign in and copy the key from {page}":
     "On your phone or computer, sign in and copy the key from {page}",
   "Remove key": "Remove key",
@@ -4345,8 +4345,8 @@ const uiFallback: Record<string, string> = {
   "{name} is ready.": "{name} is ready.",
   "Join link": "Join link",
   "Scan to join from a phone or a computer": "Scan to join from a phone or a computer",
-  "Or type {code} in Harbor, under Watch together. The room runs on {host}.":
-    "Or type {code} in Harbor, under Watch together. The room runs on {host}.",
+  "Or type {code} in Pier, under Watch together. The room runs on {host}.":
+    "Or type {code} in Pier, under Watch together. The room runs on {host}.",
   "No messages yet.": "No messages yet.",
   "You can send messages again once the room is back.":
     "You can send messages again once the room is back.",
@@ -4368,8 +4368,8 @@ const uiFallback: Record<string, string> = {
   "You were in a room": "You were in a room",
   "Rejoin {code}?": "Rejoin {code}?",
   "You were watching {title} there.": "You were watching {title} there.",
-  "Everyone plays the title on their own device and Harbor keeps the picture in step. Play, pause and seek are shared with the room.":
-    "Everyone plays the title on their own device and Harbor keeps the picture in step. Play, pause and seek are shared with the room.",
+  "Everyone plays the title on their own device and Pier keeps the picture in step. Play, pause and seek are shared with the room.":
+    "Everyone plays the title on their own device and Pier keeps the picture in step. Play, pause and seek are shared with the room.",
   "Rejoin {code}": "Rejoin {code}",
   "The room you were in a moment ago.": "The room you were in a moment ago.",
   "Start a room": "Start a room",
@@ -4397,8 +4397,8 @@ const uiFallback: Record<string, string> = {
     "No answer from {host}. Check the address and your connection, then try again.",
   "Type a relay address (wss://…) or an invite link.":
     "Type a relay address (wss://…) or an invite link.",
-  "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Harbor on your computer.":
-    "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Harbor on your computer.",
+  "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Pier on your computer.":
+    "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Pier on your computer.",
   "Run by Harbor for everyone. It passes on play, pause and chat, never video.":
     "Run by Harbor for everyone. It passes on play, pause and chat, never video.",
   "In use": "In use",
@@ -4407,16 +4407,16 @@ const uiFallback: Record<string, string> = {
     "The relay is over its daily limit. Try again later, or leave the room and pick another relay.",
   "Couldn't reach the relay. Check your connection, or leave the room and pick another relay.":
     "Couldn't reach the relay. Check your connection, or leave the room and pick another relay.",
-  "This relay is out of date. Deploy it again from Harbor on your computer to keep everyone in step.":
-    "This relay is out of date. Deploy it again from Harbor on your computer to keep everyone in step.",
+  "This relay is out of date. Deploy it again from Pier on your computer to keep everyone in step.":
+    "This relay is out of date. Deploy it again from Pier on your computer to keep everyone in step.",
   "Find something to watch": "Find something to watch",
   "Go back to it": "Go back to it",
   "Open title": "Open title",
   "Nothing is playing yet. Whoever starts a film or an episode invites the room to it.":
     "Nothing is playing yet. Whoever starts a film or an episode invites the room to it.",
   "Only you so far": "Only you so far",
-  "Share the code so others can join. They can type it in Harbor on a TV, a phone or a computer. If you expected someone here, check the code.":
-    "Share the code so others can join. They can type it in Harbor on a TV, a phone or a computer. If you expected someone here, check the code.",
+  "Share the code so others can join. They can type it in Pier on a TV, a phone or a computer. If you expected someone here, check the code.":
+    "Share the code so others can join. They can type it in Pier on a TV, a phone or a computer. If you expected someone here, check the code.",
   "Leave this room?": "Leave this room?",
   "You are the host. Leaving hands the room to someone else.":
     "You are the host. Leaving hands the room to someone else.",
@@ -4476,8 +4476,8 @@ const uiFallback: Record<string, string> = {
   "Change its settings": "Change its settings",
   "Working on it…": "Working on it…",
   "Add-ons": "Add-ons",
-  "Add-ons bring catalogs, streams and subtitles. Harbor asks them in the order below, so keep the ones you trust at the top.":
-    "Add-ons bring catalogs, streams and subtitles. Harbor asks them in the order below, so keep the ones you trust at the top.",
+  "Add-ons bring catalogs, streams and subtitles. Pier asks them in the order below, so keep the ones you trust at the top.":
+    "Add-ons bring catalogs, streams and subtitles. Pier asks them in the order below, so keep the ones you trust at the top.",
   "Turned off": "Turned off",
   "Looking for your add-ons…": "Looking for your add-ons…",
   "No add-ons yet. Pick some from Top rated, or add one by its link.":
@@ -4538,14 +4538,14 @@ const uiFallback: Record<string, string> = {
   "Version {version} is out.": "Version {version} is out.",
   "Extension · version {version}": "Extension · version {version}",
   "Your own server · {address}": "Your own server · {address}",
-  "Harbor lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Harbor.":
-    "Harbor lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Harbor.",
+  "Pier lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Pier.":
+    "Pier lists every title. A source is what its chapters come from. Extensions are made by other people and run on this TV, kept apart from the rest of Pier.",
   "Add an extension by link": "Add an extension by link",
   "Add extension": "Add extension",
   "Version {version}": "Version {version}",
   "Your own Suwayomi server": "Your own Suwayomi server",
   "Read in": "Read in",
-  "Same as Harbor ({language})": "Same as Harbor ({language})",
+  "Same as Pier ({language})": "Same as Pier ({language})",
   "Your reading places are kept. You can add it again at any time.":
     "Your reading places are kept. You can add it again at any time.",
   "Doesn't have it": "Doesn't have it",
@@ -4560,16 +4560,16 @@ const uiFallback: Record<string, string> = {
   "AniList didn't save that. Try again in a moment.":
     "AniList didn't save that. Try again in a moment.",
   "Add a source to start reading": "Add a source to start reading",
-  "Harbor lists the titles. Extensions such as {names} bring the chapters.":
-    "Harbor lists the titles. Extensions such as {names} bring the chapters.",
+  "Pier lists the titles. Extensions such as {names} bring the chapters.":
+    "Pier lists the titles. Extensions such as {names} bring the chapters.",
   "Plan to read": "Plan to read",
   "All manga": "All manga",
   "AniList isn't answering right now.": "AniList isn't answering right now.",
   "Nothing matches.": "Nothing matches.",
-  "{name} can now control Harbor": "{name} can now control Harbor",
+  "{name} can now control Pier": "{name} can now control Pier",
   "Type this code on {name}": "Type this code on {name}",
-  "Only Harbor installed on a TV can be found by the iPhone app.":
-    "Only Harbor installed on a TV can be found by the iPhone app.",
+  "Only Pier installed on a TV can be found by the iPhone app.":
+    "Only Pier installed on a TV can be found by the iPhone app.",
   "Off. iPhones can't find this TV.": "Off. iPhones can't find this TV.",
   "This TV couldn't be announced on your Wi-Fi. Turn this off and on to try again.":
     "This TV couldn't be announced on your Wi-Fi. Turn this off and on to try again.",
@@ -4581,7 +4581,7 @@ const uiFallback: Record<string, string> = {
   "Scan a code with the camera. Opens in the browser, nothing to install.":
     "Scan a code with the camera. Opens in the browser, nothing to install.",
   "Show code": "Show code",
-  "Harbor on iPhone": "Harbor on iPhone",
+  "Pier on iPhone": "Pier on iPhone",
   "Paired iPhones": "Paired iPhones",
   "Paired {date}": "Paired {date}",
   "Keep in sync": "Keep in sync",
@@ -4641,12 +4641,12 @@ const uiFallback: Record<string, string> = {
   "A notification on this computer 10 minutes before a team you follow plays.":
     "A notification on this computer 10 minutes before a team you follow plays.",
   "All day": "All day",
-  "Allow notifications for Harbor in your system settings to receive these.":
-    "Allow notifications for Harbor in your system settings to receive these.",
+  "Allow notifications for Pier in your system settings to receive these.":
+    "Allow notifications for Pier in your system settings to receive these.",
   "That is not a Twitch channel name.": "That is not a Twitch channel name.",
   "Live alerts": "Live alerts",
-  "A notification when a Twitch channel goes live, while Harbor is open.":
-    "A notification when a Twitch channel goes live, while Harbor is open.",
+  "A notification when a Twitch channel goes live, while Pier is open.":
+    "A notification when a Twitch channel goes live, while Pier is open.",
   "Add a Twitch channel": "Add a Twitch channel",
   "Tell me when {name} is live": "Tell me when {name} is live",
   "Win probability": "Win probability",
@@ -4738,16 +4738,16 @@ const uiFallback: Record<string, string> = {
   "Hold the mouse button on the video, or the play key, to speed it up until you let go.":
     "Hold the mouse button on the video, or the play key, to speed it up until you let go.",
   "Send Dolby and DTS sound untouched": "Send Dolby and DTS sound untouched",
-  "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.":
-    "For a receiver or soundbar that unpacks surround sound itself. Harbor's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.",
+  "For a receiver or soundbar that unpacks surround sound itself. Pier's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.":
+    "For a receiver or soundbar that unpacks surround sound itself. Pier's volume, sound profiles and loudness then no longer change the sound, so use the receiver's remote. Leave this off for normal speakers and headphones.",
   "Turn off mixing down to stereo first.": "Turn off mixing down to stereo first.",
   "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream.":
     "If a stream hasn't started playing in time (a dead source or an addon that's down), automatically try the next available stream.",
   "90 min": "90 min",
   "Year in review": "Year in review",
-  "Counted only on this computer from what you play in Harbor. Nothing is uploaded.": "Counted only on this computer from what you play in Harbor. Nothing is uploaded.",
+  "Counted only on this computer from what you play in Pier. Nothing is uploaded.": "Counted only on this computer from what you play in Pier. Nothing is uploaded.",
   "Nothing counted yet": "Nothing counted yet",
-  "Watch something and it will show up here. Harbor starts counting from now.": "Watch something and it will show up here. Harbor starts counting from now.",
+  "Watch something and it will show up here. Pier starts counting from now.": "Watch something and it will show up here. Pier starts counting from now.",
   "Year": "Year",
   "{hours} hours watched in {year}": "{hours} hours watched in {year}",
   "{days} days with something playing, {titles} different titles.": "{days} days with something playing, {titles} different titles.",
@@ -4778,11 +4778,11 @@ const uiFallback: Record<string, string> = {
   "top": "top",
   "Where each pitch crossed the plate": "Where each pitch crossed the plate",
   "Skip sponsor segments in YouTube videos": "Skip sponsor segments in YouTube videos",
-  "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Harbor plays itself: trailers and sports video cards. YouTube players that Harbor only embeds cannot be skipped.":
-    "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Harbor plays itself: trailers and sports video cards. YouTube players that Harbor only embeds cannot be skipped.",
+  "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Pier plays itself: trailers and sports video cards. YouTube players that Pier only embeds cannot be skipped.":
+    "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Pier plays itself: trailers and sports video cards. YouTube players that Pier only embeds cannot be skipped.",
   // Sync passphrase
-  "This page can't lock keys. Use the Harbor app, or open this page over https.":
-    "This page can't lock keys. Use the Harbor app, or open this page over https.",
+  "This page can't lock keys. Use the Pier app, or open this page over https.":
+    "This page can't lock keys. Use the Pier app, or open this page over https.",
   "Checking the passphrase…": "Checking the passphrase…",
   "GitHub can't be reached. Check the connection and try again.":
     "GitHub can't be reached. Check the connection and try again.",
@@ -4810,16 +4810,16 @@ const uiFallback: Record<string, string> = {
   "New sync passphrase": "New sync passphrase",
   "Enter passphrase": "Enter passphrase",
   // Casting through the system's AirPlay and Google Cast pickers (src/lib/cast/system-cast.ts).
-  "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Harbor app on a computer for every kind of TV.":
-    "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Harbor app on a computer for every kind of TV.",
-  "Google TV can't cast to Chromecast, Roku or DLNA TVs: Harbor's casting engine is in the desktop app only. Play on another Harbor still works.":
-    "Google TV can't cast to Chromecast, Roku or DLNA TVs: Harbor's casting engine is in the desktop app only. Play on another Harbor still works.",
+  "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.":
+    "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.",
+  "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.":
+    "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.",
   "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.":
     "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.",
-  "A browser can't look for other Harbors on your Wi-Fi. To play on an Apple TV or Google TV Harbor, send it from the Harbor app on your iPhone or computer.":
-    "A browser can't look for other Harbors on your Wi-Fi. To play on an Apple TV or Google TV Harbor, send it from the Harbor app on your iPhone or computer.",
-  "Google TV can't cast to other TVs. Use Play on another Harbor.":
-    "Google TV can't cast to other TVs. Use Play on another Harbor.",
+  "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.":
+    "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.",
+  "Google TV can't cast to other TVs. Use Play on another Pier.":
+    "Google TV can't cast to other TVs. Use Play on another Pier.",
   "This browser can't cast. Use Safari for AirPlay or Chrome for Google Cast.":
     "This browser can't cast. Use Safari for AirPlay or Chrome for Google Cast.",
   "No Google Cast device answered. Make sure it's on and on the same Wi-Fi.":
@@ -4833,20 +4833,20 @@ const uiFallback: Record<string, string> = {
   "Apple TV, AirPlay 2 TVs and speakers": "Apple TV, AirPlay 2 TVs and speakers",
   "Google Cast": "Google Cast",
   "Chromecast and Google TV": "Chromecast and Google TV",
-  "This TV has Harbor {version}.": "This TV has Harbor {version}.",
+  "This TV has Pier {version}.": "This TV has Pier {version}.",
   "Beta gets new things first, and they may have bugs.": "Beta gets new things first, and they may have bugs.",
   "Public gets finished releases only.": "Public gets finished releases only.",
   "Update channel": "Update channel",
-  "Harbor also checks by itself when it opens.": "Harbor also checks by itself when it opens.",
+  "Pier also checks by itself when it opens.": "Pier also checks by itself when it opens.",
   "Install {version}": "Install {version}",
   "Downloads in the background. Android asks you to confirm.": "Downloads in the background. Android asks you to confirm.",
   "Updates install only in the TV app.": "Updates install only in the TV app.",
   "Beta update available": "Beta update available",
-  "Harbor {version} is ready. You have {current}.": "Harbor {version} is ready. You have {current}.",
+  "Pier {version} is ready. You have {current}.": "Pier {version} is ready. You have {current}.",
   "Keep going in the background": "Keep going in the background",
   "Downloading… {pct}%": "Downloading… {pct}%",
   "Ready. It installs when playback stops.": "Ready. It installs when playback stops.",
-  "Allow Harbor to install apps on the screen that opened, then come back.": "Allow Harbor to install apps on the screen that opened, then come back.",
+  "Allow Pier to install apps on the screen that opened, then come back.": "Allow Pier to install apps on the screen that opened, then come back.",
   "Getting the update ready to install…": "Getting the update ready to install…",
   "Confirm the update on the screen Android shows.": "Confirm the update on the screen Android shows.",
   "This release has no file for this TV.": "This release has no file for this TV.",
@@ -4858,10 +4858,12 @@ const uiFallback: Record<string, string> = {
   "The update did not install. Try again.": "The update did not install. Try again.",
   "Checking for updates…": "Checking for updates…",
   "Could not reach GitHub. Try again later.": "Could not reach GitHub. Try again later.",
-  "Harbor is up to date.": "Harbor is up to date.",
+  "Pier is up to date.": "Pier is up to date.",
   "Beta {version} is available.": "Beta {version} is available.",
-  "Harbor {version} is available.": "Harbor {version} is available.",
+  "Pier {version} is available.": "Pier {version} is available.",
   "Public or Beta, and check for a new version": "Public or Beta, and check for a new version",
+  "This TV has no browser. Type the address on your phone.":
+    "This TV has no browser. Type the address on your phone.",
 };
 
 export default uiFallback;

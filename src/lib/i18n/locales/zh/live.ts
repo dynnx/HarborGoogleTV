@@ -83,8 +83,8 @@ const live: Record<string, string> = {
   "Adds a Playlists item to the navigation for browsing movies and shows from your M3U or Xtream playlists (the same ones you add for Live TV). Off by default to keep the nav tidy.":
     "在导航中添加“播放列表”入口，用于浏览 M3U 或 Xtream 播放列表中的电影和剧集（与添加到直播电视的播放列表相同）。默认关闭，以保持导航简洁。",
   "Sent. Check your channel.": "已发送，请检查你的频道。",
-  "Discord posts a message to a channel whenever Harbor pings it. Takes about a minute to set up.":
-    "每当 Harbor 发出通知时，Discord 都会向频道发布消息。设置大约需要一分钟。",
+  "Discord posts a message to a channel whenever Pier pings it. Takes about a minute to set up.":
+    "每当 Pier 发出通知时，Discord 都会向频道发布消息。设置大约需要一分钟。",
   "Edit Channel": "编辑频道",
   "Previous channel": "上一个频道",
   "Jump back to the last live channel you watched (live TV only).":
@@ -97,16 +97,16 @@ const live: Record<string, string> = {
   "A Live TV program is about to start": "直播电视节目即将开始",
   "Live TV": "直播电视",
   "no channel": "未选择频道",
-  "Harbor scans your IPTV playlists' EPG every 30 min for programs about to start.":
-    "Harbor 每 30 分钟扫描一次 IPTV 播放列表的 EPG，查找即将开始的节目。",
+  "Pier scans your IPTV playlists' EPG every 30 min for programs about to start.":
+    "Pier 每 30 分钟扫描一次 IPTV 播放列表的 EPG，查找即将开始的节目。",
   "Remote server": "远程服务器",
   "Disabled while strict remote streaming is on": "严格远程流式传输开启时不可用",
   "Remote streaming server": "远程流媒体服务器",
   "Xtream credentials were left out of this backup.": "此备份不包含 Xtream 凭据。",
   "Adds a Playlists tab to the nav for your M3U and Xtream libraries.":
     "在导航栏中添加“播放列表”标签页，用于访问你的 M3U 和 Xtream 媒体库。",
-  "Looking for Harbor in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
-    "想找浏览器版 Harbor、手机遥控器或漫画阅读器遥控器？它们已移至“遥控器”页面。",
+  "Looking for Pier in your browser, the phone remote, or the manga reader remote? They moved to the Remotes page.":
+    "想找浏览器版 Pier、手机遥控器或漫画阅读器遥控器？它们已移至“遥控器”页面。",
   "One switch powers everything on this page: the web app, the phone remote, and the manga reader remote.":
     "一个开关即可启用此页面的所有功能：Web 应用、手机遥控器和漫画阅读器遥控器。",
   "Phone remote": "手机遥控器",
@@ -118,11 +118,11 @@ const live: Record<string, string> = {
     "使用键盘或遥控器浏览海报行时，使用预加载的宽幅图片展开海报卡片。",
   "Add an M3U link or Xtream Codes login": "添加 M3U 链接或 Xtream Codes 登录信息",
   "Add playlist": "添加播放列表",
-  "Harbor plays IPTV from your own provider. Add a playlist and the guide fills in.":
-    "Harbor 可以播放你自己的服务提供商提供的 IPTV。添加播放列表后，节目指南会自动填充。",
+  "Pier plays IPTV from your own provider. Add a playlist and the guide fills in.":
+    "Pier 可以播放你自己的服务提供商提供的 IPTV。添加播放列表后，节目指南会自动填充。",
   "Live TV playlists": "直播电视播放列表",
-  "Press OK on a field to type, or use the Harbor remote on your phone.":
-    "在字段上按 OK 即可输入，也可在手机上使用 Harbor 遥控器。",
+  "Press OK on a field to type, or use the Pier remote on your phone.":
+    "在字段上按 OK 即可输入，也可在手机上使用 Pier 遥控器。",
   "Scan with your phone to sign in without typing on the remote.":
     "用手机扫码登录，无需通过遥控器输入。",
   "Set up Live TV": "设置直播电视",
@@ -133,8 +133,8 @@ const live: Record<string, string> = {
     "连接手柄后，每次按键和摇杆移动都会实时显示在这里。",
   "Press buttons and move the sticks. This mirrors your controller in real time.":
     "按下按键并移动摇杆。这里会实时映射你的手柄操作。",
-  "Off by default, so your controller only drives Harbor while it is the focused window. Leave it off if you play games with the same controller.":
-    "默认关闭，因此只有 Harbor 窗口获得焦点时，手柄才能控制 Harbor。如果你还用同一手柄玩游戏，请保持关闭。",
+  "Off by default, so your controller only drives Pier while it is the focused window. Leave it off if you play games with the same controller.":
+    "默认关闭，因此只有 Pier 窗口获得焦点时，手柄才能控制 Pier。如果你还用同一手柄玩游戏，请保持关闭。",
   "British Television": "英国电视节目",
   "Top rated television": "评分最高的电视节目",
   "Unpin channel": "取消置顶频道",
@@ -154,7 +154,7 @@ const live: Record<string, string> = {
   "An M3U link or Xtream Codes login. Entered on the TV so the credentials stay on it.":
     "M3U 链接或 Xtream Codes 登录信息。请在电视上输入，以便凭据仅保存在电视上。",
   "BAFTA Television": "英国电影和电视艺术学院电视奖",
-  "Big Picture closes. Harbor keeps running behind it.": "大屏模式关闭。Harbor 继续在后台运行。",
+  "Big Picture closes. Pier keeps running behind it.": "大屏模式关闭。Pier 继续在后台运行。",
   "Content filters (hide anime / manga / live tv / sports / adult)":
     "内容筛选（隐藏动画 / 漫画 / 电视直播 / 体育 / 成人内容）",
   "Controller connected": "手柄已连接",
@@ -169,8 +169,8 @@ const live: Record<string, string> = {
   "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
     "此页面上的所有设置都会写入你的 Harbor 账号。电视端会在下次同步时读取这些设置，因此你可以在这里完成全部设置，无需操作遥控器。",
   "Favorite {channel}": "收藏 {channel}",
-  "Harbor couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
-    "Harbor 无法连接 MyAnimeList 或 AniList。请检查网络连接并重新打开大屏模式。",
+  "Pier couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
+    "Pier 无法连接 MyAnimeList 或 AniList。请检查网络连接并重新打开大屏模式。",
   "Kids profiles are not available in Big Picture yet.": "大屏模式暂不支持儿童个人资料。",
   "Leave Big Picture and open settings": "退出大屏模式并打开设置",
   "Live TV source": "直播源",
@@ -186,17 +186,17 @@ const live: Record<string, string> = {
     "按下任意频道上的星标，即可将其固定在节目指南顶部。",
   "Puts a Big Picture button in the top bar so you can switch to the ten-foot layout in one click. The keyboard shortcut keeps working either way.":
     "在顶栏中添加“大屏模式”按钮，让你一键切换到客厅大屏布局。无论是否显示此按钮，键盘快捷键都仍然有效。",
-  "Remote control is off on that Harbor, so it cannot be driven from here.":
-    "该 Harbor 已关闭远程控制，因此无法从这里操控。",
-  "Remote control is off, so other Harbors can see this one but cannot drive it.":
-    "远程控制已关闭，因此其他 Harbor 可以发现此设备，但无法操控。",
-  "Remote control is on, so other Harbors on this network can drive this one.":
-    "远程控制已开启，因此此网络中的其他 Harbor 可以操控此设备。",
+  "Remote control is off on that Pier, so it cannot be driven from here.":
+    "该 Pier 已关闭远程控制，因此无法从这里操控。",
+  "Remote control is off, so other Pier apps can see this one but cannot drive it.":
+    "远程控制已关闭，因此其他 Pier 可以发现此设备，但无法操控。",
+  "Remote control is on, so other Pier apps on this network can drive this one.":
+    "远程控制已开启，因此此网络中的其他 Pier 可以操控此设备。",
   "Remote off": "远程控制已关闭",
   "Saved on that device. You can close this page, or use this phone as a remote.":
     "已保存在该设备上。你可以关闭此页面，也可以将此手机用作遥控器。",
-  "Scan this with your phone camera to open the Harbor remote, then type straight into the search box.":
-    "用手机相机扫描此码打开 Harbor 遥控器，然后直接在搜索框中输入。",
+  "Scan this with your phone camera to open the Pier remote, then type straight into the search box.":
+    "用手机相机扫描此码打开 Pier 遥控器，然后直接在搜索框中输入。",
   "Television Award": "电视奖",
   "Test remote server connection": "测试远程服务器连接",
   "The Roku Channel": "The Roku Channel",
@@ -210,22 +210,22 @@ const live: Record<string, string> = {
   "Big Picture": "大屏模式",
   "Leave Big Picture": "退出大屏模式",
   "Show the Big Picture button": "显示大屏模式按钮",
-  "Adds a Big Picture button to Harbor's navigation. Turn this off to keep it out of the way.":
-    "在 Harbor 导航中添加大屏模式按钮。关闭此项可隐藏该按钮。",
+  "Adds a Big Picture button to Pier's navigation. Turn this off to keep it out of the way.":
+    "在 Pier 导航中添加大屏模式按钮。关闭此项可隐藏该按钮。",
   "Open in Big Picture": "以大屏模式打开",
-  "Launch straight into Big Picture when Harbor starts. Press Esc at any time to leave.":
-    "Harbor 启动时直接进入大屏模式。随时按 Esc 即可退出。",
-  "Harbor couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
-    "Harbor 无法连接到内容目录服务器。请检查网络连接，然后重新打开大屏模式。",
+  "Launch straight into Big Picture when Pier starts. Press Esc at any time to leave.":
+    "Pier 启动时直接进入大屏模式。随时按 Esc 即可退出。",
+  "Pier couldn't reach the catalog servers. Check the connection and reopen Big Picture.":
+    "Pier 无法连接到内容目录服务器。请检查网络连接，然后重新打开大屏模式。",
   "Controller navigation": "控制器导航",
-  "Use a gamepad or remote to move around Harbor": "使用游戏手柄或遥控器在 Harbor 中导航",
-  "Launch straight into Big Picture when Harbor starts": "Harbor 启动时直接进入大屏模式",
+  "Use a gamepad or remote to move around Pier": "使用游戏手柄或遥控器在 Pier 中导航",
+  "Launch straight into Big Picture when Pier starts": "Pier 启动时直接进入大屏模式",
   "Test mode: your controller only moves this diagram. Press Esc to stop.":
     "测试模式：控制器只能操控此示意图。按 Esc 停止。",
   "Test controller": "测试控制器",
   "Controller cursor": "控制器光标",
-  "Another program already holds this port, usually a Stremio server that is running on this machine. Harbor tried its spare ports too. Stop that server, or leave it running and point Harbor at it in Remote streaming server below.":
-    "另一个程序已占用此端口，通常是此电脑上正在运行的 Stremio 服务器。Harbor 也尝试了备用端口。请停止该服务器，或让其继续运行，并在下方的“远程流媒体服务器”中配置 Harbor 使用该服务器。",
+  "Another program already holds this port, usually a Stremio server that is running on this machine. Pier tried its spare ports too. Stop that server, or leave it running and point Pier at it in Remote streaming server below.":
+    "另一个程序已占用此端口，通常是此电脑上正在运行的 Stremio 服务器。Pier 也尝试了备用端口。请停止该服务器，或让其继续运行，并在下方的“远程流媒体服务器”中配置 Pier 使用该服务器。",
   "Powers everything on this page: the web app, the phone remote, and the manga reader remote.":
     "为本页的所有功能提供支持：Web 应用、手机遥控器和漫画阅读器遥控器。",
   "Size of the controller on-screen keyboard.": "控制器屏幕键盘的大小。",

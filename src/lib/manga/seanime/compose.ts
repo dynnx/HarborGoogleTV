@@ -128,7 +128,7 @@ function inOrder(rows) {
 harbor.register({
   id: identity.id,
   name: identity.name,
-  // A provider has no catalogue to browse. Harbor's own comes from AniList.
+  // A provider has no catalogue to browse. Pier's own comes from AniList.
   popular: function () { return []; },
   search: function (query, offset) {
     if (offset > 0 || !text(query)) return [];

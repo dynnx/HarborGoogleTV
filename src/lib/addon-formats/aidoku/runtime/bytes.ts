@@ -17,6 +17,6 @@ export function asText(bytes: Uint8Array): string {
   const text = new TextDecoder().decode(bytes);
   const back = new TextEncoder().encode(text);
   if (back.length !== bytes.length || back.some((b, i) => b !== bytes[i]))
-    throw new Error("This source sends data Harbor can't pass on");
+    throw new Error("This source sends data Pier can't pass on");
   return text;
 }

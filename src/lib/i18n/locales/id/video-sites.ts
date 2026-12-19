@@ -5,12 +5,12 @@ const videoSites: Record<string, string> = {
     "Jenis",
   "The site did not answer.":
     "Situs tidak menjawab.",
-  "The plugin tried to reach an address it did not list, so Harbor stopped it.":
-    "Plugin mencoba menjangkau alamat yang tidak didaftarkannya, jadi Harbor menghentikannya.",
-  "The site wants you to sign in for this. Harbor can't sign in to video sites.":
-    "Situs ini meminta Anda masuk untuk ini. Harbor tidak bisa masuk ke situs video.",
-  "The site wants to check that you are a person. Harbor can't do that check.":
-    "Situs ingin memastikan Anda adalah manusia. Harbor tidak bisa melakukan pemeriksaan itu.",
+  "The plugin tried to reach an address it did not list, so Pier stopped it.":
+    "Plugin mencoba menjangkau alamat yang tidak didaftarkannya, jadi Pier menghentikannya.",
+  "The site wants you to sign in for this. Pier can't sign in to video sites.":
+    "Situs ini meminta Anda masuk untuk ini. Pier tidak bisa masuk ke situs video.",
+  "The site wants to check that you are a person. Pier can't do that check.":
+    "Situs ingin memastikan Anda adalah manusia. Pier tidak bisa melakukan pemeriksaan itu.",
   "The site has an age limit on this and wants you to sign in.":
     "Situs ini punya batas usia untuk ini dan meminta Anda masuk.",
   "The site says this is not available.":
@@ -19,8 +19,8 @@ const videoSites: Record<string, string> = {
     "Plugin ini tidak bisa melakukannya.",
   "This list has been open for a while. Load it again to go on.":
     "Daftar ini sudah terbuka cukup lama. Muat ulang untuk melanjutkan.",
-  "The plugin took too long, so Harbor stopped it.":
-    "Plugin terlalu lama, jadi Harbor menghentikannya.",
+  "The plugin took too long, so Pier stopped it.":
+    "Plugin terlalu lama, jadi Pier menghentikannya.",
   "The plugin stopped working. Try again, or check for an update.":
     "Plugin berhenti bekerja. Coba lagi atau periksa pembaruan.",
   "The plugin could not read the site. The site may have changed or blocked it.":
@@ -33,18 +33,18 @@ const videoSites: Record<string, string> = {
     "Tidak ada yang bisa dipakai dari alamat itu.",
   "That address is not a Grayjay plugin or a list of them.":
     "Alamat itu bukan plugin Grayjay atau daftar plugin.",
-  "The plugin does not match its signature. Someone may have changed it, so Harbor did not add it.":
-    "Plugin tidak cocok dengan tanda tangannya. Mungkin seseorang mengubahnya, jadi Harbor tidak menambahkannya.",
-  "This plugin needs something Harbor does not have: {name}.":
-    "Plugin ini memerlukan sesuatu yang tidak dimiliki Harbor: {name}.",
+  "The plugin does not match its signature. Someone may have changed it, so Pier did not add it.":
+    "Plugin tidak cocok dengan tanda tangannya. Mungkin seseorang mengubahnya, jadi Pier tidak menambahkannya.",
+  "This plugin needs something Pier does not have: {name}.":
+    "Plugin ini memerlukan sesuatu yang tidak dimiliki Pier: {name}.",
   "{name} is already added from someone else. Remove it first if you want this one.":
     "{name} sudah ditambahkan dari sumber lain. Hapus dulu jika Anda ingin yang ini.",
-  "This site only plays in a real web browser, so Harbor can't play it.":
-    "Situs ini hanya bisa diputar di browser web sungguhan, jadi Harbor tidak bisa memutarnya.",
-  "This video is copy protected, so Harbor can't play it.":
-    "Video ini dilindungi dari penyalinan, jadi Harbor tidak bisa memutarnya.",
-  "This video comes in a form Harbor's player can't open yet.":
-    "Video ini dalam bentuk yang belum bisa dibuka pemutar Harbor.",
+  "This site only plays in a real web browser, so Pier can't play it.":
+    "Situs ini hanya bisa diputar di browser web sungguhan, jadi Pier tidak bisa memutarnya.",
+  "This video is copy protected, so Pier can't play it.":
+    "Video ini dilindungi dari penyalinan, jadi Pier tidak bisa memutarnya.",
+  "This video comes in a form Pier's player can't open yet.":
+    "Video ini dalam bentuk yang belum bisa dibuka pemutar Pier.",
   "The site gave no video to play here.":
     "Situs tidak memberikan video untuk diputar di sini.",
   "Shorts":
@@ -53,16 +53,16 @@ const videoSites: Record<string, string> = {
     "{name} sudah yang terbaru.",
   "Added {name}. It is under Video sites in the menu.":
     "{name} ditambahkan. Ada di Situs video pada menu.",
-  "Remove {name} from Harbor?":
-    "Hapus {name} dari Harbor?",
+  "Remove {name} from Pier?":
+    "Hapus {name} dari Pier?",
   "Add a video site":
     "Tambahkan situs video",
-  "Paste the link of a Grayjay plugin, or of a list of them. Harbor shows you what it may do and adds nothing until you say yes.":
-    "Tempel tautan plugin Grayjay, atau daftar plugin. Harbor menunjukkan apa yang boleh dilakukannya dan tidak menambahkan apa pun sebelum Anda setuju.",
+  "Paste the link of a Grayjay plugin, or of a list of them. Pier shows you what it may do and adds nothing until you say yes.":
+    "Tempel tautan plugin Grayjay, atau daftar plugin. Pier menunjukkan apa yang boleh dilakukannya dan tidak menambahkan apa pun sebelum Anda setuju.",
   "Plugin link":
     "Tautan plugin",
-  "Harbor comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
-    "Harbor tidak datang dengan situs bawaan. Masuk ke situs tidak berfungsi di sini, jadi hanya yang bisa dilihat siapa saja tanpa akun yang muncul.",
+  "Pier comes with no sites of its own. Signing in to a site does not work here, so only what anyone can see without an account shows up.":
+    "Pier tidak datang dengan situs bawaan. Masuk ke situs tidak berfungsi di sini, jadi hanya yang bisa dilihat siapa saja tanpa akun yang muncul.",
   "In that list":
     "Dalam daftar itu",
   "You already have everything in it.":
@@ -89,22 +89,22 @@ const videoSites: Record<string, string> = {
     "{host} dan semua yang ada di bawahnya",
   "The plugin is signed, and the signature fits.":
     "Plugin ini bertanda tangan, dan tanda tangannya cocok.",
-  "The plugin is not signed, so Harbor can't tell if someone changed it.":
-    "Plugin ini tidak bertanda tangan, jadi Harbor tidak bisa tahu apakah ada yang mengubahnya.",
+  "The plugin is not signed, so Pier can't tell if someone changed it.":
+    "Plugin ini tidak bertanda tangan, jadi Pier tidak bisa tahu apakah ada yang mengubahnya.",
   "It can run code it gets from those addresses. That code stays locked in with the plugin.":
     "Plugin bisa menjalankan kode yang diterimanya dari alamat itu. Kode itu terkunci bersama plugin.",
-  "It can't see your files, your accounts or the rest of Harbor.":
-    "Plugin tidak bisa melihat file, akun Anda, atau bagian Harbor lainnya.",
-  "Harbor can't sign in to video sites, so parts that need an account won't work.":
-    "Harbor tidak bisa masuk ke situs video, jadi bagian yang memerlukan akun tidak akan berfungsi.",
-  "The site may ask to check that you are a person. Harbor can't do that check, so it stops there.":
-    "Situs mungkin meminta pemeriksaan bahwa Anda manusia. Harbor tidak bisa melakukannya, jadi prosesnya berhenti di situ.",
+  "It can't see your files, your accounts or the rest of Pier.":
+    "Plugin tidak bisa melihat file, akun Anda, atau bagian Pier lainnya.",
+  "Pier can't sign in to video sites, so parts that need an account won't work.":
+    "Pier tidak bisa masuk ke situs video, jadi bagian yang memerlukan akun tidak akan berfungsi.",
+  "The site may ask to check that you are a person. Pier can't do that check, so it stops there.":
+    "Situs mungkin meminta pemeriksaan bahwa Anda manusia. Pier tidak bisa melakukannya, jadi prosesnya berhenti di situ.",
   "Update {name}?":
     "Perbarui {name}?",
   "Add {name}?":
     "Tambahkan {name}?",
-  "Harbor did not make it and has not checked it. Only go on if you trust the people behind it.":
-    "Harbor tidak membuatnya dan belum memeriksanya. Lanjutkan hanya jika Anda memercayai pembuatnya.",
+  "Pier did not make it and has not checked it. Only go on if you trust the people behind it.":
+    "Pier tidak membuatnya dan belum memeriksanya. Lanjutkan hanya jika Anda memercayai pembuatnya.",
   "Made by":
     "Dibuat oleh",
   "It does not say":

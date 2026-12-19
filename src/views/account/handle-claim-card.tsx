@@ -150,8 +150,8 @@ function HandleHeader({ hasCustom }: { hasCustom: boolean }) {
       <span className={ROW_TITLE}>{t("Handle")}</span>
       <span className={ROW_DESC}>
         {hasCustom
-          ? t("How people find you across Harbor.")
-          : t("Claim one so people can find you across Harbor.")}
+          ? t("How people find you across Pier.")
+          : t("Claim one so people can find you across Pier.")}
       </span>
     </div>
   );

@@ -36,9 +36,9 @@ test("the pick is said in a sentence with its group, resolution and size", async
   const streams = three();
   const view = await renderModern({ streams, debrids: debrids(RD) });
   try {
-    assert.equal(sentence(), "Harbor's pick is ALPHA in 1080p, 1.36 GB.");
+    assert.equal(sentence(), "Pier's pick is ALPHA in 1080p, 1.36 GB.");
     await view.rerender({ preferred: streams[1] });
-    assert.equal(sentence(), "Harbor's pick is BRAVO in 4K, 24.10 GB.");
+    assert.equal(sentence(), "Pier's pick is BRAVO in 4K, 24.10 GB.");
   } finally {
     await view.unmount();
   }
@@ -51,11 +51,11 @@ test("without a believable group the sentence says where the pick comes from", a
   ]) {
     const view = await renderModern({ streams, debrids: debrids(RD) });
     try {
-      assert.equal(sentence(), "Harbor's pick comes from Comet, in 1080p, 1.36 GB.");
+      assert.equal(sentence(), "Pier's pick comes from Comet, in 1080p, 1.36 GB.");
       await act(() => view.state().setFilter("resolution", "1080p"));
       assert.equal(
         sentence(),
-        "With these filters, Harbor's pick comes from Comet, in 1080p, 1.36 GB.",
+        "With these filters, Pier's pick comes from Comet, in 1080p, 1.36 GB.",
       );
     } finally {
       await view.unmount();
@@ -68,9 +68,9 @@ test("with filters on the sentence says so, and the pick is one they leave", asy
   const view = await renderModern({ streams, debrids: debrids(RD) });
   try {
     await act(() => view.state().setFilter("resolution", "1080p"));
-    assert.equal(sentence(), "With these filters, Harbor's pick is ALPHA in 1080p, 1.36 GB.");
+    assert.equal(sentence(), "With these filters, Pier's pick is ALPHA in 1080p, 1.36 GB.");
     await act(() => view.state().setFilter("resolution", "720p"));
-    assert.equal(sentence(), "With these filters, Harbor's pick is CHARLIE in 720p, 1.36 GB.");
+    assert.equal(sentence(), "With these filters, Pier's pick is CHARLIE in 720p, 1.36 GB.");
     await act(() => view.state().setFilter("source", "WEB-DL"));
     assert.ok(!area(), "nothing left, no pick");
   } finally {
@@ -89,7 +89,7 @@ test("what the source did not say is named as unknown", async () => {
   });
   const view = await renderModern({ streams: [bare], debrids: debrids(RD) });
   try {
-    assert.equal(sentence(), "Harbor's pick comes from Comet, in unknown quality, size unknown.");
+    assert.equal(sentence(), "Pier's pick comes from Comet, in unknown quality, size unknown.");
   } finally {
     await view.unmount();
   }
@@ -330,12 +330,12 @@ test("a source that failed is not the pick, and stays out after the next partial
   const view = await renderModern({ streams, debrids: debrids(RD) });
   try {
     await view.rerender({ failedStreams: new Set([streams[0]]) });
-    assert.equal(sentence(), "Harbor's pick is BRAVO in 4K, 24.10 GB.");
+    assert.equal(sentence(), "Pier's pick is BRAVO in 4K, 24.10 GB.");
     const fresh = streams.map((s) => ({ ...s }));
     await view.rerender({ streams: fresh, ranked: fresh, preferred: fresh[0] });
     assert.equal(
       sentence(),
-      "Harbor's pick is BRAVO in 4K, 24.10 GB.",
+      "Pier's pick is BRAVO in 4K, 24.10 GB.",
       "every partial result brings new objects",
     );
   } finally {
@@ -354,7 +354,7 @@ test("when every source has failed the pick stays, says so, and can be tried aga
     onPlay: (s) => played.push(s),
   });
   try {
-    assert.equal(sentence(), "Harbor's pick is BRAVO in 4K, 24.10 GB.");
+    assert.equal(sentence(), "Pier's pick is BRAVO in 4K, 24.10 GB.");
     assert.equal(why(), "Unavailable, try another.", "and not that it starts at once");
     await act(() => main().click());
     assert.deepEqual(played, [streams[1]]);
@@ -380,7 +380,7 @@ test("the page's remembered source is the pick also as a copy with another file 
     onPlay: (s) => played.push(s),
   });
   try {
-    assert.equal(sentence(), "Harbor's pick is CHARLIE in 720p, 1.36 GB.");
+    assert.equal(sentence(), "Pier's pick is CHARLIE in 720p, 1.36 GB.");
     assert.equal(why(), "Cached on Real-Debrid, so it starts at once.", "its row is no rival");
     await act(() => main().click());
     assert.deepEqual(played, [copy], "the page's own object is played, with its file number");
@@ -400,18 +400,18 @@ test("while the pick is pointed at it does not change, and it still plays", asyn
   try {
     await pointer("enter", area()!);
     await view.rerender({ streams: [streams[1]], ranked: [streams[1]], preferred: streams[1] });
-    assert.equal(sentence(), "Harbor's pick is ALPHA in 1080p, 1.36 GB.");
+    assert.equal(sentence(), "Pier's pick is ALPHA in 1080p, 1.36 GB.");
     await act(() => main().click());
     assert.deepEqual(played, [streams[0]], "the page has dropped it meanwhile");
     const fresh = streams.map((s) => ({ ...s, size: 2 * GB }));
     await view.rerender({ streams: fresh, ranked: fresh, preferred: fresh[1] });
     assert.equal(
       sentence(),
-      "Harbor's pick is ALPHA in 1080p, 2.00 GB.",
+      "Pier's pick is ALPHA in 1080p, 2.00 GB.",
       "the newest facts of the same source",
     );
     await pointer("leave", area()!);
-    assert.equal(sentence(), "Harbor's pick is BRAVO in 4K, 2.00 GB.");
+    assert.equal(sentence(), "Pier's pick is BRAVO in 4K, 2.00 GB.");
   } finally {
     await view.unmount();
   }
@@ -440,9 +440,9 @@ test("a pick that has the focus does not change either", async () => {
   try {
     await act(() => main().focus());
     await view.rerender({ preferred: streams[1] });
-    assert.equal(sentence(), "Harbor's pick is ALPHA in 1080p, 1.36 GB.");
+    assert.equal(sentence(), "Pier's pick is ALPHA in 1080p, 1.36 GB.");
     await act(() => main().blur());
-    assert.equal(sentence(), "Harbor's pick is BRAVO in 4K, 24.10 GB.");
+    assert.equal(sentence(), "Pier's pick is BRAVO in 4K, 24.10 GB.");
   } finally {
     await view.unmount();
   }
@@ -454,13 +454,13 @@ test("a filter always applies to the pick at once", async () => {
   try {
     await pointer("enter", area()!);
     await act(() => view.state().setFilter("resolution", "720p"));
-    assert.equal(sentence(), "With these filters, Harbor's pick is CHARLIE in 720p, 1.36 GB.");
+    assert.equal(sentence(), "With these filters, Pier's pick is CHARLIE in 720p, 1.36 GB.");
   } finally {
     await view.unmount();
   }
 });
 
-test("Harbor's badges stand under the sentence while that setting is on", async () => {
+test("Pier's badges stand under the sentence while that setting is on", async () => {
   const streams = [film("A.Film.2020.2160p.WEB-DL.DV.DDP5.1.H.265-ALPHA.mkv")];
   const props = { streams, debrids: debrids(RD) };
   const on = await renderModern(props, { settings: { showQualityBadge: true } });

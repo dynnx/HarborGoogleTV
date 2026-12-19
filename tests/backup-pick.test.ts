@@ -70,7 +70,7 @@ test("restore picks through the native dialog with an extension filter", async (
     {
       multiple: false,
       directory: false,
-      filters: [{ name: "Harbor backup", extensions: ["harbx", "json"] }],
+      filters: [{ name: "Pier backup", extensions: ["harbx", "json"] }],
     },
   ]);
   assert.deepEqual(read, [picked]);
@@ -240,7 +240,7 @@ test("failed history replacement preserves destination shards even during legacy
   }
 });
 
-test("what proves this device to other Harbors and phones stays out of backups", async () => {
+test("what proves this device to other Pier apps and phones stays out of backups", async () => {
   const own = [
     "harbor.tvlink.harbors.v1",
     "harbor.tvlink.identity.v1",

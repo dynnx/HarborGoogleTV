@@ -298,7 +298,7 @@ test("a torrent's first line is still its name when it is no row of facts", () =
   assert.equal(sourceLine(says({ description: pack, infoHash }))!.text, pack.split("\n")[1]);
 });
 
-test("a source of Harbor's own debrid library is named after its file", async () => {
+test("a source of Pier's own debrid library is named after its file", async () => {
   const inLibrary = async (slug: DebridSlug, entry: object) => {
     const listLibrary = async () => ({ ok: true, data: [{ hash: infoHash, ...entry }] });
     const query = { type: "movie", imdbId: "tt1", title: "The Quiet Harbour", year: 2024 } as const;
@@ -491,7 +491,7 @@ test("a pick that only its label names the resolution of has the badge of it", a
   }
 });
 
-test("a badge of one's own for the resolution is left out beside Harbor's, as everywhere", async () => {
+test("a badge of one's own for the resolution is left out beside Pier's, as everywhere", async () => {
   const rule = { id: "1", name: "1080p", pattern: "1080p", enabled: true };
   const pick = says({ name: "Label 1080p", title: "🎥 WEB-DL 🎞️ HEVC", url });
   const view = await renderModern({ streams: [pick] }, { settings: { showQualityBadge: true } });
@@ -671,7 +671,7 @@ test("an entry with something to play behind it is more than a web page", () => 
 test("an entry that only opens a web page is external, whatever its text says of caches", async () => {
   const streams = aggregatorAnswer("gdrive", RESULTS, "bottom").map(read);
   const said = streams.filter((s) => s.externalUrl && isCached(s));
-  assert.equal(said.length, 1, "one has the signs that Harbor reads as cached");
+  assert.equal(said.length, 1, "one has the signs that Pier reads as cached");
   const view = await renderModern({ streams, debrids });
   try {
     for (const { name } of NOTICES) {
@@ -750,10 +750,10 @@ test("an entry that only opens a web page has no mark of a file either", async (
     isAnime: true,
   });
   try {
-    assert.equal(rows()[0].textContent, "PageHarbor's pickWordsAIOStreamsExternal");
+    assert.equal(rows()[0].textContent, "Page" + "Pier's pickWordsAIOStreamsExternal");
     assert.equal(
       sentence(),
-      "Harbor's pick comes from AIOStreams, in unknown quality, size unknown.",
+      "Pier's pick comes from AIOStreams, in unknown quality, size unknown.",
     );
     assert.equal(why(), null);
     assert.ok(!document.querySelector("[data-pick-badges]"));
@@ -829,8 +829,8 @@ test("with notices on top and nothing ready the pick is a source to play", async
   const streams = aggregatorAnswer("gdrive", sources("p2p"), "top").map(read);
   const view = await renderModern({ streams, debrids });
   try {
-    assert.equal(sentence(), "Harbor's pick is OARLOCK in 1080p, 7.70 GB.");
-    assert.match(rowOf("OARLOCK").textContent!, /Harbor's pick/);
+    assert.equal(sentence(), "Pier's pick is OARLOCK in 1080p, 7.70 GB.");
+    assert.match(rowOf("OARLOCK").textContent!, /Pier's pick/);
     assert.doesNotMatch(document.querySelector("[data-pick]")!.textContent!, /Open in browser/);
   } finally {
     await view.unmount();
@@ -852,7 +852,7 @@ test("notices that share one link are rows with marks of their own, also while t
     const marked = (what: string) => rows().map((row) => row.textContent!.includes(what));
     const inOrder = NOTICES.map(({ name }) => name);
     assert.deepEqual(rows().map(nameOf), inOrder);
-    assert.deepEqual(marked("Harbor's pick"), [false, false, true, false]);
+    assert.deepEqual(marked("Pier's pick"), [false, false, true, false]);
     assert.deepEqual(marked("Unavailable"), [false, true, false, false]);
     await pointer("enter", rows()[0]);
     const newer = streams.map((s) => ({ ...s })).reverse();

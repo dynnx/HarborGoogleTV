@@ -167,7 +167,7 @@ const ko: Record<string, string> = {
   "games.download.storage.estimate":
     "아직 확인하지 않은 기존 파일이 있습니다. 실제 필요한 공간은 더 적을 수 있습니다.",
   "games.download.storage.unknown": "크기 미상: 파일 {count}개",
-  "games.download.storage.other": "다른 Harbor 작업이 {size} 예약 중",
+  "games.download.storage.other": "다른 Pier 작업이 {size} 예약 중",
   "games.download.storage.shortfall": "{size}의 추가 공간 필요",
   "games.download.state.retrying": "연결 재시도 중",
   "games.download.queueOrder": "대기열 순서: {position}",
@@ -361,7 +361,7 @@ const ko: Record<string, string> = {
   ...gameLaunchHealth,
   "games.torrent.share.title": "토렌트 공유",
   "games.torrent.share.note":
-    "검증된 파일을 피어와 공유합니다. 한도에 도달하거나 Harbor를 닫으면 중지됩니다. 파일을 변경하기 전에 공유를 중지하세요.",
+    "검증된 파일을 피어와 공유합니다. 한도에 도달하거나 Pier를 닫으면 중지됩니다. 파일을 변경하기 전에 공유를 중지하세요.",
   "games.torrent.share.upload": "업로드 제한 (KB/초)",
   "games.torrent.share.ratio": "공유 비율 (1–10)",
   "games.torrent.share.minutes": "시간 제한 (분)",
@@ -393,16 +393,16 @@ const ko: Record<string, string> = {
   ...liveWeb,
   ...seekSteps,
   "Refract sync": "Refract 동기화",
-  "Sync watched history and Harbor watchlist changes with Refract.":
-    "시청 기록과 Harbor 시청 목록의 변경 사항을 Refract와 동기화합니다.",
+  "Sync watched history and Pier watchlist changes with Refract.":
+    "시청 기록과 Pier 시청 목록의 변경 사항을 Refract와 동기화합니다.",
   "Refract personal API key": "Refract 개인 API 키",
   "Verifying...": "확인 중…",
   "Connect Refract": "Refract 연결",
-  "Refract key saved in Harbor's secret store":
-    "Refract 키가 Harbor의 보안 저장소에 저장되어 있습니다",
+  "Refract key saved in Pier's secret store":
+    "Refract 키가 Pier의 보안 저장소에 저장되어 있습니다",
   "Sync watched history and watchlist": "시청 기록 및 시청 목록 동기화",
-  "Send watched history and watchlist changes from Harbor to Refract. Only the primary Harbor profile is synced.":
-    "Harbor의 시청 기록과 시청 목록 변경 사항을 Refract로 전송합니다. Harbor의 기본 프로필만 동기화됩니다.",
+  "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
+    "Pier의 시청 기록과 시청 목록 변경 사항을 Refract로 전송합니다. Pier의 기본 프로필만 동기화됩니다.",
   "Retry pending watches": "대기 중인 시청 기록 다시 전송",
   "Disconnect Refract": "Refract 연결 해제",
   "Connected to Refract ({identity}). Watched history sync is enabled.":
@@ -415,9 +415,9 @@ const ko: Record<string, string> = {
   "Automatic watch threshold": "자동 시청 기록 기준",
   "After {count} minutes": "{count}분 후",
   "{count}% (default)": "{count}% (기본값)",
-  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Harbor's own completion threshold is unchanged.":
-    "재생 시간이 선택한 시간 또는 비율에 도달하면 영화나 에피소드를 Refract에 기록합니다. 재생 위치를 기준 이후로 이동해도 기록됩니다. 조기 기록은 부분 시청이 아닌 시청 완료로 처리됩니다. Harbor 자체의 시청 완료 기준은 변경되지 않습니다.",
-  "Harbor → Refract Plan to Watch": "Harbor → Refract 시청 예정",
+  "Log a movie or episode in Refract when playback reaches the selected time or percentage. Seeking past it also qualifies. Early logging counts as watched in Refract, not partially watched. Pier's own completion threshold is unchanged.":
+    "재생 시간이 선택한 시간 또는 비율에 도달하면 영화나 에피소드를 Refract에 기록합니다. 재생 위치를 기준 이후로 이동해도 기록됩니다. 조기 기록은 부분 시청이 아닌 시청 완료로 처리됩니다. Pier 자체의 시청 완료 기준은 변경되지 않습니다.",
+  "Pier → Refract Plan to Watch": "Pier → Refract 시청 예정",
   "New watchlist additions and removals are sent automatically while sync is enabled. Requires library:write; reconnect with an updated key if needed. Existing Refract history and other library statuses are preserved.":
     "동기화가 활성화된 동안 시청 목록의 추가 및 삭제가 자동으로 전송됩니다. library:write 권한이 필요하며, 필요하면 갱신된 키로 다시 연결하세요. 기존 Refract 기록과 다른 라이브러리 상태는 유지됩니다.",
   "{sent} sent · {pending} pending · {failed} unmatched":

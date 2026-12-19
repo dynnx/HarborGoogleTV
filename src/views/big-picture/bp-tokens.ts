@@ -152,7 +152,7 @@ export const BP_TOKENS = `
    a hero that keeps its full height leaves half a poster showing with the hint bar
    on top of it. The hero takes what is left over a whole row instead, and once the
    first row is behind you it is a title line, so the row with the ring is complete
-   and the next one shows under it, the way Harbor's Apple TV home scrolls.
+   and the next one shows under it, the way Pier's Apple TV home scrolls.
    Both heights are measured against the row, not the window: raise one and the
    posters go back under the hints. The row includes the title line under each
    poster, as on desktop. */
@@ -209,7 +209,7 @@ export const BP_TOKENS = `
   }
 }
 
-/* Google TV's canvas (index-tv.html), matched to Harbor's Apple TV app: its side
+/* Google TV's canvas (index-tv.html), matched to Pier's Apple TV app: its side
    margin, gaps and heading size as shares of the screen, and a first page that is
    mostly the picture, since the smaller posters leave the room for one. */
 @media (min-width: 1200px) {

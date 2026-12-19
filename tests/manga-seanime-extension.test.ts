@@ -173,7 +173,7 @@ test("code that isn't a manga provider is refused when it starts", async () => {
   assert.equal((await start("class {", () => ({ body: "" })).started).type, "initError");
 });
 
-test("manifests say whether Harbor can run them", () => {
+test("manifests say whether Pier can run them", () => {
   const raw = {
     id: "chikari",
     name: "Chikari",

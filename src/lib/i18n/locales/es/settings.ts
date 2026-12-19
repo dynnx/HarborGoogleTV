@@ -22,7 +22,7 @@ const settings: Record<string, string> = {
     "{n} fotograma almacenado. Si lo borras, se volverá a generar la próxima vez que veas el contenido.",
   "{n} frames stored. Wiping rebuilds them next time you watch.":
     "{n} fotogramas almacenados. Si los borras, se volverán a generar la próxima vez que veas el contenido.",
-  "{n} Harbor icons": "{n} íconos de Harbor",
+  "{n} Pier icons": "{n} íconos de Pier",
   "{n} items need repair.": "{n} elementos necesitan reparación.",
   "{n} lines skipped (not valid)": "{n} líneas omitidas (no válidas)",
   "{n} min lead": "{n} min de anticipación",
@@ -31,14 +31,14 @@ const settings: Record<string, string> = {
   "{n} services need attention": "{n} servicios requieren atención",
   "{n} tab locked": "{n} pestaña bloqueada",
   "{n} tab requires this profile's PIN.": "{n} pestaña requiere el PIN de este perfil.",
-  "{n} tracker request blocked this session. Harbor itself sends zero telemetry.":
-    "{n} solicitud de rastreador bloqueada en esta sesión. Harbor no envía telemetría.",
-  "{n} tracker requests blocked this session. Harbor itself sends zero telemetry.":
-    "{n} solicitudes de rastreadores bloqueadas en esta sesión. Harbor no envía telemetría.",
+  "{n} tracker request blocked this session. Pier itself sends zero telemetry.":
+    "{n} solicitud de rastreador bloqueada en esta sesión. Pier no envía telemetría.",
+  "{n} tracker requests blocked this session. Pier itself sends zero telemetry.":
+    "{n} solicitudes de rastreadores bloqueadas en esta sesión. Pier no envía telemetría.",
   "{n}d left": "quedan {n} d",
   "{name} imported to your library": "{name} se importó a tu biblioteca",
-  "{name} will be removed from Harbor. Anything you've set to use it will fall back to Inter.":
-    "{name} se eliminará de Harbor. Todo lo que hayas configurado para usarla volverá a Inter.",
+  "{name} will be removed from Pier. Anything you've set to use it will fall back to Inter.":
+    "{name} se eliminará de Pier. Todo lo que hayas configurado para usarla volverá a Inter.",
   "{repaired} fixed, {clean} already clean":
     "{repaired} corregidos, {clean} ya estaban en buen estado",
   "{themeName} theme": "Tema {themeName}",
@@ -76,8 +76,8 @@ const settings: Record<string, string> = {
   "A couple of minutes of head start. Rides out a brief hiccup without much of a wait before playback begins.":
     "Un par de minutos de margen de carga. Soporta una interrupción breve sin que tengas que esperar mucho antes de que empiece la reproducción.",
   "A free Cloudflare account.": "Una cuenta gratuita de Cloudflare.",
-  "A free TMDB key is highly recommended. It unlocks the full Harbor experience. The rest are optional, and Cinemeta works out of the box without any.":
-    "Se recomienda ampliamente una clave gratuita de TMDB. Desbloquea la experiencia completa de Harbor. Las demás son opcionales y Cinemeta funciona de inmediato sin configurar nada.",
+  "A free TMDB key is highly recommended. It unlocks the full Pier experience. The rest are optional, and Cinemeta works out of the box without any.":
+    "Se recomienda ampliamente una clave gratuita de TMDB. Desbloquea la experiencia completa de Pier. Las demás son opcionales y Cinemeta funciona de inmediato sin configurar nada.",
   "A live preview of your player. Open the editor to move, hide, or reorder any control.":
     "Una vista previa en vivo de tu reproductor. Abre el editor para mover, ocultar o reordenar cualquier control.",
   "A Live TV program is about to start": "Un programa de TV en vivo está por comenzar",
@@ -156,8 +156,8 @@ const settings: Record<string, string> = {
     "Tras unos instantes en una diapositiva, el tráiler del título destacado se reproduce silenciado en segundo plano. Usa más ancho de banda.",
   "After the current show's episodes, Next flows into your queue. Off keeps Next/Previous within the current show only.":
     "Después de los episodios de la serie actual, Siguiente continúa con tu cola. Si está desactivado, Siguiente y Anterior permanecen dentro de la serie actual.",
-  "After you pick a source, show a subtitle picker so you can set the exact track and language before the video starts. Off by default, Harbor keeps picking one for you automatically.":
-    "Después de elegir una fuente, muestra un selector de subtítulos para que puedas definir la pista y el idioma exactos antes de que comience el video. Si está desactivado, como de forma predeterminada, Harbor elige una opción automáticamente.",
+  "After you pick a source, show a subtitle picker so you can set the exact track and language before the video starts. Off by default, Pier keeps picking one for you automatically.":
+    "Después de elegir una fuente, muestra un selector de subtítulos para que puedas definir la pista y el idioma exactos antes de que comience el video. Si está desactivado, como de forma predeterminada, Pier elige una opción automáticamente.",
   "AI search": "Búsqueda con IA",
   "AI Search · Groq LPU inference": "Búsqueda con IA · inferencia con LPU de Groq",
   "AI search provider (OpenRouter / Groq)": "Proveedor de búsqueda con IA (OpenRouter / Groq)",
@@ -182,8 +182,8 @@ const settings: Record<string, string> = {
     "El anime deja la fila Seguir viendo de Inicio y permanece en su propia fila de la pestaña Anime.",
   "Anime tab": "Pestaña Anime",
   "Anime tweaks": "Ajustes de anime",
-  "Anime4K and smooth-motion run on the bundled mpv engine in the Harbor desktop app. They have no effect in the browser.":
-    "Anime4K y el movimiento fluido usan el motor mpv incluido en la app de escritorio de Harbor. No tienen efecto en el navegador.",
+  "Anime4K and smooth-motion run on the bundled mpv engine in the Pier desktop app. They have no effect in the browser.":
+    "Anime4K y el movimiento fluido usan el motor mpv incluido en la app de escritorio de Pier. No tienen efecto en el navegador.",
   "Anime4K real-time upscaling, smooth motion, and where SVP fits in. All the anime-specific picture enhancements in one place.":
     "Escalado en tiempo real con Anime4K, movimiento fluido y el papel de SVP. Todas las mejoras de imagen específicas para anime en un solo lugar.",
   "Anime4K shaders": "Sombreadores de Anime4K",
@@ -199,7 +199,7 @@ const settings: Record<string, string> = {
   "Any streamer": "Cualquier plataforma de streaming",
   "Anything matching your Custom calendar: tracked people, genres, providers, countries.":
     "Todo lo que coincida con tu calendario personalizado: personas que sigues, géneros, proveedores y países.",
-  "Anywhere in Harbor.": "En cualquier lugar de Harbor.",
+  "Anywhere in Pier.": "En cualquier lugar de Pier.",
   "API budget": "Presupuesto de API",
   "API key": "Clave de API",
   "API token": "Token de API",
@@ -222,7 +222,7 @@ const settings: Record<string, string> = {
   "Auto next episode": "Siguiente episodio automático",
   "Auto-apply audio-derived sync fixes":
     "Aplicar automáticamente correcciones de sincronización derivadas del audio",
-  "Auto-deploy from Harbor": "Implementar automáticamente desde Harbor",
+  "Auto-deploy from Pier": "Implementar automáticamente desde Pier",
   "Auto-included. No keys, no library, no URLs. Just structural flags so reproductions go faster.":
     "Se incluye automáticamente. Sin claves, biblioteca ni URL. Solo indicadores estructurales para agilizar las reproducciones.",
   "Auto-play next episode": "Reproducir automáticamente el siguiente episodio",
@@ -274,14 +274,14 @@ const settings: Record<string, string> = {
   "bot token": "token del bot",
   "Bot token": "Token del bot",
   "BotFather replies with a token like": "BotFather responde con un token como",
-  "Both go in the boxes above. Harbor builds the URL for you.":
-    "Ambos van en los campos de arriba. Harbor crea la URL por ti.",
+  "Both go in the boxes above. Pier builds the URL for you.":
+    "Ambos van en los campos de arriba. Pier crea la URL por ti.",
   "Bottom bar": "Barra inferior",
   "box above.": "cuadro de arriba.",
   "Box color": "Color del cuadro",
   "Brighten dark movies": "Aclarar películas oscuras",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Harbor via the Stremboxd bridge.":
-    "Integra tu lista de Letterboxd, diario, películas que te gustan y listas en Harbor mediante el puente Stremboxd.",
+  "Bring your Letterboxd watchlist, diary, liked films and lists into Pier via the Stremboxd bridge.":
+    "Integra tu lista de Letterboxd, diario, películas que te gustan y listas en Pier mediante el puente Stremboxd.",
   "Brings back the small in-app tips you've dismissed without redoing the welcome flow.":
     "Restaura los pequeños consejos de la app que descartaste sin repetir el proceso de bienvenida.",
   "Browse pull requests": "Explorar solicitudes de incorporación",
@@ -302,8 +302,8 @@ const settings: Record<string, string> = {
     "Identificador de compilación. Útil al enviar un reporte de error.",
   "Built-in peer-to-peer streaming, served from your own machine.":
     "Transmisión P2P integrada, servida desde tu propia computadora.",
-  "Bundled with Harbor. Plays anything you throw at it.":
-    "Incluido con Harbor. Reproduce todo lo que le pongas.",
+  "Bundled with Pier. Plays anything you throw at it.":
+    "Incluido con Pier. Reproduce todo lo que le pongas.",
   "by {name}": "de {name}",
   "By default, addon rails that duplicate the built-in ones (Trending, Popular, Top Rated, etc.) are merged so you don't see the same row twice. Turn this on to show every one, duplicates and all.":
     "De forma predeterminada, las filas de complementos que duplican las integradas (Tendencias, Popular, Mejor valorados, etc.) se combinan para que no veas la misma fila dos veces. Activa esta opción para mostrarlas todas, incluso las duplicadas.",
@@ -313,8 +313,8 @@ const settings: Record<string, string> = {
   "Card overlays": "Superposiciones de tarjetas",
   "Card size": "Tamaño de las tarjetas",
   "Catalogs to show": "Catálogos para mostrar",
-  "Catch stremio:// install links inside Harbor":
-    "Abrir enlaces de instalación stremio:// en Harbor",
+  "Catch stremio:// install links inside Pier":
+    "Abrir enlaces de instalación stremio:// en Pier",
   "chat ID": "ID del chat",
   "Chat ID": "ID del chat",
   "Check for updates": "Buscar actualizaciones",
@@ -333,7 +333,7 @@ const settings: Record<string, string> = {
   "Cinematic overlay": "Superposición cinematográfica",
   "Claim your handle": "Reclama tu nombre de usuario",
   "Classic Stremio": "Stremio clásico",
-  "Classic. Was Harbor's original pair.": "Clásica. Fue la combinación original de Harbor.",
+  "Classic. Was Pier's original pair.": "Clásica. Fue la combinación original de Pier.",
   "Clean modern. Sans across the board.":
     "Moderno y limpio. Tipografía sans serif en toda la interfaz.",
   "Cleaner grid for when your poster service already prints the title onto the artwork.":
@@ -359,19 +359,19 @@ const settings: Record<string, string> = {
     "Haz clic para activar o desactivar el silencio. Usa la rueda para ajustar el volumen.",
   "Close player": "Cerrar reproductor",
   "Close to the system tray": "Ocultar en la bandeja del sistema al cerrar",
-  "Closing the window tucks Harbor into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
-    "Al cerrar la ventana, Harbor se oculta en la bandeja en lugar de salir, por lo que se vuelve a abrir al instante. Haz clic derecho en el icono de la bandeja para acceder a controles rápidos o elige Salir para cerrar por completo.",
+  "Closing the window tucks Pier into the tray instead of quitting, so it reopens instantly. Right-click the tray icon for quick controls, or pick Quit to exit fully.":
+    "Al cerrar la ventana, Pier se oculta en la bandeja en lugar de salir, por lo que se vuelve a abrir al instante. Haz clic derecho en el icono de la bandeja para acceder a controles rápidos o elige Salir para cerrar por completo.",
   "Cloudflare asks you to pick a name (this becomes {code}). Type any name (your first name works). Then click {b1}.":
     "Cloudflare te pide que elijas un nombre (este se convierte en {code}). Escribe cualquier nombre (puede ser tu nombre de pila). Luego haz clic en {b1}.",
-  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Harbor.":
-    "Cloudflare solo muestra los tokens de API una vez. Guarda una copia ahora o perderás la posibilidad de detener o volver a implementar este retransmisor desde Harbor.",
-  "Cloudflare token form filled with name 'Harbor Relay' and one permission row set to Account / Workers Scripts / Edit":
-    "Formulario de token de Cloudflare completado con el nombre 'Harbor Relay' y una fila de permisos configurada como Cuenta / Scripts de Workers / Editar",
+  "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Pier.":
+    "Cloudflare solo muestra los tokens de API una vez. Guarda una copia ahora o perderás la posibilidad de detener o volver a implementar este retransmisor desde Pier.",
+  "Cloudflare token form filled with name 'Pier Relay' and one permission row set to Account / Workers Scripts / Edit":
+    "Formulario de token de Cloudflare completado con el nombre 'Pier Relay' y una fila de permisos configurada como Cuenta / Scripts de Workers / Editar",
   "Cloudflare Workers free tier:": "Plan gratuito de Cloudflare Workers:",
   "Codec filter": "Filtro de códecs",
   "Color & HDR": "Color y HDR",
-  "Color presets, custom backgrounds, and the font pair Harbor renders in.":
-    "Preajustes de color, fondos personalizados y la combinación tipográfica que usa Harbor.",
+  "Color presets, custom backgrounds, and the font pair Pier renders in.":
+    "Preajustes de color, fondos personalizados y la combinación tipográfica que usa Pier.",
   "Color tokens": "Tokens de color",
   "Come back here and hit {b1}. The Hello World can stay where it is. It's free and harmless.":
     "Vuelve aquí y presiona {b1}. Puedes dejar Hello World donde está. Es gratis e inofensivo.",
@@ -389,8 +389,8 @@ const settings: Record<string, string> = {
   "Confirm full reset": "Confirmar restablecimiento completo",
   "Connect / Verify": "Conectar / Verificar",
   "Connect AniList": "Conectar AniList",
-  "Connect Discord or Telegram and Harbor posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
-    "Conecta Discord o Telegram y Harbor publicará un mensaje cuando esté por estrenarse algo que sigues. Primero selecciona Probar para enviarte un mensaje de muestra.",
+  "Connect Discord or Telegram and Pier posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
+    "Conecta Discord o Telegram y Pier publicará un mensaje cuando esté por estrenarse algo que sigues. Primero selecciona Probar para enviarte un mensaje de muestra.",
   "Connect Simkl": "Conectar Simkl",
   "Connect Trakt": "Conectar Trakt",
   "Connect Trakt first.": "Primero conecta Trakt.",
@@ -489,13 +489,13 @@ const settings: Record<string, string> = {
   "Default art": "Imagen predeterminada",
   "Default picture shape on the mpv engine. Fit keeps the source as-is with any black bars; the rest stretch or crop to fill, handy for old 4:3 shows on a widescreen TV.":
     "Forma de imagen predeterminada en el motor mpv. Ajustar mantiene la fuente tal cual, incluidas las barras negras; las demás opciones estiran o recortan la imagen para llenar la pantalla, lo que resulta útil para series antiguas en 4:3 en una TV panorámica.",
-  "Default. Harbor parses and scores every source and surfaces the best quality first.":
-    "Predeterminado. Harbor analiza y puntúa cada fuente, y muestra primero la de mejor calidad.",
+  "Default. Pier parses and scores every source and surfaces the best quality first.":
+    "Predeterminado. Pier analiza y puntúa cada fuente, y muestra primero la de mejor calidad.",
   "Default. Humanist serif, warm sans.": "Predeterminado. Serif humanista y sans cálida.",
   "Default. Rejects size outliers, suspicious extensions, year/episode mismatches, season packs (for episode requests), trailers, and likely cams.":
     "Predeterminado. Rechaza tamaños atípicos, extensiones sospechosas, años o episodios que no coinciden, paquetes de temporadas (al solicitar episodios), tráileres y posibles grabaciones de cine.",
-  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Harbor scores and ranks results.":
-    "Predeterminado. La mejor opción arriba, mosaicos de calidad y un panel con todas las fuentes. Harbor puntúa y ordena los resultados.",
+  "Default. Top pick at the top, quality tiles, and an All-Sources drawer. Pier scores and ranks results.":
+    "Predeterminado. La mejor opción arriba, mosaicos de calidad y un panel con todas las fuentes. Pier puntúa y ordena los resultados.",
   "Delete {name}": "Eliminar {name}",
   "Delete layout": "Eliminar diseño",
   "Delete rule": "Eliminar regla",
@@ -531,12 +531,12 @@ const settings: Record<string, string> = {
     "¿Desconectar Simkl? La sincronización se detendrá hasta que vuelvas a conectarte.",
   "Disconnect Trakt? Scrobbles and syncs will stop until you reconnect.":
     "¿Desconectar Trakt? El registro de reproducciones y las sincronizaciones se detendrán hasta que vuelvas a conectarte.",
-  "Discord posts a message to a channel whenever Harbor pings it. Takes about a minute to set up.":
-    "Discord publica un mensaje en un canal cada vez que Harbor le envía una señal. La configuración tarda cerca de un minuto.",
+  "Discord posts a message to a channel whenever Pier pings it. Takes about a minute to set up.":
+    "Discord publica un mensaje en un canal cada vez que Pier le envía una señal. La configuración tarda cerca de un minuto.",
   "Discord Rich Presence": "Discord Rich Presence",
   "Discord webhook URL": "URL del webhook de Discord",
-  "Display 'Browsing Harbor' when nothing is playing.":
-    "Mostrar «Explorando Harbor» cuando no se esté reproduciendo nada.",
+  "Display 'Browsing Pier' when nothing is playing.":
+    "Mostrar «Explorando Pier» cuando no se esté reproduciendo nada.",
   "Display language": "Idioma de la interfaz",
   "Display Simkl Community Ratings": "Mostrar calificaciones de la comunidad de Simkl",
   "Display the live progress bar showing how far into the title you are.":
@@ -572,8 +572,8 @@ const settings: Record<string, string> = {
     "Cada regla se activa de forma independiente. Define qué genera una notificación y adónde se envía.",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "Suaviza el desplazamiento con la rueda del mouse en vez de saltar línea por línea. Desactívalo si prefieres una respuesta instantánea o notas algún retraso.",
-  "Easiest path. Harbor uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
-    "La opción más sencilla. Harbor carga el worker, crea el espacio de nombres de Durable Object y guarda la URL resultante.",
+  "Easiest path. Pier uploads the worker, creates the Durable Object namespace, and stores the resulting URL.":
+    "La opción más sencilla. Pier carga el worker, crea el espacio de nombres de Durable Object y guarda la URL resultante.",
   "Easy on the eyes": "Agradable a la vista",
   "Easynews+": "Easynews+",
   "Edit Channel": "Editar canal",
@@ -586,7 +586,7 @@ const settings: Record<string, string> = {
   "Elapsed and remaining": "Transcurrido y restante",
   "Elapsed only": "Solo transcurrido",
   "Email or Discord": "Correo electrónico o Discord",
-  "Embed mpv inside Harbor window": "Insertar mpv en la ventana de Harbor",
+  "Embed mpv inside Pier window": "Insertar mpv en la ventana de Pier",
   "Empty. The dials above cover what most people ever need.":
     "Vacío. Los controles anteriores cubren lo que la mayoría necesita.",
   "Enable all": "Activar todo",
@@ -609,13 +609,13 @@ const settings: Record<string, string> = {
     "Episodios y películas de las series que guardaste en Stremio.",
   "Evens out quiet dialogue and loud action scenes with a dynamic normalizer.":
     "Equilibra los diálogos bajos y las escenas de acción fuertes con un normalizador dinámico.",
-  "Every format badge Harbor can show on streams. Click one to swap its art, hide it, or reset it. Changes apply everywhere badges appear.":
-    "Todas las insignias de formato que Harbor puede mostrar en las fuentes. Haz clic en una para cambiar su imagen, ocultarla o restablecerla. Los cambios se aplican donde aparezcan las insignias.",
+  "Every format badge Pier can show on streams. Click one to swap its art, hide it, or reset it. Changes apply everywhere badges appear.":
+    "Todas las insignias de formato que Pier puede mostrar en las fuentes. Haz clic en una para cambiar su imagen, ocultarla o restablecerla. Los cambios se aplican donde aparezcan las insignias.",
   "Every row": "Cada fila",
-  "Every shortcut Harbor responds to. Click a binding to rebind it.":
-    "Todos los atajos a los que responde Harbor. Haz clic en una asignación para cambiarla.",
-  "Every variable, selector, hook, and recipe for building custom Harbor themes.":
-    "Todas las variables, selectores, enlaces y recetas para crear temas personalizados de Harbor.",
+  "Every shortcut Pier responds to. Click a binding to rebind it.":
+    "Todos los atajos a los que responde Pier. Haz clic en una asignación para cambiarla.",
+  "Every variable, selector, hook, and recipe for building custom Pier themes.":
+    "Todas las variables, selectores, enlaces y recetas para crear temas personalizados de Pier.",
   "Everything releasing in the current month from TMDB.":
     "Todos los estrenos del mes actual según TMDB.",
   "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
@@ -632,16 +632,16 @@ const settings: Record<string, string> = {
   "Export badge setup": "Exportar la configuración de insignias",
   "Export everything": "Exportar todo",
   "Export my setup": "Exportar mi configuración",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup.":
-    "Exporta toda tu configuración de Harbor a un solo archivo y luego restáurala en una computadora nueva o guárdala como copia de seguridad.",
-  "Export your entire Harbor setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
-    "Exporta toda tu configuración de Harbor a un solo archivo y luego restáurala en una computadora nueva o guárdala como copia de seguridad. Se incluye todo excepto tu inicio de sesión de Stremio.",
+  "Export your entire Pier setup to a single file, then restore it on a new computer or keep it as a backup.":
+    "Exporta toda tu configuración de Pier a un solo archivo y luego restáurala en una computadora nueva o guárdala como copia de seguridad.",
+  "Export your entire Pier setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
+    "Exporta toda tu configuración de Pier a un solo archivo y luego restáurala en una computadora nueva o guárdala como copia de seguridad. Se incluye todo excepto tu inicio de sesión de Stremio.",
   "Extra large": "Extragrande",
   "Failed to fetch JSON": "No se pudo obtener el JSON",
   "Failed: {error}": "Error: {error}",
   "Familiar Stremio button order.": "Orden habitual de los botones de Stremio.",
-  "Fan-made avatars for personal use. Harbor claims no rights to these characters; they belong to their creators and studios, shown here under fair use. Every one is optimized down to a tiny WebP.":
-    "Avatares creados por fans para uso personal. Harbor no reclama derechos sobre estos personajes; pertenecen a sus creadores y estudios, y se muestran aquí según el uso legítimo. Todos están optimizados como archivos WebP diminutos.",
+  "Fan-made avatars for personal use. Pier claims no rights to these characters; they belong to their creators and studios, shown here under fair use. Every one is optimized down to a tiny WebP.":
+    "Avatares creados por fans para uso personal. Pier no reclama derechos sobre estos personajes; pertenecen a sus creadores y estudios, y se muestran aquí según el uso legítimo. Todos están optimizados como archivos WebP diminutos.",
   "Fanart.tv · logos and backdrops": "Fanart.tv · logotipos y fondos",
   "Faster and quieter than P2P if you already pay for Usenet. Configure on the addon page, paste the manifest URL it returns.":
     "Más rápido y silencioso que P2P si ya pagas por Usenet. Configúralo en la página del complemento y pega la URL del manifiesto que genera.",
@@ -666,8 +666,8 @@ const settings: Record<string, string> = {
     "Encuentra anime guardado con el ID de una película o serie, lo que afecta Seguir viendo y Trakt, y elimina solo esas entradas para que se vuelvan a agregar correctamente.",
   "Finish an episode and the card jumps to the next one instead of sitting at 0m left.":
     "Al terminar un episodio, la tarjeta pasa al siguiente en lugar de quedarse mostrando 0 min restantes.",
-  "Finish the install above first. Flipping this on now won't do anything until Harbor can find SVP's engine.":
-    "Primero termina la instalación anterior. Activar esto ahora no tendrá efecto hasta que Harbor encuentre el motor de SVP.",
+  "Finish the install above first. Flipping this on now won't do anything until Pier can find SVP's engine.":
+    "Primero termina la instalación anterior. Activar esto ahora no tendrá efecto hasta que Pier encuentre el motor de SVP.",
   "Finishing an anime episode updates your AniList progress. Forward only: it never lowers a count you already have.":
     "Al terminar un episodio de anime, se actualiza tu progreso en AniList. Solo avanza: nunca reduce un conteo existente.",
   "Flags anime with an English dub. Also tags dub / sub / dual on stream sources.":
@@ -712,20 +712,20 @@ const settings: Record<string, string> = {
   "Full hero banner": "Banner principal completo",
   "Full mode — diary, friends & ratings enabled":
     "Modo completo: diario, amigos y calificaciones habilitados",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Harbor never stores it.":
-    "El modo completo inicia sesión con tu contraseña de Letterboxd para desbloquear también tu diario, la actividad de tus amigos y tus calificaciones personales. Tu contraseña se envía únicamente a Stremboxd para obtener un token; Harbor nunca la almacena.",
+  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Pier never stores it.":
+    "El modo completo inicia sesión con tu contraseña de Letterboxd para desbloquear también tu diario, la actividad de tus amigos y tus calificaciones personales. Tu contraseña se envía únicamente a Stremboxd para obtener un token; Pier nunca la almacena.",
   "Full quality hero image": "Imagen principal en calidad completa",
   "Gamma (midtones)": "Gamma (tonos medios)",
   "Generate a Cloudflare API token with": "Genera un token de API de Cloudflare con",
-  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Harbor.":
-    "Genera un token de API de Cloudflare con los permisos {code1} y {code2} en {code3}. Pégalo en Harbor.",
+  "Generate a Cloudflare API token with {code1} and {code2} permissions at {code3}. Paste it into Pier.":
+    "Genera un token de API de Cloudflare con los permisos {code1} y {code2} en {code3}. Pégalo en Pier.",
   "Generates a frame on the fly as you scrub the seek bar. Works on debrid streams and local files.":
     "Genera un fotograma al instante mientras recorres la barra de progreso. Funciona con fuentes de debrid y archivos locales.",
   "Genre release rule": "Regla de lanzamiento por género",
-  "Genuine 48/60fps motion on anime, rendered right inside Harbor's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Harbor's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
-    "Movimiento real a 48/60 fps en anime, renderizado directamente en el reproductor de Harbor. SVP proporciona el motor (VapourSynth + svpflow) y se ejecuta en la bandeja del sistema por motivos de licencia; el reproductor de Harbor aplica la interpolación, por lo que permanece integrada y totalmente bajo tu control. Instálalo una sola vez y luego actívalo.",
+  "Genuine 48/60fps motion on anime, rendered right inside Pier's player. SVP supplies the engine (VapourSynth + svpflow) and runs in your tray for licensing; Pier's own player applies the interpolation, so it stays embedded and fully under your control. One-time install, then flip it on.":
+    "Movimiento real a 48/60 fps en anime, renderizado directamente en el reproductor de Pier. SVP proporciona el motor (VapourSynth + svpflow) y se ejecuta en la bandeja del sistema por motivos de licencia; el reproductor de Pier aplica la interpolación, por lo que permanece integrada y totalmente bajo tu control. Instálalo una sola vez y luego actívalo.",
   "Get beta updates": "Recibir actualizaciones beta",
-  "Get Harbor for desktop": "Obtén Harbor para computadora",
+  "Get Pier for desktop": "Obtén Pier para computadora",
   "Get started": "Comenzar",
   "Get SVP (free)": "Obtén SVP (gratis)",
   "Give each score a home: on poster cards, on the detail page, or both. Flip the switch in each column.":
@@ -742,57 +742,57 @@ const settings: Record<string, string> = {
     "Media hora de margen de carga. Solo vale la pena en una conexión muy poco confiable.",
   "Hand-tuned colors. Edit them in the section above.":
     "Colores ajustados a mano. Edítalos en la sección anterior.",
-  "Harbor {version} available": "Harbor {version} disponible",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app.":
-    "Harbor intercepta los enlaces de instalación stremio:// para que el proceso de configuración e instalación permanezca dentro de la app.",
-  "Harbor catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
-    "Harbor intercepta los enlaces de instalación stremio:// para que el proceso de configuración e instalación permanezca dentro de la app. Cada instalación también se sincroniza con tu cuenta de Stremio, por lo que la app oficial sigue siendo el lugar principal de tu biblioteca.",
-  "Harbor checks automatically every few hours.":
-    "Harbor comprueba automáticamente cada pocas horas.",
-  "Harbor checks harborcommunity.site for new versions and installs them in place.":
-    "Harbor busca nuevas versiones en harborcommunity.site y las instala sobre la versión actual.",
-  "Harbor curated": "Selección de Harbor",
-  "Harbor finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
-    "Harbor obtiene los tiempos de la introducción y los créditos de AniSkip, TheIntroDB y los capítulos del propio archivo, y muestra un botón Omitir en el momento adecuado.",
-  "Harbor identity": "Identidad de Harbor",
-  "Harbor in your browser": "Harbor en tu navegador",
-  "Harbor is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
-    "Harbor es de código abierto. Las PR que hacen referencia a un error se revisan en un plazo de 48 h y se publican con reconocimiento en las notas de la versión.",
-  "Harbor pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
-    "Harbor obtiene de Stremio tu colección de complementos. Administra cada complemento en Fuentes de streaming.",
-  "Harbor ranking": "Clasificación de Harbor",
-  "Harbor Relay": "Retransmisión de Harbor",
-  "Harbor runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Harbor over there.":
-    "Harbor ejecuta un pequeño servidor de streaming en esta computadora. Aquí es donde se aloja. Para transmitir desde esta máquina a otro dispositivo, copia la dirección Wi-Fi y pégala en Servidor remoto de streaming en Harbor desde el otro dispositivo.",
-  "Harbor scans your IPTV playlists' EPG every 30 min for programs about to start.":
-    "Harbor revisa cada 30 min la EPG de tus listas de reproducción de IPTV para detectar programas que estén por comenzar.",
-  "Harbor sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
-    "Harbor no envía telemetría. También bloquea las solicitudes salientes de anuncios, análisis y rastreadores que intenten realizar los complementos o proveedores de metadatos antes de que salgan de tu equipo.",
-  "Harbor shows your AniList lists on the Anime page and keeps your progress in sync.":
-    "Harbor muestra tus listas de AniList en la página Anime y mantiene sincronizado tu progreso.",
-  "Harbor sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
-    "Harbor ajusta el margen de carga para cada título y lo amplía cuando la reproducción se estabiliza. Es la mejor opción para casi todos.",
-  "Harbor still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
-    "Harbor seguirá buscando y cargando subtítulos para que estén a un clic en el reproductor, pero no los activará automáticamente.",
-  "Harbor test message (Discord). If you can read this, your webhook is wired up.":
-    "Mensaje de prueba de Harbor (Discord). Si puedes leer esto, tu webhook está conectado correctamente.",
-  "Harbor test message (Telegram). If you can read this, your webhook is wired up.":
-    "Mensaje de prueba de Harbor (Telegram). Si puedes leer esto, tu webhook está conectado correctamente.",
-  "Harbor uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
-    "Harbor usa la tarjeta gráfica cuando es seguro y recurre a la CPU cuando no lo es. La opción adecuada para casi todos.",
-  "Harbor will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
-    "Harbor marcará en Simkl como visto lo que termines y sincronizará tu lista de títulos por ver.",
-  "Harbor will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
-    "Harbor no iniciará el motor P2P, no contactará rastreadores ni ejecutará DHT. Usa esta opción si solo quieres debrid y enlaces directos. Desactívala para volver a habilitar la reproducción por P2P.",
-  "Harbor will scrobble your playback to Trakt and sync your watchlist.":
-    "Harbor registrará en Trakt lo que reproduzcas y sincronizará tu lista de seguimiento.",
-  "Harbor's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
-    "Interpolación de fotogramas integrada de Harbor. Suaviza los paneos y funciona mejor con anime. Requiere que la frecuencia de actualización de la pantalla sea superior a la velocidad de fotogramas del video y puede entrecortarse en GPU poco potentes. Consume menos recursos que SVP.",
-  "Harbor's in-app installer animates the manifest install and keeps you in context. Anything Harbor installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Harbor still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
-    "El instalador integrado de Harbor anima la instalación del manifiesto y te mantiene en contexto. Todo lo que Harbor instala también se sincroniza con tu cuenta de Stremio, por lo que la app oficial sigue siendo la biblioteca principal. Desactiva esta opción para que Stremio sea el único controlador de enlaces stremio://; Harbor seguirá instalando todo lo que actives desde la app (Configurar e instalar, pegar, arrastrar y soltar).",
-  "Harbor's native player chrome.": "Interfaz nativa del reproductor de Harbor.",
-  "Harbor's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
-    "El reproductor de Harbor aplica la interpolación por sí mismo, integrada como en la reproducción normal, e inicia SVP Manager en la bandeja para gestionar la licencia. Reinicia la reproducción para aplicarla. Si el video queda en negro o no se inicia, desactiva esta opción.",
+  "Pier {version} available": "Pier {version} disponible",
+  "Pier catches stremio:// install links so the configure-and-install flow stays inside the app.":
+    "Pier intercepta los enlaces de instalación stremio:// para que el proceso de configuración e instalación permanezca dentro de la app.",
+  "Pier catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
+    "Pier intercepta los enlaces de instalación stremio:// para que el proceso de configuración e instalación permanezca dentro de la app. Cada instalación también se sincroniza con tu cuenta de Stremio, por lo que la app oficial sigue siendo el lugar principal de tu biblioteca.",
+  "Pier checks automatically every few hours.":
+    "Pier comprueba automáticamente cada pocas horas.",
+  "Pier checks harborcommunity.site for new versions and installs them in place.":
+    "Pier busca nuevas versiones en harborcommunity.site y las instala sobre la versión actual.",
+  "Pier curated": "Selección de Pier",
+  "Pier finds intro and credits timing from AniSkip, TheIntroDB, and the file's own chapters, then shows a Skip button at the right moment.":
+    "Pier obtiene los tiempos de la introducción y los créditos de AniSkip, TheIntroDB y los capítulos del propio archivo, y muestra un botón Omitir en el momento adecuado.",
+  "Pier identity": "Identidad de Pier",
+  "Pier in your browser": "Pier en tu navegador",
+  "Pier is open source. PRs that reference a bug get reviewed within 48h and ship with credit in the release notes.":
+    "Pier es de código abierto. Las PR que hacen referencia a un error se revisan en un plazo de 48 h y se publican con reconocimiento en las notas de la versión.",
+  "Pier pulls your addon collection from Stremio. Manage individual addons in Streaming sources.":
+    "Pier obtiene de Stremio tu colección de complementos. Administra cada complemento en Fuentes de streaming.",
+  "Pier ranking": "Clasificación de Pier",
+  "Pier Relay": "Retransmisión de Pier",
+  "Pier runs a small streaming server right on this computer. This is where it lives. To stream from this machine on another device, copy the Wi-Fi address and paste it into Remote streaming server in Pier over there.":
+    "Pier ejecuta un pequeño servidor de streaming en esta computadora. Aquí es donde se aloja. Para transmitir desde esta máquina a otro dispositivo, copia la dirección Wi-Fi y pégala en Servidor remoto de streaming en Pier desde el otro dispositivo.",
+  "Pier scans your IPTV playlists' EPG every 30 min for programs about to start.":
+    "Pier revisa cada 30 min la EPG de tus listas de reproducción de IPTV para detectar programas que estén por comenzar.",
+  "Pier sends no telemetry. This also drops outbound ad, analytics, and tracker requests that addons or metadata providers try to make, before they leave your machine.":
+    "Pier no envía telemetría. También bloquea las solicitudes salientes de anuncios, análisis y rastreadores que intenten realizar los complementos o proveedores de metadatos antes de que salgan de tu equipo.",
+  "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
+    "Pier muestra tus listas de AniList en la página Anime y mantiene sincronizado tu progreso.",
+  "Pier sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
+    "Pier ajusta el margen de carga para cada título y lo amplía cuando la reproducción se estabiliza. Es la mejor opción para casi todos.",
+  "Pier still finds and loads subtitles so they're one click away in the player, it just won't turn them on automatically.":
+    "Pier seguirá buscando y cargando subtítulos para que estén a un clic en el reproductor, pero no los activará automáticamente.",
+  "Pier test message (Discord). If you can read this, your webhook is wired up.":
+    "Mensaje de prueba de Pier (Discord). Si puedes leer esto, tu webhook está conectado correctamente.",
+  "Pier test message (Telegram). If you can read this, your webhook is wired up.":
+    "Mensaje de prueba de Pier (Telegram). Si puedes leer esto, tu webhook está conectado correctamente.",
+  "Pier uses the graphics card when it's safe and falls back to the CPU when it isn't. The right call for almost everyone.":
+    "Pier usa la tarjeta gráfica cuando es seguro y recurre a la CPU cuando no lo es. La opción adecuada para casi todos.",
+  "Pier will mark what you finish as watched on Simkl and sync your plan-to-watch list.":
+    "Pier marcará en Simkl como visto lo que termines y sincronizará tu lista de títulos por ver.",
+  "Pier will not start the P2P engine, contact trackers, or run DHT. Use this if you only want debrid and direct links. Turn off to re-enable P2P streaming.":
+    "Pier no iniciará el motor P2P, no contactará rastreadores ni ejecutará DHT. Usa esta opción si solo quieres debrid y enlaces directos. Desactívala para volver a habilitar la reproducción por P2P.",
+  "Pier will scrobble your playback to Trakt and sync your watchlist.":
+    "Pier registrará en Trakt lo que reproduzcas y sincronizará tu lista de seguimiento.",
+  "Pier's built-in frame interpolation. Smooths panning, best on anime. Needs a display refresh rate above the video's frame rate, and can stutter on weak GPUs. Lighter than SVP.":
+    "Interpolación de fotogramas integrada de Pier. Suaviza los paneos y funciona mejor con anime. Requiere que la frecuencia de actualización de la pantalla sea superior a la velocidad de fotogramas del video y puede entrecortarse en GPU poco potentes. Consume menos recursos que SVP.",
+  "Pier's in-app installer animates the manifest install and keeps you in context. Anything Pier installs is also synced to your Stremio account, so the official app stays the canonical library. Turn this off and Stremio becomes the only handler for stremio:// links; Pier still installs anything you trigger from inside the app (Configure & install, paste, drag-and-drop).":
+    "El instalador integrado de Pier anima la instalación del manifiesto y te mantiene en contexto. Todo lo que Pier instala también se sincroniza con tu cuenta de Stremio, por lo que la app oficial sigue siendo la biblioteca principal. Desactiva esta opción para que Stremio sea el único controlador de enlaces stremio://; Pier seguirá instalando todo lo que actives desde la app (Configurar e instalar, pegar, arrastrar y soltar).",
+  "Pier's native player chrome.": "Interfaz nativa del reproductor de Pier.",
+  "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
+    "El reproductor de Pier aplica la interpolación por sí mismo, integrada como en la reproducción normal, e inicia SVP Manager en la bandeja para gestionar la licencia. Reinicia la reproducción para aplicarla. Si el video queda en negro o no se inicia, desactiva esta opción.",
   "Harbor's public relay updates automatically; nothing to do.":
     "El retransmisor público de Harbor se actualiza automáticamente; no tienes que hacer nada.",
   "Hard stroke around each letter. High contrast.":
@@ -805,10 +805,10 @@ const settings: Record<string, string> = {
   "Heads up": "Atención",
   "Heads up: {keys} can load outside scripts or open your player to the network. Only keep these if you know exactly what they do.":
     "Atención: {keys} puede cargar scripts externos o exponer tu reproductor a la red. Conserva estas opciones solo si sabes exactamente lo que hacen.",
-  "Heads up: Harbor was built in English. Multi-language support is partial, so your addons usually catch what Harbor's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
-    "Atención: Harbor se creó en inglés. La compatibilidad con otros idiomas es parcial, por lo que tus complementos suelen encontrar lo que los filtros de Harbor no detectan. Si hablas otro idioma y quieres ayudar a completar lo que falta, el código fuente es abierto.",
-  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Harbor to make it stick.":
-    "Atención: si Stremio también está instalado, es posible que Windows pregunte qué app usar la primera vez que se abra un enlace stremio://. Elige Harbor para establecerlo como predeterminado.",
+  "Heads up: Pier was built in English. Multi-language support is partial, so your addons usually catch what Pier's own filters miss. If you speak another language and want to help fill the gaps, the source is open.":
+    "Atención: Pier se creó en inglés. La compatibilidad con otros idiomas es parcial, por lo que tus complementos suelen encontrar lo que los filtros de Pier no detectan. Si hablas otro idioma y quieres ayudar a completar lo que falta, el código fuente es abierto.",
+  "Heads up: if Stremio is also installed, Windows may ask which app to use the first time a stremio:// link fires. Pick Pier to make it stick.":
+    "Atención: si Stremio también está instalado, es posible que Windows pregunte qué app usar la primera vez que se abra un enlace stremio://. Elige Pier para establecerlo como predeterminado.",
   "Health check returns 5xx": "La comprobación de estado devuelve 5xx",
   "Health for {n} services below": "Estado de los {n} servicios siguientes",
   "Hello World": "Hola, mundo",
@@ -839,8 +839,8 @@ const settings: Record<string, string> = {
     "Oculta las fuentes en las que no se detecte ningún idioma preferido. Las versiones con audio múltiple cuentan como coincidencia.",
   "Hit your daily quota? Use Harbor's public relay, or host your own.":
     "¿Alcanzaste tu cuota diaria? Usa el servidor de retransmisión público de Harbor o aloja el tuyo.",
-  "Hitting Play jumps straight into playback with the best stream Harbor finds.":
-    "Al presionar Reproducir, la reproducción comienza de inmediato con la mejor fuente que encuentre Harbor.",
+  "Hitting Play jumps straight into playback with the best stream Pier finds.":
+    "Al presionar Reproducir, la reproducción comienza de inmediato con la mejor fuente que encuentre Pier.",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
     "Al presionar Reproducir, se abre la lista de fuentes para que elijas la calidad, el servicio debrid y el audio.",
   "Holds up to {size} in memory while a video plays.":
@@ -852,24 +852,24 @@ const settings: Record<string, string> = {
   "Home layout": "Diseño de Inicio",
   "Home rail categories (Movies, TV, Anime)":
     "Categorías de las filas de Inicio (Películas, TV, Anime)",
-  "Home style (Harbor curated / Classic Stremio)":
-    "Estilo de Inicio (selección de Harbor / Stremio clásico)",
+  "Home style (Pier curated / Classic Stremio)":
+    "Estilo de Inicio (selección de Pier / Stremio clásico)",
   "Hover a poster to peek at its rating, runtime, and synopsis without opening it.":
     "Pasa el cursor sobre un póster para ver rápidamente su calificación, duración y sinopsis sin abrirlo.",
   "Hover preview": "Vista previa al pasar el cursor",
   "Hover the speaker to reveal a horizontal slider.":
     "Pasa el cursor sobre el altavoz para mostrar un control deslizante horizontal.",
   "Hover to peek": "Pasa el cursor para echar un vistazo",
-  "How aggressively Harbor rejects shady or mismatched streams before showing them in the picker.":
-    "Con qué rigor Harbor rechaza fuentes sospechosas o que no coinciden antes de mostrarlas en el selector.",
+  "How aggressively Pier rejects shady or mismatched streams before showing them in the picker.":
+    "Con qué rigor Pier rechaza fuentes sospechosas o que no coinciden antes de mostrarlas en el selector.",
   "How big episode cards are in the strip and grid layouts. Bigger cards show larger artwork.":
     "El tamaño de las tarjetas de episodios en las vistas de tira y cuadrícula. Las tarjetas más grandes muestran imágenes más grandes.",
   "How far you can boost past 100 percent on the volume bar. Higher settings can get very loud.":
     "Cuánto puedes amplificar el volumen por encima del 100 por ciento. Los ajustes más altos pueden sonar muy fuerte.",
-  "How Harbor finds and resolves playable streams. Debrid keys and addon installs live here.":
-    "Cómo Harbor encuentra y resuelve fuentes. Aquí se administran las claves de Debrid y las instalaciones de complementos.",
-  "How Harbor squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
-    "Cómo adapta Harbor las películas HDR a una pantalla normal. Auto es la opción adecuada para casi todos; las curvas de abajo solo cambian el aspecto (intenso o suave). Solo afecta a las fuentes HDR.",
+  "How Pier finds and resolves playable streams. Debrid keys and addon installs live here.":
+    "Cómo Pier encuentra y resuelve fuentes. Aquí se administran las claves de Debrid y las instalaciones de complementos.",
+  "How Pier squeezes HDR movies onto a normal screen. Auto is right for almost everyone; the curves below just change the look (punchy vs soft). Only matters on HDR sources.":
+    "Cómo adapta Pier las películas HDR a una pantalla normal. Auto es la opción adecuada para casi todos; las curvas de abajo solo cambian el aspecto (intenso o suave). Solo afecta a las fuentes HDR.",
   "How sharp the trailer is when you hit the preview button. Auto picks from your connection speed. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
     "La nitidez del tráiler al presionar el botón de vista previa. Auto elige según la velocidad de tu conexión. 1080p y Mejor combinan el video y el audio por separado con el ffmpeg incluido, por lo que tardan un poco más en empezar.",
   "How sharp trailers play. Auto follows your connection speed, and the Watch Trailer button targets 1080p. Pick 1080p or Best (up to 4K when the source has it) to force higher. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
@@ -903,8 +903,8 @@ const settings: Record<string, string> = {
     "Si no se puede acceder al servidor, la reproducción falla en lugar de transmitirse localmente. Usa esto cuando tu VPN se ejecute en la máquina del servidor y el tráfico de torrents nunca deba salir de ella.",
   "If the Watch Together popover shows an outdated-relay banner, redeploying with the steps above is the fix. The banner clears automatically the next time you connect once the relay reports the current version.":
     "Si la ventana emergente de Ver juntos muestra un aviso de retransmisor desactualizado, vuelve a implementarlo siguiendo los pasos anteriores. El aviso desaparece automáticamente la próxima vez que te conectes, cuando el retransmisor informe la versión actual.",
-  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Harbor a bigger head start so playback rides through the rough patches.":
-    "Si el video se pausa constantemente para almacenar en búfer, o si tu conexión Wi-Fi es inestable o el servidor está lejos, esto le da a Harbor más margen de carga para que la reproducción siga fluida durante las interrupciones.",
+  "If video keeps pausing to buffer, or you're on spotty Wi-Fi or a far-away server, this gives Pier a bigger head start so playback rides through the rough patches.":
+    "Si el video se pausa constantemente para almacenar en búfer, o si tu conexión Wi-Fi es inestable o el servidor está lejos, esto le da a Pier más margen de carga para que la reproducción siga fluida durante las interrupciones.",
   "If you exceed free tier, the Workers Paid plan is $5 per month and bumps the request allowance to 10 million per day.":
     "Si superas el nivel gratuito, el plan Workers Paid cuesta $5 al mes y aumenta el límite de solicitudes a 10 millones por día.",
   "Ignored titles": "Títulos ignorados",
@@ -918,22 +918,22 @@ const settings: Record<string, string> = {
   "Import a file instead": "Importar un archivo en su lugar",
   "Import a Theme": "Importar un tema",
   "Import any pack": "Importar cualquier paquete",
-  "in Harbor settings.": "en la configuración de Harbor.",
-  "In Harbor: Settings, Harbor Relay, then": "En Harbor: Configuración, Harbor Relay y luego",
-  "In Harbor: Settings, Harbor Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
-    "En Harbor: Configuración, Harbor Relay y luego {kbd}. Pega la URL con {code1} como esquema en lugar de {code2}.",
+  "in Pier settings.": "en la configuración de Pier.",
+  "In Pier: Settings, Pier Relay, then": "En Pier: Configuración, Pier Relay y luego",
+  "In Pier: Settings, Pier Relay, then {kbd}. Paste the URL with {code1} as the scheme instead of {code2}.":
+    "En Pier: Configuración, Pier Relay y luego {kbd}. Pega la URL con {code1} como esquema en lugar de {code2}.",
   "Injected into a fixed-position layer above the app (pointer-events disabled by default). Wrap in a div with pointer-events:auto to make it interactive.":
     "Se inserta en una capa de posición fija sobre la app (pointer-events desactivado de forma predeterminada). Envuélvelo en un div con pointer-events:auto para hacerlo interactivo.",
   "Inside the playback view.": "Dentro de la vista de reproducción.",
   "Install a pack": "Instalar un paquete",
   "Install failed": "Error de instalación",
-  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Harbor reuses them, no extra setup.":
-    "Instala SVP una vez (el nivel gratuito es suficiente). Incluye VapourSynth + svpflow; Harbor los reutiliza sin configuración adicional.",
+  "Install SVP once (the free tier is enough). It bundles VapourSynth + svpflow; Pier reuses them, no extra setup.":
+    "Instala SVP una vez (el nivel gratuito es suficiente). Incluye VapourSynth + svpflow; Pier los reutiliza sin configuración adicional.",
   "Install wrangler and authenticate:": "Instala wrangler y autentícate:",
-  "Installed and detected. Harbor found its interpolation engine and will drive it directly.":
-    "Instalado y detectado. Harbor encontró su motor de interpolación y lo controlará directamente.",
+  "Installed and detected. Pier found its interpolation engine and will drive it directly.":
+    "Instalado y detectado. Pier encontró su motor de interpolación y lo controlará directamente.",
   "Installed via {label}": "Instalado mediante {label}",
-  "Installing. Harbor will restart.": "Instalando. Harbor se reiniciará.",
+  "Installing. Pier will restart.": "Instalando. Pier se reiniciará.",
   "Installing...": "Instalando...",
   "Interface language": "Idioma de la interfaz",
   "Interface scale": "Escala de la interfaz",
@@ -968,11 +968,11 @@ const settings: Record<string, string> = {
   "Keep Dolby Vision, HDR10, HLG. Drop SDR.": "Conservar Dolby Vision, HDR10 y HLG. Descartar SDR.",
   "Keep downloading after you leave": "Seguir descargando después de salir",
   "Keep frames for": "Conservar fotogramas durante",
-  "Keep Harbor a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
-    "Ten Harbor a un clic. Al cerrarlo, envíalo a la bandeja del sistema en vez de salir y contrólalo desde el menú de la bandeja. Estos controles también se reflejan allí en tiempo real.",
+  "Keep Pier a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
+    "Ten Pier a un clic. Al cerrarlo, envíalo a la bandeja del sistema en vez de salir y contrólalo desde el menú de la bandeja. Estos controles también se reflejan allí en tiempo real.",
   "Keep original": "Conservar original",
-  "Keep the Harbor window above other windows.":
-    "Mantener la ventana de Harbor encima de las demás.",
+  "Keep the Pier window above other windows.":
+    "Mantener la ventana de Pier encima de las demás.",
   "Keep the Library Watchlist tab limited to titles you added in Stremio. Turn this off to also include anything Stremio auto-added when you pressed play.":
     "Mantener la pestaña Mi lista de la Biblioteca limitada a los títulos que agregaste en Stremio. Desactiva esta opción para incluir también lo que Stremio haya agregado automáticamente al presionar reproducir.",
   "Keep the next episode visible": "Mantener visible el siguiente episodio",
@@ -980,8 +980,8 @@ const settings: Record<string, string> = {
     "Conservar el aspecto original, pero aplicar tu tamaño y posición.",
   "Keep the presence visible when playback is paused.":
     "Mantener visible la presencia cuando la reproducción esté en pausa.",
-  "Keeps Harbor embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
-    "Mantiene Harbor integrado, pero eleva el video HDR a su propio plano opaco con los controles flotando encima, para que Windows muestre HDR real sin que el control de brillo lo atenúe. Requiere desactivar el mapeo de tonos de HDR a SDR.",
+  "Keeps Pier embedded but lifts the HDR video onto its own opaque plane with the controls floating above, so Windows shows true HDR without the brightness slider dimming it. Needs HDR-to-SDR tonemapping off.":
+    "Mantiene Pier integrado, pero eleva el video HDR a su propio plano opaco con los controles flotando encima, para que Windows muestre HDR real sin que el control de brillo lo atenúe. Requiere desactivar el mapeo de tonos de HDR a SDR.",
   "Keeps the malware/year/episode-mismatch checks but allows season packs and oversized files. Same as hitting Search wider in the picker.":
     "Mantiene las comprobaciones de malware, año y discrepancias de episodios, pero permite paquetes de temporadas y archivos demasiado grandes. Equivale a seleccionar Búsqueda más amplia en el selector.",
   "Key rejected. Check it on Library & metadata.":
@@ -1003,8 +1003,8 @@ const settings: Record<string, string> = {
   "Less bass": "Menos graves",
   "Let your Discord friends see what you are watching, with the show poster and a live progress bar.":
     "Permite que tus amigos de Discord vean lo que estás viendo, con el póster de la serie y una barra de progreso en vivo.",
-  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Harbor server).":
-    "Permite que tus amigos de Discord vean lo que estás viendo, con el póster de la serie y una barra de progreso en vivo. Solo para computadoras y únicamente mediante tu propio cliente de Discord (nada pasa por un servidor de Harbor).",
+  "Let your Discord friends see what you are watching, with the show poster and a live progress bar. Desktop only, and only your own Discord client is involved (nothing touches a Pier server).":
+    "Permite que tus amigos de Discord vean lo que estás viendo, con el póster de la serie y una barra de progreso en vivo. Solo para computadoras y únicamente mediante tu propio cliente de Discord (nada pasa por un servidor de Pier).",
   "Let your graphics card do the heavy lifting of decoding video. It saves battery and keeps the CPU cool. Auto is right for almost everyone; only switch if playback looks wrong or won't start.":
     "Deja que tu tarjeta gráfica se encargue de la decodificación de video. Ahorra batería y mantiene fría la CPU. La opción Automático es adecuada para casi todos; cámbiala solo si la reproducción se ve mal o no inicia.",
   "Letterboxd password": "Contraseña de Letterboxd",
@@ -1053,8 +1053,8 @@ const settings: Record<string, string> = {
   "Made with": "Hecho con",
   "Make everything bigger and easier to read: sidebar, menus, popups, every page. The whole interface scales live as you drag, so you can see the change right here. Great on 4K and ultrawide monitors, or whenever the text feels small.":
     "Haz que todo sea más grande y fácil de leer: la barra lateral, los menús, las ventanas emergentes y todas las páginas. Toda la interfaz cambia de escala en tiempo real a medida que arrastras el control, para que puedas ver el cambio aquí mismo. Ideal para monitores 4K y ultraanchos, o cuando el texto se vea pequeño.",
-  "Make Harbor yours: swap the sidebar logo and the window/taskbar icon.":
-    "Personaliza Harbor: cambia el logotipo de la barra lateral y el icono de la ventana/barra de tareas.",
+  "Make Pier yours: swap the sidebar logo and the window/taskbar icon.":
+    "Personaliza Pier: cambia el logotipo de la barra lateral y el icono de la ventana/barra de tareas.",
   "Make the featured banner on Home bigger and sharper.":
     "Haz que el banner destacado de Inicio sea más grande y nítido.",
   "Make your own": "Crea el tuyo",
@@ -1109,9 +1109,9 @@ const settings: Record<string, string> = {
   "MyAnimeList scores for anime titles. RPDB doesn't cover anime, so this stays optional.":
     "Puntuaciones de MyAnimeList para títulos de anime. RPDB no incluye anime, por lo que esta opción sigue siendo opcional.",
   "Name (e.g. REMUX)": "Nombre (p. ej., REMUX)",
-  "name it Harbor, hit": "llámalo Harbor, presiona",
-  "Native to Harbor. No RPDB or ratings addon needed.":
-    "Nativo de Harbor. No se necesita RPDB ni un complemento de puntuaciones.",
+  "name it Pier, hit": "llámalo Pier, presiona",
+  "Native to Pier. No RPDB or ratings addon needed.":
+    "Nativo de Pier. No se necesita RPDB ni un complemento de puntuaciones.",
   "Native webview playback. Smooth and integrated, but limited codec coverage.":
     "Reproducción nativa mediante vista web. Fluida e integrada, pero con compatibilidad limitada con códecs.",
   "Never auto-select tracks containing": "Nunca seleccionar automáticamente pistas que contengan",
@@ -1188,8 +1188,8 @@ const settings: Record<string, string> = {
   "One choice that sets how hard your computer works to make video look its best. Pick the one that matches your machine. Takes effect on the next thing you play.":
     "Una opción que determina cuánto se esfuerza tu computadora para que el video se vea lo mejor posible. Elige la que corresponda a tu equipo. Se aplicará a lo próximo que reproduzcas.",
   "One last thing on Cloudflare's side": "Una última cosa del lado de Cloudflare",
-  "One-click community packs. Rulesets bring full badge sets with their own matching; art remaps only swap the pictures on Harbor's built-in badges. Anything shared as a badges.json link on the Nuvio Discord or Reddit imports here too.":
-    "Paquetes de la comunidad con un clic. Los conjuntos de reglas incluyen colecciones completas de insignias con sus propias correspondencias; las reasignaciones de arte solo cambian las imágenes de las insignias integradas de Harbor. También puedes importar aquí cualquier enlace badges.json compartido en Discord o Reddit de Nuvio.",
+  "One-click community packs. Rulesets bring full badge sets with their own matching; art remaps only swap the pictures on Pier's built-in badges. Anything shared as a badges.json link on the Nuvio Discord or Reddit imports here too.":
+    "Paquetes de la comunidad con un clic. Los conjuntos de reglas incluyen colecciones completas de insignias con sus propias correspondencias; las reasignaciones de arte solo cambian las imágenes de las insignias integradas de Pier. También puedes importar aquí cualquier enlace badges.json compartido en Discord o Reddit de Nuvio.",
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "Ingresa únicamente URLs de relés que administres o en los que confíes. Un relé solo transmite mensajes de sincronización de Ver juntos (reproducir, pausar, buscar). No pasa nada más por él.",
   "Only my favorited channels": "Solo mis canales favoritos",
@@ -1200,8 +1200,8 @@ const settings: Record<string, string> = {
   "Open Cloudflare token page": "Abrir página de tokens de Cloudflare",
   "Open Cloudflare Workers": "Abrir Cloudflare Workers",
   "Open Discord's webhook help": "Abrir la ayuda de Discord sobre webhooks",
-  "Open Harbor's settings outside playback.":
-    "Abrir la configuración de Harbor fuera de la reproducción.",
+  "Open Pier's settings outside playback.":
+    "Abrir la configuración de Pier fuera de la reproducción.",
   "Open library": "Abrir biblioteca",
   "Open Library settings": "Abrir ajustes de la biblioteca",
   "Open or close the episode panel.": "Abrir o cerrar el panel de episodios.",
@@ -1214,7 +1214,7 @@ const settings: Record<string, string> = {
   "Open profile": "Abrir perfil",
   "Open repo on GitHub": "Abrir repositorio en GitHub",
   "Open Settings": "Abrir Ajustes",
-  "Open Settings, then Harbor Relay.": "Abre Ajustes y luego Harbor Relay.",
+  "Open Settings, then Pier Relay.": "Abre Ajustes y luego Pier Relay.",
   "Open studio": "Abrir estudio",
   "Open SVP": "Abrir SVP",
   "Open the bot BotFather just made (he sends you a link). Send it any message so it's allowed to message you back.":
@@ -1237,7 +1237,7 @@ const settings: Record<string, string> = {
     "Superpone tu calificación de Letterboxd en los pósteres del catálogo (cuando está disponible).",
   "Packs & import": "Paquetes e importación",
   "Paste an image URL (png, webp, svg)": "Pega la URL de una imagen (png, webp, svg)",
-  "Paste it into Harbor.": "Pégalo en Harbor.",
+  "Paste it into Pier.": "Pégalo en Pier.",
   "Paste JSON": "Pegar JSON",
   "Paste the manifest URL the configure page gave you":
     "Pega la URL del manifiesto que te proporcionó la página de configuración",
@@ -1258,8 +1258,8 @@ const settings: Record<string, string> = {
     "Elige un diseño, configura los colores y las fuentes, y guárdalo en tu biblioteca. No necesitas programar.",
   "Pick a layout, set colors and fonts. No code needed.":
     "Elige un diseño y configura los colores y las fuentes. No necesitas programar.",
-  "Pick a source once and Harbor keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. For anime it locks the whole series to that release.":
-    "Elige una fuente una vez y Harbor seguirá reproduciendo el resto de esa temporada desde la misma versión, sin tener que volver a elegir. Funciona mejor con un paquete de temporada de debrid. En el caso del anime, fija toda la serie a esa versión.",
+  "Pick a source once and Pier keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. For anime it locks the whole series to that release.":
+    "Elige una fuente una vez y Pier seguirá reproduciendo el resto de esa temporada desde la misma versión, sin tener que volver a elegir. Funciona mejor con un paquete de temporada de debrid. En el caso del anime, fija toda la serie a esa versión.",
   "Pick a theme, then rearrange every button in the player chrome. Hide what you never use, promote what you do.":
     "Elige un tema y luego reorganiza todos los botones de los controles del reproductor. Oculta lo que nunca usas y destaca lo que sí.",
   "Pick any name. Pick a username ending in":
@@ -1306,16 +1306,16 @@ const settings: Record<string, string> = {
     "PNG, JPEG, WebP o SVG (se reduce automáticamente si es muy grande). Los GIF animados de hasta 2 MB se reproducen.",
   "PNG, JPG, WebP, GIF, MP4, WebM, MOV. Up to 6 files, 100 MB each.":
     "PNG, JPG, WebP, GIF, MP4, WebM o MOV. Hasta 6 archivos de 100 MB cada uno.",
-  "Point Harbor at a streaming server on another machine, like the Stremio service on a home server. P2P streams download and play from that machine instead of this one.":
-    "Conecta Harbor a un servidor de streaming en otra máquina, como el servicio de Stremio en un servidor doméstico. Las fuentes P2P se descargan y reproducen desde esa máquina en lugar de esta.",
+  "Point Pier at a streaming server on another machine, like the Stremio service on a home server. P2P streams download and play from that machine instead of this one.":
+    "Conecta Pier a un servidor de streaming en otra máquina, como el servicio de Stremio en un servidor doméstico. Las fuentes P2P se descargan y reproducen desde esa máquina en lugar de esta.",
   "Popular · AIO": "Popular · AIO",
   "Popular This Week": "Popular esta semana",
   "Poster image quality": "Calidad de imagen de los pósteres",
   "Poster size": "Tamaño de los pósteres",
   "Poster translation is disabled because a custom poster service is active.":
     "La traducción de pósteres está desactivada porque hay un servicio de pósteres personalizado activo.",
-  "Power-user knob. Inject your own CSS, JS, and HTML into Harbor. Lives in your local settings; nothing leaves your machine.":
-    "Opción para usuarios avanzados. Inserta tu propio CSS, JS y HTML en Harbor. Se guarda en tu configuración local; nada sale de tu computadora.",
+  "Power-user knob. Inject your own CSS, JS, and HTML into Pier. Lives in your local settings; nothing leaves your machine.":
+    "Opción para usuarios avanzados. Inserta tu propio CSS, JS y HTML en Pier. Se guarda en tu configuración local; nada sale de tu computadora.",
   "Preferred languages": "Idiomas preferidos",
   "Premiumize API key": "Clave de API de Premiumize",
   "Preparing…": "Preparando…",
@@ -1353,8 +1353,8 @@ const settings: Record<string, string> = {
   "Real-Debrid API token": "Token de API de Real-Debrid",
   "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link. Cached streams play direct. Keys stay local.":
     "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link. Las fuentes en caché se reproducen directamente. Las claves permanecen en el dispositivo.",
-  "Real-time GPU upscaling that sharpens lines and cleans up gradients on anime, built right into Harbor's player. The one-tap setup below grabs the shaders; nothing else to install.":
-    "Escalado por GPU en tiempo real que mejora la nitidez de las líneas y suaviza los degradados del anime, integrado directamente en el reproductor de Harbor. La configuración con un toque que aparece abajo descarga los shaders; no hay nada más que instalar.",
+  "Real-time GPU upscaling that sharpens lines and cleans up gradients on anime, built right into Pier's player. The one-tap setup below grabs the shaders; nothing else to install.":
+    "Escalado por GPU en tiempo real que mejora la nitidez de las líneas y suaviza los degradados del anime, integrado directamente en el reproductor de Pier. La configuración con un toque que aparece abajo descarga los shaders; no hay nada más que instalar.",
   "Receive early builds with the newest fixes before they reach the stable release. Betas can be rough around the edges; switch this off to return to stable at the next update.":
     "Recibe versiones anticipadas con las correcciones más recientes antes de que lleguen a la versión estable. Las versiones beta pueden tener algunos problemas; desactiva esta opción para volver a la versión estable en la próxima actualización.",
   "Recommended for You": "Recomendado para ti",
@@ -1401,8 +1401,8 @@ const settings: Record<string, string> = {
   "Removes the Manga tab from the sidebar.": "Quita la pestaña Manga de la barra lateral.",
   "Render subtitles in a heavier weight. Turn off to use your font's normal weight.":
     "Muestra los subtítulos con un trazo más grueso. Desactívalo para usar el grosor normal de la fuente.",
-  "Renders mpv inline so playback lives in Harbor itself. Disable to open it in a separate window instead.":
-    "Integra mpv para que la reproducción ocurra en Harbor. Desactívalo para abrirlo en una ventana aparte.",
+  "Renders mpv inline so playback lives in Pier itself. Disable to open it in a separate window instead.":
+    "Integra mpv para que la reproducción ocurra en Pier. Desactívalo para abrirlo en una ventana aparte.",
   "Repair anime library": "Reparar biblioteca de anime",
   "Repair library": "Reparar biblioteca",
   "Repair now": "Reparar ahora",
@@ -1428,8 +1428,8 @@ const settings: Record<string, string> = {
   "Rest the cursor on a poster to peek at the rating, runtime, and story without opening it.":
     "Deja el cursor sobre un póster para ver la calificación, la duración y la sinopsis sin abrirlo.",
   "Restart engine": "Reiniciar motor",
-  "Restart Harbor's own streaming server, then reload the stream once it is back. Desktop only.":
-    "Reinicia el servidor de streaming propio de Harbor y luego recarga la fuente cuando vuelva a estar disponible. Solo para escritorio.",
+  "Restart Pier's own streaming server, then reload the stream once it is back. Desktop only.":
+    "Reinicia el servidor de streaming propio de Pier y luego recarga la fuente cuando vuelva a estar disponible. Solo para escritorio.",
   "Restart streaming server": "Reiniciar el servidor de streaming",
   "Restore and reload": "Restaurar y volver a cargar",
   "Restore dismissed hints": "Restaurar sugerencias descartadas",
@@ -1445,8 +1445,8 @@ const settings: Record<string, string> = {
     "Mostrar la imagen de la serie o película. Si se desactiva, conserva el título, pero oculta el póster.",
   "Reviews on film pages are blurred until you reveal them.":
     "Las reseñas en las páginas de películas aparecen difuminadas hasta que las muestres.",
-  "Rewrites every library item to match Stremio's exact schema. Run once if your Stremio app started crashing after Harbor synced playback.":
-    "Reescribe todos los elementos de la biblioteca para que coincidan exactamente con el esquema de Stremio. Ejecútalo una vez si la app de Stremio comenzó a fallar después de que Harbor sincronizara la reproducción.",
+  "Rewrites every library item to match Stremio's exact schema. Run once if your Stremio app started crashing after Pier synced playback.":
+    "Reescribe todos los elementos de la biblioteca para que coincidan exactamente con el esquema de Stremio. Ejecútalo una vez si la app de Stremio comenzó a fallar después de que Pier sincronizara la reproducción.",
   "Ribbon corner": "Esquina de la cinta",
   "Rich season and order panel": "Panel detallado de temporadas y orden",
   "Richer, more vivid picture with a touch more contrast.":
@@ -1469,8 +1469,8 @@ const settings: Record<string, string> = {
   "Run again": "Ejecutar Anime4K en todo, no solo en anime",
   "Run self-test": "Ejecutar prueba de velocidad",
   "Run speed test": "Ejecutar prueba",
-  "Run test": "Ejecuta tu propio Harbor Relay",
-  "Run your own Harbor Relay": "Ejecuta tu propio servidor",
+  "Run test": "Ejecuta tu propio Pier Relay",
+  "Run your own Pier Relay": "Ejecuta tu propio servidor",
   "Running self-test": "Usando la versión más reciente del protocolo Ver juntos.",
   "Running the latest Watch Together protocol.": "Ejecuciones",
   "Runs in the app's WebView. You're modding your own client. No sandbox, no safety net. Errors land in the console.":
@@ -1490,11 +1490,11 @@ const settings: Record<string, string> = {
     "Guarda el código fuente del worker. Copia {code1} del repositorio de Harbor en un directorio nuevo con el nombre {code2}.",
   "Save this": "Guardar esto",
   "Save this {code} next to it:": "Guarda este {code} junto a él:",
-  "Saved {d} from Harbor {a}.": "Se guardó {d} desde Harbor {a}.",
-  "Saved {when} from Harbor {app}.": "Se guardó {when} desde Harbor {app}.",
+  "Saved {d} from Pier {a}.": "Se guardó {d} desde Pier {a}.",
+  "Saved {when} from Pier {app}.": "Se guardó {when} desde Pier {app}.",
   "Saved frame": "Fotograma guardado",
-  "Saves your whole Harbor setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
-    "Guarda toda tu configuración de Harbor en un solo archivo: tema, diseño de inicio, ajustes, complementos, perfiles, lista de seguimiento, diseños del reproductor, progreso de reproducción y más. Tu inicio de sesión de Stremio se excluye a propósito.",
+  "Saves your whole Pier setup to one file: theme, home layout, settings, addons, profiles, watchlist, player layouts, watch progress, and more. Your Stremio sign-in is left out on purpose.":
+    "Guarda toda tu configuración de Pier en un solo archivo: tema, diseño de inicio, ajustes, complementos, perfiles, lista de seguimiento, diseños del reproductor, progreso de reproducción y más. Tu inicio de sesión de Stremio se excluye a propósito.",
   "Saving…": "Guardando…",
   "Scale every poster and card across Home, Discover, and your library. Bump it up on a 4K or large display where the defaults feel small, or shrink it for a denser grid.":
     "Ajusta el tamaño de todos los pósteres y tarjetas en Inicio, Descubrir y tu biblioteca. Auméntalo en una pantalla 4K o grande si el tamaño predeterminado parece pequeño, o redúcelo para obtener una cuadrícula más compacta.",
@@ -1533,31 +1533,31 @@ const settings: Record<string, string> = {
   "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
     "Envía un informe de errores directamente al equipo de Harbor. Puedes incluir capturas y grabaciones de pantalla.",
   "Send test": "Enviar prueba",
-  "Send this to anyone you want to watch with. They paste it in their Settings → Harbor Relay. After that, share a 6-character room code from the people icon up top.":
-    "Comparte esto con quien quieras ver contenido. Esa persona debe pegarlo en Configuración → Harbor Relay. Después, comparte un código de sala de 6 caracteres desde el icono de personas en la parte superior.",
+  "Send this to anyone you want to watch with. They paste it in their Settings → Pier Relay. After that, share a 6-character room code from the people icon up top.":
+    "Comparte esto con quien quieras ver contenido. Esa persona debe pegarlo en Configuración → Pier Relay. Después, comparte un código de sala de 6 caracteres desde el icono de personas en la parte superior.",
   "Sending…": "Enviando…",
   "Sent. Check your channel.": "Enviado. Revisa tu canal.",
   "Series tab": "Pestaña Series",
   "Server address": "Dirección del servidor",
   "Server reachable": "Servidor accesible",
-  "Server reachable in {ms}ms. Harbor will use it for torrent streaming.":
-    "Servidor accesible en {ms} ms. Harbor lo usará para transmitir torrents.",
-  "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
-    "Convierte esta instalación exacta de Harbor en una aplicación web disponible en tu red. Ábrela en el navegador de un teléfono, una laptop o una TV, inicia sesión allí y el contenido se transmitirá a través de esta computadora.",
-  "Serves this exact install of Harbor as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
-    "Convierte esta instalación exacta de Harbor en una aplicación web disponible en tu red. Ábrela en el navegador de un teléfono, una laptop o una TV, inicia sesión allí y el contenido se transmitirá a través de esta computadora. También puedes usar el control remoto del teléfono para controlar la reproducción y transmitir a otro dispositivo desde esta computadora.",
+  "Server reachable in {ms}ms. Pier will use it for torrent streaming.":
+    "Servidor accesible en {ms} ms. Pier lo usará para transmitir torrents.",
+  "Serves this exact install of Pier as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer.":
+    "Convierte esta instalación exacta de Pier en una aplicación web disponible en tu red. Ábrela en el navegador de un teléfono, una laptop o una TV, inicia sesión allí y el contenido se transmitirá a través de esta computadora.",
+  "Serves this exact install of Pier as a web app on your network. Open it on a phone, laptop, or TV browser, sign in there, and it streams through this computer. You can also use the phone remote to control playback and cast to another device on this machine.":
+    "Convierte esta instalación exacta de Pier en una aplicación web disponible en tu red. Ábrela en el navegador de un teléfono, una laptop o una TV, inicia sesión allí y el contenido se transmitirá a través de esta computadora. También puedes usar el control remoto del teléfono para controlar la reproducción y transmitir a otro dispositivo desde esta computadora.",
   "Set active": "Establecer como activo",
   "Set active filter": "Establecer el filtro activo",
   "Set up a Cloudflare relay for Watch Together":
     "Configurar un relay de Cloudflare para Ver juntos",
-  "Sets the language of Harbor's own interface: menus, buttons, and labels. Arabic switches the layout to right to left. This is separate from subtitle and metadata languages below.":
-    "Establece el idioma de la interfaz de Harbor: menús, botones y etiquetas. El árabe cambia el diseño para que se muestre de derecha a izquierda. Esta opción es independiente de los idiomas de los subtítulos y los metadatos que aparecen abajo.",
+  "Sets the language of Pier's own interface: menus, buttons, and labels. Arabic switches the layout to right to left. This is separate from subtitle and metadata languages below.":
+    "Establece el idioma de la interfaz de Pier: menús, botones y etiquetas. El árabe cambia el diseño para que se muestre de derecha a izquierda. Esta opción es independiente de los idiomas de los subtítulos y los metadatos que aparecen abajo.",
   "Settings for this profile": "Configuración de este perfil",
   "Settings for this profile (shared or independent)":
     "Configuración de este perfil (compartida o independiente)",
   "Settings storage breakdown": "Desglose del almacenamiento de la configuración",
-  "Settings, Harbor Relay, then": "Configuración, Harbor Relay y luego",
-  "Settings, Harbor Relay, then {kbd}.": "Configuración, Harbor Relay y luego {kbd}.",
+  "Settings, Pier Relay, then": "Configuración, Pier Relay y luego",
+  "Settings, Pier Relay, then {kbd}.": "Configuración, Pier Relay y luego {kbd}.",
   "Setup copied to clipboard as JSON": "Configuración copiada al portapapeles como JSON",
   "Shape the sound without touching your system EQ. Applies on the mpv engine; the HTML5 engine plays audio untouched.":
     "Ajusta el sonido sin modificar el ecualizador del sistema. Se aplica al motor mpv; el motor HTML5 reproduce el audio sin cambios.",
@@ -1573,7 +1573,7 @@ const settings: Record<string, string> = {
     "Adelantar los subtítulos (Shift para ajustes precisos).",
   "Shift subtitle timing later (Shift for fine steps).":
     "Retrasar los subtítulos (Shift para ajustes precisos).",
-  "Ships with Harbor. Always available.": "Incluido con Harbor. Siempre disponible.",
+  "Ships with Pier. Always available.": "Incluido con Pier. Siempre disponible.",
   "Short seek back": "Salto corto hacia atrás",
   "Short seek forward": "Salto corto hacia adelante",
   "Show 'Watching something' with no show name or poster.":
@@ -1600,8 +1600,8 @@ const settings: Record<string, string> = {
   "Show my rating on movie posters": "Mostrar mi calificación en los pósteres de películas",
   "Show on Discord": "Mostrar en Discord",
   "Show what you are listening to": "Mostrar lo que estás escuchando",
-  "Share the track, artist and album art while music plays, with a Listen in Harbor button.":
-    "Comparte la canción, el artista y la portada mientras suena la música, con un botón «Listen in Harbor».",
+  "Share the track, artist and album art while music plays, with a Listen in Pier button.":
+    "Comparte la canción, el artista y la portada mientras suena la música, con un botón «Listen in Pier».",
   "Show or hide the playback stats overlay.":
     "Mostrar u ocultar la superposición de estadísticas de reproducción.",
   "Show P2P status overlay": "Mostrar la superposición de estado de P2P",
@@ -1619,8 +1619,8 @@ const settings: Record<string, string> = {
   "Show thumbnail preview on hover": "Mostrar una vista previa en miniatura al pasar el cursor",
   "Show while browsing": "Mostrar mientras exploras",
   "Show while paused": "Mostrar durante la pausa",
-  "Show your AniList profile picture as your Harbor avatar.":
-    "Mostrar tu foto de perfil de AniList como avatar de Harbor.",
+  "Show your AniList profile picture as your Pier avatar.":
+    "Mostrar tu foto de perfil de AniList como avatar de Pier.",
   "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
     "Muestra tus catálogos de Letterboxd en la página de inicio y un panel de Letterboxd en las páginas de películas.",
   "Side rail": "Barra lateral",
@@ -1694,8 +1694,8 @@ const settings: Record<string, string> = {
   "Step zoom out to restore baked-in black bars (Zoom mode).":
     "Reduce el zoom por pasos para restaurar las barras negras integradas (modo Zoom).",
   "Steps to reproduce": "Pasos para reproducir el problema",
-  "Stop playback when you minimize Harbor or send it to the tray.":
-    "Detener la reproducción al minimizar Harbor o enviarlo a la bandeja del sistema.",
+  "Stop playback when you minimize Pier or send it to the tray.":
+    "Detener la reproducción al minimizar Pier o enviarlo a la bandeja del sistema.",
   "Stop playback whenever another window takes focus.":
     "Detener la reproducción cuando otra ventana reciba el foco.",
   "Stop relay": "Detener retransmisión",
@@ -1705,8 +1705,8 @@ const settings: Record<string, string> = {
   "Stream should start playing within a few seconds.":
     "La fuente debería comenzar a reproducirse en unos segundos.",
   "Stream switcher": "Selector de fuentes",
-  "Stream torrents through Harbor's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
-    "Reproduce torrents mediante el motor entre pares propio de Harbor, desarrollado en Rust, en lugar del Stremio Server incluido. Si no puede conectarse, recurre automáticamente al servidor incluido. El estado y una prueba automática están en la tarjeta Motor local de abajo.",
+  "Stream torrents through Pier's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
+    "Reproduce torrents mediante el motor entre pares propio de Pier, desarrollado en Rust, en lugar del Stremio Server incluido. Si no puede conectarse, recurre automáticamente al servidor incluido. El estado y una prueba automática están en la tarjeta Motor local de abajo.",
   "Streamer release rule": "Regla de lanzamiento de streamers",
   "Streaming catalogs": "Catálogos de streaming",
   "Streaming sources": "Fuentes de streaming",
@@ -1720,8 +1720,8 @@ const settings: Record<string, string> = {
   "Stremio install links": "Enlaces de instalación de Stremio",
   "Stremio library repair": "Reparación de la biblioteca de Stremio",
   "Stremio rail": "Carrusel de Stremio",
-  "stremio:// links now open in the Stremio app. Harbor will only install when you trigger it from inside Harbor.":
-    "Los enlaces stremio:// ahora se abren en la app de Stremio. Harbor solo instalará el complemento cuando lo actives desde Harbor.",
+  "stremio:// links now open in the Stremio app. Pier will only install when you trigger it from inside Pier.":
+    "Los enlaces stremio:// ahora se abren en la app de Stremio. Pier solo instalará el complemento cuando lo actives desde Pier.",
   "Stremio's typeface. Geometric humanist sans.":
     "La tipografía de Stremio. Sans serif humanista y geométrica.",
   "Stretch the featured hero edge to edge and taller, across every layout.":
@@ -1752,9 +1752,9 @@ const settings: Record<string, string> = {
   "Suspicious file": "Archivo sospechoso",
   "SVP (free)": "SVP (gratis)",
   "SVP frame interpolation": "Interpolación de fotogramas de SVP",
-  "SVP is installed but Harbor couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
-    "SVP está instalado, pero Harbor no pudo encontrar los archivos de su motor (svpflow + VapourSynth). Intenta reparar la instalación de SVP o vuelve a abrir SVP una vez.",
-  "Switch Harbor to {language}?": "¿Cambiar Harbor a {language}?",
+  "SVP is installed but Pier couldn't find its engine files (svpflow + VapourSynth). Try repairing the SVP install, or reopen SVP once.":
+    "SVP está instalado, pero Pier no pudo encontrar los archivos de su motor (svpflow + VapourSynth). Intenta reparar la instalación de SVP o vuelve a abrir SVP una vez.",
+  "Switch Pier to {language}?": "¿Cambiar Pier a {language}?",
   "Switch the menus and buttons to your language. Arabic flips the layout to right to left.":
     "Cambia los menús y botones a tu idioma. El árabe invierte el diseño de derecha a izquierda.",
   "Sync indicator": "Indicador de sincronización",
@@ -1795,12 +1795,12 @@ const settings: Record<string, string> = {
   "The CPU decodes everything. Most compatible, but it runs hot and can stutter on 4K. Use this only if the picture glitches with hardware decoding on.":
     "La CPU decodifica todo. Es la opción más compatible, pero genera mucho calor y puede presentar interrupciones en 4K. Úsala solo si la imagen falla con la decodificación por hardware activada.",
   "The default round dot.": "El punto redondo predeterminado.",
-  "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Harbor can't read is skipped, so a typo won't break playback. Restart playback to apply.":
-    "La opción avanzada para usuarios expertos. Una opción de mpv por línea con el formato key=value, exactamente como en mpv.conf. Se aplican al final, por lo que anulan todos los ajustes anteriores. Harbor omite lo que no puede interpretar, así que un error tipográfico no impedirá la reproducción. Reinicia la reproducción para aplicar los cambios.",
+  "The escape hatch for power users. One mpv option per line as key=value, exactly like mpv.conf. These apply last, so they override every dial above. Anything Pier can't read is skipped, so a typo won't break playback. Restart playback to apply.":
+    "La opción avanzada para usuarios expertos. Una opción de mpv por línea con el formato key=value, exactamente como en mpv.conf. Se aplican al final, por lo que anulan todos los ajustes anteriores. Pier omite lo que no puede interpretar, así que un error tipográfico no impedirá la reproducción. Reinicia la reproducción para aplicar los cambios.",
   "The free tier is $0 for personal use. Just pick the first option, no payment needed.":
     "El plan gratuito cuesta $0 para uso personal. Solo elige la primera opción; no se requiere pago.",
-  "The Harbor relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Harbor server.":
-    "El relay de Harbor es un Worker de Cloudflare que aloja salas WebSocket para Ver juntos. Cada usuario ejecuta el suyo. No hay un servidor central de Harbor.",
+  "The Pier relay is a Cloudflare Worker that hosts WebSocket rooms for Watch Together. Each user runs their own. There is no central Pier server.":
+    "El relay de Pier es un Worker de Cloudflare que aloja salas WebSocket para Ver juntos. Cada usuario ejecuta el suyo. No hay un servidor central de Pier.",
   "The home hero trailer plays with sound and a mute button in the corner, then shows a replay button when it ends. Auto-rotation pauses so it stays on the featured title.":
     "El tráiler destacado de Inicio se reproduce con sonido y un botón para silenciar en la esquina; al terminar, muestra un botón para volver a reproducirlo. La rotación automática se pausa para mantener visible el título destacado.",
   "The Last Stand": "La última batalla",
@@ -1822,8 +1822,8 @@ const settings: Record<string, string> = {
     "El inicio más rápido y el menor uso de memoria. Ideal para conexiones rápidas y estables o para equipos con poca memoria.",
   "The ratings row on a title's detail page, next to runtime and genre.":
     "La fila de calificaciones en la página de detalles de un título, junto a la duración y el género.",
-  "The resolution Harbor downloads for each image when you export a title's metadata next to the file on disk.":
-    "La resolución con la que Harbor descarga cada imagen cuando exportas los metadatos de un título junto al archivo en el disco.",
+  "The resolution Pier downloads for each image when you export a title's metadata next to the file on disk.":
+    "La resolución con la que Pier descarga cada imagen cuando exportas los metadatos de un título junto al archivo en el disco.",
   "The server answered with status {status}. Is that a streaming server?":
     "El servidor respondió con el estado {status}. ¿Es un servidor de streaming?",
   "The test calls": "Las llamadas de prueba",
@@ -1843,11 +1843,11 @@ const settings: Record<string, string> = {
   "THEN notify on": "ENTONCES notificar en",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
     "Estas insignias aparecen sobre los pósteres mientras navegas. RPDB, en las claves anteriores, es una opción aparte que integra las puntuaciones en la propia imagen del póster.",
-  "These tune the bundled mpv engine, which runs in the Harbor desktop app. They have no effect in the browser.":
-    "Estas opciones ajustan el motor mpv incluido, que se ejecuta en la aplicación de escritorio de Harbor. No tienen efecto en el navegador.",
+  "These tune the bundled mpv engine, which runs in the Pier desktop app. They have no effect in the browser.":
+    "Estas opciones ajustan el motor mpv incluido, que se ejecuta en la aplicación de escritorio de Pier. No tienen efecto en el navegador.",
   "TheTVDB · episode data": "TheTVDB · datos de episodios",
-  "This replaces your current Harbor setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Harbor reloads when it finishes.":
-    "Esto reemplaza tu configuración actual de Harbor (tema, diseño de inicio, ajustes, complementos, perfiles y más) con las {n} entradas guardadas en este archivo. Tu sesión de Stremio permanece igual. Harbor se recarga al terminar.",
+  "This replaces your current Pier setup (theme, home layout, settings, addons, profiles, and more) with the {n} saved entries in this file. Your Stremio sign-in stays as is. Pier reloads when it finishes.":
+    "Esto reemplaza tu configuración actual de Pier (tema, diseño de inicio, ajustes, complementos, perfiles y más) con las {n} entradas guardadas en este archivo. Tu sesión de Stremio permanece igual. Pier se recarga al terminar.",
   "This score only appears on cards.": "Esta puntuación solo aparece en las tarjetas.",
   "This section depends on the addon": "Esta sección depende del complemento",
   "This section relies on TMDB discovery features.":
@@ -1867,8 +1867,8 @@ const settings: Record<string, string> = {
   "TMDB asks for an app URL when you create the key. Put any URL at all, like https://harbor.app. The only thing you need back is the API key.":
     "TMDB solicita la URL de una aplicación al crear la clave. Ingresa cualquier URL, como https://harbor.app. Lo único que necesitas obtener es la clave de API.",
   "To run a public relay, post the": "Para ejecutar un relé público, publica la",
-  "To run a public relay, post the {code} URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay, {kbd}.":
-    "Para ejecutar un relé público, publica la URL de {code} en r/Stremio o donde esté tu comunidad. Otros usuarios de Harbor pueden pegarla en Configuración, Relé de Harbor, {kbd}.",
+  "To run a public relay, post the {code} URL on r/Stremio or wherever your community lives. Other Pier users paste it into Settings, Pier Relay, {kbd}.":
+    "Para ejecutar un relé público, publica la URL de {code} en r/Stremio o donde esté tu comunidad. Otros usuarios de Pier pueden pegarla en Configuración, Relé de Pier, {kbd}.",
   "Toggle a sleep timer that pauses when this episode ends.":
     "Activa o desactiva un temporizador de suspensión que pausa la reproducción al terminar este episodio.",
   "Toggle fullscreen": "Activar o desactivar pantalla completa",
@@ -1920,8 +1920,8 @@ const settings: Record<string, string> = {
   "TV navigation": "Navegación de TV",
   "TV navigation in player": "Navegación de TV en el reproductor",
   "tvOS chrome": "Interfaz de tvOS",
-  "Two paths: Harbor handles the deploy for you, or you do it yourself with wrangler.":
-    "Hay dos opciones: Harbor gestiona la implementación por ti o la haces tú con wrangler.",
+  "Two paths: Pier handles the deploy for you, or you do it yourself with wrangler.":
+    "Hay dos opciones: Pier gestiona la implementación por ti o la haces tú con wrangler.",
   "Two-factor authentication code": "Código de autenticación de dos factores",
   "Type what you want in plain language and let a model find it. Bring your own API key.":
     "Escribe lo que buscas con lenguaje natural y deja que un modelo lo encuentre. Usa tu propia clave de API.",
@@ -1933,8 +1933,8 @@ const settings: Record<string, string> = {
   "Upcoming episodes and movies from your Trakt watchlist.":
     "Próximos episodios y películas de tu lista de seguimiento de Trakt.",
   "Update now": "Actualizar ahora",
-  "Updating separated settings per profile, which may have reset your theme and keys. Harbor still has your old setup saved. Bring it back on this profile, then reload.":
-    "Se están separando los ajustes por perfil, lo que puede haber restablecido tu tema y tus teclas. Harbor aún conserva tu configuración anterior. Restáurala en este perfil y vuelve a cargar.",
+  "Updating separated settings per profile, which may have reset your theme and keys. Pier still has your old setup saved. Bring it back on this profile, then reload.":
+    "Se están separando los ajustes por perfil, lo que puede haber restablecido tu tema y tus teclas. Pier aún conserva tu configuración anterior. Restáurala en este perfil y vuelve a cargar.",
   "Upload a pattern to tile across the bar":
     "Subir un patrón para repetirlo a lo largo de la barra",
   "Upload font": "Subir fuente",
@@ -1946,36 +1946,36 @@ const settings: Record<string, string> = {
   "Uploading worker, wiring durable object…": "Subiendo el worker y conectando el objeto duradero…",
   "URL cannot be empty": "La URL no puede estar vacía",
   "URL is saved and ready to share.": "La URL está guardada y lista para compartir.",
-  "URL on r/Stremio or wherever your community lives. Other Harbor users paste it into Settings, Harbor Relay,":
-    "URL en r/Stremio o donde se reúna tu comunidad. Otros usuarios de Harbor la pegan en Ajustes, Harbor Relay,",
+  "URL on r/Stremio or wherever your community lives. Other Pier users paste it into Settings, Pier Relay,":
+    "URL en r/Stremio o donde se reúna tu comunidad. Otros usuarios de Pier la pegan en Ajustes, Pier Relay,",
   "Use a different URL": "Usar otra URL",
   "Use arrows and Select/Space to move focus between player controls. Turn this off to keep arrows for seeking and Space for play/pause.":
     "Usa las flechas y Select/Space para mover el foco entre los controles del reproductor. Desactiva esta opción para usar las flechas al adelantar o retroceder y Space para reproducir o pausar.",
   "Use exclusively (never fall back to local)":
     "Usar exclusivamente (nunca recurrir a datos locales)",
-  "Use Harbor's built-in engine (beta)": "Usar el motor integrado de Harbor (beta)",
+  "Use Pier's built-in engine (beta)": "Usar el motor integrado de Pier (beta)",
   "Use Harbor's public relay": "Usar el relay público de Harbor",
   "Use in Nuvio": "Usar en Nuvio",
   "Use live web context": "Usar contexto web en vivo",
   "Use live web context (Jina Reader)": "Usar contexto web en vivo (Jina Reader)",
-  "Use my AniList avatar as my Harbor avatar": "Usar mi avatar de AniList como avatar de Harbor",
-  "Use my Simkl avatar as my Harbor avatar": "Usar mi avatar de Simkl como avatar de Harbor",
+  "Use my AniList avatar as my Pier avatar": "Usar mi avatar de AniList como avatar de Pier",
+  "Use my Simkl avatar as my Pier avatar": "Usar mi avatar de Simkl como avatar de Pier",
   "Use my style": "Usar mi estilo",
-  "Use my Trakt avatar as my Harbor avatar": "Usar mi avatar de Trakt como avatar de Harbor",
-  "Use the arrow keys and Enter to move focus through Harbor. Turn this off to keep arrow keys free and disable focus navigation everywhere.":
-    "Usa las teclas de flecha y Enter para mover el foco por Harbor. Desactiva esta opción para dejar libres las teclas de flecha y deshabilitar la navegación por foco en toda la app.",
+  "Use my Trakt avatar as my Pier avatar": "Usar mi avatar de Trakt como avatar de Pier",
+  "Use the arrow keys and Enter to move focus through Pier. Turn this off to keep arrow keys free and disable focus navigation everywhere.":
+    "Usa las teclas de flecha y Enter para mover el foco por Pier. Desactiva esta opción para dejar libres las teclas de flecha y deshabilitar la navegación por foco en toda la app.",
   "Use the native window title bar": "Usar la barra de título nativa de la ventana",
-  "Use your operating system's native title bar and window buttons instead of Harbor's built-in ones. Handy if the in-app buttons ever feel out of reach, like during playback.":
-    "Usa la barra de título y los botones de ventana nativos de tu sistema operativo en lugar de los integrados en Harbor. Es útil si alguna vez los botones de la app quedan fuera de alcance, por ejemplo, durante la reproducción.",
+  "Use your operating system's native title bar and window buttons instead of Pier's built-in ones. Handy if the in-app buttons ever feel out of reach, like during playback.":
+    "Usa la barra de título y los botones de ventana nativos de tu sistema operativo en lugar de los integrados en Pier. Es útil si alguna vez los botones de la app quedan fuera de alcance, por ejemplo, durante la reproducción.",
   "Use your own image as the app icon": "Usar tu propia imagen como ícono de la app",
   "Used for streaming availability and the Now Playing release window.":
     "Se usa para la disponibilidad en streaming y el periodo de estrenos de En cartelera.",
-  "Used for streaming availability and the Now Playing release window. Pick a country and Harbor can match the interface, metadata, and subtitle languages to it.":
-    "Se usa para la disponibilidad en streaming y el periodo de estrenos de En cartelera. Elige un país y Harbor podrá adaptar la interfaz y los idiomas de los metadatos y subtítulos.",
+  "Used for streaming availability and the Now Playing release window. Pick a country and Pier can match the interface, metadata, and subtitle languages to it.":
+    "Se usa para la disponibilidad en streaming y el periodo de estrenos de En cartelera. Elige un país y Pier podrá adaptar la interfaz y los idiomas de los metadatos y subtítulos.",
   "Used for your cursor in Watch Together, your draw color, and your name pill in chat.":
     "Se usa para tu cursor en Ver juntos, el color con el que dibujas y la pastilla con tu nombre en el chat.",
-  "Using AIOStreams or another aggregator addon? Its own sorting and filtering happen inside the addon before Harbor ever sees the results, then Harbor applies the stream filter and result order above on top. If results look thinner than expected, keep one side permissive: either relax the addon's internal filters or set Harbor's stream filter to Balanced or Off.":
-    "¿Usas AIOStreams u otro complemento agregador? Su propia clasificación y filtrado se realizan dentro del complemento antes de que Harbor vea los resultados. Luego, Harbor aplica además el filtro de fuentes y el orden de resultados configurados arriba. Si aparecen menos resultados de lo esperado, mantén una de las partes flexible: relaja los filtros internos del complemento o establece el filtro de fuentes de Harbor en Equilibrado o Desactivado.",
+  "Using AIOStreams or another aggregator addon? Its own sorting and filtering happen inside the addon before Pier ever sees the results, then Pier applies the stream filter and result order above on top. If results look thinner than expected, keep one side permissive: either relax the addon's internal filters or set Pier's stream filter to Balanced or Off.":
+    "¿Usas AIOStreams u otro complemento agregador? Su propia clasificación y filtrado se realizan dentro del complemento antes de que Pier vea los resultados. Luego, Pier aplica además el filtro de fuentes y el orden de resultados configurados arriba. Si aparecen menos resultados de lo esperado, mantén una de las partes flexible: relaja los filtros internos del complemento o establece el filtro de fuentes de Pier en Equilibrado o Desactivado.",
   "v3 API key": "Clave de API v3",
   "Verified status": "Estado de verificación",
   "Verify & connect": "Verificar y conectar",
@@ -1986,26 +1986,26 @@ const settings: Record<string, string> = {
   "Wait before playing": "Espera antes de reproducir",
   "Wait for the upload to finish. The relay URL gets written to":
     "Espera a que finalice la carga. La URL del retransmisor se guarda en",
-  "Wait for the upload to finish. The relay URL gets written to {code} in Harbor settings.":
-    "Espera a que finalice la carga. La URL del retransmisor se guarda en {code} en la configuración de Harbor.",
+  "Wait for the upload to finish. The relay URL gets written to {code} in Pier settings.":
+    "Espera a que finalice la carga. La URL del retransmisor se guarda en {code} en la configuración de Pier.",
   "Want to change the ratio mid-playback? The live aspect button is hidden by default to keep the player tidy.":
     "¿Quieres cambiar la relación de aspecto durante la reproducción? El botón de aspecto en vivo está oculto de forma predeterminada para mantener el reproductor ordenado.",
   "Want to fix it yourself?": "¿Quieres solucionarlo por tu cuenta?",
   "Watch party join button": "Botón para unirse a la sesión grupal",
   "Watch Together": "Ver juntos",
   "Watch Together panel": "Panel de Ver juntos",
-  "Watch Together rooms are routed through Harbor's hosted relay.":
-    "Las salas de Ver juntos se conectan mediante el retransmisor alojado de Harbor.",
+  "Watch Together rooms are routed through Pier's hosted relay.":
+    "Las salas de Ver juntos se conectan mediante el retransmisor alojado de Pier.",
   "Watch Together rooms drop after 6 hours":
     "Las salas de Ver juntos se cierran después de 6 horas",
-  "Watching for ad, analytics, and tracking requests. Harbor itself sends zero telemetry.":
-    "Monitoreando solicitudes de publicidad, análisis y seguimiento. Harbor no envía ningún dato de telemetría.",
+  "Watching for ad, analytics, and tracking requests. Pier itself sends zero telemetry.":
+    "Monitoreando solicitudes de publicidad, análisis y seguimiento. Pier no envía ningún dato de telemetría.",
   "Watchlist bookmark": "Marcador de la lista para ver",
   "Watchlist shows only saved titles": "La lista para ver solo muestra títulos guardados",
-  "Wear your Simkl profile picture across Harbor instead of the default.":
-    "Usa tu foto de perfil de Simkl en todo Harbor en lugar de la predeterminada.",
-  "Wear your Trakt profile picture across Harbor instead of the default.":
-    "Usa tu foto de perfil de Trakt en todo Harbor en lugar de la predeterminada.",
+  "Wear your Simkl profile picture across Pier instead of the default.":
+    "Usa tu foto de perfil de Simkl en todo Pier en lugar de la predeterminada.",
+  "Wear your Trakt profile picture across Pier instead of the default.":
+    "Usa tu foto de perfil de Trakt en todo Pier en lugar de la predeterminada.",
   "Web build": "Compilación web",
   "What actually happened": "Lo que realmente ocurrió",
   "What broke?": "¿Qué dejó de funcionar?",
@@ -2019,14 +2019,14 @@ const settings: Record<string, string> = {
   "Whatever your OS uses.": "Lo que use tu sistema operativo.",
   "When a flagged ad plays, a Skip button slides in so you jump straight past it.":
     "Cuando se reproduce un anuncio marcado, aparece un botón Omitir para que pases directamente esa parte.",
-  "When a release ships multiple audio tracks, Harbor selects the first match from this list.":
-    "Cuando una versión incluye varias pistas de audio, Harbor selecciona la primera que coincida con esta lista.",
+  "When a release ships multiple audio tracks, Pier selects the first match from this list.":
+    "Cuando una versión incluye varias pistas de audio, Pier selecciona la primera que coincida con esta lista.",
   "When an episode ends, automatically start the next one. Off lets the episode finish and stop.":
     "Cuando termina un episodio, inicia automáticamente el siguiente. Si se desactiva, el episodio termina y la reproducción se detiene.",
   "When off, a P2P transfer stops the moment you close or switch the stream, so nothing keeps downloading in the background. Turn on to let it keep going after you leave; manage or pause those from the Downloads tab.":
     "Si se desactiva, una transferencia P2P se detiene en cuanto cierras o cambias de fuente, para que nada siga descargándose en segundo plano. Actívala para que continúe después de salir; administra o pausa esas descargas desde la pestaña Descargas.",
-  "When playback starts, Harbor automatically finds and loads a subtitle in one of these languages, so you never have to search by hand. The first available match wins, so put your main language first.":
-    "Cuando comienza la reproducción, Harbor busca y carga automáticamente un subtítulo en uno de estos idiomas, para que nunca tengas que buscarlo manualmente. Se usa la primera coincidencia disponible, así que coloca primero tu idioma principal.",
+  "When playback starts, Pier automatically finds and loads a subtitle in one of these languages, so you never have to search by hand. The first available match wins, so put your main language first.":
+    "Cuando comienza la reproducción, Pier busca y carga automáticamente un subtítulo en uno de estos idiomas, para que nunca tengas que buscarlo manualmente. Se usa la primera coincidencia disponible, así que coloca primero tu idioma principal.",
   "When the audio already matches your subtitle language, pick a forced track (foreign dialogue and signs only) instead of full subtitles. If the file has no forced track, subtitles stay off.":
     "Cuando el audio ya coincide con el idioma de los subtítulos, elige una pista forzada (solo diálogos extranjeros y letreros) en lugar de subtítulos completos. Si el archivo no tiene una pista forzada, los subtítulos permanecen desactivados.",
   "When the file ships its own subtitle track, keep it selected instead of switching to a downloaded one. Embedded tracks are usually the best synced.":
@@ -2035,10 +2035,10 @@ const settings: Record<string, string> = {
     "Cuando termina el episodio más reciente (Ocultar / Temporizador)",
   "When the Up Next pill appears before an episode ends. Auto scales to the episode length, so short episodes stop prompting so early. Off hides it.":
     "Momento en que aparece la etiqueta A continuación antes de que termine un episodio. Automático se ajusta a la duración del episodio, para que en los episodios cortos no aparezca tan pronto. Desactivado la oculta.",
-  "When you back out of a title, Harbor saves a frame so the Continue Watching card looks like the spot you left.":
-    "Cuando sales de un título, Harbor guarda un fotograma para que la tarjeta Seguir viendo muestre el punto donde lo dejaste.",
-  "When you back out of a title, Harbor saves a frame so the Continue Watching card looks like the spot you left. Tune how long they stick around, or wipe them all.":
-    "Cuando sales de un título, Harbor guarda un fotograma para que la tarjeta Seguir viendo muestre el punto donde lo dejaste. Ajusta cuánto tiempo se conservan o bórralos todos.",
+  "When you back out of a title, Pier saves a frame so the Continue Watching card looks like the spot you left.":
+    "Cuando sales de un título, Pier guarda un fotograma para que la tarjeta Seguir viendo muestre el punto donde lo dejaste.",
+  "When you back out of a title, Pier saves a frame so the Continue Watching card looks like the spot you left. Tune how long they stick around, or wipe them all.":
+    "Cuando sales de un título, Pier guarda un fotograma para que la tarjeta Seguir viendo muestre el punto donde lo dejaste. Ajusta cuánto tiempo se conservan o bórralos todos.",
   "When you finish an episode, the Home Continue Watching card moves on to the next episode instead of sitting at 0 minutes left.":
     "Cuando terminas un episodio, la tarjeta Seguir viendo de Inicio avanza al siguiente episodio en lugar de quedarse en 0 minutos restantes.",
   "When you have no debrid set up, or a torrent isn't cached, stream it straight from the bundled engine on localhost:11470. This connects to peers over your own connection, the same way Stremio's built-in streaming does.":
@@ -2048,8 +2048,8 @@ const settings: Record<string, string> = {
   "When you resume something you were watching, replay the exact stream you last used (same addon and source) instead of opening the picker again. Turn off to always choose fresh.":
     "Cuando reanudes algo que estabas viendo, reproduce exactamente la última fuente que usaste (el mismo complemento y la misma fuente) en lugar de volver a abrir el selector. Desactiva esta opción para elegir siempre de nuevo.",
   "Where alerts go": "Dónde aparecen las alertas",
-  "Where Harbor saves videos when you hit Download in the player. Pick any folder, including one on a different drive.":
-    "Dónde guarda Harbor los videos cuando seleccionas Descargar en el reproductor. Elige cualquier carpeta, incluso una que esté en otra unidad.",
+  "Where Pier saves videos when you hit Download in the player. Pick any folder, including one on a different drive.":
+    "Dónde guarda Pier los videos cuando seleccionas Descargar en el reproductor. Elige cualquier carpeta, incluso una que esté en otra unidad.",
   "Where scores appear": "Dónde aparecen las puntuaciones",
   "Where the Refresh button sits in the picker header. Default keeps it on the right, across from Back.":
     "Dónde aparece el botón Actualizar en el encabezado del selector. De forma predeterminada, se mantiene a la derecha, frente a Atrás.",
@@ -2061,8 +2061,8 @@ const settings: Record<string, string> = {
   "While you watch": "Mientras ves",
   "Wide logo shown beside the mark when the sidebar is expanded.":
     "Logotipo ancho que aparece junto al símbolo cuando se expande la barra lateral.",
-  "will be removed from Harbor. Anything you've set to use it will fall back to Inter.":
-    "se eliminará de Harbor. Todo lo que hayas configurado para usarla volverá a Inter.",
+  "will be removed from Pier. Anything you've set to use it will fall back to Inter.":
+    "se eliminará de Pier. Todo lo que hayas configurado para usarla volverá a Inter.",
   "Window title bar": "Barra de título de la ventana",
   "with a WebSocket upgrade: opens a Watch Together room. State is held in a Durable Object, no persistence beyond the active session.":
     "con una actualización a WebSocket: abre una sala de Ver juntos. El estado se mantiene en un Durable Object, sin persistencia después de la sesión activa.",
@@ -2079,11 +2079,11 @@ const settings: Record<string, string> = {
     "Tienes cambios sin guardar que se perderán al cambiar de perfil. ¿Quieres continuar?",
   "You have unsaved changes. Close the editor and discard them?":
     "Tienes cambios sin guardar. ¿Quieres cerrar el editor y descartarlos?",
-  "You must install this addon in your Stremio account first so Harbor can fetch its works.":
-    "Primero debes instalar este complemento en tu cuenta de Stremio para que Harbor pueda obtener sus obras.",
+  "You must install this addon in your Stremio account first so Pier can fetch its works.":
+    "Primero debes instalar este complemento en tu cuenta de Stremio para que Pier pueda obtener sus obras.",
   "You should get a message from your new bot.": "Deberías recibir un mensaje de tu nuevo bot.",
-  "You're modding your own client. Custom JS has full access to your Harbor session. Only paste code you wrote or fully trust.":
-    "Estás modificando tu propio cliente. El JS personalizado tiene acceso total a tu sesión de Harbor. Pega solo código que hayas escrito o en el que confíes plenamente.",
+  "You're modding your own client. Custom JS has full access to your Pier session. Only paste code you wrote or fully trust.":
+    "Estás modificando tu propio cliente. El JS personalizado tiene acceso total a tu sesión de Pier. Pega solo código que hayas escrito o en el que confíes plenamente.",
   "You're on the latest version.": "Tienes la versión más reciente.",
   "Your account hasn't picked its free {code} address yet. Cloudflare only asks the first time. Quick to set up.":
     "Tu cuenta aún no eligió su dirección {code} gratuita. Cloudflare solo la solicita la primera vez. La configuración es rápida.",

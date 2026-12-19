@@ -23,8 +23,8 @@ const smartPicture: Record<string, string> = {
   "A lighter neural upscaler. Runs on most graphics cards.":
     "Bộ nâng cấp bằng mạng nơ-ron nhẹ hơn. Chạy được trên hầu hết card đồ họa.",
   "The full chain. Needs a strong graphics card.": "Chuỗi đầy đủ. Cần card đồ họa mạnh.",
-  "Harbor picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
-    "Harbor tự chọn bộ đổ bóng cho từng video: một bộ cho anime, một bộ cho phim điện ảnh và phim bộ, phù hợp với độ phân giải của video.",
+  "Pier picks the shaders for each video by itself: one set for anime, one for films and series, matched to the video's resolution.":
+    "Pier tự chọn bộ đổ bóng cho từng video: một bộ cho anime, một bộ cho phim điện ảnh và phim bộ, phù hợp với độ phân giải của video.",
   "Enable Smart picture": "Bật Hình ảnh thông minh",
   "Downloads the shader files it needs once. Your own Anime4K and shader choices rest while this is on.":
     "Tải các tệp bộ đổ bóng cần thiết một lần. Các lựa chọn Anime4K và bộ đổ bóng của riêng bạn sẽ tạm nghỉ khi tính năng này đang bật.",

@@ -29,7 +29,7 @@ export default {
     "افتح ملف حفظ من المحاكي لتعديل فريقك، أو استورد بوكيمون منفردًا إلى مجموعتك.",
   "games.pokemon.guideSourceNote": "اقرأ الدليل الأصلي، أو افتحه هنا عندما يكون المصدر متاحًا.",
   "games.pokemon.readGuide": "اقرأ على Bulbapedia",
-  "games.pokemon.readInside": "اقرأ في Harbor",
+  "games.pokemon.readInside": "اقرأ في Pier",
   "games.pokemon.closeReader": "إغلاق القارئ",
   "games.pokemon.downloadImage": "تنزيل صورة {name}",
   "games.pokemon.imageSaved": "تم حفظ صورة {name}",
@@ -38,7 +38,7 @@ export default {
   "games.pokemon.emulatorSave": "ينشئ المحاكي ملف حفظ عندما تحفظ من قائمة اللعبة نفسها.",
   "games.pokemon.saveStep1": "افتح اللعبة واختر الحفظ من قائمتها.",
   "games.pokemon.saveStep2": "أغلق اللعبة، ثم ابحث عن حفظ البطارية أو صدّره (.sav أو .srm أو .dsv).",
-  "games.pokemon.saveStep3": "اختر فتح ملف حفظ أعلاه لتعديله في Harbor.",
+  "games.pokemon.saveStep3": "اختر فتح ملف حفظ أعلاه لتعديله في Pier.",
   "games.pokemon.findSave": "أين ملف الحفظ؟",
   "games.pokemon.saveLocations":
     "ابحث بجوار ملف ROM أو في مجلد الحفظ الخاص بالمحاكي. إذا كان لديك حالة حفظ فقط، حمّلها في المحاكي ثم احفظ من قائمة اللعبة.",
