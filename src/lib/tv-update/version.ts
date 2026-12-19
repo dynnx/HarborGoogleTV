@@ -54,7 +54,10 @@ const OLD_ASSET_NAMES: Record<string, string> = {
 };
 
 /** The file called `name`, or the same build under its 1.3.2 name; never the other chip's file. */
-export function pickAsset(assets: readonly ReleaseAsset[], name: string | null): ReleaseAsset | null {
+export function pickAsset(
+  assets: readonly ReleaseAsset[],
+  name: string | null,
+): ReleaseAsset | null {
   if (!name) return null;
   const old = OLD_ASSET_NAMES[name];
   return assets.find((a) => a.name === name) ?? assets.find((a) => a.name === old) ?? null;

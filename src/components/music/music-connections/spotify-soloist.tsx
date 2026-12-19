@@ -234,7 +234,7 @@ export function SpotifySoloistSetup({
               Spotify requires every listener to download Soloist and generate their own API key.
               Pier does not ship its executable. Soloist pairing is separate from Spotify account
               authorization and requires a Premium account. Start pairing mode, then select{" "}
-              <strong>Pier Soloist</strong> from Spotify Connect in the official Spotify app on
+              <strong>Harbor Soloist</strong> from Spotify Connect in the official Spotify app on
               the same network. Soloist exits automatically once its session has been saved.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[12px]">
@@ -349,7 +349,7 @@ export function SpotifySoloistSetup({
                   : !status
                     ? "Checking Soloist..."
                     : status.pairingState === "pairing"
-                      ? "Pairing - select Pier Soloist in the official Spotify app"
+                      ? "Pairing - select Harbor Soloist in the official Spotify app"
                       : status.pairingState === "failed"
                         ? "Pairing failed - check the error below"
                         : !status.running && status.pairingState === "paired"
@@ -361,7 +361,7 @@ export function SpotifySoloistSetup({
                               : !status.apiReady
                                 ? "Starting / local API unavailable"
                                 : status.loggedIn
-                                  ? `Authenticated - ${status.deviceName || "Pier Soloist"}`
+                                  ? `Authenticated - ${status.deviceName || "Harbor Soloist"}`
                                   : "Running - waiting for authentication"}
               </p>
               {status?.error && <p className="text-[12px] text-ink-muted">{status.error}</p>}

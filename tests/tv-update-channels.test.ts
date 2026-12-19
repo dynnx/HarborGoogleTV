@@ -157,13 +157,10 @@ test("the new file names win and the old ones still work, per chip", () => {
 test("the Android side allows exactly the four release files", () => {
   const kotlin = readFileSync("android-tv/java/HarborUpdate.kt", "utf8");
   const names = new Set(kotlin.match(/"[\w.-]+\.apk"/g)?.filter((n) => n !== '"base.apk"'));
-  assert.deepEqual(
-    [...names].sort(),
-    [
-      '"HarborGoogleTV-64bit.apk"',
-      '"HarborGoogleTV.apk"',
-      '"Pier-GoogleTV-64bit.apk"',
-      '"Pier-GoogleTV.apk"',
-    ],
-  );
+  assert.deepEqual([...names].sort(), [
+    '"HarborGoogleTV-64bit.apk"',
+    '"HarborGoogleTV.apk"',
+    '"Pier-GoogleTV-64bit.apk"',
+    '"Pier-GoogleTV.apk"',
+  ]);
 });

@@ -163,8 +163,8 @@ const sweep: Record<string, string> = {
   "All times": "Todos los horarios",
   "All video": "Todos los videos",
   "All-time bests": "Lo mejor de todos los tiempos",
-  "Linking your Discord account also joins you to Pier's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Pier's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
+    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
   "Always re-encode when casting": "Recodificar siempre al transmitir",
   "Always stream P2P": "Transmitir siempre por P2P",
   Amber: "Ámbar",
